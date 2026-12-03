@@ -57,6 +57,8 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
 
 export function printScreenplay(html:string,title:string,projectName:string) {
   const parsed=new DOMParser().parseFromString(html,'text/html')
+  parsed.querySelectorAll('script,style,iframe,object,embed,form,svg,math').forEach(node=>node.remove())
+  parsed.body.querySelectorAll('*').forEach(node=>Array.from(node.attributes).forEach(attr=>{if(attr.name.toLowerCase().startsWith('on')||attr.value.trim().toLowerCase().startsWith('javascript:'))node.removeAttribute(attr.name)}))
   const content=parsed.body.innerHTML
   const win=window.open('','_blank','noopener,noreferrer,width=1000,height=800')
   if(!win)throw new Error('浏览器阻止了打印窗口，请允许本站打开弹窗后重试。')
