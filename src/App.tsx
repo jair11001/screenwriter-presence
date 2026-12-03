@@ -440,7 +440,7 @@ export default function App() {
   }
   const createProjectScene=async()=>{
     if(!activeId)return
-    const heading=window.prompt('场景标题（例如：日 外 老城区街道）','日 外 新场景')
+    const heading=await promptValue('新增场次','填写场景标题，例如：日 外 老城区街道。','日 外 新场景','创建场次')
     if(heading===null)return
     try{
       const r=await api.createProjectScene(activeId,{heading,sceneNumber:String(projectScenes.length+1),location:heading})
