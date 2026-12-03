@@ -350,11 +350,11 @@ app.delete('/api/character-relations/:id', async c => {
 })
 
 app.get('/api/projects/:id/plot-threads', async c => {
-  const rows=await sqlFor(c.env)`select t.id,t.title,t.description,t.planted_scene_id,t.expected_payoff_scene_id,t.actual_payoff_scene_id,t.status,t.notes,t.created_at,t.updated_at from plot_threads t join projects p on p.id=t.project_id where t.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by t.updated_at desc`
+  const rows=await sqlFor(c.env)`select t.id,t.title,t.description,t.character_id,ch.name as character_name,t.planted_scene_id,ps.scene_number as planted_scene_number,ps.heading as planted_scene_heading,t.expected_payoff_scene_id,es.scene_number as expected_payoff_scene_number,es.heading as expected_payoff_scene_heading,t.actual_payoff_scene_id,asce.scene_number as actual_payoff_scene_number,asce.heading as actual_payoff_scene_heading,t.status,t.notes,t.created_at,t.updated_at from plot_threads t join projects p on p.id=t.project_id left join characters ch on ch.id=t.character_id left join scenes ps on ps.id=t.planted_scene_id left join scenes es on es.id=t.expected_payoff_scene_id left join scenes asce on asce.id=t.actual_payoff_scene_id where t.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by t.updated_at desc`
   return c.json({threads:rows})
 })
 app.post('/api/projects/:id/plot-threads', async c => {
-  const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string}>()
+  const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string;characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null}>()
   const title=b.title?.trim()
   if(!title||title.length>200)return c.json({error:'伏笔名称不能为空，且不能超过 200 个字符'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
@@ -368,7 +368,18 @@ app.patch('/api/plot-threads/:id', async c => {
   if(b.status!==undefined&&!['已埋设','待回收','已回收','已废弃'].includes(b.status))return c.json({error:'伏笔状态不正确'},400)
   const title=b.title===undefined?null:b.title.trim().slice(0,200)
   if(b.title!==undefined&&!title)return c.json({error:'伏笔名称不能为空'},400)
-  const rows=await sqlFor(c.env)`update plot_threads t set title=coalesce(${title},t.title),description=coalesce(${b.description===undefined?null:b.description.slice(0,5000)},t.description),status=coalesce(${b.status??null},t.status),notes=coalesce(${b.notes===undefined?null:b.notes.slice(0,2000)},t.notes),updated_at=now() from projects p where t.id=${c.req.param('id')} and t.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning t.id,t.title,t.description,t.status,t.notes,t.updated_at`
+  const current=await sqlFor(c.env)`select t.project_id from plot_threads t join projects p on p.id=t.project_id where t.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
+  if(!current.length)return c.json({error:'伏笔不存在'},404)
+  const projectId=String((current[0] as {project_id:string}).project_id)
+  const refs=[b.characterId,b.plantedSceneId,b.expectedPayoffSceneId,b.actualPayoffSceneId].filter((v):v is string=>typeof v==='string'&&v.length>0)
+  if(refs.length){
+    const valid=await sqlFor(c.env)`select (select count(*) from characters where project_id=${projectId} and id=${b.characterId??'00000000-0000-0000-0000-000000000000'}::uuid)::int as characters,(select count(*) from scenes where project_id=${projectId} and id in (${b.plantedSceneId??'00000000-0000-0000-0000-000000000000'}::uuid,${b.expectedPayoffSceneId??'00000000-0000-0000-0000-000000000000'}::uuid,${b.actualPayoffSceneId??'00000000-0000-0000-0000-000000000000'}::uuid))::int as scenes`
+    const counts=valid[0] as {characters:number;scenes:number}
+    if(b.characterId && counts.characters!==1)return c.json({error:'关联人物不属于当前项目'},400)
+    const sceneRefs=[b.plantedSceneId,b.expectedPayoffSceneId,b.actualPayoffSceneId].filter(Boolean)
+    if(counts.scenes!==sceneRefs.length)return c.json({error:'关联场次不属于当前项目'},400)
+  }
+  const rows=await sqlFor(c.env)`update plot_threads t set title=coalesce(${title},t.title),description=coalesce(${b.description===undefined?null:b.description.slice(0,5000)},t.description),status=coalesce(${b.status??null},t.status),notes=coalesce(${b.notes===undefined?null:b.notes.slice(0,2000)},t.notes),character_id=case when ${b.characterId===undefined?false:true} then nullif(${b.characterId??''},'')::uuid else t.character_id end,planted_scene_id=case when ${b.plantedSceneId===undefined?false:true} then nullif(${b.plantedSceneId??''},'')::uuid else t.planted_scene_id end,expected_payoff_scene_id=case when ${b.expectedPayoffSceneId===undefined?false:true} then nullif(${b.expectedPayoffSceneId??''},'')::uuid else t.expected_payoff_scene_id end,actual_payoff_scene_id=case when ${b.actualPayoffSceneId===undefined?false:true} then nullif(${b.actualPayoffSceneId??''},'')::uuid else t.actual_payoff_scene_id end,updated_at=now() from projects p where t.id=${c.req.param('id')} and t.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning t.id,t.title,t.description,t.character_id,t.planted_scene_id,t.expected_payoff_scene_id,t.actual_payoff_scene_id,t.status,t.notes,t.updated_at`
   if(!rows.length)return c.json({error:'伏笔不存在'},404)
   return c.json({thread:rows[0]})
 })
