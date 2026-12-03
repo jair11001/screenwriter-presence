@@ -41,9 +41,13 @@ export default function App() {
   const [loadingMaterials,setLoadingMaterials] = useState(false)
   const [notice,setNotice] = useState('')
   const [materialUpdatedAt,setMaterialUpdatedAt] = useState('')
-  const materialUpdatedAtRef = useRef('')
-  const materialRevisionRef = useRef(0)
-  const materialSaveQueueRef = useRef<Promise<void>>(Promise.resolve())
+  const currentMaterialIdRef = useRef('')
+  const materialSuppressRef = useRef(true)
+  const materialRevisionCounterRef = useRef(0)
+  const materialRevisionsRef = useRef(new Map<string,number>())
+  const materialSavedRevisionsRef = useRef(new Map<string,number>())
+  const materialUpdatedAtByIdRef = useRef(new Map<string,string>())
+  const materialSaveQueuesRef = useRef(new Map<string,Promise<void>>())
   const [suppressSave,setSuppressSave] = useState(true)
   const [characters,setCharacters] = useState<Array<Record<string,unknown>>>([])
   const [charactersLoading,setCharactersLoading] = useState(false)
@@ -76,7 +80,15 @@ export default function App() {
     extensions:[StarterKit,Placeholder.configure({placeholder:'从一个场景开始写作。可先写场景标题，再写动作、人物与对白……'}),...ScreenplayNodes],
     content:emptyDoc,
     editorProps:{attributes:{class:'script-prose',spellcheck:'false'}},
-    onUpdate:()=>{materialRevisionRef.current+=1;setSaved('saving');setEditorRevision(materialRevisionRef.current)},
+    onUpdate:({editor})=>{
+      const id=currentMaterialIdRef.current
+      if(!id||materialSuppressRef.current)return
+      const revision=++materialRevisionCounterRef.current
+      materialRevisionsRef.current.set(id,revision)
+      setSaved('saving')
+      setEditorRevision(n=>n+1)
+      void saveDraft(id,{html:editor.getHTML()}).catch(()=>setSaved('offline'))
+    },
   })
 
   const refreshProjects = useCallback(async (preferredId?:string) => {
@@ -132,6 +144,8 @@ export default function App() {
   useEffect(()=>{
     if(!editor || !materialId || !activeMaterial) return
     let live=true
+    currentMaterialIdRef.current=materialId
+    materialSuppressRef.current=true
     setSuppressSave(true)
     const html=(activeMaterial.content_json?.html as string|undefined) ?? ''
     readDraftRecord<{html:string}>(materialId).then(record=>{
@@ -140,39 +154,53 @@ export default function App() {
       const localTime=record ? new Date(record.savedAt).getTime() : 0
       const localIsNewer=!!record && localTime>cloudTime
       editor.commands.setContent(localIsNewer ? record.value.html : (html || emptyDoc))
-      materialUpdatedAtRef.current=activeMaterial.updated_at
-      materialRevisionRef.current=0
+      materialUpdatedAtByIdRef.current.set(materialId,activeMaterial.updated_at)
+      if(localIsNewer){
+        const revision=++materialRevisionCounterRef.current
+        materialRevisionsRef.current.set(materialId,revision)
+      }
       setMaterialUpdatedAt(activeMaterial.updated_at)
       setTargetMinWords(activeMaterial.target_min_words ?? 0)
       setWordTarget(activeMaterial.target_max_words ?? 0)
       setEditorRevision(n=>n+1)
-      window.setTimeout(()=>{if(live)setSuppressSave(false)},0)
+      window.setTimeout(()=>{if(live){materialSuppressRef.current=false;setSuppressSave(false)}},0)
     })
     return()=>{live=false}
   },[editor,materialId,activeMaterial?.id])
 
   useEffect(()=>{
-    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave || materialRevisionRef.current===0) return
+    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave) return
+    const requestedRevision=materialRevisionsRef.current.get(materialId)??0
+    const savedRevision=materialSavedRevisionsRef.current.get(materialId)??0
+    if(requestedRevision<=savedRevision)return
     const timer=window.setTimeout(()=>{
       const html=editor.getHTML()
       const plain=editor.getText()
-      const requestedRevision=materialRevisionRef.current
-      materialSaveQueueRef.current=materialSaveQueueRef.current.catch(()=>undefined).then(async()=>{
+      const queue=materialSaveQueuesRef.current.get(materialId)??Promise.resolve()
+      const nextQueue=queue.catch(()=>undefined).then(async()=>{
         try{
           await saveDraft(materialId,{html})
-          if(!navigator.onLine){if(requestedRevision===materialRevisionRef.current)setSaved('offline');return}
-          const result=await api.updateMaterial(materialId,{html},plain,materialUpdatedAtRef.current,targetMinWords,wordTarget)
-          materialUpdatedAtRef.current=result.material.updated_at
-          setMaterialUpdatedAt(result.material.updated_at)
-          if(requestedRevision===materialRevisionRef.current)setSaved('saved')
+          if(!navigator.onLine){
+            if(currentMaterialIdRef.current===materialId && (materialRevisionsRef.current.get(materialId)??0)===requestedRevision)setSaved('offline')
+            return
+          }
+          const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(materialId)??activeMaterial.updated_at
+          const result=await api.updateMaterial(materialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
+          materialUpdatedAtByIdRef.current.set(materialId,result.material.updated_at)
+          materialSavedRevisionsRef.current.set(materialId,requestedRevision)
+          if(currentMaterialIdRef.current===materialId){
+            setMaterialUpdatedAt(result.material.updated_at)
+            if((materialRevisionsRef.current.get(materialId)??0)===requestedRevision)setSaved('saved')
+          }
         }catch(e){
           const message=e instanceof Error?e.message:'保存失败'
-          if(requestedRevision===materialRevisionRef.current){
+          if(currentMaterialIdRef.current===materialId && (materialRevisionsRef.current.get(materialId)??0)===requestedRevision){
             setSaved(message.includes('冲突')||message.includes('409')?'conflict':navigator.onLine?'error':'offline')
             setNotice(message)
           }
         }
       })
+      materialSaveQueuesRef.current.set(materialId,nextQueue)
     },900)
     return()=>window.clearTimeout(timer)
   },[editorRevision,materialId,suppressSave,targetMinWords,wordTarget])
