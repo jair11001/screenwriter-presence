@@ -357,12 +357,26 @@ app.post('/api/projects/:id/plot-threads', async c => {
   const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string;characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null}>()
   const title=b.title?.trim()
   if(!title||title.length>200)return c.json({error:'伏笔名称不能为空，且不能超过 200 个字符'},400)
-  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  const owned=await sqlFor(c.env)\`select id from projects where id=\${c.req.param('id')} and owner_id=\${c.get('userId')} and deleted_at is null limit 1\`
   if(!owned.length)return c.json({error:'项目不存在'},404)
+  const characterId=b.characterId||null
+  const plantedSceneId=b.plantedSceneId||null
+  const expectedPayoffSceneId=b.expectedPayoffSceneId||null
+  const actualPayoffSceneId=b.actualPayoffSceneId||null
+  const refs=[characterId,plantedSceneId,expectedPayoffSceneId,actualPayoffSceneId].filter((v):v is string=>Boolean(v))
+  if(refs.some(id=>!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)))return c.json({error:'关联记录编号不正确'},400)
+  if(refs.length){
+    const valid=await sqlFor(c.env)\`select (select count(*) from characters where project_id=\${c.req.param('id')} and id=\${characterId??'00000000-0000-0000-0000-000000000000'}::uuid)::int as characters,(select count(*) from scenes where project_id=\${c.req.param('id')} and id in (\${plantedSceneId??'00000000-0000-0000-0000-000000000000'}::uuid,\${expectedPayoffSceneId??'00000000-0000-0000-0000-000000000000'}::uuid,\${actualPayoffSceneId??'00000000-0000-0000-0000-000000000000'}::uuid))::int as scenes\`
+    const counts=valid[0] as {characters:number;scenes:number}
+    if(characterId&&counts.characters!==1)return c.json({error:'关联人物不属于当前项目'},400)
+    const sceneRefs=[...new Set([plantedSceneId,expectedPayoffSceneId,actualPayoffSceneId].filter((v):v is string=>Boolean(v)))]
+    if(counts.scenes!==sceneRefs.length)return c.json({error:'关联场次不属于当前项目'},400)
+  }
   const status=['已埋设','待回收','已回收','已废弃'].includes(b.status??'')?b.status:'待回收'
-  const rows=await sqlFor(c.env)`insert into plot_threads(project_id,title,description,status,notes) values(${c.req.param('id')},${title},${(b.description??'').slice(0,5000)},${status},${(b.notes??'').slice(0,2000)}) returning id,title,description,planted_scene_id,expected_payoff_scene_id,actual_payoff_scene_id,status,notes,created_at,updated_at`
+  const rows=await sqlFor(c.env)\`insert into plot_threads(project_id,title,description,character_id,planted_scene_id,expected_payoff_scene_id,actual_payoff_scene_id,status,notes) values(\${c.req.param('id')},\${title},\${(b.description??'').slice(0,5000)},\${characterId},\${plantedSceneId},\${expectedPayoffSceneId},\${actualPayoffSceneId},\${status},\${(b.notes??'').slice(0,2000)}) returning id,title,description,character_id,planted_scene_id,expected_payoff_scene_id,actual_payoff_scene_id,status,notes,created_at,updated_at\`
   return c.json({thread:rows[0]},201)
 })
+
 app.patch('/api/plot-threads/:id', async c => {
   const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string;characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null}>()
   if(b.status!==undefined&&!['已埋设','待回收','已回收','已废弃'].includes(b.status))return c.json({error:'伏笔状态不正确'},400)
