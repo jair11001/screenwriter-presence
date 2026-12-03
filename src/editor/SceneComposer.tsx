@@ -6,7 +6,7 @@ import { Bold, Italic, Undo2, Redo2, Type, Clapperboard, MessageSquareText, Brac
 import { ScreenplayNodes } from './ScreenplayNodes'
 
 type Scene = {id:string;heading?:string;plain_text?:string;content_json?:Record<string,unknown>;updated_at?:string}
-type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string,expectedUpdatedAt:string)=>Promise<string>}
+type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string,expectedUpdatedAt:string)=>Promise<string>;onReload:(id:string)=>Promise<Scene|null>}
 
 function initialContent(scene:Scene){
   const html=scene.content_json?.html
@@ -15,12 +15,13 @@ function initialContent(scene:Scene){
   return text?'<p>'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'</p><p>')+'</p>':'<p></p>'
 }
 
-export default function SceneComposer({scene,onSave}:Props){
+export default function SceneComposer({scene,onSave,onReload}:Props){
   const [revision,setRevision]=useState(0)
   const [status,setStatus]=useState<'saved'|'saving'|'error'|'conflict'>('saved')
   const [ready,setReady]=useState(false)
   const [wordCount,setWordCount]=useState((scene.plain_text??'').replace(/\s/g,'').length)
   const [saveError,setSaveError]=useState('')
+  const [reloadBusy,setReloadBusy]=useState(false)
   const latestRevision=useRef(0)
   const saveRef=useRef(onSave)
   const suppress=useRef(true)
@@ -65,6 +66,29 @@ export default function SceneComposer({scene,onSave}:Props){
     },850)
     return()=>window.clearTimeout(timer)
   },[editor,revision,ready,scene.id])
+  const copyLocalDraft=async()=>{
+    try{await navigator.clipboard.writeText(editor.getText());setSaveError('本地稿已复制，可先粘贴到安全位置保存。')}
+    catch{setSaveError('浏览器未允许剪贴板访问，请选中正文并手动复制。')}
+  }
+  const reloadCloudVersion=async()=>{
+    if(!window.confirm('载入云端版本会替换当前编辑器中的本地内容。建议先复制本地稿。确定继续吗？'))return
+    setReloadBusy(true)
+    try{
+      await saveQueue.current.catch(()=>undefined)
+      const latest=await onReload(scene.id)
+      if(!latest)throw new Error('未能从云端找到该场次，请刷新项目后重试。')
+      suppress.current=true
+      editor.commands.setContent(initialContent(latest))
+      updatedAt.current=latest.updated_at??''
+      latestRevision.current=0
+      setRevision(0)
+      setWordCount((latest.plain_text??'').replace(/\\s/g,'').length)
+      setSaveError('')
+      setStatus('saved')
+      requestAnimationFrame(()=>{suppress.current=false})
+    }catch(error){setSaveError(error instanceof Error?error.message:'载入云端版本失败')}
+    finally{setReloadBusy(false)}
+  }
   if(!editor)return <div className="scene-composer-loading">正在载入场次编辑器…</div>
   const insert=(type:string,text?:string)=>editor.chain().focus().insertContent({type,content:text?[{type:'text',text}]:undefined}).run()
   return <div className="scene-composer">
@@ -95,6 +119,7 @@ export default function SceneComposer({scene,onSave}:Props){
         <span role="status" aria-live="polite" title={saveError||undefined} className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'保存中':status==='conflict'?'版本冲突：云端内容未覆盖':status==='error'?'保存失败':'已同步'}</span>
       </div>
     </div>
+    {status==='conflict'&&<div className="scene-conflict-panel" role="alert"><div><b>检测到云端版本已变化</b><p>为避免覆盖其他设备或协作者的修改，本次保存已停止。请先复制本地稿，再决定是否载入云端版本。</p>{saveError&&<small>{saveError}</small>}</div><div className="scene-conflict-actions"><button type="button" onClick={()=>void copyLocalDraft()}>复制本地稿</button><button type="button" disabled={reloadBusy} onClick={()=>void reloadCloudVersion()}>{reloadBusy?'正在载入…':'载入云端版本'}</button></div></div>}
     <div className="scene-composer-paper"><EditorContent editor={editor}/></div>
   </div>
 }
