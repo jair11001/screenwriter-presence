@@ -6,13 +6,16 @@ const dbPromise = openDB('screenwriter-presence', 1, {
   },
 })
 
-export async function saveDraft(key: string, value: unknown) {
-  const db = await dbPromise
-  await db.put('drafts', { value, savedAt: new Date().toISOString() }, key)
+export type DraftRecord<T> = { value:T; savedAt:string }
+export async function saveDraft<T>(key:string,value:T) {
+  const db=await dbPromise
+  await db.put('drafts',{value,savedAt:new Date().toISOString()},key)
 }
-
-export async function readDraft<T>(key: string): Promise<T | null> {
-  const db = await dbPromise
-  const record = await db.get('drafts', key)
-  return record?.value ?? null
+export async function readDraftRecord<T>(key:string):Promise<DraftRecord<T>|null>{
+  const db=await dbPromise
+  return (await db.get('drafts',key))??null
+}
+export async function readDraft<T>(key:string):Promise<T|null>{
+  const record=await readDraftRecord<T>(key)
+  return record?.value??null
 }
