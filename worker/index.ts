@@ -50,27 +50,41 @@ app.use('/api/*', async (c,next) => {
 })
 app.get('/api/health', async c => {
   try {
-    await sqlFor(c.env)`select 1 as database_ready`
-    return c.json({ok:true,service:'screenwriter-presence-api',database:'connected',time:new Date().toISOString()})
+    const sql = sqlFor(c.env)
+    await sql`select 1 as database_ready`
+    await sql`select id,email,password_hash,password_salt from users limit 0`
+    return c.json({ok:true,service:'screenwriter-presence-api',database:'connected',users_table:'ready',jwt_secret_configured:Boolean(c.env.JWT_SECRET && c.env.JWT_SECRET.length >= 32),time:new Date().toISOString()})
   } catch (error) {
-    console.error('Database health check failed', error)
-    return c.json({ok:false,service:'screenwriter-presence-api',database:'unavailable',error:'数据库连接失败',time:new Date().toISOString()},503)
+    console.error('Database/schema health check failed', error)
+    return c.json({ok:false,service:'screenwriter-presence-api',database:'connected',users_table:'unavailable',error:'用户表结构检查失败',time:new Date().toISOString()},503)
   }
 })
 app.post('/api/auth/register', async c => {
-  const body = await c.req.json<{email?:string;password?:string}>()
-  const email = body.email?.trim().toLowerCase() ?? ''
-  const password = body.password ?? ''
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || password.length > 200)
-    return c.json({error:'请输入有效邮箱，密码长度须为 10–200 位'},400)
-  const sql = sqlFor(c.env)
-  const exists = await sql`select id from users where email = ${email} limit 1`
-  if (exists.length) return c.json({error:'该邮箱已注册'},409)
-  const pw = await passwordHash(password)
-  const rows = await sql`insert into users(email,password_hash,password_salt) values(${email},${pw.hash},${pw.salt}) returning id,email,created_at`
-  const user = rows[0] as {id:string;email:string}
-  const token = await sign({sub:user.id,email:user.email,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
-  return c.json({user,token},201)
+  let stage = 'parse_request'
+  try {
+    const body = await c.req.json<{email?:string;password?:string}>()
+    const email = body.email?.trim().toLowerCase() ?? ''
+    const password = body.password ?? ''
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 10 || password.length > 200)
+      return c.json({error:'请输入有效邮箱，密码长度须为 10–200 位'},400)
+    stage = 'database_lookup'
+    const sql = sqlFor(c.env)
+    const exists = await sql`select id from users where email = ${email} limit 1`
+    if (exists.length) return c.json({error:'该邮箱已注册'},409)
+    stage = 'password_hash'
+    const pw = await passwordHash(password)
+    stage = 'database_insert'
+    const rows = await sql`insert into users(email,password_hash,password_salt) values(${email},${pw.hash},${pw.salt}) returning id,email,created_at`
+    const user = rows[0] as {id:string;email:string}
+    if (!user?.id) throw new Error('User insert returned no row')
+    stage = 'token_sign'
+    const token = await sign({sub:user.id,email:user.email,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
+    return c.json({user,token},201)
+  } catch (error) {
+    console.error('Registration failed at stage: '+stage, error)
+    const code = 'REGISTER_'+stage.toUpperCase()
+    return c.json({error:'注册暂时失败，请稍后重试',code},500)
+  }
 })
 app.post('/api/auth/login', async c => {
   const body = await c.req.json<{email?:string;password?:string}>()
