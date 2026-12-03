@@ -83,7 +83,7 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
       updatedAt.current=latest.updated_at??''
       latestRevision.current=0
       setRevision(0)
-      setWordCount((latest.plain_text??'').replace(/\\s/g,'').length)
+      setWordCount((latest.plain_text??'').replace(/\s/g,'').length)
       setSaveError('')
       setStatus('saved')
       requestAnimationFrame(()=>{suppress.current=false})
