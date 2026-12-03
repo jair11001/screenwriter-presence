@@ -128,6 +128,7 @@ async function verifyPlotThreadWorkflow() {
   await page.getByRole('button', { name: '新增伏笔' }).click()
 
   await page.getByRole('heading', { name: '老照片上的日期' }).waitFor()
+  await page.getByRole('status').getByText('伏笔已建立').waitFor()
   if (threads.length !== 1 || threads[0].character_id !== characterId ||
       threads[0].planted_scene_id !== plantedSceneId ||
       threads[0].expected_payoff_scene_id !== payoffSceneId) {
