@@ -350,7 +350,7 @@ app.delete('/api/character-relations/:id', async c => {
 })
 
 app.get('/api/projects/:id/plot-threads', async c => {
-  const rows=await sqlFor(c.env)`select t.id,t.title,t.description,t.character_id,ch.name as character_name,t.planted_scene_id,ps.scene_number as planted_scene_number,ps.heading as planted_scene_heading,t.expected_payoff_scene_id,es.scene_number as expected_payoff_scene_number,es.heading as expected_payoff_scene_heading,t.actual_payoff_scene_id,asce.scene_number as actual_payoff_scene_number,asce.heading as actual_payoff_scene_heading,t.status,t.notes,t.created_at,t.updated_at from plot_threads t join projects p on p.id=t.project_id left join characters ch on ch.id=t.character_id left join scenes ps on ps.id=t.planted_scene_id left join scenes es on es.id=t.expected_payoff_scene_id left join scenes asce on asce.id=t.actual_payoff_scene_id where t.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by t.updated_at desc`
+  const rows=await sqlFor(c.env)`select t.id,t.title,t.description,t.character_id,ch.name as character_name,t.planted_scene_id,ps.scene_number as planted_scene_number,ps.heading as planted_scene_heading,t.expected_payoff_scene_id,es.scene_number as expected_payoff_scene_number,es.heading as expected_payoff_scene_heading,t.actual_payoff_scene_id,asce.scene_number as actual_payoff_scene_number,asce.heading as actual_payoff_scene_heading,t.status,t.notes,t.created_at,t.updated_at from plot_threads t join projects p on p.id=t.project_id left join characters ch on ch.id=t.character_id and ch.project_id=t.project_id left join scenes ps on ps.id=t.planted_scene_id and ps.project_id=t.project_id left join scenes es on es.id=t.expected_payoff_scene_id and es.project_id=t.project_id left join scenes asce on asce.id=t.actual_payoff_scene_id and asce.project_id=t.project_id where t.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by t.updated_at desc`
   return c.json({threads:rows})
 })
 app.post('/api/projects/:id/plot-threads', async c => {
@@ -386,6 +386,7 @@ app.patch('/api/plot-threads/:id', async c => {
   if(!current.length)return c.json({error:'伏笔不存在'},404)
   const projectId=String((current[0] as {project_id:string}).project_id)
   const refs=[b.characterId,b.plantedSceneId,b.expectedPayoffSceneId,b.actualPayoffSceneId].filter((v):v is string=>typeof v==='string'&&v.length>0)
+  if(refs.some(id=>!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)))return c.json({error:'关联记录编号不正确'},400)
   if(refs.length){
     const valid=await sqlFor(c.env)`select (select count(*) from characters where project_id=${projectId} and id=${b.characterId??'00000000-0000-0000-0000-000000000000'}::uuid)::int as characters,(select count(*) from scenes where project_id=${projectId} and id in (${b.plantedSceneId??'00000000-0000-0000-0000-000000000000'}::uuid,${b.expectedPayoffSceneId??'00000000-0000-0000-0000-000000000000'}::uuid,${b.actualPayoffSceneId??'00000000-0000-0000-0000-000000000000'}::uuid))::int as scenes`
     const counts=valid[0] as {characters:number;scenes:number}
