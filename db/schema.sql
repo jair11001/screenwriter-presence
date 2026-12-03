@@ -79,6 +79,8 @@ create table if not exists scenes (
   updated_at timestamptz not null default now()
 );
 create index if not exists scenes_project_order_idx on scenes(project_id,episode_id,sort_order);
+create index if not exists scenes_project_episode_order_idx on scenes(project_id,episode_id,sort_order,created_at,id);
+create index if not exists scenes_episode_updated_idx on scenes(episode_id,updated_at desc) where episode_id is not null;
 
 create table if not exists characters (
   id uuid primary key default gen_random_uuid(),
