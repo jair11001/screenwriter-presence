@@ -2,98 +2,189 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
-import { BookOpen, Check, ChevronDown, Cloud, FilePlus2, FolderOpen, LayoutDashboard, MoreHorizontal, Plus, Search, Settings2, Users, WandSparkles } from 'lucide-react'
+import { BookOpen, Check, Cloud, FilePlus2, FolderOpen, LayoutDashboard, LogOut, Plus, Search, Settings2, Users, Save, Download } from 'lucide-react'
 import { readDraft, saveDraft } from './lib/local'
+import { api, ApiMaterial, ApiProject, getToken, setToken } from './lib/api'
 
-type Project = { id: string; title: string; kind: string; updatedAt: string; target: number }
-const starterProjects: Project[] = [
-  { id: 'demo-film', title: '北方来信', kind: '电影', updatedAt: '刚刚', target: 10000 },
-  { id: 'demo-series', title: '漫长的夏天', kind: '电视剧', updatedAt: '昨天', target: 45000 },
-]
-const starterContent = '<h2>1. 日 外 老城区街道</h2><p>清晨。街道刚刚苏醒，早点摊升起薄薄的白雾。</p><p><strong>陈默</strong></p><p>你确定是这里？</p><p><strong>老周</strong></p><p>我在这儿住了三十年，不会记错。</p>'
+const projectTypes = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
+const materialTypes = ['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述','项目简介','修改说明']
+const emptyDoc = '<h2>第一场 日 外 地点</h2><p></p>'
+type User = {id:string;email:string}
 
 export default function App() {
-  const [projects, setProjects] = useState(starterProjects)
-  const [activeId, setActiveId] = useState('demo-film')
-  const [view, setView] = useState<'editor' | 'projects'>('editor')
-  const [saved, setSaved] = useState<'saved' | 'saving'>('saved')
-  const [query, setQuery] = useState('')
-  const [showNew, setShowNew] = useState(false)
-  const [newTitle, setNewTitle] = useState('')
-  const [newKind, setNewKind] = useState('电影')
-  const [wordTarget, setWordTarget] = useState(10000)
-  const active = projects.find(p => p.id === activeId) ?? projects[0]
+  const [user,setUser] = useState<User|null>(null)
+  const [authReady,setAuthReady] = useState(false)
+  const [authMode,setAuthMode] = useState<'login'|'register'>('login')
+  const [email,setEmail] = useState('')
+  const [password,setPassword] = useState('')
+  const [authError,setAuthError] = useState('')
+  const [authBusy,setAuthBusy] = useState(false)
+  const [projects,setProjects] = useState<ApiProject[]>([])
+  const [activeId,setActiveId] = useState('')
+  const [materials,setMaterials] = useState<ApiMaterial[]>([])
+  const [materialId,setMaterialId] = useState('')
+  const [view,setView] = useState<'editor'|'projects'>('projects')
+  const [query,setQuery] = useState('')
+  const [showNew,setShowNew] = useState(false)
+  const [newTitle,setNewTitle] = useState('')
+  const [newKind,setNewKind] = useState('电影')
+  const [showNewMaterial,setShowNewMaterial] = useState(false)
+  const [newMaterialType,setNewMaterialType] = useState('文学剧本')
+  const [wordTarget,setWordTarget] = useState(10000)
+  const [saved,setSaved] = useState<'saved'|'saving'|'offline'|'conflict'>('saved')
+  const [editorRevision,setEditorRevision] = useState(0)
+  const [loadingMaterials,setLoadingMaterials] = useState(false)
+  const [notice,setNotice] = useState('')
+  const [materialUpdatedAt,setMaterialUpdatedAt] = useState('')
+  const [suppressSave,setSuppressSave] = useState(true)
+  const active = projects.find(p=>p.id===activeId)
+  const activeMaterial = materials.find(m=>m.id===materialId)
+
   const editor = useEditor({
-    extensions: [StarterKit, Placeholder.configure({ placeholder: '从一个场景开始写作。输入场景标题、动作、人物与对白……' })],
-    content: starterContent,
-    editorProps: { attributes: { class: 'script-prose', spellcheck: 'false' } },
-    onUpdate: () => { setSaved('saving') },
+    extensions:[StarterKit,Placeholder.configure({placeholder:'从一个场景开始写作。可先写场景标题，再写动作、人物与对白……'})],
+    content:emptyDoc,
+    editorProps:{attributes:{class:'script-prose',spellcheck:'false'}},
+    onUpdate:()=>{setSaved('saving');setEditorRevision(n=>n+1)},
   })
 
-  useEffect(() => {
-    let live = true
-    readDraft<{ html: string }>(activeId).then(draft => {
-      if (live && draft?.html && editor) editor.commands.setContent(draft.html)
+  const refreshProjects = useCallback(async (preferredId?:string) => {
+    const result = await api.projects()
+    setProjects(result.projects)
+    const nextId = preferredId && result.projects.some(p=>p.id===preferredId) ? preferredId : (activeId && result.projects.some(p=>p.id===activeId) ? activeId : result.projects[0]?.id ?? '')
+    setActiveId(nextId)
+    if(!nextId) setView('projects')
+  },[activeId])
+
+  useEffect(()=>{
+    if(!getToken()){setAuthReady(true);return}
+    api.me().then(async r=>{setUser(r.user);await refreshProjects()}).catch(()=>{setToken(null)}).finally(()=>setAuthReady(true))
+  },[])
+
+  const submitAuth = async () => {
+    setAuthError('')
+    if(!email.trim() || !password){setAuthError('请填写邮箱和密码');return}
+    setAuthBusy(true)
+    try{
+      const result = authMode==='register' ? await api.register(email,password) : await api.login(email,password)
+      setToken(result.token);setUser(result.user)
+      await refreshProjects()
+    }catch(e){setAuthError(e instanceof Error?e.message:'登录失败，请稍后重试')}
+    finally{setAuthBusy(false)}
+  }
+
+  useEffect(()=>{
+    if(!user || !activeId) return
+    let cancelled=false
+    setLoadingMaterials(true);setMaterials([]);setMaterialId('');setSuppressSave(true)
+    api.materials(activeId).then(async r=>{
+      if(cancelled)return
+      let list=r.materials
+      if(!list.length){
+        const created=await api.createMaterial(activeId,'文学剧本','文学剧本')
+        list=[created.material]
+      }
+      if(cancelled)return
+      setMaterials(list);setMaterialId(list[0]?.id??'')
+      setLoadingMaterials(false)
+    }).catch(e=>{if(!cancelled){setNotice(e instanceof Error?e.message:'创作材料加载失败');setLoadingMaterials(false)}})
+    return()=>{cancelled=true}
+  },[user,activeId])
+
+  useEffect(()=>{
+    if(!editor || !materialId || !activeMaterial) return
+    let live=true
+    setSuppressSave(true)
+    const html=(activeMaterial.content_json?.html as string|undefined) ?? ''
+    readDraft<{html:string}>(materialId).then(draft=>{
+      if(!live)return
+      editor.commands.setContent(draft?.html ?? html ?? emptyDoc)
+      setMaterialUpdatedAt(activeMaterial.updated_at)
+      setEditorRevision(n=>n+1)
+      window.setTimeout(()=>{if(live)setSuppressSave(false)},0)
     })
-    return () => { live = false }
-  }, [activeId, editor])
+    return()=>{live=false}
+  },[editor,materialId,activeMaterial?.id])
 
-  useEffect(() => {
-    if (!editor) return
-    const timer = window.setTimeout(async () => {
-      await saveDraft(activeId, { html: editor.getHTML() })
-      setSaved('saved')
-    }, 700)
-    return () => window.clearTimeout(timer)
-  }, [activeId, editor?.state.doc])
+  useEffect(()=>{
+    if(!editor || !materialId || !activeMaterial || suppressSave) return
+    const timer=window.setTimeout(async()=>{
+      const html=editor.getHTML()
+      const plain=editor.getText()
+      try{
+        await saveDraft(materialId,{html})
+        if(!navigator.onLine){setSaved('offline');return}
+        const result=await api.updateMaterial(materialId,{html},plain,materialUpdatedAt)
+        setMaterialUpdatedAt(result.material.updated_at)
+        setSaved('saved')
+      }catch(e){
+        const message=e instanceof Error?e.message:'保存失败'
+        setSaved(message.includes('冲突')?'conflict':'offline')
+        setNotice(message)
+      }
+    },900)
+    return()=>window.clearTimeout(timer)
+  },[editorRevision,materialId,suppressSave])
 
-  const words = useMemo(() => (editor?.getText() ?? '').replace(/\s/g, '').length, [editor?.state.doc])
-  const progress = Math.min(100, Math.round(words / Math.max(1, wordTarget) * 100))
-  const filtered = projects.filter(p => p.title.toLowerCase().includes(query.toLowerCase()))
-  const createProject = useCallback(() => {
-    const title = newTitle.trim()
-    if (!title) return
-    const project = { id: crypto.randomUUID(), title, kind: newKind, updatedAt: '刚刚', target: newKind === '电影' ? 10000 : 45000 }
-    setProjects(items => [project, ...items])
-    setActiveId(project.id)
-    setWordTarget(project.target)
-    editor?.commands.setContent('<h2>1. 日 外 新场景</h2><p></p>')
-    setNewTitle('')
-    setShowNew(false)
-    setView('editor')
-  }, [newTitle, newKind, editor])
+  useEffect(()=>{
+    const online=()=>setNotice('网络已恢复，可继续同步本地草稿。')
+    const offline=()=>{setSaved('offline');setNotice('当前处于离线状态，内容会先保存在本机。')}
+    window.addEventListener('online',online);window.addEventListener('offline',offline)
+    return()=>{window.removeEventListener('online',online);window.removeEventListener('offline',offline)}
+  },[])
+
+  const words=useMemo(()=>editor?.getText().replace(/\s/g,'').length??0,[editorRevision,editor])
+  const progress=Math.min(100,Math.round(words/Math.max(1,wordTarget)*100))
+  const filtered=projects.filter(p=>p.title.toLowerCase().includes(query.toLowerCase()))
+
+  const createProject=async()=>{
+    const title=newTitle.trim()
+    if(!title)return
+    try{
+      const result=await api.createProject(title,newKind,newKind==='电影'?10000:45000)
+      await refreshProjects(result.project.id)
+      setWordTarget(result.project.target_words||10000)
+      setNewTitle('');setShowNew(false);setView('editor')
+    }catch(e){setNotice(e instanceof Error?e.message:'项目创建失败')}
+  }
+  const createMaterial=async()=>{
+    if(!activeId)return
+    try{
+      const r=await api.createMaterial(activeId,newMaterialType,newMaterialType)
+      setMaterials(items=>[...items,r.material]);setMaterialId(r.material.id);setShowNewMaterial(false)
+    }catch(e){setNotice(e instanceof Error?e.message:'材料创建失败')}
+  }
+  const saveVersion=async()=>{
+    if(!materialId)return
+    try{
+      const r=await api.revisions(materialId)
+      const label=window.prompt('为当前版本命名',`修改稿 ${r.revisions.length+1}`)
+      if(!label)return
+      const response=await fetch(`${import.meta.env.VITE_API_BASE_URL??''}/api/materials/${materialId}/revisions`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${getToken()}`},body:JSON.stringify({label,changeNote:'编剧手动保存版本'})})
+      const data=await response.json()
+      if(!response.ok)throw new Error(data.error??'版本保存失败')
+      setNotice(`已保存版本：${data.revision.version_label}`)
+    }catch(e){setNotice(e instanceof Error?e.message:'版本保存失败')}
+  }
+  const exportTxt=()=>{
+    const text=editor?.getText()??''
+    const blob=new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'})
+    const url=URL.createObjectURL(blob);const a=document.createElement('a')
+    a.href=url;a.download=(active?.title??'剧本')+'-'+(activeMaterial?.title??'文稿')+'.txt';a.click();URL.revokeObjectURL(url)
+  }
+  const logout=()=>{setToken(null);setUser(null);setProjects([]);setActiveId('');setMaterials([]);setMaterialId('')}
+
+  if(!authReady)return <div className="loading-screen">正在载入创作空间…</div>
+  if(!user)return <div className="auth-screen"><div className="auth-card"><div className="brand-mark">在</div><span className="eyebrow">SCREENWRITER PRESENCE · JINSHI</span><h1>编剧在场</h1><p>让创作有结构，让故事有脉络，让每一稿都有去处。</p><div className="auth-tabs"><button className={authMode==='login'?'active':''} onClick={()=>{setAuthMode('login');setAuthError('')}}>登录</button><button className={authMode==='register'?'active':''} onClick={()=>{setAuthMode('register');setAuthError('')}}>注册</button></div><label>邮箱</label><input value={email} onChange={e=>setEmail(e.target.value)} type="email" placeholder="name@example.com"/><label>密码</label><input value={password} onChange={e=>setPassword(e.target.value)} type="password" placeholder="至少 10 位字符" onKeyDown={e=>{if(e.key==='Enter')void submitAuth()}}/>{authError&&<div className="form-error">{authError}</div>}<button className="primary-btn auth-submit" disabled={authBusy} onClick={()=>void submitAuth()}>{authBusy?'请稍候…':authMode==='login'?'登录创作空间':'创建账户'}</button><small>作品属于创作者。请使用你自己的邮箱注册，勿在公共设备保存登录状态。</small></div></div>
 
   return <div className="app-shell">
-    <aside className="rail">
-      <div className="brand-mark">在</div>
-      <button className={view === 'projects' ? 'rail-btn active' : 'rail-btn'} title="项目工作台" onClick={() => setView('projects')}><LayoutDashboard size={19}/></button>
-      <button className={view === 'editor' ? 'rail-btn active' : 'rail-btn'} title="剧本创作" onClick={() => setView('editor')}><BookOpen size={19}/></button>
-      <div className="rail-spacer"/>
-      <button className="rail-btn" title="人物资料"><Users size={19}/></button>
-      <button className="rail-btn" title="设置"><Settings2 size={19}/></button>
-      <div className="avatar">编</div>
-    </aside>
-    <aside className="sidebar">
-      <div className="sidebar-head"><div><span className="eyebrow">SCREENWRITER PRESENCE</span><h1>编剧在场</h1></div><button className="icon-btn" title="更多"><MoreHorizontal size={18}/></button></div>
-      <div className="workspace-label">创作空间 <ChevronDown size={14}/></div>
-      <div className="side-nav"><button className={view === 'projects' ? 'side-link selected' : 'side-link'} onClick={() => setView('projects')}><FolderOpen size={16}/> 全部项目 <span>{projects.length}</span></button></div>
-      <div className="project-head"><span>最近项目</span><button className="tiny-btn" onClick={() => setShowNew(true)} title="新建项目"><Plus size={16}/></button></div>
-      <div className="project-list">
-        {projects.map(p => <button key={p.id} className={activeId === p.id ? 'project-item current' : 'project-item'} onClick={() => {setActiveId(p.id); setWordTarget(p.target); setView('editor')}}><span className="project-icon">{p.kind === '电影' ? '影' : '剧'}</span><span className="project-copy"><b>{p.title}</b><small>{p.kind} · {p.updatedAt}</small></span><span className="project-dot"/></button>)}
-      </div>
-      <div className="sidebar-bottom"><div className="storage-card"><div className="storage-top"><span>本地草稿</span><span className="local-pill"><span/> 已启用</span></div><p>内容自动保存在当前设备</p><div className="storage-track"><i/></div></div><div className="producer">晋师在场出品 <span>© 2026</span></div></div>
-    </aside>
-    <main className="main-area">
-      <header className="topbar"><div className="breadcrumbs">项目 / <b>{active?.title ?? '项目工作台'}</b></div><div className="top-actions"><span className="save-state">{saved === 'saved' ? <><Check size={14}/> 本地已保存</> : '正在保存…'}</span><button className="outline-btn"><Cloud size={15}/> 云端同步待配置</button><button className="avatar small">编</button></div></header>
-      {view === 'projects' ? <section className="projects-page"><div className="page-intro"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>项目工作台</h2><p>把创意、人物、结构与剧本，放在同一个创作现场。</p></div><button className="primary-btn" onClick={() => setShowNew(true)}><FilePlus2 size={16}/> 新建项目</button></div><div className="search-box"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="搜索项目名称"/></div><div className="project-grid">{filtered.map(p => <button className="project-card" key={p.id} onClick={() => {setActiveId(p.id); setView('editor')}}><div className="card-top"><span className="project-icon large">{p.kind === '电影' ? '影' : '剧'}</span><MoreHorizontal size={18}/></div><h3>{p.title}</h3><p>{p.kind}项目</p><div className="card-foot"><span>最近编辑 {p.updatedAt}</span><span>进入项目 ↗</span></div></button>)}</div>{filtered.length === 0 && <div className="empty-state">没有找到匹配的项目。</div>}</section> : <section className="editor-layout">
-        <div className="editor-heading"><div><div className="eyebrow">SCREENPLAY / WORKSPACE</div><h2>{active?.title ?? '未命名项目'}</h2><div className="meta-line"><span>{active?.kind}文学剧本</span><i/> <span>创作中</span><i/> <span>初稿</span></div></div><div className="heading-actions"><button className="outline-btn"><WandSparkles size={15}/> 创作检查</button><button className="primary-btn" onClick={() => { const blob = new Blob([editor?.getText() ?? ''], {type:'text/plain;charset=utf-8'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download=(active?.title ?? '剧本')+'.txt'; a.click(); URL.revokeObjectURL(url) }}>导出 TXT</button></div></div>
-        <div className="workbench">
-          <aside className="outline-panel"><div className="panel-title">剧本结构 <button className="tiny-btn"><Plus size={15}/></button></div><div className="outline-label">第一幕</div><button className="scene-row selected"><span>01</span><div><b>老城区街道</b><small>日 · 外</small></div></button><button className="scene-row"><span>02</span><div><b>早餐铺</b><small>日 · 内</small></div></button><button className="scene-row"><span>03</span><div><b>旧居民楼</b><small>夜 · 内</small></div></button><div className="outline-label second">第二幕</div><button className="scene-row"><span>04</span><div><b>车站候车厅</b><small>日 · 内</small></div></button><button className="add-scene"><Plus size={14}/> 添加场次</button></aside>
-          <div className="writing-column"><div className="writing-toolbar"><div className="format-tools"><button onClick={() => editor?.chain().focus().toggleBold().run()} className={editor?.isActive('bold') ? 'tool active' : 'tool'}>B</button><button onClick={() => editor?.chain().focus().toggleItalic().run()} className={editor?.isActive('italic') ? 'tool active' : 'tool'}>I</button><span className="tool-divider"/><button className="tool text-tool" onClick={() => editor?.chain().focus().setParagraph().run()}>正文</button><button className="tool text-tool" onClick={() => editor?.chain().focus().toggleHeading({level:2}).run()}>场景</button><button className="tool text-tool" onClick={() => editor?.chain().focus().toggleBulletList().run()}>列表</button></div><span className="version-tag">初稿 v0.1</span></div><div className="paper-wrap"><div className="paper"><div className="paper-kicker">文学剧本</div><EditorContent editor={editor}/><div className="paper-end">— 本场结束 —</div></div></div><div className="editor-footer"><span>中文剧本编辑区</span><span>{words.toLocaleString()} 字</span></div></div>
-          <aside className="insight-panel"><div className="panel-title">创作进度 <span className="live-dot">实时</span></div><div className="progress-card"><div className="progress-number">{progress}<small>%</small></div><p>正文目标完成度</p><div className="progress-track"><i style={{width:progress+'%'}}/></div><div className="target-row"><span>当前 {words.toLocaleString()} 字</span><span>目标 <input aria-label="字数目标" type="number" min="100" value={wordTarget} onChange={e=>setWordTarget(Math.max(100,Number(e.target.value)||100))}/> 字</span></div></div><div className="insight-section"><h4>结构比例</h4><p className="muted">按正文长度估算，后续可按幕/集/场精确统计</p><div className="act-bars"><div><span>第一幕</span><b>25%</b></div><i><em style={{width:'25%'}}/></i><div><span>第二幕</span><b>50%</b></div><i><em style={{width:'50%'}}/></i><div><span>第三幕</span><b>25%</b></div><i><em style={{width:'25%'}}/></i></div></div><div className="insight-section"><h4>创作路径</h4><div className="path-steps"><span className="done">创意与命题</span><span className="done">故事梗概</span><span className="current-step">人物与结构</span><span>分场大纲</span><span>文学剧本</span></div></div><div className="tip-card"><b>写作提示</b><p>场景标题建议统一采用“场次号 + 日/夜 + 内/外 + 场景地点”的方式，便于后续拆分与交付。</p></div></aside>
-        </div>
+    <aside className="rail"><div className="brand-mark">在</div><button className={view==='projects'?'rail-btn active':'rail-btn'} title="项目工作台" onClick={()=>setView('projects')}><LayoutDashboard size={19}/></button><button className={view==='editor'?'rail-btn active':'rail-btn'} title="剧本创作" onClick={()=>setView('editor')}><BookOpen size={19}/></button><div className="rail-spacer"/><button className="rail-btn" title="人物资料"><Users size={19}/></button><button className="rail-btn" title="设置"><Settings2 size={19}/></button><button className="rail-btn" title="退出登录" onClick={logout}><LogOut size={18}/></button></aside>
+    <aside className="sidebar"><div className="sidebar-head"><div><span className="eyebrow">SCREENWRITER PRESENCE</span><h1>编剧在场</h1></div></div><div className="workspace-label">创作空间</div><div className="side-nav"><button className={view==='projects'?'side-link selected':'side-link'} onClick={()=>setView('projects')}><FolderOpen size={16}/> 全部项目 <span>{projects.length}</span></button></div><div className="project-head"><span>最近项目</span><button className="tiny-btn" onClick={()=>setShowNew(true)} title="新建项目"><Plus size={16}/></button></div><div className="project-list">{projects.map(p=><button key={p.id} className={activeId===p.id?'project-item current':'project-item'} onClick={()=>{setActiveId(p.id);setWordTarget(p.target_words||10000);setView('editor')}}><span className="project-icon">{p.project_type==='电影'?'影':'剧'}</span><span className="project-copy"><b>{p.title}</b><small>{p.project_type} · {new Date(p.updated_at).toLocaleDateString('zh-CN')}</small></span><span className="project-dot"/></button>)}</div><div className="sidebar-bottom"><div className="storage-card"><div className="storage-top"><span>账户</span><span className="local-pill">{user.email}</span></div><p>本地草稿与云端项目分别保存</p><div className="storage-track"><i/></div></div><div className="producer">晋师在场出品 <span>© 2026</span></div></div></aside>
+    <main className="main-area"><header className="topbar"><div className="breadcrumbs">项目 / <b>{active?.title??'项目工作台'}</b></div><div className="top-actions"><span className="save-state">{saved==='saved'?<><Check size={14}/> 云端已同步</>:saved==='saving'?'正在保存…':saved==='conflict'?'同步冲突': '本地保存 / 待同步'}</span><button className="outline-btn" onClick={()=>void refreshProjects()}><Cloud size={15}/> 刷新项目</button></div></header>
+      {view==='projects'?<section className="projects-page"><div className="page-intro"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>项目工作台</h2><p>把创意、人物、结构与剧本，放在同一个创作现场。</p></div><button className="primary-btn" onClick={()=>setShowNew(true)}><FilePlus2 size={16}/> 新建项目</button></div><div className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜索项目名称"/></div><div className="project-grid">{filtered.map(p=><button className="project-card" key={p.id} onClick={()=>{setActiveId(p.id);setWordTarget(p.target_words||10000);setView('editor')}}><div className="card-top"><span className="project-icon large">{p.project_type==='电影'?'影':'剧'}</span></div><h3>{p.title}</h3><p>{p.project_type}项目</p><div className="card-foot"><span>更新于 {new Date(p.updated_at).toLocaleDateString('zh-CN')}</span><span>进入项目 ↗</span></div></button>)}</div>{!filtered.length&&<div className="empty-state">还没有项目。创建第一个创作项目，开始写作。</div>}</section>:<section className="editor-layout">
+        {!active?<div className="empty-state"><h2>还没有创作项目</h2><p>先创建一个项目，再开始整理创作材料。</p><button className="primary-btn" onClick={()=>setShowNew(true)}><Plus size={15}/> 新建项目</button></div>:<><div className="editor-heading"><div><div className="eyebrow">SCREENPLAY / WORKSPACE</div><h2>{active.title}</h2><div className="meta-line"><span>{active.project_type}</span><i/><span>{active.status}</span><i/><span>{activeMaterial?.title??'加载材料…'}</span></div></div><div className="heading-actions"><button className="outline-btn" onClick={()=>void saveVersion()}><Save size={15}/> 保存版本</button><button className="primary-btn" onClick={exportTxt}><Download size={15}/> 导出 TXT</button></div></div><div className="workbench"><aside className="outline-panel"><div className="panel-title">创作材料 <button className="tiny-btn" onClick={()=>setShowNewMaterial(true)}><Plus size={15}/></button></div>{materials.map(m=><button key={m.id} className={materialId===m.id?'scene-row selected':'scene-row'} onClick={()=>setMaterialId(m.id)}><span>文</span><div><b>{m.title}</b><small>{m.material_type}</small></div></button>)}{loadingMaterials&&<p className="muted">正在加载材料…</p>}<button className="add-scene" onClick={()=>setShowNewMaterial(true)}><Plus size={14}/> 新建材料</button></aside><div className="writing-column"><div className="writing-toolbar"><div className="format-tools"><button onClick={()=>editor?.chain().focus().toggleBold().run()} className={editor?.isActive('bold')?'tool active':'tool'}>B</button><button onClick={()=>editor?.chain().focus().toggleItalic().run()} className={editor?.isActive('italic')?'tool active':'tool'}>I</button><span className="tool-divider"/><button className="tool text-tool" onClick={()=>editor?.chain().focus().setParagraph().run()}>正文</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().toggleHeading({level:2}).run()}>标题</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().toggleBulletList().run()}>列表</button></div><span className="version-tag">中文创作稿</span></div><div className="paper-wrap"><div className="paper"><div className="paper-kicker">{activeMaterial?.title??'创作材料'}</div><EditorContent editor={editor}/></div></div><div className="editor-footer"><span>{notice||'自动保存开启 · 支持离线草稿'}</span><span>{words.toLocaleString()} 字</span></div></div><aside className="insight-panel"><div className="panel-title">创作进度 <span className="live-dot">实时</span></div><div className="progress-card"><div className="progress-number">{progress}<small>%</small></div><p>当前材料目标完成度</p><div className="progress-track"><i style={{width:progress+'%'}}/></div><div className="target-row"><span>当前 {words.toLocaleString()} 字</span><span>目标 <input aria-label="字数目标" type="number" min="0" value={wordTarget} onChange={e=>setWordTarget(Math.max(0,Number(e.target.value)||0))}/> 字</span></div></div><div className="insight-section"><h4>创作路径</h4><div className="path-steps">{['选题创意','故事梗概','人物小传','故事大纲','分集/分场大纲','文学剧本','修改与定稿'].map((x,i)=><span key={x} className={i===0?'current-step':''}>{x}</span>)}</div></div><div className="tip-card"><b>国内优先</b><p>不同项目采用不同材料结构。创作流程可以跳过、返回或调整，不会强制按固定顺序填写。</p></div></aside></div></>}
       </section>}
     </main>
-    {showNew && <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowNew(false)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">NEW PROJECT</span><h3>创建创作项目</h3></div><button className="icon-btn" onClick={()=>setShowNew(false)}>×</button></div><label>项目名称</label><input className="modal-input" autoFocus value={newTitle} onChange={e=>setNewTitle(e.target.value)} placeholder="输入项目名称"/><label>项目类型</label><select className="modal-input" value={newKind} onChange={e=>setNewKind(e.target.value)}><option>电影</option><option>电视剧</option><option>网络剧</option><option>网络微短剧</option><option>纪录片</option><option>其他视听项目</option></select><div className="modal-actions"><button className="outline-btn" onClick={()=>setShowNew(false)}>取消</button><button className="primary-btn" onClick={createProject}>创建项目</button></div></div></div>}
+    {showNew&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowNew(false)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">NEW PROJECT</span><h3>创建创作项目</h3></div><button className="icon-btn" onClick={()=>setShowNew(false)}>×</button></div><label>项目名称</label><input className="modal-input" autoFocus value={newTitle} onChange={e=>setNewTitle(e.target.value)} placeholder="输入项目名称"/><label>项目类型</label><select className="modal-input" value={newKind} onChange={e=>setNewKind(e.target.value)}>{projectTypes.map(x=><option key={x}>{x}</option>)}</select><div className="modal-actions"><button className="outline-btn" onClick={()=>setShowNew(false)}>取消</button><button className="primary-btn" onClick={()=>void createProject()}>创建项目</button></div></div></div>}
+    {showNewMaterial&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowNewMaterial(false)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">CREATIVE MATERIAL</span><h3>新增创作材料</h3></div><button className="icon-btn" onClick={()=>setShowNewMaterial(false)}>×</button></div><label>材料类型</label><select className="modal-input" value={newMaterialType} onChange={e=>setNewMaterialType(e.target.value)}>{materialTypes.map(x=><option key={x}>{x}</option>)}</select><div className="modal-actions"><button className="outline-btn" onClick={()=>setShowNewMaterial(false)}>取消</button><button className="primary-btn" onClick={()=>void createMaterial()}>创建材料</button></div></div></div>}
   </div>
 }
