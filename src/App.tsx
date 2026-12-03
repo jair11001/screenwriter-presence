@@ -13,11 +13,15 @@ import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './li
 const projectTypes = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
 const materialTypes = ['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述','项目简介','修改说明']
 const emptyDoc = '<p></p>'
+function normalizeMaterialHtml(value:string):string {
+  const html=value.trim()
+  if(!html)return emptyDoc
+  const isUntouchedSceneScaffold=/^\s*<h2(?:\s[^>]*)?>\s*第一场\s*日\s*外\s*地点\s*<\/h2>\s*<p>(?:\s|<br\s*\/?\s*>|&nbsp;)*<\/p>\s*$/i.test(html)
+  return isUntouchedSceneScaffold?emptyDoc:html
+}
 function initialMaterialContent(material:ApiMaterial):string {
   const html=typeof material.content_json?.html==='string'?material.content_json.html:''
-  if(!html.trim())return emptyDoc
-  const isUntouchedSceneScaffold=/^\s*<h2(?:\\s[^>]*)?>\\s*第一场\\s*日\\s*外\\s*地点\\s*<\\/h2>\\s*<p>(?:\\s|<br\\s*\\/?\\s*>|&nbsp;)*<\\/p>\\s*$/i.test(html)
-  return isUntouchedSceneScaffold?emptyDoc:html
+  return normalizeMaterialHtml(html)
 }
 type User = {id:string;email:string}
 
@@ -159,7 +163,7 @@ export default function App() {
       const cloudTime=new Date(activeMaterial.updated_at).getTime()
       const localTime=record ? new Date(record.savedAt).getTime() : 0
       const localIsNewer=!!record && localTime>cloudTime
-      editor.commands.setContent(localIsNewer ? record.value.html : html)
+      editor.commands.setContent(localIsNewer ? normalizeMaterialHtml(record.value.html) : html)
       materialUpdatedAtByIdRef.current.set(materialId,activeMaterial.updated_at)
       if(localIsNewer){
         const revision=++materialRevisionCounterRef.current
