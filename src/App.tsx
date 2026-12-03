@@ -541,7 +541,7 @@ export default function App() {
     catch(e){setNotice(e instanceof Error?e.message:'伏笔创建失败')}
   }
   const changeThreadStatus=async(id:string,status:string)=>{
-    try{const r=await api.updatePlotThread(id,{status});setThreads(items=>items.map(x=>x.id===id?r.thread:x))}
+    try{const r=await api.updatePlotThread(id,{status});setThreads(items=>items.map(x=>x.id===id?r.thread:x));setNotice('伏笔状态已更新')}
     catch(e){setNotice(e instanceof Error?e.message:'伏笔状态更新失败')}
   }
   const updateThreadReference=async(id:string,field:'characterId'|'plantedSceneId'|'expectedPayoffSceneId'|'actualPayoffSceneId',value:string)=>{
