@@ -26,7 +26,7 @@ export const api = {
   updateProject:(id:string,patch:Record<string,unknown>)=>request<{project:ApiProject}>(`/projects/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
   materials:(projectId:string)=>request<{materials:ApiMaterial[]}>(`/projects/${projectId}/materials`),
   createMaterial:(projectId:string,materialType:string,title:string)=>request<{material:ApiMaterial}>(`/projects/${projectId}/materials`,{method:'POST',body:JSON.stringify({materialType,title})}),
-  updateMaterial:(id:string,contentJson:Record<string,unknown>,plainText:string,expectedUpdatedAt:string)=>request<{material:ApiMaterial}>(`/materials/${id}`,{method:'PATCH',body:JSON.stringify({contentJson,plainText,expectedUpdatedAt})}),
+  updateMaterial:(id:string,contentJson:Record<string,unknown>,plainText:string,expectedUpdatedAt:string,targetMinWords?:number,targetMaxWords?:number)=>request<{material:ApiMaterial}>(`/materials/${id}`,{method:'PATCH',body:JSON.stringify({contentJson,plainText,expectedUpdatedAt,targetMinWords,targetMaxWords})}),
   revisions:(id:string)=>request<{revisions:Array<{id:string;version_label:string;revision_number:number;plain_text:string;created_at:string}>}>(`/materials/${id}/revisions`),
 
   episodes:(projectId:string)=>request<{episodes:Array<{id:string;episode_number:number;title:string;synopsis:string;outline:string;target_words:number;duration_seconds:number|null;core_conflict:string;ending_hook:string;sort_order:number}>}>(`/projects/${projectId}/episodes`),
