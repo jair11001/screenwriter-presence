@@ -226,6 +226,35 @@ export default function App() {
   },[editorRevision,materialId,suppressSave,targetMinWords,wordTarget])
 
   useEffect(()=>{
+    if(!editor||!materialId||!activeMaterial||activeMaterial.material_type==='文学剧本')return
+    return()=>{
+      const id=materialId
+      const revision=materialRevisionsRef.current.get(id)??0
+      const savedRevision=materialSavedRevisionsRef.current.get(id)??0
+      const html=editor.getHTML()
+      const plain=editor.getText()
+      const min=targetMinWords
+      const max=wordTarget
+      const savedTargets=materialTargetsRef.current.get(id)
+      const targetsChanged=!savedTargets||savedTargets.min!==min||savedTargets.max!==max
+      if(revision<=savedRevision&&!targetsChanged)return
+      const queue=materialSaveQueuesRef.current.get(id)??Promise.resolve()
+      const flush=queue.catch(()=>undefined).then(async()=>{
+        await saveDraft(id,{html})
+        if(!navigator.onLine)return
+        const expected=materialUpdatedAtByIdRef.current.get(id)??activeMaterial.updated_at
+        const result=await api.updateMaterial(id,{html},plain,expected,min,max)
+        materialUpdatedAtByIdRef.current.set(id,result.material.updated_at)
+        materialSavedRevisionsRef.current.set(id,revision)
+        materialTargetsRef.current.set(id,{min,max})
+      }).catch(error=>{
+        const message=error instanceof Error?error.message:'离开材料前保存失败'
+        setNotice(message+'；本地草稿仍保留，请检查网络后重试。')
+      })
+      materialSaveQueuesRef.current.set(id,flush)
+    }
+  },[editor,materialId,activeMaterial?.id])
+  useEffect(()=>{
     if(!user || !activeId || view!=='episodes') return
     let cancelled=false
     setEpisodesLoading(true)
