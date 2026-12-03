@@ -63,7 +63,12 @@ async function verifyPlotThreadWorkflow() {
 
     if (path === '/api/auth/me') return json({ user: { id: 'user-1', email: 'qa@example.com' } })
     if (path === '/api/projects' && method === 'GET') return json({ projects: [project] })
-    if (path === `/api/projects/${projectId}/materials`) return json({ materials: [material] })
+    if (path === `/api/projects/${projectId}/materials` && method === 'GET') return json({ materials: [material] })
+    if (path === `/api/projects/${projectId}/materials` && method === 'POST') {
+      const body = request.postDataJSON()
+      const created = { ...material, id: 'material-' + body.materialType, material_type: body.materialType, title: body.title }
+      return json({ material: created }, 201)
+    }
     if (path === `/api/projects/${projectId}/plot-threads` && method === 'GET') return json({ threads })
     if (path === `/api/projects/${projectId}/characters` && method === 'GET') return json({ characters })
     if (path === `/api/projects/${projectId}/characters` && method === 'POST') {
@@ -105,7 +110,6 @@ async function verifyPlotThreadWorkflow() {
       threads = threads.filter(item => item.id !== threadId)
       return json({ ok: true })
     }
-    if (path === `/api/projects/${projectId}/materials` && method === 'POST') return json({ material }, 201)
     return json({ error: `Unexpected QA request: ${method} ${path}` }, 404)
   })
 
