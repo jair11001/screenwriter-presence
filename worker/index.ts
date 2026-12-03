@@ -208,5 +208,31 @@ app.delete('/api/scenes/:id', async c => {
   return c.json({ok:true})
 })
 
+
+app.get('/api/projects/:id/characters', async c => {
+  const rows=await sqlFor(c.env)`select ch.id,ch.name,ch.aliases,ch.age_text,ch.identity,ch.occupation,ch.appearance,ch.personality,ch.background,ch.desire,ch.need,ch.flaw,ch.secret,ch.arc,ch.notes,ch.updated_at from characters ch join projects p on p.id=ch.project_id where ch.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by ch.name`
+  return c.json({characters:rows})
+})
+app.post('/api/projects/:id/characters', async c => {
+  const b=await c.req.json<{name?:string;aliases?:string[];ageText?:string;identity?:string;occupation?:string;appearance?:string;personality?:string;background?:string;desire?:string;need?:string;flaw?:string;secret?:string;arc?:string;notes?:string}>()
+  const name=b.name?.trim()
+  if(!name||name.length>120)return c.json({error:'人物姓名不能为空，且不能超过 120 个字符'},400)
+  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'项目不存在'},404)
+  const rows=await sqlFor(c.env)`insert into characters(project_id,name,aliases,age_text,identity,occupation,appearance,personality,background,desire,need,flaw,secret,arc,notes) values(${c.req.param('id')},${name},${b.aliases??[]},${b.ageText??''},${b.identity??''},${b.occupation??''},${b.appearance??''},${b.personality??''},${b.background??''},${b.desire??''},${b.need??''},${b.flaw??''},${b.secret??''},${b.arc??''},${b.notes??''}) returning id,name,aliases,age_text,identity,occupation,appearance,personality,background,desire,need,flaw,secret,arc,notes,updated_at`
+  return c.json({character:rows[0]},201)
+})
+app.patch('/api/characters/:id', async c => {
+  const b=await c.req.json<{name?:string;aliases?:string[];ageText?:string;identity?:string;occupation?:string;appearance?:string;personality?:string;background?:string;desire?:string;need?:string;flaw?:string;secret?:string;arc?:string;notes?:string}>()
+  const rows=await sqlFor(c.env)`update characters ch set name=coalesce(${b.name?.trim()||null},ch.name),aliases=coalesce(${b.aliases??null},ch.aliases),age_text=coalesce(${b.ageText??null},ch.age_text),identity=coalesce(${b.identity??null},ch.identity),occupation=coalesce(${b.occupation??null},ch.occupation),appearance=coalesce(${b.appearance??null},ch.appearance),personality=coalesce(${b.personality??null},ch.personality),background=coalesce(${b.background??null},ch.background),desire=coalesce(${b.desire??null},ch.desire),need=coalesce(${b.need??null},ch.need),flaw=coalesce(${b.flaw??null},ch.flaw),secret=coalesce(${b.secret??null},ch.secret),arc=coalesce(${b.arc??null},ch.arc),notes=coalesce(${b.notes??null},ch.notes),updated_at=now() from projects p where ch.id=${c.req.param('id')} and ch.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning ch.id,ch.name,ch.aliases,ch.age_text,ch.identity,ch.occupation,ch.appearance,ch.personality,ch.background,ch.desire,ch.need,ch.flaw,ch.secret,ch.arc,ch.notes,ch.updated_at`
+  if(!rows.length)return c.json({error:'人物不存在'},404)
+  return c.json({character:rows[0]})
+})
+app.delete('/api/characters/:id', async c => {
+  const rows=await sqlFor(c.env)`delete from characters ch using projects p where ch.id=${c.req.param('id')} and ch.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning ch.id`
+  if(!rows.length)return c.json({error:'人物不存在'},404)
+  return c.json({ok:true})
+})
+
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
 export default app
