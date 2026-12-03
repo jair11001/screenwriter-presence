@@ -20,6 +20,8 @@ export default function SceneComposer({scene,onSave}:Props){
   const [status,setStatus]=useState<'saved'|'saving'|'error'|'conflict'>('saved')
   const [ready,setReady]=useState(false)
   const [wordCount,setWordCount]=useState((scene.plain_text??'').replace(/\s/g,'').length)
+  const [saveError,setSaveError]=useState('')
+  const latestRevision=useRef(0)
   const saveRef=useRef(onSave)
   const suppress=useRef(true)
   const updatedAt=useRef(scene.updated_at??'')
@@ -28,7 +30,7 @@ export default function SceneComposer({scene,onSave}:Props){
     extensions:[StarterKit,Placeholder.configure({placeholder:'在这里写本场动作、人物与对白……'}),...ScreenplayNodes],
     content:initialContent(scene),
     editorProps:{attributes:{class:'scene-prose',spellcheck:'false'}},
-    onUpdate:({editor})=>{if(!suppress.current){setStatus('saving');setWordCount(editor.getText().replace(/\s/g,'').length);setRevision(n=>n+1)}},
+    onUpdate:({editor})=>{if(!suppress.current){latestRevision.current+=1;setStatus('saving');setSaveError('');setWordCount(editor.getText().replace(/\s/g,'').length);setRevision(latestRevision.current)}}, 
   },[scene.id])
   useEffect(()=>{saveRef.current=onSave},[onSave])
   useEffect(()=>{
@@ -36,8 +38,10 @@ export default function SceneComposer({scene,onSave}:Props){
     suppress.current=true
     updatedAt.current=scene.updated_at??''
     editor.commands.setContent(initialContent(scene))
+    latestRevision.current=0
+    setRevision(0)
     setWordCount((scene.plain_text??'').replace(/\s/g,'').length)
-    setWordCount((scene.plain_text??'').replace(/\s/g,'').length)
+    setSaveError('')
     setStatus('saved');setReady(true)
     const frame=requestAnimationFrame(()=>{suppress.current=false})
     return()=>cancelAnimationFrame(frame)
@@ -52,10 +56,10 @@ export default function SceneComposer({scene,onSave}:Props){
       saveQueue.current=saveQueue.current.catch(()=>undefined).then(async()=>{
         try{
           updatedAt.current=await saveRef.current(scene.id,html,plainText,updatedAt.current)
-          if(requestedRevision===revision)setStatus('saved')
+          if(requestedRevision===latestRevision.current){setStatus('saved');setSaveError('')}
         }catch(error){
           const message=error instanceof Error?error.message:'保存失败'
-          setStatus(message.includes('冲突')||message.includes('其他位置更新')?'conflict':'error')
+          if(requestedRevision===latestRevision.current){setSaveError(message);setStatus(message.includes('冲突')||message.includes('其他位置更新')||message.includes('409')?'conflict':'error')}
         }
       })
     },850)
@@ -88,7 +92,7 @@ export default function SceneComposer({scene,onSave}:Props){
       <div className="scene-toolbar-meta">
         <span className="scene-word-count">{wordCount.toLocaleString('zh-CN')} 字</span>
         <span className={`scene-save-dot ${status}`}/>
-        <span role="status" aria-live="polite" className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'保存中':status==='conflict'?'版本冲突：未覆盖云端内容':status==='error'?'保存失败':'已同步'}</span>
+        <span role="status" aria-live="polite" title={saveError||undefined} className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'保存中':status==='conflict'?'版本冲突：云端内容未覆盖':status==='error'?'保存失败':'已同步'}</span>
       </div>
     </div>
     <div className="scene-composer-paper"><EditorContent editor={editor}/></div>
