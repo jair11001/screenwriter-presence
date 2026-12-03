@@ -9,7 +9,9 @@
     "preview": "vite preview --host 0.0.0.0",
     "dev:api": "wrangler dev worker/index.ts",
     "deploy:api": "wrangler deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
+    "check": "npm run typecheck && npm run typecheck:worker && npm run build"
   },
   "dependencies": {
     "@tiptap/extension-placeholder": "^2.11.5",
