@@ -434,7 +434,39 @@ export default function App() {
   const logout=()=>{setToken(null);setUser(null);setProjects([]);setActiveId('');setMaterials([]);setMaterialId('')}
 
   if(!authReady)return <div className="loading-screen">正在载入创作空间…</div>
-  if(!user)return <div className="auth-screen"><div className="auth-card"><div className="brand-mark">在</div><span className="eyebrow">SCREENWRITER PRESENCE · JINSHI</span><h1>编剧在场</h1><p>让创作有结构，让故事有脉络，让每一稿都有去处。</p><div className="auth-tabs"><button className={authMode==='login'?'active':''} onClick={()=>{setAuthMode('login');setAuthError('')}}>登录</button><button className={authMode==='register'?'active':''} onClick={()=>{setAuthMode('register');setAuthError('')}}>注册</button></div><label>邮箱</label><input value={email} onChange={e=>setEmail(e.target.value)} type="email" placeholder="name@example.com"/><label>密码</label><input value={password} onChange={e=>setPassword(e.target.value)} type="password" placeholder="至少 10 位字符" onKeyDown={e=>{if(e.key==='Enter')void submitAuth()}}/>{authError&&<div className="form-error">{authError}</div>}<button className="primary-btn auth-submit" disabled={authBusy} onClick={()=>void submitAuth()}>{authBusy?'请稍候…':authMode==='login'?'登录创作空间':'创建账户'}</button><small>作品属于创作者。请使用你自己的邮箱注册，勿在公共设备保存登录状态。</small></div></div>
+  if(!user)return <main className="auth-screen">
+    <section className="auth-editorial">
+      <div className="auth-brandline"><span className="auth-brand-mark">在</span><span>晋师在场出品</span></div>
+      <div className="auth-editorial-copy">
+        <span className="auth-kicker">SCREENWRITER PRESENCE / CREATIVE STUDIO</span>
+        <h1>让每一个故事，<br/><em>都有自己的在场。</em></h1>
+        <p>从最初的灵感，到完整的剧本。<br/>在这里，整理人物、搭建结构、推进每一次修改。</p>
+      </div>
+      <div className="auth-editorial-foot"><span>创作 · 结构 · 版本</span><span>专为编剧而设</span></div>
+    </section>
+    <section className="auth-entry">
+      <div className="auth-entry-inner">
+        <div className="auth-entry-top"><span className="auth-kicker">YOUR WRITING SPACE</span><span className="auth-entry-index">01 / 入口</span></div>
+        <h2>{authMode==='login'?'欢迎回来':'开启你的创作空间'}</h2>
+        <p className="auth-entry-desc">{authMode==='login'?'继续你的创作，让故事从上次停下的地方开始。':'创建账户，保存作品并在不同设备间继续创作。'}</p>
+        <div className="auth-tabs" role="tablist" aria-label="账户操作">
+          <button type="button" role="tab" aria-selected={authMode==='login'} className={authMode==='login'?'active':''} onClick={()=>{setAuthMode('login');setAuthError('')}}>登录</button>
+          <button type="button" role="tab" aria-selected={authMode==='register'} className={authMode==='register'?'active':''} onClick={()=>{setAuthMode('register');setAuthError('')}}>注册</button>
+        </div>
+        <div className="auth-fields">
+          <label htmlFor="auth-email">邮箱地址</label>
+          <input id="auth-email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} type="email" placeholder="name@example.com"/>
+          <label htmlFor="auth-password">登录密码</label>
+          <input id="auth-password" autoComplete={authMode==='login'?'current-password':'new-password'} value={password} onChange={e=>setPassword(e.target.value)} type="password" placeholder="请输入密码" onKeyDown={e=>{if(e.key==='Enter')void submitAuth()}}/>
+        </div>
+        {authMode==='register'&&<p className="auth-password-note">密码长度为 10–200 位，请妥善保管。</p>}
+        {authError&&<div className="form-error" role="alert">{authError}</div>}
+        <button className="primary-btn auth-submit" disabled={authBusy} onClick={()=>void submitAuth()}>{authBusy?'正在处理…':authMode==='login'?'进入创作空间':'创建账户'}<span aria-hidden="true">↗</span></button>
+        <p className="auth-privacy">你的作品由你掌握。请使用个人邮箱，并避免在公共设备保留登录状态。</p>
+      </div>
+      <footer className="auth-entry-footer"><span>编剧在场创作平台</span><span>© JINSHI STUDIO</span></footer>
+    </section>
+  </main>
 
   return <div className="app-shell">
     <aside className="rail"><div className="brand-mark">在</div><button className={view==='projects'?'rail-btn active':'rail-btn'} title="项目工作台" onClick={()=>setView('projects')}><LayoutDashboard size={19}/></button><button className={view==='editor'?'rail-btn active':'rail-btn'} title="剧本创作" onClick={()=>setView('editor')}><BookOpen size={19}/></button><button className={view==='episodes'?'rail-btn active':'rail-btn'} title="分集与场次" onClick={()=>setView('episodes')}><FilePlus2 size={18}/></button><button className={view==='threads'?'rail-btn active':'rail-btn'} title="伏笔追踪" onClick={()=>setView('threads')}><GitBranch size={18}/></button><div className="rail-spacer"/><button className={view==='characters'?'rail-btn active':'rail-btn'} title="人物资料" onClick={()=>setView('characters')}><Users size={19}/></button><button className="rail-btn" title="设置"><Settings2 size={19}/></button><button className="rail-btn" title="退出登录" onClick={logout}><LogOut size={18}/></button></aside>
