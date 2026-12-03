@@ -50,6 +50,7 @@ async function verifyPlotThreadWorkflow() {
 
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
   page.on('pageerror', error => failures.push(`[authenticated-workflow] ${error.message}`))
+  page.on('dialog', dialog => { failures.push(`[authenticated-workflow] unexpected native dialog: ${dialog.type()}`); void dialog.dismiss() })
   await page.addInitScript(() => localStorage.setItem('screenwriter-presence-token', 'qa-token'))
   await page.route('**/api/**', async route => {
     const request = route.request()
@@ -154,6 +155,11 @@ async function verifyPlotThreadWorkflow() {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   if (overflow) throw new Error('伏笔工作区出现横向溢出')
   await page.screenshot({ path: 'artifacts/plot-thread-workflow-desktop.png', fullPage: true })
+  await persistedCard.getByRole('button', { name: '删除伏笔' }).click()
+  await page.getByRole('heading', { name: '删除伏笔记录' }).waitFor()
+  await page.getByRole('button', { name: '删除伏笔', exact: true }).click()
+  await page.locator('.thread-card').waitFor({ state: 'detached' })
+  if (threads.length !== 0) throw new Error('删除伏笔后列表没有同步更新')
   await page.close()
 }
 
