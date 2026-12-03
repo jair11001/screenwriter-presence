@@ -26,7 +26,7 @@ npm run dev:api
 
 ## 数据库
 
-创建 PostgreSQL 数据库后，执行 `db/schema.sql`。将数据库连接串配置为 Worker secret：
+创建全新 PostgreSQL 数据库时，执行 `db/schema.sql`。已有数据库升级时，按编号顺序执行 `db/migrations/` 中尚未应用的迁移；本轮新增 `0002_canonical_screenplay_scenes.sql`，用于建立场次查询索引并规范已有场次排序。迁移不会删除正文或场次 ID。将数据库连接串配置为 Worker secret：
 
 ```bash
 npx wrangler secret put DATABASE_URL
