@@ -62,3 +62,11 @@
 @media(max-width:820px){.auth-screen{grid-template-columns:1fr}.auth-editorial{min-height:300px;padding:25px 28px 20px}.auth-editorial-copy{margin:42px 0 35px}.auth-editorial-copy h1{font-size:39px;margin:17px 0 12px}.auth-editorial-copy>p{font-size:11px}.auth-editorial-foot{font-size:9px}.auth-entry{min-height:auto;padding:48px 28px 24px}.auth-entry-top{margin-bottom:32px}.auth-entry-footer{margin-top:42px}}
 @media(max-width:480px){.auth-editorial{min-height:265px;padding:20px 21px 17px}.auth-editorial-copy{margin:33px 0 25px}.auth-editorial-copy h1{font-size:32px;line-height:1.45}.auth-editorial-copy>p br{display:none}.auth-entry{padding:38px 23px 22px}.auth-entry h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.auth-fields input,.auth-submit{transition:none}}
+
+.scene-row-actions{display:flex;align-items:center;gap:3px;margin-left:auto}
+.scene-row-actions button{width:26px;height:25px;display:grid;place-items:center;border:1px solid transparent;border-radius:3px;background:transparent;color:#8c877a;cursor:pointer}
+.scene-row-actions button:hover:not(:disabled){border-color:#e2ded3;background:#f2f0e9;color:#514d43}
+.scene-row-actions button:disabled{opacity:.25;cursor:not-allowed}
+.episode-scene-title{min-width:0}
+.episode-scene-title>b{min-width:0;overflow-wrap:anywhere}
+@media(max-width:560px){.scene-row-actions{gap:0}.scene-row-actions button{width:24px;height:24px}}
