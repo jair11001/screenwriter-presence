@@ -139,7 +139,7 @@ async function verifyPlotThreadWorkflow() {
   await page.getByRole('heading', { name: '老照片上的日期' }).waitFor()
   await page.getByRole('status').getByText('伏笔已建立').waitFor()
   const createdCard = page.locator('.thread-card').filter({ has: page.getByRole('heading', { name: '老照片上的日期' }) })
-  await createdCard.getByText('林青').waitFor()
+  await createdCard.locator('.thread-link-summary span').filter({ hasText: '林青' }).waitFor()
   await createdCard.getByText(/1-01/).waitFor()
   if (threads.length !== 1 || threads[0].character_id !== characterId ||
       threads[0].planted_scene_id !== plantedSceneId ||
