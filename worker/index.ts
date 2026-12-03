@@ -149,5 +149,53 @@ app.post('/api/materials/:id/revisions', async c => {
   return c.json({revision:rows[0]},201)
 })
 
+
+app.get('/api/projects/:id/episodes', async c => {
+  const rows = await sqlFor(c.env)`select e.id,e.episode_number,e.title,e.synopsis,e.outline,e.target_words,e.duration_seconds,e.core_conflict,e.ending_hook,e.sort_order,e.updated_at from episodes e join projects p on p.id=e.project_id where e.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by e.sort_order,e.episode_number`
+  return c.json({episodes:rows})
+})
+app.post('/api/projects/:id/episodes/batch', async c => {
+  const b = await c.req.json<{count?:number;startNumber?:number}>()
+  const count=Math.floor(b.count??0)
+  if(count<1||count>300) return c.json({error:'批量创建集数须为 1–300 集'},400)
+  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'项目不存在'},404)
+  const maxRows=await sqlFor(c.env)`select coalesce(max(episode_number),0) as max_number from episodes where project_id=${c.req.param('id')}`
+  const start=Math.max(1,Math.floor(b.startNumber??Number((maxRows[0] as {max_number:number}).max_number)+1))
+  const values=Array.from({length:count},(_,i)=>({episode_number:start+i,title:`第${String(start+i).padStart(2,'0')}集`,sort_order:start+i}))
+  const rows=await sqlFor(c.env)`insert into episodes(project_id,episode_number,title,sort_order) select ${c.req.param('id')},v.episode_number,v.title,v.sort_order from jsonb_to_recordset(${JSON.stringify(values)}::jsonb) as v(episode_number int,title text,sort_order int) on conflict(project_id,episode_number) do nothing returning id,episode_number,title,sort_order`
+  return c.json({created:rows,count:rows.length},201)
+})
+app.patch('/api/episodes/:id', async c => {
+  const b=await c.req.json<{title?:string;synopsis?:string;outline?:string;targetWords?:number;durationSeconds?:number;coreConflict?:string;endingHook?:string;sortOrder?:number}>()
+  const rows=await sqlFor(c.env)`update episodes e set title=coalesce(${b.title??null},e.title),synopsis=coalesce(${b.synopsis??null},e.synopsis),outline=coalesce(${b.outline??null},e.outline),target_words=coalesce(${b.targetWords==null?null:Math.max(0,Math.floor(b.targetWords))},e.target_words),duration_seconds=coalesce(${b.durationSeconds==null?null:Math.max(0,Math.floor(b.durationSeconds))},e.duration_seconds),core_conflict=coalesce(${b.coreConflict??null},e.core_conflict),ending_hook=coalesce(${b.endingHook??null},e.ending_hook),sort_order=coalesce(${b.sortOrder==null?null:Math.floor(b.sortOrder)},e.sort_order),updated_at=now() from projects p where e.id=${c.req.param('id')} and e.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning e.id,e.episode_number,e.title,e.synopsis,e.outline,e.target_words,e.duration_seconds,e.core_conflict,e.ending_hook,e.sort_order,e.updated_at`
+  if(!rows.length)return c.json({error:'剧集不存在'},404)
+  return c.json({episode:rows[0]})
+})
+app.get('/api/episodes/:id/scenes', async c => {
+  const rows=await sqlFor(c.env)`select s.id,s.scene_number,s.heading,s.interior_exterior,s.time_of_day,s.location,s.characters,s.plain_text,s.dramatic_goal,s.conflict,s.sort_order,s.updated_at from scenes s join episodes e on e.id=s.episode_id join projects p on p.id=e.project_id where e.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by s.sort_order,s.scene_number`
+  return c.json({scenes:rows})
+})
+app.post('/api/episodes/:id/scenes', async c => {
+  const b=await c.req.json<{sceneNumber?:string;heading?:string;interiorExterior?:string;timeOfDay?:string;location?:string;characters?:string[];plainText?:string;dramaticGoal?:string;conflict?:string}>()
+  const owned=await sqlFor(c.env)`select e.id,e.project_id from episodes e join projects p on p.id=e.project_id where e.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'剧集不存在'},404)
+  const episode=owned[0] as {id:string;project_id:string}
+  const num=b.sceneNumber?.trim()||'新场'
+  const rows=await sqlFor(c.env)`insert into scenes(project_id,episode_id,scene_number,heading,interior_exterior,time_of_day,location,characters,plain_text,dramatic_goal,conflict,sort_order) values(${episode.project_id},${episode.id},${num},${b.heading??''},${b.interiorExterior??null},${b.timeOfDay??null},${b.location??''},${b.characters??[]},${b.plainText??''},${b.dramaticGoal??''},${b.conflict??''},(select coalesce(max(sort_order),0)+1 from scenes where episode_id=${episode.id})) returning id,scene_number,heading,interior_exterior,time_of_day,location,characters,plain_text,dramatic_goal,conflict,sort_order,updated_at`
+  return c.json({scene:rows[0]},201)
+})
+app.patch('/api/scenes/:id', async c => {
+  const b=await c.req.json<{sceneNumber?:string;heading?:string;interiorExterior?:string;timeOfDay?:string;location?:string;characters?:string[];plainText?:string;dramaticGoal?:string;conflict?:string;sortOrder?:number}>()
+  const rows=await sqlFor(c.env)`update scenes s set scene_number=coalesce(${b.sceneNumber??null},s.scene_number),heading=coalesce(${b.heading??null},s.heading),interior_exterior=coalesce(${b.interiorExterior??null},s.interior_exterior),time_of_day=coalesce(${b.timeOfDay??null},s.time_of_day),location=coalesce(${b.location??null},s.location),characters=coalesce(${b.characters??null},s.characters),plain_text=coalesce(${b.plainText??null},s.plain_text),dramatic_goal=coalesce(${b.dramaticGoal??null},s.dramatic_goal),conflict=coalesce(${b.conflict??null},s.conflict),sort_order=coalesce(${b.sortOrder==null?null:Math.floor(b.sortOrder)},s.sort_order),updated_at=now() from projects p where s.id=${c.req.param('id')} and s.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning s.id,s.scene_number,s.heading,s.interior_exterior,s.time_of_day,s.location,s.characters,s.plain_text,s.dramatic_goal,s.conflict,s.sort_order,s.updated_at`
+  if(!rows.length)return c.json({error:'场次不存在'},404)
+  return c.json({scene:rows[0]})
+})
+app.delete('/api/scenes/:id', async c => {
+  const rows=await sqlFor(c.env)`delete from scenes s using projects p where s.id=${c.req.param('id')} and s.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning s.id`
+  if(!rows.length)return c.json({error:'场次不存在'},404)
+  return c.json({ok:true})
+})
+
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
 export default app
