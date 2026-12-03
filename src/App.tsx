@@ -389,7 +389,7 @@ export default function App() {
     const r=await api.updateScene(id,{contentJson:{html},plainText},expectedUpdatedAt)
     setScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
     setProjectScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
-    if(activeId){try{const summary=await api.structureSummary(activeId);setStructureSummary(summary)}catch{setNotice('场次正文已保存，统计数据暂时无法刷新')}}
+    if(activeId){void api.structureSummary(activeId).then(setStructureSummary).catch(()=>undefined)}
     return String(r.scene.updated_at??'')
   }
   const saveEpisode=async()=>{
