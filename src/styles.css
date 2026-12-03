@@ -305,3 +305,32 @@ button:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shad
  .scene-node-tools{flex-wrap:wrap}
  .scene-format-tools button{height:31px}
 }
+
+
+/* Focused workspace controls and recoverable scene conflicts */
+.heading-actions{align-items:center;gap:8px;flex-wrap:wrap}
+.export-menu{position:relative;z-index:5}
+.export-menu>summary{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 13px;border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--ink-soft);font-size:11px;cursor:pointer;list-style:none;white-space:nowrap;transition:background .18s,border-color .18s}
+.export-menu>summary::-webkit-details-marker{display:none}
+.export-menu>summary:hover,.export-menu[open]>summary{background:#f0eee7;border-color:#cfc7b8}
+.export-menu-popover{position:absolute;right:0;top:calc(100% + 7px);width:190px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface-raised);box-shadow:var(--shadow-float);display:grid;gap:3px}
+.export-menu-popover button{height:36px;padding:0 10px;border:0;border-radius:5px;background:transparent;color:var(--ink-soft);font-size:11px;text-align:left;cursor:pointer}
+.export-menu-popover button:hover{background:var(--surface-muted);color:var(--ink)}
+.scene-conflict-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 15px;border-bottom:1px solid #eadbd5;background:#faf1ed;color:#70463f}
+.scene-conflict-panel>div:first-child{min-width:0}
+.scene-conflict-panel b{font-size:11px;font-weight:650}
+.scene-conflict-panel p{margin:4px 0 0;font-size:10px;line-height:1.7;color:#8c655d}
+.scene-conflict-panel small{display:block;margin-top:5px;color:#9a5147;font-size:10px;overflow-wrap:anywhere}
+.scene-conflict-actions{display:flex;flex:none;gap:7px}
+.scene-conflict-actions button{min-height:32px;padding:0 11px;border:1px solid #ddc5bc;border-radius:5px;background:#fffaf7;color:#80574e;font-size:10px;cursor:pointer}
+.scene-conflict-actions button:last-child{border-color:#8b5b50;background:#80564c;color:#fffaf7}
+.scene-conflict-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:680px){
+ .heading-actions{display:flex;flex-wrap:wrap}
+ .heading-actions>.outline-btn,.heading-actions>.primary-btn,.heading-actions>.export-menu{flex:1 1 calc(50% - 6px);min-width:0}
+ .heading-actions>.export-menu>summary{width:100%;justify-content:center}
+ .export-menu-popover{left:0;right:auto;width:min(220px,calc(100vw - 90px))}
+ .scene-conflict-panel{align-items:stretch;flex-direction:column;gap:10px}
+ .scene-conflict-actions{width:100%}
+ .scene-conflict-actions button{flex:1}
+}
