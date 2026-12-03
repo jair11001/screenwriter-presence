@@ -1,6 +1,7 @@
 name = "screenwriter-presence-api"
 main = "worker/index.ts"
 compatibility_date = "2025-01-15"
+pages_build_output_dir = "./dist"
 
 [vars]
 ALLOWED_ORIGIN = "http://localhost:5173"
