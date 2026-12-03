@@ -62,7 +62,7 @@ export const api = {
   createCharacterRelation:(projectId:string,fromCharacterId:string,toCharacterId:string,relationType:string,description:string)=>request<{relation:Record<string,unknown>}>(`/projects/${projectId}/character-relations`,{method:'POST',body:JSON.stringify({fromCharacterId,toCharacterId,relationType,description})}),
   deleteCharacterRelation:(id:string)=>request<{ok:boolean}>(`/character-relations/${id}`,{method:'DELETE'}),
   plotThreads:(projectId:string)=>request<{threads:Array<Record<string,unknown>>}>(`/projects/${projectId}/plot-threads`),
-  createPlotThread:(projectId:string,title:string,description:string)=>request<{thread:Record<string,unknown>}>(`/projects/${projectId}/plot-threads`,{method:'POST',body:JSON.stringify({title,description})}),
+  createPlotThread:(projectId:string,title:string,description:string,links?:{characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null})=>request<{thread:Record<string,unknown>}>(`/projects/${projectId}/plot-threads`,{method:'POST',body:JSON.stringify({title,description,...links})}),
   updatePlotThread:(id:string,patch:Record<string,unknown>)=>request<{thread:Record<string,unknown>}>(`/plot-threads/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
   deletePlotThread:(id:string)=>request<{ok:boolean}>(`/plot-threads/${id}`,{method:'DELETE'}),
 
