@@ -240,6 +240,39 @@ app.delete('/api/scenes/:id', async c => {
 })
 
 
+app.get('/api/projects/:id/screenplay-scenes', async c => {
+  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'项目不存在'},404)
+  const rows=await sqlFor(c.env)`select s.id,s.project_id,s.episode_id,s.scene_number,s.heading,s.interior_exterior,s.time_of_day,s.location,s.characters,s.content_json,s.plain_text,s.dramatic_goal,s.conflict,s.sort_order,s.updated_at,e.episode_number,e.title as episode_title,e.sort_order as episode_sort_order from scenes s left join episodes e on e.id=s.episode_id where s.project_id=${c.req.param('id')} order by coalesce(e.sort_order,-1),coalesce(e.episode_number,0),s.sort_order,s.created_at,s.id`
+  return c.json({scenes:rows})
+})
+
+app.post('/api/projects/:id/screenplay-scenes', async c => {
+  const b=await c.req.json<{episodeId?:string|null;heading?:string;sceneNumber?:string;location?:string;interiorExterior?:string;timeOfDay?:string}>()
+  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'项目不存在'},404)
+  if(b.episodeId){
+    const episode=await sqlFor(c.env)`select id from episodes where id=${b.episodeId} and project_id=${c.req.param('id')} limit 1`
+    if(!episode.length)return c.json({error:'所选剧集不属于当前项目'},400)
+  }
+  const number=b.sceneNumber?.trim()||'新场'
+  const rows=await sqlFor(c.env)`insert into scenes(project_id,episode_id,scene_number,heading,interior_exterior,time_of_day,location,content_json,plain_text,sort_order) values(${c.req.param('id')},${b.episodeId??null},${number},${b.heading??''},${b.interiorExterior??null},${b.timeOfDay??null},${b.location??''},'{"html":"<p></p>"}'::jsonb,'',(select coalesce(max(sort_order),0)+1 from scenes where project_id=${c.req.param('id')} and episode_id is not distinct from ${b.episodeId??null})) returning id,project_id,episode_id,scene_number,heading,interior_exterior,time_of_day,location,characters,content_json,plain_text,dramatic_goal,conflict,sort_order,updated_at`
+  return c.json({scene:rows[0]},201)
+})
+
+app.post('/api/projects/:id/screenplay-scenes/reorder', async c => {
+  const b=await c.req.json<{episodeId?:string|null;sceneIds:string[]}>()
+  if(!Array.isArray(b.sceneIds)||b.sceneIds.length>1000||new Set(b.sceneIds).size!==b.sceneIds.length||b.sceneIds.some(id=>typeof id!=='string'))return c.json({error:'场次排序数据无效'},400)
+  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'项目不存在'},404)
+  const current=await sqlFor(c.env)`select id from scenes where project_id=${c.req.param('id')} and episode_id is not distinct from ${b.episodeId??null} order by sort_order,created_at,id`
+  if(current.length!==b.sceneIds.length||current.some(row=>!b.sceneIds.includes(String((row as {id:string}).id))))return c.json({error:'场次目录已发生变化，请刷新后再排序'},409)
+  if(b.sceneIds.length){
+    await sqlFor(c.env)`update scenes s set sort_order=ordered.position,updated_at=now() from unnest(${b.sceneIds}::uuid[]) with ordinality as ordered(id,position) where s.id=ordered.id and s.project_id=${c.req.param('id')} and s.episode_id is not distinct from ${b.episodeId??null}`
+  }
+  return c.json({ok:true,sceneIds:b.sceneIds})
+})
+
 app.get('/api/projects/:id/characters', async c => {
   const rows=await sqlFor(c.env)`select ch.id,ch.name,ch.aliases,ch.age_text,ch.identity,ch.occupation,ch.appearance,ch.personality,ch.background,ch.desire,ch.need,ch.flaw,ch.secret,ch.arc,ch.notes,ch.updated_at from characters ch join projects p on p.id=ch.project_id where ch.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by ch.name`
   return c.json({characters:rows})
