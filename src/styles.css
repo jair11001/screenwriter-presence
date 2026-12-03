@@ -373,6 +373,11 @@ a{color:inherit}
 .thread-reference-grid select{width:100%;min-width:0;height:38px;padding:0 11px;border:1px solid var(--line);border-radius:2px;background:var(--white);color:var(--ink);font:inherit;font-size:11px}
 .thread-reference-grid select:focus{border-color:var(--forest);outline:2px solid rgba(29,48,42,.1);outline-offset:1px}
 .thread-card{display:flex;flex-direction:column}
+.thread-link-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.thread-link-summary span{display:inline-flex;align-items:baseline;gap:6px;max-width:100%;padding:5px 7px;border:1px solid #e1e5dc;background:#f1f3ed;color:#667267;font-size:9px;line-height:1.6;overflow-wrap:anywhere}
+.thread-link-summary b{flex:none;color:var(--forest);font-size:8px;font-weight:600}
+.thread-link-summary .empty-link{border-style:dashed;color:#92998e}
+.thread-warning{margin-top:9px;padding:7px 9px;border-left:2px solid var(--gold);background:#f4efe4;color:#806c4c;font-size:9px;line-height:1.7}
 .thread-status-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:17px}
 .thread-status-row label{display:flex;align-items:center;gap:7px;color:#7d897d;font-size:8px}
 .thread-status-row select{width:auto;height:29px;padding:0 7px;font-size:8px}
