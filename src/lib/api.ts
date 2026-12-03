@@ -32,6 +32,7 @@ export const api = {
   restoreRevision:(id:string)=>request<{material:ApiMaterial;restoredFrom:string}>(`/revisions/${id}/restore`,{method:'POST'}),
 
   episodes:(projectId:string)=>request<{episodes:Array<{id:string;episode_number:number;title:string;synopsis:string;outline:string;target_words:number;duration_seconds:number|null;core_conflict:string;ending_hook:string;sort_order:number}>}>(`/projects/${projectId}/episodes`),
+  structureSummary:(projectId:string)=>request<{episodes:Array<{id:string;episode_number:number;title:string;target_words:number;duration_seconds:number|null;scenes_count:number;actual_words:number}>;totals:{target_words:number;actual_words:number;scenes_count:number}}>(`/projects/${projectId}/structure-summary`),
   createEpisodes:(projectId:string,count:number,startNumber?:number)=>request<{created:Array<{id:string;episode_number:number;title:string}>;count:number}>(`/projects/${projectId}/episodes/batch`,{method:'POST',body:JSON.stringify({count,startNumber})}),
   updateEpisode:(id:string,patch:Record<string,unknown>)=>request<{episode:Record<string,unknown>}>(`/episodes/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
   scenes:(episodeId:string)=>request<{scenes:Array<{id:string;scene_number:string;heading:string;location:string;content_json:Record<string,unknown>;plain_text:string;sort_order:number}>}>(`/episodes/${episodeId}/scenes`),
