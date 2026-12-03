@@ -364,7 +364,7 @@ app.post('/api/projects/:id/plot-threads', async c => {
   return c.json({thread:rows[0]},201)
 })
 app.patch('/api/plot-threads/:id', async c => {
-  const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string}>()
+  const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string;characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null}>()
   if(b.status!==undefined&&!['已埋设','待回收','已回收','已废弃'].includes(b.status))return c.json({error:'伏笔状态不正确'},400)
   const title=b.title===undefined?null:b.title.trim().slice(0,200)
   if(b.title!==undefined&&!title)return c.json({error:'伏笔名称不能为空'},400)
