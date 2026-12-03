@@ -255,5 +255,53 @@ app.delete('/api/characters/:id', async c => {
   return c.json({ok:true})
 })
 
+
+app.get('/api/projects/:id/character-relations', async c => {
+  const rows=await sqlFor(c.env)`select r.id,r.from_character_id,r.to_character_id,r.relation_type,r.description,fc.name as from_name,tc.name as to_name from character_relations r join characters fc on fc.id=r.from_character_id join characters tc on tc.id=r.to_character_id join projects p on p.id=r.project_id where r.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by fc.name,tc.name`
+  return c.json({relations:rows})
+})
+app.post('/api/projects/:id/character-relations', async c => {
+  const b=await c.req.json<{fromCharacterId?:string;toCharacterId?:string;relationType?:string;description?:string}>()
+  if(!b.fromCharacterId||!b.toCharacterId||b.fromCharacterId===b.toCharacterId||!b.relationType?.trim())return c.json({error:'请选择不同的人物，并填写关系类型'},400)
+  const owned=await sqlFor(c.env)`select count(*)::int as count from characters ch join projects p on p.id=ch.project_id where ch.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and ch.id in (${b.fromCharacterId},${b.toCharacterId})`
+  if(Number((owned[0] as {count:number}).count)!==2)return c.json({error:'人物不存在或不属于当前项目'},404)
+  const rows=await sqlFor(c.env)`insert into character_relations(project_id,from_character_id,to_character_id,relation_type,description) values(${c.req.param('id')},${b.fromCharacterId},${b.toCharacterId},${b.relationType.trim().slice(0,80)},${(b.description??'').slice(0,1000)}) on conflict(project_id,from_character_id,to_character_id,relation_type) do update set description=excluded.description returning id,from_character_id,to_character_id,relation_type,description`
+  return c.json({relation:rows[0]},201)
+})
+app.delete('/api/character-relations/:id', async c => {
+  const rows=await sqlFor(c.env)`delete from character_relations r using projects p where r.id=${c.req.param('id')} and r.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning r.id`
+  if(!rows.length)return c.json({error:'人物关系不存在'},404)
+  return c.json({ok:true})
+})
+
+app.get('/api/projects/:id/plot-threads', async c => {
+  const rows=await sqlFor(c.env)`select t.id,t.title,t.description,t.planted_scene_id,t.expected_payoff_scene_id,t.actual_payoff_scene_id,t.status,t.notes,t.created_at,t.updated_at from plot_threads t join projects p on p.id=t.project_id where t.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by t.updated_at desc`
+  return c.json({threads:rows})
+})
+app.post('/api/projects/:id/plot-threads', async c => {
+  const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string}>()
+  const title=b.title?.trim()
+  if(!title||title.length>200)return c.json({error:'伏笔名称不能为空，且不能超过 200 个字符'},400)
+  const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'项目不存在'},404)
+  const status=['已埋设','待回收','已回收','已废弃'].includes(b.status??'')?b.status:'待回收'
+  const rows=await sqlFor(c.env)`insert into plot_threads(project_id,title,description,status,notes) values(${c.req.param('id')},${title},${(b.description??'').slice(0,5000)},${status},${(b.notes??'').slice(0,2000)}) returning id,title,description,planted_scene_id,expected_payoff_scene_id,actual_payoff_scene_id,status,notes,created_at,updated_at`
+  return c.json({thread:rows[0]},201)
+})
+app.patch('/api/plot-threads/:id', async c => {
+  const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string}>()
+  if(b.status!==undefined&&!['已埋设','待回收','已回收','已废弃'].includes(b.status))return c.json({error:'伏笔状态不正确'},400)
+  const title=b.title===undefined?null:b.title.trim().slice(0,200)
+  if(b.title!==undefined&&!title)return c.json({error:'伏笔名称不能为空'},400)
+  const rows=await sqlFor(c.env)`update plot_threads t set title=coalesce(${title},t.title),description=coalesce(${b.description===undefined?null:b.description.slice(0,5000)},t.description),status=coalesce(${b.status??null},t.status),notes=coalesce(${b.notes===undefined?null:b.notes.slice(0,2000)},t.notes),updated_at=now() from projects p where t.id=${c.req.param('id')} and t.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning t.id,t.title,t.description,t.status,t.notes,t.updated_at`
+  if(!rows.length)return c.json({error:'伏笔不存在'},404)
+  return c.json({thread:rows[0]})
+})
+app.delete('/api/plot-threads/:id', async c => {
+  const rows=await sqlFor(c.env)`delete from plot_threads t using projects p where t.id=${c.req.param('id')} and t.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning t.id`
+  if(!rows.length)return c.json({error:'伏笔不存在'},404)
+  return c.json({ok:true})
+})
+
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
 export default app
