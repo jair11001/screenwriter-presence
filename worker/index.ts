@@ -15,12 +15,15 @@ app.use('/api/*', (c, next) => cors({ origin: c.env.ALLOWED_ORIGIN ?? '*', allow
 
 const sqlFor = (env: Env) => neon(env.DATABASE_URL)
 const enc = new TextEncoder()
+// Cloudflare Workers WebCrypto rejects PBKDF2 iteration counts above 100,000.
+// Keep registration and login on the same runtime-supported work factor.
+const PASSWORD_HASH_ITERATIONS = 100000
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))
 async function passwordHash(password: string, salt = crypto.getRandomValues(new Uint8Array(16))) {
   const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
   const saltBuffer = salt.buffer.slice(salt.byteOffset, salt.byteOffset + salt.byteLength) as ArrayBuffer
-  const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:saltBuffer, iterations:210000, hash:'SHA-256' }, key, 256)
+  const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:saltBuffer, iterations:PASSWORD_HASH_ITERATIONS, hash:'SHA-256' }, key, 256)
   return { salt:b64(salt), hash:b64(new Uint8Array(bits)) }
 }
 async function sign(payload: Record<string, unknown>, secret: string) {
@@ -74,13 +77,9 @@ app.post('/api/auth/register', async c => {
     if (exists.length) return c.json({error:'该邮箱已注册'},409)
     stage = 'password_hash_random_salt'
     const salt = crypto.getRandomValues(new Uint8Array(16))
-    stage = 'password_hash_import_key'
-    const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
     stage = 'password_hash_derive_bits'
-    const saltBuffer = salt.buffer.slice(salt.byteOffset, salt.byteOffset + salt.byteLength) as ArrayBuffer
-    const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:saltBuffer, iterations:210000, hash:'SHA-256' }, key, 256)
+    const pw = await passwordHash(password, salt)
     stage = 'password_hash_encode'
-    const pw = { salt:b64(salt), hash:b64(new Uint8Array(bits)) }
     stage = 'database_insert'
     const rows = await sql`insert into users(email,password_hash,password_salt) values(${email},${pw.hash},${pw.salt}) returning id,email,created_at`
     const user = rows[0] as {id:string;email:string}
