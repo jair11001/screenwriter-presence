@@ -27,4 +27,14 @@ export const api = {
   createMaterial:(projectId:string,materialType:string,title:string)=>request<{material:ApiMaterial}>(`/projects/${projectId}/materials`,{method:'POST',body:JSON.stringify({materialType,title})}),
   updateMaterial:(id:string,contentJson:Record<string,unknown>,plainText:string,expectedUpdatedAt:string)=>request<{material:ApiMaterial}>(`/materials/${id}`,{method:'PATCH',body:JSON.stringify({contentJson,plainText,expectedUpdatedAt})}),
   revisions:(id:string)=>request<{revisions:Array<{id:string;version_label:string;revision_number:number;plain_text:string;created_at:string}>}>(`/materials/${id}/revisions`),
+
+  episodes:(projectId:string)=>request<{episodes:Array<{id:string;episode_number:number;title:string;synopsis:string;outline:string;target_words:number;duration_seconds:number|null;core_conflict:string;ending_hook:string;sort_order:number}>}>(`/projects/${projectId}/episodes`),
+  createEpisodes:(projectId:string,count:number,startNumber?:number)=>request<{created:Array<{id:string;episode_number:number;title:string}>;count:number}>(`/projects/${projectId}/episodes/batch`,{method:'POST',body:JSON.stringify({count,startNumber})}),
+  updateEpisode:(id:string,patch:Record<string,unknown>)=>request<{episode:Record<string,unknown>}>(`/episodes/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
+  scenes:(episodeId:string)=>request<{scenes:Array<{id:string;scene_number:string;heading:string;location:string;plain_text:string;sort_order:number}>}>(`/episodes/${episodeId}/scenes`),
+  createScene:(episodeId:string,scene:Record<string,unknown>)=>request<{scene:Record<string,unknown>}>(`/episodes/${episodeId}/scenes`,{method:'POST',body:JSON.stringify(scene)}),
+  updateScene:(id:string,scene:Record<string,unknown>)=>request<{scene:Record<string,unknown>}>(`/scenes/${id}`,{method:'PATCH',body:JSON.stringify(scene)}),
+  deleteScene:(id:string)=>request<{ok:boolean}>(`/scenes/${id}`,{method:'DELETE'}),
+  characters:(projectId:string)=>request<{characters:Array<Record<string,unknown>>}>(`/projects/${projectId}/characters`),
+  createCharacter:(projectId:string,name:string)=>request<{character:Record<string,unknown>}>(`/projects/${projectId}/characters`,{method:'POST',body:JSON.stringify({name})}),
 }
