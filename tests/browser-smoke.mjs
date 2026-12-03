@@ -37,7 +37,7 @@ async function verifyPlotThreadWorkflow() {
     id: projectId, title: '浏览器验收项目', project_type: '电视剧',
     status: '开发中', target_words: 10000, updated_at: '2026-12-04T00:00:00.000Z',
   }
-  const character = { id: characterId, name: '林青', identity: '主人公' }
+  let characters = [{ id: characterId, name: '林青', identity: '主人公' }]
   const scenes = [
     { id: plantedSceneId, project_id: projectId, episode_id: null, episode_number: 1, scene_number: '1-01', heading: '日 外 · 老宅门口', location: '老宅门口', characters: ['林青'], content_json: {}, plain_text: '', updated_at: '2026-12-04T00:00:00.000Z' },
     { id: payoffSceneId, project_id: projectId, episode_id: null, episode_number: 2, scene_number: '2-06', heading: '夜 内 · 地下室', location: '地下室', characters: ['林青'], content_json: {}, plain_text: '', updated_at: '2026-12-04T00:00:00.000Z' },
@@ -64,7 +64,13 @@ async function verifyPlotThreadWorkflow() {
     if (path === '/api/projects' && method === 'GET') return json({ projects: [project] })
     if (path === `/api/projects/${projectId}/materials`) return json({ materials: [material] })
     if (path === `/api/projects/${projectId}/plot-threads` && method === 'GET') return json({ threads })
-    if (path === `/api/projects/${projectId}/characters`) return json({ characters: [character] })
+    if (path === `/api/projects/${projectId}/characters` && method === 'GET') return json({ characters })
+    if (path === `/api/projects/${projectId}/characters` && method === 'POST') {
+      const body = request.postDataJSON()
+      const created = { id: '55555555-5555-4555-8555-555555555555', name: body.name }
+      characters = [...characters, created]
+      return json({ character: created }, 201)
+    }
     if (path === `/api/projects/${projectId}/character-relations`) return json({ relations: [] })
     if (path === `/api/projects/${projectId}/screenplay-scenes`) return json({ scenes })
     if (path === `/api/projects/${projectId}/plot-threads` && method === 'POST') {
@@ -103,6 +109,13 @@ async function verifyPlotThreadWorkflow() {
   })
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
+  await page.getByRole('button', { name: '人物资料' }).click()
+  await page.getByRole('heading', { name: '人物资料库' }).waitFor()
+  await page.getByRole('button', { name: '新增人物' }).click()
+  await page.locator('.app-dialog input').fill('测试人物')
+  await page.getByRole('button', { name: '建立人物' }).click()
+  await page.getByRole('heading', { name: '测试人物' }).waitFor()
+
   await page.getByRole('button', { name: '伏笔追踪' }).click()
   await page.getByRole('heading', { name: '伏笔与情节线索' }).waitFor()
 
