@@ -152,7 +152,7 @@ export default function App() {
   },[editor,materialId,activeMaterial?.id])
 
   useEffect(()=>{
-    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave) return
+    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave || materialRevisionRef.current===0) return
     const timer=window.setTimeout(()=>{
       const html=editor.getHTML()
       const plain=editor.getText()
