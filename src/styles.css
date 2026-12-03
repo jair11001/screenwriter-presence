@@ -300,7 +300,7 @@ a{color:inherit}
 .episode-writing-fields,.character-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
 .episode-writing-fields label,.character-fields label{display:grid;gap:7px;color:#738073;font-size:9px}
 .episode-writing-fields .wide{grid-column:1/-1}
-.episode-writing-fields input,.episode-writing-fields textarea,.character-fields input,.character-fields textarea,.relation-form input,.relation-form select,.thread-create input,.thread-status-row select{width:100%;min-width:0;border:1px solid #dce0d7;background:#fffefa;color:var(--ink);font-size:10px}
+.episode-writing-fields input,.episode-writing-fields textarea,.character-fields input,.character-fields textarea,.relation-form input,.relation-form select,.thread-create input,.thread-create select,.thread-status-row select{width:100%;min-width:0;border:1px solid #dce0d7;background:#fffefa;color:var(--ink);font-size:10px}
 .episode-writing-fields input,.character-fields input,.relation-form input,.relation-form select,.thread-create input,.thread-create select{height:37px;padding:0 10px}
 .episode-writing-fields textarea,.character-fields textarea{min-height:85px;padding:9px 10px;resize:vertical;line-height:1.8}
 .episode-writing-fields .outline-btn{justify-self:start}
