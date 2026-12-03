@@ -1,63 +1,60 @@
 # 编剧在场创作平台 · 晋师在场出品
 
-面向中国大陆编剧的专业剧本创作与项目管理平台。以国内影视项目流程和中文剧本工作习惯为默认标准，同时为国际通用格式预留兼容能力。
+面向中国大陆影视编剧的专业剧本创作与项目管理平台。以国内项目流程、中文剧本规范和实际创作习惯为默认标准。
 
-## 当前开发基线
+## 技术架构
 
-- React + TypeScript + Vite：应用界面
-- Tiptap / ProseMirror：结构化剧本编辑器
-- Cloudflare Workers + Hono：API 服务
-- PostgreSQL：账户、项目、剧本和版本数据
-- IndexedDB：本地草稿与离线恢复
-- Cloudflare R2：后续用于附件和交付文件
+- React + TypeScript + Vite
+- Tiptap / ProseMirror 结构化剧本编辑器
+- Cloudflare Pages 前端
+- Cloudflare Workers + Hono API
+- PostgreSQL（Neon）持久化数据
+- IndexedDB 本地草稿与离线恢复
 
-## 本地启动
+## 本地开发
 
 ```bash
 npm install
 npm run dev
 ```
 
-前端默认运行在 Vite 本地开发服务器。API 单独运行：
+本地 API：
 
 ```bash
 npm run dev:api
 ```
 
-## 数据库
+## 数据库初始化
 
-创建全新 PostgreSQL 数据库时，执行 `db/schema.sql`。已有数据库升级时，按编号顺序执行 `db/migrations/` 中尚未应用的迁移；本轮新增 `0002_canonical_screenplay_scenes.sql`，用于建立场次查询索引并规范已有场次排序。迁移不会删除正文或场次 ID。将数据库连接串配置为 Worker secret：
+新数据库执行 `db/schema.sql`，已有数据库按顺序执行 `db/migrations/` 中尚未应用的迁移。不要重复执行非幂等迁移。当前至少需要包含核心 schema 和 `0002_canonical_screenplay_scenes.sql`。
 
-```bash
-npx wrangler secret put DATABASE_URL
-npx wrangler secret put JWT_SECRET
-```
+## 生产部署
 
-本地 Worker 可在 `.dev.vars` 中配置同名变量（不要提交该文件）。
+GitHub Actions 工作流：`.github/workflows/deploy.yml`
 
-## 一键持续部署（Cloudflare）
+仓库 Secrets（Settings → Secrets and variables → Actions）：
 
-仓库已提供 `.github/workflows/deploy.yml`。首次配置完成后，推送到 `main` 会自动运行检查、部署 Worker API 并发布 Pages 前端。工作流会自动发现 Workers 子域并创建 Pages 项目，无需手工填写 API 域名。
+- `CLOUDFLARE_API_TOKEN`
+- `CLOUDFLARE_ACCOUNT_ID`
+- `DATABASE_URL`
+- `JWT_SECRET`
 
-首次部署前只需在 GitHub 仓库 Settings → Secrets and variables → Actions → Repository secrets 配置：
+首次部署已通过 GitHub Actions 完成。此后推送到 `main` 会自动执行类型检查、构建、部署 Worker API 和发布 Pages；也可在 Actions 中手动运行 Deploy production。
 
-- `CLOUDFLARE_API_TOKEN`：Cloudflare API Token。
-- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare Account ID。
-- `DATABASE_URL`：已执行数据库结构和迁移的 PostgreSQL 连接串。
-- `JWT_SECRET`：至少 32 字节随机密钥。
+生产前端：<https://screenwriter-presence.pages.dev>
 
-Cloudflare API Token 需要目标账户范围内的 Pages: Edit、Workers Scripts: Edit、Workers Scripts: Read 权限；Workers 子域必须已启用。部署工作流将创建名为 `screenwriter-presence` 的 Pages 项目，生产地址为 `https://screenwriter-presence.pages.dev`，API Worker 名称为 `screenwriter-presence-api`。
+API 健康检查：<https://screenwriter-presence-api.shanshifilm.workers.dev/api/health>
 
-首次部署可在 GitHub Actions → Deploy production → Run workflow 手动启动；首次成功并确认生产环境正常后，再开启 `main` 分支自动部署触发，避免在云端密钥尚未配置时产生无效部署。发布前必须通过 `npm run check`。任何密钥都不得提交到 Git 仓库。
+任何密钥不得提交到仓库或发送到聊天中。
+
 ## 产品原则
 
-- 默认采用中文影视行业术语和国内创作流程。
-- 项目类型覆盖电影、电视剧、网络剧、网络微短剧、纪录片及自定义类型。
-- 从创意、梗概、人物、故事大纲、分集/分场大纲逐步进入文学剧本。
-- 字数目标、结构比例和完成进度用于辅助判断，不替代编剧的艺术决策。
-- 自动保存必须明确区分本地保存与云端同步状态。
-- AI 建议不得未经编剧确认直接改写正文。
+- 电影、电视剧、网络剧、网络微短剧、纪录片采用各自适配的创作结构。
+- 中文行业术语和本土创作流程优先，国际格式作为兼容能力。
+- AI 建议必须由编剧逐条确认，不得擅自改写正文。
+- 自动保存需明确区分本地保存、云端同步和冲突状态。
+- 不以静态页面可访问代替功能验收。
 
-## 当前状态
+## 当前交付状态
 
-这是第一阶段工程基线，包含可运行的工作台与结构化编辑体验、API 骨架和数据库结构。生产使用前仍需完成真实数据库配置、部署验证、完整安全审计、跨设备冲突测试及 DOCX/PDF 排版验收。请勿将尚未配置的服务视为已上线。
+首轮 Cloudflare Pages 与 Workers 部署已成功，CI 检查通过。仍需完成线上注册/登录、数据库读写、账户数据隔离、剧本保存与恢复、导出排版等端到端验收。安全审计、备份恢复、限流、邮箱验证和密码重置等上线准备仍需完善。当前属于可访问的测试部署，不应视为已完成正式商用上线。
