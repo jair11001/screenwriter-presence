@@ -3,11 +3,12 @@ import { Node, mergeAttributes } from '@tiptap/core'
 function screenplayBlock(name:string,tag:string,className:string,label:string){
   return Node.create({
     name,
+    priority:1000,
     group:'block',
     content:'inline*',
     defining:true,
     addAttributes(){return {kind:{default:name}}},
-    parseHTML(){return [{tag:`${tag}[data-screenplay="${name}"]`}]},
+    parseHTML(){return [{tag:`${tag}[data-screenplay="${name}"]`,priority:1000}]},
     renderHTML({HTMLAttributes}){return [tag,mergeAttributes(HTMLAttributes,{'data-screenplay':name,'data-label':label,'class':className}),0]},
   })
 }
