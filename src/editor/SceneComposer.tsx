@@ -91,10 +91,9 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
       if(latestRevision.current===0)return
       const html=editor.getHTML()
       const plain=editor.getText()
-      const expected=updatedAt.current
       const flush=saveQueue.current.catch(()=>undefined).then(async()=>{
-        updatedAt.current=await saveRef.current(scene.id,html,plain,expected)
-      })
+        updatedAt.current=await saveRef.current(scene.id,html,plain,updatedAt.current)
+      }).catch(()=>undefined)
       saveQueue.current=flush
     }
   },[editor,scene.id])
