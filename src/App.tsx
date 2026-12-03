@@ -95,9 +95,12 @@ export default function App() {
     let live=true
     setSuppressSave(true)
     const html=(activeMaterial.content_json?.html as string|undefined) ?? ''
-    readDraft<{html:string}>(materialId).then(draft=>{
+    readDraftRecord<{html:string}>(materialId).then(record=>{
       if(!live)return
-      editor.commands.setContent(draft?.html ?? html ?? emptyDoc)
+      const cloudTime=new Date(activeMaterial.updated_at).getTime()
+      const localTime=record ? new Date(record.savedAt).getTime() : 0
+      const localIsNewer=!!record && localTime>cloudTime
+      editor.commands.setContent(localIsNewer ? record.value.html : (html || emptyDoc))
       setMaterialUpdatedAt(activeMaterial.updated_at)
       setEditorRevision(n=>n+1)
       window.setTimeout(()=>{if(live)setSuppressSave(false)},0)
