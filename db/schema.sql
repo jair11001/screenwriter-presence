@@ -119,6 +119,7 @@ create table if not exists plot_threads (
   project_id uuid not null references projects(id) on delete cascade,
   title varchar(200) not null,
   description text not null default '',
+  character_id uuid references characters(id) on delete set null,
   planted_scene_id uuid references scenes(id) on delete set null,
   expected_payoff_scene_id uuid references scenes(id) on delete set null,
   actual_payoff_scene_id uuid references scenes(id) on delete set null,
