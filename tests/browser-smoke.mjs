@@ -161,7 +161,7 @@ async function verifyPlotThreadWorkflow() {
   await page.screenshot({ path: 'artifacts/plot-thread-workflow-desktop.png', fullPage: true })
   await persistedCard.getByRole('button', { name: '删除伏笔' }).click()
   await page.getByRole('heading', { name: '删除伏笔记录' }).waitFor()
-  await page.getByRole('button', { name: '删除伏笔', exact: true }).click()
+  await page.locator('.app-dialog').getByRole('button', { name: '删除伏笔', exact: true }).click()
   await page.locator('.thread-card').waitFor({ state: 'detached' })
   if (threads.length !== 0) throw new Error('删除伏笔后列表没有同步更新')
   await page.close()
