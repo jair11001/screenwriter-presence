@@ -43,7 +43,7 @@ async function verifyPlotThreadWorkflow() {
     { id: payoffSceneId, project_id: projectId, episode_id: null, episode_number: 2, scene_number: '2-06', heading: '夜 内 · 地下室', location: '地下室', characters: ['林青'], content_json: {}, plain_text: '', updated_at: '2026-12-04T00:00:00.000Z' },
   ]
   const material = {
-    id: 'material-1', material_type: '文学剧本', title: '文学剧本',
+    id: 'material-1', material_type: '选题策划', title: '选题策划',
     content_json: { html: '<p></p>' }, plain_text: '', target_min_words: null,
     target_max_words: 10000, status: '创作中', updated_at: '2026-12-04T00:00:00.000Z',
   }
@@ -110,7 +110,12 @@ async function verifyPlotThreadWorkflow() {
   })
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
-  await page.getByRole('button', { name: '人物资料' }).click()
+  await page.locator('.project-card').click()
+  await page.locator('.workflow-step').filter({ hasText: '全剧人物小传' }).waitFor()
+  if (await page.locator('.workflow-step').filter({ hasText: '集数规划' }).count()) {
+    throw new Error('电视剧项目错误显示了微短剧专属创作阶段')
+  }
+  await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
   await page.getByRole('heading', { name: '人物资料库' }).waitFor()
   await page.getByRole('button', { name: '新增人物' }).click()
   await page.locator('.app-dialog input').fill('测试人物')
