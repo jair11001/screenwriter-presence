@@ -44,8 +44,7 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
     description:`项目：${projectName}`,
     sections:[{
       properties:{page:{size:{width:11906,height:16838},margin:{top:1440,right:1440,bottom:1440,left:1700}}},
-      headers:{default:{children:[new Paragraph({children:[new TextRun({text:projectName+'  /  '+title,font:'宋体',size:18,color:'888888'})],alignment:AlignmentType.RIGHT})]}},
-      footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({children:['第 ',PageNumber.CURRENT,' 页'],font:'宋体',size:18})],alignment:AlignmentType.CENTER})]})},
+      footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:'第 ',font:'宋体',size:18}),new TextRun({children:[PageNumber.CURRENT],font:'宋体',size:18}),new TextRun({text:' 页',font:'宋体',size:18})],alignment:AlignmentType.CENTER})]})},
       children:[new Paragraph({children:[new TextRun({text:projectName,font:'宋体',size:24,color:'777777'})],alignment:AlignmentType.CENTER,spacing:{after:1200}}),new Paragraph({children:[new TextRun({text:title,font:'宋体',bold:true,size:36})],alignment:AlignmentType.CENTER,spacing:{after:900}}),...paragraphs]
     }]
   })
