@@ -65,7 +65,7 @@ app.post('/api/auth/register', async c => {
     const body = await c.req.json<{email?:string;password?:string}>()
     const email = body.email?.trim().toLowerCase() ?? ''
     const password = body.password ?? ''
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 10 || password.length > 200)
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || password.length > 200)
       return c.json({error:'请输入有效邮箱，密码长度须为 10–200 位'},400)
     stage = 'database_lookup'
     const sql = sqlFor(c.env)
