@@ -107,5 +107,47 @@ app.delete('/api/projects/:id', async c => {
   if (!rows.length) return c.json({error:'项目不存在'},404)
   return c.json({ok:true})
 })
+
+app.get('/api/projects/:id/materials', async c => {
+  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
+  return c.json({materials:rows})
+})
+app.post('/api/projects/:id/materials', async c => {
+  const b = await c.req.json<{materialType?:string;title?:string}>()
+  const title = b.title?.trim()
+  const type = b.materialType?.trim()
+  if (!title || title.length > 200 || !type || type.length > 48) return c.json({error:'材料名称或类型不正确'},400)
+  const owned = await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if (!owned.length) return c.json({error:'项目不存在'},404)
+  const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title) values(${c.req.param('id')},${type},${title}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,updated_at`
+  return c.json({material:rows[0]},201)
+})
+app.patch('/api/materials/:id', async c => {
+  const b = await c.req.json<{contentJson?:Record<string,unknown>;plainText?:string;expectedUpdatedAt?:string}>()
+  if (typeof b.plainText !== 'string' || b.plainText.length > 2000000 || !b.contentJson || typeof b.contentJson !== 'object') return c.json({error:'材料内容格式不正确'},400)
+  const rows = await sqlFor(c.env)`update creative_materials m set content_json=${JSON.stringify(b.contentJson)}::jsonb,plain_text=${b.plainText},updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at`
+  if (!rows.length) {
+    const owned = await sqlFor(c.env)`select m.id from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+    return owned.length ? c.json({error:'该材料已在其他位置更新，请先刷新并处理冲突'},409) : c.json({error:'材料不存在'},404)
+  }
+  return c.json({material:rows[0]})
+})
+app.get('/api/materials/:id/revisions', async c => {
+  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by r.revision_number desc limit 100`
+  return c.json({revisions:rows})
+})
+app.post('/api/materials/:id/revisions', async c => {
+  const b = await c.req.json<{label?:string;changeNote?:string}>()
+  const label = b.label?.trim() || '手动版本'
+  if (label.length > 80) return c.json({error:'版本名称不能超过 80 个字符'},400)
+  const owned = await sqlFor(c.env)`select m.id,m.project_id,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+  if (!owned.length) return c.json({error:'材料不存在'},404)
+  const material = owned[0] as {id:string;project_id:string;content_json:Record<string,unknown>;plain_text:string}
+  const next = await sqlFor(c.env)`select coalesce(max(revision_number),0)+1 as next from document_revisions where material_id=${material.id}`
+  const number = Number((next[0] as {next:number}).next)
+  const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${material.project_id},${material.id},${label},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')}) returning id,version_label,revision_number,plain_text,change_note,created_at`
+  return c.json({revision:rows[0]},201)
+})
+
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
 export default app
