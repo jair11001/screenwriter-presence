@@ -2,6 +2,13 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
 const TOKEN_KEY = 'screenwriter-presence-token'
 
 export type ApiProject = { id:string; title:string; project_type:string; status:string; target_words:number; updated_at:string }
+export type ApiScene = {
+  id:string;project_id:string;episode_id:string|null;scene_number:string;heading:string;
+  interior_exterior:string|null;time_of_day:string|null;location:string;characters:string[];
+  content_json:Record<string,unknown>;plain_text:string;dramatic_goal:string;conflict:string;
+  sort_order:number;updated_at:string;episode_number?:number|null;episode_title?:string|null;
+  episode_sort_order?:number|null
+}
 export type ApiMaterial = { id:string; material_type:string; title:string; content_json:Record<string,unknown>; plain_text:string; target_min_words:number|null; target_max_words:number|null; status:string; updated_at:string }
 
 export function getToken(){ return localStorage.getItem(TOKEN_KEY) }
@@ -39,6 +46,9 @@ export const api = {
   createScene:(episodeId:string,scene:Record<string,unknown>)=>request<{scene:Record<string,unknown>}>(`/episodes/${episodeId}/scenes`,{method:'POST',body:JSON.stringify(scene)}),
   updateScene:(id:string,scene:Record<string,unknown>,expectedUpdatedAt?:string)=>request<{scene:Record<string,unknown>}>(`/scenes/${id}`,{method:'PATCH',body:JSON.stringify({...scene,expectedUpdatedAt})}),
   deleteScene:(id:string)=>request<{ok:boolean}>(`/scenes/${id}`,{method:'DELETE'}),
+  screenplayScenes:(projectId:string)=>request<{scenes:ApiScene[]}>(`/projects/${projectId}/screenplay-scenes`),
+  createProjectScene:(projectId:string,scene:{episodeId?:string|null;heading:string;sceneNumber?:string;location?:string;interiorExterior?:string;timeOfDay?:string})=>request<{scene:ApiScene}>(`/projects/${projectId}/screenplay-scenes`,{method:'POST',body:JSON.stringify(scene)}),
+  reorderScreenplayScenes:(projectId:string,episodeId:string|null,sceneIds:string[])=>request<{ok:boolean;sceneIds:string[]}>(`/projects/${projectId}/screenplay-scenes/reorder`,{method:'POST',body:JSON.stringify({episodeId,sceneIds})}),
   characters:(projectId:string)=>request<{characters:Array<Record<string,unknown>>}>(`/projects/${projectId}/characters`),
   createCharacter:(projectId:string,name:string)=>request<{character:Record<string,unknown>}>(`/projects/${projectId}/characters`,{method:'POST',body:JSON.stringify({name})}),
   updateCharacter:(id:string,patch:Record<string,unknown>)=>request<{character:Record<string,unknown>}>(`/characters/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
