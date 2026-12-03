@@ -48,7 +48,15 @@ app.use('/api/*', async (c,next) => {
   c.set('userId',payload.sub); c.set('email',payload.email)
   await next()
 })
-app.get('/api/health', c => c.json({ok:true,service:'screenwriter-presence-api',time:new Date().toISOString()}))
+app.get('/api/health', async c => {
+  try {
+    await sqlFor(c.env)`select 1 as database_ready`
+    return c.json({ok:true,service:'screenwriter-presence-api',database:'connected',time:new Date().toISOString()})
+  } catch (error) {
+    console.error('Database health check failed', error)
+    return c.json({ok:false,service:'screenwriter-presence-api',database:'unavailable',error:'数据库连接失败',time:new Date().toISOString()},503)
+  }
+})
 app.post('/api/auth/register', async c => {
   const body = await c.req.json<{email?:string;password?:string}>()
   const email = body.email?.trim().toLowerCase() ?? ''
