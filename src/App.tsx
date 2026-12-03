@@ -496,15 +496,22 @@ export default function App() {
     }catch(e){setNotice(e instanceof Error?e.message:'人物创建失败')}
   }
   const saveVersion=async()=>{
-    if(!materialId)return
+    if(!materialId||!editor||!activeMaterial)return
     try{
       const r=await api.revisions(materialId)
       const label=window.prompt('为当前版本命名',`修改稿 ${r.revisions.length+1}`)
-      if(!label)return
-      const response=await fetch(`${import.meta.env.VITE_API_BASE_URL??''}/api/materials/${materialId}/revisions`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${getToken()}`},body:JSON.stringify({label,changeNote:'编剧手动保存版本'})})
-      const data=await response.json()
-      if(!response.ok)throw new Error(data.error??'版本保存失败')
-      setNotice(`已保存版本：${data.revision.version_label}`)
+      if(!label?.trim())return
+      await (materialSaveQueuesRef.current.get(materialId)??Promise.resolve()).catch(()=>undefined)
+      const html=editor.getHTML()
+      const plain=editor.getText()
+      const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(materialId)??activeMaterial.updated_at
+      const saved=await api.updateMaterial(materialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
+      materialUpdatedAtByIdRef.current.set(materialId,saved.material.updated_at)
+      materialTargetsRef.current.set(materialId,{min:targetMinWords,max:wordTarget})
+      materialSavedRevisionsRef.current.set(materialId,materialRevisionsRef.current.get(materialId)??0)
+      setMaterialUpdatedAt(saved.material.updated_at)
+      const created=await api.createRevision(materialId,label.trim(),'编剧手动保存版本')
+      setNotice(`已保存版本：${created.revision.version_label}`)
     }catch(e){setNotice(e instanceof Error?e.message:'版本保存失败')}
   }
   const exportCanonicalScreenplay=async(format:'docx'|'pdf'|'txt')=>{
