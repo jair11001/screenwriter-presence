@@ -71,8 +71,14 @@ app.post('/api/auth/register', async c => {
     const sql = sqlFor(c.env)
     const exists = await sql`select id from users where email = ${email} limit 1`
     if (exists.length) return c.json({error:'该邮箱已注册'},409)
-    stage = 'password_hash'
-    const pw = await passwordHash(password)
+    stage = 'password_hash_random_salt'
+    const salt = crypto.getRandomValues(new Uint8Array(16))
+    stage = 'password_hash_import_key'
+    const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
+    stage = 'password_hash_derive_bits'
+    const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt, iterations:210000, hash:'SHA-256' }, key, 256)
+    stage = 'password_hash_encode'
+    const pw = { salt:b64(salt), hash:b64(new Uint8Array(bits)) }
     stage = 'database_insert'
     const rows = await sql`insert into users(email,password_hash,password_salt) values(${email},${pw.hash},${pw.salt}) returning id,email,created_at`
     const user = rows[0] as {id:string;email:string}
