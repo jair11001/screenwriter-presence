@@ -168,12 +168,12 @@ export default function App() {
   },[user,activeId,view])
 
   useEffect(()=>{
-  useEffect(()=>{
     const ep=episodes.find(x=>x.id===selectedEpisodeId)
     if(!ep){setEpisodeDraft({});return}
     setEpisodeDraft({title:String(ep.title??''),synopsis:String(ep.synopsis??''),outline:String(ep.outline??''),targetWords:String(ep.target_words??0),durationMinutes:ep.duration_seconds==null?'':String(Math.round(Number(ep.duration_seconds)/60)),coreConflict:String(ep.core_conflict??''),endingHook:String(ep.ending_hook??'')})
   },[selectedEpisodeId,episodes])
 
+  useEffect(()=>{
     if(!user || !selectedEpisodeId || view!=='episodes')return
     let cancelled=false
     setScenes([])
