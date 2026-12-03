@@ -36,6 +36,7 @@ export default function SceneComposer({scene,onSave}:Props){
     suppress.current=true
     updatedAt.current=scene.updated_at??''
     editor.commands.setContent(initialContent(scene))
+    setWordCount((scene.plain_text??'').replace(/\s/g,'').length)
     setStatus('saved');setReady(true)
     const frame=requestAnimationFrame(()=>{suppress.current=false})
     return()=>cancelAnimationFrame(frame)
@@ -85,7 +86,7 @@ export default function SceneComposer({scene,onSave}:Props){
       </div>
       <div className="scene-toolbar-meta">
         <span className="scene-word-count">{wordCount.toLocaleString('zh-CN')} 字</span>
-        <span className="scene-save-dot ${status}"/>
+        <span className={`scene-save-dot ${status}`}/>
         <span role="status" aria-live="polite" className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'保存中':status==='conflict'?'版本冲突：未覆盖云端内容':status==='error'?'保存失败':'已同步'}</span>
       </div>
     </div>
