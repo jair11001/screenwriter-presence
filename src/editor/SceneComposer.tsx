@@ -4,6 +4,7 @@ import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
 import { Bold, Italic, Undo2, Redo2, Type, Clapperboard, MessageSquareText, Brackets, ArrowRight } from 'lucide-react'
 import { ScreenplayNodes } from './ScreenplayNodes'
+import { readDraftRecord, saveDraft } from '../lib/local'
 
 type Scene = {id:string;heading?:string;plain_text?:string;content_json?:Record<string,unknown>;updated_at?:string}
 type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string,expectedUpdatedAt:string)=>Promise<string>;onReload:(id:string)=>Promise<Scene|null>}
@@ -31,11 +32,12 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
     extensions:[StarterKit,Placeholder.configure({placeholder:'在这里写本场动作、人物与对白……'}),...ScreenplayNodes],
     content:initialContent(scene),
     editorProps:{attributes:{class:'scene-prose',spellcheck:'false'}},
-    onUpdate:({editor})=>{if(!suppress.current){latestRevision.current+=1;setStatus('saving');setSaveError('');setWordCount(editor.getText().replace(/\s/g,'').length);setRevision(latestRevision.current)}}, 
+    onUpdate:({editor})=>{if(!suppress.current){latestRevision.current+=1;setStatus('saving');setSaveError('');setWordCount(editor.getText().replace(/\s/g,'').length);setRevision(latestRevision.current);void saveDraft(scene.id,{html:editor.getHTML()}).catch(()=>setSaveError('本地草稿写入失败'))}}, 
   },[scene.id])
   useEffect(()=>{saveRef.current=onSave},[onSave])
   useEffect(()=>{
     if(!editor)return
+    let live=true
     suppress.current=true
     updatedAt.current=scene.updated_at??''
     editor.commands.setContent(initialContent(scene))
@@ -43,9 +45,28 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
     setRevision(0)
     setWordCount((scene.plain_text??'').replace(/\s/g,'').length)
     setSaveError('')
-    setStatus('saved');setReady(true)
-    const frame=requestAnimationFrame(()=>{suppress.current=false})
-    return()=>cancelAnimationFrame(frame)
+    setStatus('saved')
+    setReady(false)
+    readDraftRecord<{html:string}>(scene.id).then(record=>{
+      if(!live)return
+      const cloudTime=new Date(scene.updated_at??0).getTime()
+      const localTime=record?new Date(record.savedAt).getTime():0
+      if(record&&localTime>cloudTime&&typeof record.value.html==='string'){
+        editor.commands.setContent(record.value.html)
+        latestRevision.current=1
+        setRevision(1)
+        setWordCount(editor.getText().replace(/\s/g,'').length)
+        setStatus('saving')
+        setSaveError('发现比云端更新的本地草稿，正在尝试安全同步')
+      }
+      setReady(true)
+      requestAnimationFrame(()=>{if(live)suppress.current=false})
+    }).catch(()=>{
+      if(!live)return
+      setReady(true)
+      requestAnimationFrame(()=>{if(live)suppress.current=false})
+    })
+    return()=>{live=false}
   },[editor,scene.id])
   useEffect(()=>{
     if(!editor||!ready||suppress.current||revision===0)return
@@ -66,6 +87,19 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
     },850)
     return()=>window.clearTimeout(timer)
   },[editor,revision,ready,scene.id])
+  useEffect(()=>{
+    if(!editor)return
+    return()=>{
+      if(latestRevision.current===0)return
+      const html=editor.getHTML()
+      const plain=editor.getText()
+      const expected=updatedAt.current
+      const flush=saveQueue.current.catch(()=>undefined).then(async()=>{
+        updatedAt.current=await saveRef.current(scene.id,html,plain,expected)
+      })
+      saveQueue.current=flush
+    }
+  },[editor,scene.id])
   if(!editor)return <div className="scene-composer-loading">正在载入场次编辑器…</div>
   const copyLocalDraft=async()=>{
     try{await navigator.clipboard.writeText(editor.getText());setSaveError('本地稿已复制，可先粘贴到安全位置保存。')}
