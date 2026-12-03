@@ -87,7 +87,7 @@ export default function App() {
       materialRevisionsRef.current.set(id,revision)
       setSaved('saving')
       setEditorRevision(n=>n+1)
-      void saveDraft(id,{html:editor.getHTML()}).catch(()=>setSaved('offline'))
+      void saveDraft(id,{html:editor.getHTML()}).catch(()=>{if(currentMaterialIdRef.current===id)setSaved('offline')})
     },
   })
 
