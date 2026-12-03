@@ -18,11 +18,11 @@ await sql.query(`
 `);
 
 const files = (await readdir(migrationsDirectory))
-  .filter((file) => /^\\d+_[a-z0-9_-]+\\.sql$/i.test(file))
+  .filter((file) => file.endsWith('.sql'))
   .sort();
 
 for (const file of files) {
-  const version = file.replace(/\\.sql$/i, '');
+  const version = file.slice(0, -4);
   const applied = await sql.query(
     'select version from schema_migrations where version = $1 limit 1',
     [version],
