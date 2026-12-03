@@ -36,7 +36,9 @@ export default function App() {
   const [loadingMaterials,setLoadingMaterials] = useState(false)
   const [notice,setNotice] = useState('')
   const [materialUpdatedAt,setMaterialUpdatedAt] = useState('')
-  const [suppressSave,setSuppressSave] = useState(true)\n  const [characters,setCharacters] = useState<Array<Record<string,unknown>>>([])\n  const [charactersLoading,setCharactersLoading] = useState(false)
+  const [suppressSave,setSuppressSave] = useState(true)
+  const [characters,setCharacters] = useState<Array<Record<string,unknown>>>([])
+  const [charactersLoading,setCharactersLoading] = useState(false)
   const active = projects.find(p=>p.id===activeId)
   const activeMaterial = materials.find(m=>m.id===materialId)
 
