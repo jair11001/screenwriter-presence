@@ -7,7 +7,7 @@ import { ScreenplayNodes } from './ScreenplayNodes'
 import { readDraftRecord, saveDraft } from '../lib/local'
 
 type Scene = {id:string;heading?:string;plain_text?:string;content_json?:Record<string,unknown>;updated_at?:string}
-type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string,expectedUpdatedAt:string)=>Promise<string>;onReload:(id:string)=>Promise<Scene|null>}
+type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string,expectedUpdatedAt:string)=>Promise<string>;onReload:(id:string)=>Promise<Scene|null>;onConfirm:(title:string,message:string,confirmLabel?:string)=>Promise<boolean>}
 
 function initialContent(scene:Scene){
   const html=scene.content_json?.html
@@ -16,7 +16,7 @@ function initialContent(scene:Scene){
   return text?'<p>'+text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'</p><p>')+'</p>':'<p></p>'
 }
 
-export default function SceneComposer({scene,onSave,onReload}:Props){
+export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
   const [revision,setRevision]=useState(0)
   const [status,setStatus]=useState<'saved'|'saving'|'error'|'conflict'>('saved')
   const [ready,setReady]=useState(false)
@@ -103,7 +103,7 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
     catch{setSaveError('浏览器未允许剪贴板访问，请选中正文并手动复制。')}
   }
   const reloadCloudVersion=async()=>{
-    if(!window.confirm('载入云端版本会替换当前编辑器中的本地内容。建议先复制本地稿。确定继续吗？'))return
+    if(!(await onConfirm('载入云端版本','载入云端版本会替换当前编辑器中的本地内容。建议先复制本地稿。确定继续吗？','载入云端版本')))return
     setReloadBusy(true)
     try{
       await saveQueue.current.catch(()=>undefined)
