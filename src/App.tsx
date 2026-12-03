@@ -271,7 +271,7 @@ export default function App() {
   },[selectedCharacterId,characters])
 
   useEffect(()=>{
-    const online=()=>setNotice('网络已恢复，可继续同步本地草稿。')
+    const online=()=>{setNotice('网络已恢复，正在重试尚未同步的本地草稿。');setEditorRevision(n=>n+1)}
     const offline=()=>{setSaved('offline');setNotice('当前处于离线状态，内容会先保存在本机。')}
     window.addEventListener('online',online);window.addEventListener('offline',offline)
     return()=>{window.removeEventListener('online',online);window.removeEventListener('offline',offline)}
