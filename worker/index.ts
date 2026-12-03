@@ -164,6 +164,23 @@ app.post('/api/materials/:id/revisions', async c => {
   return c.json({revision:rows[0]},201)
 })
 
+app.get('/api/revisions/:id', async c => {
+  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
+  if(!rows.length)return c.json({error:'版本不存在'},404)
+  return c.json({revision:rows[0]})
+})
+app.post('/api/revisions/:id/restore', async c => {
+  const owned=await sqlFor(c.env)`select r.id,r.material_id,r.project_id,r.version_label,r.content_json,r.plain_text from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+  if(!owned.length)return c.json({error:'版本不存在或材料已删除'},404)
+  const revision=owned[0] as {id:string;material_id:string;project_id:string;version_label:string;content_json:Record<string,unknown>;plain_text:string}
+  const updated=await sqlFor(c.env)`update creative_materials set content_json=${JSON.stringify(revision.content_json)}::jsonb,plain_text=${revision.plain_text},updated_at=now() where id=${revision.material_id} returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,updated_at`
+  const next=await sqlFor(c.env)`select coalesce(max(revision_number),0)+1 as next from document_revisions where material_id=${revision.material_id}`
+  const number=Number((next[0] as {next:number}).next)
+  await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${revision.project_id},${revision.material_id},${'恢复版本 '+revision.version_label},${number},${JSON.stringify(revision.content_json)}::jsonb,${revision.plain_text},${'由历史版本恢复：'+revision.version_label},${c.get('userId')})`
+  return c.json({material:updated[0],restoredFrom:revision.version_label})
+})
+
+
 
 app.get('/api/projects/:id/episodes', async c => {
   const rows = await sqlFor(c.env)`select e.id,e.episode_number,e.title,e.synopsis,e.outline,e.target_words,e.duration_seconds,e.core_conflict,e.ending_hook,e.sort_order,e.updated_at from episodes e join projects p on p.id=e.project_id where e.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by e.sort_order,e.episode_number`
