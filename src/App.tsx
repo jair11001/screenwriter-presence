@@ -49,7 +49,6 @@ export default function App() {
   const [selectedEpisodeId,setSelectedEpisodeId] = useState('')
   const [scenes,setScenes] = useState<Array<Record<string,unknown>>>([])
   const [projectScenes,setProjectScenes] = useState<ApiScene[]>([])
-  const isEpisodicProject=['电视剧','网络剧','网络微短剧'].includes(active?.project_type??'')
   const [episodesLoading,setEpisodesLoading] = useState(false)
   const [sceneBusy,setSceneBusy] = useState(false)
   const [showHistory,setShowHistory] = useState(false)
@@ -67,6 +66,7 @@ export default function App() {
   const [threadDescription,setThreadDescription] = useState('')
   const [episodeDraft,setEpisodeDraft] = useState<Record<string,string>>({})
   const active = projects.find(p=>p.id===activeId)
+  const isEpisodicProject=['电视剧','网络剧','网络微短剧'].includes(active?.project_type??'')
   const activeMaterial = materials.find(m=>m.id===materialId)
 
   const editor = useEditor({
