@@ -298,14 +298,14 @@ export default function App() {
   const updateSceneText=async(id:string,html:string,plainText:string)=>{
     const r=await api.updateScene(id,{contentJson:{html},plainText})
     setScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
-    if(activeId){const summary=await api.structureSummary(activeId);setStructureSummary(summary)}
+    if(activeId){try{const summary=await api.structureSummary(activeId);setStructureSummary(summary)}catch{setNotice('场次正文已保存，统计数据暂时无法刷新')}}
   }
   const saveEpisode=async()=>{
     if(!selectedEpisodeId)return
     try{
       const r=await api.updateEpisode(selectedEpisodeId,{title:episodeDraft.title,synopsis:episodeDraft.synopsis,outline:episodeDraft.outline,targetWords:Math.max(0,Number(episodeDraft.targetWords)||0),durationSeconds:episodeDraft.durationMinutes.trim()?Math.max(0,Number(episodeDraft.durationMinutes)||0)*60:null,coreConflict:episodeDraft.coreConflict,endingHook:episodeDraft.endingHook})
       setEpisodes(items=>items.map(ep=>ep.id===selectedEpisodeId?{...ep,...r.episode}:ep))
-      if(activeId){const summary=await api.structureSummary(activeId);setStructureSummary(summary)}
+      if(activeId){try{const summary=await api.structureSummary(activeId);setStructureSummary(summary)}catch{setNotice('本集资料已保存，统计数据暂时无法刷新');return}}
       setNotice('本集资料已保存')
     }catch(e){setNotice(e instanceof Error?e.message:'本集资料保存失败')}
   }
