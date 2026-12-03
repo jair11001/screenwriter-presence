@@ -61,6 +61,9 @@ jobs:
       - name: Verify application and Worker
         run: npm run check
 
+      - name: Apply database migrations
+        run: npm run db:migrate
+
       - name: Configure Worker secrets
         run: |
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL
