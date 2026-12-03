@@ -1,0 +1,30 @@
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? ''
+const TOKEN_KEY = 'screenwriter-presence-token'
+
+export type ApiProject = { id:string; title:string; project_type:string; status:string; target_words:number; updated_at:string }
+export type ApiMaterial = { id:string; material_type:string; title:string; content_json:Record<string,unknown>; plain_text:string; target_min_words:number|null; target_max_words:number|null; status:string; updated_at:string }
+
+export function getToken(){ return localStorage.getItem(TOKEN_KEY) }
+export function setToken(token:string|null){ if(token) localStorage.setItem(TOKEN_KEY,token); else localStorage.removeItem(TOKEN_KEY) }
+
+async function request<T>(path:string, init:RequestInit = {}):Promise<T>{
+  const headers = new Headers(init.headers)
+  headers.set('Content-Type','application/json')
+  const token = getToken()
+  if(token) headers.set('Authorization',`Bearer ${token}`)
+  const response = await fetch(`${API_BASE}/api${path}`,{...init,headers})
+  const data = await response.json().catch(()=>({error:'服务器返回了无法识别的数据'}))
+  if(!response.ok) throw new Error(data.error ?? `请求失败（${response.status}）`)
+  return data as T
+}
+export const api = {
+  register:(email:string,password:string)=>request<{user:{id:string;email:string};token:string}>('/auth/register',{method:'POST',body:JSON.stringify({email,password})}),
+  login:(email:string,password:string)=>request<{user:{id:string;email:string};token:string}>('/auth/login',{method:'POST',body:JSON.stringify({email,password})}),
+  me:()=>request<{user:{id:string;email:string}}>('/auth/me'),
+  projects:()=>request<{projects:ApiProject[]}>('/projects'),
+  createProject:(title:string,projectType:string,targetWords:number)=>request<{project:ApiProject}>('/projects',{method:'POST',body:JSON.stringify({title,projectType,targetWords})}),
+  materials:(projectId:string)=>request<{materials:ApiMaterial[]}>(`/projects/${projectId}/materials`),
+  createMaterial:(projectId:string,materialType:string,title:string)=>request<{material:ApiMaterial}>(`/projects/${projectId}/materials`,{method:'POST',body:JSON.stringify({materialType,title})}),
+  updateMaterial:(id:string,contentJson:Record<string,unknown>,plainText:string,expectedUpdatedAt:string)=>request<{material:ApiMaterial}>(`/materials/${id}`,{method:'PATCH',body:JSON.stringify({contentJson,plainText,expectedUpdatedAt})}),
+  revisions:(id:string)=>request<{revisions:Array<{id:string;version_label:string;revision_number:number;plain_text:string;created_at:string}>}>(`/materials/${id}/revisions`),
+}
