@@ -355,8 +355,14 @@ app.get('/api/projects/:id/plot-threads', async c => {
 })
 app.post('/api/projects/:id/plot-threads', async c => {
   const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string;characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null}>()
-  const title=b.title?.trim()
+  if(typeof b.title!=='string')return c.json({error:'伏笔名称必须为文本'},400)
+  const title=b.title.trim()
   if(!title||title.length>200)return c.json({error:'伏笔名称不能为空，且不能超过 200 个字符'},400)
+  if(b.description!==undefined&&typeof b.description!=='string')return c.json({error:'伏笔说明必须为文本'},400)
+  if(b.notes!==undefined&&typeof b.notes!=='string')return c.json({error:'伏笔备注必须为文本'},400)
+  if(b.status!==undefined&&!['已埋设','待回收','已回收','已废弃'].includes(b.status))return c.json({error:'伏笔状态不正确'},400)
+  const referenceValues=[b.characterId,b.plantedSceneId,b.expectedPayoffSceneId,b.actualPayoffSceneId]
+  if(referenceValues.some(value=>value!==undefined&&value!==null&&typeof value!=='string'))return c.json({error:'关联记录编号必须为文本'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=\${c.req.param('id')} and owner_id=\${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
   const characterId=b.characterId||null
@@ -380,6 +386,11 @@ app.post('/api/projects/:id/plot-threads', async c => {
 app.patch('/api/plot-threads/:id', async c => {
   const b=await c.req.json<{title?:string;description?:string;status?:string;notes?:string;characterId?:string|null;plantedSceneId?:string|null;expectedPayoffSceneId?:string|null;actualPayoffSceneId?:string|null}>()
   if(b.status!==undefined&&!['已埋设','待回收','已回收','已废弃'].includes(b.status))return c.json({error:'伏笔状态不正确'},400)
+  if(b.title!==undefined&&typeof b.title!=='string')return c.json({error:'伏笔名称必须为文本'},400)
+  if(b.description!==undefined&&typeof b.description!=='string')return c.json({error:'伏笔说明必须为文本'},400)
+  if(b.notes!==undefined&&typeof b.notes!=='string')return c.json({error:'伏笔备注必须为文本'},400)
+  const referenceValues=[b.characterId,b.plantedSceneId,b.expectedPayoffSceneId,b.actualPayoffSceneId]
+  if(referenceValues.some(value=>value!==undefined&&value!==null&&typeof value!=='string'))return c.json({error:'关联记录编号必须为文本'},400)
   const title=b.title===undefined?null:b.title.trim().slice(0,200)
   if(b.title!==undefined&&!title)return c.json({error:'伏笔名称不能为空'},400)
   const current=await sqlFor(c.env)`select t.project_id from plot_threads t join projects p on p.id=t.project_id where t.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
