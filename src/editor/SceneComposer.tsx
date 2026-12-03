@@ -66,6 +66,7 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
     },850)
     return()=>window.clearTimeout(timer)
   },[editor,revision,ready,scene.id])
+  if(!editor)return <div className="scene-composer-loading">正在载入场次编辑器…</div>
   const copyLocalDraft=async()=>{
     try{await navigator.clipboard.writeText(editor.getText());setSaveError('本地稿已复制，可先粘贴到安全位置保存。')}
     catch{setSaveError('浏览器未允许剪贴板访问，请选中正文并手动复制。')}
@@ -89,7 +90,6 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
     }catch(error){setSaveError(error instanceof Error?error.message:'载入云端版本失败')}
     finally{setReloadBusy(false)}
   }
-  if(!editor)return <div className="scene-composer-loading">正在载入场次编辑器…</div>
   const insert=(type:string,text?:string)=>editor.chain().focus().insertContent({type,content:text?[{type:'text',text}]:undefined}).run()
   return <div className="scene-composer">
     <div className="scene-composer-toolbar">
