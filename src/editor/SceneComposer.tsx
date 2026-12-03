@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
-import { Bold, Italic, Save } from 'lucide-react'
+import { Bold, Italic } from 'lucide-react'
 import { ScreenplayNodes } from './ScreenplayNodes'
 
-type Scene = {id:string;heading?:string;plain_text?:string;content_json?:Record<string,unknown>}
-type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string)=>Promise<void>}
+type Scene = {id:string;heading?:string;plain_text?:string;content_json?:Record<string,unknown>;updated_at?:string}
+type Props = {scene:Scene;onSave:(id:string,html:string,plainText:string,expectedUpdatedAt:string)=>Promise<string>}
 
 function initialContent(scene:Scene){
   const html=scene.content_json?.html
@@ -17,10 +17,12 @@ function initialContent(scene:Scene){
 
 export default function SceneComposer({scene,onSave}:Props){
   const [revision,setRevision]=useState(0)
-  const [status,setStatus]=useState<'saved'|'saving'|'error'>('saved')
+  const [status,setStatus]=useState<'saved'|'saving'|'error'|'conflict'>('saved')
   const [ready,setReady]=useState(false)
   const saveRef=useRef(onSave)
   const suppress=useRef(true)
+  const updatedAt=useRef(scene.updated_at??'')
+  const saveQueue=useRef<Promise<void>>(Promise.resolve())
   const editor=useEditor({
     extensions:[StarterKit,Placeholder.configure({placeholder:'在这里写本场动作、人物与对白……'}),...ScreenplayNodes],
     content:initialContent(scene),
@@ -31,6 +33,7 @@ export default function SceneComposer({scene,onSave}:Props){
   useEffect(()=>{
     if(!editor)return
     suppress.current=true
+    updatedAt.current=scene.updated_at??''
     editor.commands.setContent(initialContent(scene))
     setStatus('saved');setReady(true)
     const frame=requestAnimationFrame(()=>{suppress.current=false})
@@ -38,9 +41,20 @@ export default function SceneComposer({scene,onSave}:Props){
   },[editor,scene.id])
   useEffect(()=>{
     if(!editor||!ready||suppress.current||revision===0)return
-    const timer=window.setTimeout(async()=>{
-      try{await saveRef.current(scene.id,editor.getHTML(),editor.getText());setStatus('saved')}
-      catch{setStatus('error')}
+    const timer=window.setTimeout(()=>{
+      const html=editor.getHTML()
+      const plainText=editor.getText()
+      const requestedRevision=revision
+      setStatus('saving')
+      saveQueue.current=saveQueue.current.catch(()=>undefined).then(async()=>{
+        try{
+          updatedAt.current=await saveRef.current(scene.id,html,plainText,updatedAt.current)
+          if(requestedRevision===revision)setStatus('saved')
+        }catch(error){
+          const message=error instanceof Error?error.message:'保存失败'
+          setStatus(message.includes('冲突')||message.includes('其他位置更新')?'conflict':'error')
+        }
+      })
     },850)
     return()=>window.clearTimeout(timer)
   },[editor,revision,ready,scene.id])
@@ -59,7 +73,7 @@ export default function SceneComposer({scene,onSave}:Props){
         <button type="button" onClick={()=>insert('parenthetical')}>括号</button>
         <button type="button" onClick={()=>insert('transition','切至：')}>转场</button>
       </div>
-      <span className={status==='error'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'正在保存…':status==='error'?'保存失败，请继续编辑后重试':'场次已同步'}</span>
+      <span className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'正在保存…':status==='conflict'?'版本冲突：未覆盖云端内容，请刷新后核对':status==='error'?'保存失败，请检查网络后重试':'场次已同步'}</span>
     </div>
     <div className="scene-composer-paper"><EditorContent editor={editor}/></div>
   </div>
