@@ -24,9 +24,15 @@ npm run dev
 npm run dev:api
 ```
 
-## 数据库初始化
+## 数据库初始化与迁移
 
-新数据库执行 `db/schema.sql`，已有数据库按顺序执行 `db/migrations/` 中尚未应用的迁移。不要重复执行非幂等迁移。当前至少需要包含核心 schema 和 `0002_canonical_screenplay_scenes.sql`。
+新数据库首次初始化时执行 `db/schema.sql`。已有数据库通过迁移脚本维护：
+
+```bash
+DATABASE_URL="你的 Neon 连接字符串" npm run db:migrate
+```
+
+迁移脚本按文件名顺序读取 `db/migrations/`，使用 `schema_migrations` 记录已应用版本；重复运行会跳过已完成迁移。生产部署工作流会在部署 Worker 前自动执行迁移。迁移文件必须保持幂等，新增数据库变更必须同时提交迁移文件，不要只修改 `schema.sql`。
 
 ## 生产部署
 
@@ -39,7 +45,7 @@ GitHub Actions 工作流：`.github/workflows/deploy.yml`
 - `DATABASE_URL`
 - `JWT_SECRET`
 
-首次部署已通过 GitHub Actions 完成。此后推送到 `main` 会自动执行类型检查、构建、部署 Worker API 和发布 Pages；也可在 Actions 中手动运行 Deploy production。
+首次部署已通过 GitHub Actions 完成。此后推送到 `main` 会自动执行类型检查、构建、数据库迁移、部署 Worker API 和发布 Pages；也可在 Actions 中手动运行 Deploy production。
 
 生产前端：<https://screenwriter-presence.pages.dev>
 
