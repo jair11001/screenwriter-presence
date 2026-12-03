@@ -21,7 +21,12 @@ async function request<T>(path:string, init:RequestInit = {}):Promise<T>{
   if(token) headers.set('Authorization',`Bearer ${token}`)
   const response = await fetch(`${API_BASE}/api${path}`,{...init,headers})
   const data = await response.json().catch(()=>({error:'服务器返回了无法识别的数据'}))
-  if(!response.ok) { const detail = typeof data.code === 'string' ? `（诊断码：${data.code}）` : ''; throw new Error(`${data.error ?? `请求失败（${response.status}）`}${detail}`) }
+  if(!response.ok) {
+    const code = typeof data.code === 'string' ? `（诊断码：${data.code}）` : ''
+    const diagnostic = typeof data.diagnostic === 'string' ? `（错误类型：${data.diagnostic}）` : ''
+    const reason = typeof data.reason === 'string' ? `（原因：${data.reason}）` : ''
+    throw new Error(`${data.error ?? `请求失败（${response.status}）`}${code}${diagnostic}${reason}`)
+  }
   return data as T
 }
 export const api = {
