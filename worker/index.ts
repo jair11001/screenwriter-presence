@@ -76,7 +76,8 @@ app.post('/api/auth/register', async c => {
     stage = 'password_hash_import_key'
     const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
     stage = 'password_hash_derive_bits'
-    const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt, iterations:210000, hash:'SHA-256' }, key, 256)
+    const saltBuffer = salt.buffer.slice(salt.byteOffset, salt.byteOffset + salt.byteLength) as ArrayBuffer
+    const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:saltBuffer, iterations:210000, hash:'SHA-256' }, key, 256)
     stage = 'password_hash_encode'
     const pw = { salt:b64(salt), hash:b64(new Uint8Array(bits)) }
     stage = 'database_insert'
@@ -89,7 +90,10 @@ app.post('/api/auth/register', async c => {
   } catch (error) {
     console.error('Registration failed at stage: '+stage, error)
     const code = 'REGISTER_'+stage.toUpperCase()
-    return c.json({error:'注册暂时失败，请稍后重试',code},500)
+    const detail = stage === 'password_hash_derive_bits' && error instanceof Error
+      ? { diagnostic: error.name, reason: error.message.slice(0,240) }
+      : {}
+    return c.json({error:'注册暂时失败，请稍后重试',code,...detail},500)
   }
 })
 app.post('/api/auth/login', async c => {
