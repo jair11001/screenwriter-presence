@@ -37,20 +37,18 @@ npx wrangler secret put JWT_SECRET
 
 ## 一键持续部署（Cloudflare）
 
-仓库已提供 `.github/workflows/deploy.yml`。完成一次 Cloudflare 配置后，推送到 `main` 会自动执行检查、部署 Worker API 和发布 Pages 前端。
+仓库已提供 `.github/workflows/deploy.yml`。首次配置完成后，推送到 `main` 会自动运行检查、部署 Worker API 并发布 Pages 前端。工作流会自动发现 Workers 子域并创建 Pages 项目，无需手工填写 API 域名。
 
-首次部署前需要：
+首次部署前只需在 GitHub 仓库 Settings → Secrets and variables → Actions → Repository secrets 配置：
 
-1. 在 Cloudflare 创建 Pages 项目，项目名固定为 `screenwriter-presence`，生产分支为 `main`。
-2. 在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置：
-   - Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`、`DATABASE_URL`、`JWT_SECRET`。
-   - Variables：`ALLOWED_ORIGIN`（Pages 生产域名，例如 `https://screenwriter-presence.pages.dev`）、`VITE_API_BASE_URL`（Worker 的完整 HTTPS 地址，例如 `https://screenwriter-presence-api.<你的Workers子域>.workers.dev`）。
-3. Cloudflare API Token 至少需要 Workers Scripts: Edit、Workers KV Storage: Read（如 Wrangler 所需）和 Pages: Edit 权限，并限制在目标账户。
-4. 确认 PostgreSQL 已执行 `db/schema.sql` 及所有后续迁移。
-5. 在 GitHub Actions 中运行 `Deploy production`，或推送一个新提交触发部署。
+- `CLOUDFLARE_API_TOKEN`：Cloudflare API Token。
+- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare Account ID。
+- `DATABASE_URL`：已执行数据库结构和迁移的 PostgreSQL 连接串。
+- `JWT_SECRET`：至少 32 字节随机密钥。
 
-`JWT_SECRET` 应使用足够长的随机值；不要提交任何密钥到仓库。部署工作流会在发布前运行 `npm run check`，检查失败不会继续部署。
+Cloudflare API Token 需要目标账户范围内的 Pages: Edit、Workers Scripts: Edit、Workers Scripts: Read 权限；Workers 子域必须已启用。部署工作流将创建名为 `screenwriter-presence` 的 Pages 项目，生产地址为 `https://screenwriter-presence.pages.dev`，API Worker 名称为 `screenwriter-presence-api`。
 
+首次部署可在 GitHub Actions → Deploy production → Run workflow 手动启动；首次成功后，后续 `main` 分支提交会自动部署。发布前必须通过 `npm run check`。任何密钥都不得提交到 Git 仓库。
 ## 产品原则
 
 - 默认采用中文影视行业术语和国内创作流程。
