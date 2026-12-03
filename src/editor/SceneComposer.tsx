@@ -59,12 +59,10 @@ export default function SceneComposer({scene,onSave,onReload}:Props){
         setStatus('saving')
         setSaveError('发现比云端更新的本地草稿，正在尝试安全同步')
       }
-      setReady(true)
-      requestAnimationFrame(()=>{if(live)suppress.current=false})
+      requestAnimationFrame(()=>{if(live){suppress.current=false;setReady(true)}})
     }).catch(()=>{
       if(!live)return
-      setReady(true)
-      requestAnimationFrame(()=>{if(live)suppress.current=false})
+      requestAnimationFrame(()=>{if(live){suppress.current=false;setReady(true)}})
     })
     return()=>{live=false}
   },[editor,scene.id])
