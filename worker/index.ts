@@ -134,9 +134,13 @@ app.post('/api/projects/:id/materials', async c => {
   return c.json({material:rows[0]},201)
 })
 app.patch('/api/materials/:id', async c => {
-  const b = await c.req.json<{contentJson?:Record<string,unknown>;plainText?:string;expectedUpdatedAt?:string}>()
-  if (typeof b.plainText !== 'string' || b.plainText.length > 2000000 || !b.contentJson || typeof b.contentJson !== 'object') return c.json({error:'材料内容格式不正确'},400)
-  const rows = await sqlFor(c.env)`update creative_materials m set content_json=${JSON.stringify(b.contentJson)}::jsonb,plain_text=${b.plainText},updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at`
+  const b = await c.req.json<{contentJson?:Record<string,unknown>;plainText?:string;expectedUpdatedAt?:string;targetMinWords?:number|null;targetMaxWords?:number|null}>()
+  if (b.plainText !== undefined && (typeof b.plainText !== 'string' || b.plainText.length > 2000000)) return c.json({error:'材料正文不能超过 200 万字符'},400)
+  if (b.contentJson !== undefined && (!b.contentJson || typeof b.contentJson !== 'object')) return c.json({error:'材料内容格式不正确'},400)
+  const min = b.targetMinWords === undefined ? null : b.targetMinWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMinWords)))
+  const max = b.targetMaxWords === undefined ? null : b.targetMaxWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMaxWords)))
+  if (min !== null && max !== null && max > 0 && min > max) return c.json({error:'字数下限不能高于上限'},400)
+  const rows = await sqlFor(c.env)`update creative_materials m set content_json=coalesce(${b.contentJson === undefined ? null : JSON.stringify(b.contentJson)}::jsonb,m.content_json),plain_text=coalesce(${b.plainText ?? null},m.plain_text),target_min_words=case when ${b.targetMinWords === undefined} then m.target_min_words else ${min} end,target_max_words=case when ${b.targetMaxWords === undefined} then m.target_max_words else ${max} end,updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at`
   if (!rows.length) {
     const owned = await sqlFor(c.env)`select m.id from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
     return owned.length ? c.json({error:'该材料已在其他位置更新，请先刷新并处理冲突'},409) : c.json({error:'材料不存在'},404)
