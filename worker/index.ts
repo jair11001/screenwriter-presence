@@ -86,7 +86,18 @@ app.post('/api/projects', async c => {
   const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
   const rows = await sqlFor(c.env)`insert into projects(owner_id,title,project_type,target_words) values(${c.get('userId')},${title},${b.projectType},${Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))}) returning id,title,project_type,status,target_words,created_at,updated_at`
-  return c.json({project:rows[0]},201)
+  const project=rows[0] as {id:string}
+  const templates:Record<string,string[]> = {
+    '电影':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','创作阐述'],
+    '电视剧':['选题策划','一句话故事','故事梗概','全剧人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述'],
+    '网络剧':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本'],
+    '网络微短剧':['选题策划','项目梗概','核心人物设定','人物关系表','全剧故事大纲','集数规划','分集梗概','单集剧本','跨集情节线索'],
+    '纪录片':['选题策划','核心议题','拍摄对象','采访提纲','资料与史料','事实核查记录','叙事大纲','场景规划','解说词','拍摄脚本','剪辑结构']
+  }
+  const defaults=templates[b.projectType??'']??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']
+  const materialRows=defaults.map((name,index)=>({material_type:name,title:name,sort_order:index}))
+  await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title,sort_order) select ${project.id},v.material_type,v.title,v.sort_order from jsonb_to_recordset(${JSON.stringify(materialRows)}::jsonb) as v(material_type text,title text,sort_order int)`
+  return c.json({project},201)
 })
 app.get('/api/projects/:id', async c => {
   const rows = await sqlFor(c.env)`select id,title,project_type,status,target_words,settings,created_at,updated_at from projects where id = ${c.req.param('id')} and owner_id = ${c.get('userId')} and deleted_at is null limit 1`
