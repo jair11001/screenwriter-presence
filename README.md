@@ -48,7 +48,7 @@ npx wrangler secret put JWT_SECRET
 
 Cloudflare API Token 需要目标账户范围内的 Pages: Edit、Workers Scripts: Edit、Workers Scripts: Read 权限；Workers 子域必须已启用。部署工作流将创建名为 `screenwriter-presence` 的 Pages 项目，生产地址为 `https://screenwriter-presence.pages.dev`，API Worker 名称为 `screenwriter-presence-api`。
 
-首次部署可在 GitHub Actions → Deploy production → Run workflow 手动启动；首次成功后，后续 `main` 分支提交会自动部署。发布前必须通过 `npm run check`。任何密钥都不得提交到 Git 仓库。
+首次部署可在 GitHub Actions → Deploy production → Run workflow 手动启动；首次成功并确认生产环境正常后，再开启 `main` 分支自动部署触发，避免在云端密钥尚未配置时产生无效部署。发布前必须通过 `npm run check`。任何密钥都不得提交到 Git 仓库。
 ## 产品原则
 
 - 默认采用中文影视行业术语和国内创作流程。
