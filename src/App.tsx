@@ -9,11 +9,11 @@ import SceneComposer from './editor/SceneComposer'
 import { exportScreenplayDocx, printScreenplay } from './lib/export'
 import { screenplayRepository } from './lib/screenplayRepository'
 import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './lib/api'
-import { getMaterialDefinition } from './domain/materials'
+import { getMaterialDefinition, materialTypeOptions } from './domain/materials'
 import AuthPage from './features/auth/AuthPage'
 
 const projectTypes = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
-const materialTypes = ['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述','项目简介','修改说明']
+const materialTypes = materialTypeOptions
 const workflowStagesByType:Record<string,string[]> = {
   '电影':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','创作阐述'],
   '电视剧':['选题策划','一句话故事','故事梗概','全剧人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述'],
