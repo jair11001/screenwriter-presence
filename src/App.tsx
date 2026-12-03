@@ -253,7 +253,7 @@ export default function App() {
       })
       materialSaveQueuesRef.current.set(id,flush)
     }
-  },[editor,materialId,activeMaterial?.id])
+  },[editor,materialId,activeMaterial?.id,targetMinWords,wordTarget])
   useEffect(()=>{
     if(!user || !activeId || view!=='episodes') return
     let cancelled=false
