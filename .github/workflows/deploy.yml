@@ -2,6 +2,8 @@ name: Deploy production
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 concurrency:
   group: production-deploy
@@ -11,6 +13,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
+      PAGES_ORIGIN: https://screenwriter-presence.pages.dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,50 +28,51 @@ jobs:
         with:
           node-version: 20
 
+      - name: Validate deployment credentials
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID" && exit 1)
+          test -n "$DATABASE_URL" || (echo "Missing DATABASE_URL" && exit 1)
+          test -n "$JWT_SECRET" || (echo "Missing JWT_SECRET" && exit 1)
+
+      - name: Resolve Cloudflare Workers subdomain
+        id: cloudflare
+        run: |
+          response=$(curl -fsS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json")
+          subdomain=$(echo "$response" | jq -r '.result.subdomain // empty')
+          test -n "$subdomain" || (echo "Unable to resolve Workers subdomain. Enable Workers Scripts read permission and workers.dev." && exit 1)
+          echo "api_url=https://screenwriter-presence-api.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure Cloudflare Pages project exists
+        run: |
+          project_url="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/screenwriter-presence"
+          if ! curl -fsS "$project_url" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" >/dev/null; then
+            curl -fsS -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data '{"name":"screenwriter-presence","production_branch":"main"}'
+          fi
+
       - name: Install dependencies
         run: npm install
 
       - name: Verify application and Worker
         run: npm run check
 
-      - name: Configure Cloudflare credentials
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
-          test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID" && exit 1)
-
       - name: Configure Worker secrets
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: |
-          test -n "$DATABASE_URL" || (echo "Missing DATABASE_URL" && exit 1)
-          test -n "$JWT_SECRET" || (echo "Missing JWT_SECRET" && exit 1)
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL
           printf '%s' "$JWT_SECRET" | npx wrangler secret put JWT_SECRET
 
       - name: Deploy API Worker
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          ALLOWED_ORIGIN: ${{ vars.ALLOWED_ORIGIN }}
-        run: |
-          test -n "$ALLOWED_ORIGIN" || (echo "Missing repository variable ALLOWED_ORIGIN" && exit 1)
-          npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
+        run: npx wrangler deploy --var "ALLOWED_ORIGIN:$PAGES_ORIGIN"
 
       - name: Build web application
         env:
-          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
-        run: |
-          test -n "$VITE_API_BASE_URL" || (echo "Missing repository variable VITE_API_BASE_URL" && exit 1)
-          npm run build
+          VITE_API_BASE_URL: ${{ steps.cloudflare.outputs.api_url }}
+        run: npm run build
 
       - name: Deploy Cloudflare Pages
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx wrangler pages deploy dist --project-name screenwriter-presence --branch main
