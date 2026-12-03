@@ -48,6 +48,8 @@ export default function App() {
   const [newTitle,setNewTitle] = useState('')
   const [newKind,setNewKind] = useState('电影')
   const [showNewMaterial,setShowNewMaterial] = useState(false)
+  const [dialog,setDialog] = useState<{kind:'prompt'|'confirm';title:string;message:string;value:string;confirmLabel:string}|null>(null)
+  const dialogResolverRef = useRef<((value:string|null)=>void)|null>(null)
   const [newMaterialType,setNewMaterialType] = useState('文学剧本')
   const [wordTarget,setWordTarget] = useState(0)
   const [targetMinWords,setTargetMinWords] = useState(0)
@@ -92,6 +94,19 @@ export default function App() {
   const [threadExpectedSceneId,setThreadExpectedSceneId] = useState('')
   const [threadActualSceneId,setThreadActualSceneId] = useState('')
   const [episodeDraft,setEpisodeDraft] = useState<Record<string,string>>({})
+  const finishDialog=(value:string|null)=>{
+    dialogResolverRef.current?.(value)
+    dialogResolverRef.current=null
+    setDialog(null)
+  }
+  const promptValue=(title:string,message:string,value='',confirmLabel='确定')=>new Promise<string|null>(resolve=>{
+    dialogResolverRef.current=resolve
+    setDialog({kind:'prompt',title,message,value,confirmLabel})
+  })
+  const confirmAction=(title:string,message:string,confirmLabel='确认')=>new Promise<boolean>(resolve=>{
+    dialogResolverRef.current=value=>resolve(value==='confirm')
+    setDialog({kind:'confirm',title,message,value:'',confirmLabel})
+  })
   const active = projects.find(p=>p.id===activeId)
   const isEpisodicProject=['电视剧','网络剧','网络微短剧'].includes(active?.project_type??'')
   const activeMaterial = materials.find(m=>m.id===materialId)
@@ -384,7 +399,7 @@ export default function App() {
     catch(e){setNotice(e instanceof Error?e.message:'版本详情读取失败')}
   }
   const restoreRevision=async()=>{
-    if(!selectedRevision||!window.confirm(`确定将“${selectedRevision.version_label}”恢复为当前内容吗？系统会另存一条恢复记录，不会删除现有版本。`))return
+    if(!selectedRevision||!(await confirmAction('恢复历史版本',`确定将“${selectedRevision.version_label}”恢复为当前内容吗？系统会另存一条恢复记录，不会删除现有版本。`,'恢复版本')))return
     try{
       const r=await api.restoreRevision(selectedRevision.id)
       setSuppressSave(true)
@@ -399,7 +414,7 @@ export default function App() {
   }
   const createEpisodes=async()=>{
     if(!activeId)return
-    const raw=window.prompt('需要创建多少集？（1–300）','12')
+    const raw=await promptValue('批量创建剧集','请输入需要建立的集数（1–300）。','12','创建剧集')
     if(raw===null)return
     const count=Number(raw)
     if(!Number.isInteger(count)||count<1||count>300){setNotice('集数须为 1–300 之间的整数');return}
@@ -413,7 +428,7 @@ export default function App() {
   }
   const createScene=async()=>{
     if(!selectedEpisodeId)return
-    const heading=window.prompt('场景标题（例如：日 外 老城区街道）','日 外 新场景')
+    const heading=await promptValue('新增场次','填写场景标题，例如：日 外 老城区街道。','日 外 新场景','创建场次')
     if(heading===null)return
     setSceneBusy(true)
     try{
@@ -448,7 +463,7 @@ export default function App() {
     }catch(e){setNotice(e instanceof Error?e.message:'场次排序失败，请刷新后重试')}
   }
   const removeScene=async(id:string,episodeId:string|null)=>{
-    if(!window.confirm('确定删除这场吗？删除后无法直接恢复，请先确认已保存正文。'))return
+    if(!(await confirmAction('删除场次','确定删除这场吗？删除后无法直接恢复，请先确认已保存正文。','删除场次')))return
     try{
       await api.deleteScene(id)
       if(episodeId===null)setProjectScenes(items=>items.filter(scene=>scene.id!==id))
@@ -516,7 +531,7 @@ export default function App() {
     }catch(e){setNotice(e instanceof Error?e.message:'人物关系保存失败')}
   }
   const removeCharacterRelation=async(id:string)=>{
-    if(!window.confirm('确定删除这条人物关系吗？'))return
+    if(!(await confirmAction('删除人物关系','确定删除这条人物关系吗？','删除关系')))return
     try{await api.deleteCharacterRelation(id);setRelations(items=>items.filter(x=>x.id!==id))}
     catch(e){setNotice(e instanceof Error?e.message:'关系删除失败')}
   }
@@ -537,7 +552,7 @@ export default function App() {
     }catch(e){setNotice(e instanceof Error?e.message:'伏笔关联保存失败')}
   }
   const removeThread=async(id:string)=>{
-    if(!window.confirm('确定删除这条伏笔记录吗？'))return
+    if(!(await confirmAction('删除伏笔记录','确定删除这条伏笔记录吗？','删除伏笔')))return
     try{await api.deletePlotThread(id);setThreads(items=>items.filter(x=>x.id!==id))}
     catch(e){setNotice(e instanceof Error?e.message:'伏笔删除失败')}
   }
@@ -559,7 +574,7 @@ export default function App() {
   }
   const createCharacter=async()=>{
     if(!activeId)return
-    const name=window.prompt('人物姓名（建立后可继续补充完整人物小传）')
+    const name=await promptValue('新增人物','填写人物姓名。建立后可继续补充完整人物小传。','','建立人物')
     if(!name?.trim())return
     const normalized=name.trim()
     const existing=characters.find(item=>String(item.name??'').trim()===normalized)
@@ -575,7 +590,7 @@ export default function App() {
     if(!materialId||!editor||!activeMaterial)return
     try{
       const r=await api.revisions(materialId)
-      const label=window.prompt('为当前版本命名',`修改稿 ${r.revisions.length+1}`)
+      const label=await promptValue('保存创作版本','为当前正文命名，便于后续对比和恢复。',`修改稿 ${r.revisions.length+1}`,'保存版本')
       if(!label?.trim())return
       await (materialSaveQueuesRef.current.get(materialId)??Promise.resolve()).catch(()=>undefined)
       const html=editor.getHTML()
@@ -652,6 +667,7 @@ export default function App() {
         {!active?<div className="empty-state"><h2>还没有创作项目</h2><p>先创建一个项目，再开始整理创作材料。</p><button className="primary-btn" onClick={()=>setShowNew(true)}><Plus size={15}/> 新建项目</button></div>:<><div className="editor-heading"><div><div className="eyebrow">SCREENPLAY / WORKSPACE</div><h2>{active.title}</h2><div className="meta-line"><span>{active.project_type}</span><i/><span>{active.status}</span><i/><span>{activeMaterial?.title??'加载材料…'}</span></div></div><div className="heading-actions"><button className="outline-btn" onClick={()=>void saveVersion()}><Save size={15}/> 保存版本</button><button className="outline-btn" onClick={()=>void openHistory()}><BookOpen size={15}/> 历史版本</button><details className="export-menu"><summary><Download size={14}/> 导出与交付</summary><div className="export-menu-popover"><button type="button" onClick={()=>void exportDocx()}>Word 文档（DOCX）</button><button type="button" onClick={exportPdf}>打印 / 保存 PDF</button><button type="button" onClick={exportTxt}>纯文本（TXT）</button></div></details></div></div><div className="workbench"><aside className="outline-panel"><div className="panel-title">创作材料 <button className="tiny-btn" onClick={()=>setShowNewMaterial(true)}><Plus size={15}/></button></div>{materials.map(m=><button key={m.id} className={materialId===m.id?'scene-row selected':'scene-row'} onClick={()=>{setMaterialId(m.id);if(m.material_type==='文学剧本')setView('episodes');else setView('editor')}}><span>文</span><div><b>{m.title}</b><small>{m.material_type}</small></div></button>)}{loadingMaterials&&<p className="muted">正在加载材料…</p>}<button className="add-scene" onClick={()=>setShowNewMaterial(true)}><Plus size={14}/> 新建材料</button></aside><div className="writing-column"><details className="material-guide"><summary><span>写作结构参考 · {materialDefinition.title}</span><small>按需使用，不限制自由写作</small></summary><div className="material-guide-content"><p>{materialDefinition.description}</p><ol>{materialDefinition.sections.map((section,index)=><li key={section}><span>{String(index+1).padStart(2,'0')}</span>{section}</li>)}</ol></div></details><div className="writing-toolbar"><div className="format-tools"><button onClick={()=>editor?.chain().focus().toggleBold().run()} className={editor?.isActive('bold')?'tool active':'tool'}>B</button><button onClick={()=>editor?.chain().focus().toggleItalic().run()} className={editor?.isActive('italic')?'tool active':'tool'}>I</button><span className="tool-divider"/>{activeMaterial?.material_type==='文学剧本'&&<><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'sceneHeading',content:[{type:'text',text:'1. 日 外 地点'}]}).run()}>场景</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'action'}).run()}>动作</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'characterCue'}).run()}>人物</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'dialogue'}).run()}>对白</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'parenthetical'}).run()}>括号</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'transition',content:[{type:'text',text:'切至：'}]}).run()}>转场</button></>}</div><span className="version-tag">中文创作稿</span></div><div className="paper-wrap"><div className="paper"><div className="paper-kicker">{activeMaterial?.title??'创作材料'}</div><EditorContent editor={editor}/></div></div><div className="editor-footer"><span>{notice||'自动保存开启 · 支持离线草稿'}</span><span>{words.toLocaleString()} 字</span></div></div><aside className="insight-panel"><div className="panel-title">创作进度 <span className="live-dot">实时</span></div><div className="progress-card"><div className="progress-number">{progress}<small>%</small></div><p>当前材料目标完成度</p><div className="progress-track"><i style={{width:progress+'%'}}/></div><div className="target-row target-range"><span>当前 {words.toLocaleString()} 字</span><label>下限 <input aria-label="材料字数下限" type="number" min="0" value={targetMinWords} onChange={e=>setTargetMinWords(Math.max(0,Number(e.target.value)||0))}/> </label><label>上限 <input aria-label="材料字数上限" type="number" min="0" value={wordTarget} onChange={e=>setWordTarget(Math.max(0,Number(e.target.value)||0))}/> </label></div></div><div className="insight-section workflow-section"><div className="workflow-heading"><h4>创作流程</h4><small>{materials.filter(item=>workflowStages.includes(item.material_type)).length}/{workflowStages.length} 项已建立</small></div><div className="path-steps workflow-steps">{workflowStages.map((type,index)=>{const material=materials.find(item=>item.material_type===type);const current=material?.id===materialId;return <button type="button" key={type} className={current?'workflow-step current-step':material?'workflow-step completed-step':'workflow-step'} onClick={()=>void openWorkflowStage(type)}><span className="workflow-step-number">{String(index+1).padStart(2,'0')}</span><span className="workflow-step-name">{type}</span><span className="workflow-step-state">{current?'正在编辑':material?'已建立':'＋ 建立材料'}</span></button>})}</div></div><div className="tip-card"><b>国内优先</b><p>不同项目采用不同材料结构。创作流程可以跳过、返回或调整，不会强制按固定顺序填写。</p></div></aside></div></>}
       </section>}
     </main>
+    {dialog&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)finishDialog(null)}}><form className="modal app-dialog" onSubmit={e=>{e.preventDefault();finishDialog(dialog.kind==='prompt'?dialog.value:'confirm')}}><div className="modal-head"><div><span className="eyebrow">{dialog.kind==='prompt'?'CREATIVE INPUT':'CONFIRM ACTION'}</span><h3>{dialog.title}</h3></div><button type="button" className="icon-btn" onClick={()=>finishDialog(null)}>×</button></div><p className="app-dialog-message">{dialog.message}</p>{dialog.kind==='prompt'&&<input className="modal-input" autoFocus value={dialog.value} onChange={e=>setDialog(current=>current?{...current,value:e.target.value}:current)}/>}<div className="modal-actions"><button type="button" className="outline-btn" onClick={()=>finishDialog(null)}>取消</button><button type="submit" className="primary-btn">{dialog.confirmLabel}</button></div></form></div>}
     {showSettings&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowSettings(false)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">PROJECT SETTINGS</span><h3>项目设置</h3></div><button className="icon-btn" onClick={()=>setShowSettings(false)}>×</button></div><label>项目名称</label><input className="modal-input" value={projectSettings.title} onChange={e=>setProjectSettings(s=>({...s,title:e.target.value}))}/><label>项目状态</label><select className="modal-input" value={projectSettings.status} onChange={e=>setProjectSettings(s=>({...s,status:e.target.value}))}><option>开发中</option><option>暂停</option><option>已完成</option><option>归档</option></select><label>全项目目标字数</label><input className="modal-input" type="number" min="0" value={projectSettings.targetWords} onChange={e=>setProjectSettings(s=>({...s,targetWords:Math.max(0,Number(e.target.value)||0)}))}/><div className="modal-actions"><button className="outline-btn" onClick={()=>setShowSettings(false)}>取消</button><button className="primary-btn" onClick={()=>void saveProjectSettings()}>保存设置</button></div></div></div>}
     {showNew&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowNew(false)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">NEW PROJECT</span><h3>创建创作项目</h3></div><button className="icon-btn" onClick={()=>setShowNew(false)}>×</button></div><label>项目名称</label><input className="modal-input" autoFocus value={newTitle} onChange={e=>setNewTitle(e.target.value)} placeholder="输入项目名称"/><label>项目类型</label><select className="modal-input" value={newKind} onChange={e=>setNewKind(e.target.value)}>{projectTypes.map(x=><option key={x}>{x}</option>)}</select><div className="modal-actions"><button className="outline-btn" onClick={()=>setShowNew(false)}>取消</button><button className="primary-btn" onClick={()=>void createProject()}>创建项目</button></div></div></div>}
     {showHistory&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)setShowHistory(false)}}><div className="modal history-modal"><div className="modal-head"><div><span className="eyebrow">REVISION HISTORY</span><h3>历史版本</h3></div><button className="icon-btn" onClick={()=>setShowHistory(false)}>×</button></div><div className="history-layout"><div className="history-list">{revisions.map(r=><button key={r.id} className={selectedRevision?.id===r.id?'history-item selected':'history-item'} onClick={()=>void inspectRevision(r.id)}><b>{r.version_label}</b><small>版本 {r.revision_number} · {new Date(r.created_at).toLocaleString('zh-CN')}</small></button>)}{!revisions.length&&<div className="empty-hint">当前材料还没有手动保存的历史版本。</div>}</div><div className="history-preview">{selectedRevision?<><div className="history-preview-head"><b>{selectedRevision.version_label}</b><small>{selectedRevision.change_note||'未填写修改说明'}</small></div><pre>{selectedRevision.plain_text||'（此版本正文为空）'}</pre><button className="primary-btn" onClick={()=>void restoreRevision()}>恢复此版本</button></>:<div className="empty-hint">选择左侧版本，查看保存时间与正文内容。恢复时会保留当前内容，并创建新的恢复快照。</div>}</div></div></div></div>}
