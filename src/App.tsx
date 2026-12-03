@@ -3,7 +3,7 @@ import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
 import { BookOpen, Check, Cloud, FilePlus2, FolderOpen, LayoutDashboard, LogOut, Plus, Search, Settings2, Users, Save, Download } from 'lucide-react'
-import { readDraft, saveDraft } from './lib/local'
+import { readDraftRecord, saveDraft } from './lib/local'
 import { api, ApiMaterial, ApiProject, getToken, setToken } from './lib/api'
 
 const projectTypes = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
