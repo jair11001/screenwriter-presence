@@ -19,7 +19,7 @@ export default function SceneComposer({scene,onSave}:Props){
   const [revision,setRevision]=useState(0)
   const [status,setStatus]=useState<'saved'|'saving'|'error'|'conflict'>('saved')
   const [ready,setReady]=useState(false)
-  const [wordCount,setWordCount]=useState((scene.plain_text??'').replace(/\\s/g,'').length)
+  const [wordCount,setWordCount]=useState((scene.plain_text??'').replace(/\s/g,'').length)
   const saveRef=useRef(onSave)
   const suppress=useRef(true)
   const updatedAt=useRef(scene.updated_at??'')
@@ -28,7 +28,7 @@ export default function SceneComposer({scene,onSave}:Props){
     extensions:[StarterKit,Placeholder.configure({placeholder:'在这里写本场动作、人物与对白……'}),...ScreenplayNodes],
     content:initialContent(scene),
     editorProps:{attributes:{class:'scene-prose',spellcheck:'false'}},
-    onUpdate:({editor})=>{if(!suppress.current){setStatus('saving');setWordCount(editor.getText().replace(/\\s/g,'').length);setRevision(n=>n+1)}},
+    onUpdate:({editor})=>{if(!suppress.current){setStatus('saving');setWordCount(editor.getText().replace(/\s/g,'').length);setRevision(n=>n+1)}},
   },[scene.id])
   useEffect(()=>{saveRef.current=onSave},[onSave])
   useEffect(()=>{
@@ -36,6 +36,7 @@ export default function SceneComposer({scene,onSave}:Props){
     suppress.current=true
     updatedAt.current=scene.updated_at??''
     editor.commands.setContent(initialContent(scene))
+    setWordCount((scene.plain_text??'').replace(/\s/g,'').length)
     setWordCount((scene.plain_text??'').replace(/\s/g,'').length)
     setStatus('saved');setReady(true)
     const frame=requestAnimationFrame(()=>{suppress.current=false})
