@@ -59,6 +59,7 @@ export default function App() {
   const materialRevisionsRef = useRef(new Map<string,number>())
   const materialSavedRevisionsRef = useRef(new Map<string,number>())
   const materialUpdatedAtByIdRef = useRef(new Map<string,string>())
+  const materialTargetsRef = useRef(new Map<string,{min:number;max:number}>())
   const materialSaveQueuesRef = useRef(new Map<string,Promise<void>>())
   const [suppressSave,setSuppressSave] = useState(true)
   const [characters,setCharacters] = useState<Array<Record<string,unknown>>>([])
@@ -175,6 +176,7 @@ export default function App() {
       setMaterialUpdatedAt(activeMaterial.updated_at)
       setTargetMinWords(activeMaterial.target_min_words ?? 0)
       setWordTarget(activeMaterial.target_max_words ?? 0)
+      materialTargetsRef.current.set(materialId,{min:activeMaterial.target_min_words??0,max:activeMaterial.target_max_words??0})
       setEditorRevision(n=>n+1)
       window.setTimeout(()=>{if(live){materialSuppressRef.current=false;setSuppressSave(false)}},0)
     })
@@ -185,7 +187,9 @@ export default function App() {
     if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave) return
     const requestedRevision=materialRevisionsRef.current.get(materialId)??0
     const savedRevision=materialSavedRevisionsRef.current.get(materialId)??0
-    if(requestedRevision<=savedRevision)return
+    const savedTargets=materialTargetsRef.current.get(materialId)
+    const targetsChanged=!savedTargets||savedTargets.min!==targetMinWords||savedTargets.max!==wordTarget
+    if(requestedRevision<=savedRevision&&!targetsChanged)return
     const timer=window.setTimeout(()=>{
       const html=editor.getHTML()
       const plain=editor.getText()
@@ -201,6 +205,7 @@ export default function App() {
           const result=await api.updateMaterial(materialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
           materialUpdatedAtByIdRef.current.set(materialId,result.material.updated_at)
           materialSavedRevisionsRef.current.set(materialId,requestedRevision)
+          materialTargetsRef.current.set(materialId,{min:targetMinWords,max:wordTarget})
           if(currentMaterialIdRef.current===materialId){
             setMaterialUpdatedAt(result.material.updated_at)
             if((materialRevisionsRef.current.get(materialId)??0)===requestedRevision)setSaved('saved')
@@ -495,7 +500,7 @@ export default function App() {
       if(format==='docx')await exportScreenplayDocx(screenplay.html,title,active.title)
       else if(format==='pdf')printScreenplay(screenplay.html,title,active.title)
       else{
-        const blob=new Blob(['\\ufeff'+screenplay.plainText],{type:'text/plain;charset=utf-8'})
+        const blob=new Blob(['\ufeff'+screenplay.plainText],{type:'text/plain;charset=utf-8'})
         const url=URL.createObjectURL(blob)
         const anchor=document.createElement('a')
         anchor.href=url;anchor.download=active.title+'-文学剧本.txt';anchor.click()
