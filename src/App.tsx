@@ -175,7 +175,8 @@ export default function App() {
   },[])
 
   const words=useMemo(()=>editor?.getText().replace(/\s/g,'').length??0,[editorRevision,editor])
-  const progress=Math.min(100,Math.round(words/Math.max(1,wordTarget)*100))
+  const progressTarget=wordTarget||targetMinWords
+  const progress=progressTarget>0?Math.min(100,Math.round(words/progressTarget*100)):0
   const filtered=projects.filter(p=>p.title.toLowerCase().includes(query.toLowerCase()))
 
   const createProject=async()=>{
