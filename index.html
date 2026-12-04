@@ -277,7 +277,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   }
   window.ScreenwriterAPI={
     auth:{
-      me:function(){if(!localStorage.getItem(TOKEN))return Promise.resolve(null);return request("/auth/me").then(function(r){return r.user}).catch(function(e){if(e.status===401){localStorage.removeItem(TOKEN);return null}throw e})},
+      me:function(){var token=localStorage.getItem(TOKEN);if(!token)return Promise.resolve(null);return request("/auth/me").then(function(r){return r.user}).catch(function(e){if(e.status===401){if(localStorage.getItem(TOKEN)===token)localStorage.removeItem(TOKEN);return null}throw e})},
       login:function(a){return request("/auth/login",{method:"POST",body:{email:a.email,password:a.password}}).then(function(r){localStorage.setItem(TOKEN,r.token);return r.user})},
       register:function(a){return request("/auth/register",{method:"POST",body:{email:a.email,password:a.password}}).then(function(r){localStorage.setItem(TOKEN,r.token);return r.user})},
       forgot:function(){return Promise.reject(new Error("密码重置功能尚未接入，请联系平台管理员"))},
@@ -321,7 +321,7 @@ tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();var m=$("em").value;if(!m){$("ae").textContent="请先填写邮箱地址";return}A().auth.forgot(m).then(function(){toast("如果该邮箱已注册，重置邮件已发送")})};
 $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae");er.textContent="";b.disabled=true;b.textContent="请稍候…";
- A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(function(){toHome()}).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake");b.disabled=false;tabTo(tabs.querySelector(".on"))})};
+ A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(function(){return A().auth.me()}).then(function(u){if(!u)throw new Error("登录请求已成功，但登录状态校验未通过，请重试");toHome()}).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake");b.disabled=false;tabTo(tabs.querySelector(".on"))})};
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
