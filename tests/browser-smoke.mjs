@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { readFile } from 'node:fs/promises'
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173'
 const browser = await chromium.launch({ headless: true })
@@ -11,6 +12,11 @@ async function verifyProductionWorkspace(viewport) {
     id: materialId, material_type: '选题策划', title: '选题策划',
     content_json: { v: 2, k: 'pitch', f: ['原始题材', '', '', '', ''], l: [] },
     plain_text: '原始题材', target_min_words: null, target_max_words: null,
+    status: '创作中', updated_at: initialUpdatedAt,
+  }
+  const relationMaterial = {
+    id: '22222222-2222-4222-8222-222222222222', material_type: '人物关系表', title: '人物关系表',
+    content_json: null, plain_text: '', target_min_words: null, target_max_words: null,
     status: '创作中', updated_at: initialUpdatedAt,
   }
   const revisionRows = []
@@ -40,7 +46,7 @@ async function verifyProductionWorkspace(viewport) {
       id: 'project-1', title: '浏览器验收项目', project_type: '电影',
       status: '创作中', target_words: 10000, updated_at: initialUpdatedAt,
     }] })
-    if (path === '/api/projects/project-1/materials' && method === 'GET') return json({ materials: [savedMaterial] })
+    if (path === '/api/projects/project-1/materials' && method === 'GET') return json({ materials: [savedMaterial, relationMaterial] })
     if (path === '/api/materials/' + materialId && method === 'PATCH') {
       const body = request.postDataJSON()
       if (!body.contentJson || body.contentJson.v !== 2 || body.expectedUpdatedAt !== savedMaterial.updated_at) {
@@ -101,6 +107,40 @@ async function verifyProductionWorkspace(viewport) {
   await page.getByRole('button', { name: '保存版本' }).click()
   await page.waitForFunction(() => document.querySelector('#clap')?.classList.contains('go'))
   if (revisionRows.length !== 1) throw new Error(`[${viewport.name}] version was not created through the API`)
+
+  // Category-specific template regression: relationship records must not inherit research-note copy.
+  const relationButton = page.locator('#mats .mt').filter({ hasText: '人物关系表' })
+  await relationButton.waitFor({ state: 'visible' })
+  if ((await relationButton.innerText()).includes('采风')) throw new Error(`[${viewport.name}] relationship material received documentary research hint`)
+  await relationButton.click()
+  await page.locator('#pa .relation-guide').waitFor({ state: 'visible' })
+  for (const label of ['人物A','人物B','关系性质','形成原因','利益或情感连接','潜在矛盾','关系变化节点']) {
+    if (!(await page.locator('#pa').getByText(label, { exact: true }).count())) throw new Error(`[${viewport.name}] relationship template missing field: ${label}`)
+  }
+
+  // Real client-side exports: TXT, DOCX package and Final Draft XML must all download.
+  await page.locator('#ex').click()
+  await page.locator('[data-f="txt"]').click()
+  const txtPromise = page.waitForEvent('download')
+  await page.locator('#xg').click()
+  const txtDownload = await txtPromise
+  if (!txtDownload.suggestedFilename().endsWith('.txt')) throw new Error('TXT export has the wrong filename')
+  await page.locator('#ex').click()
+  await page.locator('[data-f="docx"]').click()
+  const docxPromise = page.waitForEvent('download')
+  await page.locator('#xg').click()
+  const docxDownload = await docxPromise
+  if (!docxDownload.suggestedFilename().endsWith('.docx')) throw new Error('DOCX export has the wrong filename')
+  const docxPath = await docxDownload.path()
+  const docxBytes = await readFile(docxPath)
+  if (docxBytes.readUInt32LE(0) !== 0x04034b50) throw new Error('DOCX export is not a valid ZIP/OOXML package')
+  await page.locator('#ex').click()
+  await page.locator('[data-f="fdx"]').click()
+  const fdxPromise = page.waitForEvent('download')
+  await page.locator('#xg').click()
+  const fdxDownload = await fdxPromise
+  if (!fdxDownload.suggestedFilename().endsWith('.fdx')) throw new Error('Final Draft export has the wrong filename')
+
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   if (overflow) throw new Error(`[${viewport.name}] production workspace has horizontal overflow`)
   await page.screenshot({ path: `artifacts/production-writer-${viewport.name}.png`, fullPage: true })
