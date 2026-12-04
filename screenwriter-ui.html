@@ -1197,7 +1197,7 @@ $("af").addEventListener("submit",async function(e){
  if(b.disabled)return;
  var email=$("em").value.trim(),password=$("pw").value;
  if(!email||!password){er.textContent="请填写邮箱和密码。";return}
- er.textContent="正在连接账户服务…";b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="正在验证…";form.setAttribute("aria-busy","true");
+ ST.user=null;er.textContent="正在连接账户服务…";b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="正在验证…";form.setAttribute("aria-busy","true");
  try{
   var u=await A().auth[mode]({email:email,password:password});
   if(!u||!u.id)throw new Error("服务端未返回有效账户信息，请重试。");
