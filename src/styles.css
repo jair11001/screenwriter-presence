@@ -699,3 +699,5 @@ a{color:inherit}
 .admin-quota input{width:58px;padding:5px 6px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-size:11px}
 .admin-actions{display:flex;gap:6px;white-space:nowrap}.admin-actions .outline-btn,.admin-actions .danger-btn{min-height:30px;margin:0;padding:0 8px;font-size:10px}
 @media(max-width:760px){.admin-summary{align-items:flex-start;flex-direction:column}.admin-page .page-intro{align-items:flex-start}}
+
+.submission-format-note,.import-format-note{margin:12px 0;padding:12px 14px;border-left:3px solid #bd9b65;background:rgba(189,155,101,.08);color:var(--muted);font-size:11px;line-height:1.8}
