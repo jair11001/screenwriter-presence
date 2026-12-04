@@ -48,7 +48,6 @@ async function verifyPlotThreadWorkflow(viewport) {
     target_max_words: 10000, status: '创作中', updated_at: '2026-12-04T00:00:00.000Z',
   }
   let cloudMaterial = material
-  let materialConflictTriggered = false
 
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => failures.push(`[${viewport.name}-workflow] ${error.message}`))
@@ -67,14 +66,8 @@ async function verifyPlotThreadWorkflow(viewport) {
     if (path === '/api/projects' && method === 'GET') return json({ projects: [project] })
     if (path === `/api/projects/${projectId}/materials` && method === 'GET') return json({ materials: [cloudMaterial] })
     if (path === '/api/materials/material-1' && method === 'PATCH') {
-      if (!materialConflictTriggered) {
-        materialConflictTriggered = true
-        cloudMaterial = { ...material, content_json: { html: '<p>云端最新稿</p>' }, plain_text: '云端最新稿', updated_at: '2026-12-04T00:05:00.000Z' }
-        return json({ error: '材料已在其他位置更新，请先处理版本冲突' }, 409)
-      }
-      const body = request.postDataJSON()
-      cloudMaterial = { ...cloudMaterial, content_json: body.contentJson, plain_text: body.plainText, updated_at: '2026-12-04T00:06:00.000Z' }
-      return json({ material: cloudMaterial })
+      cloudMaterial = { ...material, content_json: { html: '<p>云端最新稿</p>' }, plain_text: '云端最新稿', updated_at: '2026-12-04T00:05:00.000Z' }
+      return json({ error: '材料已在其他位置更新，请先处理版本冲突' }, 409)
     }
     if (path === `/api/projects/${projectId}/materials` && method === 'POST') {
       const body = request.postDataJSON()
