@@ -600,14 +600,14 @@ function isSolicitationTitle(title: string) {
     && !/(备案公示|获奖名单|入选名单|拟扶持项目公示|结果公示|名单公示)/.test(title)
 }
 async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number], diagnostics?: Record<string,any>) {
-  const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10)
-  const q=encodeURIComponent('('+category.query+') after:'+after)
+  const since=Date.now()-120*86400000
+  const q=encodeURIComponent('('+category.query+')')
   const headers={'Accept':'application/rss+xml, application/xml, text/xml'}
   const discover=async(url:string,engine:string)=>{
     const response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
     if(!response.ok)throw new Error('RSS search unavailable')
     const body=await response.text()
-    const parsed=parseRss(body)
+    const parsed=parseRss(body).filter(x=>{const date=new Date(x.publishedAt);return !Number.isNaN(date.getTime())&&date.getTime()>=since})
     const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
     if(diagnostics){
       const detail=diagnostics[category.key]??(diagnostics[category.key]={})
