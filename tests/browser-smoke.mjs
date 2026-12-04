@@ -28,6 +28,21 @@ async function verifyAuthentication(viewport) {
   const response = await page.goto(baseURL, { waitUntil: 'networkidle' })
   if (!response?.ok()) throw new Error(`[${viewport.name}] 页面 HTTP 状态异常：${response?.status()}`)
 
+  await page.route('**/api/**', async route => {
+    const request = route.request()
+    const path = new URL(request.url()).pathname
+    const json = (body, status = 200) => route.fulfill({
+      status, contentType: 'application/json', body: JSON.stringify(body),
+    })
+    if (path === '/api/auth/login' && request.method() === 'POST') {
+      const body = request.postDataJSON()
+      if (body.password !== 'test-password') return json({ error: '邮箱或密码不正确' }, 401)
+      return json({ user: { id: 'qa-user', email: 'qa@example.com' }, token: 'qa-login-token' })
+    }
+    if (path === '/api/projects' && request.method() === 'GET') return json({ projects: [] })
+    return json({ error: `Unexpected authentication QA request: ${request.method()} ${path}` }, 404)
+  })
+
   await page.locator('#root > *').waitFor({ state: 'visible', timeout: 15000 })
   await page.getByRole('heading', { name: /继续你的创作/ }).waitFor()
   await page.getByLabel(/邮箱地址/).fill('qa@example.com')
@@ -37,9 +52,24 @@ async function verifyAuthentication(viewport) {
   if (await page.locator('#auth-password').getAttribute('minlength') !== '10') {
     throw new Error(`[${viewport.name}] 注册密码长度约束未生效`)
   }
+  await page.getByRole('tab', { name: '登录' }).click()
+  await page.getByRole('heading', { name: /继续你的创作/ }).waitFor()
+  await page.locator('#auth-password').fill('wrong-password')
+  await page.getByRole('button', { name: /登录并进入创作空间/ }).click()
+  await page.getByRole('alert').getByText('邮箱或密码不正确').waitFor()
+  await page.locator('#auth-password').fill('test-password')
+  const loginResponse = page.waitForResponse(response =>
+    response.url().endsWith('/api/auth/login') && response.request().method() === 'POST' &&
+    response.request().postData()?.includes('test-password'),
+  )
+  await page.getByRole('button', { name: /登录并进入创作空间/ }).click()
+  const loginResult = await loginResponse
+  if (!loginResult.ok()) throw new Error(`[${viewport.name}] 有效凭据登录请求失败：${loginResult.status()}`)
+  await page.locator('.concept-desk .topline').waitFor({ state: 'visible', timeout: 15000 })
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   if (overflow) throw new Error(`[${viewport.name}] 页面出现横向溢出`)
   await page.screenshot({ path: `artifacts/auth-${viewport.name}.png`, fullPage: true })
+  await page.screenshot({ path: `artifacts/authenticated-desk-${viewport.name}.png`, fullPage: true })
   await page.close()
 }
 
@@ -245,7 +275,7 @@ try {
     await verifyPlotThreadWorkflow(viewport)
   }
   if (failures.length) throw new Error(failures.join('\n'))
-  console.log('Browser checks passed: desktop/mobile production motion integration, reduced-motion fallback, authentication, registration constraints, material conflict recovery, responsive workflow navigation, plot thread creation, linked references, status persistence, reload recovery and overflow.')
+  console.log('Browser checks passed: desktop/mobile production motion integration, reduced-motion fallback, registration constraints, rejected and successful login flows, authenticated dashboard entry, material conflict recovery, responsive workflow navigation, plot thread creation, linked references, status persistence, reload recovery and overflow.')
 } finally {
   await browser.close()
 }
