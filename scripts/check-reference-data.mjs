@@ -50,6 +50,15 @@ assert.ok(festivals.festivals.some(f => f.id === "hkiff" && f.awards.some(e => e
 assert.ok(festivals.festivals.some(f => f.id === "cairo" && f.awards.some(e => e.year === 2026 && e.officialArchiveUrl)), "Cairo 47th archive must distinguish official programme archive and award-list reporting")
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
 assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
+const archiveStatusCounts = festivals.festivals.reduce((counts, festival) => {
+  counts[festival.archiveStatus] = (counts[festival.archiveStatus] || 0) + 1;
+  return counts;
+}, {});
+assert.deepEqual(archiveStatusCounts, {"已有获奖档案":49,"获奖档案待补录":5,"非竞赛型节展":2}, "festival archive status totals must match the 56-entry catalogue");
+const toronto = festivals.festivals.find(f => f.id === "toronto");
+const toronto2026 = toronto && toronto.awards.find(e => e.year === 2026);
+assert.ok(toronto && toronto.archiveStatus === "获奖档案待补录" && toronto.latestVerifiedAwardYear === 2026, "TIFF 2026 must remain marked pending while partial awards are verified");
+assert.ok(toronto2026 && toronto2026.films.length === 5 && toronto2026.officialSourceUrl && toronto2026.sourceUrl, "TIFF 2026 major award results retain official and cross-check sources");
 const iffi = festivals.festivals.find(f => f.id === "iffi");
 assert.ok(iffi && iffi.archiveStatus === "已有获奖档案" && iffi.awards.some(e => e.year === 2026), "57th IFFI 2026 official awards archive exists");
 assert.ok(iffi.awards.find(e => e.year === 2026).otherAwards?.some(a => a.title === "Made in India: A Titan Story"), "IFFI OTT award is stored separately from feature-film records");
