@@ -14,6 +14,18 @@
     {
       "title": "Academy Awards Database",
       "url": "https://awardsdatabase.oscars.org/"
+    },
+    {
+      "title": "Official awards of the 83rd Venice International Film Festival (2026)",
+      "url": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival"
+    },
+    {
+      "title": "Berlinale Awards & Juries 2026 (76th Berlin International Film Festival)",
+      "url": "https://www.berlinale.de/media/download/preise-jurys/berlinale-preise-2026.pdf"
+    },
+    {
+      "title": "The 79th Festival de Cannes winners’ list (2026)",
+      "url": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/"
     }
   ],
   "festivals": [
@@ -27,7 +39,182 @@
       "intro": "作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。",
       "officialUrl": "https://www.festival-cannes.com/",
       "archiveUrl": "https://www.festival-cannes.com/en/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第79届（2026年5月12日至23日）",
+          "jury": "主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。",
+          "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛与金摄影机奖的正式获奖结果。",
+          "sourceUrl": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+          "films": [
+            {
+              "title": "FJORD",
+              "awards": [
+                "主竞赛·金棕榈奖"
+              ],
+              "country": "罗马尼亚、法国、挪威、瑞典、丹麦",
+              "director": "Cristian Mungiu",
+              "writer": "Cristian Mungiu",
+              "synopsis": "一对虔诚的罗马尼亚裔挪威夫妇迁居峡湾村庄，与邻居家庭逐渐熟络。两个家庭的孩子建立友谊，但当少女埃利亚身上出现伤痕，社区开始追问家庭教育与传统观念是否造成伤害。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/fjord/"
+            },
+            {
+              "title": "MINOTAURE (MINOTAUR)",
+              "awards": [
+                "主竞赛·评审团大奖"
+              ],
+              "country": "法国、拉脱维亚、德国",
+              "director": "Andreï Zviaguintsev",
+              "writer": "Andreï Zviaguintsev",
+              "synopsis": "企业家格列布与妻子、儿子生活在一座地方城市，却不断遭遇职业危机。在日益不稳定的世界里，他精心构筑的生活秩序逐渐崩塌，并迅速滑向暴力。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/minotaur/"
+            },
+            {
+              "title": "LA BOLA NEGRA",
+              "awards": [
+                "主竞赛·最佳导演（并列，Javier Calvo、Javier Ambrossi）"
+              ],
+              "country": "西班牙、法国",
+              "director": "Javier Calvo、Javier Ambrossi",
+              "writer": "Javier Calvo、Javier Ambrossi、Alberto Conejero",
+              "synopsis": "影片交织1932年、1937年与2017年三个时代中三名男子的生命轨迹，以欲望、痛苦、继承与沉默为线索，连接西班牙社会的历史创伤和私人记忆。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/la-bola-negra/"
+            },
+            {
+              "title": "FATHERLAND",
+              "awards": [
+                "主竞赛·最佳导演（并列，Pawel Pawlikowski）"
+              ],
+              "country": "波兰、德国、意大利、法国",
+              "director": "Pawel Pawlikowski",
+              "writer": "Pawel Pawlikowski、Henk Handloegten",
+              "synopsis": "1949年冷战高峰期，诺贝尔文学奖得主托马斯·曼与女儿埃丽卡踏上一段穿越战后德国的公路旅程。父女在分裂的故土与家庭裂痕之间，重新面对身份、爱与愧疚。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/fatherland/"
+            },
+            {
+              "title": "NOTRE SALUT (A Man of His Time)",
+              "awards": [
+                "主竞赛·最佳剧本（Emmanuel Marre）"
+              ],
+              "country": "比利时、法国",
+              "director": "Emmanuel Marre",
+              "writer": "Emmanuel Marre",
+              "synopsis": "1940年9月，亨利·马雷独自来到维希，试图进入新政权的行政体系。他带着自费出版的政治宣言，以效率和爱国为名寻找自己的位置，却也可能是在逃离个人生活的崩塌。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/notre-salut/"
+            },
+            {
+              "title": "DAS GETRÄUMTE ABENTEUER (The Dreamed Adventure)",
+              "awards": [
+                "主竞赛·评审团奖"
+              ],
+              "country": "德国、法国、保加利亚、奥地利",
+              "director": "Valeska Grisebach",
+              "writer": "Valeska Grisebach、Lisa Bierwirth",
+              "synopsis": "保加利亚边境小镇上，考古工作者韦斯卡遇见一位汽车被盗的旧相识萨伊德。她带他前往考古现场，也逐渐被卷入他身后暧昧而危险的犯罪关系，最终不得不面对小镇与自身过去的真相。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/das-getraumte-abenteuer/"
+            },
+            {
+              "title": "SOUDAIN (All of a Sudden)",
+              "awards": [
+                "主竞赛·最佳女演员（Virginie Efira、Tao Okamoto）"
+              ],
+              "country": "法国、日本、德国、比利时",
+              "director": "滨口龙介（Ryusuke Hamaguchi）",
+              "writer": "滨口龙介、Léa Le Dimna",
+              "synopsis": "养老机构负责人玛丽-卢努力推行以倾听和尊重老人尊严为核心的照护理念。她与一位罹患癌症的日本戏剧导演玛丽相遇，两人建立起深厚友谊，并共同推动一场看似不可能的改变。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/soudain/"
+            },
+            {
+              "title": "COWARD",
+              "awards": [
+                "主竞赛·最佳男演员（Emmanuel Macchia、Valentin Campagne）"
+              ],
+              "country": "比利时、法国、荷兰",
+              "director": "Lukas Dhont",
+              "writer": "Lukas Dhont、Angelo Tijssens",
+              "synopsis": "第一次世界大战期间，新兵皮埃尔来到前线，渴望证明自己。后方的弗朗西斯组织戏剧演出鼓舞士气，两人在战火持续之际，努力寻找短暂逃离残酷现实的方式。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/coward/"
+            },
+            {
+              "title": "PARA LOS CONTRINCANTES (For the Opponents)",
+              "awards": [
+                "短片竞赛·短片金棕榈"
+              ],
+              "country": "智利、墨西哥、法国",
+              "director": "Federico Luis",
+              "writer": "Federico Luis",
+              "synopsis": "在墨西哥城特皮托区，一个男孩追逐着墨西哥梦，渴望成为拳击冠军。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/para-los-contrincantes/"
+            },
+            {
+              "title": "EVERYTIME",
+              "awards": [
+                "一种关注单元·最佳影片"
+              ],
+              "country": "奥地利、德国",
+              "director": "Sandra Wollner",
+              "writer": "Sandra Wollner",
+              "synopsis": "一场悲剧让母亲、女儿和一名少年走到一起。三人带着对责任、宽恕与失落的不同理解，踏上一趟原本不曾实现的特内里费家庭旅行，过去与现在在阳光下悄然重叠。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/everytime/"
+            },
+            {
+              "title": "ELEPHANTS IN THE FOG",
+              "awards": [
+                "一种关注单元·评审团奖"
+              ],
+              "country": "尼泊尔、法国、德国、巴西、挪威",
+              "director": "Abinash Bikram Shah",
+              "writer": "Abinash Bikram Shah",
+              "synopsis": "尼泊尔森林中的一个村庄生活着Kinnar社群。族群领袖皮拉蒂渴望离开村庄，与爱人共同生活；当女儿失踪，她必须在个人自由与对社群的责任之间作出选择。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/elephants-in-the-fog/"
+            },
+            {
+              "title": "LE CORSET (Iron Boy)",
+              "awards": [
+                "一种关注单元·评审团特别奖"
+              ],
+              "country": "法国、比利时",
+              "director": "Louis Clichy",
+              "writer": "Louis Clichy、Franck Salomé",
+              "synopsis": "在法国乡村，十岁的克里斯托夫努力满足严厉而疏远的父亲，却突然出现身体无法直立的症状。穿上铁制矫形背心后，他不得不离开熟悉的农场生活，并在音乐与新友谊中寻找另一种成长方式。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/le-corset/"
+            },
+            {
+              "title": "CONGO BOY",
+              "awards": [
+                "一种关注单元·最佳男演员（Bradley Fiomona Dembeasset）"
+              ],
+              "country": "中非共和国、法国、刚果民主共和国、意大利",
+              "director": "Rafiki Fariala",
+              "writer": "Rafiki Fariala、Tommy Baron、Boris Lojkine",
+              "synopsis": "中非共和国班吉，17岁的罗伯特梦想成为音乐人，却因内战失去父母的照料，被迫独自抚养四个弟妹。他在打零工、备考与音乐梦想之间奔忙，试图为家庭找到出路。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/congo-boy/"
+            },
+            {
+              "title": "SIEMPRE SOY TU ANIMAL MATERNO (Forever Your Maternal Animal)",
+              "awards": [
+                "一种关注单元·最佳女演员（Marina de Tavira、Daniela Marín Navarro、Mariangel Villegas）"
+              ],
+              "country": "比利时、法国、墨西哥",
+              "director": "Valentina Maurel",
+              "writer": "Valentina Maurel",
+              "synopsis": "在欧洲求学多年后，埃尔莎回到哥斯达黎加与家人团聚，却发现妹妹日渐封闭，父母也各自沉浸于自己的生活。她的归来迫使母女三人重新面对彼此之间仍然存在的牵连。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/siempre-soy-tu-animal-materno/"
+            },
+            {
+              "title": "BEN’IMANA",
+              "awards": [
+                "金摄影机奖·最佳首作"
+              ],
+              "country": "卢旺达、加蓬、法国、挪威、科特迪瓦",
+              "director": "Marie-Clémentine Dusabejambo",
+              "writer": "Marie-Clémentine Dusabejambo",
+              "synopsis": "2012年卢旺达，图西族大屠杀后的社区审判仍在继续。幸存者维纳兰达促成受害者与加害者家属之间的对话，帮助人们重建生活；女儿意外怀孕的消息，却迫使她重新审视自己信奉的原则。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/ben-imana/"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "berlin",
@@ -39,7 +226,185 @@
       "intro": "以金熊奖为核心，长期关注社会现实、政治议题与电影语言。",
       "officialUrl": "https://www.berlinale.de/",
       "archiveUrl": "https://www.berlinale.de/en/archive/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第76届（2026年2月12日至22日）",
+          "jury": "国际评审团：主席 Wim Wenders；成员 Min Bahadur Bham、裴斗娜（Bae Doona）、Shivendra Singh Dungarpur、Reinaldo Marcus Green、HIKARI、Ewa Puszczyńska。Perspectives评审团：Sofia Alaoui、Frédéric Hambalek、Dorota Lech。柏林电影节纪录片奖评审团：Lemohang Mosese、B Ruby Rich、Shaunak Sen。国际短片评审团：Ameer Fakher Eldin、Stefan Grissemann、Gabriele Stötzer。",
+          "theme": "官方未公布统一年度主题。本记录收录官方评审团的主竞赛、Perspectives、纪录片及短片奖项与特别提及；独立评审团、观众奖、Generation单元和发展资助奖另行统计。",
+          "sourceUrl": "https://www.berlinale.de/media/download/preise-jurys/berlinale-preise-2026.pdf",
+          "films": [
+            {
+              "title": "Gelbe Briefe (Yellow Letters)",
+              "awards": [
+                "国际评审团·金熊奖最佳影片"
+              ],
+              "country": "德国、法国、土耳其",
+              "director": "İlker Çatak",
+              "writer": "İlker Çatak、Ayda Meryem Çatak、Enis Köstepen",
+              "synopsis": "安卡拉一对知名艺术家夫妇因一次剧院事件遭到国家针对，失去工作与住所后迁往伊斯坦布尔。家庭在经济压力、政治立场与亲子关系之间逐渐出现裂痕。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202615786.html"
+            },
+            {
+              "title": "Kurtuluş (Salvation)",
+              "awards": [
+                "国际评审团·银熊奖评审团大奖"
+              ],
+              "country": "土耳其、法国、荷兰、希腊、瑞典、沙特阿拉伯",
+              "director": "Emin Alper",
+              "writer": "Emin Alper",
+              "synopsis": "土耳其山区偏远村庄里，一个被流放的家族归来，重新点燃延续数十年的土地争端。村中领袖的弟弟开始出现异象，并将其视为神谕，家族权力与宗教信念的冲突逐步升级。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202616780.html"
+            },
+            {
+              "title": "Queen at Sea",
+              "awards": [
+                "国际评审团·银熊奖评审团奖",
+                "国际评审团·银熊奖最佳配角表演（Anna Calder-Marshall、Tom Courtenay）"
+              ],
+              "country": "英国、美国",
+              "director": "Lance Hammer",
+              "writer": "Lance Hammer",
+              "synopsis": "阿曼达与继父马丁围绕母亲莱斯利的晚期痴呆症展开争执：当她已无法为自身利益作出决定，究竟应由配偶、子女还是机构承担决定责任？",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202616031.html"
+            },
+            {
+              "title": "Everybody Digs Bill Evans",
+              "awards": [
+                "国际评审团·银熊奖最佳导演（Grant Gee）"
+              ],
+              "country": "爱尔兰、英国",
+              "director": "Grant Gee",
+              "writer": "Mark O’Halloran",
+              "synopsis": "1961年纽约，爵士钢琴家比尔·埃文斯与三重奏迎来事业高峰，却在好友兼贝斯手斯科特·拉法罗意外去世后陷入悲痛，第一次停止演奏。影片追随他在哀伤、成瘾与亲密关系中的挣扎。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202606467.html"
+            },
+            {
+              "title": "Rose",
+              "awards": [
+                "国际评审团·银熊奖最佳主角表演（Sandra Hüller）"
+              ],
+              "country": "奥地利、德国",
+              "director": "Markus Schleinzer",
+              "writer": "Markus Schleinzer、Alexander Brom",
+              "synopsis": "17世纪德国，一名面容带疤的士兵来到偏远新教村庄，自称是废弃农庄的继承人。村民逐渐接纳他，却不知道他的身份建立在一场精心维持的谎言之上。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202614656.html"
+            },
+            {
+              "title": "Nina Roza",
+              "awards": [
+                "国际评审团·银熊奖最佳剧本（Geneviève Dulude-de Celles）"
+              ],
+              "country": "加拿大、意大利、保加利亚、比利时",
+              "director": "Geneviève Dulude-de Celles",
+              "writer": "Geneviève Dulude-de Celles",
+              "synopsis": "移居蒙特利尔多年的艺术品商人受托鉴定一名保加利亚乡村女孩的画作。他回到故乡后，女孩的成熟与神秘令他想起自己的女儿，也迫使他面对过去与艺术真伪的复杂问题。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202606549.html"
+            },
+            {
+              "title": "Yo (Love is a Rebellious Bird)",
+              "awards": [
+                "国际评审团·银熊奖杰出艺术贡献（Anna Fitch、Banker White）"
+              ],
+              "country": "美国",
+              "director": "Anna Fitch、Banker White",
+              "writer": "纪录片；官方节目页未列独立编剧署名",
+              "synopsis": "在好友去世后，安娜花十年建造一座按三分之一比例复原的房屋模型，并在其中安放好友的木偶。影片交织好友生命最后一年的真实影像与安娜的艺术重构，追问记忆、哀悼与创造如何延续关系。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202610484.html"
+            },
+            {
+              "title": "Chronicles From the Siege",
+              "awards": [
+                "Perspectives单元·最佳处女作奖"
+              ],
+              "country": "阿尔及利亚、法国、巴勒斯坦",
+              "director": "Abdallah Alkhatib",
+              "writer": "Abdallah Alkhatib",
+              "synopsis": "一座城市遭到围困，一群普通人被迫在饥饿、医疗匮乏、狙击与轰炸中寻找生存方式。影片通过群像呈现战争如何侵入日常生活，也呈现人们在极端处境中对友谊、爱情与尊严的坚持。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202610606.html"
+            },
+            {
+              "title": "Forêt Ivre (Forest High)",
+              "awards": [
+                "Perspectives单元·评审团特别提及"
+              ],
+              "country": "比利时、法国",
+              "director": "Manon Coubia",
+              "writer": "Manon Coubia",
+              "synopsis": "在阿尔卑斯山北部，安妮、埃莱娜和苏珊轮流照看一间山间小屋。随着季节更替，徒步者来来往往，三位选择远离山谷社会生活的女性也逐渐面对各自的秘密与孤独。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202605344.html"
+            },
+            {
+              "title": "If Pigeons Turned to Gold",
+              "awards": [
+                "柏林电影节纪录片奖",
+                "卡里加里电影奖"
+              ],
+              "country": "捷克、斯洛伐克",
+              "director": "Pepa Lubojacki",
+              "writer": "Pepa Lubojacki",
+              "synopsis": "导演以五年时间记录自己的家庭，尤其是酗酒且无家可归的兄弟。影片将长期观察、日记式影像、文字装置与AI动画照片交织，呈现代际创伤、成瘾与亲情中的脆弱和修复可能。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202607964.html"
+            },
+            {
+              "title": "TUTU",
+              "awards": [
+                "柏林电影节纪录片奖·特别提及",
+                "和平电影奖"
+              ],
+              "country": "英国",
+              "director": "Sam Pollard",
+              "writer": "纪录片；官方节目页未列独立编剧署名",
+              "synopsis": "影片通过此前未公开的档案影像与亲历者讲述，回望南非大主教德斯蒙德·图图如何成为反抗压迫、倡导正义与宽恕的重要声音。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202609071.html"
+            },
+            {
+              "title": "Was an Empfindsamkeit bleibt (Sometimes, I Imagine Them All at a Party)",
+              "awards": [
+                "柏林电影节纪录片奖·特别提及"
+              ],
+              "country": "德国",
+              "director": "Daniela Magnani Hüller",
+              "writer": "Daniela Magnani Hüller",
+              "synopsis": "导演以自传性纪录片回望自己曾遭遇的性别暴力，重新走访相关人物与机构，追问当年事件中的沉默、失职与责任，并尝试夺回讲述自身经历的主动权。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202615725.html"
+            },
+            {
+              "title": "Yawman ma walad (Someday a Child)",
+              "awards": [
+                "国际短片评审团·金熊奖最佳短片"
+              ],
+              "country": "法国、罗马尼亚、黎巴嫩",
+              "director": "Marie-Rose Osta",
+              "writer": "Marie-Rose Osta",
+              "synopsis": "在一座尚未完工的水泥房屋里，一个十一岁男孩尝试控制自己的超能力，年迈的叔叔却不断试图将他塑造成符合社会规范的孩子。战争飞机的轰鸣与惩罚让两人的冲突不断升级。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202605355.html"
+            },
+            {
+              "title": "A Woman’s Place Is Everywhere",
+              "awards": [
+                "国际短片评审团·银熊奖短片评审团奖"
+              ],
+              "country": "美国",
+              "director": "Fanny Texier",
+              "writer": "纪录片；官方节目页未列独立编剧署名",
+              "synopsis": "一对双胞胎姐妹长期居住在纽约布鲁克林一间受租金管制的仓库阁楼。母亲去世后，她们面临驱逐，城市变迁、家庭记忆与其中一人意外怀孕交织成关于哀悼、姐妹情谊和母性的故事。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202615446.html"
+            },
+            {
+              "title": "Di san xian (Kleptomania)",
+              "awards": [
+                "柏林短片单元·CUPRA电影人奖"
+              ],
+              "country": "中国",
+              "director": "Jingkai Qu",
+              "writer": "Jingkai Qu",
+              "synopsis": "在中国东北一座衰败的工业城市里，一个叛逆男孩试图寻找自己的位置，却不断遭遇成年世界的冷漠、粗暴与暴力。影片以碎片化影像描绘一幅阴郁的社会图景。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202611068.html"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "venice",
@@ -51,7 +416,185 @@
       "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。",
       "officialUrl": "https://www.labiennale.org/en/cinema",
       "archiveUrl": "https://www.labiennale.org/en/history-venice-film-festival",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第83届（2026年9月2日至12日）",
+          "jury": "主竞赛评审团：主席 Maggie Gyllenhaal；成员 Kaouther Ben Hania、Daniel Blumberg、Francesco Casetti、Xavier Giannoli、Shahrbanoo Sadat、Johnnie To。地平线评审团：主席 Valérie Donzelli；成员 Peter Becker、Elizabeth Lo、David Pablos、Barbara Ronchi。最佳处女作评审团：主席 Carolina Cavalli；成员 Akinola Davies Jr、Ted Hope。威尼斯经典评审团：主席 Daniele Vicari，由24名意大利大学电影专业学生组成。威尼斯沉浸式评审团：主席 Paul Raphaël；成员 Négar Motevalymeidanshah、Kate Voet。",
+          "theme": "官方未公布统一年度主题。本届正式获奖记录涵盖主竞赛、地平线、最佳处女作、威尼斯聚焦及威尼斯经典单元；沉浸式单元的作品奖项另属沉浸式项目，不计入本电影长短片目录。",
+          "sourceUrl": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+          "films": [
+            {
+              "title": "Kvinde Ukendt (Woman Unknown)",
+              "awards": [
+                "金狮奖·最佳影片",
+                "沃尔庇杯·最佳女演员（Mathilde Arcel）"
+              ],
+              "country": "丹麦、瑞典、拉脱维亚",
+              "director": "May el-Toukhy",
+              "writer": "Maren Louise Käehne、May el-Toukhy",
+              "synopsis": "年轻女佣玛丽即将嫁给雇主、一位年长的富有鳏夫，但她隐瞒着一段可能改变婚事的往事。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/kvinde-ukendt-woman-unknown"
+            },
+            {
+              "title": "Ga-neung-han sa-rang (Possible Love)",
+              "awards": [
+                "银狮奖·评审团大奖"
+              ],
+              "country": "韩国",
+              "director": "李沧东",
+              "writer": "李沧东、吴正美",
+              "synopsis": "一名遭遇裁员的工人与妻子，以及一位纪录片导演与其伴侣因拍摄纪录片相遇，两个家庭的生活与隐秘欲望逐渐交错。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/ga-neung-han-sa-rang-possible-love"
+            },
+            {
+              "title": "DAU",
+              "awards": [
+                "银狮奖·最佳导演（Ilya Khrzhanovsky）"
+              ],
+              "country": "德国、法国、瑞典",
+              "director": "Ilya Khrzhanovsky",
+              "writer": "Ilya Khrzhanovsky、Susanne Marian、Vladimir Sorokin、Ilia Permyakov",
+              "synopsis": "影片以苏联原子弹研发时期的物理学家为灵感，描绘一位科学家进入封闭研究机构后，在权力、监控、特权与个人自由之间逐渐失去自主的经历。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/dau"
+            },
+            {
+              "title": "Wild Horse Nine",
+              "awards": [
+                "沃尔庇杯·最佳男演员（John Malkovich）"
+              ],
+              "country": "英国、美国、智利",
+              "director": "Martin McDonagh",
+              "writer": "Martin McDonagh",
+              "synopsis": "1973年智利政变前夕，两名中情局特工被派往复活节岛执行任务。随着旧日秘密与新的关系浮现，这趟远行逐渐偏离原定轨道。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/wild-horse-nine"
+            },
+            {
+              "title": "Un bon petit soldat (A Good Little Soldier)",
+              "awards": [
+                "主竞赛·最佳剧本"
+              ],
+              "country": "法国",
+              "director": "Stéphane Brizé",
+              "writer": "Stéphane Brizé、Coralie Amédéo、Olivier Gorce",
+              "synopsis": "43岁的企业高管卡拉被任命为大型企业的人力资源经理，负责员工福祉，却必须同时执行上级设定的绩效目标。当她发现企业存在有害管理行为，职业忠诚与个人良知发生冲突。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/un-bon-petit-soldat"
+            },
+            {
+              "title": "NAZA",
+              "awards": [
+                "主竞赛·评审团特别奖"
+              ],
+              "country": "英国",
+              "director": "Yuval Abraham、Rachel Szor",
+              "writer": "Yuval Abraham、Rachel Szor",
+              "synopsis": "影片通过特拉维夫屋顶上的夜间谈话与记录，揭示军事与情报系统如何运作，以及技术系统如何参与加沙平民伤亡的预判与决策。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/naza"
+            },
+            {
+              "title": "15/18 (A Place to Heal)",
+              "awards": [
+                "马切洛·马斯楚安尼奖·最佳新人演员（Malou Khebizi）"
+              ],
+              "country": "法国",
+              "director": "Cédric Kahn",
+              "writer": "Cédric Kahn、Kahina Le Querrec",
+              "synopsis": "17岁的露西亚被警方送入一家公立医院的青少年精神科病房，在那里重逢旧友，也认识了其他正在与各自困境抗争的年轻人。医护团队在资源紧张的现实中努力照护患者、倾听家庭。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/1518-place-heal"
+            },
+            {
+              "title": "Un détour par Diane (Diane in the Loop)",
+              "awards": [
+                "地平线单元·最佳影片"
+              ],
+              "country": "比利时、法国",
+              "director": "Ann Sirot、Raphaël Balboni",
+              "writer": "Ann Sirot、Raphaël Balboni",
+              "synopsis": "戴安既厌恶又渴望男性。得知母亲在自己出生前曾遭受强暴后，她决意复仇；母亲却只想重新成为自己。一个想记住，一个想忘记，母女之间的张力不断升高。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/un-d%C3%A9tour-par-diane"
+            },
+            {
+              "title": "Mia mera sti zoi tis tzo: kefalaio Faidra (A Day in the Life of Jo: Chapter Phaedra)",
+              "awards": [
+                "地平线单元·最佳导演（Jacqueline Lentzou）"
+              ],
+              "country": "希腊、德国、法国",
+              "director": "Jacqueline Lentzou",
+              "writer": "Jacqueline Lentzou",
+              "synopsis": "十五岁的乔敏感、忧郁而叛逆，她梦见自己的死亡。梦境中的细微征兆与象征悄然进入日常生活，但她尚未意识到这些迹象的意义。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/mia-mera-sti-zoi-tis-tzo-kefalaio-faidra-day-life-jo-chapter-phaedra"
+            },
+            {
+              "title": "La maison du vent (House of the Wind)",
+              "awards": [
+                "地平线单元·评审团特别奖",
+                "路易吉·德·劳伦蒂斯奖·最佳处女作"
+              ],
+              "country": "喀麦隆、法国、比利时、贝宁、沙特阿拉伯、卡塔尔",
+              "director": "Auguste Bernard Kouemo Yanghu",
+              "writer": "Auguste Bernard Kouemo Yanghu",
+              "synopsis": "80岁的约瑟特独自生活在喀麦隆雅温得。孩子们都已远赴西方，她希望他们回乡建房；与邻居年轻女子萨拉意外建立的亲密关系，却打破了她对家庭和未来的安排。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/la-maison-du-vent-house-wind"
+            },
+            {
+              "title": "Moragheb (Falling House)",
+              "awards": [
+                "地平线单元·最佳女演员（Laleh Marzban）"
+              ],
+              "country": "伊朗、美国、德国",
+              "director": "Mohsen Gharaei",
+              "writer": "Mohsen Gharaei、Amirmohammad Abdi",
+              "synopsis": "德黑兰郊区一个普通家庭面临住房被大型改造项目拆除的危机。父亲身为狱警遭到腐败指控，大女儿则秘密计划离开伊朗成为模特，家庭内部的矛盾随之浮现。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/moragheb-falling-house"
+            },
+            {
+              "title": "I figli della scimmia (The Children of the Monkey)",
+              "awards": [
+                "地平线单元·最佳男演员（Riccardo Scamarcio）",
+                "地平线单元·最佳剧本"
+              ],
+              "country": "意大利",
+              "director": "Tommaso Landucci",
+              "writer": "Tommaso Landucci、Damiano Femfert",
+              "synopsis": "达里奥将全部心力投入需要照护的孩子，并与青春期侄子建立越来越亲密的关系。他逐渐把侄子视作自己理想中的儿子，这种投射与未说出口的欲望最终冲击整个家庭。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/i-figli-della-scimmia"
+            },
+            {
+              "title": "Quelques instants de bonheur (A Few Moments of Happiness)",
+              "awards": [
+                "地平线单元·最佳短片"
+              ],
+              "country": "法国、英国、黎巴嫩",
+              "director": "Shaden Safieddine Tazi",
+              "writer": "Shaden Safieddine Tazi",
+              "synopsis": "一位身在巴黎的黎巴嫩年轻导演通过手机观看故乡战事。她记录屏幕、家人的声音和日常沉默，以数字生活影像呈现一代人在远方目睹故土遭受破坏时的无力、牵挂与流亡经验。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/quelques-instants-de-bonheur-2026-09-03-16-45"
+            },
+            {
+              "title": "Eu contez (I Matter)",
+              "awards": [
+                "威尼斯聚焦单元·观众奖（Armani Beauty Audience Award）"
+              ],
+              "country": "罗马尼亚、德国、比利时",
+              "director": "Alina Şerban",
+              "writer": "Alina Şerban",
+              "synopsis": "年轻的罗姆女孩丽贝卡面临被迫离开孤儿院的处境，同时等待即将出狱的父亲。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venice-spotlight/eu-contez-i-matter"
+            },
+            {
+              "title": "La lunga notte del '43 (Long Night of 1943)",
+              "awards": [
+                "威尼斯经典单元·最佳修复影片"
+              ],
+              "country": "意大利",
+              "director": "Florestano Vancini",
+              "writer": "Ennio De Concini、Pier Paolo Pasolini、Florestano Vancini",
+              "synopsis": "1943年末的费拉拉，一名瘫痪的药剂师从窗前观察法西斯势力重组、准备报复与清洗的城市。个人生活与历史暴力在雾气笼罩的街道上交织。",
+              "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venice-classics/la-lunga-notte-del-43-long-night-1943"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "locarno",
