@@ -7625,7 +7625,7 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第44届（2026）",
-        "note": "已登记2026届次；国际竞赛与伊朗电影单元获奖名单尚待核验，暂不以入围片单代替获奖。",
+        "note": "注意：媒体所称“第44届Fajr Film Festival”指伊朗国家电影节，与本条目所列Fajr International Film Festival并非同一赛事，不能混用其获奖名单。当前仅登记国际电影节届次，尚未找到可核验的2026届官方获奖公告，因此保留待补录。",
         "sourceUrl": "https://www.fajriff.com/"
       },
       "archiveStatus": "获奖档案待补录",
@@ -7753,8 +7753,9 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第32届（2026）",
-        "note": "已登记2026届次；官方竞赛获奖名单及影片资料待补录。",
-        "sourceUrl": "https://kiff.in/"
+        "note": "第32届KIFF官方届次资料已登记；FIAPF节展目录列明本届举办日期为2026年12月16日至23日。以2026年12月5日为核验时点，节展尚未开幕，获奖名单尚未产生，后续将按官方Winners页面逐项补录。",
+        "sourceUrl": "https://fiapf.org/festivals/kolkata-international-film-festival/",
+        "officialArchiveUrl": "https://kiff.in/"
       },
       "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null
@@ -8258,7 +8259,7 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第21届（2026）",
-        "note": "已录入主竞赛、Next Wave、Horror及短片单元的16项影片获奖记录，并单列2个Fantastic Pitches产业项目。名单依据转载的节展获奖新闻稿，另以Film Threat报道交叉核验；Audience Award在一篇第三方报道中出现不同结果，当前按新闻稿转载文本记录为《Five More Minutes》，因此本届仍保留“获奖档案待补录”状态，待直接官方页面核验。",
+        "note": "2026获奖名单全文转载于Film Combat Syndicate，并由Film Threat交叉核验，已录入主竞赛、Next Wave、Horror及短片单元的16项影片记录和2个Fantastic Pitches产业项目。Audience Award存在来源冲突：新闻稿转载文本与Film Threat列为《Five More Minutes》，Reel News Daily则称《Girl in the Night》获奖。因未找到可直接访问的官方获奖公告，本届继续标记待补录，待核实该奖项后再转为完整档案。",
         "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
       },
       "archiveStatus": "获奖档案待补录",
@@ -8278,8 +8279,9 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第25届（2026）",
-        "note": "官方资料确认2026年7月10日至26日举行；Uncaged、观众奖及其他奖项的完整获奖名单待补录。",
-        "sourceUrl": "https://www.nyaff.org/"
+        "note": "NYAFF官方2026年第二轮新闻稿确认第25届于2026年7月10日至26日举行，并说明Uncaged获奖者将在7月26日闭幕颁奖礼公布。当前可访问的官方2026新闻稿仍以片单与提名为主，尚未找到正式获奖公告或完整获奖名单，因此暂不根据非官方转述补录。",
+        "sourceUrl": "https://www.nyaff.org/press-release/2026-2",
+        "officialArchiveUrl": "https://www.nyaff.org/nyaff26/schedule"
       },
       "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null
