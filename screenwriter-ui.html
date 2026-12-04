@@ -1364,6 +1364,7 @@ function openStoryboardHome(restore,route){
    if(!doc)throw new Error("原分镜头资料已不存在");
    $("sb-work").hidden=false;return sbLoad(project,doc)
   }).catch(function(e){sbStatus("恢复失败："+e.message);toast("分镜头页面恢复失败："+e.message)})
+ }
 }
 $("sb-project").onchange=function(){$("sb-custom-field").hidden=this.value!=="__custom__";if(this.value==="__custom__")$("sb-custom-name").focus()};
 $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-admin")openAdminDashboard()});
