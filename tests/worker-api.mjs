@@ -90,6 +90,26 @@ const malformedLoginResponse = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' }, body: '{',
 }, envBase)
 assert.equal(malformedLoginResponse.status, 400, 'malformed login JSON must return 400')
+let loginLookupEmail
+const loginSql = async (strings, ...values) => {
+  const query = strings.join('?')
+  if (query.includes('from users where email=')) {
+    loginLookupEmail = values[0]
+    return []
+  }
+  throw new Error(`Unexpected login SQL: ${query}`)
+}
+const validEmailLogin = await app.request('/api/auth/login', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'writer@example.com', password: 'correct-horse-battery-staple' }),
+}, { ...envBase, __testSql: loginSql })
+assert.equal(validEmailLogin.status, 401, 'valid email syntax must reach credential lookup')
+assert.equal(loginLookupEmail, 'writer@example.com', 'login must normalize and query a valid email')
+const malformedEmailLogin = await app.request('/api/auth/login', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'writer@example.com', password: 'correct-horse-battery-staple' }),
+}, { ...envBase, __testSql: loginSql })
+assert.equal(malformedEmailLogin.status, 401)
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
 }, { ...envBase, __testSql: plotSql })
