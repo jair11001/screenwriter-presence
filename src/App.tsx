@@ -38,7 +38,7 @@ export default function App() {
   const [materials,setMaterials] = useState<ApiMaterial[]>([])
   const [materialId,setMaterialId] = useState('')
   const [view,setView] = useState<'editor'|'projects'|'characters'|'episodes'|'threads'>('projects')
-  const [drawerOpen,setDrawerOpen] = useState(true)
+  const [drawerOpen,setDrawerOpen] = useState(false)
   const [workspacePanel,setWorkspacePanel] = useState<'scenes'|'pages'|'assist'|'versions'>('scenes')
   const transitionView=(next:typeof view)=>{if(motionRef.current)motionRef.current.navigate(()=>setView(next));else setView(next)}
   const [query,setQuery] = useState('')
