@@ -618,12 +618,14 @@ export default function App() {
   }
   const exportCanonicalScreenplay=async(format:'docx'|'pdf'|'txt')=>{
     if(!activeId||!active)return
+    const printWindow=format==='pdf'?window.open('about:blank','_blank'):undefined
+    if(format==='pdf'&&!printWindow){setNotice('浏览器阻止了打印窗口，请允许本站打开弹窗后重试。');return}
     try{
       const screenplay=await screenplayRepository.load(activeId)
-      if(!screenplay.scenes.length){setNotice('当前项目还没有已保存的场次正文，暂不能导出整部剧本');return}
+      if(!screenplay.scenes.length){printWindow?.close();setNotice('当前项目还没有已保存的场次正文，暂不能导出整部剧本');return}
       const title='文学剧本'
       if(format==='docx'){const {exportScreenplayDocx}=await import('./lib/exportDocx');await exportScreenplayDocx(screenplay.html,title,active.title)}
-      else if(format==='pdf')printScreenplay(screenplay.html,title,active.title)
+      else if(format==='pdf')printScreenplay(screenplay.html,title,active.title,printWindow)
       else{
         const blob=new Blob(['\ufeff'+screenplay.plainText],{type:'text/plain;charset=utf-8'})
         const url=URL.createObjectURL(blob)
@@ -632,7 +634,7 @@ export default function App() {
         URL.revokeObjectURL(url)
       }
       setNotice('已按场次目录导出云端已保存的整部剧本文本')
-    }catch(e){setNotice(e instanceof Error?e.message:'整部剧本导出失败')}
+    }catch(e){printWindow?.close();setNotice(e instanceof Error?e.message:'整部剧本导出失败')}
   }
   const exportDocx=async()=>{
     if(!editor||!activeMaterial||!active)return
