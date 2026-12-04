@@ -67,7 +67,7 @@ try{
   if(path.endsWith('/revisions')&&method==='GET')return json({revisions:[]})
   return json({error:'Unexpected QA request '+method+' '+path},404)
  })
- await page.goto(baseURL+'/screenwriter-ui.html',{waitUntil:'networkidle'})
+ await page.goto(baseURL+'/',{waitUntil:'networkidle'})
  await page.getByRole('button',{name:'注册'}).click()
  await page.locator('#em').fill('writer@example.invalid')
  await page.locator('#pw').fill('qa-password-2026')
