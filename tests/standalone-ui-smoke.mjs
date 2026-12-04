@@ -9,6 +9,7 @@ const projectId='11111111-1111-4111-8111-111111111111'
 const pitchId='22222222-2222-4222-8222-222222222222'
 const synopsisId='33333333-3333-4333-8333-333333333333'
 const scriptId='44444444-4444-4444-8444-444444444444'
+const storyboardId='55555555-5555-4555-8555-555555555555'
 const updatedAt='2026-12-04T00:00:00.000Z'
 
 try{
@@ -24,11 +25,13 @@ try{
   if(path===`/api/projects/${projectId}/materials`)return json({materials:[
    {id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
-   {id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
+   {id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
   ]})
   if(path===`/api/materials/${pitchId}`&&method==='GET')return json({material:{id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{v:2,k:'pitch',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${synopsisId}`&&method==='GET')return json({material:{id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{v:2,k:'synopsis',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${scriptId}`&&method==='GET')return json({material:{id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{v:2,k:'script',b:[['s',''],['','']]},plain_text:'',updated_at:updatedAt}})
+  if(path===`/api/materials/${storyboardId}`&&method==='GET')return json({material:{id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{v:3,kind:'storyboard',shots:[]},plain_text:'',updated_at:updatedAt}})
   if(path.startsWith('/api/materials/')&&method==='PATCH'){
    patchCount++
    const body=req.postDataJSON()
@@ -78,6 +81,19 @@ try{
  await page.locator('#pa p[data-t="s"]').filter({hasText:'内景 · 老屋 · 夜'}).waitFor()
  if(!(await page.locator('#pa p[data-t="c"]').innerText()).includes('陈默'))throw new Error('FDX character cue was not parsed into screenplay format')
  if(!(await page.locator('#pa p[data-t="d"]').innerText()).includes('这是导入格式识别测试'))throw new Error('FDX dialogue was not parsed into screenplay format')
+ await page.locator('[data-mnav="menu"]').click()
+ await page.locator('.mt[data-id="'+storyboardId+'"]').click()
+ await page.locator('.shot-table').waitFor()
+ if(await page.locator('[data-shot="lens"]').count())throw new Error('Storyboard still exposes a focal-length field')
+ await page.locator('[data-shot="shotSize"]').first().fill('特写')
+ await page.locator('[data-shot="movement"]').first().fill('缓慢推镜')
+ await page.locator('[data-shot="content"]').first().fill('人物在窗边停下')
+ await page.locator('[data-shot="lighting"]').first().fill('侧逆光')
+ await page.locator('[data-shot="sound"]').first().fill('雨声与远处车流')
+ const csvDownload=page.waitForEvent('download')
+ await page.locator('#export-shots').click()
+ const csvFile=await csvDownload,path=await csvFile.path(),csvText=await (await import('node:fs/promises')).readFile(path,'utf8')
+ if(!csvText.includes('人物在窗边停下')||csvText.includes('焦段'))throw new Error('Storyboard CSV export is missing content or includes a focal-length column')
  for(const key of ['scn','pgs','ast','ver']){
   await page.locator('[data-mnav="'+key+'"]').click()
   if(!(await page.locator('.panel').evaluate(el=>el.classList.contains('mobile-open'))))throw new Error('Mobile panel did not open for '+key)
