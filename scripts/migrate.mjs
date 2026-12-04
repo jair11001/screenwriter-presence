@@ -1,6 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { neon } from '@neondatabase/serverless';
+import { splitSqlStatements } from './sql-splitter.mjs';
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -33,10 +34,7 @@ for (const file of files) {
   }
 
   const source = await readFile(join(migrationsDirectory, file), 'utf8');
-  const statements = source
-    .split(';')
-    .map((statement) => statement.trim())
-    .filter((statement) => statement.length > 0);
+  const statements = splitSqlStatements(source);
 
   for (const statement of statements) {
     await sql.query(statement);
