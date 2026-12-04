@@ -9,7 +9,7 @@ import SceneComposer from './editor/SceneComposer'
 import { printScreenplay } from './lib/export'
 import { screenplayRepository } from './lib/screenplayRepository'
 import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './lib/api'
-import { getMaterialDefinition, materialTypeOptions } from './domain/materials'
+import { getDefaultMaterialTargets, getMaterialDefinition, materialTypeOptions } from './domain/materials'
 import { projectTypes } from './domain/projectTypes'
 import { EMPTY_DOCUMENT as emptyDoc, initialMaterialContent, normalizeMaterialHtml } from './domain/materialContent'
 import { isMaterialConflictError, materialTargetsChanged } from './domain/materialSave'
@@ -28,21 +28,6 @@ type AdminUser = {id:string;email:string;role:string;status:string;project_limit
 type StoryboardShot = {id:string;shotNumber:string;duration:string;shotSize:string;angle:string;movement:string;content:string;lighting:string;sound:string;lens:string;notes:string}
 const emptyShot=(number:number):StoryboardShot=>({id:crypto.randomUUID(),shotNumber:String(number).padStart(3,'0'),duration:'',shotSize:'',angle:'',movement:'',content:'',lighting:'',sound:'',lens:'',notes:''})
 
-function defaultMaterialTargets(type:string):{min:number;max:number} {
-  const targets:Record<string,{min:number;max:number}>={
-    '一句话故事':{min:30,max:100},
-    '故事梗概':{min:800,max:1500},
-    '投稿梗概（300—500字）':{min:300,max:500},
-    '项目梗概':{min:800,max:1500},
-    '分集梗概':{min:300,max:800},
-    '分集大纲':{min:600,max:1200},
-    '人物小传':{min:500,max:900},
-    '全剧人物小传':{min:500,max:1000},
-    '选题策划':{min:500,max:1200},
-    '创作阐述':{min:800,max:1500},
-  }
-  return targets[type]??{min:0,max:0}
-}
 
 export default function App() {
   const motionRef = useRef<ReturnType<typeof initMotion>|null>(null)
@@ -319,7 +304,7 @@ export default function App() {
         materialRevisionsRef.current.set(materialId,revision)
       }
       setMaterialUpdatedAt(activeMaterial.updated_at)
-      const defaults=defaultMaterialTargets(activeMaterial.material_type)
+      const defaults=getDefaultMaterialTargets(activeMaterial.material_type)
       const minTarget=activeMaterial.target_min_words??defaults.min
       const maxTarget=activeMaterial.target_max_words??defaults.max
       setTargetMinWords(minTarget)
