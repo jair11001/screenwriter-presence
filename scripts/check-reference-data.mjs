@@ -55,6 +55,10 @@ const archiveStatusCounts = festivals.festivals.reduce((counts, festival) => {
   return counts;
 }, {});
 assert.deepEqual(archiveStatusCounts, {"已有获奖档案":49,"获奖档案待补录":5,"非竞赛型节展":2}, "festival archive status totals must match the 56-entry catalogue");
+const fantasticFest = festivals.festivals.find(f => f.id === "fantastic-fest");
+const fantasticEdition = fantasticFest && fantasticFest.awards.find(e => e.year === 2026);
+assert.ok(fantasticFest && fantasticFest.archiveStatus === "获奖档案待补录" && fantasticFest.latestVerifiedAwardYear === 2026, "Fantastic Fest 2026 must preserve its pending status while award-source discrepancy remains");
+assert.ok(fantasticEdition && fantasticEdition.films.length === 16 && fantasticEdition.otherAwards.length === 2 && fantasticEdition.sourceUrl, "Fantastic Fest 2026 must retain the verified feature, shorts and pitch-project awards with provenance");
 const toronto = festivals.festivals.find(f => f.id === "toronto");
 const toronto2026 = toronto && toronto.awards.find(e => e.year === 2026);
 assert.ok(toronto && toronto.archiveStatus === "获奖档案待补录" && toronto.latestVerifiedAwardYear === 2026, "TIFF 2026 must remain marked pending while partial awards are verified");
