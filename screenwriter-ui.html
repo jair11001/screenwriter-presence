@@ -1197,7 +1197,7 @@ var SCRIPT_ACTIVE=SCRIPT_FORMATS["电影"];
 function configureScriptFormat(type){
  var cfg=SCRIPT_FORMATS[type]||SCRIPT_FORMATS["电影"];SCRIPT_ACTIVE=cfg;
  T=cfg.labels.map(function(label,i){return[label,["",cfg.unitKey||"s","c","d","b","t"][i]]});
- PH={pb:"","":cfg.hints[0],s:cfg.hints[1],c:cfg.hints[2],d:cfg.hints[3],b:cfg.hints[4],t:cfg.hints[5]};
+ PH={pb:"","":cfg.hints[0],c:cfg.hints[2],d:cfg.hints[3],b:cfg.hints[4],t:cfg.hints[5]};PH[cfg.unitKey||"s"]=cfg.hints[1];
  TYPES={};T.forEach(function(item){if(item[1])TYPES[item[1]]=1});TYPES.pb=1;
  NEXT={};NEXT[cfg.unitKey||"s"]="";NEXT.c="d";NEXT.d="";NEXT.b="d";NEXT.t=cfg.unitKey||"s";NEXT[""]="";
  tb.textContent="";tb.setAttribute("aria-label",type+"正文格式");
