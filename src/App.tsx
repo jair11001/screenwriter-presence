@@ -540,9 +540,10 @@ export default function App() {
       setMaterials(items=>items.map(item=>item.id===materialId?latest:item))
       materialUpdatedAtByIdRef.current.set(materialId,latest.updated_at)
       materialTargetsRef.current.set(materialId,{min:latest.target_min_words??0,max:latest.target_max_words??0})
-      materialRevisionCounterRef.current=0
-      materialRevisionsRef.current.set(materialId,0)
-      materialSavedRevisionsRef.current.set(materialId,0)
+      const resolvedRevision=materialRevisionCounterRef.current+1
+      materialRevisionCounterRef.current=resolvedRevision
+      materialRevisionsRef.current.set(materialId,resolvedRevision)
+      materialSavedRevisionsRef.current.set(materialId,resolvedRevision)
       setMaterialUpdatedAt(latest.updated_at)
       setTargetMinWords(latest.target_min_words??0)
       setWordTarget(latest.target_max_words??0)
