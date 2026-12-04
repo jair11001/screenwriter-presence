@@ -157,7 +157,7 @@ export default function App() {
     return()=>{instance.destroy();motionRef.current=null}
   },[])
 
-  useEffect(()=>{motionRef.current?.scan()},[user,view,projects.length,activeId])
+  useEffect(()=>{motionRef.current?.scan()},[authReady,user,view,projects.length,activeId])
 
   useEffect(()=>{
     if(!getToken()){setAuthReady(true);return}
