@@ -55,7 +55,7 @@ const importedScenes = screenplayImport.groupImportedParagraphs([
   {type:'action',text:'风卷起路边的尘土。'},
 ])
 assert.equal(importedScenes.length,2,'script import must split text into separate scenes')
-assert.ok(importedScenes[0].html.includes('data-screenplay="sceneHeading"'),'imported scene headings must become native screenplay nodes')
+assert.equal(importedScenes[0].heading,'内景 · 老矿区办公室 · 日','scene heading must be stored in the scene heading field')
 assert.ok(importedScenes[0].html.includes('data-screenplay="dialogue"'),'imported dialogue must become a native dialogue node')
 assert.ok(importedScenes[1].plainText.includes('风卷起路边的尘土'),'imported scene text must be preserved')
 
