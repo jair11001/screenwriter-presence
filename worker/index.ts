@@ -205,14 +205,46 @@ app.get('/api/revisions/:id', async c => {
   return c.json({revision:rows[0]})
 })
 app.post('/api/revisions/:id/restore', async c => {
-  const owned=await sqlFor(c.env)`select r.id,r.material_id,r.project_id,r.version_label,r.content_json,r.plain_text from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
-  if(!owned.length)return c.json({error:'版本不存在或材料已删除'},404)
-  const revision=owned[0] as {id:string;material_id:string;project_id:string;version_label:string;content_json:Record<string,unknown>;plain_text:string}
-  const updated=await sqlFor(c.env)`update creative_materials set content_json=${JSON.stringify(revision.content_json)}::jsonb,plain_text=${revision.plain_text},updated_at=now() where id=${revision.material_id} returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,updated_at`
-  const next=await sqlFor(c.env)`select coalesce(max(revision_number),0)+1 as next from document_revisions where material_id=${revision.material_id}`
-  const number=Number((next[0] as {next:number}).next)
-  await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${revision.project_id},${revision.material_id},${'恢复版本 '+revision.version_label},${number},${JSON.stringify(revision.content_json)}::jsonb,${revision.plain_text},${'由历史版本恢复：'+revision.version_label},${c.get('userId')})`
-  return c.json({material:updated[0],restoredFrom:revision.version_label})
+  const body=await c.req.json<{expectedUpdatedAt?:string}>()
+  if(typeof body.expectedUpdatedAt!=='string'||!body.expectedUpdatedAt.trim())return c.json({error:'恢复前请刷新材料，缺少当前版本校验信息'},400)
+  const restored=await sqlFor(c.env)`with target_revision as (
+    select r.id,r.material_id,r.project_id,r.version_label,r.content_json,r.plain_text
+    from document_revisions r
+    join projects p on p.id=r.project_id
+    join creative_materials m on m.id=r.material_id
+    where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null
+    limit 1
+  ), current_material as (
+    select m.id,m.project_id,m.content_json,m.plain_text
+    from creative_materials m
+    join projects p on p.id=m.project_id
+    join target_revision r on r.material_id=m.id and r.project_id=m.project_id
+    where p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null
+      and m.updated_at=${body.expectedUpdatedAt}::timestamptz
+    for update of m
+  ), next_revision as (
+    select coalesce(max(d.revision_number),0)+1 as number
+    from document_revisions d
+    join current_material m on m.id=d.material_id
+  ), snapshot as (
+    insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by)
+    select m.project_id,m.id,'恢复前自动快照',n.number,m.content_json,m.plain_text,'历史版本恢复前的当前内容自动快照',${c.get('userId')}
+    from current_material m cross join next_revision n
+    returning id
+  ), applied as (
+    update creative_materials m
+    set content_json=r.content_json,plain_text=r.plain_text,updated_at=now()
+    from current_material current, target_revision r, snapshot saved
+    where m.id=current.id and r.material_id=m.id
+    returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at
+  )
+  select * from applied`
+  if(!restored.length){
+    const exists=await sqlFor(c.env)`select r.id from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
+    return exists.length?c.json({error:'材料已在其他位置更新，请刷新后重新确认恢复'},409):c.json({error:'版本不存在或材料已删除'},404)
+  }
+  const revision=await sqlFor(c.env)`select version_label from document_revisions where id=${c.req.param('id')} limit 1`
+  return c.json({material:restored[0],restoredFrom:String((revision[0] as {version_label:string}).version_label),snapshotCreated:true})
 })
 
 
