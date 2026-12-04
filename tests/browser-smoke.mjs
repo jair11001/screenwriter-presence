@@ -185,6 +185,9 @@ async function verifyPlotThreadWorkflow(viewport) {
   const editorSurface = page.locator('.script-prose[contenteditable="true"]')
   await editorSurface.waitFor({ state: 'visible' })
   const paper = page.locator('.sw-paper-scroll')
+  // Let material hydration, local-draft recovery and the save-suppression release settle
+  // before taking the baseline; otherwise the hydration revision can be mistaken for typing.
+  await page.waitForTimeout(500)
   const revisionBeforeEdit = Number(await paper.getAttribute('data-editor-revision') || 0)
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH', { timeout: 15000 })
   await editorSurface.click()
