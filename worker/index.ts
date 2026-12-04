@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ADMIN_EMAILS?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ADMIN_EMAILS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -157,6 +157,37 @@ app.post('/api/auth/login', async c => {
   return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
 })
 app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??10,status:u?.status??'active'}}) })
+app.post('/api/presence/heartbeat', async c => {
+  await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
+  return c.json({ok:true,recordedAt:new Date().toISOString()})
+})
+app.get('/api/admin/metrics', async c => {
+  if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
+  const rows=await sqlFor(c.env)`select
+    (select count(*)::int from users where deleted_at is null) as total_users,
+    (select count(*)::int from users where deleted_at is null and status='active') as active_users,
+    (select count(*)::int from projects where deleted_at is null) as total_projects,
+    (select count(*)::int from creative_materials where deleted_at is null) as total_materials,
+    (select count(*)::int from document_revisions) as total_revisions,
+    (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
+    pg_database_size(current_database())::text as database_bytes,
+    (select max(updated_at) from projects where deleted_at is null) as latest_project_update`
+  const row=rows[0] as Record<string,unknown>
+  const usedBytes=Number(row.database_bytes??0)
+  const configuredLimit=Number(c.env.ADMIN_STORAGE_LIMIT_BYTES??0)
+  const storageLimitBytes=Number.isFinite(configuredLimit)&&configuredLimit>0?Math.floor(configuredLimit):null
+  const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
+  return c.json({
+    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
+    totalProjects:Number(row.total_projects??0),totalMaterials:Number(row.total_materials??0),
+    totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
+    databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
+    estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/3),
+    estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(3*30000)),
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；剩余字数按每个中文字符约3字节估算，包含数据库索引与结构开销，属于容量估算而非可写入字数承诺。',
+    latestProjectUpdate:row.latest_project_update
+  })
+})
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
