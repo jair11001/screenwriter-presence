@@ -832,7 +832,9 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 /* Prefer durable local storage, fall back to tab storage, then memory for restricted mobile webviews. */
 var SW_STORAGE=(function(){
  function usable(s){try{var k="__sw_storage_probe__";s.setItem(k,"1");s.removeItem(k);return s}catch(e){return null}}
- return usable(window.localStorage)||usable(window.sessionStorage)||(function(){var memory=Object.create(null);return{getItem:function(k){return Object.prototype.hasOwnProperty.call(memory,k)?memory[k]:null},setItem:function(k,v){memory[k]=String(v)},removeItem:function(k){delete memory[k]}}})();
+ var store=null;try{store=usable(window.localStorage)}catch(e){}if(store)return store;
+ try{store=usable(window.sessionStorage)}catch(e){}if(store)return store;
+ var memory=Object.create(null);return{getItem:function(k){return Object.prototype.hasOwnProperty.call(memory,k)?memory[k]:null},setItem:function(k,v){memory[k]=String(v)},removeItem:function(k){delete memory[k]}};
 })();
 (function(){
  const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
