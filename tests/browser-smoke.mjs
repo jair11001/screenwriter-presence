@@ -128,6 +128,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.locator('.project-card').click()
   await page.locator('.script-prose').waitFor({ state: 'visible' })
+  await page.waitForTimeout(200)
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH')
   await page.locator('.script-prose').fill('本地冲突稿')
   const conflictResponse = await conflictRequest
