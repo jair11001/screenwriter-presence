@@ -16,6 +16,9 @@ async function verifyProductionWorkspace(viewport) {
   const revisionRows = []
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => failures.push(`[${viewport.name}] ${error.message}`))
+  page.on('console', message => {
+    if (message.type() === 'error') failures.push(`[${viewport.name}] console: ${message.text()}`)
+  })
   page.on('dialog', dialog => { failures.push(`[${viewport.name}] unexpected dialog: ${dialog.type()}`); void dialog.dismiss() })
   await page.route('**/api/**', async route => {
     const request = route.request()
@@ -59,6 +62,16 @@ async function verifyProductionWorkspace(viewport) {
   const response = await page.goto(baseURL, { waitUntil: 'networkidle' })
   if (!response?.ok()) throw new Error(`[${viewport.name}] production entry HTTP status: ${response?.status()}`)
   await page.locator('#af').waitFor({ state: 'visible' })
+  const runtimeResponse = await page.waitForResponse(r => r.url().endsWith('/app.js'), { timeout: 10000 })
+  if (!runtimeResponse.ok()) throw new Error(`[${viewport.name}] application runtime failed to load: HTTP ${runtimeResponse.status()}`)
+  await page.waitForFunction(() => !!window.ScreenwriterAPI && typeof document.querySelector('#af')?.onsubmit === 'function')
+  await page.waitForFunction(() => (document.querySelector('#typ')?.textContent || '').trim().length > 0, { timeout: 8000 })
+  const previewVisible = await page.locator('#typ').evaluate(el => {
+    const style = getComputedStyle(el)
+    const rect = el.getBoundingClientRect()
+    return style.display !== 'none' && rect.width > 0 && rect.height > 0
+  })
+  if (!previewVisible) throw new Error(`[${viewport.name}] screenplay preview is hidden or has no visible area`)
   if (await page.getByText('演示环境：任意邮箱 + 任意密码即可进入').count()) {
     throw new Error(`[${viewport.name}] demo login copy remains in production entry`)
   }
