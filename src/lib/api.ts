@@ -41,6 +41,7 @@ export const api = {
   adminUpdateUser:(id:string,patch:Record<string,unknown>)=>request<{user:Record<string,unknown>}>(`/admin/users/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
   deleteProject:(id:string)=>request<{ok:boolean}>(`/projects/${id}`,{method:'DELETE'}),
   materials:(projectId:string)=>request<{materials:ApiMaterial[]}>(`/projects/${projectId}/materials`),
+  material:(id:string)=>request<{material:ApiMaterial}>(`/materials/${id}`),
   createMaterial:(projectId:string,materialType:string,title:string)=>request<{material:ApiMaterial}>(`/projects/${projectId}/materials`,{method:'POST',body:JSON.stringify({materialType,title})}),
   updateMaterial:(id:string,contentJson:Record<string,unknown>,plainText:string,expectedUpdatedAt:string,targetMinWords?:number,targetMaxWords?:number)=>request<{material:{id:string;updated_at:string;target_min_words:number|null;target_max_words:number|null}}>(`/materials/${id}`,{method:'PATCH',body:JSON.stringify({contentJson,plainText,expectedUpdatedAt,targetMinWords,targetMaxWords})}),
   revisions:(id:string)=>request<{revisions:Array<{id:string;version_label:string;revision_number:number;plain_text:string;created_at:string}>}>(`/materials/${id}/revisions`),
