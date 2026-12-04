@@ -671,3 +671,18 @@ a{color:inherit}
 
 .danger-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;padding:0 14px;border:1px solid rgba(168,79,69,.45);border-radius:6px;background:rgba(168,79,69,.08);color:#d78a7f;font-size:12px;font-weight:600;cursor:pointer}
 .danger-btn:hover{border-color:#c66b57;background:rgba(168,79,69,.16);color:#f0b1a5}
+
+.storyboard-page{max-width:100%;overflow:hidden}
+.storyboard-page .page-intro{align-items:flex-start;gap:20px}
+.storyboard-page .page-actions{display:flex;flex-wrap:wrap;gap:8px}
+.storyboard-note{margin:0 0 16px;padding:12px 14px;border-left:3px solid #bd9b65;background:rgba(189,155,101,.08);color:#9aa79f;font-size:11px;line-height:1.8}
+.storyboard-table-wrap{max-width:100%;overflow:auto;border:1px solid rgba(239,232,216,.12);background:#111a15;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.storyboard-table{width:100%;min-width:1450px;border-collapse:separate;border-spacing:0;color:#e8e4d8;font-size:11px}
+.storyboard-table th{position:sticky;top:0;z-index:1;padding:12px 9px;border-bottom:1px solid rgba(239,232,216,.15);background:#1a261f;color:#d8c49d;text-align:left;font-weight:600;white-space:nowrap}
+.storyboard-table td{min-width:88px;padding:7px;border-bottom:1px solid rgba(239,232,216,.08);vertical-align:top}
+.storyboard-table td:nth-child(1){min-width:70px}.storyboard-table td:nth-child(2){min-width:82px}.storyboard-table td:nth-child(6){min-width:260px}.storyboard-table td:nth-child(8){min-width:190px}.storyboard-table td:nth-child(10){min-width:150px}
+.storyboard-table input,.storyboard-table textarea{width:100%;min-height:34px;padding:7px 8px;border:1px solid rgba(239,232,216,.13);border-radius:2px;background:#0c130f;color:#efe8d8;font-size:11px;outline:none}
+.storyboard-table textarea{min-height:74px;resize:vertical;line-height:1.65}
+.storyboard-table input:focus,.storyboard-table textarea:focus{border-color:#c9a56b}
+.storyboard-footer{display:flex;justify-content:space-between;gap:12px;padding:13px 2px;color:#8d9a90;font-size:10px}
+@media(max-width:760px){.storyboard-page .page-intro{gap:12px}.storyboard-page .page-actions{width:100%}.storyboard-page .page-actions button{flex:1 1 auto}.storyboard-table{min-width:1320px}.storyboard-note{font-size:10px}}
