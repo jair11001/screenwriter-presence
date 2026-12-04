@@ -405,6 +405,32 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 #s-edit .side .storyboard-nav{border-top:1px solid var(--line2);margin-top:8px;padding-top:12px}
 #s-edit .side .storyboard-nav b{color:var(--gold2)}
 #s-edit .side .storyboard-nav small{color:var(--mute)}
+
+/* 投稿征集：重点赛事与周更征集采用独立卡片布局 */
+#submission-content{display:flex;flex-direction:column;gap:30px}
+.submission-section{padding:24px 0 28px;border-bottom:1px solid var(--line2)}
+.submission-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}
+.submission-kicker{display:block;color:var(--gold);font-size:10px;letter-spacing:.18em;margin-bottom:7px}
+.submission-section-head h2{font:500 23px var(--serif);margin:0 0 6px;color:var(--tx)}
+.submission-section-head p{margin:0;color:var(--mute);font-size:12px;line-height:1.7}
+.submission-updated{flex:none;color:var(--mute);font-size:11px;white-space:nowrap;padding-bottom:3px}
+.submission-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.submission-card{min-width:0;padding:17px 18px 16px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008));display:flex;flex-direction:column;gap:11px;transition:border-color .2s,transform .2s,background .2s}
+.submission-card:hover{border-color:rgba(207,174,114,.45);transform:translateY(-2px);background:rgba(207,174,114,.035)}
+.submission-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.submission-card h3{font:500 16px/1.55 var(--serif);color:var(--tx);margin:0;min-width:0}
+.submission-status{flex:none;font-size:10px;letter-spacing:.04em;padding:4px 8px;border-radius:3px;white-space:nowrap}
+.submission-status.is-open{color:#b9d8bd;background:rgba(93,151,103,.14);border:1px solid rgba(93,151,103,.25)}
+.submission-status.is-closed{color:#a9a9a1;background:rgba(150,150,150,.1);border:1px solid rgba(150,150,150,.16)}
+.submission-meta{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--mute);font-size:11px;line-height:1.6}
+.submission-description{font-size:12px;line-height:1.75;color:var(--mute);margin:0}
+.submission-card>a{align-self:flex-start;color:var(--gold2);font-size:12px;text-decoration:none;border-bottom:1px solid rgba(207,174,114,.35);padding-bottom:2px;margin-top:auto}
+.submission-card>a:hover{color:var(--gold);border-color:var(--gold)}
+.submission-category{margin-top:23px}
+.submission-category>h3{display:flex;align-items:center;gap:10px;font:500 16px var(--serif);color:var(--gold2);margin:0 0 12px}
+.submission-category>h3 span{font:400 10px sans-serif;color:var(--mute);letter-spacing:0}
+.submission-empty{padding:22px 16px;border:1px dashed var(--line2);color:var(--mute);font-size:12px;text-align:center;margin:0}
+@media(max-width:760px){.submission-card-grid{grid-template-columns:1fr}.submission-section-head{align-items:flex-start;flex-direction:column;gap:8px}.submission-updated{white-space:normal}}
 </style></head><body>
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 
@@ -455,7 +481,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 </section>
 
 <section id="s-resources" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>REFERENCE LIBRARY</span><h1>资料库</h1><p>编剧大师、创作理论与剧作方法的长期知识档案。</p></div></header><main id="resource-content" class="resource-content"></main></div></section>
-<section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1><p>按创作类别整理国家级剧本征集、扶持计划与创作赛事。每个类别仅保留最新一届有效征集信息。</p></div></header><main id="submission-content" class="resource-content"></main></div></section>
+<section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1><p>固定展示重点年度赛事，并每周更新仍在征集期内的官方项目与剧本征集。</p></div></header><main id="submission-content" class="resource-content"></main></div></section>
 <section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1><p>追踪全球重要电影节展的最新获奖名单、评审结果与年度动态。</p></div></header><main id="festival-content" class="resource-content"></main></div></section>
 <section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1><p>只呈现作者本人实际获得的奖项与入选、评审等专业成果。获得的成就将逐一被点亮。</p></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
 
@@ -750,86 +776,60 @@ function latestSubmissionItems(items){
  return Object.keys(latestBySeries).map(function(key){return latestBySeries[key];})
   .sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt));}).slice(0,5);
 }
-var submissionFallbackGroups=null,submissionSearchPromise=null,submissionSearchData=null;
-function startSubmissionSearch(){
- if(submissionSearchData)return Promise.resolve(submissionSearchData);
- if(submissionSearchPromise)return submissionSearchPromise;
- submissionSearchPromise=A().submissions.latest().then(function(data){submissionSearchData=data;return data})
-  .catch(function(error){console.warn("征集公告更新失败",error);return null}).finally(function(){submissionSearchPromise=null});
- return submissionSearchPromise;
+var submissionWeeklyData=null,submissionWeeklyPromise=null;
+var submissionImportant=[
+ {category:"电影",title:"第二十一届夏衍杯优秀电影剧本征集活动（2026）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html",deadline:"2026-07-06",kind:"年度电影剧本征集"},
+ {category:"电影",title:"第二届“田汉杯”电影剧本征集评选活动（2026）",url:"https://www.hunantoday.cn/news/xhn/202603/31708350.html",deadline:"2026-07-31",kind:"年度电影剧本征集"},
+ {category:"电影",title:"2026全国青年剧作计划",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202604/t20260421_985810.html",deadline:"2026-07-29",kind:"青年编剧扶持计划"},
+ {category:"电影",title:"第十七届北京国际电影节项目创投",url:"https://www.bjiff.com/shoujiapp/sydt/202611/t20261116_195857.html",deadline:"2027-02-10",kind:"电影项目创投"}
+];
+function submissionIsOpen(deadline){if(!deadline)return true;return deadline>=new Date().toISOString().slice(0,10)}
+function submissionDateLabel(date){if(!date)return"截止时间见公告";return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$1年$2月$3日")}
+function submissionCard(item,important){
+ var card=document.createElement("article");card.className="submission-card"+(important?" submission-important":"");
+ var top=document.createElement("div");top.className="submission-card-top";
+ var title=document.createElement("h3");title.textContent=item.title||"未命名征集";top.appendChild(title);
+ var badge=document.createElement("span"),open=submissionIsOpen(item.deadline);badge.className="submission-status "+(open?"is-open":"is-closed");badge.textContent=open?"正在征集":"已截止";top.appendChild(badge);card.appendChild(top);
+ var meta=document.createElement("div");meta.className="submission-meta";
+ var type=document.createElement("span");type.textContent=item.kind||item.type||"征集 / 项目申报";meta.appendChild(type);
+ var date=document.createElement("span");date.textContent="截止日期："+submissionDateLabel(item.deadline);meta.appendChild(date);
+ if(item.sourceLevel){var level=document.createElement("span");level.textContent=item.sourceLevel;meta.appendChild(level)}
+ card.appendChild(meta);
+ if(item.description){var desc=document.createElement("p");desc.className="submission-description";desc.textContent=item.description;card.appendChild(desc)}
+ var link=document.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="查看官方征集公告 ↗";card.appendChild(link);
+ return card;
 }
-function submissionSeriesKey(title){
- return String(title||"").toLowerCase().replace(/第[一二三四五六七八九十百零〇\d]+届/g,"").replace(/20\d{2}/g,"")
-  .replace(/[（(][^）)]*[）)]/g,"").replace(/[“”‘’「」『』《》【】\[\]·：:，,。；;！!？?\s]/g,"");
+function renderSubmissionPage(){
+ var root=$("submission-content");root.replaceChildren();
+ var important=document.createElement("section");important.className="submission-section";
+ var ih=document.createElement("div");ih.className="submission-section-head";ih.innerHTML="<div><span class='submission-kicker'>IMPORTANT ANNUAL PROGRAMS</span><h2>重点赛事</h2><p>持续关注的年度赛事与创投项目，保留往届信息并明确标注当前状态。</p></div>";important.appendChild(ih);
+ var grid=document.createElement("div");grid.className="submission-card-grid";submissionImportant.forEach(function(item){grid.appendChild(submissionCard(item,true))});important.appendChild(grid);root.appendChild(important);
+ var weekly=document.createElement("section");weekly.className="submission-section submission-weekly";
+ var wh=document.createElement("div");wh.className="submission-section-head";var update=submissionWeeklyData&&submissionWeeklyData.checkedAt?new Date(submissionWeeklyData.checkedAt).toLocaleDateString("zh-CN"):"等待本周首次更新";
+ wh.innerHTML="<div><span class='submission-kicker'>WEEKLY OPEN CALLS</span><h2>本周征集</h2><p>每周一上午 08:00 自动检索更新；已截止项目自动移出本周列表。</p></div><span class='submission-updated'>更新于 "+update+"</span>";weekly.appendChild(wh);
+ if(!submissionWeeklyData){var loading=document.createElement("p");loading.className="submission-empty";loading.textContent="正在读取本周征集清单…";weekly.appendChild(loading)}
+ else{
+  var groups=submissionWeeklyData.groups||[],visible=0;
+  groups.forEach(function(group){
+   var items=(group.items||[]).filter(function(item){return submissionIsOpen(item.deadline)});
+   if(!items.length)return;visible+=items.length;
+   var block=document.createElement("div");block.className="submission-category";
+   var h=document.createElement("h3");h.textContent=group.category;var count=document.createElement("span");count.textContent=items.length+" 项";h.appendChild(count);block.appendChild(h);
+   var cards=document.createElement("div");cards.className="submission-card-grid";items.forEach(function(item){cards.appendChild(submissionCard(item,false))});block.appendChild(cards);weekly.appendChild(block);
+  });
+  if(!visible){var empty=document.createElement("p");empty.className="submission-empty";empty.textContent="本周暂无仍在征集期内、且已通过来源核验的公告。";weekly.appendChild(empty)}
+ }
+ root.appendChild(weekly);
 }
-function mergeSubmissionGroups(fallback,live){
- return (fallback||[]).map(function(group){
-  var found=(live||[]).find(function(x){return x.category===group.title});
-  var merged=[].concat(found&&found.items||[],group.items||[]),seen={},items=[];
-  merged.forEach(function(item){if(!item||!item.title||!item.url)return;var key=submissionSeriesKey(item.title);if(seen[key])return;seen[key]=true;items.push(item)});
-  items.sort(function(a,b){return String(b.publishedAt||"").localeCompare(String(a.publishedAt||""))});
-  return {title:group.title,items:items.slice(0,5)};
- });
+function loadSubmissionSnapshot(){
+ if(submissionWeeklyData)return Promise.resolve(submissionWeeklyData);
+ if(submissionWeeklyPromise)return submissionWeeklyPromise;
+ submissionWeeklyPromise=fetch("./data/submissions-weekly.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("周更清单尚未发布");return r.json()})
+ .then(function(data){submissionWeeklyData=data;return data}).catch(function(error){console.warn("读取本周征集清单失败",error);submissionWeeklyData={groups:[],checkedAt:""};return submissionWeeklyData})
+ .finally(function(){submissionWeeklyPromise=null});
+ return submissionWeeklyPromise;
 }
-function renderSubmissionFeed(groups,checkedAt,status){
- var root=$("submission-content");renderWorkspaceSections(root,groups);
- var note=document.createElement("p");note.className="resource-note";note.style.cssText="margin:0 0 14px;color:var(--mute);font-size:12px;line-height:1.8";
- note.textContent=status||(checkedAt?"最近核验："+new Date(checkedAt).toLocaleString("zh-CN")+" · 仅收录国家级、省级主管部门及省级文联/文艺家协会官网":"正在核验官方征集来源");
- root.prepend(note);
-}
-function refreshSubmissionFeed(){
- if(!submissionFallbackGroups)return;
- if(submissionSearchData){renderSubmissionFeed(mergeSubmissionGroups(submissionFallbackGroups,submissionSearchData.groups),submissionSearchData.checkedAt);return}
- renderSubmissionFeed(submissionFallbackGroups,null,"正在检索国家级、省级官方征集公告……");
- startSubmissionSearch().then(function(data){
-  if(!data){renderSubmissionFeed(submissionFallbackGroups,null,"本次更新未完成，暂时保留上次收录内容");return}
-  renderSubmissionFeed(mergeSubmissionGroups(submissionFallbackGroups,data.groups),data.checkedAt);
- });
-}
-function openSubmissions(){var groups=[
- {title:"电影",items:latestSubmissionItems([
-  {title:"第二十一届夏衍杯优秀电影剧本征集活动（2026）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html",linkText:"国家电影局官方征集启事 · 已截止",publishedAt:"2026-05-27",seriesKey:"xia-yan-cup"},
-  {title:"第二届“田汉杯”电影剧本征集评选活动（2026）",url:"https://www.hunantoday.cn/news/xhn/202603/31708350.html",linkText:"湖南日报·新湖南（省级媒体）征集启事 · 已截止",publishedAt:"2026-03-10",seriesKey:"tianhan-cup"},
-  {title:"2026全国青年剧作计划征集启事",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202604/t20260421_985810.html",linkText:"国家电影局官方征集启事 · 已截止",publishedAt:"2026-04-29",seriesKey:"national-youth-screenwriting"},
-  {title:"2026年度电影精品专项资金资助项目申报（机构项目/成片资助，非个人剧本投稿）",url:"https://www.chinafilm.gov.cn/xxgk/gsxx/dyzxzjzzxmgs/202603/t20260326_969681.html",linkText:"国家电影局官方申报通知",publishedAt:"2026-03-26",seriesKey:"national-film-quality-fund"},
-  {title:"科学家精神宣传题材剧本作品征集公告（含电影剧本）",url:"https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",linkText:"中国科协科学技术传播中心官方征集 · 征集至2026-12-31",publishedAt:"2026-11-26",seriesKey:"scientist-spirit-script"}
- ])},
- {title:"电视剧",items:latestSubmissionItems([
-  {title:"“剧美中国”优秀剧本征集推荐活动（2026）",url:"https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",linkText:"国家广播电视总局、中国作协官方通知 · 征集至2026-12-31",publishedAt:"2026-04-09",seriesKey:"jumei-china"},
-  {title:"“我就是奇迹”总台创新创造中短剧集剧本（大纲）征集",url:"https://news.cctv.cn/2026/03/14/ARTIArJ7JfHc2t1bA3x9KhbI260314.shtml",linkText:"中央广播电视总台官方征集公告 · 截止时间见原文",publishedAt:"2026-03-14",seriesKey:"i-am-miracle"},
-  {title:"2026年度全省优秀电视剧（网络剧）剧本征集活动",url:"https://gdj.ln.gov.cn/gdj/index/tzgg/2026030515033528438/index.shtml",linkText:"辽宁省广播电视局官方通知 · 已截止",publishedAt:"2026-03-03",seriesKey:"liaoning-tv-script"},
-  {title:"北京广播电视网络视听发展基金2026年度项目资助申报（电视剧/网络剧项目，机构申报）",url:"https://gdj.beijing.gov.cn/zwxx/2024zcwj/202604/t20260430_4630569.html",linkText:"北京市广播电视局官方申报指南",publishedAt:"2026-04-30",seriesKey:"beijing-av-fund"},
-  {title:"科学家精神宣传题材剧本作品征集公告（含电视剧）",url:"https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",linkText:"国家科技传播中心官方征集公告",publishedAt:"2026-11-26",seriesKey:"scientist-spirit-script"}
- ])},
- {title:"网络剧",items:latestSubmissionItems([
-  {title:"“剧美中国”优秀剧本征集推荐活动（含网络故事片、短剧集）（2026）",url:"https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",linkText:"国家广播电视总局、中国作协官方通知",publishedAt:"2026-04-09",seriesKey:"jumei-china"},
-  {title:"“我就是奇迹”总台创新创造中短剧集剧本（大纲）征集",url:"https://news.cctv.cn/2026/03/14/ARTIArJ7JfHc2t1bA3x9KhbI260314.shtml",linkText:"中央广播电视总台官方征集公告",publishedAt:"2026-03-14",seriesKey:"i-am-miracle"},
-  {title:"第二届微短剧剧本创作大赛征集公告（2026）",url:"https://www.cnsa.cn/art/2026/6/25/art_1955_48952.html",linkText:"中国网络视听节目服务协会官方公告",publishedAt:"2026-06-25",seriesKey:"microdrama-script-contest"},
-  {title:"北京广播电视网络视听发展基金2026年度项目资助申报（网络微短剧项目，机构申报）",url:"https://gdj.beijing.gov.cn/zwxx/2024zcwj/202604/t20260430_4630569.html",linkText:"北京市广播电视局官方申报指南",publishedAt:"2026-04-30",seriesKey:"beijing-av-fund"},
-  {title:"科学家精神宣传题材剧本作品征集公告（含网络剧、微短剧）",url:"https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",linkText:"国家科技传播中心官方征集公告",publishedAt:"2026-11-26",seriesKey:"scientist-spirit-script"}
- ])},
- {title:"纪录片",items:latestSubmissionItems([
-  {title:"江苏省广播电视局关于开展2027年度电视纪录片重点项目申报工作的通知",url:"https://jsgd.jiangsu.gov.cn/art/2026/12/2/art_91594_11868584.html",linkText:"江苏省广播电视局官方申报通知 · 截止2026-12-31",publishedAt:"2026-12-02",seriesKey:"jiangsu-tv-doc-animation-project"},
-  {title:"2025年度全国优秀纪录片评选申报（已完成作品/机构申报）",url:"https://www.nrta.gov.cn/art/2026/6/19/art_113_73494.html",linkText:"国家广播电视总局官方通知",publishedAt:"2026-06-19",seriesKey:"national-documentary-awards"},
-  {title:"“谁知盘中餐”国家图书馆中餐主题纪录片征集（成片典藏）",url:"https://www.nlc.cn/web/dsb_zx/zxgg/20260814_2654211.shtml",linkText:"国家图书馆官方征集公告",publishedAt:"2026-08-18",seriesKey:"nlc-documentary-collection"},
-  {title:"北京广播电视网络视听发展基金2026年度项目资助申报（纪录片项目，机构申报）",url:"https://gdj.beijing.gov.cn/zwxx/2024zcwj/202604/t20260430_4630569.html",linkText:"北京市广播电视局官方申报指南",publishedAt:"2026-04-30",seriesKey:"beijing-av-fund"},
-  {title:"2026年度电影精品专项资金资助项目申报（优秀纪录/科教影片，机构申报）",url:"https://www.chinafilm.gov.cn/xxgk/gsxx/dyzxzjzzxmgs/202603/t20260326_969681.html",linkText:"国家电影局官方申报通知",publishedAt:"2026-03-26",seriesKey:"national-film-quality-fund"}
- ])},
- {title:"动画",items:latestSubmissionItems([
-  {title:"江苏省广播电视局关于开展2027年度电视动画片重点项目申报工作的通知",url:"https://jsgd.jiangsu.gov.cn/art/2026/12/2/art_91594_11868584.html",linkText:"江苏省广播电视局官方申报通知 · 截止2026-12-31",publishedAt:"2026-12-02",seriesKey:"jiangsu-tv-doc-animation-project"},
-  {title:"国家广播电视总局办公厅关于开展2025年度全国优秀动画片评选工作的通知",url:"https://www.nrta.gov.cn/art/2026/6/18/art_113_73492.html",linkText:"国家广播电视总局官方通知 · 已截止",publishedAt:"2026-06-18",seriesKey:"national-animation-awards"},
-  {title:"北京市促进动画产业高质量发展重点项目申报指南（2026年）",url:"https://gdj.beijing.gov.cn/zwxx/2024zcwj/202609/t20260915_4865038.html",linkText:"北京市广播电视局官方申报指南 · 已截止",publishedAt:"2026-09-15",seriesKey:"beijing-animation-fund"},
-  {title:"北京广播电视网络视听发展基金2026年度项目资助申报（动画片项目，机构申报）",url:"https://gdj.beijing.gov.cn/zwxx/2024zcwj/202604/t20260430_4630569.html",linkText:"北京市广播电视局官方申报指南",publishedAt:"2026-04-30",seriesKey:"beijing-av-fund"},
-  {title:"2026年度电影精品专项资金资助项目申报（优秀动画影片，机构申报）",url:"https://www.chinafilm.gov.cn/xxgk/gsxx/dyzxzjzzxmgs/202603/t20260326_969681.html",linkText:"国家电影局官方申报通知",publishedAt:"2026-03-26",seriesKey:"national-film-quality-fund"}
- ])},
- {title:"戏剧",items:latestSubmissionItems([
-  {title:"科学家精神宣传题材剧本作品征集公告（舞台剧、话剧、音乐剧等）",url:"https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",linkText:"国家科技传播中心官方征集公告",publishedAt:"2026-11-26",seriesKey:"scientist-spirit-script"},
-  {title:"古韵新声——长三角地区小型戏剧剧本征集启事",url:"https://www.ahwl.org.cn/wlgz/tzgg/202611/t20261125_1364858.html",linkText:"安徽省文联官方征集启事",publishedAt:"2026-11-25",seriesKey:"yangtze-small-drama"},
-  {title:"2027年第十二届中国原创话剧邀请展剧目征集（剧目展演申报）",url:"https://www.ntcc.com.cn/zggjhjy/jyxw/202611/4055c22489ff4534ad3c2b5fa918a6b3.shtml",linkText:"中国国家话剧院官方征集公告",publishedAt:"2026-11-18",seriesKey:"national-original-play-invitational"},
-  {title:"2026年新时代首都剧本孵化项目征集",url:"https://whlyj.beijing.gov.cn/zwgk/2024zcwj/202605/t20260506_4638154.html",linkText:"北京市文化和旅游局官方征集公告",publishedAt:"2026-05-06",seriesKey:"beijing-stage-script-incubation"},
-  {title:"上海戏剧学院“双尖计划”第三季（2026）剧本征集（限该校在读研究生）",url:"https://yjs.sta.edu.cn/ee/d9/c782a126681/page.htm",linkText:"上海戏剧学院官方征集通知",publishedAt:"2026-07-20",seriesKey:"sta-double-peak"}
- ])}
- ];submissionFallbackGroups=groups;renderWorkspaceSections($("submission-content"),groups);go("s-submissions");refreshSubmissionFeed()}
+function openSubmissions(){go("s-submissions");renderSubmissionPage();loadSubmissionSnapshot().then(renderSubmissionPage)}
 function openFestivals(){renderWorkspaceSections($("festival-content"),[
  {title:"国际A类及重要综合电影节",items:["戛纳、柏林、威尼斯、圣塞巴斯蒂安、洛迦诺等","展示最新一届主竞赛及重要单元获奖结果，附官方获奖名单来源"]},
  {title:"北美重要电影节",items:["圣丹斯、多伦多、特柳赖德、纽约等","展示最新一届主要奖项、评审团奖与观众选择奖"]},
@@ -851,7 +851,7 @@ function openAdmin(){
  }).catch(function(e){var root=$("admin-users");if(root)root.textContent="账户列表读取失败："+e.message})
 }
 /* ---------- 项目 ---------- */
-function toHome(){go("s-home",loadHome);startSubmissionSearch()}
+function toHome(){go("s-home",loadHome)}
 function loadHome(){
  $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';$("lastw").innerHTML="";
  var oldAdmin=$("adm");if(oldAdmin)oldAdmin.remove();
