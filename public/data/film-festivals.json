@@ -290,8 +290,8 @@
         {
           "year": 2026,
           "edition": "第76届（2026年2月12日至22日）",
-          "jury": "国际评审团：主席 Wim Wenders；成员 Min Bahadur Bham、裴斗娜（Bae Doona）、Shivendra Singh Dungarpur、Reinaldo Marcus Green、HIKARI、Ewa Puszczyńska。Perspectives评审团：Sofia Alaoui、Frédéric Hambalek、Dorota Lech。柏林电影节纪录片奖评审团：Lemohang Mosese、B Ruby Rich、Shaunak Sen。国际短片评审团：Ameer Fakher Eldin、Stefan Grissemann、Gabriele Stötzer。",
-          "theme": "官方未公布统一年度主题。本记录收录官方评审团的主竞赛、Perspectives、纪录片及短片奖项与特别提及；独立评审团、观众奖、Generation单元和发展资助奖另行统计。",
+          "jury": "国际评审团：主席 Wim Wenders；成员 Min Bahadur Bham、裴斗娜（Bae Doona）、Shivendra Singh Dungarpur、Reinaldo Marcus Green、HIKARI、Ewa Puszczyńska。Perspectives评审团：Sofia Alaoui、Frédéric Hambalek、Dorota Lech。柏林电影节纪录片奖评审团：Lemohang Mosese、B Ruby Rich、Shaunak Sen。国际短片评审团：Ameer Fakher Eldin、Stefan Grissemann、Gabriele Stötzer。 Generation Kplus儿童评审团：Walter Moritz Arndt、Gustav Arnz、Thabani Dabulamanzi、Rosa Sophie Krasznahorkai、Vera Marsh、Emir Efe Özeren、Alma Sofia Villanueva Bullemer；Generation Kplus国际评审团：Khozy Rizal、Lena Urzendowsky、Kim Yutani。Generation 14plus青年评审团：Lorin Aktaş、Sherwin Lo-Kuo、Minou Monfared、Elda Pfäfflin、Curt Willemeit；Generation 14plus国际评审团：Khozy Rizal、Lena Urzendowsky、Kim Yutani。",
+          "theme": "官方未公布统一年度主题。本记录收录国际评审团、Perspectives、纪录片、国际短片及Generation Kplus/14plus官方评审团奖项与特别提及；独立评审团、观众奖和发展资助奖另行统计。",
           "sourceUrl": "https://www.berlinale.de/media/download/preise-jurys/berlinale-preise-2026.pdf",
           "films": [
             {
@@ -461,6 +461,142 @@
               "writer": "Jingkai Qu",
               "synopsis": "在中国东北一座衰败的工业城市里，一个叛逆男孩试图寻找自己的位置，却不断遭遇成年世界的冷漠、粗暴与暴力。影片以碎片化影像描绘一幅阴郁的社会图景。",
               "sourceUrl": "https://www.berlinale.de/en/2026/programme/202611068.html"
+            },
+            {
+              "title": "Feito Pipa (Gugu’s World)",
+              "awards": [
+                "Generation Kplus·水晶熊奖最佳影片（儿童评审团）",
+                "Generation Kplus·国际评审团最佳影片大奖"
+              ],
+              "country": "巴西",
+              "director": "Allan Deberton",
+              "writer": "André Araújo",
+              "synopsis": "接近十二岁的古古梦想成为足球运动员，和祖母迪尔玛生活在逐渐干涸的水库附近。祖母的包容给了他做自己的空间；当她日渐衰弱，古古开始努力守护自己唯一安全的世界。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202609138.html"
+            },
+            {
+              "title": "Not a Hero",
+              "awards": [
+                "Generation Kplus·特别提及（儿童评审团）"
+              ],
+              "country": "印度、新加坡",
+              "director": "Rima Das",
+              "writer": "Rima Das",
+              "synopsis": "十一岁的米万从城市被送回祖辈村庄，与年轻的姑姑帕希共同生活。起初他无法适应乡村节奏和疏离的亲属关系，后来逐渐融入日常、结识朋友，并重新理解归属与同理心。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202610128.html"
+            },
+            {
+              "title": "Whale 52 – Suite for Man, Boy, and Whale",
+              "awards": [
+                "Generation Kplus·水晶熊奖最佳短片（儿童评审团）"
+              ],
+              "country": "美国",
+              "director": "Daniel Neiden",
+              "writer": "Daniel Neiden、Edward Jordon",
+              "synopsis": "一位善良却沉浸在丧偶悲痛中的老人到学校做志愿者，遇见一个整学年都不曾开口的三年级男孩。一本日记和一支神奇的笔，让两人逐渐建立信任，也让男孩接近那个可能改变一切的词语。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202611958.html"
+            },
+            {
+              "title": "Under the Wave off Little Dragon",
+              "awards": [
+                "Generation Kplus·特别提及（儿童评审团）",
+                "Generation Kplus·国际评审团最佳短片特别奖·特别提及"
+              ],
+              "country": "英国",
+              "director": "Luo Jian",
+              "writer": "Luo Jian",
+              "synopsis": "在威尔士海边小镇的一家中餐外卖店里，小女孩菲菲发现心爱的金鱼跳出了鱼缸。母亲讲述中国鱼跃龙门的传说，但菲菲并不相信。她独自走向海边，在一次探索中重新理解神话与现实。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202613958.html"
+            },
+            {
+              "title": "Atlasul universului (Atlas of the Universe)",
+              "awards": [
+                "Generation Kplus·国际评审团最佳影片特别提及"
+              ],
+              "country": "罗马尼亚、保加利亚",
+              "director": "Paul Negoescu",
+              "writer": "Paul Negoescu、Mihai Mincan",
+              "synopsis": "十岁的菲利普和父亲去镇上买上学穿的新鞋。父亲被旧友耽搁后，菲利普只好独自寻找鞋店；一次买错鞋的失误让他在陌生环境中展开意外旅程，并逐渐学会独立。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202607554.html"
+            },
+            {
+              "title": "Spî (White)",
+              "awards": [
+                "Generation Kplus·国际评审团最佳短片特别奖"
+              ],
+              "country": "伊拉克（库尔德斯坦地区）",
+              "director": "Navroz Shaban",
+              "writer": "Navroz Shaban",
+              "synopsis": "库尔德斯坦一座小村庄里，一名小学教师偶尔会在黑板前挂起一张巨大的白布。孩子们已经习惯这个特别的课堂景象，直到大人突然将白布收走。几个好奇的孩子循着线索寻找原因，却发现了村民早已习以为常的真相。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202601583.html"
+            },
+            {
+              "title": "Chicas Tristes (Sad Girlz)",
+              "awards": [
+                "Generation 14plus·水晶熊奖最佳影片（青年评审团）",
+                "Generation 14plus·国际评审团最佳影片大奖"
+              ],
+              "country": "墨西哥、西班牙、法国",
+              "director": "Fernanda Tovar",
+              "writer": "Fernanda Tovar",
+              "synopsis": "保拉和拉·马埃斯特拉是十六岁、形影不离的游泳队好友。一次派对后，保拉陷入难以言说的痛苦，两人试图理解发生的事情，却因对创伤的不同反应而面临友谊的考验。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202604753.html"
+            },
+            {
+              "title": "A Family",
+              "awards": [
+                "Generation 14plus·特别提及（青年评审团）"
+              ],
+              "country": "荷兰、比利时",
+              "director": "Mees Peijnenburg",
+              "writer": "Mees Peijnenburg、Bastiaan Kroeger",
+              "synopsis": "十四岁的伊莱和十六岁的妮娜因父母婚姻破裂而陷入不同的痛苦。在监护权争夺中，两人必须向法官表达各自的愿望与恐惧。影片以两个视角重复讲述同一段时间，呈现兄妹如何在冲突中重新看见彼此。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202616575.html"
+            },
+            {
+              "title": "Memories of a Window",
+              "awards": [
+                "Generation 14plus·水晶熊奖最佳短片（青年评审团）",
+                "Generation 14plus·国际评审团最佳短片特别奖·特别提及"
+              ],
+              "country": "美国、伊朗",
+              "director": "Mehraneh Salimian、Amin Pakparvar",
+              "writer": "Mehraneh Salimian、Amin Pakparvar",
+              "synopsis": "伊朗街头抗议遭到镇压后，一群学生和市民从自家窗户与车窗后记录动荡。有人在拍摄时中弹身亡，一名电影学生写信给她，个人记忆与匿名影像交织成另一种档案，并追问革命能否从窗后发生。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202601748.html"
+            },
+            {
+              "title": "Allá en el cielo (Nobody Knows the World)",
+              "awards": [
+                "Generation 14plus·特别提及（青年评审团）"
+              ],
+              "country": "秘鲁",
+              "director": "Roddy Dextre",
+              "writer": "Roddy Dextre",
+              "synopsis": "十一岁的奇托住在利马郊区，负责照看哥哥用于毒品交易的信鸽。哥哥和另一名男孩在足球比赛中遇害后，奇托在集体哀悼无法抚平的悲伤中逐渐萌生复仇念头。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202607400.html"
+            },
+            {
+              "title": "Matapanki",
+              "awards": [
+                "Generation 14plus·国际评审团最佳影片特别提及"
+              ],
+              "country": "智利",
+              "director": "Diego “Mapache” Fuentes",
+              "writer": "Diego “Mapache” Fuentes",
+              "synopsis": "Ricardo是一个朋克青年，平日酗酒、听现场演出，也照顾着祖母。一次饮酒后，他获得了只有喝下秘密酿造的酒才能激活的超能力，开始幻想改变社会，却因酒精与愤怒做出无法挽回的决定。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202609924.html"
+            },
+            {
+              "title": "The Thread",
+              "awards": [
+                "Generation 14plus·国际评审团最佳短片特别奖"
+              ],
+              "country": "英国",
+              "director": "Fenn O’Meally",
+              "writer": "Fenn O’Meally",
+              "synopsis": "2000年代中期，格蕾丝在白人英国母亲和黑人牙买加父亲组成的家庭中长大。随着年龄增长，她开始主动理解自己的双重文化身份，并在家庭经验中寻找作为年轻女性的自我位置。",
+              "sourceUrl": "https://www.berlinale.de/en/2026/programme/202610894.html"
             }
           ]
         }
