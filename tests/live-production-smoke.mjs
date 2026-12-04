@@ -72,6 +72,7 @@ async function verifyLivePage(viewport) {
       if (response.url().startsWith(apiURL)) apiEvents.push(`response ${response.status()} ${response.url()}`)
     })
     await page.evaluate(token => localStorage.setItem('screenwriter-presence-token', token), liveToken)
+    const projectsResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
     await page.reload({ waitUntil: 'networkidle', timeout: 45000 })
     await page.waitForTimeout(1500)
     const boot = await page.evaluate(() => ({
@@ -83,7 +84,7 @@ async function verifyLivePage(viewport) {
     }))
     await page.screenshot({ path: `artifacts/live-production-after-session-${viewport.name}.png`, fullPage: true })
     if (!boot.homeVisible) throw new Error(`[${viewport.name}] valid session did not enter the workspace; boot state=${JSON.stringify(boot)}; API events=${apiEvents.join(' | ')}`)
-    const projectsResponse = await page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 10000 })
+    const projectsResponse = await projectsResponsePromise
     if (!projectsResponse.ok()) throw new Error(`[${viewport.name}] authenticated project list failed: HTTP ${projectsResponse.status()}`)
     await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
     const home = await page.evaluate(() => ({
