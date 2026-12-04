@@ -363,13 +363,13 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-work-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .sb-work-head h2{font:500 22px var(--serif);margin:0 0 4px}.sb-work-head p{font-size:12px;color:var(--mute);margin:0}
 .sb-table-wrap{width:100%;overflow-x:auto}
-.sb-table-head,.sb-shot{display:grid;grid-template-columns:76px 76px 110px 120px minmax(240px,2fr) 110px 120px minmax(150px,1fr) 34px;gap:8px;align-items:center;min-width:1100px}
+.sb-table-head,.sb-shot{display:grid;grid-template-columns:76px 76px 110px 120px minmax(240px,2fr) 110px 120px minmax(150px,1fr) 76px;gap:8px;align-items:center;min-width:1100px}
 .sb-table-head{padding:0 10px 10px;color:var(--gold);font-size:12px;letter-spacing:.08em}
 .sb-shot{position:relative;padding:8px 10px;border-top:1px solid var(--line2)}
 .sb-shot input,.sb-shot textarea{width:100%;min-width:0;background:rgba(0,0,0,.22);border:1px solid var(--line2);border-radius:3px;padding:8px;font-size:13px;outline:0}
 .sb-shot textarea{height:38px;min-height:38px;resize:vertical;line-height:1.5}
 .sb-shot input:focus,.sb-shot textarea:focus{border-color:var(--gold)}
-.sb-shot .sb-delete{color:var(--mute);font-size:18px;padding:4px}.sb-shot .sb-delete:hover{color:var(--bad)}
+.sb-actions{display:flex;justify-content:flex-end;gap:2px}.sb-actions button{color:var(--mute);font-size:13px;padding:4px}.sb-actions button:hover{color:var(--gold2)}.sb-actions .sb-delete:hover{color:var(--bad)}
 .sb-empty{padding:36px 12px;text-align:center;color:var(--mute);border-top:1px solid var(--line2)}
 @media(max-width:760px){.sb-shell{padding:20px 14px 44px}.sb-head{gap:12px;flex-wrap:wrap}.sb-head h1{font-size:22px}.sb-setup{grid-template-columns:1fr;gap:8px}.sb-setup label:not(:first-child){margin-top:8px}.sb-setup #sb-open{width:100%}.sb-work-head{align-items:flex-start;flex-direction:column}.sb-work-head .btn{width:100%}.sb-status{margin-left:auto}}
 /* Native scrolling without visible scrollbar tracks */
@@ -411,7 +411,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
 <section id="s-storyboard" hidden>
  <div class="sb-shell">
-  <header class="sb-head"><button class="btn" id="sb-back">← 返回工作台</button><div><span>STORYBOARD</span><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
+  <header class="sb-head"><button class="btn" id="sb-back">← 返回工作台</button><div><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
   <div class="sb-setup">
    <div class="sb-field"><label for="sb-project">所属项目</label><select class="in" id="sb-project"><option value="">选择一个项目</option></select></div>
    <div class="sb-field"><label for="sb-title">分镜头名称</label><input class="in" id="sb-title" maxlength="120" value="分镜头创作" placeholder="为这份分镜头命名"></div>
@@ -772,7 +772,12 @@ function sbRender(){
    if(j===2)el.setAttribute("list","sb-sizes");if(j===3)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");
    row.appendChild(el);
   });
-  var del=document.createElement("button");del.className="sb-delete";del.type="button";del.textContent="×";del.title="删除镜头";del.setAttribute("aria-label","删除第"+(i+1)+"个镜头");del.onclick=function(){SB.shots.splice(i,1);sbRender();sbQueueSave()};row.appendChild(del);root.appendChild(row);
+  var actions=document.createElement("div");actions.className="sb-actions";
+  [["↑","上移镜头",-1],["↓","下移镜头",1],["×","删除镜头",0]].forEach(function(item){
+   var btn=document.createElement("button");btn.type="button";btn.textContent=item[0];btn.title=item[1];btn.setAttribute("aria-label",item[1]);
+   btn.onclick=function(){if(item[2]===0)SB.shots.splice(i,1);else{var to=i+item[2];if(to<0||to>=SB.shots.length)return;var v=SB.shots[i];SB.shots[i]=SB.shots[to];SB.shots[to]=v}sbRender();sbQueueSave()};actions.appendChild(btn)
+  });
+  row.appendChild(actions);root.appendChild(row);
  });
 }
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
