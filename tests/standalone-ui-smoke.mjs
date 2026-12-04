@@ -8,6 +8,7 @@ let patchCount=0
 let storedContent=null
 const projectId='11111111-1111-4111-8111-111111111111'
 const pitchId='22222222-2222-4222-8222-222222222222'
+const oneLineId='12121212-1212-4212-8212-121212121212'
 const synopsisId='33333333-3333-4333-8333-333333333333'
 const scriptId='44444444-4444-4444-8444-444444444444'
 const storyboardId='55555555-5555-4555-8555-555555555555'
@@ -33,6 +34,7 @@ try{
   if(path==='/api/projects'&&method==='GET')return json({projects:[{id:projectId,title:'移动端验收项目',project_type:'电影',status:'创作中',updated_at:updatedAt}]})
   if(path===`/api/projects/${projectId}/materials`)return json({materials:[
    {id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:oneLineId,material_type:'一句话简述',title:'一句话简述',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
@@ -95,6 +97,10 @@ try{
  await page.waitForFunction(()=>!document.querySelector('#s-edit .side').classList.contains('mobile-open'))
  await page.locator('#pa .meter[data-min="800"]').waitFor()
  if(!(await page.locator('#pa').innerText()).includes('故事梗概'))throw new Error('Selecting a material did not change the editor')
+ await page.locator('[data-mnav="menu"]').click()
+ await page.locator('.mt[data-id="'+oneLineId+'"]').click()
+ await page.locator('#pa .meter[data-min="30"][data-max="100"]').waitFor()
+ if(!(await page.locator('#pa').innerText()).includes('一句话故事'))throw new Error('One-line synopsis did not use its dedicated template')
  await page.locator('[data-mnav="menu"]').click()
  await page.locator('.mt[data-id="'+scriptId+'"]').click()
  await page.locator('#import-script').waitFor({state:'visible'})
