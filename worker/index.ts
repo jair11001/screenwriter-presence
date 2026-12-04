@@ -568,7 +568,7 @@ const OFFICIAL_HOSTS = new Set([
   'gdj.nmg.gov.cn','gdj.xizang.gov.cn','gdj.xinjiang.gov.cn','gdj.yunnan.gov.cn',
   'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn',
   'gdj.gansu.gov.cn','whlyj.beijing.gov.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn',
-  'sta.edu.cn','xiaoxiangfilm.com','cctv.cn','cast.org.cn','nwu.edu.cn'
+  'sta.edu.cn','xiaoxiangfilm.com','hunantoday.cn','cctv.cn','cast.org.cn','nwu.edu.cn'
 ])
 const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn','cctv.cn','cast.org.cn'])
 function officialHost(host: string) {
