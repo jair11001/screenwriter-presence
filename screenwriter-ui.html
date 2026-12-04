@@ -450,6 +450,60 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
  }
  function session(data){token=data.token||"";if(token)localStorage.setItem(KEY,token);return data.user}
  function project(p){return{id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at,createdAt:p.created_at,targetWords:p.target_words}}
+ function materialHint(title,type){
+  var hints={
+   "选题策划":"明确选题缘起、现实价值、核心问题、创作对象与可执行性",
+   "项目创意":"记录创意来源、核心表达、形式特色与实现路径",
+   "一句话故事":"用一句话交代主人公、行动目标、关键阻碍与独特看点",
+   "故事梗概":"按起承转合梳理完整故事，写清人物选择、关键转折与结局",
+   "项目梗概":"概述微短剧核心设定、主要人物、核心矛盾及整体故事走向",
+   "投稿梗概（300—500字）":"面向投稿评审，完整呈现人物、冲突、发展、转折与结局",
+   "核心人物设定":"明确人物身份、欲望、秘密、行动策略、关系与人物弧光",
+   "人物小传":"从成长经历、性格成因、现实处境写到人物欲望与变化",
+   "全剧人物小传":"建立全剧主要人物档案，标明人物弧光及阶段性变化",
+   "角色设定":"设计角色外形、性格、动机、能力限制与视觉识别特征",
+   "人物行当与角色小传":"梳理人物行当、身份来历、性格气质及其戏剧功能",
+   "人物关系表":"梳理人物关系、利益牵连、情感张力、冲突来源与关系变化",
+   "故事大纲":"按幕或阶段组织主要事件，明确目标、阻力、转折和高潮",
+   "全剧故事大纲":"统筹全剧主线、副线、人物成长及各阶段戏剧推进",
+   "全剧结构":"确定全剧结构原则、幕次布局、主要转折与终局",
+   "剪辑结构":"规划段落顺序、叙事视角、时空转换、信息释放与节奏",
+   "叙事大纲":"建立纪录片叙事主线、人物行动、现场段落与信息层次",
+   "分场大纲":"逐场填写时空、出场人物、场景任务、行动与戏剧变化",
+   "分幕大纲":"按幕梳理戏剧目标、主要冲突、转折点与幕尾悬念",
+   "分折大纲":"按折组织戏曲情节、人物出入、关目安排与情绪递进",
+   "分集梗概":"明确本集任务、人物行动、主要事件、转折及集尾钩子",
+   "分集大纲":"拆解每集的段落结构、主副线推进与集间承接",
+   "集数规划":"规划总集数、每集核心事件、阶段目标与节奏分布",
+   "跨集情节线索":"追踪跨集伏笔、线索投放、回收位置及观众认知变化",
+   "核心议题":"界定纪录片要追问的问题、现实语境、立场边界与价值张力",
+   "拍摄对象":"记录人物/群体身份、选择依据、可接近性及拍摄关系",
+   "采访提纲":"围绕主题设计开放式问题、追问路径及不同对象的问题侧重",
+   "资料与史料":"登记史料出处、形成时间、作者/机构、可信度与使用授权",
+   "事实核查记录":"逐条登记待核事实、证据来源、交叉验证结果与核查状态",
+   "场景规划":"规划拍摄场景、叙事功能、现场条件、人物行动及拍摄限制",
+   "拍摄计划":"安排拍摄阶段、日期地点、对象、任务、人员与风险预案",
+   "拍摄脚本":"按段落规划画面、采访/解说、现场声及拍摄执行要点",
+   "视觉风格设定":"明确影像质感、构图、色彩、光线、镜头语言与视觉参照",
+   "世界观设定":"建立时间空间、社会规则、技术/超自然规则及设定边界",
+   "剧种与声腔":"记录剧种源流、声腔体系、板式特点及本剧使用原则",
+   "题材来源与史料":"梳理原始出处、历史背景、版本差异及改编依据",
+   "唱词与念白":"按人物和场次组织唱词、念白、韵律及情绪任务",
+   "舞台提示与身段":"标注人物上下场、身段程式、调度提示及舞台动作",
+   "音乐唱腔设计":"规划唱腔板式、主题动机、情绪走向与音乐转换",
+   "核心概念与主题":"提炼音乐剧核心命题、人物驱动、主题表达与音乐化理由",
+   "歌曲清单与戏剧情境":"逐首明确歌曲位置、演唱人物、戏剧情境与剧情推进功能",
+   "歌词与唱段":"按歌曲填写演唱者、段落结构、歌词文本及戏剧动作",
+   "舞台调度与场面设计":"规划舞台空间、人物走位、场面转换及视觉焦点",
+   "舞台调度":"设计人物走位、空间关系、群戏组织与场面转换",
+   "声音世界设定":"建立空间声场、声音视角、环境声层次与声音母题",
+   "对白与旁白":"区分人物对白、画外音与叙述信息，标注声音视角和语气",
+   "音效与音乐设计":"规划环境声、动作音效、音乐进入退出及声音转场",
+   "录音提示":"记录录音场景、话筒/收音重点、环境噪声与备份要求",
+   "创作阐述":"说明创作缘起、主题表达、人物/形式选择及现实意义"
+  };
+  return hints[title]||hints[type]||"围绕本项任务梳理核心信息、关键细节、依据来源与待解决问题";
+ }
  function group(n){if(/选题|一句话|梗概|人物|项目创意|核心议题|拍摄对象/.test(n))return"前期策划";if(/大纲|结构|分集|集数|场景规划/.test(n))return"结构搭建";if(/剧本|解说词|拍摄脚本|分镜/.test(n))return"正文创作";return"采风与创作资料"}
  function plain(c){if(!c)return"";if(c.k==="script")return(c.b||[]).map(function(x){return x[1]||""}).join("\n");var a=(c.f||[]).filter(Boolean);(c.l||[]).forEach(function(x){x.forEach(function(y){a=a.concat(y)})});return a.join("\n")}
  function download(name,mime,data){var u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
@@ -567,9 +621,9 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
    delete:async function(id){return req("/api/projects/"+encodeURIComponent(id),{method:"DELETE"})}
   },
   docs:{
-   list:async function(id){var rows=(await req("/api/projects/"+encodeURIComponent(id)+"/materials")).materials;times.clear();return rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"填写创作内容，系统自动保存",group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}})},
+   list:async function(id){var rows=(await req("/api/projects/"+encodeURIComponent(id)+"/materials")).materials;times.clear();return rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}})},
    get:async function(projectId,id){var m=(await req("/api/materials/"+encodeURIComponent(id))).material;times.set(id,m.updated_at);return{content:m.content_json&&Object.keys(m.content_json).length?m.content_json:null,rev:Date.parse(m.updated_at)||0,updatedAt:m.updated_at}},
-   create:async function(projectId,v){var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify({materialType:v.materialType,title:v.title})})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"填写创作内容，系统自动保存",group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",materialType:m.material_type,updatedAt:m.updated_at}},
+   create:async function(projectId,v){var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify({materialType:v.materialType,title:v.title})})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",materialType:m.material_type,updatedAt:m.updated_at}},
    save:async function(projectId,id,v){var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null})})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}},
    delete:async function(id){return req("/api/materials/"+encodeURIComponent(id),{method:"DELETE"})}
   },
