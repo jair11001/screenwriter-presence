@@ -68,11 +68,11 @@
     projects:{
       list:function(){return request("/projects").then(function(r){return r.projects.map(project)})},
       create:function(a){return request("/projects",{method:"POST",body:{title:a.title,projectType:a.type,targetWords:0}}).then(function(r){return project(r.project)})},
-      remove:function(id){return request("/projects/"+encodeURIComponent(id),{method:"DELETE"})},
+      remove:function(id){return request("/projects/"+encodeURIComponent(id),{method:"DELETE"})}
+    },
     admin:{
       users:function(){return request("/admin/users").then(function(r){return r.users})},
       update:function(id,patch){return request("/admin/users/"+encodeURIComponent(id),{method:"PATCH",body:patch})}
-    }
     },
     docs:{
       list:function(projectId){return request("/projects/"+encodeURIComponent(projectId)+"/materials").then(function(r){
