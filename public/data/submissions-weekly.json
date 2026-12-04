@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "bootstrap-retry"
+  "bootstrap": "post-worker-fix"
 }
