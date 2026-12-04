@@ -59,7 +59,7 @@ async function verify(token: string, secret: string) {
   }
 }
 app.use('/api/*', async (c,next) => {
-  if (['/api/health','/api/auth/register','/api/auth/login'].includes(new URL(c.req.url).pathname)) return next()
+  if (['/api/health','/api/auth/register','/api/auth/login','/api/submissions/latest'].includes(new URL(c.req.url).pathname)) return next()
   const token = c.req.header('Authorization')?.replace(/^Bearer\s+/i,'')
   if (!token) return c.json({error:'需要登录'},401)
   const payload = await verify(token,c.env.JWT_SECRET)
@@ -543,6 +543,100 @@ app.delete('/api/plot-threads/:id', async c => {
   const rows=await sqlFor(c.env)`delete from plot_threads t using projects p where t.id=${c.req.param('id')} and t.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null returning t.id`
   if(!rows.length)return c.json({error:'伏笔不存在'},404)
   return c.json({ok:true})
+})
+
+
+const SUBMISSION_CATEGORIES = [
+  { key:'电影', query:'电影剧本征集 OR 电影创作项目申报 OR 青年编剧征集' },
+  { key:'电视剧', query:'电视剧剧本征集 OR 电视剧项目申报 OR 电视剧编剧征集' },
+  { key:'网络剧', query:'网络剧剧本征集 OR 微短剧剧本征集 OR 网络视听剧本征集' },
+  { key:'纪录片', query:'纪录片剧本征集 OR 纪录片创作项目申报 OR 纪录片项目征集' },
+  { key:'动画', query:'动画剧本征集 OR 动画片创作项目申报 OR 动画作品征集' },
+  { key:'戏剧', query:'话剧剧本征集 OR 戏曲剧本征集 OR 戏剧创作项目征集 OR 舞台剧剧本征集' }
+] as const
+
+// 仅接受中央主管部门及已核验的省级主管部门、文联/文艺家协会官网。
+// 新增来源必须先人工核验主办单位层级，再加入白名单；不接收商业赛事、培训机构或个人公众号。
+const OFFICIAL_HOSTS = new Set([
+  'nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn',
+  'ahwl.org.cn','bjwl.org.cn','shwl.org.cn','jswyw.com',
+  'gdj.ln.gov.cn','gdj.beijing.gov.cn','gdj.fujian.gov.cn','whlyj.sh.gov.cn',
+  'jsgd.jiangsu.gov.cn','gdj.gd.gov.cn','gdj.zj.gov.cn','gdj.hunan.gov.cn',
+  'gdj.hubei.gov.cn','gdj.shaanxi.gov.cn','gdj.sichuan.gov.cn','gdj.hebei.gov.cn',
+  'gdj.shandong.gov.cn','gdj.henan.gov.cn','gdj.anhui.gov.cn','gdj.jiangxi.gov.cn',
+  'gdj.jilin.gov.cn','gdj.hainan.gov.cn','gdj.gansu.gov.cn','gdj.qinghai.gov.cn',
+  'gdj.nmg.gov.cn','gdj.xizang.gov.cn','gdj.xinjiang.gov.cn','gdj.yunnan.gov.cn',
+  'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn'
+])
+const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn'])
+function officialHost(host: string) {
+  return OFFICIAL_HOSTS.has(host.toLowerCase().replace(/^www\./,''))
+}
+function cleanXml(value: string) {
+  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,' ')
+    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim()
+}
+function xmlTag(xml: string, tag: string) {
+  const match=xml.match(new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+tag+'>','i'))
+  return match?cleanXml(match[1]):''
+}
+function parseRss(xml: string) {
+  return Array.from(xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)).map(match=>{
+    const raw=match[1], source=raw.match(/<source\b[^>]*url=["']([^"']+)["'][^>]*>([\s\S]*?)<\/source>/i)
+    let sourceHost=''
+    try{sourceHost=new URL(source?.[1]||'').hostname.replace(/^www\./,'')}catch{}
+    return {title:xmlTag(raw,'title'),link:xmlTag(raw,'link'),publishedAt:xmlTag(raw,'pubDate'),sourceName:source?cleanXml(source[2]):'',sourceHost}
+  })
+}
+function makeSeriesKey(title: string) {
+  return title.toLowerCase().replace(/20\d{2}/g,'').replace(/第[一二三四五六七八九十百零〇\d]+届/g,'')
+    .replace(/[（(][^）)]*[）)]/g,'').replace(/[“”‘’「」『』《》【】\[\]·：:，,。；;！!？?\s]/g,'').slice(0,100)
+}
+function isSolicitationTitle(title: string) {
+  return /(征集|征稿|征选|申报|报名|投稿|项目申报|作品征集|剧本征集)/.test(title)
+    && !/(备案公示|获奖名单|入选名单|拟扶持项目公示|结果公示|名单公示)/.test(title)
+}
+async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number]) {
+  const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10).replace(/-/g,'')
+  const q=encodeURIComponent('('+category.query+') after:'+after)
+  const feed=await fetch('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',
+    {headers:{'Accept':'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(9000)})
+  if(!feed.ok)throw new Error('RSS search unavailable')
+  const candidates=parseRss(await feed.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&officialHost(x.sourceHost))
+  const items:any[]=[]
+  for(const candidate of candidates.slice(0,12)){
+    if(items.length>=5)break
+    try{
+      const page=await fetch(candidate.link,{redirect:'follow',headers:{'Range':'bytes=0-0'},signal:AbortSignal.timeout(6000)})
+      const finalUrl=new URL(page.url||candidate.link), host=finalUrl.hostname.replace(/^www\./,'')
+      if(!page.ok||!officialHost(host))continue
+      const published=new Date(candidate.publishedAt)
+      const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
+      items.push({category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
+        url:finalUrl.toString(),publishedAt,seriesKey:makeSeriesKey(candidate.title),
+        sourceName:candidate.sourceName||host,sourceHost:host,
+        sourceLevel:CENTRAL_HOSTS.has(host)?'国家级':'省级',
+        linkText:(candidate.sourceName||host)+' · '+publishedAt+' · 官方公告'})
+    }catch{}
+  }
+  const latest=new Map<string,any>()
+  for(const item of items){const old=latest.get(item.seriesKey);if(!old||item.publishedAt>old.publishedAt)latest.set(item.seriesKey,item)}
+  return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
+}
+app.get('/api/submissions/latest', async c => {
+  const cache=(globalThis as any).caches?.default
+  const cacheKey=new Request(new URL('/api/submissions/latest',c.req.url).toString(),{method:'GET'})
+  if(cache){const hit=await cache.match(cacheKey);if(hit)return hit}
+  const groups=await Promise.all(SUBMISSION_CATEGORIES.map(async category=>{
+    try{return {category:category.key,items:await searchSubmissionCategory(category),searchStatus:'ok'}}
+    catch(error){console.error('Submission search failed: '+category.key,error);return {category:category.key,items:[],searchStatus:'unavailable'}}
+  }))
+  const response=c.json({groups,checkedAt:new Date().toISOString(),
+    sourcePolicy:'仅收录中央主管部门及已核验省级主管部门、文联/文艺家协会官网；不收录商业赛事和个人公众号。',
+    cacheTtlSeconds:3600},200,{'Cache-Control':'public, max-age=0, s-maxage=3600'})
+  if(cache)await cache.put(cacheKey,response.clone())
+  return response
 })
 
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
