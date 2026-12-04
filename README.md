@@ -85,10 +85,10 @@ GitHub Actions 需要配置以下 Secrets：
 
 - 投稿征集分为“重点赛事”和“本周征集”两个固定板块。
 - 重点赛事长期展示具有持续行业影响力的年度赛事/扶持项目，包括夏衍杯、田汉杯、全国青年剧作计划、北京国际电影节项目创投等；每届记录保留其实际截止日期，状态按中国标准时间自动显示“正在征集”或“已截止”，不因截止而删除。
-- 本周征集由 GitHub Actions 每周一北京时间 08:00 自动检索并生成静态快照：`.github/workflows/submissions-weekly.yml`。对应数据写入 `public/data/submissions-weekly.json`，随 Pages 发布。
+- 本周征集由 GitHub Actions 每周一北京时间 08:00 自动检索并生成静态快照：`.github/workflows/submissions-weekly.yml` 调用 `scripts/submissions-weekly.mjs`，在 GitHub Actions runner 上检索 Google News RSS、逐条核验最终官方页面与截止日期。对应数据写入 `public/data/submissions-weekly.json`，随 Pages 发布。
 - 网站打开或进入投稿征集页时只读取静态周更快照，不调用搜索接口、不触发上游检索；不再展示占据版面的“最近核验 / 来源政策”长说明。
 - 周更快照按六类整理：电影、电视剧、网络剧、纪录片、动画、戏剧。已过截止日期的项目自动剔除；同一赛事/计划去重，每类最多5条，不足不凑数。
-- 检索发现由 Worker 的 Google News RSS 承担，失败时回退 Bing News RSS；最终页面必须经过官方域名白名单校验。白名单仅接受国家级主管部门/行业机构、省级主管部门、省级文联/文艺家协会、省级官方媒体及经核验的官方电影节展主办机构。
+- 搜索入口使用 Google News RSS；RSS 仅用于发现线索，最终页面必须经过国家级/省级官方域名白名单校验，并从公告正文提取截止日期。无法确认仍在征集期内的项目不进入本周清单。
 - 不收录个人公众号、商业征稿站、培训机构或来源不明的比赛；剧本征集、项目申报、创投训练营、成片征集须明确区分，机构项目申报必须标注申报主体。
 - 新增来源前必须人工核验主办单位层级和官网域名，再加入 Worker 的 `OFFICIAL_HOSTS`；不能仅凭搜索排名或转载页面认定权威性。
 
