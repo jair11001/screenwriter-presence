@@ -615,16 +615,16 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   const checked=await Promise.all(candidates.slice(0,8).map(async candidate=>{
     try{
       const page=await fetch(candidate.link,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
-      const finalUrl=new URL(page.url||candidate.link),host=finalUrl.hostname.replace(/^www\\./,'')
+      const finalUrl=new URL(page.url||candidate.link),host=finalUrl.hostname.replace(/^www\./,'')
       if(!page.ok||!officialHost(host))return null
       const html=await page.text()
-      const plain=cleanXml(html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>/gi,' '))
+      const plain=cleanXml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' '))
       const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
       let deadline=''
       for(const context of deadlineContexts){
-        const dates=context.match(/20\\d{2}[年./-]\\d{1,2}[月./-]\\d{1,2}日?/g)||[]
+        const dates=context.match(/20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}日?/g)||[]
         if(dates.length&&(/截止|至|—|–|~/.test(context)||dates.length>1)){
-          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\\//g,'-').replace(/--+/g,'-')
+          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\//g,'-').replace(/--+/g,'-')
           const parsed=new Date(d)
           if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
         }
@@ -633,7 +633,7 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
       const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
       const today=new Date().toISOString().slice(0,10)
       const statusLabel=deadline?(deadline<today?'已截止':'截止 '+deadline):'截止时间见公告'
-      return {category:category.key,title:candidate.title.replace(/\\s+-\\s+[^-]+$/,'').trim(),
+      return {category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
         url:finalUrl.toString(),publishedAt,deadline,statusLabel,seriesKey:makeSeriesKey(candidate.title),
         sourceName:candidate.sourceName||host,sourceHost:host,
         sourceLevel:CENTRAL_HOSTS.has(host)?'国家级':'省级',
