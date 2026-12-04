@@ -280,7 +280,7 @@ export default function App() {
       const queue=materialSaveQueuesRef.current.get(materialId)??Promise.resolve()
       const nextQueue=queue.catch(()=>undefined).then(async()=>{
         try{
-          await saveDraft(materialId,{html})
+          await saveDraft(materialId,{html}).catch(()=>undefined)
           if(!navigator.onLine){
             if(currentMaterialIdRef.current===materialId && (materialRevisionsRef.current.get(materialId)??0)===requestedRevision)setSaved('offline')
             return
