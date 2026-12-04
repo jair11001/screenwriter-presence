@@ -1056,7 +1056,7 @@ export default function App() {
       const {exportScreenplayDocx}=await import('./lib/exportDocx')
       if(activeProjectIdRef.current!==projectId)return
       await exportScreenplayDocx(screenplay.html,projectTitle,'电影文学剧本',synopsis)
-      if(activeProjectIdRef.current===projectId){const scriptCount=screenplay.scenes.reduce((total,scene)=>total+String(scene.plain_text??'').replace(/\\s/g,'').length,0);setNotice(scriptCount<25000||scriptCount>50000?'已生成排版预览，但正文当前 '+scriptCount+' 字，尚未满足夏衍杯 2.5 万—5 万字要求；请补足或精简后再投稿。':'已生成投稿准备版 DOCX：剧名页、300—500 字梗概、剧本正文。请按当届征集启事复核后投稿。')}
+      if(activeProjectIdRef.current===projectId){const scriptCount=screenplay.scenes.reduce((total,scene)=>total+String(scene.plain_text??'').replace(/\s/g,'').length,0);setNotice(scriptCount<25000||scriptCount>50000?'已生成排版预览，但正文当前 '+scriptCount+' 字，尚未满足夏衍杯 2.5 万—5 万字要求；请补足或精简后再投稿。':'已生成投稿准备版 DOCX：剧名页、300—500 字梗概、剧本正文。请按当届征集启事复核后投稿。')}
     }catch(error){if(activeProjectIdRef.current===projectId)setNotice(error instanceof Error?error.message:'投稿准备版导出失败')}
   }
   const exportCanonicalScreenplay=async(format:'docx'|'pdf'|'txt')=>{
