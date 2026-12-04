@@ -18,7 +18,7 @@ create table if not exists projects (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null references users(id) on delete cascade,
   title varchar(120) not null,
-  project_type varchar(40) not null check (project_type in ('电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目','分镜头创作')),
+  project_type varchar(40) not null check (project_type in ('电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','话剧','戏曲剧本','音乐剧','广播剧','其他视听项目','分镜头创作')),
   status varchar(24) not null default '创作中',
   target_words integer not null default 0 check (target_words >= 0),
   settings jsonb not null default '{}'::jsonb,
