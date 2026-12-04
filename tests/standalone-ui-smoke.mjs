@@ -48,6 +48,8 @@ try{
  await page.locator('.fd').filter({hasText:'题材与类型'}).locator('[contenteditable="true"]').fill('刷新恢复验收内容')
  await page.locator('#st[data-s="error"]').waitFor({timeout:7000})
  await page.reload({waitUntil:'networkidle'})
+ await page.locator('#s-home').waitFor({state:'visible'})
+ await page.locator('.pj[data-o]').first().click()
  await page.locator('#s-edit').waitFor({state:'visible'})
  const pitchField=page.locator('.fd').filter({hasText:'题材与类型'}).locator('[contenteditable="true"]')
  await pitchField.waitFor()
