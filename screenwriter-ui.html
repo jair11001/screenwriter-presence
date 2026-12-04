@@ -762,14 +762,51 @@ var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。�
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
 function renderWorkspaceSections(root,groups){root.replaceChildren();groups.forEach(function(group){var box=document.createElement("article"),head=document.createElement("h2");head.textContent=group.title;box.appendChild(head);(group.items||[]).forEach(function(item){var el=document.createElement("p");if(typeof item==="string"){el.textContent=item}else{el.textContent=item.title||"";if(item.url){var a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.linkText||"查看官方原文";el.appendChild(document.createTextNode(" "));el.appendChild(a)}if(item.note)el.className="resource-note"}box.appendChild(el)});root.appendChild(box)})}
-function openResources(){renderWorkspaceSections($("resource-content"),[
- {title:"编剧大师",items:["中国编剧：人物介绍、创作经历、代表作品与创作方法；逐步建立人物档案。","海外编剧：人物介绍、创作经历、代表作品与创作方法；注明原始访谈、著作或可靠资料来源。"]},
- {title:"编剧理论",items:["经典编剧理论：理论来源、核心概念、代表著作、适用范围与争议。","当代编剧理论：叙事结构、人物塑造、类型研究与创作实践。"]},
- {title:"剧作方法",items:["电影、电视剧、网络剧、纪录片、动画、话剧、戏曲等不同门类的剧作方法。","从选题、人物、结构、场景、对白到视听表达，配合案例解释。"]},
- {title:"创作工具",items:["术语索引、理论关键词、延伸阅读与参考书目。","每条资料保留作者、出处、版本与核验信息。"]},
- {title:"备案与法规",items:[{title:"《电影剧本（梗概）备案、电影片管理规定》",url:"https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/P020220929667244193450.pdf"}]},
- {title:"创作资料工作表",items:["采风记录：时间、地点、对象、现场细节、录音/照片授权与待核实信息。","参考影片：片名、导演、年份、具体段落、视听方法与可借鉴之处，避免只记片名。","事实核查：事实陈述、来源链接、核实日期、可信等级与责任人。","版权记录：素材来源、权利人、许可范围、期限、署名方式与授权凭证。"]}
- ]);go("s-resources")}
+var screenwritingLibraryData=null;
+function renderScreenwritingLibrary(data){
+ var root=$("resource-content");root.replaceChildren();
+ var intro=document.createElement("p");intro.className="library-intro";intro.textContent="以经典剧作理论为基础，结合不同地区编剧的代表作品与创作实践。年表为代表性创作节点，不冒充完整作品目录。";root.appendChild(intro);
+ var bookHead=document.createElement("div");bookHead.className="library-section-head";bookHead.innerHTML="<span>01 / READING</span><h2>十本重要编剧与剧作著作</h2><p>核心概念、创作方法、适用场景与阅读边界</p>";root.appendChild(bookHead);
+ var books=document.createElement("div");books.className="library-book-grid";
+ (data.books||[]).forEach(function(book,i){
+  var card=document.createElement("article");card.className="library-book";
+  card.innerHTML='<div class="library-index">'+String(i+1).padStart(2,"0")+'</div><h3>'+esc(book.title)+'</h3><div class="library-meta">'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</div><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p><a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版/资料来源</a>';
+  books.appendChild(card);
+ });root.appendChild(books);
+ var writerHead=document.createElement("div");writerHead.className="library-section-head";writerHead.innerHTML="<span>02 / WRITERS</span><h2>四个区域的代表性编剧</h2><p>中国与华语、亚洲、美国、欧洲各十位；作品年表与创作方法</p>";root.appendChild(writerHead);
+ var search=document.createElement("input");search.className="in library-search";search.placeholder="检索编剧姓名、作品或创作方法";search.setAttribute("aria-label","检索编剧");root.appendChild(search);
+ var groups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
+ groups.forEach(function(group){
+  var people=(data.writers||[]).filter(function(w){return w.group===group});
+  var section=document.createElement("section");section.className="library-writer-group";section.dataset.group=group;
+  var h=document.createElement("h3");h.textContent=group+" · "+people.length+" 位";section.appendChild(h);
+  var grid=document.createElement("div");grid.className="library-writer-grid";
+  people.forEach(function(w){
+   var card=document.createElement("details");card.className="library-writer";
+   var summary=document.createElement("summary");summary.innerHTML='<span><b>'+esc(w.name)+'</b><small>'+esc(w.country)+' · '+esc(w.representativeWorks)+'</small></span><span class="writer-expand">展开</span>';card.appendChild(summary);
+   var body=document.createElement("div");body.className="writer-detail";
+   body.innerHTML='<p><b>创作方法与特色</b>'+esc(w.method)+'</p><p><b>代表作品</b>'+esc(w.representativeWorks)+'</p><div class="writer-timeline"><b>创作年表（代表节点）</b><ol>'+w.timeline.map(function(t){return'<li><time>'+esc(t.year)+'</time><span><strong>'+esc(t.work)+'</strong><small>'+esc(t.note)+'</small></span></li>'}).join("")+'</ol></div><p class="library-note">'+esc(w.note)+'</p>';
+   card.appendChild(body);grid.appendChild(card);
+  });
+  section.appendChild(grid);root.appendChild(section);
+ });
+ var sources=document.createElement("article");sources.className="library-sources";sources.innerHTML="<h3>资料来源与使用说明</h3>"+(data.sources||[]).map(function(x){return'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a></p>'}).join("")+"<p class='library-note'>书目与人物条目为入门型知识索引。编剧的具体署名、合作关系及版本差异，正式引用时应回到影片片尾字幕、出版信息、原始访谈或权威机构资料核验。</p>";root.appendChild(sources);
+ search.addEventListener("input",function(){
+  var q=this.value.trim().toLowerCase();
+  root.querySelectorAll(".library-writer-group").forEach(function(section){
+   var visible=0;section.querySelectorAll(".library-writer").forEach(function(card){
+    var match=!q||card.textContent.toLowerCase().indexOf(q)>=0;card.hidden=!match;if(match)visible++;
+   });section.hidden=!visible;
+  });
+  books.querySelectorAll(".library-book").forEach(function(card){card.hidden=!!q&&card.textContent.toLowerCase().indexOf(q)<0});
+ });
+}
+function openResources(){
+ go("s-resources");
+ if(screenwritingLibraryData){renderScreenwritingLibrary(screenwritingLibraryData);return}
+ $("resource-content").textContent="正在读取编剧资料库…";
+ fetch("./data/screenwriting-library.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("资料库数据读取失败");return r.json()}).then(function(data){screenwritingLibraryData=data;renderScreenwritingLibrary(data)}).catch(function(e){$("resource-content").textContent=e.message+"，请稍后重试。"});
+}
 // 投稿征集维护规则（长期规则）：
  // 1. 固定六类：电影、电视剧、网络剧、纪录片、动画、戏剧。
  // 2. 每类最多展示5条不同征集/项目公告，不是每类只展示1条。
@@ -842,12 +879,56 @@ function loadSubmissionSnapshot(){
  return submissionWeeklyPromise;
 }
 function openSubmissions(){go("s-submissions");renderSubmissionPage();loadSubmissionSnapshot().then(renderSubmissionPage)}
-function openFestivals(){renderWorkspaceSections($("festival-content"),[
- {title:"国际A类及重要综合电影节",items:["戛纳、柏林、威尼斯、圣塞巴斯蒂安、洛迦诺等","展示最新一届主竞赛及重要单元获奖结果，附官方获奖名单来源"]},
- {title:"北美重要电影节",items:["圣丹斯、多伦多、特柳赖德、纽约等","展示最新一届主要奖项、评审团奖与观众选择奖"]},
- {title:"亚洲重要电影节",items:["东京、釜山、上海、香港、台北金马等","展示最新一届主要奖项与华语电影获奖情况"]},
- {title:"中国重要电影节展",items:["北京、上海、长春、金鸡百花及其他重要电影节展","展示最新一届获奖名单、评审信息与官方发布链接"]}
- ]);go("s-festivals")}
+var festivalArchiveData=null,activeFestivalId="";
+function festivalFilmsHtml(edition){
+ var seen={};(edition.films||[]).forEach(function(f){var key=f.title; if(!seen[key])seen[key]={title:f.title,awards:[],country:f.country,director:f.director,writer:f.writer,synopsis:f.synopsis};(f.awards||[]).forEach(function(a){if(seen[key].awards.indexOf(a)<0)seen[key].awards.push(a)})});
+ return Object.keys(seen).map(function(k){var f=seen[k];return'<article class="festival-film"><h4>'+esc(f.title)+'</h4><p><b>所获奖项</b>'+esc(f.awards.join("；")||"待核验")+'</p><p><b>制片国家</b>'+esc(f.country||"待核验")+'　<b>导演</b>'+esc(f.director||"待核验")+'　<b>编剧</b>'+esc(f.writer||"待核验")+'</p><p><b>剧情简介</b>'+esc(f.synopsis||"待补充并核验")+'</p></article>'}).join("");
+}
+function renderFestivalDetail(id){
+ var root=$("festival-content"),f=(festivalArchiveData.festivals||[]).find(function(x){return x.id===id});if(!f)return;
+ activeFestivalId=id;root.replaceChildren();
+ var back=document.createElement("button");back.className="btn festival-back";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
+ var hero=document.createElement("article");hero.className="festival-detail-hero";
+ hero.innerHTML='<div class="festival-kicker">'+esc(f.region)+' / '+esc(f.category)+' / '+esc(f.tier)+'</div><h2>'+esc(f.name)+'</h2><p>'+esc(f.intro)+'</p><div class="festival-facts"><span>创办年份：'+esc(f.startYear||"待核验")+'</span><span>档案届数：'+(f.awards||[]).length+' 届已录入</span><span>获奖影片：'+(f.awards||[]).reduce(function(n,e){return n+(e.films||[]).length},0)+' 部记录</span></div><p><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">电影节官方网站</a>　<a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方历届/获奖档案</a></p>';
+ root.appendChild(hero);
+ var title=document.createElement("div");title.className="library-section-head";title.innerHTML="<span>AWARDS ARCHIVE</span><h3>历届获奖影片档案</h3><p>按届次整理；影片按片名去重，同一影片所获多个奖项合并显示。</p>";root.appendChild(title);
+ var editions=(f.awards||[]).slice().sort(function(a,b){return b.year-a.year});
+ if(editions.length){
+  var table=document.createElement("div");table.className="festival-table-wrap";
+  table.innerHTML='<table class="festival-award-table"><thead><tr><th>年份 / 届次</th><th>评委会成员</th><th>当届主题</th><th>全部获奖影片及奖项</th></tr></thead><tbody>'+editions.map(function(e){return'<tr><td><strong>'+esc(e.year)+'</strong><small>'+esc(e.edition||"")+'</small></td><td>'+esc(e.jury||"待核验")+'</td><td>'+esc(e.theme||"未公布/待核验")+'</td><td>'+festivalFilmsHtml(e)+(e.sourceUrl?'<a class="festival-source" href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">本届官方获奖名单</a>':"")+'</td></tr>'}).join("")+'</tbody></table>';
+  root.appendChild(table);
+ }else{
+  var pending=document.createElement("article");pending.className="festival-pending";
+  pending.innerHTML='<h3>历届档案正在逐届核验</h3><p>本届次尚未录入可核验的评委名单、年度主题及完整获奖影片资料。不会用猜测补齐，也不会把搜索摘要当作正式获奖档案。</p><p>可先通过官方档案入口查阅原始记录；后续周更检索会发现新一届公告，并将待核验线索纳入维护流程。</p><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">打开官方档案</a>';
+  root.appendChild(pending);
+ }
+ var note=document.createElement("p");note.className="library-note";note.textContent="档案字段：年份、评委会成员/评选机制、当届主题、获奖影片、奖项、制片国家、导演、编剧及剧情简介。未公开或尚未完成核验的字段会明确标注，不以空白推测填充。";root.appendChild(note);
+}
+function renderFestivalCatalogue(){
+ var root=$("festival-content");root.replaceChildren();
+ var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展档案…";return}
+ var top=document.createElement("div");top.className="festival-catalogue-intro";top.innerHTML='<p>按地区与专业类别整理全球重要电影节、专项节展及电影奖项。目录共 '+data.festivals.length+' 项；点击电影节全称进入介绍与历届获奖档案。</p><p class="library-note">'+esc(data.editionBasis)+'</p>';root.appendChild(top);
+ var search=document.createElement("input");search.className="in festival-search";search.placeholder="搜索电影节全称、地区、类别或认证";search.setAttribute("aria-label","搜索电影节");root.appendChild(search);
+ var regions=["欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"];
+ var sections={};
+ regions.forEach(function(region){var items=data.festivals.filter(function(f){return f.region===region});if(!items.length)return;
+  var section=document.createElement("section");section.className="festival-region";section.dataset.region=region;
+  var h=document.createElement("h3");h.textContent=region+" · "+items.length+" 项";section.appendChild(h);
+  var grid=document.createElement("div");grid.className="festival-card-grid";
+  items.forEach(function(f){var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.category+" "+f.tier).toLowerCase();
+   card.innerHTML='<div class="festival-card-meta">'+esc(f.category)+'<span>'+esc(f.tier)+'</span></div><button class="festival-name" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro)+'</p><small>创办于 '+esc(f.startYear||"待核验")+' · '+(f.awards||[]).length+' 届获奖档案已录入</small>';
+   grid.appendChild(card);
+  });section.appendChild(grid);root.appendChild(section);
+ });
+ search.addEventListener("input",function(){var q=this.value.trim().toLowerCase();root.querySelectorAll(".festival-card").forEach(function(card){card.hidden=!!q&&card.dataset.search.indexOf(q)<0});root.querySelectorAll(".festival-region").forEach(function(section){section.hidden=!section.querySelector(".festival-card:not([hidden])")})});
+ root.addEventListener("click",function(e){var b=e.target.closest("[data-festival-id]");if(b)renderFestivalDetail(b.dataset.festivalId)},{once:true});
+}
+function openFestivals(){
+ go("s-festivals");
+ if(festivalArchiveData){renderFestivalCatalogue();return}
+ $("festival-content").textContent="正在读取电影节展档案…";
+ fetch("./data/film-festivals.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("电影节展档案读取失败");return r.json()}).then(function(data){festivalArchiveData=data;renderFestivalCatalogue()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
+}
 function openAchievements(){var root=$("achievement-content");root.replaceChildren();["国家级奖项","电影节展获奖","剧本征集与扶持","作品入选与展映","专业评审与学术成果","戏剧及其他创作"].forEach(function(name,i){var card=document.createElement("article");card.className="achievement-slot";var seal=document.createElement("div");seal.className="seal";seal.textContent=["奖","影","本","映","评","戏"][i];var title=document.createElement("b");title.textContent=name;var note=document.createElement("small");note.textContent="尚未录入本人获奖记录";card.append(seal,title,note);root.appendChild(card)});go("s-achievements")}
 function openAdmin(){
  modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。项目数量按账户单独设置。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
