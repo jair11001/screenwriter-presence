@@ -227,7 +227,7 @@ app.delete('/api/projects/:id', async c => {
 })
 
 app.get('/api/projects/:id/materials', async c => {
-  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,'{}'::jsonb as content_json,left(m.plain_text,500) as plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
+  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,'{}'::jsonb as content_json,left(m.plain_text,120) as plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
   return c.json({materials:rows})
 })
 app.post('/api/projects/:id/materials', async c => {
