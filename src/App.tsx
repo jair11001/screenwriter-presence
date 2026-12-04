@@ -137,6 +137,7 @@ export default function App() {
       if(!id||materialSuppressRef.current)return
       const revision=++materialRevisionCounterRef.current
       materialRevisionsRef.current.set(id,revision)
+      console.info('[material-autosave] onUpdate', {materialId:id,revision})
       setSaved('saving')
       setEditorRevision(n=>n+1)
       setMaterialSaveTrigger(n=>n+1)
