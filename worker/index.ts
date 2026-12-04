@@ -701,6 +701,27 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   if(!results.length){
     const phrase=category.query.split(/\s+OR\s+/)[0]
     try{
+      const response=await fetch('https://r.jina.ai/http://www.google.com/search?q='+encodeURIComponent(phrase),{
+        headers:{'Accept':'text/plain','User-Agent':'Mozilla/5.0'},
+        signal:AbortSignal.timeout(9000)
+      })
+      const textBody=await response.text()
+      const discovered:ReturnType<typeof parseRss>=[]
+      for(const match of textBody.matchAll(/\[([^\]]{3,240})\]\((https?:\/\/[^)\s]+)\)/g)){
+        try{
+          const link=new URL(match[2]),host=link.hostname.replace(/^www\./,'')
+          const title=cleanXml(match[1])
+          if(!officialHost(host)||!isSolicitationTitle(title))continue
+          discovered.push({title,link:link.toString(),publishedAt:new Date().toISOString(),sourceName:host,sourceHost:host})
+        }catch{}
+      }
+      if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.jina={httpStatus:response.status,candidateCount:discovered.length,bodySample:textBody.slice(0,300),sample:discovered.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost}))}}
+      results=await verify(discovered)
+    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.jinaError=String(error)}}
+  }
+  if(!results.length){
+    const phrase=category.query.split(/\s+OR\s+/)[0]
+    try{
       const response=await fetch('https://www.baidu.com/s?wd='+encodeURIComponent(phrase)+'&rn=50',{
         headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36'},
         signal:AbortSignal.timeout(9000)
