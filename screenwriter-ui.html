@@ -693,7 +693,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-access-steps li{padding:3px 0}
 .admin-access-steps a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .admin-access-steps code{padding:2px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--gold2);font-size:11px}
-@media(max-width:1000px){#admin-nav{display:none!important}.rail .rail-brand{display:none}}
+@media(max-width:760px){#admin-nav{display:none!important}.rail .rail-brand{display:none}}
 @media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}}
 
 /* Responsive workspace: touch-first navigation and stacked storyboard cards. */
@@ -747,6 +747,134 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  #s-admin .admin-metric-grid{grid-template-columns:1fr 1fr;gap:8px}
  #s-admin .admin-capacity{grid-template-columns:1fr}
 }
+/* Editorial workspace refinement: readable type, stable grids and clearer archive hierarchy. */
+#resource-content,#festival-content{width:min(100%,1480px);margin:0 auto;padding:clamp(14px,2.2vw,30px)}
+.library-editorial-intro,.festival-editorial-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.34fr);align-items:end;gap:26px;padding:clamp(22px,3vw,38px);margin:0 0 18px;border:1px solid var(--line2);border-radius:10px;background:radial-gradient(ellipse at 88% 0,rgba(207,174,114,.10),transparent 48%),linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.008))}
+.library-editorial-intro h2,.festival-editorial-intro h2{margin:9px 0 10px;font:500 clamp(26px,3vw,36px)/1.2 var(--serif);letter-spacing:.02em;color:var(--tx)}
+.library-editorial-intro p,.festival-editorial-intro p{max-width:760px;margin:0;color:var(--mute);font-size:14px;line-height:1.95}
+.library-eyebrow,.festival-eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em}
+.library-intro-aside,.festival-intro-index{padding:17px 18px;border-left:1px solid var(--line2);background:rgba(0,0,0,.10)}
+.library-intro-aside b,.festival-intro-index b{display:block;color:var(--gold2);font:500 17px var(--serif);letter-spacing:.08em}
+.library-intro-aside small,.festival-intro-index small{display:block;margin-top:8px;color:var(--mute);font-size:11px;line-height:1.8}
+.festival-intro-index b{font-size:40px;line-height:1}
+.festival-intro-index span{display:block;margin-top:8px;color:var(--tx);font-size:13px}
+.library-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.festival-overview-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.library-overview-card,.festival-overview-card{min-height:92px;padding:15px 17px;border:1px solid var(--line2);border-radius:7px;background:rgba(255,255,255,.018)}
+.library-overview-card b,.festival-overview-card b{font:500 25px var(--serif);color:var(--gold2)}
+.library-overview-card small,.festival-overview-card span{display:block;margin-top:6px;color:var(--mute);font-size:12px;line-height:1.5}
+.library-overview-card>span{display:block;color:var(--gold);font-size:9px;letter-spacing:.15em}
+.library-toolbar,.festival-toolbar{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:14px;margin:0 0 14px;border:1px solid var(--line2);border-radius:8px;background:rgba(0,0,0,.12)}
+.library-tabs{display:flex;flex-wrap:wrap;gap:6px}
+.library-tabs button{min-height:40px;padding:8px 14px;border:1px solid var(--line2);border-radius:5px;color:var(--mute);font-size:12px}
+.library-tabs button.on{border-color:rgba(207,174,114,.55);background:rgba(207,174,114,.10);color:var(--gold2)}
+.library-search-wrap,.festival-search-wrap,.festival-filter-wrap{flex:1 1 190px;min-width:170px;gap:6px}
+.library-search-wrap>span,.festival-search-wrap>span,.festival-filter-wrap>span{color:var(--mute);font-size:11px}
+.library-search-wrap .in,.festival-search-wrap .in,.festival-filter-wrap .in{min-height:43px;font-size:13px}
+.library-result-count,.festival-filter-count{margin:0 2px 14px;color:var(--mute);font-size:12px}
+.library-section-head,.festival-archive-heading{padding:17px 0 14px;margin:0 0 16px;border-bottom:1px solid var(--line2)}
+.library-section-head h3,.festival-archive-heading h3{margin:5px 0;color:var(--tx);font:500 21px var(--serif)}
+.library-section-head p,.festival-archive-heading p{margin:5px 0 0;color:var(--mute);font-size:13px;line-height:1.8}
+.library-category-heading{margin:20px 0 12px;padding-bottom:10px}
+.library-category-heading h4{font-size:15px}
+.library-category-heading small{font-size:11px}
+.library-policy-grid,.library-book-grid{gap:12px}
+.library-writer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.library-policy-card,.library-book,.library-writer{border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.library-policy-card summary,.library-book summary,.library-writer summary{min-height:78px;padding:15px 17px;gap:14px}
+.library-card-index,.library-index{font-size:21px}
+.library-card-main b{font-size:15px;line-height:1.55}
+.library-card-main small{font-size:11px;line-height:1.65}
+.library-card-open,.writer-expand{font-size:11px}
+.library-policy-body,.library-book-body,.writer-detail{padding:17px 19px 19px}
+.library-policy-body p,.library-book-body p,.writer-detail p{font-size:13px;line-height:1.95}
+.library-policy-body ul{font-size:12px;line-height:1.95}
+.library-policy-tag{font-size:10px}
+.library-policy-body a,.library-book-body>a,.writer-detail a,.library-sources a{font-size:12px}
+.library-book-reading{gap:12px 20px}
+.library-book-reading p{font-size:13px}
+.festival-scope-note,.festival-weekly-note{margin:0 0 14px;padding:13px 16px;border:1px solid var(--line2);border-radius:7px;background:rgba(0,0,0,.10)}
+.festival-scope-note summary,.festival-weekly-note summary{cursor:pointer;color:var(--gold2);font-size:12px}
+.festival-scope-note p,.festival-weekly-note p{color:var(--mute);font-size:12px;line-height:1.85}
+.festival-region-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:thin}
+.festival-region-tabs button{flex:none;min-height:38px;padding:8px 13px;border:1px solid var(--line2);border-radius:20px;color:var(--mute);font-size:12px}
+.festival-region-tabs button.on{border-color:rgba(207,174,114,.58);background:rgba(207,174,114,.10);color:var(--gold2)}
+.festival-region{margin:20px 0 26px}
+.festival-region-heading{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid var(--line2)}
+.festival-region-heading>span{color:var(--gold2);font:500 18px var(--serif)}
+.festival-region-heading small{color:var(--mute);font-size:11px}
+.festival-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.festival-card{min-width:0;padding:17px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:border-color .2s,transform .2s}
+.festival-card:hover{border-color:rgba(207,174,114,.45);transform:translateY(-2px)}
+.festival-card-meta{display:flex;flex-wrap:wrap;gap:6px}
+.festival-card-meta span{font-size:10px;line-height:1.5}
+.festival-name{display:block;margin:10px 0 7px;color:var(--tx);font:500 17px/1.45 var(--serif);text-align:left}
+.festival-card>p{min-height:72px;margin:0;color:var(--mute);font-size:12px;line-height:1.85}
+.festival-card-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:14px;padding-top:11px;border-top:1px solid var(--line2)}
+.festival-card-foot span,.festival-card>small{color:var(--mute);font-size:10px}
+.festival-card-foot b{font-size:10px}
+.festival-card>small{display:block;margin-top:8px}
+.festival-detail-hero{padding:clamp(22px,3vw,36px);border:1px solid var(--line2);border-radius:10px;background:radial-gradient(ellipse at 90% 0,rgba(207,174,114,.12),transparent 50%),linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.festival-detail-hero h2{margin:12px 0 8px;color:var(--tx);font:500 clamp(25px,3vw,34px)/1.25 var(--serif)}
+.festival-detail-intro{max-width:900px;color:var(--mute);font-size:14px;line-height:1.95}
+.festival-detail-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:20px 0}
+.festival-detail-facts>div{padding:12px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.12)}
+.festival-detail-facts small{display:block;color:var(--mute);font-size:10px}
+.festival-detail-facts b{display:block;margin-top:6px;color:var(--gold2);font:500 19px var(--serif)}
+.festival-detail-links{display:flex;flex-wrap:wrap;gap:12px}
+.festival-detail-links a,.festival-edition-source,.festival-latest-edition a{font-size:12px}
+.festival-latest-edition{display:grid;grid-template-columns:minmax(180px,.35fr) minmax(0,1fr);gap:18px;align-items:center;margin:14px 0;padding:17px;border:1px solid var(--line2);border-radius:8px;background:rgba(207,174,114,.045)}
+.festival-latest-edition h3{margin:5px 0;color:var(--gold2);font:500 18px var(--serif)}
+.festival-latest-edition p{margin:0;color:var(--mute);font-size:12px;line-height:1.85}
+.festival-archive-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-top:24px}
+.festival-archive-heading>b{flex:none;color:var(--gold2);font-size:12px}
+.festival-year-nav{position:sticky;top:8px;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:9px;margin:0 0 14px;border:1px solid var(--line2);border-radius:7px;background:rgba(17,18,17,.94);backdrop-filter:blur(12px)}
+.festival-year-nav button{flex:none;min-width:56px;min-height:35px;border:1px solid var(--line2);border-radius:4px;color:var(--gold2);font-size:12px}
+.festival-edition{scroll-margin-top:70px;margin:14px 0;padding:18px;border:1px solid var(--line2);border-radius:9px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
+.festival-edition-head h3{font-size:20px}
+.festival-edition-head small{font-size:11px}
+.festival-edition-meta{gap:11px;margin:16px 0}
+.festival-edition-meta>div{padding:14px;border-radius:7px}
+.festival-edition-meta b{font-size:12px}
+.festival-edition-meta p{font-size:12px;line-height:1.9}
+.festival-film-grid{gap:11px;margin-top:14px}
+.festival-film{padding:16px;border-radius:7px}
+.festival-film h4{font-size:15px;line-height:1.55}
+.festival-film-top>span{font-size:10px}
+.festival-award-tags span{padding:5px 8px;font-size:10px}
+.festival-film-credits{gap:10px 14px;padding:11px 0}
+.festival-film-credits dt{font-size:10px}
+.festival-film-credits dd{font-size:12px;line-height:1.7}
+.festival-film-synopsis{font-size:12px;line-height:1.9}
+.festival-field-note,.festival-empty{font-size:12px;line-height:1.9}
+.festival-pending{margin-top:16px;padding:22px;border-radius:8px}
+.festival-pending h3{font-size:20px}
+.festival-pending p,.festival-field-note{font-size:12px;line-height:1.9}
+@media(max-width:1100px){.festival-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ #resource-content,#festival-content{padding:12px}
+ .library-editorial-intro,.festival-editorial-intro{grid-template-columns:1fr;gap:16px;padding:19px}
+ .library-intro-aside,.festival-intro-index{border-left:0;border-top:1px solid var(--line2);padding:13px 0 0}
+ .library-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .festival-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .library-overview-card,.festival-overview-card{min-height:78px;padding:11px}
+ .library-overview-card b,.festival-overview-card b{font-size:21px}
+ .library-toolbar,.festival-toolbar{align-items:stretch;padding:10px}
+ .library-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .library-tabs button{padding:7px 4px;font-size:11px}
+ .library-search-wrap,.festival-search-wrap,.festival-filter-wrap{flex-basis:100%}
+ .library-policy-grid,.library-book-grid,.library-writer-grid,.festival-card-grid,.festival-film-grid{grid-template-columns:1fr}
+ .library-book-reading{grid-template-columns:1fr}
+ .festival-card>p{min-height:0}
+ .festival-detail-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .festival-latest-edition{grid-template-columns:1fr;gap:8px}
+ .festival-edition{padding:13px}
+ .festival-edition-head{flex-direction:column}
+ .festival-edition-meta{grid-template-columns:1fr}
+ .festival-archive-heading{align-items:flex-start;flex-direction:column}
+ .festival-year-nav{top:4px}
+}
+
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
@@ -1305,22 +1433,22 @@ function renderFestivalCatalogue(){
  var intro=document.createElement("section");intro.className="festival-editorial-intro";
  intro.innerHTML='<div><span class="festival-eyebrow">WORLD CINEMA / FESTIVAL ARCHIVE</span><h2>电影节展档案</h2><p>以官方获奖公告、届次档案和影片资料为依据。先按地区与类型筛选，再进入具体节展查看年度评审和影片记录。</p></div><div class="festival-intro-index"><b>'+String(festivals.length).padStart(2,"0")+'</b><span>节展与奖项索引</span><small>STATIC ARCHIVE · WEEKLY REVIEW</small></div>';root.appendChild(intro);
  var stats=document.createElement("div");stats.className="festival-overview-grid";
- [[festivals.length,"节展与奖项"],[withArchive,"已有获奖届次档案"],[totalFilms,"影片获奖记录"],[festivals.length-withArchive,"待补充获奖档案"]].forEach(function(x){var card=document.createElement("article");card.className="festival-overview-card";card.innerHTML='<b>'+Number(x[0]).toLocaleString("zh-CN")+'</b><span>'+esc(x[1])+'</span>';stats.appendChild(card)});root.appendChild(stats);
+ [[festivals.length,"节展与奖项"],[withArchive,"已有获奖届次档案"],[totalFilms,"影片获奖记录"],[festivals.length-withArchive,"暂无获奖届次数据"]].forEach(function(x){var card=document.createElement("article");card.className="festival-overview-card";card.innerHTML='<b>'+Number(x[0]).toLocaleString("zh-CN")+'</b><span>'+esc(x[1])+'</span>';stats.appendChild(card)});root.appendChild(stats);
  var scope=document.createElement("details");scope.className="festival-scope-note";scope.innerHTML='<summary>档案范围与核验说明 <span>查看</span></summary><p>'+esc(data.editionBasis||"节展目录按公开认证与行业影响力整理。")+'</p><p>'+esc(data.coverageNote||"获奖记录只收录可核验的官方信息；尚未核验的届次不以推测填充。")+'</p>';root.appendChild(scope);
  if(data.discoverySummary||data.pendingUpdates&&data.pendingUpdates.length){
   var updates=document.createElement("details");updates.className="festival-weekly-note";updates.innerHTML='<summary>每周档案核查 <span>查看本周线索</span></summary><div><p>'+(data.discoverySummary?("最近核查："+esc(data.discoverySummary.checkedAt)+" · 检查 "+esc(data.discoverySummary.festivalsChecked)+"/"+esc(data.discoverySummary.festivalsTotal)+" 项 · 发现 "+esc(data.discoverySummary.newOfficialCandidates)+" 条待人工核验线索"):"当前没有周更核查摘要")+'</p>'+(data.pendingUpdates||[]).slice(0,20).map(function(item){return'<p><b>'+esc(item.festivalName)+'</b> · '+esc(item.title)+'　<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">官方来源 ↗</a></p>'}).join("")+'</div>';root.appendChild(updates);
  }
  var toolbar=document.createElement("div");toolbar.className="festival-toolbar";
- toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展</span><input class="in festival-search" type="search" placeholder="节展名称、国家地区、类型或关键词" aria-label="检索电影节展"></label><label class="festival-filter-wrap"><span>节展类别</span><select class="in festival-category-filter" aria-label="按节展类别筛选"><option value="">全部类别</option></select></label>';
+ toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、获奖影片与年份</span><input class="in festival-search" type="search" placeholder="节展、影片、导演、奖项或年份" aria-label="检索电影节展与获奖档案"></label><label class="festival-filter-wrap"><span>节展类别</span><select class="in festival-category-filter" aria-label="按节展类别筛选"><option value="">全部类别</option></select></label><label class="festival-filter-wrap"><span>档案状态</span><select class="in festival-archive-filter" aria-label="按获奖档案状态筛选"><option value="">全部档案</option><option value="has">已有获奖档案</option><option value="missing">尚无获奖届次数据</option></select></label>';
  root.appendChild(toolbar);
  var regions=["全部地区","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"],regionBar=document.createElement("div");regionBar.className="festival-region-tabs";regions.forEach(function(region,i){var b=document.createElement("button");b.type="button";b.dataset.regionFilter=region;b.className=i===0?"on":"";b.textContent=region;regionBar.appendChild(b)});root.appendChild(regionBar);
- var categorySelect=root.querySelector(".festival-category-filter"),categories=Array.from(new Set(festivals.map(function(f){return f.category}).filter(Boolean))).sort();categories.forEach(function(category){var o=document.createElement("option");o.value=category;o.textContent=category;categorySelect.appendChild(o)});
+ var categorySelect=root.querySelector(".festival-category-filter"),archiveSelect=root.querySelector(".festival-archive-filter"),categories=Array.from(new Set(festivals.map(function(f){return f.category}).filter(Boolean))).sort();categories.forEach(function(category){var o=document.createElement("option");o.value=category;o.textContent=category;categorySelect.appendChild(o)});
  var count=document.createElement("div");count.className="festival-filter-count";root.appendChild(count);
  var grid=document.createElement("div");grid.className="festival-directory-grid";root.appendChild(grid);
  var activeRegion="全部地区",search=root.querySelector(".festival-search");
  function renderCards(){
-  var q=search.value.trim().toLowerCase(),category=categorySelect.value;
-  var filtered=festivals.filter(function(f){var text=[f.name,f.region,f.category,f.tier,f.intro,f.startYear].join(" ").toLowerCase();return(activeRegion==="全部地区"||f.region===activeRegion)&&(!category||f.category===category)&&(!q||text.indexOf(q)>=0)});
+  var q=search.value.trim().toLowerCase(),category=categorySelect.value,archive=archiveSelect.value;
+  var filtered=festivals.filter(function(f){var editions=f.awards||[],hasArchive=editions.length>0,archiveText=editions.map(function(e){return[e.year,e.edition,e.jury,e.theme,(e.films||[]).map(function(x){return[x.title,(x.awards||[]).join(" "),x.director,x.writer].join(" ")}).join(" ")].join(" ")}).join(" "),text=[f.name,f.id,f.region,f.category,f.tier,f.intro,f.startYear,archiveText].join(" ").toLowerCase();return(activeRegion==="全部地区"||f.region===activeRegion)&&(!category||f.category===category)&&(!archive||(archive==="has"?hasArchive:!hasArchive))&&(!q||text.indexOf(q)>=0)});
   count.textContent="显示 "+filtered.length+" / "+festivals.length+" 项节展";
   grid.replaceChildren();
   if(!filtered.length){var empty=document.createElement("p");empty.className="festival-empty";empty.textContent="没有找到符合条件的节展，请调整筛选条件。";grid.appendChild(empty);return}
@@ -1339,7 +1467,7 @@ function renderFestivalCatalogue(){
   });
  }
  regionBar.addEventListener("click",function(e){var b=e.target.closest("[data-region-filter]");if(!b)return;activeRegion=b.dataset.regionFilter;regionBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});
- search.addEventListener("input",renderCards);categorySelect.addEventListener("change",renderCards);
+ search.addEventListener("input",renderCards);categorySelect.addEventListener("change",renderCards);archiveSelect.addEventListener("change",renderCards);
  root.onclick=function(e){var b=e.target.closest("[data-festival-id]");if(b)renderFestivalDetail(b.dataset.festivalId)};
  renderCards();
 }
@@ -1366,7 +1494,7 @@ function renderFestivalDetail(id){
    root.appendChild(card);
   });
  }else{
-  var pending=document.createElement("section");pending.className="festival-pending";pending.innerHTML='<span>ARCHIVE IN PROGRESS</span><h3>获奖档案尚待补录</h3><p>当前尚无可核验的历届获奖影片记录。基础介绍与官方网站已保留，后续以官方年度公告逐届补充。</p><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">打开官方档案 ↗</a>';root.appendChild(pending);
+  var pending=document.createElement("section");pending.className="festival-pending";pending.innerHTML='<span>ARCHIVE STATUS / PENDING</span><h3>尚无可核验的获奖届次</h3><p>当前尚未收录可核验的历届获奖影片。后续按官方年度公告补录；不设竞赛奖项的展映单元将明确标注其评选机制，不虚构获奖记录。</p><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">打开官方档案 ↗</a>';root.appendChild(pending);
  }
  var note=document.createElement("p");note.className="festival-field-note";note.textContent="档案字段包括届次、评审机制、档案范围、获奖影片、奖项、制片国家/地区、导演、编剧、剧情简介及影片来源。未公开或未完成核验的字段会明确标注，不以推测补齐。";root.appendChild(note);
 }
