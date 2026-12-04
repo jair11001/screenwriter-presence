@@ -98,6 +98,8 @@ async function verifyPlotThreadWorkflow(viewport) {
   let cloudMaterial = material
 
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
+  const autosaveLogs = []
+  page.on('console', message => { if (message.text().includes('[material-autosave]')) autosaveLogs.push(message.text()) })
   page.on('pageerror', error => failures.push(`[${viewport.name}-workflow] ${error.message}`))
   page.on('dialog', dialog => { failures.push(`[${viewport.name}-workflow] unexpected native dialog: ${dialog.type()}`); void dialog.dismiss() })
   await page.addInitScript(() => localStorage.setItem('screenwriter-presence-token', 'qa-token'))
@@ -197,7 +199,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   const conflictResponse = await conflictRequest.catch(async error => {
     const debug = await paper.getAttribute('data-save-debug')
     const state = await paper.getAttribute('data-save-state')
-    throw new Error(`自动保存未发出 PATCH。运行时诊断：${debug}；保存状态：${state}；原始错误：${error.message}`)
+    throw new Error(`自动保存未发出 PATCH。运行时诊断：${debug}；保存状态：${state}；浏览器日志：${autosaveLogs.join(' || ')}；原始错误：${error.message}`)
   })
   if (conflictResponse.status() !== 409) throw new Error(`材料冲突场景未按预期返回 409，实际为 ${conflictResponse.status()}：${conflictResponse.url()}`)
   await page.locator('.material-conflict-panel').waitFor()
