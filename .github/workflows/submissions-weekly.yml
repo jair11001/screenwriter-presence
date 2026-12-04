@@ -5,6 +5,9 @@ on:
     # 00:00 UTC = 08:00 China Standard Time, every Monday
     - cron: "0 0 * * 1"
   workflow_dispatch:
+  push:
+    paths:
+      - public/data/submissions-weekly.json
 
 permissions:
   contents: write
@@ -15,6 +18,7 @@ concurrency:
 
 jobs:
   refresh:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -43,6 +47,8 @@ jobs:
             }
             return { category: group.category, items: [...latest.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))).slice(0, 5) };
           });
+          const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+          if (!total) throw new Error('No current official notices returned; preserve the existing weekly snapshot.');
           const output = {
             checkedAt: source.checkedAt || new Date().toISOString(),
             weekOf: today,
