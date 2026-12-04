@@ -1,9 +1,9 @@
-export function printScreenplay(html:string,title:string,projectName:string) {
+export function printScreenplay(html:string,title:string,projectName:string,targetWindow?:Window|null) {
   const parsed=new DOMParser().parseFromString(html,'text/html')
   parsed.querySelectorAll('script,style,iframe,object,embed,form,svg,math').forEach(node=>node.remove())
   parsed.body.querySelectorAll('*').forEach(node=>Array.from(node.attributes).forEach(attr=>{if(attr.name.toLowerCase().startsWith('on')||attr.value.trim().toLowerCase().startsWith('javascript:'))node.removeAttribute(attr.name)}))
   const content=parsed.body.innerHTML
-  const win=window.open('','_blank','width=1000,height=800')
+  const win=targetWindow===undefined?window.open('','_blank','width=1000,height=800'):targetWindow
   if(!win)throw new Error('浏览器阻止了打印窗口，请允许本站打开弹窗后重试。')
   win.opener=null
   win.document.open()
