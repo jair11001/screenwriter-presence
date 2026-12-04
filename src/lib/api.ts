@@ -42,7 +42,7 @@ export const api = {
   revisions:(id:string)=>request<{revisions:Array<{id:string;version_label:string;revision_number:number;plain_text:string;created_at:string}>}>(`/materials/${id}/revisions`),
   createRevision:(id:string,label:string,changeNote:string)=>request<{revision:{id:string;version_label:string;revision_number:number;created_at:string}}>(`/materials/${id}/revisions`,{method:'POST',body:JSON.stringify({label,changeNote})}),
   revision:(id:string)=>request<{revision:{id:string;material_id:string;version_label:string;revision_number:number;content_json:Record<string,unknown>;plain_text:string;change_note:string;created_at:string}}>(`/revisions/${id}`),
-  restoreRevision:(id:string)=>request<{material:ApiMaterial;restoredFrom:string}>(`/revisions/${id}/restore`,{method:'POST'}),
+  restoreRevision:(id:string,expectedUpdatedAt:string)=>request<{material:ApiMaterial;restoredFrom:string;snapshotCreated:boolean}>(`/revisions/${id}/restore`,{method:'POST',body:JSON.stringify({expectedUpdatedAt})}),
 
   episodes:(projectId:string)=>request<{episodes:Array<{id:string;episode_number:number;title:string;synopsis:string;outline:string;target_words:number;duration_seconds:number|null;core_conflict:string;ending_hook:string;sort_order:number}>}>(`/projects/${projectId}/episodes`),
   structureSummary:(projectId:string)=>request<{episodes:Array<{id:string;episode_number:number;title:string;target_words:number;duration_seconds:number|null;scenes_count:number;actual_words:number}>;totals:{target_words:number;actual_words:number;scenes_count:number}}>(`/projects/${projectId}/structure-summary`),
