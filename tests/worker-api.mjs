@@ -25,6 +25,7 @@ const plotQueries = []
 const plotSql = async (strings, ...values) => {
   const query = strings.join('?')
   plotQueries.push({ query, values })
+  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
   if (query.includes('select id from projects')) return [{ id: projectId }]
   if (query.includes('select (select count(*) from characters')) return [{ characters: 1, scenes: 3 }]
   if (query.includes('insert into plot_threads')) return [{
@@ -50,6 +51,7 @@ console.log('Worker API test passed: plot-thread creation binds project, owner, 
 let restoreQuery
 const restoreSql = async (strings, ...values) => {
   const query = strings.join('?')
+  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
   if (query.includes('with target_revision as')) {
     restoreQuery = { query, values }
     return [{
@@ -117,13 +119,15 @@ const authSql = async (strings, ...values) => {
   if (query.includes('select id from users where email')) {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
-  if (query.includes('insert into users(email,password_hash,password_salt)')) {
-    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], created_at: updatedAt }
-    return [{ id: authUser.id, email: authUser.email, created_at: authUser.created_at }]
+  if (query.includes('insert into users(email,password_hash,password_salt,role)')) {
+    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], status:'active', project_limit:20, token_version:0, created_at: updatedAt }
+    return [{ id: authUser.id, email: authUser.email, role:authUser.role, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
   }
-  if (query.includes('select id,email,password_hash,password_salt from users where email=')) {
+  if (query.includes('select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=')) {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
+  if (query.includes('select role,status,token_version from users where id=')) return authUser?[{role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
+  if (query.includes('select role,project_limit,status from users where id=')) return authUser?[{role:authUser.role,project_limit:authUser.project_limit,status:authUser.status}]:[]
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
 const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
@@ -139,7 +143,7 @@ const registrationSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${registrationBody.token}` },
 }, authEnv)
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
-assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com' } })
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', project_limit:20, status:'active' } })
 
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
