@@ -156,7 +156,7 @@ app.post('/api/auth/login', async c => {
   const token=await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
   return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
 })
-app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??20,status:u?.status??'active'}}) })
+app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??10,status:u?.status??'active'}}) })
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
@@ -184,7 +184,7 @@ app.post('/api/projects', async c => {
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
   if(c.get('role')!=='admin'){
     const accountRows=await sqlFor(c.env)`select project_limit from users where id=${c.get('userId')} limit 1`
-    const limit=Number((accountRows[0] as {project_limit?:number}|undefined)?.project_limit??20)
+    const limit=Number((accountRows[0] as {project_limit?:number}|undefined)?.project_limit??10)
     const countRows=await sqlFor(c.env)`select count(*)::int as count from projects where owner_id=${c.get('userId')} and deleted_at is null`
     if(Number((countRows[0] as {count?:number}|undefined)?.count??0)>=limit)return c.json({error:'已达到账户项目数量上限（'+limit+' 个），请联系平台管理员调整配额',code:'PROJECT_LIMIT'},403)
   }
