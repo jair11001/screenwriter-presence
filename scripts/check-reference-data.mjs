@@ -18,8 +18,13 @@ const optionEnd = createMarkup.indexOf("</div>", optionStart);
 const optionBlock = createMarkup.slice(optionStart, optionEnd);
 const actualTypes = optionBlock.split("<button").slice(1).map(part => part.slice(part.indexOf(">") + 1, part.indexOf("</button>")));
 assert.deepEqual(actualTypes, expectedTypes, "new project selector has exactly the 14 intended types");
+const unitKeys = expectedTypes.map(type => {
+  const match = ui.match(new RegExp('"' + type + '"\\s*:\\s*\\{unitKey:"([^"]+)"'));
+  assert.ok(match, "type-specific body unit exists for " + type);
+  return match[1];
+});
+assert.equal(new Set(unitKeys).size, expectedTypes.length, "each project type has its own body-unit identity");
 for (const type of expectedTypes) {
-  assert.ok(ui.includes('"'+type+'":{segmentLabel:'), "type-specific body format exists for " + type);
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
