@@ -6,6 +6,7 @@ on:
     - cron: "0 1 * * 1"
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - public/data/film-festivals.json
       - scripts/festival-archive-weekly.mjs
