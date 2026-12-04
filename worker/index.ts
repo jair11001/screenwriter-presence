@@ -599,14 +599,20 @@ function isSolicitationTitle(title: string) {
   return /(征集|征稿|征选|申报|报名|投稿|项目申报|作品征集|剧本征集)/.test(title)
     && !/(备案公示|获奖名单|入选名单|拟扶持项目公示|结果公示|名单公示)/.test(title)
 }
-async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number]) {
+async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number], diagnostics?: Record<string,any>) {
   const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10)
   const q=encodeURIComponent('('+category.query+') after:'+after)
   const headers={'Accept':'application/rss+xml, application/xml, text/xml'}
-  const discover=async(url:string)=>{
+  const discover=async(url:string,engine:string)=>{
     const response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
     if(!response.ok)throw new Error('RSS search unavailable')
-    return parseRss(await response.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
+    const parsed=parseRss(await response.text())
+    const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
+    if(diagnostics){
+      const detail=diagnostics[category.key]??(diagnostics[category.key]={})
+      detail[engine]={rssCount:parsed.length,candidateCount:candidates.length,sample:parsed.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost,linkHost:(()=>{try{return new URL(x.link).hostname}catch{return ''}})()}))}
+    }
+    return candidates
   }
   const verify=async(candidates:ReturnType<typeof parseRss>)=>{
     const checked=await Promise.all(candidates.slice(0,12).map(async candidate=>{
@@ -651,27 +657,28 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
     return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
   }
   let candidates:ReturnType<typeof parseRss>=[]
-  try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans')}catch{}
+  try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans','google')}catch{}
   let results=candidates.length?await verify(candidates):[]
   if(!results.length){
     try{
-      candidates=await discover('https://www.bing.com/news/search?q='+q+'&format=rss')
+      candidates=await discover('https://www.bing.com/news/search?q='+q+'&format=rss','bing')
       results=await verify(candidates)
     }catch{}
   }
-  return results
-}
-app.get('/api/submissions/latest', async c => {
+  if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}\n  return results\n}\napp.get('/api/submissions/latest', async c => {
   const cache=(globalThis as any).caches?.default
   const cacheKey=new Request(new URL(c.req.url).toString(),{method:'GET'})
   if(cache){const hit=await cache.match(cacheKey);if(hit)return hit}
+  const diagnostics:Record<string,any>={}
   const groups=await Promise.all(SUBMISSION_CATEGORIES.map(async category=>{
-    try{return {category:category.key,items:await searchSubmissionCategory(category),searchStatus:'ok'}}
+    try{return {category:category.key,items:await searchSubmissionCategory(category,diagnostics),searchStatus:'ok'}}
     catch(error){console.error('Submission search failed: '+category.key,error);return {category:category.key,items:[],searchStatus:'unavailable'}}
   }))
-  const response=c.json({groups,checkedAt:new Date().toISOString(),
+  const payload:any={groups,checkedAt:new Date().toISOString(),
     sourcePolicy:'仅收录中央主管部门及已核验省级主管部门、文联/文艺家协会官网；不收录商业赛事和个人公众号。',
-    cacheTtlSeconds:900},200,{'Cache-Control':'public, max-age=0, s-maxage=900'})
+    cacheTtlSeconds:900}
+  if(c.req.query('debug')==='1')payload.diagnostics=diagnostics
+  const response=c.json(payload,200,{'Cache-Control':'public, max-age=0, s-maxage=900'})
   if(cache)await cache.put(cacheKey,response.clone())
   return response
 })
