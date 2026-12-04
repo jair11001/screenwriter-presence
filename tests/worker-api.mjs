@@ -6,7 +6,7 @@ const userId = '00000000-0000-4000-8000-000000000001'
 const projectId = '00000000-0000-4000-8000-000000000002'
 const updatedAt = '2026-12-04T01:02:03.000Z'
 
-const encodeBytes = bytes => btoa(String.fromCharCode(...bytes)).replace(/=/g, '').replace(/\\+/g, '-').replace(/\\//g, '_')
+const encodeBytes = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
 const encodeText = value => encodeBytes(new TextEncoder().encode(value))
 async function makeToken() {
   const header = encodeText(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))
