@@ -330,7 +330,7 @@ function sheets(n){var pg=$("pgs"),g=GEO,Ht=n*g.PH+(n-1)*g.G,ti=ST.proj?ST.proj.
  [].forEach.call(pg.children,function(s,k){s.style.top=k*g.step+"px";s.style.height=g.PH+"px";var a=s.firstChild,b=s.lastChild,v=(k+1)+".";if(a.textContent!==ti)a.textContent=ti;if(b.textContent!==v)b.textContent=v})}
 function doReflow(){rf=0;if(ST.kind!="script"||!ST.cur||$("s-edit").hidden)return;fit();var cp=curP(),act=document.activeElement===pa;renumber();var n=paginate();ST.pages=n;sheets(n);
  $("fp").textContent="共 "+n+" 页 · 约 "+n+" 分钟";
- if(cp&&act&&!composing){var r=cp.getBoundingClientRect(),sr=$("sc").getBoundingClientRect();if(r.bottom>sr.bottom-24||r.top<sr.top+8)cp.scrollIntoView({block:"nearest"})}
+ if(cp&&act&&!composing){var sc=$("sc"),r=cp.getBoundingClientRect(),sr=sc.getBoundingClientRect(),delta=0;if(r.bottom>sr.bottom-28)delta=r.bottom-sr.bottom+36;else if(r.top<sr.top+12)delta=r.top-sr.top-36;if(delta)sc.scrollTo({top:sc.scrollTop+delta,behavior:"auto"})}
  mark(cp);clearTimeout(tl);tl=setTimeout(refreshPane,250)}
 function reflow(now){if(now){cancelAnimationFrame(rf);doReflow();return}if(!rf)rf=requestAnimationFrame(doReflow)}
 function hiPane(n,pg){var b=$("pb");[].forEach.call(b.querySelectorAll(".scn"),function(e){e.classList.toggle("cur",e.dataset.n==n)});[].forEach.call(b.querySelectorAll(".pgr"),function(e){e.classList.toggle("cur",+e.dataset.pg==pg-1)})}
