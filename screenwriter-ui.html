@@ -1005,7 +1005,7 @@ function openResources(){
  go("s-resources");
  if(screenwritingLibraryData){renderScreenwritingLibrary(screenwritingLibraryData);return}
  $("resource-content").textContent="正在读取编剧资料库…";
- fetch("./data/screenwriting-library.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("资料库数据读取失败");return r.json()}).then(function(data){screenwritingLibraryData=data;renderScreenwritingLibrary(data)}).catch(function(e){$("resource-content").textContent=e.message+"，请稍后重试。"});
+ fetch("./data/screenwriting-library.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("资料库数据读取失败");return r.json()}).then(function(data){screenwritingLibraryData=data;renderScreenwritingLibrary(data)}).catch(function(e){$("resource-content").textContent=e.message+"，请稍后重试。"});
 }
 // 投稿征集维护规则（长期规则）：
  // 1. 固定六类：电影、电视剧、网络剧、纪录片、动画、戏剧。
@@ -1079,7 +1079,7 @@ function renderSubmissionPage(){
 function loadSubmissionSnapshot(){
  if(submissionWeeklyData)return Promise.resolve(submissionWeeklyData);
  if(submissionWeeklyPromise)return submissionWeeklyPromise;
- submissionWeeklyPromise=fetch("./data/submissions-weekly.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("周更清单尚未发布");return r.json()})
+ submissionWeeklyPromise=fetch("./data/submissions-weekly.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("周更清单尚未发布");return r.json()})
  .then(function(data){submissionWeeklyData=data;return data}).catch(function(error){console.warn("读取本周征集清单失败",error);submissionWeeklyData={groups:[],checkedAt:""};return submissionWeeklyData})
  .finally(function(){submissionWeeklyPromise=null});
  return submissionWeeklyPromise;
@@ -1143,7 +1143,7 @@ function openFestivals(){
  go("s-festivals");
  if(festivalArchiveData){renderFestivalCatalogue();return}
  $("festival-content").textContent="正在读取电影节展档案…";
- fetch("./data/film-festivals.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("电影节展档案读取失败");return r.json()}).then(function(data){festivalArchiveData=data;renderFestivalCatalogue()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
+ fetch("./data/film-festivals.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展档案读取失败");return r.json()}).then(function(data){festivalArchiveData=data;renderFestivalCatalogue()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
 }
 function openAchievements(){var root=$("achievement-content");root.replaceChildren();["国家级奖项","电影节展获奖","剧本征集与扶持","作品入选与展映","专业评审与学术成果","戏剧及其他创作"].forEach(function(name,i){var card=document.createElement("article");card.className="achievement-slot";var seal=document.createElement("div");seal.className="seal";seal.textContent=["奖","影","本","映","评","戏"][i];var title=document.createElement("b");title.textContent=name;var note=document.createElement("small");note.textContent="尚未录入本人获奖记录";card.append(seal,title,note);root.appendChild(card)});go("s-achievements")}
 var presenceTimer=null;
