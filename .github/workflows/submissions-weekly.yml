@@ -24,49 +24,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fetch official submission notices
-        env:
-          SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest?refresh=bootstrap-20261204-v8&debug=1
+      - name: Search and verify weekly official notices
         run: |
           set -euo pipefail
-          curl -L --silent --show-error --max-time 12 -A "Mozilla/5.0" -w "\\nGOOGLE_HTTP=%{http_code}\\n" "https://news.google.com/rss/search?q=%E7%94%B5%E5%BD%B1%E5%89%A7%E6%9C%AC%E5%BE%81%E9%9B%86&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" -o /tmp/google-direct.rss
-          echo "Direct Google RSS sample:"
-          head -c 800 /tmp/google-direct.rss || true
-          echo
-          curl --fail --silent --show-error --retry 3 --retry-delay 5 "$SUBMISSION_API" -o /tmp/submissions-source.json
-          node --input-type=module <<'NODE'
-          import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-          const source = JSON.parse(readFileSync('/tmp/submissions-source.json', 'utf8'));
-          const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
-          console.log('Discovery source:', JSON.stringify((source.groups || []).map(group => ({ category: group.category, searchStatus: group.searchStatus, found: (group.items || []).length }))));
-          console.log('Discovery diagnostics:', JSON.stringify(source.diagnostics || {}));
-          const groups = (source.groups || []).map(group => {
-            const latest = new Map();
-            for (const item of group.items || []) {
-              if (!item?.title || !item?.url) continue;
-              const deadline = /^\d{4}-\d{2}-\d{2}$/.test(item.deadline || '') ? item.deadline : '';
-              if (deadline && deadline < today) continue;
-              if (!deadline && item.statusLabel === '已截止') continue;
-              const key = item.seriesKey || item.title.replace(/20\d{2}/g, '').replace(/第[一二三四五六七八九十百零〇\d]+届/g, '').replace(/[\s·：:，,。；;！!？?]/g, '');
-              const previous = latest.get(key);
-              if (!previous || String(item.publishedAt || '') > String(previous.publishedAt || '')) latest.set(key, item);
-            }
-            return { category: group.category, items: [...latest.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))).slice(0, 5) };
-          });
-          const total = groups.reduce((sum, group) => sum + group.items.length, 0);
-          if (!total) throw new Error('No current official notices returned; preserve the existing weekly snapshot.');
-          const output = {
-            checkedAt: source.checkedAt || new Date().toISOString(),
-            weekOf: today,
-            schedule: '每周一 08:00（Asia/Shanghai）',
-            sourcePolicy: source.sourcePolicy || '仅收录经核验的国家级、省级主管部门及省级官方机构来源',
-            groups
-          };
-          mkdirSync('public/data', { recursive: true });
-          writeFileSync('public/data/submissions-weekly.json', JSON.stringify(output, null, 2) + '\n');
-          console.log('Weekly snapshot written for ' + today);
-          for (const group of groups) console.log(group.category + ': ' + group.items.length);
-          NODE
+          node scripts/submissions-weekly.mjs
 
       - name: Commit weekly snapshot
         run: |
