@@ -505,12 +505,28 @@ $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id!=
 function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
  var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
   var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
-  $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0};
+  $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0;
+  var draft=localStorage.getItem("sw_draft_"+ST.proj.id+":"+ST.cur);
+  if(draft){try{var saved=JSON.parse(draft);if(saved&&saved.content&&saved.at>Date.parse(r.updatedAt||0)){buildDoc(ST.kind,sane(ST.kind,saved.content),d);fixDoc();h.cur=snap();dirty();toast("已恢复上次未同步的本地草稿")}}catch(_){}}
+ };
  if(first){pa.classList.add("cut");A().docs.get(ST.proj.id,id).then(done)}else{pa.classList.add("cut");setTimeout(function(){A().docs.get(ST.proj.id,id).then(done)},300)}}
 function body(){return readModel(ST.kind,pa)}
 var tl,ts;function setS(s,t){var e=$("st");e.dataset.s=s;e.lastChild.textContent=t;document.dispatchEvent(new CustomEvent("sw:sync",{detail:{state:s}}))}
 function dirty(){if(ST.proj&&ST.cur){try{localStorage.setItem("sw_draft_"+ST.proj.id+":"+ST.cur,JSON.stringify({content:body(),at:Date.now()}))}catch(_){}}setS("local","本地草稿已保存");stats();clearTimeout(ts);ts=setTimeout(flush,1200)}
-function flush(){clearTimeout(ts);if($("st").dataset.s!="local")return Promise.resolve();setS("syncing","同步中…");return A().docs.save(ST.proj.id,ST.cur,{content:body(),rev:ST.rev}).then(function(r){ST.rev=r.rev;setS("synced","已同步");var m=ST.docs.filter(function(x){return x.id==ST.cur})[0];m.status=1;$("mats").querySelector('[data-id="'+ST.cur+'"]').dataset.st=1}).catch(function(x){if(x.conflict)setS("conflict","存在冲突，点击处理");else setS("error","同步失败，点击重试")})}
+function flush(){
+ clearTimeout(ts);if($("st").dataset.s!=="local")return Promise.resolve();
+ var current=body();setS("syncing","同步中…");
+ return A().docs.save(ST.proj.id,ST.cur,{content:current,rev:ST.rev}).then(function(r){
+  ST.rev=r.rev;setS("synced","已同步");
+  var key="sw_draft_"+ST.proj.id+":"+ST.cur;
+  try{var saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&JSON.stringify(saved.content)===JSON.stringify(current))localStorage.removeItem(key)}catch(_){}
+  var m=ST.docs.filter(function(x){return x.id===ST.cur})[0];if(m){m.status=1;m.updatedAt=r.updatedAt}
+  var button=$("mats").querySelector('[data-id="'+ST.cur+'"]');if(button)button.dataset.st=1
+ }).catch(function(x){
+  if(x.conflict)setS("conflict","版本冲突，草稿已保留");else setS("error","云端同步失败，本地草稿已保留");
+  throw x
+ })
+}
 $("st").onclick=function(){var s=this.dataset.s;if(s=="error"){setS("local","本地已保存");flush()}if(s=="conflict")toast("请在此处接入冲突处理界面（两个版本并排对比）")};
 pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.ctrlKey,k=e.key;
  if(mod&&!e.altKey&&(k=="z"||k=="Z")){e.preventDefault();hist(e.shiftKey?1:-1);return}
