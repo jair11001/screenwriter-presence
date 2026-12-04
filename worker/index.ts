@@ -191,7 +191,7 @@ app.post('/api/projects', async c => {
   const rows = await sqlFor(c.env)`insert into projects(owner_id,title,project_type,target_words) values(${c.get('userId')},${title},${b.projectType},${Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))}) returning id,title,project_type,status,target_words,created_at,updated_at`
   const project=rows[0] as {id:string}
   const templates:Record<string,string[]> = {
-    '电影':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','创作阐述'],
+    '电影':['选题策划','一句话故事','故事梗概','投稿梗概（300—500字）','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','创作阐述'],
     '电视剧':['选题策划','一句话故事','故事梗概','全剧人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述'],
     '网络剧':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本'],
     '网络微短剧':['选题策划','项目梗概','核心人物设定','人物关系表','全剧故事大纲','集数规划','分集梗概','单集剧本','跨集情节线索'],
