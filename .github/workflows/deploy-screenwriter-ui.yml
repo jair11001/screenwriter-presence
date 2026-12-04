@@ -75,14 +75,13 @@ jobs:
           PRODUCTION_BRANCH: ${{ steps.pages_project.outputs.production_branch }}
         run: |
           npx wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch "$PRODUCTION_BRANCH" --commit-dirty=true 2>&1 | tee /tmp/pages-deploy.log
-          DEPLOYMENT_URL=$(grep -Eo 'https://[A-Za-z0-9.-]+\\.pages\\.dev' /tmp/pages-deploy.log | tail -1)
+          DEPLOYMENT_URL=$(grep -Eo 'https://[A-Za-z0-9.-]+\.pages\.dev' /tmp/pages-deploy.log | tail -1)
           test -n "$DEPLOYMENT_URL" || (echo "Could not read the deployment URL from Wrangler output" && exit 1)
           echo "url=$DEPLOYMENT_URL" >> "$GITHUB_OUTPUT"
 
       - name: Verify production HTML and archive data
         env:
           DEPLOYMENT_URL: ${{ steps.deploy_pages.outputs.url }}
-          PAGES_SUBDOMAIN: ${{ steps.pages_project.outputs.subdomain }}
           PRODUCTION_BRANCH: ${{ steps.pages_project.outputs.production_branch }}
         run: |
           verify_origin() {
@@ -108,7 +107,7 @@ jobs:
           const fs = require("node:fs");
           const data = JSON.parse(fs.readFileSync("/tmp/pages-deployments.json", "utf8"));
           if (!data.success) throw new Error("Cloudflare Pages deployment list lookup failed");
-          const url = process.env.DEPLOYMENT_URL.replace(/\\/$/, "");
+          const url = process.env.DEPLOYMENT_URL.replace(/\/$/, "");
           const deployment = (data.result || []).find(item => (item.url || "").replace(/\\/$/, "") === url);
           if (!deployment) throw new Error("The new Pages deployment URL was not found in the project deployment list: " + url);
           if (deployment.environment !== "production") throw new Error("The uploaded deployment is not production; environment=" + deployment.environment);
