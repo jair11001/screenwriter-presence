@@ -75,7 +75,6 @@ function hintFor(kind,type){return materialMeta[type]?materialMeta[type][2]:"请
       me:function(){var token=localStorage.getItem(TOKEN);if(!token)return Promise.resolve(null);return request("/auth/me").then(function(r){return r.user}).catch(function(e){if(e.status===401){if(localStorage.getItem(TOKEN)===token)localStorage.removeItem(TOKEN);return null}throw e})},
       login:function(a){return request("/auth/login",{method:"POST",body:{email:a.email,password:a.password}}).then(function(r){localStorage.setItem(TOKEN,r.token);return r.user})},
       register:function(a){return request("/auth/register",{method:"POST",body:{email:a.email,password:a.password}}).then(function(r){localStorage.setItem(TOKEN,r.token);return r.user})},
-      forgot:function(){return Promise.reject(new Error("密码重置功能尚未接入，请联系平台管理员"))},
       logout:function(){localStorage.removeItem(TOKEN);return Promise.resolve(true)}
     },
     projects:{
@@ -97,10 +96,6 @@ function hintFor(kind,type){return materialMeta[type]?materialMeta[type][2]:"请
       restore:function(projectId,revisionId){var id=currentDoc[projectId];if(!id)return Promise.reject(new Error("请先打开一份材料"));return request("/revisions/"+encodeURIComponent(revisionId)).then(function(r){var rev=r.revision;return request("/revisions/"+encodeURIComponent(revisionId)+"/restore",{method:"POST",body:{expectedUpdatedAt:updatedAt[id]}}).then(function(){return materialFor(projectId,id)})})}
     },
     export:function(projectId,options){return Promise.resolve(exportCurrentDocument(options&&options.format,options&&options.printWindow))},
-    assist:{
-      suggest:function(){return Promise.reject(new Error("AI 辅助服务尚未接入正式 API"))},
-      decide:function(){return Promise.reject(new Error("AI 辅助服务尚未接入正式 API"))}
-    }
   };
 })();
 var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0};
