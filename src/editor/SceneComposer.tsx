@@ -28,6 +28,8 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
   const [reloadBusy,setReloadBusy]=useState(false)
   const latestRevision=useRef(0)
   const saveRef=useRef(onSave)
+  const activeSceneIdRef=useRef(scene.id)
+  activeSceneIdRef.current=scene.id
   const suppress=useRef(true)
   const updatedAt=useRef(scene.updated_at??'')
   const saveQueue=useRef<Promise<void>>(Promise.resolve())
@@ -93,11 +95,13 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
       setStatus('saving')
       saveQueue.current=saveQueue.current.catch(()=>undefined).then(async()=>{
         try{
-          updatedAt.current=await saveRef.current(scene.id,html,plainText,updatedAt.current)
+          const savedAt=await saveRef.current(scene.id,html,plainText,updatedAt.current)
+          if(activeSceneIdRef.current!==scene.id)return
+          updatedAt.current=savedAt
           if(requestedRevision===latestRevision.current){setStatus('saved');setSaveError('')}
         }catch(error){
           const message=error instanceof Error?error.message:'保存失败'
-          if(requestedRevision===latestRevision.current){setSaveError(message);setStatus(message.includes('冲突')||message.includes('其他位置更新')||message.includes('409')?'conflict':navigator.onLine?'error':'offline')}
+          if(activeSceneIdRef.current===scene.id&&requestedRevision===latestRevision.current){setSaveError(message);setStatus(message.includes('冲突')||message.includes('其他位置更新')||message.includes('409')?'conflict':navigator.onLine?'error':'offline')}
         }
       })
     },850)
@@ -121,11 +125,15 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
     catch{setSaveError('浏览器未允许剪贴板访问，请选中正文并手动复制。')}
   }
   const reloadCloudVersion=async()=>{
+    const targetSceneId=scene.id
     if(!(await onConfirm('载入云端版本','载入云端版本会替换当前编辑器中的本地内容。建议先复制本地稿。确定继续吗？','载入云端版本')))return
+    if(activeSceneIdRef.current!==targetSceneId)return
     setReloadBusy(true)
     try{
       await saveQueue.current.catch(()=>undefined)
-      const latest=await onReload(scene.id)
+      if(activeSceneIdRef.current!==targetSceneId)return
+      const latest=await onReload(targetSceneId)
+      if(activeSceneIdRef.current!==targetSceneId)return
       if(!latest)throw new Error('未能从云端找到该场次，请刷新项目后重试。')
       suppress.current=true
       editor.commands.setContent(initialContent(latest))
@@ -136,8 +144,8 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
       setSaveError('')
       setStatus('saved')
       requestAnimationFrame(()=>{suppress.current=false})
-    }catch(error){setSaveError(error instanceof Error?error.message:'载入云端版本失败')}
-    finally{setReloadBusy(false)}
+    }catch(error){if(activeSceneIdRef.current===targetSceneId)setSaveError(error instanceof Error?error.message:'载入云端版本失败')}
+    finally{if(activeSceneIdRef.current===targetSceneId)setReloadBusy(false)}
   }
   const insert=(type:string,text?:string)=>editor.chain().focus().insertContent({type,content:text?[{type:'text',text}]:undefined}).run()
   return <div className="scene-composer">
