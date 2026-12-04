@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -57,6 +57,13 @@ await Promise.all([
   writeFile(resolve(output, '_headers'), headers),
   writeFile(resolve(output, '_redirects'), redirects),
 ])
+await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
+
+const dataFiles = ['film-festivals.json', 'screenwriting-library.json', 'submissions-weekly.json']
+for (const file of dataFiles) {
+  const raw = await readFile(resolve(output, 'data', file), 'utf8')
+  JSON.parse(raw)
+}
 
 const builtHtml = await readFile(resolve(output, 'index.html'), 'utf8')
 if (builtHtml !== html) {
