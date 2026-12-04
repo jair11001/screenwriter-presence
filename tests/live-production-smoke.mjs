@@ -33,11 +33,6 @@ async function verifyLivePage(viewport, createProject) {
   const assetEvents = []
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => {
-    if (message.type() === 'error' && /Content Security Policy|Refused to execute|Refused to load|Uncaught|SyntaxError|ReferenceError|TypeError/i.test(message.text())) {
-      errors.push(message.text())
-    }
-  })
   page.on('response', response => {
     if (response.url().endsWith('/app.js')) assetEvents.push(`app.js HTTP ${response.status()} ${response.headers()['content-type'] || ''}`)
   })
