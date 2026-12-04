@@ -8049,15 +8049,220 @@
       "intro": "美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。",
       "officialUrl": "https://fantasticfest.com/",
       "archiveUrl": "https://fantasticfest.com/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第21届（2026年9月17日至24日）",
+          "jury": "主竞赛：Christopher Andrews、William Earl、Marissa Frobes；Next Wave：Taratoa Stappard、Tristan Scott-Behrends、Ariella Mastroianni；Horror：Whitney Fuller、Heidi Wong；短片：Nicholas Lazo、Adam Piron、Tiffany Kimmel；Fantastic Pitches：Gore Verbinski、Catherine Hardwicke、Nicolas Curcio。",
+          "theme": "类型电影节展，覆盖主竞赛、Next Wave新锐单元、Horror恐怖片单元及多组短片竞赛。",
+          "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/",
+          "officialArchiveUrl": "https://fantasticfest.com/",
+          "films": [
+            {
+              "title": "Girl in the Night",
+              "awards": [
+                "Main Competition · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Luka Marčetić",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Roma Elastica",
+              "awards": [
+                "Main Competition · Best Director — Bertrand Mandico"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Bertrand Mandico",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Five More Minutes",
+              "awards": [
+                "Main Competition · Special Mention",
+                "Audience Award（按官方新闻稿转载文本记录，仍待直接官方页面核验）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Javier Ruiz Caldera",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Adult Supervision",
+              "awards": [
+                "Next Wave · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Alex Schulman",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Sick",
+              "awards": [
+                "Next Wave · Best Director — Agata Trzebuchowska",
+                "Next Wave · Best Performance Special Mention — Konrad Karol、Katarzyna Lubik"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Agata Trzebuchowska",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Jollyface",
+              "awards": [
+                "Next Wave · Special Mention"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Justin Floyd",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Phreaker",
+              "awards": [
+                "Next Wave · Best Performance Special Mention — Cole Asher Phillips"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Ghost in the Cell",
+              "awards": [
+                "Horror · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Joko Anwar",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Bloody Tennis",
+              "awards": [
+                "Horror · Best Director — Nikias Chryssos"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Nikias Chryssos",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "The Cycle",
+              "awards": [
+                "Horror · Special Mention"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Jordan Downey",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Jimmy’s Custom Coffin",
+              "awards": [
+                "Fantastic Shorts · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "James P. Gannon",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Richard Goes on a Date",
+              "awards": [
+                "Fantastic Shorts · Best Actor — Richard Perez"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Johnny Frohman",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Bagman",
+              "awards": [
+                "Short Fuse · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Connor Gaston、Vaughn Gaston",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Sinkpisser",
+              "awards": [
+                "Shorts with Legs · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Connor Wiles",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "Pre-Parenting",
+              "awards": [
+                "Drawn and Quartered · Best Picture"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Yu Yu",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "The Magician",
+              "awards": [
+                "Best WTF Short"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Joe Garber",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            }
+          ],
+          "otherAwards": [
+            {
+              "title": "Father Figure",
+              "award": "Fantastic Pitches · First Place；Chroma 10万美元项目融资、发行合作及2027年节展首映机会",
+              "director": "Connor Martin",
+              "creator": "Connor Martin（编剧/导演）、Josh Farnworth（制片）",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            },
+            {
+              "title": "American Vermin",
+              "award": "Fantastic Pitches · Second Place；Fangoria摄影机套装及评审导师计划",
+              "director": "A.K. Espada",
+              "creator": "A.K. Espada（编剧/导演）、Annie Bock（制片）、Alexandra Bock（摄影）",
+              "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
+            }
+          ]
+        }
+      ],
       "latestEdition": {
         "year": 2026,
         "edition": "第21届（2026）",
-        "note": "已登记2026届次；主竞赛、恐怖片、Next Wave与短片单元奖项待补录官方获奖结果。",
-        "sourceUrl": "https://fantasticfest.com/"
+        "note": "已录入主竞赛、Next Wave、Horror及短片单元的16项影片获奖记录，并单列2个Fantastic Pitches产业项目。名单依据转载的节展获奖新闻稿，另以Film Threat报道交叉核验；Audience Award在一篇第三方报道中出现不同结果，当前按新闻稿转载文本记录为《Five More Minutes》，因此本届仍保留“获奖档案待补录”状态，待直接官方页面核验。",
+        "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
       },
       "archiveStatus": "获奖档案待补录",
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "new-york-asian",
@@ -8280,7 +8485,7 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中48项已录入2026届获奖档案（含待补录档案中已核验的部分结果，完整度以各条档案状态为准；官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含564条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
+  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中49项已录入2026届获奖档案（含待补录档案中已核验的部分结果，完整度以各条档案状态为准；官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含580条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
   "pendingUpdates": [],
   "checkedAt": "2026-12-04T15:53:34.139Z",
   "discoverySummary": {
