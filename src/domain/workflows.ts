@@ -1,4 +1,4 @@
-export type WorkflowView = 'episodes' | 'characters' | 'threads' | 'editor'
+export type WorkflowView = 'episodes' | 'characters' | 'threads' | 'storyboard' | 'editor'
 
 export const workflowStagesByType: Record<string, string[]> = {
   '电影': ['选题策划', '一句话故事', '故事梗概', '人物小传', '人物关系表', '故事大纲', '分场大纲', '文学剧本', '创作阐述'],
@@ -9,6 +9,7 @@ export const workflowStagesByType: Record<string, string[]> = {
   '短片': ['选题策划', '项目创意', '一句话故事', '故事梗概', '人物小传', '人物关系表', '故事大纲', '分场大纲', '文学剧本'],
   '动画': ['选题策划', '项目创意', '世界观设定', '角色设定', '人物关系表', '故事大纲', '分场大纲', '文学剧本', '视觉风格设定'],
   '其他视听项目': ['选题策划', '项目创意', '一句话故事', '故事梗概', '人物小传', '人物关系表', '故事大纲', '文学剧本', '创作阐述'],
+  '分镜头创作': ['分镜头脚本', '视觉风格设定', '拍摄计划'],
 }
 
 export function getWorkflowStages(projectType: string): string[] {
@@ -16,6 +17,7 @@ export function getWorkflowStages(projectType: string): string[] {
 }
 
 export function getWorkflowView(type: string): WorkflowView {
+  if (type === '分镜头脚本') return 'storyboard'
   if (['文学剧本', '单集剧本', '拍摄脚本', '分集梗概', '分集大纲', '分场大纲'].includes(type)) return 'episodes'
   if (['人物小传', '全剧人物小传', '核心人物设定', '角色设定', '人物关系表'].includes(type)) return 'characters'
   if (type === '跨集情节线索') return 'threads'
