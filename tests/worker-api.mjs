@@ -114,7 +114,7 @@ assert.equal(malformedEmailLogin.status, 400, 'malformed email must be rejected 
 let authUser = null
 const authSql = async (strings, ...values) => {
   const query = strings.join('?')
-  if (query.includes('select id from users where email=')) {
+  if (query.includes('select id from users where email')) {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
   if (query.includes('insert into users(email,password_hash,password_salt)')) {
