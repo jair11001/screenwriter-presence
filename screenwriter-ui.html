@@ -631,6 +631,70 @@ $("ex").onclick=function(){
  $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b===e.target)})};
  $("xg").onclick=function(){var format=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="正在生成…";flush().then(function(){return A().export(ST.proj.id,{format:format})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}
 };
+/* ---------- 剧本导入：TXT / FDX / DOCX ---------- */
+async function unzipEntry(buffer,wanted){
+ var v=new DataView(buffer),end=-1;
+ for(var i=buffer.byteLength-22;i>=Math.max(0,buffer.byteLength-65558);i--){if(v.getUint32(i,true)===0x06054b50){end=i;break}}
+ if(end<0)throw new Error("文件不是有效的 DOCX 压缩包");
+ var count=v.getUint16(end+10,true),p=v.getUint32(end+16,true);
+ for(var n=0;n<count;n++){
+  if(v.getUint32(p,true)!==0x02014b50)throw new Error("DOCX 文件目录损坏");
+  var method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),local=v.getUint32(p+42,true);
+  var name=new TextDecoder().decode(new Uint8Array(buffer,p+46,nl));
+  if(name===wanted){
+   var ln=v.getUint16(local+26,true),le=v.getUint16(local+28,true),data=new Uint8Array(buffer,local+30+ln+le,size);
+   if(method===0)return new TextDecoder().decode(data);
+   if(method===8){if(!window.DecompressionStream)throw new Error("当前浏览器不支持 DOCX 解压，请先另存为 TXT 或 FDX");return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}
+   throw new Error("DOCX 使用了暂不支持的压缩方式")
+  }
+  p+=46+nl+el+cl
+ }
+ throw new Error("DOCX 中没有找到正文内容")
+}
+function parsePlainScript(text){
+ var lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="";
+ lines.forEach(function(raw){
+  var line=raw.trim();if(!line){if(out.length&&out[out.length-1][1]!=="")out.push(["",""]);last="";return}
+  if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){out.push(["s",line]);last="s";return}
+  if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){out.push(["b",line.replace(/^[（(]|[）)]$/g,"")]);last="b";return}
+  if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){out.push(["t",line]);last="t";return}
+  if(line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)&&!/^第.{1,5}场/.test(line)){out.push(["c",line]);last="c";return}
+  out.push([last==="c"||last==="b"?"d":"",line]);last=out[out.length-1][0]
+ });
+ while(out.length&&out[out.length-1][1]==="")out.pop();
+ return{v:2,k:"script",b:out.length?out:[["s",""],["",""]]}
+}
+async function parseScriptFile(file){
+ var ext=file.name.split(".").pop().toLowerCase();
+ if(ext==="txt")return parsePlainScript(await file.text());
+ if(ext==="fdx"||ext==="xml"){
+  var x=new DOMParser().parseFromString(await file.text(),"application/xml");if(x.querySelector("parsererror"))throw new Error("FDX/XML 文件解析失败");
+  var map={"Scene Heading":"s",Character:"c",Dialogue:"d",Parenthetical:"b",Transition:"t",Action:""};
+  var rows=[].slice.call(x.querySelectorAll("Paragraph")).map(function(p){return[map[p.getAttribute("Type")]||"",[].slice.call(p.querySelectorAll("Text")).map(function(t){return t.textContent}).join("")]});
+  return{v:2,k:"script",b:rows.length?rows:[["s",""],["",""]]}
+ }
+ if(ext==="docx"){
+  var xml=await unzipEntry(await file.arrayBuffer(),"word/document.xml"),doc=new DOMParser().parseFromString(xml,"application/xml");
+  if(doc.querySelector("parsererror"))throw new Error("DOCX 正文 XML 无法解析");
+  var ns="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  var paragraphs=[].slice.call(doc.getElementsByTagNameNS(ns,"p"));
+  var text=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")}).join("\n");
+  return parsePlainScript(text)
+ }
+ throw new Error("支持的导入格式：DOCX、FDX、TXT")
+}
+$("im").onclick=function(){$("script-file").click()};
+$("script-file").onchange=async function(){
+ var file=this.files&&this.files[0];this.value="";if(!file||!ST.proj)return;
+ try{
+  toast("正在解析剧本…");var model=await parseScriptFile(file),doc=ST.docs.find(function(x){return x.kind==="script"});
+  if(!doc){doc=await A().docs.create(ST.proj.id,{materialType:"文学剧本",title:"文学剧本"});ST.docs.push(doc);var b=document.createElement("button");b.className="mt";b.dataset.id=doc.id;b.dataset.st="0";b.innerHTML="<b>文学剧本</b><small>导入的剧本正文</small>";$("mats").appendChild(b)}
+  await A().docs.save(ST.proj.id,doc.id,{content:model,rev:0});
+  doc.status=1;toast("剧本已解析并保存为平台正文格式");
+  if(ST.cur!==doc.id)loadDoc(doc.id,true);else{buildDoc("script",model,doc);ST.kind="script";pa.className="paper script";pa.contentEditable="true";tb.hidden=false;fixDoc();reflow(true)}
+ }catch(e){toast("导入失败："+e.message)}
+};
+
 /* ---------- v3：分材料视图 / 格式辅助 / 质感交互 ---------- */
 function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?a.innerText.replace(/\s/g,"").length:0)+(b?b.innerText.replace(/\s/g,"").length:0)}
 function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-field data-ph="'+ph+'"></div></div>'}
