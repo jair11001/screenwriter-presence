@@ -657,25 +657,32 @@ export default function App() {
     }
   }
   const saveEpisode=async()=>{
-    if(!selectedEpisodeId)return
+    const episodeId=selectedEpisodeId
+    const projectId=activeProjectIdRef.current
+    if(!episodeId||!projectId)return
     try{
-      const r=await api.updateEpisode(selectedEpisodeId,{title:episodeDraft.title,synopsis:episodeDraft.synopsis,outline:episodeDraft.outline,targetWords:Math.max(0,Number(episodeDraft.targetWords)||0),durationSeconds:episodeDraft.durationMinutes.trim()?Math.max(0,Number(episodeDraft.durationMinutes)||0)*60:null,coreConflict:episodeDraft.coreConflict,endingHook:episodeDraft.endingHook})
-      setEpisodes(items=>items.map(ep=>ep.id===selectedEpisodeId?{...ep,...r.episode}:ep))
-      if(activeId){try{const summary=await api.structureSummary(activeId);setStructureSummary(summary)}catch{setNotice('本集资料已保存，统计数据暂时无法刷新');return}}
+      const r=await api.updateEpisode(episodeId,{title:episodeDraft.title,synopsis:episodeDraft.synopsis,outline:episodeDraft.outline,targetWords:Math.max(0,Number(episodeDraft.targetWords)||0),durationSeconds:episodeDraft.durationMinutes.trim()?Math.max(0,Number(episodeDraft.durationMinutes)||0)*60:null,coreConflict:episodeDraft.coreConflict,endingHook:episodeDraft.endingHook})
+      if(activeProjectIdRef.current!==projectId||selectedEpisodeId!==episodeId)return
+      setEpisodes(items=>items.map(ep=>ep.id===episodeId?{...ep,...r.episode}:ep))
+      try{const summary=await api.structureSummary(projectId);if(activeProjectIdRef.current!==projectId||selectedEpisodeId!==episodeId)return;setStructureSummary(summary)}catch{if(activeProjectIdRef.current===projectId&&selectedEpisodeId===episodeId)setNotice('本集资料已保存，统计数据暂时无法刷新');return}
       setNotice('本集资料已保存')
-    }catch(e){setNotice(e instanceof Error?e.message:'本集资料保存失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId&&selectedEpisodeId===episodeId)setNotice(e instanceof Error?e.message:'本集资料保存失败')}
   }
   const saveCharacter=async()=>{
-    if(!selectedCharacterId)return
+    const characterId=selectedCharacterId
+    const projectId=activeProjectIdRef.current
+    if(!characterId||!projectId)return
     try{
       const patch={...characterDraft,aliases:characterDraft.aliases.split(/[、,，]/).map(x=>x.trim()).filter(Boolean)}
-      const r=await api.updateCharacter(selectedCharacterId,patch)
-      setCharacters(items=>items.map(x=>x.id===selectedCharacterId?r.character:x))
+      const r=await api.updateCharacter(characterId,patch)
+      if(activeProjectIdRef.current!==projectId||selectedCharacterId!==characterId)return
+      setCharacters(items=>items.map(x=>x.id===characterId?r.character:x))
       setNotice('人物档案已保存')
-    }catch(e){setNotice(e instanceof Error?e.message:'人物档案保存失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId&&selectedCharacterId===characterId)setNotice(e instanceof Error?e.message:'人物档案保存失败')}
   }
   const addCharacterRelation=async()=>{
-    if(!activeId||!relationFrom||!relationTo||!relationType.trim()){
+    const projectId=activeProjectIdRef.current
+    if(!projectId||!relationFrom||!relationTo||!relationType.trim()){
       setNotice('请先选择关系双方，并填写关系类型')
       return
     }
@@ -687,12 +694,14 @@ export default function App() {
     )
     if(duplicate){setNotice('这条人物关系已经存在');return}
     try{
-      await api.createCharacterRelation(activeId,relationFrom,relationTo,relationType,relationDescription.trim())
-      const r=await api.characterRelations(activeId)
+      await api.createCharacterRelation(projectId,relationFrom,relationTo,relationType,relationDescription.trim())
+      if(activeProjectIdRef.current!==projectId)return
+      const r=await api.characterRelations(projectId)
+      if(activeProjectIdRef.current!==projectId)return
       setRelations(r.relations)
       setRelationDescription('')
       setNotice('人物关系已保存')
-    }catch(e){setNotice(e instanceof Error?e.message:'人物关系保存失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'人物关系保存失败')}
   }
   const removeCharacterRelation=async(id:string)=>{
     if(!(await confirmAction('删除人物关系','确定删除这条人物关系吗？','删除关系')))return
@@ -700,9 +709,13 @@ export default function App() {
     catch(e){setNotice(e instanceof Error?e.message:'关系删除失败')}
   }
   const createPlotThread=async()=>{
-    if(!activeId||!threadTitle.trim())return
-    try{const r=await api.createPlotThread(activeId,threadTitle.trim(),threadDescription,{characterId:threadCharacterId||null,plantedSceneId:threadPlantedSceneId||null,expectedPayoffSceneId:threadExpectedSceneId||null,actualPayoffSceneId:threadActualSceneId||null});setThreads(items=>[r.thread,...items]);setThreadTitle('');setThreadDescription('');setThreadCharacterId('');setThreadPlantedSceneId('');setThreadExpectedSceneId('');setThreadActualSceneId('');setNotice('伏笔已建立')}
-    catch(e){setNotice(e instanceof Error?e.message:'伏笔创建失败')}
+    const projectId=activeProjectIdRef.current
+    if(!projectId||!threadTitle.trim())return
+    try{
+      const r=await api.createPlotThread(projectId,threadTitle.trim(),threadDescription,{characterId:threadCharacterId||null,plantedSceneId:threadPlantedSceneId||null,expectedPayoffSceneId:threadExpectedSceneId||null,actualPayoffSceneId:threadActualSceneId||null})
+      if(activeProjectIdRef.current!==projectId)return
+      setThreads(items=>[r.thread,...items]);setThreadTitle('');setThreadDescription('');setThreadCharacterId('');setThreadPlantedSceneId('');setThreadExpectedSceneId('');setThreadActualSceneId('');setNotice('伏笔已建立')
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'伏笔创建失败')}
   }
   const changeThreadStatus=async(id:string,status:string)=>{
     try{const r=await api.updatePlotThread(id,{status});setThreads(items=>items.map(x=>x.id===id?r.thread:x));setNotice('伏笔状态已更新')}
