@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, library] = await Promise.all([
+const [ui, worker, festivals, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
   readFile(new URL("public/data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const createStart = ui.indexOf("function newP()");
@@ -41,4 +42,21 @@ for (const group of ["中国与华语","亚洲（不含中国）","美国","欧�
   assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
+assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
+assert.ok(library.writers.every(w => w.introduction && w.method && w.timeline.length >= 2 && w.representativeWorks), "writer profiles include introduction, method, works and timeline");
+assert.ok(library.writers.some(w => w.name === "赵冬苓") && library.writers.some(w => w.name === "海岩"), "Chinese writer list includes Zhao Dongling and Hai Yan");
+for (const id of ["cannes","berlin","venice"]) {
+  const festival = festivals.festivals.find(f => f.id === id);
+  const edition = festival && festival.awards.find(e => e.year === 2026);
+  assert.ok(edition, "verified 2026 edition exists for " + id);
+  assert.ok(edition.edition && edition.jury && edition.theme && edition.sourceUrl, "edition metadata and primary source exist for " + id);
+  assert.ok(edition.films.length >= 15, "official award-winning films are recorded for " + id);
+  assert.equal(new Set(edition.films.map(f => f.title)).size, edition.films.length, "films are deduplicated within " + id);
+  assert.ok(edition.films.every(f => f.awards?.length && f.country && f.director && f.writer && f.synopsis && f.sourceUrl), "every 2026 award-film record has credits, synopsis and source for " + id);
+}
+assert.ok(weekly.includes("Math.ceil(data.festivals.length * 0.5)"), "weekly discovery aborts only when more than half of feeds fail");
+assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discovery checks RSS titles and descriptions");
+assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
+assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
+
 console.log("Reference data checks passed: 14 project formats, 56 festivals, 10 books, and 40 writer profiles.");
