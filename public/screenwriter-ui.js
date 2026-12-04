@@ -589,7 +589,6 @@ var KIND={
  submissionSynopsis:function(){return'<div class="gl2">投稿梗概 · 300—500 字</div>'+E("用 300—500 字概括主人公、目标、主要冲突、关键转折与结局走向")+'<div class="meter" data-min="300" data-max="500"><b>0</b><span class="meter-limit"> / 300—500 字</span><div class="b"><span></span></div></div>'},
  visualStyle:function(){return'<div class="g2">'+F("整体视觉方向与参考依据","")+F("色彩体系及情绪对应","")+F("造型、场景与材质规范","")+F("镜头、构图与运动原则","")+F("光线、特效与动画节奏","")+F("跨场景一致性检查","w")+"</div>"},
  docShootPlan:function(){return'<div class="g2">'+F("拍摄周期与日程安排","")+F("拍摄地点及许可状态","")+F("拍摄对象与现场联系人","")+F("人员分工与设备需求","")+F("天气、交通、安全与隐私风险","w")+F("备选方案与现场应急预案","w")+"</div>"},
-,
  script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
  revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},
  notes:function(){return LS("note",2,"＋ 添加笔记","mas")}
