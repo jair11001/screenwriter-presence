@@ -76,7 +76,7 @@ async function verifyLivePage(viewport, createProject) {
       }
     })
     if (!visual.authVisible || !visual.formVisible || !visual.submitHandlerBound || !visual.apiAdapterLoaded || !visual.typewriterStarted) {
-      throw new Error(`[${viewport.name}] production JavaScript did not initialize the visible login interface: ${JSON.stringify(visual)}`)
+      throw new Error(`[${viewport.name}] production JavaScript did not initialize the visible login interface: ${JSON.stringify(visual)}; CSP=${response.headers()['content-security-policy'] || 'none'}; console=${errors.join(' | ')}`)
     }
     if (visual.topCurtainBottom === null || visual.topCurtainBottom > 1 || visual.bottomCurtainTop === null || visual.bottomCurtainTop < visual.viewportHeight - 1) {
       throw new Error(`[${viewport.name}] transition curtains still cover the page: ${JSON.stringify(visual)}`)
