@@ -31,6 +31,15 @@ for (const type of expectedTypes) {
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
 assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
+for (const [id, expectedFilms] of [["iffi",8],["changchun",8],["new-horizons",2]]) {
+  const festival = festivals.festivals.find(f => f.id === id);
+  const edition = festival && festival.awards.find(e => e.year === 2026);
+  assert.ok(edition && edition.sourceUrl && edition.jury && edition.theme, "verified 2026 archive metadata exists for " + id);
+  assert.equal(edition.films.length, expectedFilms, "verified award-film count is complete for " + id);
+  assert.ok(edition.films.every(f => f.awards?.length && f.sourceUrl), "every newly added award-film record has award labels and source for " + id);
+}
+const iffiEdition = festivals.festivals.find(f => f.id === "iffi").awards.find(e => e.year === 2026);
+assert.ok(iffiEdition.otherAwards?.some(a => a.title === "Made in India: A Titan Story"), "IFFI OTT award is recorded separately from feature-film awards");
 const oscar = festivals.festivals.find(f => f.id === "oscars");
 assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive entry exists");
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
