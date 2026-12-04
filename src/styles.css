@@ -340,7 +340,7 @@ a{color:inherit}
 .scene-conflict-actions button{min-height:32px;padding:0 10px;border:1px solid #d7b6a9;background:#fffaf6;color:#7d493e;font-size:9px;cursor:pointer}
 .scene-composer-loading{padding:30px;color:var(--muted);font-size:10px}
 .project-scene-workspace{margin-top:18px}
-.character-grid,.thread-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.character-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.thread-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
 .character-card,.thread-card{min-width:0;padding:18px;border:1px solid #e0e3da;background:#f8f8f3;text-align:left}
 .character-card{cursor:pointer;transition:border .2s,background .2s,transform .3s var(--ease)}
 .character-card:hover,.character-card.selected{border-color:#aebbac;background:#fffefa;transform:translateY(-2px)}
