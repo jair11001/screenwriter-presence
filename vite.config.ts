@@ -7,6 +7,7 @@ export default defineConfig({
   server: { port: 5173 },
   build: {
     rollupOptions: {
+      input: { app: 'index.html', writer: 'screenwriter-ui.html' },
       output: {
         manualChunks(id) {
           if (id.includes('/node_modules/@tiptap/') || id.includes('/node_modules/prosemirror-')) return 'editor-vendor'
