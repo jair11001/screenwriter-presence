@@ -227,7 +227,7 @@ app.delete('/api/projects/:id', async c => {
 })
 
 app.get('/api/projects/:id/materials', async c => {
-  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
+  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,'{}'::jsonb as content_json,left(m.plain_text,500) as plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
   return c.json({materials:rows})
 })
 app.post('/api/projects/:id/materials', async c => {
@@ -239,6 +239,11 @@ app.post('/api/projects/:id/materials', async c => {
   if (!owned.length) return c.json({error:'项目不存在'},404)
   const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title) values(${c.req.param('id')},${type},${title}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   return c.json({material:rows[0]},201)
+})
+app.get('/api/materials/:id', async c => {
+  const rows=await sqlFor(c.env)`select m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+  if(!rows.length)return c.json({error:'材料不存在'},404)
+  return c.json({material:rows[0]})
 })
 app.patch('/api/materials/:id', async c => {
   const b = await c.req.json<{contentJson?:Record<string,unknown>;plainText?:string;expectedUpdatedAt?:string;targetMinWords?:number|null;targetMaxWords?:number|null}>()
