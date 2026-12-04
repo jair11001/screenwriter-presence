@@ -556,27 +556,32 @@ export default function App() {
     finally{if(activeProjectIdRef.current===projectId)setSceneBusy(false)}
   }
   const reorderScenes=async(episodeId:string|null,index:number,direction:-1|1)=>{
+    const projectId=activeProjectIdRef.current
+    const targetEpisodeId=episodeId
     const current=episodeId===null?projectScenes:scenes as unknown as ApiScene[]
     const nextIndex=index+direction
-    if(!activeId||nextIndex<0||nextIndex>=current.length)return
+    if(!projectId||nextIndex<0||nextIndex>=current.length)return
     const reordered=[...current]
     const [moved]=reordered.splice(index,1)
     reordered.splice(nextIndex,0,moved)
     try{
-      await api.reorderScreenplayScenes(activeId,episodeId,reordered.map(scene=>scene.id))
-      if(episodeId===null)setProjectScenes(reordered)
+      await api.reorderScreenplayScenes(projectId,targetEpisodeId,reordered.map(scene=>scene.id))
+      if(activeProjectIdRef.current!==projectId||(targetEpisodeId!==null&&selectedEpisodeId!==targetEpisodeId))return
+      if(targetEpisodeId===null)setProjectScenes(reordered)
       else setScenes(reordered)
       setNotice('场次顺序已保存')
-    }catch(e){setNotice(e instanceof Error?e.message:'场次排序失败，请刷新后重试')}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'场次排序失败，请刷新后重试')}
   }
   const removeScene=async(id:string,episodeId:string|null)=>{
-    if(!(await confirmAction('删除场次','确定删除这场吗？删除后无法直接恢复，请先确认已保存正文。','删除场次')))return
+    const projectId=activeProjectIdRef.current
+    if(!(await confirmAction('删除场次','确定删除这场吗？删除后无法直接恢复，请先确认已保存正文。','删除场次'))||activeProjectIdRef.current!==projectId||(episodeId!==null&&selectedEpisodeId!==episodeId))return
     try{
       await api.deleteScene(id)
+      if(activeProjectIdRef.current!==projectId||(episodeId!==null&&selectedEpisodeId!==episodeId))return
       if(episodeId===null)setProjectScenes(items=>items.filter(scene=>scene.id!==id))
       else setScenes(items=>items.filter(scene=>String(scene.id)!==id))
       setNotice('场次已删除')
-    }catch(e){setNotice(e instanceof Error?e.message:'场次删除失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'场次删除失败')}
   }
   const reloadScene=async(id:string)=>{
     const projectId=activeProjectIdRef.current
