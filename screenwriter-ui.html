@@ -268,7 +268,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .resources-top{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:28px;padding:0 0 30px;border-bottom:1px solid var(--line)}
 .resources-top>div{padding-top:3px}.resources-top h1{font:500 30px var(--serif);letter-spacing:.12em;margin:8px 0}.resources-top p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
 .resource-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:24px}
-.resource-content section{min-width:0;padding:22px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
+.resource-content article{min-width:0;padding:22px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
 .resource-content h2{margin:0 0 14px;color:var(--gold2);font:500 16px var(--serif);letter-spacing:.1em}
 .resource-content a,.resource-content p{display:block;margin:0 0 11px;color:var(--tx);font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 .resource-content a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
@@ -292,7 +292,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .shot-row .x{position:absolute;right:7px;top:7px}
 .shot-row .fd .in[list]{appearance:none}
 @media(max-width:700px){#s-home .hm{padding:24px 14px 42px}.archive-summary{padding-top:12px}.project-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.project-card .pj{height:126px;min-height:126px;padding:14px}.project-card .pj b{font-size:15px}.resources-shell{padding:24px 14px 42px}.resources-top{grid-template-columns:1fr;gap:14px}.resource-content{grid-template-columns:1fr}.shot-row{min-width:1080px}}
-@media(max-width:420px){.project-group-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.project-group-grid{grid-template-columns:1fr}}@media(max-width:700px){.project-delete{opacity:1}}
 
 /* Final archive sizing and single-chevron shot controls */
 .project-card[data-kind] .pj{height:142px;min-height:142px}
@@ -472,7 +472,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0,user:null,ps:[]};
 /* ---------- 通用 ---------- */
 function toast(t,act){var e=$("toast");e.textContent=t;e.classList.toggle("act",!!act);if(act){var b=document.createElement("button");b.textContent=act.label;b.onclick=function(){e.classList.remove("on");act.fn()};e.appendChild(b)}e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},act?6000:2400)}
-function go(id,cb){var w=$("wipe");w.className="in";setTimeout(function(){document.querySelectorAll("section").forEach(function(s){s.hidden=s.id!=id});cb&&cb();w.className="out"},450)}
+function go(id,cb){var w=$("wipe");w.className="in";setTimeout(function(){document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=id});cb&&cb();w.className="out"},450)}
 function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function closeM(){$("md").classList.remove("on")}$("md").onclick=function(e){if(e.target==this)closeM()};
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
 /* ---------- 登录 ---------- */
@@ -488,7 +488,7 @@ var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。�
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
 function openResources(){
  var root=$("resource-content");root.replaceChildren();
- function section(title,items){var box=document.createElement("section"),head=document.createElement("h2");head.textContent=title;box.appendChild(head);items.forEach(function(item){var el;if(item.url){el=document.createElement("a");el.href=item.url;el.target="_blank";el.rel="noopener noreferrer";el.textContent=item.title}else{el=document.createElement("p");el.textContent=item.title}box.appendChild(el)});root.appendChild(box)}
+ function section(title,items){var box=document.createElement("article"),head=document.createElement("h2");head.textContent=title;box.appendChild(head);items.forEach(function(item){var el;if(item.url){el=document.createElement("a");el.href=item.url;el.target="_blank";el.rel="noopener noreferrer";el.textContent=item.title}else{el=document.createElement("p");el.textContent=item.title}box.appendChild(el)});root.appendChild(box)}
  section("征集与投稿规范",[
   {title:"第二十一届夏衍杯优秀电影剧本征集活动启事（国家电影局）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html"},
   {title:"第十九届夏衍杯征集启事（历史参考）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202407/t20240716_855440.html"}
