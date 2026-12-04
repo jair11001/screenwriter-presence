@@ -25,7 +25,7 @@ async function verifyAuthentication(viewport) {
   await page.close()
 }
 
-async function verifyPlotThreadWorkflow() {
+async function verifyPlotThreadWorkflow(viewport) {
   const projectId = 'project-1'
   const characterId = '11111111-1111-4111-8111-111111111111'
   const plantedSceneId = '22222222-2222-4222-8222-222222222222'
@@ -48,9 +48,9 @@ async function verifyPlotThreadWorkflow() {
     target_max_words: 10000, status: '创作中', updated_at: '2026-12-04T00:00:00.000Z',
   }
 
-  const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
-  page.on('pageerror', error => failures.push(`[authenticated-workflow] ${error.message}`))
-  page.on('dialog', dialog => { failures.push(`[authenticated-workflow] unexpected native dialog: ${dialog.type()}`); void dialog.dismiss() })
+  const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
+  page.on('pageerror', error => failures.push(`[${viewport.name}-workflow] ${error.message}`))
+  page.on('dialog', dialog => { failures.push(`[${viewport.name}-workflow] unexpected native dialog: ${dialog.type()}`); void dialog.dismiss() })
   await page.addInitScript(() => localStorage.setItem('screenwriter-presence-token', 'qa-token'))
   await page.route('**/api/**', async route => {
     const request = route.request()
@@ -169,8 +169,8 @@ async function verifyPlotThreadWorkflow() {
   }
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
-  if (overflow) throw new Error('伏笔工作区出现横向溢出')
-  await page.screenshot({ path: 'artifacts/plot-thread-workflow-desktop.png', fullPage: true })
+  if (overflow) throw new Error(`[${viewport.name}] 伏笔工作区出现横向溢出`)
+  await page.screenshot({ path: `artifacts/plot-thread-workflow-${viewport.name}.png`, fullPage: true })
   await persistedCard.getByRole('button', { name: '删除伏笔' }).click()
   await page.getByRole('heading', { name: '删除伏笔记录' }).waitFor()
   await page.locator('.app-dialog').getByRole('button', { name: '删除伏笔', exact: true }).click()
@@ -183,7 +183,9 @@ try {
   for (const viewport of [{ width: 1440, height: 960, name: 'desktop' }, { width: 390, height: 844, name: 'mobile' }]) {
     await verifyAuthentication(viewport)
   }
-  await verifyPlotThreadWorkflow()
+  for (const viewport of [{ width: 1440, height: 960, name: 'desktop' }, { width: 390, height: 844, name: 'mobile' }]) {
+    await verifyPlotThreadWorkflow(viewport)
+  }
   if (failures.length) throw new Error(failures.join('\n'))
   console.log('Browser checks passed: desktop/mobile authentication, registration constraints, project boot, plot thread creation, linked references, status persistence, reload recovery and responsive overflow.')
 } finally {
