@@ -57,7 +57,8 @@ export function getMaterialDefinition(type: string): MaterialDefinition {
 
 export const materialTypeOptions = Object.keys(materialDefinitions)
 
-export function getDefaultMaterialTargets(type:string):{min:number;max:number} {
+export function getDefaultMaterialTargets(type:string,projectType?:string):{min:number;max:number} {
+  if(type==='文学剧本'&&projectType==='电影')return {min:25000,max:50000}
   const targets:Record<string,{min:number;max:number}>={
     '一句话故事':{min:30,max:100},
     '故事梗概':{min:800,max:1500},
