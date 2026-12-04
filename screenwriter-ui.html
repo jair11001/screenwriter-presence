@@ -141,6 +141,23 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .sl{background:#14201a;border:2px solid #ebe7da;padding:16px 20px;display:grid;gap:4px}.sl b{font-size:22px;color:var(--gold);letter-spacing:.1em}#clap.go .sl{animation:ht .12s .72s}@keyframes ht{50%{transform:translateY(4px)}}
 @media(max-width:1000px){#s-auth{grid-template-columns:1fr}.hero{display:none}#s-edit,#s-edit.noside{grid-template-columns:1fr}#s-edit .side,#s-edit .panel{display:none}.top,.foot{grid-column:1}.paper{padding:40px 24px}.rail{display:none}}
 @media(max-width:1000px){#s-edit>*{min-width:0;max-width:100vw}.top{gap:6px;padding:0 8px;overflow:hidden}.top .btn{padding:5px 7px;font-size:11px}.top h1{font-size:14px;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top .crumb{display:none}#tp{display:none}.st{font-size:10px;padding:0 2px}}
+
+/* 移动端导航：沿用原有面板与配色，不改变桌面端布局 */
+#mobile-nav,#mobile-shade{display:none}
+@media(max-width:1000px){
+ #s-edit .foot{display:none}
+ #s-edit .side.mobile-open{display:block;position:fixed;z-index:82;left:8px;top:calc(env(safe-area-inset-top,0px) + 62px);bottom:calc(env(safe-area-inset-bottom,0px) + 72px);width:min(84vw,320px);border:1px solid var(--line);border-radius:5px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+ #s-edit .panel.mobile-open{display:flex;position:fixed;z-index:82;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 72px);height:min(52vh,460px);border:1px solid var(--line);border-radius:5px;box-shadow:0 24px 70px rgba(0,0,0,.65)}
+ #s-edit .panel .pb{width:100%;min-width:0}
+ #mobile-shade.on{display:block;position:fixed;z-index:81;inset:calc(env(safe-area-inset-top,0px) + 56px) 0 calc(env(safe-area-inset-bottom,0px) + 64px);background:rgba(0,0,0,.48)}
+ #mobile-nav{display:flex;position:fixed;z-index:90;left:0;right:0;bottom:0;min-height:calc(58px + env(safe-area-inset-bottom,0px));padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));gap:3px;align-items:stretch;background:rgba(14,22,19,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px)}
+ #mobile-nav button{flex:1;min-width:0;border-radius:4px;color:var(--mute);font-size:12px;letter-spacing:.04em}
+ #mobile-nav button.on{color:var(--gold2);background:rgba(207,174,114,.1)}
+ #s-edit .stage{min-height:0}
+ #s-edit .scroll{padding:22px 12px calc(90px + env(safe-area-inset-bottom,0px))}
+ #s-edit .paper.board{padding:28px 8px 80px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lb,.beam{display:none}.rise{opacity:1;transform:none}}
 #toast.act{pointer-events:auto}#toast button{margin-left:14px;padding:0 4px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}.it[data-del]{pointer-events:none}
 
@@ -225,6 +242,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
  </div>
  <aside class="panel"><div class="ptabs" id="pt"><button class="on" data-p="scn">场景</button><button data-p="pgs">页面</button><button data-p="ast">辅助</button><button data-p="ver">版本</button></div>
   <div class="pb" id="pb"></div></aside>
+ <div id="mobile-shade" aria-hidden="true"></div><nav id="mobile-nav" aria-label="移动端创作导航"><button type="button" data-mnav="menu">目录</button><button type="button" data-mnav="scn">场景</button><button type="button" data-mnav="pgs">页面</button><button type="button" data-mnav="ast">辅助</button><button type="button" data-mnav="ver">版本</button></nav>
  <footer class="foot"><span id="fw">0 字</span><span id="fp"></span><span id="ft">动作</span><span class="sp"></span><span>Tab 切换格式 · Enter 接续 · ⌘/Ctrl+Enter 新场次 · ⌘/Ctrl+Shift+Enter 分页 · ⌘/Ctrl+S 同步</span></footer>
 </section>
 
@@ -435,13 +453,42 @@ function openP(p){ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.ty
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)})}};
 function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];ST.cur=id;ST.kind=id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
  var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable=k=="script"?"true":"false";tb.hidden=k!="script";
-  var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
-  $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0};
+  
+var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}
+var localDraft=null,localDraftKey=draftKey(ST.proj.id,id);
+try{localDraft=JSON.parse(localStorage.getItem(localDraftKey)||"null")}catch(x){localDraft=null}
+var restoredLocal=!!(localDraft&&localDraft.content&&Number(localDraft.savedAt)>Number(r.rev||0));
+if(restoredLocal)m=localDraft.content;else if(localDraft)localStorage.removeItem(localDraftKey);
+buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
+  $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0;if(restoredLocal){setS("local","已恢复未同步草稿");dirty();toast("已恢复刷新前的本地草稿，正在同步云端")}else{setS("synced","已同步")}};
  if(first){pa.classList.add("cut");A().docs.get(ST.proj.id,id).then(done)}else{pa.classList.add("cut");setTimeout(function(){A().docs.get(ST.proj.id,id).then(done)},300)}}
 function body(){return readModel(ST.kind,pa)}
 var tl,ts;function setS(s,t){var e=$("st");e.dataset.s=s;e.lastChild.textContent=t;document.dispatchEvent(new CustomEvent("sw:sync",{detail:{state:s}}))}
-function dirty(){setS("local","本地已保存");stats();clearTimeout(ts);ts=setTimeout(flush,2200)}
-function flush(){clearTimeout(ts);if($("st").dataset.s!="local")return Promise.resolve();setS("syncing","同步中…");return A().docs.save(ST.proj.id,ST.cur,{content:body(),rev:ST.rev}).then(function(r){ST.rev=r.rev;setS("synced","已同步");var m=ST.docs.filter(function(x){return x.id==ST.cur})[0];m.status=1;$("mats").querySelector('[data-id="'+ST.cur+'"]').dataset.st=1}).catch(function(x){if(x.conflict)setS("conflict","存在冲突，点击处理");else setS("error","同步失败，点击重试")})}
+
+var editSeq=0;
+function draftKey(projectId,docId){return "screenwriter-presence-draft:"+projectId+":"+docId}
+function persistLocalDraft(){
+ try{localStorage.setItem(draftKey(ST.proj.id,ST.cur),JSON.stringify({savedAt:Date.now(),content:body()}));return true}
+ catch(e){setS("error","本地草稿写入失败；请尽快等待云端同步");return false}
+}
+function dirty(){editSeq++;persistLocalDraft();setS("local","本地已保存");stats();clearTimeout(ts);ts=setTimeout(flush,2200)}
+
+
+function flush(){
+ clearTimeout(ts);if($("st").dataset.s!=="local")return Promise.resolve();
+ var version=editSeq,content=body(),projectId=ST.proj.id,docId=ST.cur,key=draftKey(projectId,docId);
+ setS("syncing","同步中…");
+ return A().docs.save(projectId,docId,{content:content,rev:ST.rev}).then(function(r){
+  ST.rev=r.rev;
+  var m=ST.docs.filter(function(x){return x.id===docId})[0];if(m)m.status=1;
+  var item=$("mats").querySelector('[data-id="'+docId+'"]');if(item)item.dataset.st=1;
+  if(editSeq===version){
+   localStorage.removeItem(key);setS("synced","已同步");
+  }else{
+   setS("local","本地已保存");clearTimeout(ts);ts=setTimeout(flush,500);
+  }
+ }).catch(function(x){if(x.conflict)setS("conflict","存在冲突，云端版本未覆盖本地草稿");else setS("error","同步失败，本地草稿仍保留")})
+}
 $("st").onclick=function(){var s=this.dataset.s;if(s=="error"){setS("local","本地已保存");flush()}if(s=="conflict")toast("请在此处接入冲突处理界面（两个版本并排对比）")};
 pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.ctrlKey,k=e.key;
  if(mod&&!e.altKey&&(k=="z"||k=="Z")){e.preventDefault();hist(e.shiftKey?1:-1);return}
@@ -480,6 +527,20 @@ $("pb").onclick=function(e){var t=e.target,m=t.closest("[data-mv]");
 function assist(){$("pb").innerHTML='<div class="mute" style="margin-bottom:12px">建议需你逐条确认，不会擅自改写正文。</div><button class="btn pri" id="ga" style="width:100%">针对当前材料获取建议</button><div id="sl" style="margin-top:14px"></div>'}
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'})}
 $("tp").onclick=function(){$("s-edit").classList.toggle("noside")};
+/* 移动端目录与辅助面板导航 */
+(function(){
+ var nav=$("mobile-nav"),shade=$("mobile-shade"),side=$("mats"),panel=document.querySelector("#s-edit .panel");
+ if(!nav||!shade||!side||!panel)return;
+ function closeMobile(){side.classList.remove("mobile-open");panel.classList.remove("mobile-open");shade.classList.remove("on");[].forEach.call(nav.querySelectorAll("button"),function(b){b.classList.remove("on")})}
+ function openMenu(){panel.classList.remove("mobile-open");side.classList.add("mobile-open");shade.classList.add("on");nav.querySelector('[data-mnav="menu"]').classList.add("on")}
+ function openPane(key){side.classList.remove("mobile-open");panel.classList.add("mobile-open");shade.classList.add("on");tabP(key);[].forEach.call(nav.querySelectorAll("button"),function(b){b.classList.toggle("on",b.dataset.mnav===key)})}
+ nav.addEventListener("click",function(e){var b=e.target.closest("[data-mnav]");if(!b)return;var key=b.dataset.mnav;if(key==="menu"){if(side.classList.contains("mobile-open"))closeMobile();else openMenu()}else openPane(key)});
+ shade.addEventListener("click",closeMobile);
+ side.addEventListener("click",function(e){if(e.target.closest(".mt"))closeMobile()});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMobile()});
+ window.addEventListener("resize",function(){if(window.innerWidth>1000)closeMobile()});
+})();
+
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)})};
 $("sv").onclick=function(){flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent="版本 v"+v.n;var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()})};
 $("ex").onclick=function(){modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of"><button class="on" data-f="pdf">PDF 排版稿</button><button data-f="docx">Word</button><button data-f="fdx">Final Draft</button><button data-f="txt">纯文本</button></div><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
