@@ -29,6 +29,10 @@ async function verifyProductionWorkspace(viewport) {
       if (body.email !== 'qa@example.com' || body.password !== 'test-password') return json({ error: '邮箱或密码不正确' }, 401)
       return json({ user: { id: 'qa-user', email: body.email }, token: 'qa-production-adapter-token' })
     }
+    if (path === '/api/auth/me' && method === 'GET') {
+      if (request.headers().authorization !== 'Bearer qa-production-adapter-token') return json({ error: '登录状态已失效' }, 401)
+      return json({ user: { id: 'qa-user', email: 'qa@example.com' } })
+    }
     if (path === '/api/projects' && method === 'GET') return json({ projects: [{
       id: 'project-1', title: '浏览器验收项目', project_type: '电影',
       status: '创作中', target_words: 10000, updated_at: initialUpdatedAt,
@@ -63,6 +67,10 @@ async function verifyProductionWorkspace(viewport) {
   const loginResponse = page.waitForResponse(r => r.url().endsWith('/api/auth/login') && r.request().method() === 'POST')
   await page.locator('#ab').click()
   if (!(await loginResponse).ok()) throw new Error(`[${viewport.name}] production API login failed`)
+  await page.locator('#s-home:not([hidden])').waitFor()
+  const meResponse = page.waitForResponse(r => r.url().endsWith('/api/auth/me') && r.request().method() === 'GET')
+  await page.reload({ waitUntil: 'networkidle' })
+  if (!(await meResponse).ok()) throw new Error(`[${viewport.name}] persisted login session validation failed after reload`)
   await page.locator('#s-home:not([hidden])').waitFor()
   await page.locator('.pj[data-o="project-1"]').waitFor()
   await page.screenshot({ path: `artifacts/production-home-${viewport.name}.png`, fullPage: true })
