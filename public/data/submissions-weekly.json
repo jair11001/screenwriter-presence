@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "post-worker-fix"
+  "bootstrap": "diagnostics-run"
 }
