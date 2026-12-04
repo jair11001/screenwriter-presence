@@ -61,6 +61,21 @@ async function verifyLivePage(viewport, createProject) {
       throw new Error(`[${viewport.name}] /app.js is not being served as the application JavaScript: status=${appResponse.status()} content-type=${appContentType} body-start=${appBody.slice(0,80)}`)
     }
     await page.locator('#af').waitFor({ state: 'visible', timeout: 15000 })
+    // Prove the login section itself scrolls when its content exceeds the viewport.
+    const authScroll = await page.locator('#s-auth').evaluate(el => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'height:1200px;grid-column:1/-1;pointer-events:none';
+      el.appendChild(probe);
+      const max = el.scrollHeight - el.clientHeight;
+      el.scrollTop = max;
+      const reached = el.scrollTop;
+      el.scrollTop = 0;
+      probe.remove();
+      return { max, reached, overflowY: getComputedStyle(el).overflowY };
+    });
+    if (authScroll.max > 100 && authScroll.reached < 50) {
+      throw new Error(`Login page cannot scroll: ${JSON.stringify(authScroll)}`);
+    }
     await page.waitForTimeout(2800)
 
     const visual = await page.evaluate(() => {
@@ -136,6 +151,20 @@ async function verifyLivePage(viewport, createProject) {
       throw new Error(`[${viewport.name}] real login/session/project requests failed: ${apiEvents.join(' | ')}`)
     }
     await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
+    const homeScroll = await page.locator('#s-home .hm').evaluate(el => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'height:1200px;flex:none;pointer-events:none';
+      el.appendChild(probe);
+      const max = el.scrollHeight - el.clientHeight;
+      el.scrollTop = max;
+      const reached = el.scrollTop;
+      el.scrollTop = 0;
+      probe.remove();
+      return { max, reached, client: el.clientHeight, overflowY: getComputedStyle(el).overflowY };
+    });
+    if (homeScroll.max > 100 && homeScroll.reached < 50) {
+      throw new Error(`Project list cannot scroll: ${JSON.stringify(homeScroll)}`);
+    }
     const storedToken = await page.evaluate(() => localStorage.getItem('screenwriter-presence-token') || '')
     if (storedToken.length < 80) throw new Error(`[${viewport.name}] login did not persist a bearer token`)
     await page.screenshot({ path: `artifacts/live-production-workspace-${viewport.name}.png`, fullPage: true })
@@ -166,6 +195,23 @@ async function verifyLivePage(viewport, createProject) {
       const materials = (await materialsResponse.json()).materials
       if (!materials.length) throw new Error('Newly created project has no starter materials.')
       await page.locator('#pa [contenteditable="true"]').first().waitFor({ state: 'visible', timeout: 15000 })
+      // Force a long editor document so this test checks an actual scroll range.
+      const editorScroll = await page.locator('#sc').evaluate(el => {
+        const paper = el.querySelector('#pa');
+        const probe = document.createElement('div');
+        probe.style.cssText = 'height:2200px;pointer-events:none';
+        paper.appendChild(probe);
+        const max = el.scrollHeight - el.clientHeight;
+        el.scrollTop = max;
+        const reached = el.scrollTop;
+        el.scrollTop = 0;
+        probe.remove();
+        return { max, reached, client: el.clientHeight, overflowY: getComputedStyle(el).overflowY };
+      });
+      if (editorScroll.max > 100 && editorScroll.reached < 50) {
+        throw new Error(`Editor cannot scroll through a long document: ${JSON.stringify(editorScroll)}`);
+      }
+
       // Long-script scrolling regression: the editor must have a real scroll range,
       // and the same inner scroll container must be able to return to page one.
       const scrollCheck = await page.locator('#sc').evaluate(el => {
