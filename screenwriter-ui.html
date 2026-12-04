@@ -710,7 +710,7 @@ function scenes(){if(ST.pane!="scn")return;var pb=$("pb");if(ST.kind!="script"){
  L.forEach(function(s,i){var fr=Math.max(.1,s.h/g.cw);h+='<div class="scn'+(String(s.n)==cn?" cur":"")+'" data-n="'+s.n+'"><button class="li" data-k="'+i+'"><span class="sn">'+(s.n<10?"0":"")+s.n+'</span><span class="tt">'+esc(s.p.textContent.trim())+'</span><small>第 '+pageOf(s.p)+' 页 · 约 '+fr.toFixed(1)+' 页 · '+s.w+' 字</small></button><span class="mv"><button data-mv="-1" title="上移一场"'+(i?"":" disabled")+'>↑</button><button data-mv="1" title="下移一场"'+(i<L.length-1?"":" disabled")+'>↓</button><button data-sa="after" data-k="'+i+'" title="在其后新增一场">＋</button></span></div>'});
  if(!L.length)h+='<div class="mute" style="margin-top:14px">还没有场景。把一行设为“场景”（Tab 或 ⌘/Ctrl+2），或按 ⌘/Ctrl+Enter 新开一场，场次号会自动编排在这里。</div>';
  pb.innerHTML=h}
-$("pb").onclick=function(e){var t=e.target,m=t.closest("[data-mv]");
+$("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-material]");if(openMaterial&&openMaterial.dataset.openMaterial!==ST.cur){flush().then(function(){loadDoc(openMaterial.dataset.openMaterial)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")});return}var m=t.closest("[data-mv]");
  if(m){if(!m.disabled){var li=m.closest(".scn").querySelector(".li");moveScene(+li.dataset.k,+m.dataset.mv)}return}
  var sa=t.closest("[data-sa]");if(sa){newScene(sa.dataset.sa,sa.dataset.k);return}
  var l=t.closest(".li[data-k]");if(l){var s=sceneList()[+l.dataset.k];if(s)focusP(s.p);return}
@@ -726,8 +726,7 @@ function assist(){
  h+='<div class="resource-notes"><b>项目资料归档</b><p>采风记录、参考影片、史料来源、事实核查与版权授权，请在左侧对应材料中持续归档。</p></div>';
  $("pb").innerHTML=h;
  var create=$("create-storyboard");if(create)create.onclick=function(){create.disabled=true;A().docs.create(ST.proj.id,{materialType:"分镜头创作",title:"分镜头创作"}).then(function(d){openP(ST.proj,d.id)}).catch(function(e){toast("创建分镜头表失败："+e.message);create.disabled=false})};
- $("pb").onclick=function(e){var b=e.target.closest("[data-open-material]");if(b&&b.dataset.openMaterial!==ST.cur){flush().then(function(){loadDoc(b.dataset.openMaterial)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}}
-}
+ }
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'}).catch(function(e){$("pb").textContent="版本读取失败："+e.message})}
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.toggle("panel-open");else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)}).catch(function(){toast("云端保存失败，已保留本地草稿；请先处理同步状态")})};
