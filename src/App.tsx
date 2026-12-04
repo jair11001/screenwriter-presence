@@ -193,6 +193,7 @@ export default function App() {
     if(!editor || !materialId || !activeMaterial) return
     let live=true
     currentMaterialIdRef.current=materialId
+    setSaved('saved');setMaterialConflictMessage('')
     materialSuppressRef.current=true
     setSuppressSave(true)
     const html=initialMaterialContent(activeMaterial)
@@ -242,7 +243,7 @@ export default function App() {
           materialTargetsRef.current.set(materialId,{min:targetMinWords,max:wordTarget})
           if(currentMaterialIdRef.current===materialId){
             setMaterialUpdatedAt(result.material.updated_at)
-            if((materialRevisionsRef.current.get(materialId)??0)===requestedRevision)setSaved('saved')
+            if((materialRevisionsRef.current.get(materialId)??0)===requestedRevision){setSaved('saved');setMaterialConflictMessage('')}
           }
         }catch(e){
           const message=e instanceof Error?e.message:'保存失败'
