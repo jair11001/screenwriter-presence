@@ -547,12 +547,12 @@ app.delete('/api/plot-threads/:id', async c => {
 
 
 const SUBMISSION_CATEGORIES = [
-  { key:'电影', query:'电影剧本征集 OR 短片剧本征集 OR 电影创作项目申报 OR 青年编剧征集 OR 青年导演创作扶持' },
-  { key:'电视剧', query:'电视剧剧本征集 OR 电视剧项目申报 OR 电视剧编剧征集' },
-  { key:'网络剧', query:'网络剧剧本征集 OR 微短剧剧本征集 OR 网络视听剧本征集' },
-  { key:'纪录片', query:'纪录片剧本征集 OR 纪录片创作项目申报 OR 纪录片项目征集 OR 驻地影像创作征集' },
-  { key:'动画', query:'动画剧本征集 OR 动画片创作项目申报 OR 动画作品征集' },
-  { key:'戏剧', query:'话剧剧本征集 OR 戏曲剧本征集 OR 戏剧创作项目征集 OR 舞台剧剧本征集' }
+  { key:'电影', query:'电影剧本征集 OR 短片剧本征集 OR 电影创作项目申报 OR 青年编剧征集 OR 青年导演创作扶持 OR 山海计划林芝' },
+  { key:'电视剧', query:'电视剧剧本征集 OR 电视剧项目申报 OR 电视剧编剧征集 OR 剧美中国 OR 科学家精神剧本征集' },
+  { key:'网络剧', query:'网络剧剧本征集 OR 微短剧剧本征集 OR 网络视听剧本征集 OR 剧美中国 OR 科学家精神剧本征集' },
+  { key:'纪录片', query:'纪录片剧本征集 OR 纪录片创作项目申报 OR 纪录片项目征集 OR 驻地影像创作征集 OR 山海计划林芝' },
+  { key:'动画', query:'动画剧本征集 OR 动画片创作项目申报 OR 动画作品征集 OR 动画项目申报' },
+  { key:'戏剧', query:'话剧剧本征集 OR 戏曲剧本征集 OR 戏剧创作项目征集 OR 舞台剧剧本征集 OR 科学家精神剧本征集' }
 ] as const
 
 // 仅接受中央主管部门及已核验的省级主管部门、文联/文艺家协会官网。
@@ -568,9 +568,9 @@ const OFFICIAL_HOSTS = new Set([
   'gdj.nmg.gov.cn','gdj.xizang.gov.cn','gdj.xinjiang.gov.cn','gdj.yunnan.gov.cn',
   'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn',
   'gdj.gansu.gov.cn','whlyj.beijing.gov.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn',
-  'sta.edu.cn','xiaoxiangfilm.com','hunantoday.cn','cctv.cn','cast.org.cn','nwu.edu.cn','ycwb.com','bjiff.com'
+  'sta.edu.cn','xiaoxiangfilm.com','hunantoday.cn','cctv.cn','cast.org.cn','nwu.edu.cn','ycwb.com','bjiff.com','cnr.cn','bjd.com.cn','tidenews.com.cn'
 ])
-const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn','cctv.cn','cast.org.cn'])
+const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn','cctv.cn','cast.org.cn','cnr.cn'])
 function officialHost(host: string) {
   const h=host.toLowerCase().replace(/^www\./,''); return [...OFFICIAL_HOSTS].some(domain=>h===domain||h.endsWith('.'+domain))
 }
@@ -604,8 +604,13 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   const q=encodeURIComponent('('+category.query+')')
   const headers={'Accept':'application/rss+xml, application/xml, text/xml','User-Agent':'Mozilla/5.0 (compatible; ScreenwriterPresenceBot/1.0; +https://screenwriter-presence.pages.dev)'}
   const discover=async(url:string,engine:string)=>{
-    const response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
-    if(!response.ok)throw new Error('RSS search unavailable: HTTP '+response.status)
+    let response:Response|undefined
+    for(let attempt=0;attempt<2;attempt++){
+      response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
+      if(response.ok)break
+      if(attempt===0)await new Promise(resolve=>setTimeout(resolve,600))
+    }
+    if(!response||!response.ok)throw new Error('RSS search unavailable: HTTP '+(response?.status||0))
     const body=await response.text()
     const parsed=parseRss(body).filter(x=>{const date=new Date(x.publishedAt);return !Number.isNaN(date.getTime())&&date.getTime()>=since})
     const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
@@ -660,89 +665,6 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   let candidates:ReturnType<typeof parseRss>=[]
   try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans','google')}catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.googleError=String(error)}}
   let results=candidates.length?await verify(candidates):[]
-  if(!results.length){
-    const phrases=category.query.split(/\s+OR\s+/).slice(0,2)
-    for(let index=0;index<phrases.length&&!results.length;index++){
-      try{
-        candidates=await discover('https://www.bing.com/search?q='+encodeURIComponent(phrases[index])+'&format=rss','bing_'+index)
-        results=await verify(candidates)
-      }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail['bingError_'+index]=String(error)}}
-    }
-  }
-  if(!results.length){
-    const phrase=category.query.split(/\s+OR\s+/)[0]
-    try{
-      const response=await fetch('https://html.duckduckgo.com/html/?q='+encodeURIComponent(phrase),{
-        headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (compatible; ScreenwriterPresenceBot/1.0)'},
-        signal:AbortSignal.timeout(9000)
-      })
-      const html=await response.text()
-      const discovered:ReturnType<typeof parseRss>=[]
-      for(const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
-        const attrs=match[1]
-        if(!/result__a/.test(attrs))continue
-        const href=attrs.match(/href=["']([^"']+)["']/i)?.[1]
-        if(!href)continue
-        try{
-          const parsedUrl=new URL(href, 'https://html.duckduckgo.com')
-          const embedded=parsedUrl.searchParams.get('uddg')
-          const target=embedded||parsedUrl.toString()
-          const host=new URL(target).hostname.replace(/^www\./,'')
-          if(!officialHost(host))continue
-          const title=cleanXml(match[2])
-          if(!isSolicitationTitle(title))continue
-          discovered.push({title,link:target,publishedAt:new Date().toISOString(),sourceName:host,sourceHost:host})
-        }catch{}
-      }
-      if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.duckduckgo={httpStatus:response.status,candidateCount:discovered.length,sample:discovered.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost}))}}
-      results=await verify(discovered)
-    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.duckduckgoError=String(error)}}
-  }
-  if(!results.length){
-    const phrase=category.query.split(/\s+OR\s+/)[0]
-    try{
-      const response=await fetch('https://r.jina.ai/http://www.google.com/search?q='+encodeURIComponent(phrase),{
-        headers:{'Accept':'text/plain','User-Agent':'Mozilla/5.0'},
-        signal:AbortSignal.timeout(9000)
-      })
-      const textBody=await response.text()
-      const discovered:ReturnType<typeof parseRss>=[]
-      for(const match of textBody.matchAll(/\[([^\]]{3,240})\]\((https?:\/\/[^)\s]+)\)/g)){
-        try{
-          const link=new URL(match[2]),host=link.hostname.replace(/^www\./,'')
-          const title=cleanXml(match[1])
-          if(!officialHost(host)||!isSolicitationTitle(title))continue
-          discovered.push({title,link:link.toString(),publishedAt:new Date().toISOString(),sourceName:host,sourceHost:host})
-        }catch{}
-      }
-      if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.jina={httpStatus:response.status,candidateCount:discovered.length,bodySample:textBody.slice(0,300),sample:discovered.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost}))}}
-      results=await verify(discovered)
-    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.jinaError=String(error)}}
-  }
-  if(!results.length){
-    const phrase=category.query.split(/\s+OR\s+/)[0]
-    try{
-      const response=await fetch('https://www.baidu.com/s?wd='+encodeURIComponent(phrase)+'&rn=50',{
-        headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36'},
-        signal:AbortSignal.timeout(9000)
-      })
-      const html=await response.text()
-      const discovered:ReturnType<typeof parseRss>=[]
-      for(const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
-        const attrs=match[1],href=attrs.match(/href=["']([^"']+)["']/i)?.[1]
-        if(!href)continue
-        const title=cleanXml(match[2])
-        if(!isSolicitationTitle(title))continue
-        try{
-          const link=new URL(href,'https://www.baidu.com')
-          if(!officialHost(link.hostname)&&!['www.baidu.com','baidu.com'].includes(link.hostname))continue
-          discovered.push({title,link:link.toString(),publishedAt:new Date().toISOString(),sourceName:link.hostname,sourceHost:officialHost(link.hostname)?link.hostname:''})
-        }catch{}
-      }
-      if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.baidu={httpStatus:response.status,candidateCount:discovered.length,sample:discovered.slice(0,5).map(x=>({title:x.title,link:x.link}))}}
-      results=await verify(discovered)
-    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.baiduError=String(error)}}
-  }
   if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
   return results
 }
