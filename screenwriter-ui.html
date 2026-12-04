@@ -1139,7 +1139,6 @@ $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae"),label=m
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
-function renderWorkspaceSections(root,groups){root.replaceChildren();groups.forEach(function(group){var box=document.createElement("article"),head=document.createElement("h2");head.textContent=group.title;box.appendChild(head);(group.items||[]).forEach(function(item){var el=document.createElement("p");if(typeof item==="string"){el.textContent=item}else{el.textContent=item.title||"";if(item.url){var a=document.createElement("a");a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=item.linkText||"查看官方原文";el.appendChild(document.createTextNode(" "));el.appendChild(a)}if(item.note)el.className="resource-note"}box.appendChild(el)});root.appendChild(box)})}
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
  var root=$("resource-content");root.replaceChildren();
@@ -1225,16 +1224,6 @@ function openResources(){
  // 5. 仅录入可核验的主办方/主管部门公告链接；不得把备案公示、获奖名单伪装成征集。
  // 6. 剧本征集、成片征集、项目申报/扶持须在标题中如实区分；不得编造公告或用往届旧公告凑数。
  // 7. 每条需填写 title、url、linkText、publishedAt（YYYY-MM-DD）、seriesKey。
-function latestSubmissionItems(items){
- var latestBySeries={};
- (items||[]).forEach(function(item){
-  if(!item||!item.title||!item.url||!item.seriesKey||!item.publishedAt)return;
-  var old=latestBySeries[item.seriesKey];
-  if(!old||String(item.publishedAt)>String(old.publishedAt))latestBySeries[item.seriesKey]=item;
- });
- return Object.keys(latestBySeries).map(function(key){return latestBySeries[key];})
-  .sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt));}).slice(0,5);
-}
 var submissionWeeklyData=null,submissionWeeklyPromise=null;
 var submissionImportant=[
  {category:"国家级剧本征集",title:"第二十一届夏衍杯优秀电影剧本征集活动（2026）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html",deadline:"2026-07-06",statusLabel:"2026届已截止 · 下一届待公告",status:"closed",kind:"国家级电影剧本征集",description:"中宣部电影局、电影剧本规划策划中心与中国夏衍电影学会共同举办；面向完整电影剧本，设置优秀、创意、成长剧本扶持。"},
