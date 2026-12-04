@@ -1,6 +1,7 @@
 name: Deploy screenwriter-ui
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
