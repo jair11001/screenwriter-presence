@@ -26,6 +26,7 @@ async function verifyLivePage(viewport) {
   const errors = []
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => errors.push(error.message))
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
 
   try {
     const response = await page.goto(baseURL, { waitUntil: 'networkidle', timeout: 45000 })
@@ -40,6 +41,9 @@ async function verifyLivePage(viewport) {
         title: document.title,
         authVisible: !!document.querySelector('#s-auth') && !document.querySelector('#s-auth').hidden,
         formVisible: !!document.querySelector('#af') && document.querySelector('#af').getBoundingClientRect().width > 0,
+        submitHandlerBound: typeof document.querySelector('#af')?.onsubmit === 'function',
+        apiAdapterLoaded: !!window.ScreenwriterAPI,
+        typewriterStarted: (document.querySelector('#typ')?.textContent || '').trim().length > 0,
         topCurtainBottom: top?.bottom ?? null,
         bottomCurtainTop: bottom?.top ?? null,
         viewportHeight: window.innerHeight,
@@ -47,7 +51,7 @@ async function verifyLivePage(viewport) {
         viewportWidth: window.innerWidth,
       }
     })
-    if (!visual.authVisible || !visual.formVisible) throw new Error(`[${viewport.name}] login interface is not visibly rendered: ${JSON.stringify(visual)}`)
+    if (!visual.authVisible || !visual.formVisible || !visual.submitHandlerBound || !visual.apiAdapterLoaded || !visual.typewriterStarted) throw new Error(`[${viewport.name}] production JavaScript did not initialize the visible login interface: ${JSON.stringify(visual)}`)
     if (visual.topCurtainBottom === null || visual.topCurtainBottom > 1 || visual.bottomCurtainTop === null || visual.bottomCurtainTop < visual.viewportHeight - 1) {
       throw new Error(`[${viewport.name}] transition curtains still cover the page: ${JSON.stringify(visual)}`)
     }
