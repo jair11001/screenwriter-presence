@@ -25,6 +25,8 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: screenwriter-presence
+      PAGES_ORIGIN: https://screenwriter-presence.pages.dev
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -46,16 +48,15 @@ jobs:
       - name: Build and verify the sole HTML interface
         run: npm run build
 
-      - name: Deploy screenwriter-ui to Cloudflare Pages
-        run: npx wrangler pages deploy dist --project-name screenwriter-presence --branch main --commit-dirty=true
+      - name: Deploy the only supported interface
+        run: npx wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true
 
       - name: Verify production HTML
         run: |
           for attempt in $(seq 1 18); do
-            if curl -fsS https://screenwriter-presence.pages.dev/ -o /tmp/screenwriter-ui.html; then
+            if curl -fsS "$PAGES_ORIGIN/" -o /tmp/screenwriter-ui.html; then
               grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
               grep -q 'contenteditable' /tmp/screenwriter-ui.html
-              grep -q 'screenwriter-ui' /tmp/screenwriter-ui.html || true
               echo "Production Pages is serving the screenwriter-ui build."
               exit 0
             fi
@@ -63,3 +64,54 @@ jobs:
           done
           echo "Production Pages verification failed." >&2
           exit 1
+
+      - name: Remove obsolete Pages deployments and retain the active HTML production
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT"
+          auth=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
+
+          project=$(curl -fsS "${api}" "${auth[@]}")
+          echo "$project" | jq -e '.success == true' >/dev/null
+          keep_id=$(echo "$project" | jq -r '.result.canonical_deployment.id // empty')
+          keep_url=$(echo "$project" | jq -r '.result.canonical_deployment.url // empty')
+          test -n "$keep_id" || { echo "Cannot identify active production deployment; refusing cleanup." >&2; exit 1; }
+          test -n "$keep_url" || { echo "Cannot identify active production URL; refusing cleanup." >&2; exit 1; }
+
+          curl -fsS "$keep_url/" -o /tmp/active-pages-production.html
+          grep -q 'ScreenwriterAPI' /tmp/active-pages-production.html
+          grep -q 'contenteditable' /tmp/active-pages-production.html
+          echo "Preserving active production deployment: $keep_id ($keep_url)"
+
+          deleted=0
+          while true; do
+            response=$(curl -fsS "${api}/deployments?page=1&per_page=25" "${auth[@]}")
+            echo "$response" | jq -e '.success == true and (.result | type == "array")' >/dev/null
+            mapfile -t obsolete_ids < <(echo "$response" | jq -r --arg keep "$keep_id" '.result[] | select(.id != $keep) | .id')
+
+            if [ "${#obsolete_ids[@]}" -eq 0 ]; then
+              break
+            fi
+
+            for deployment_id in "${obsolete_ids[@]}"; do
+              result=$(curl -fsS -X DELETE "${api}/deployments/${deployment_id}?force=true" "${auth[@]}")
+              echo "$result" | jq -e '.success == true' >/dev/null || {
+                echo "Cloudflare refused to delete obsolete deployment $deployment_id." >&2
+                echo "$result" | jq -c '.errors // .' >&2
+                exit 1
+              }
+              deleted=$((deleted + 1))
+              echo "Deleted obsolete Pages deployment: $deployment_id"
+            done
+          done
+
+          remaining=$(curl -fsS "${api}/deployments?page=1&per_page=25" "${auth[@]}")
+          echo "$remaining" | jq -e '.success == true' >/dev/null
+          remaining_ids=$(echo "$remaining" | jq -r '.result[].id')
+          if [ "$remaining_ids" != "$keep_id" ]; then
+            echo "Pages cleanup incomplete. Remaining deployments:" >&2
+            echo "$remaining_ids" >&2
+            exit 1
+          fi
+          echo "Pages cleanup complete. Deleted $deleted obsolete deployments; only active screenwriter-ui production remains."
