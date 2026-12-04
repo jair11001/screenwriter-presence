@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
-
 const root = new URL("../", import.meta.url);
 const [ui, worker, festivals, library] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
@@ -8,21 +7,21 @@ const [ui, worker, festivals, library] = await Promise.all([
   readFile(new URL("public/data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
 ]);
-
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const createStart = ui.indexOf("function newP()");
 const createEnd = ui.indexOf("/* ---------- 编辑器", createStart);
 assert.ok(createStart >= 0 && createEnd > createStart, "new project selector exists");
 const createMarkup = ui.slice(createStart, createEnd);
-const optionBlock = createMarkup.match(/<div class="opt" id="ot">([\\s\\S]*?)<\\/div>/);
-assert.ok(optionBlock, "new project type options exist");
-const actualTypes = [...optionBlock[1].matchAll(/<button(?: class="on")?>([^<]+)<\\/button>/g)].map(m => m[1]);
+const optionStart = createMarkup.indexOf('<div class="opt" id="ot">');
+assert.ok(optionStart >= 0, "new project type options exist");
+const optionEnd = createMarkup.indexOf("</div>", optionStart);
+const optionBlock = createMarkup.slice(optionStart, optionEnd);
+const actualTypes = optionBlock.split("<button").slice(1).map(part => part.slice(part.indexOf(">") + 1, part.indexOf("</button>")));
 assert.deepEqual(actualTypes, expectedTypes, "new project selector has exactly the 14 intended types");
 for (const type of expectedTypes) {
   assert.ok(ui.includes('"'+type+'":{segmentLabel:'), "type-specific body format exists for " + type);
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
-
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
 assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
@@ -31,7 +30,6 @@ assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
-
 assert.equal(library.books.length, 10, "ten core screenwriting books exist");
 assert.equal(library.writers.length, 40, "forty screenwriters exist");
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
