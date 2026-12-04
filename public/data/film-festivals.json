@@ -26,6 +26,10 @@
     {
       "title": "The 79th Festival de Cannes winners’ list (2026)",
       "url": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/"
+    },
+    {
+      "title": "Festival de Cannes：29th La Cinef 2026 award winners",
+      "url": "https://www.festival-cannes.com/en/press/press-releases/the-jury-has-announced-the-winners-of-the-29th-la-cinef-selection/"
     }
   ],
   "festivals": [
@@ -44,7 +48,7 @@
           "year": 2026,
           "edition": "第79届（2026年5月12日至23日）",
           "jury": "主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。",
-          "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛与金摄影机奖的正式获奖结果。",
+          "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）与金摄影机奖的正式获奖结果。",
           "sourceUrl": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
           "films": [
             {
@@ -211,6 +215,50 @@
               "writer": "Marie-Clémentine Dusabejambo",
               "synopsis": "2012年卢旺达，图西族大屠杀后的社区审判仍在继续。幸存者维纳兰达促成受害者与加害者家属之间的对话，帮助人们重建生活；女儿意外怀孕的消息，却迫使她重新审视自己信奉的原则。",
               "sourceUrl": "https://www.festival-cannes.com/en/f/ben-imana/"
+            },
+            {
+              "title": "LASER-GATO (LASER-CAT)",
+              "awards": [
+                "电影基石单元·一等奖"
+              ],
+              "country": "美国、巴西、英国",
+              "director": "Lucas Acher",
+              "writer": "Lucas Acher",
+              "synopsis": "一次激光笔恶作剧酿成意外后，一名社交焦虑的少年在圣保罗度过混乱的一夜，试图救回暗恋对象受伤严重的猫。愧疚与偏执逐渐将他推向崩溃边缘。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/laser-gato/"
+            },
+            {
+              "title": "SILENT VOICES",
+              "awards": [
+                "电影基石单元·二等奖"
+              ],
+              "country": "美国、韩国",
+              "director": "Nadine Misong Jin",
+              "writer": "Nadine Misong Jin",
+              "synopsis": "在纽约，一个韩国移民四口之家各自生活，分别面对日常挫败与生存压力。成员们努力维持生活，却把自己的伤口藏在彼此面前。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/silent-voices/"
+            },
+            {
+              "title": "ALDRIG NOK (NEVER ENOUGH)",
+              "awards": [
+                "电影基石单元·三等奖（并列）"
+              ],
+              "country": "法国",
+              "director": "Julius Lagoutte Larsen",
+              "writer": "Julius Lagoutte Larsen",
+              "synopsis": "阿涅丝与塞尔玛是分享一切的好友。当塞尔玛离开哥本哈根的合租公寓，阿涅丝陷入空虚与漂泊。她越想抓紧这段关系，两人之间的联系越是松动。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/aldrig-nok/"
+            },
+            {
+              "title": "GROWING STONES, FLYING PAPERS",
+              "awards": [
+                "电影基石单元·三等奖（并列）"
+              ],
+              "country": "德国",
+              "director": "Roozbeh Gezerseh、Soraya Shamsi",
+              "writer": "Roozbeh Gezerseh、Soraya Shamsi",
+              "synopsis": "独裁统治逐渐抬头，一名隐居公寓的作家秘密记录真相。邻居则在夜晚走上街头反抗。当她遭到威胁，他成为唯一的目击者，必须在沉默与行动之间作出选择。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/growing-stones-flying-papers/"
             }
           ]
         }
