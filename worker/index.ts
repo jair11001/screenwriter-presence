@@ -547,10 +547,10 @@ app.delete('/api/plot-threads/:id', async c => {
 
 
 const SUBMISSION_CATEGORIES = [
-  { key:'电影', query:'电影剧本征集 OR 电影创作项目申报 OR 青年编剧征集' },
+  { key:'电影', query:'电影剧本征集 OR 短片剧本征集 OR 电影创作项目申报 OR 青年编剧征集 OR 青年导演创作扶持' },
   { key:'电视剧', query:'电视剧剧本征集 OR 电视剧项目申报 OR 电视剧编剧征集' },
   { key:'网络剧', query:'网络剧剧本征集 OR 微短剧剧本征集 OR 网络视听剧本征集' },
-  { key:'纪录片', query:'纪录片剧本征集 OR 纪录片创作项目申报 OR 纪录片项目征集' },
+  { key:'纪录片', query:'纪录片剧本征集 OR 纪录片创作项目申报 OR 纪录片项目征集 OR 驻地影像创作征集' },
   { key:'动画', query:'动画剧本征集 OR 动画片创作项目申报 OR 动画作品征集' },
   { key:'戏剧', query:'话剧剧本征集 OR 戏曲剧本征集 OR 戏剧创作项目征集 OR 舞台剧剧本征集' }
 ] as const
@@ -568,7 +568,7 @@ const OFFICIAL_HOSTS = new Set([
   'gdj.nmg.gov.cn','gdj.xizang.gov.cn','gdj.xinjiang.gov.cn','gdj.yunnan.gov.cn',
   'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn',
   'gdj.gansu.gov.cn','whlyj.beijing.gov.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn',
-  'sta.edu.cn','xiaoxiangfilm.com','hunantoday.cn','cctv.cn','cast.org.cn','nwu.edu.cn'
+  'sta.edu.cn','xiaoxiangfilm.com','hunantoday.cn','cctv.cn','cast.org.cn','nwu.edu.cn','ycwb.com','bjiff.com'
 ])
 const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn','cctv.cn','cast.org.cn'])
 function officialHost(host: string) {
@@ -659,7 +659,7 @@ app.get('/api/submissions/latest', async c => {
   }))
   const response=c.json({groups,checkedAt:new Date().toISOString(),
     sourcePolicy:'仅收录中央主管部门及已核验省级主管部门、文联/文艺家协会官网；不收录商业赛事和个人公众号。',
-    cacheTtlSeconds:900},200,{'Cache-Control':'public, max-age=0, s-maxage=3600'})
+    cacheTtlSeconds:900},200,{'Cache-Control':'public, max-age=0, s-maxage=900'})
   if(cache)await cache.put(cacheKey,response.clone())
   return response
 })
