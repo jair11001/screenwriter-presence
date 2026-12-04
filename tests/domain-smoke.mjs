@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import ts from 'typescript'
+import { isMaterialConflictError, materialTargetsChanged } from '../src/domain/materialSave'
 
 const source = await readFile(new URL('../src/domain/screenplay.ts', import.meta.url), 'utf8')
 const compiled = ts.transpileModule(source, {
@@ -17,3 +18,11 @@ assert.equal(nextSceneNumber([{ scene_number: '01' }, { scene_number: '02' }, { 
 assert.equal(nextSceneNumber([{ scene_number: '01' }, { scene_number: '03' }], null), '04', 'numbering remains stable without an episode')
 
 console.log('Domain checks passed: scene numbering remains sequential and unique after deletions and across episodes.')
+
+assert.equal(materialTargetsChanged(undefined, 0, 10000), true, 'missing target baseline requires a save')
+assert.equal(materialTargetsChanged({ min: 0, max: 10000 }, 0, 10000), false, 'unchanged word targets do not require a save')
+assert.equal(materialTargetsChanged({ min: 0, max: 10000 }, 500, 10000), true, 'changed minimum target requires a save')
+assert.equal(materialTargetsChanged({ min: 0, max: 10000 }, 0, 12000), true, 'changed maximum target requires a save')
+assert.equal(isMaterialConflictError(new Error('版本冲突')), true, 'conflict errors are recognized')
+assert.equal(isMaterialConflictError(new Error('HTTP 409')), true, 'HTTP 409 is recognized')
+assert.equal(isMaterialConflictError(new Error('网络连接失败')), false, 'network errors are not conflicts')
