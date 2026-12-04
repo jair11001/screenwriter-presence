@@ -30,7 +30,11 @@ assert.ok(!html.includes('id="s-project-materials"'), 'detached project material
 assert.ok(html.includes('<body class="app-boot">') && html.includes('id="app-boot"'), 'session validation must complete behind a neutral boot screen')
 assert.ok(html.includes('<section id="s-auth" hidden>') && html.includes('#s-auth[hidden]{display:none!important}'), 'login must not flash before session validation')
 assert.ok(html.includes('WORKSPACE_ROUTE_KEY="sw_route_state_v1"') && html.includes('sessionStorage.getItem(WORKSPACE_ROUTE_KEY)'), 'the current workspace route must survive a page refresh')
-assert.ok(html.includes('async function restoreWorkspaceRoute()') && html.includes('restoreWorkspaceRoute()})'), 'a validated session must reopen the last page after login or refresh')
+assert.ok(html.includes('async function restoreWorkspaceRoute()') && html.includes('restoreWorkspaceRoute()})'), 'a validated session must reopen the last page after login or refresh');
+assert.ok(html.includes('function showAuthenticatedWorkspace()') && html.includes('showAuthenticatedWorkspace();'), 'successful login must leave the auth screen before restoring a prior route');
+assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成功'), 'a failed route restore must fall back to the project archive instead of trapping the user on login');
+assert.ok(html.includes('__sw_storage_probe__') && html.includes('window.localStorage'), 'mobile browsers with blocked persistent storage must retain an in-memory session fallback');
+assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'stalled mobile API requests must time out with a visible retryable error')
 assert.ok(!html.includes('A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}})'), 'legacy startup must not force every refresh to the home page')
 assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.materialId||null'), 'editor project and selected material must be restored together')
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
