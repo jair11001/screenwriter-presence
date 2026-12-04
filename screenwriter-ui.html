@@ -457,7 +457,7 @@ $("s-home").onclick=function(e){
  var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p)openP(p)}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
-$("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("删除当前材料“"+(d?d.name:"")+"”？此操作无法撤销。")){var id=ST.cur;A().docs.delete(id).then(function(){localStorage.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料已删除");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
+$("dm").onclick=function(){if(!ST.proj||!ST.cur)return;if(ST.docs.length<=1){toast("项目至少保留一份创作材料；如需彻底移除，请返回工作台删除项目");return}var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("删除当前材料“"+(d?d.name:"")+"”？此操作无法撤销。")){var id=ST.cur;A().docs.delete(id).then(function(){localStorage.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料已删除");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
 $("lo").onclick=function(){A().auth.logout().then(function(){ST.user=null;go("s-auth")})};
 function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="120"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>其他视听项目</button><button>分镜头创作</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
@@ -564,7 +564,7 @@ function openP(p){
   ST.docs=ds;var h="",g="";
   ds.forEach(function(d){if(d.group!==g){g=d.group;h+='<div class="gp">'+esc(g)+'</div>'}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.hint)+'</small></button>'});
   $("mats").innerHTML='<i class="hl" id="hl"></i>'+h;
-  go("s-edit",function(){if(ds.length)loadDoc(ds[0].id,true);else toast("该项目暂无创作材料")});tabP("scn")
+  go("s-edit",function(){if(ds.length)loadDoc(ds[0].id,true);else{ST.cur=null;ST.kind="";pa.contentEditable="false";pa.className="paper board";pa.innerHTML="<h2>暂无创作材料</h2><p>该项目没有可编辑材料，请返回工作台删除项目或联系管理员恢复模板。</p>"}});tabP("scn")
  }).catch(function(e){toast("材料目录加载失败："+e.message)})
 }
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
