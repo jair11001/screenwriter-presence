@@ -48,7 +48,7 @@ assert.deepEqual(missingMaterialTypes, [], 'every default material category must
 const baseKinds = legacyApp.match(/var KIND=\{([\s\S]*?)\nfunction meter/)
 assert.ok(baseKinds, 'production material template registry must exist')
 const availableKinds = new Set([
-  ...[...baseKinds[1].matchAll(/(?:^|[,{])([A-Za-z]+):function/g)].map(match => match[1]),
+  ...[...baseKinds[1].matchAll(/\b([A-Za-z]+):function/g)].map(match => match[1]),
   ...[...legacyApp.matchAll(/KIND\.([A-Za-z]+)\s*=/g)].map(match => match[1]),
 ])
 const formBlock = legacyApp.match(/var FORM_TEMPLATES=\{([\s\S]*?)\n\};/)
