@@ -267,9 +267,9 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 </section>
 
 <section id="s-home" hidden>
- <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button data-t="资料库将在后续开放">资料</button><button data-t="协作将在后续开放">协作</button><div class="sp"></div><button id="lo">退出</button></nav>
+ <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button id="resources">资料</button><div class="sp"></div><button id="lo">退出</button></nav>
  <div class="hm">
-  <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn pri" id="hn">新建项目</button></div>
+  <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn" id="rl">资料库</button><button class="btn pri" id="hn">新建项目</button></div>
   <div id="lastw"></div><div class="sec">项目档案</div><div class="grid" id="pg"></div><div class="cred" style="margin-top:56px;text-align:left">编剧在场 · 晋师在场出品</div>
  </div>
 </section>
@@ -414,6 +414,10 @@ $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae");er.text
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
+function openResources(){
+ modal('<h3>编剧资料库</h3><p class="mute">以官方征集启事、法规原文和可追溯来源为主。投稿格式以当届征集公告为准，平台模板不替代组委会要求。</p><div class="resource-list"><section><b>征集与投稿规范</b><a href="https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html" target="_blank" rel="noopener">第二十一届夏衍杯优秀电影剧本征集活动启事（国家电影局）</a><a href="https://www.chinafilm.gov.cn/xxgk/gztz/202407/t20240716_855440.html" target="_blank" rel="noopener">第十九届夏衍杯征集启事（历史参考）</a></section><section><b>备案与法规</b><a href="https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/P020220929667244193450.pdf" target="_blank" rel="noopener">《电影剧本（梗概）备案、电影片管理规定》</a></section><section><b>创作资料工作表</b><p>采风记录：时间、地点、对象、现场细节、录音/照片授权与待核实信息。</p><p>参考影片：片名、导演、年份、具体段落、视听方法与可借鉴之处，避免只记片名。</p><p>事实核查：事实陈述、来源链接、核实日期、可信等级与责任人。</p><p>版权记录：素材来源、权利人、许可范围、期限、署名方式与授权凭证。</p></section><section><b>格式说明</b><p>夏衍杯 2026 年征集启事明确要求中文完整电影剧本、Word 文档、剧名页及 300—500 字梗概，剧本篇幅 2.5 万至 5 万字，并要求匿名提交。该届公告未统一规定正文字号、字体和行距；本平台提供的是可编辑的行业通用排版模板，不宣称是组委会唯一指定版式。</p></section></div>');
+}
+$("resources").onclick=openResources;$("rl").onclick=openResources;
 function openAdmin(){
  modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。项目数量按账户单独设置。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
  A().admin.users().then(function(users){
