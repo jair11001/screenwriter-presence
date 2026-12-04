@@ -2242,12 +2242,120 @@
       "intro": "印度国家级国际电影节，集中展示印度电影与世界电影。",
       "officialUrl": "https://iffigoa.org/",
       "archiveUrl": "https://iffigoa.org/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第57届（2026年11月20日至28日）",
+          "jury": "国际评审团主席：Aanand L. Rai；OTT评审团主席：Jamnadas Majethia；ICFT-UNESCO Gandhi Medal评审团主席：Manouj Kadaamh。官方闭幕公告未列出各评审团完整成员名单。",
+          "theme": "Stories Without Borders（无国界的故事）。本届设主竞赛、印度全景、世界电影、最佳网络剧（OTT）等板块。",
+          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1",
+          "films": [
+            {
+              "title": "Aquí",
+              "awards": [
+                "主竞赛·金孔雀奖最佳影片"
+              ],
+              "country": "葡萄牙、法国",
+              "director": "Tiago Guedes",
+              "writer": "官方公告未单列",
+              "synopsis": "在一个人们重新开始生活、没有过去记忆的世界里，Simón照顾遇见的男孩David，并为他寻找一位母亲。Simón找到Inés后，三人逐渐组成非传统家庭，并在孩子的好奇心与社会规范之间重新理解亲职关系。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "Visitation",
+              "awards": [
+                "主竞赛·银孔雀奖最佳导演（Volker Schlöndorff）"
+              ],
+              "country": "官方公告未单列",
+              "director": "Volker Schlöndorff",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "Kantara: A Legend - Chapter 1",
+              "awards": [
+                "主竞赛·银孔雀奖最佳男演员（Rishab Shetty）",
+                "主竞赛·特别提及"
+              ],
+              "country": "印度",
+              "director": "官方公告未单列",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "The Meltdown",
+              "awards": [
+                "主竞赛·银孔雀奖最佳女演员（Maya O’Rourke）"
+              ],
+              "country": "官方公告未单列",
+              "director": "官方公告未单列",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "The River Train",
+              "awards": [
+                "主竞赛·银孔雀奖评审团特别奖"
+              ],
+              "country": "阿根廷",
+              "director": "Lorenzo Ferro、Lucas A. Vignale",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供完整剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "The Golden Age",
+              "awards": [
+                "主竞赛·银孔雀奖最佳导演首作"
+              ],
+              "country": "官方公告未单列",
+              "director": "Bérenger Thouin",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "Hanuman Ansh",
+              "awards": [
+                "印度全景单元·印度故事片最佳导演首作奖（Vishal Chaturvedi）"
+              ],
+              "country": "印度",
+              "director": "Vishal Chaturvedi",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            },
+            {
+              "title": "Rahma",
+              "awards": [
+                "ICFT-UNESCO Gandhi Medal 2026"
+              ],
+              "country": "土耳其",
+              "director": "Faysal Soysal",
+              "writer": "官方公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            }
+          ],
+          "otherAwards": [
+            {
+              "title": "Made in India: A Titan Story",
+              "award": "最佳网络剧（OTT）奖",
+              "director": "Robbie Grewal",
+              "creator": "Prabhleen Sandhu",
+              "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+            }
+          ]
+        }
+      ],
       "latestEdition": {
         "year": 2026,
         "edition": "第57届（2026）",
-        "note": "官方资料确认2026年11月20日至28日于果阿举行，主题为“Stories Without Borders”；已核验届次与竞赛奖项设置，主竞赛获奖名单仍待官方获奖公告逐项录入。",
-        "sourceUrl": "https://www.iffigoa.org/media/news-and-update"
+        "note": "2026年11月20日至28日举行，主题为“Stories Without Borders”。已录入主竞赛、印度全景与ICFT-UNESCO Gandhi Medal获奖作品；网络剧（OTT）奖另列于其他视听奖项。部分影片的编剧、制片国家与剧情简介未在官方获奖公告中列出，已明确标注。",
+        "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
       }
     },
     {
@@ -4989,7 +5097,115 @@
       "intro": "中国重要电影节展之一，关注华语电影创作与产业发展。",
       "officialUrl": "https://www.changchun.gov.cn/",
       "archiveUrl": "https://www.changchun.gov.cn/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第二十一届（2026年8月28日闭幕）",
+          "jury": "评委会主席：冯小刚。吉林省人民政府与国家电影局相关公告确认评委会共七位评委，公开公告未列出完整成员名单。",
+          "theme": "新时代·新摇篮·新力量。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html",
+          "films": [
+            {
+              "title": "得闲谨制",
+              "awards": [
+                "金鹿奖·最佳影片",
+                "金鹿奖·最佳音乐（郭思达）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "给阿嬷的情书",
+              "awards": [
+                "金鹿奖·评委会大奖",
+                "金鹿奖·最佳女演员（李思潼）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "浪浪山小妖怪",
+              "awards": [
+                "金鹿奖·最佳编剧（於水、刘佳）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "於水、刘佳",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "群星闪耀时",
+              "awards": [
+                "金鹿奖·最佳编剧（胡晓曦、章笛沙）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "胡晓曦、章笛沙",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "镖人：风起大漠",
+              "awards": [
+                "金鹿奖·最佳导演（袁和平）"
+              ],
+              "country": "中国",
+              "director": "袁和平",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "飞行家",
+              "awards": [
+                "金鹿奖·最佳男演员（蒋奇明）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "震耳欲聋",
+              "awards": [
+                "金鹿奖·最佳男演员（檀健次）",
+                "金鹿奖·最佳处女作（贾潇雨）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            },
+            {
+              "title": "东极岛",
+              "awards": [
+                "金鹿奖·最佳摄影（高伟喆）",
+                "金鹿奖·最佳剪辑（杨红雨、李伟文）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第二十一届（2026）",
+        "note": "2026年8月28日闭幕，金鹿奖十项结果已录入。评委会主席为冯小刚；官方公告未列出完整七人评委名单。影片导演、编剧及剧情简介未在获奖公告中公布的字段均明确标注，不作推测。",
+        "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+      }
     },
     {
       "id": "sgiff",
@@ -5365,7 +5581,45 @@
       "intro": "波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。",
       "officialUrl": "https://www.nowehoryzonty.pl/",
       "archiveUrl": "https://www.nowehoryzonty.pl/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "2026年度（官方资料页未列届次编号）",
+          "jury": "官方资料页未列明评审团成员。",
+          "theme": "官方资料页未公布统一年度主题。",
+          "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en",
+          "films": [
+            {
+              "title": "Dry Leaf",
+              "awards": [
+                "新视野国际竞赛·Grand Prix（最高奖）"
+              ],
+              "country": "官方资料页未单列",
+              "director": "Aleksandre Koberidze",
+              "writer": "官方资料页未单列",
+              "synopsis": "官方资料页未提供剧情简介。",
+              "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+            },
+            {
+              "title": "La Gradiva",
+              "awards": [
+                "新视野国际竞赛·观众奖"
+              ],
+              "country": "官方资料页未单列",
+              "director": "Marine Atlan",
+              "writer": "官方资料页未单列",
+              "synopsis": "官方资料页未提供剧情简介。",
+              "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "2026年度",
+        "note": "官方节展介绍页确认，Dry Leaf（Aleksandre Koberidze）获国际竞赛Grand Prix，La Gradiva（Marine Atlan）获观众奖；该页面未列届次编号、评审团名单及完整影片资料。",
+        "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+      }
     },
     {
       "id": "sydney",

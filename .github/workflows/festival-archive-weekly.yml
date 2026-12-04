@@ -5,12 +5,6 @@ on:
     # 01:00 UTC = 09:00 China Standard Time, every Monday
     - cron: "0 1 * * 1"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - public/data/film-festivals.json
-      - scripts/festival-archive-weekly.mjs
-      - .github/workflows/festival-archive-weekly.yml
 
 permissions:
   contents: write
