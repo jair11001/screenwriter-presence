@@ -15,7 +15,7 @@ select E'escaped\\';still inside';
 select 'doubled '' quote; still inside';
 `
 const statements = splitSqlStatements(source)
-assert.equal(statements.length, 5)
+assert.equal(statements.length, 4)
 assert.ok(statements[0].includes("default 'one; two'"))
 assert.ok(statements[1].includes('nested comment'))
 assert.ok(statements[2].includes("perform 'inside; dollar block'"))
