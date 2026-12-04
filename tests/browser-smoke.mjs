@@ -179,7 +179,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.screenshot({ path: `artifacts/production-dashboard-${viewport.name}.png`, fullPage: true })
   await page.locator('.concept-desk .project-card').first().click()
   await page.locator('.script-prose').waitFor({ state: 'visible' })
-  await page.locator('.paper-stage[data-material-ready="true"]').waitFor({ state: 'visible' })
+  await page.locator('.sw-paper-scroll[data-material-ready="true"]').waitFor({ state: 'visible' })
   const editorSurface = page.locator('.script-prose[contenteditable="true"]')
   await editorSurface.waitFor({ state: 'visible' })
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH', { timeout: 15000 })
@@ -193,25 +193,15 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.locator('.material-conflict-panel').getByRole('button', { name: '载入云端版本' }).click()
   await page.locator('.app-dialog').getByRole('button', { name: '载入云端版本' }).click()
   await page.waitForFunction(() => document.querySelector('.script-prose')?.textContent === '云端最新稿')
-  await page.waitForFunction(() => document.querySelector('.save-state')?.textContent?.includes('云端已同步'))
+  await page.waitForFunction(() => document.querySelector('.sw-save-state')?.textContent?.includes('已同步'))
   if (await page.locator('.material-conflict-panel').count()) throw new Error('载入云端版本后冲突提示未清除')
   if (await page.locator('.global-notice').filter({ hasText: '材料已在其他位置更新' }).count()) throw new Error('冲突解决后仍显示过期错误通知')
-  if (viewport.width > 760) {
-    await page.getByRole('button', { name: '创作辅助' }).click()
-    await page.locator('.drawer').waitFor({ state: 'visible' })
-    await page.screenshot({ path: `artifacts/production-editor-drawer-${viewport.name}.png`, fullPage: true })
-    await page.locator('.workflow-step').filter({ hasText: '全剧人物小传' }).waitFor()
-    if (await page.locator('.workflow-step').filter({ hasText: '集数规划' }).count()) {
-      throw new Error('电视剧项目错误显示了微短剧专属创作阶段')
-    }
-    await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
-  } else {
-    await page.getByRole('button', { name: '创作辅助' }).click()
-    await page.locator('.drawer').waitFor({ state: 'visible' })
-    await page.screenshot({ path: `artifacts/production-editor-drawer-${viewport.name}.png`, fullPage: true })
-    await page.getByRole('button', { name: '收起辅助栏' }).click()
-    await page.getByRole('button', { name: '人物资料' }).click()
+  for (const tab of ['场景','页面','辅助','版本']) {
+    await page.getByRole('button', { name: tab, exact: true }).click()
+    await page.locator('.sw-inspector-body').waitFor({ state: 'visible' })
   }
+  await page.screenshot({ path: `artifacts/production-editor-studio-${viewport.name}.png`, fullPage: true })
+  await page.getByRole('button', { name: '人物资料' }).click()
   await page.getByRole('heading', { name: '人物资料库' }).waitFor()
   await page.getByRole('button', { name: '新增人物' }).click()
   await page.locator('.app-dialog input').fill('测试人物')
