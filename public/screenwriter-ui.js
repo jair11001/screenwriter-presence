@@ -544,7 +544,8 @@ var KIND={
 function emptyStoryboardShot(number){return {number:String(number).padStart(3,"0"),duration:"",shotSize:"",angle:"",movement:"",content:"",lighting:"",sound:"",notes:""}}
 function storyboardInput(field,value,list,placeholder){
  var tag=field==="content"||field==="notes"?"textarea":"input",listAttr=list?' list="'+list+'"':"",ph=placeholder||"";
- return "<"+tag+' data-shot="'+field+'"'+listAttr+' placeholder="'+esc(ph)+'"'+(tag==="input"?' value="'+esc(value||"")+'"':'')+'>'+(tag==="textarea"?esc(value||""):"")+"</"+tag+">";
+ if(tag==="input")return '<input data-shot="'+field+'"'+listAttr+' placeholder="'+esc(ph)+'" value="'+esc(value||"")+'">';
+ return '<textarea data-shot="'+field+'" placeholder="'+esc(ph)+'">'+esc(value||"")+'</textarea>';
 }
 function renderStoryboardRows(rows){
  var body=$("shot-rows");if(!body)return;
