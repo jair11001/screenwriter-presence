@@ -2,7 +2,7 @@
 /* ---------- Production API adapter ---------- */
 (function(){
   if(window.ScreenwriterAPI)return;
-  var BASE="https://screenwriter-presence-api.shanshifilm.workers.dev";
+  var BASE=(document.querySelector('meta[name="screenwriter-api-base"]')||{}).content||"";if(!BASE||BASE.indexOf("__SCREENWRITER_API_BASE__")>=0)BASE="https://screenwriter-presence-api.shanshifilm.workers.dev";BASE=BASE.replace(/\/$/,"");
   var TOKEN="screenwriter-presence-token";
   var updatedAt={},currentDoc={},kindById={};
   function request(path,options){
