@@ -294,11 +294,24 @@ var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEMPLATE:1,IFRAME:1,OBJECT:1,EMBED:1,TEXTA
 function rd(el){if(!el.firstElementChild)return clean(el.textContent).replace(/\n+$/,"");var o="";(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType==3)o+=c.data;else if(c.nodeType==1){if(c.tagName=="BR")o+="\n";else if(SKIP[c.tagName]);else{if(/^(DIV|P)$/.test(c.tagName)&&o&&o.slice(-1)!="\n")o+="\n";w(c)}}}})(el);return clean(o).replace(/\n+$/,"")}
 function ced(root){return[].slice.call(root.querySelectorAll('[contenteditable="true"]'))}
 function readModel(k,root){
+ if(k==="storyboard"){
+  var shots=[].slice.call(root.querySelectorAll("[data-shot-row]")).map(function(row){var shot={};row.querySelectorAll("[data-shot]").forEach(function(field){shot[field.dataset.shot]=field.value});return shot});
+  return {v:3,kind:"storyboard",shots:shots};
+ }
  if(k=="script"){var b=[];[].forEach.call(root.children,function(p){if(p.tagName!="P"&&p.tagName!="DIV")return;var t=p.getAttribute("data-t")||"";b.push([TYPES[t]?t:"",rd(p).replace(/\n/g," ")])});return{v:2,k:k,b:b}}
  var f=ced(root).filter(function(e){return!e.closest(".it")}).map(rd);
  var l=[].map.call(root.querySelectorAll(".lst"),function(ls){return[].filter.call(ls.children,function(c){return c.classList.contains("it")&&!c.hasAttribute("data-del")}).map(function(it){return ced(it).map(rd)})});
  return{v:2,k:k,f:f,l:l}}
 function sane(k,c){if(!c||typeof c!="object")return null;
+ if(k==="storyboard"){
+  var rows=Array.isArray(c.shots)?c.shots.slice(0,500):[];
+  return {v:3,kind:"storyboard",shots:rows.map(function(row,index){row=row&&typeof row==="object"?row:{};return {
+   number:S(row.number||String(index+1).padStart(3,"0")).slice(0,32),
+   duration:S(row.duration).slice(0,24),shotSize:S(row.shotSize).slice(0,60),angle:S(row.angle).slice(0,60),
+   movement:S(row.movement).slice(0,80),content:S(row.content).slice(0,4000),lighting:S(row.lighting).slice(0,1000),
+   sound:S(row.sound).slice(0,1000),notes:S(row.notes).slice(0,1000)
+  }})};
+ }
  if(k=="script"){var b=Array.isArray(c.b)?c.b.slice(0,20000):[];return{v:2,k:k,b:b.map(function(x){x=Array.isArray(x)?x:["",""];var t=S(x[0]);return[TYPES[t]?t:"",S(x[1])]})}}
  var f=Array.isArray(c.f)?c.f.slice(0,100).map(S):[],l=Array.isArray(c.l)?c.l.slice(0,20).map(function(a){return(Array.isArray(a)?a:[]).slice(0,500).map(function(v){return(Array.isArray(v)?v:[]).slice(0,10).map(S)})}):null;
  return{v:2,k:k,f:f,l:l}}
@@ -306,6 +319,11 @@ function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
 function buildDoc(k,m,d){pa.textContent="";
+ if(k==="storyboard"){
+  var box=document.createElement("div");box.innerHTML=KIND.storyboard();while(box.firstChild)pa.appendChild(box.firstChild);
+  renderStoryboardRows(m&&Array.isArray(m.shots)&&m.shots.length?m.shots:[emptyStoryboardShot(1)]);
+  return;
+ }
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[["s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
  var box=document.createElement("div");box.innerHTML=KIND[k]();while(box.firstChild)pa.appendChild(box.firstChild);
@@ -367,7 +385,7 @@ pa.addEventListener("beforeinput",function(e){var t=e.inputType||"";
  if(ST.kind!="script"){var s=getSelection();if(s.rangeCount&&!s.isCollapsed&&/^(insert|delete)/.test(t)){var r=s.getRangeAt(0);if(unitOf(r.startContainer)!==unitOf(r.endContainer)){e.preventDefault();return}}}
  else if((t=="insertParagraph"||t=="insertLineBreak")&&!composing&&!e.isComposing){e.preventDefault();var p=curP();if(p)doEnter(p,t=="insertLineBreak")}});
 pa.addEventListener("drop",function(e){e.preventDefault()});
-pa.addEventListener("paste",function(e){e.preventDefault();var t=clean((e.clipboardData||window.clipboardData).getData("text/plain")).replace(/\r\n?/g,"\n");if(!t)return;
+pa.addEventListener("paste",function(e){if(e.target&&e.target.matches("input,textarea,select"))return;e.preventDefault();var t=clean((e.clipboardData||window.clipboardData).getData("text/plain")).replace(/\r\n?/g,"\n");if(!t)return;
  if(ST.kind=="script")pasteScript(t);else insText(t);afterInput(false)});
 function curP(){var s=getSelection();if(!s.anchorNode||!pa.contains(s.anchorNode))return null;var n=s.anchorNode.nodeType==3?s.anchorNode.parentNode:s.anchorNode;return n.closest("p")}
 function setT(p,k){if(!p||p.dataset.t=="pb")return;if(k)p.dataset.t=k;else delete p.dataset.t;p.dataset.ph=PH[k||""];mark(p);record(false);dirty()}
@@ -417,7 +435,7 @@ function flush(){
  }).catch(function(x){if(x.conflict)setS("conflict","存在冲突，云端版本未覆盖本地草稿");else setS("error","同步失败，本地草稿仍保留")})
 }
 $("st").onclick=function(){var s=this.dataset.s;if(s=="error"){setS("local","本地已保存");flush()}if(s=="conflict")toast("请在此处接入冲突处理界面（两个版本并排对比）")};
-pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.ctrlKey,k=e.key;
+pa.addEventListener("keydown",function(e){if(e.target&&e.target.matches("input,textarea,select"))return;if(ime(e))return;var mod=e.metaKey||e.ctrlKey,k=e.key;
  if(mod&&!e.altKey&&(k=="z"||k=="Z")){e.preventDefault();hist(e.shiftKey?1:-1);return}
  if(mod&&(k=="y"||k=="Y")){e.preventDefault();hist(1);return}
  if(mod&&(k=="s"||k=="S")){e.preventDefault();flush();return}
@@ -517,11 +535,55 @@ var KIND={
  docNarration:function(){return'<div class="gl2">解说词 · 标明对应影像段落与事实来源</div>'+F("对应段落 / 时间码","")+E("解说词正文")+F("必要背景与事实来源","")+F("观点表达与证据依据","")},
  docShooting:function(){return'<div class="gl2">拍摄脚本 · 现场执行记录</div>'+LS("docshot",1,"＋ 添加拍摄镜头","")},
  docEdit:function(){return'<div class="gl2">剪辑结构 · 从已拍摄素材组织叙事</div>'+LS("segment",1,"＋ 添加剪辑段落","")},
- storyboard:function(){return'<div class="gl2">分镜头创作 · 镜头为最小执行单位</div>'+LS("docshot",1,"＋ 添加镜头","")},
+ storyboard:function(){return '<div class="shot-toolbar"><div><span class="gl2">分镜头脚本 · 镜头为最小执行单位</span><small>景别、角度、运动、光线与声音支持下拉建议，也可直接输入自定义内容</small></div><div class="shot-actions"><button class="btn" type="button" id="add-shot">＋ 添加镜头</button><button class="btn pri" type="button" id="export-shots">导出表格 CSV</button></div></div><datalist id="shot-size-options"><option value="大远景"><option value="远景"><option value="全景"><option value="中景"><option value="近景"><option value="特写"><option value="大特写"></datalist><datalist id="shot-angle-options"><option value="平视"><option value="俯拍"><option value="仰拍"><option value="过肩"><option value="主观视角"><option value="侧面"><option value="正面"></datalist><datalist id="shot-move-options"><option value="固定"><option value="推镜"><option value="拉镜"><option value="摇镜"><option value="横移"><option value="跟拍"><option value="升降"><option value="手持"><option value="轨道"><option value="航拍"></datalist><datalist id="shot-light-options"><option value="自然光"><option value="硬光"><option value="柔光"><option value="逆光"><option value="侧光"><option value="顶光"><option value="低照度"><option value="高反差"></datalist><datalist id="shot-sound-options"><option value="同期声"><option value="环境声"><option value="对白"><option value="旁白"><option value="音乐"><option value="静默"></datalist><div class="shot-scroll"><table class="shot-table"><thead><tr><th>镜号</th><th>时长（秒）</th><th>景别</th><th>角度</th><th>运动方式</th><th>画面内容 / 调度</th><th>光线 / 影调</th><th>声音设计</th><th>备注</th><th>操作</th></tr></thead><tbody id="shot-rows"></tbody></table></div>'},
  script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
  revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},
  notes:function(){return LS("note",2,"＋ 添加笔记","mas")}
 };
+
+function emptyStoryboardShot(number){return {number:String(number).padStart(3,"0"),duration:"",shotSize:"",angle:"",movement:"",content:"",lighting:"",sound:"",notes:""}}
+function storyboardInput(field,value,list,placeholder){
+ var tag=field==="content"||field==="notes"?"textarea":"input",listAttr=list?' list="'+list+'"':"",ph=placeholder||"";
+ return "<"+tag+' data-shot="'+field+'"'+listAttr+' placeholder="'+esc(ph)+'"'+(tag==="input"?' value="'+esc(value||"")+'"':'')+'>'+(tag==="textarea"?esc(value||""):"")+"</"+tag+">";
+}
+function renderStoryboardRows(rows){
+ var body=$("shot-rows");if(!body)return;
+ body.innerHTML=(rows||[]).map(function(row,index){
+  row=row||emptyStoryboardShot(index+1);
+  return '<tr data-shot-row>'+
+   '<td>'+storyboardInput("number",row.number,null,"001")+'</td>'+
+   '<td>'+storyboardInput("duration",row.duration,null,"秒")+'</td>'+
+   '<td>'+storyboardInput("shotSize",row.shotSize,"shot-size-options","景别")+'</td>'+
+   '<td>'+storyboardInput("angle",row.angle,"shot-angle-options","角度")+'</td>'+
+   '<td>'+storyboardInput("movement",row.movement,"shot-move-options","运动方式")+'</td>'+
+   '<td>'+storyboardInput("content",row.content,null,"画面内容、人物调度与动作")+'</td>'+
+   '<td>'+storyboardInput("lighting",row.lighting,"shot-light-options","光线与影调")+'</td>'+
+   '<td>'+storyboardInput("sound",row.sound,"shot-sound-options","对白、环境声、音乐")+'</td>'+
+   '<td>'+storyboardInput("notes",row.notes,null,"执行备注")+'</td>'+
+   '<td><button type="button" class="shot-remove" data-shot-remove aria-label="删除镜头">×</button></td></tr>'
+ }).join("");
+}
+function addStoryboardShot(){
+ var rows=readModel("storyboard",pa).shots||[];
+ rows.push(emptyStoryboardShot(rows.length+1));renderStoryboardRows(rows);record(false);dirty();
+ var last=$("shot-rows").lastElementChild;if(last){var input=last.querySelector('[data-shot="content"]');if(input)input.focus()}
+}
+function exportStoryboardCsv(){
+ var shots=readModel("storyboard",pa).shots||[];
+ shots=shots.filter(function(shot){return Object.keys(shot).some(function(key){return String(shot[key]||"").trim()})});
+ if(!shots.length){toast("请先填写至少一条镜头记录，再导出表格");return}
+ var headers=["镜号","时长（秒）","景别","拍摄角度","运动方式","画面内容 / 调度","光线 / 影调","声音设计","备注"];
+ var fields=["number","duration","shotSize","angle","movement","content","lighting","sound","notes"];
+ var csv=[headers].concat(shots.map(function(shot){return fields.map(function(key){return shot[key]||""})})).map(function(row){return row.map(function(value){return '"'+String(value).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+ var url=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"})),anchor=document.createElement("a");
+ anchor.href=url;anchor.download=(ST.proj&&ST.proj.title||"项目")+"-分镜头脚本.csv";anchor.click();setTimeout(function(){URL.revokeObjectURL(url)},1000);
+}
+pa.addEventListener("click",function(e){
+ if(e.target.closest("#add-shot")){addStoryboardShot();return}
+ if(e.target.closest("#export-shots")){exportStoryboardCsv();return}
+ var remove=e.target.closest("[data-shot-remove]");if(remove){remove.closest("[data-shot-row]").remove();record(false);dirty()}
+});
+
 function meter(){
  var m=pa.querySelector(".meter");if(!m)return;
  var n=0;ced(pa).forEach(function(e){if(!e.closest(".it"))n+=rd(e).replace(/\s/g,"").length});
