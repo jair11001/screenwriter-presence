@@ -170,6 +170,8 @@ try{
   if(!(await page.locator('.panel').evaluate(el=>el.classList.contains('mobile-open'))))throw new Error('Mobile panel did not open for '+key)
   await page.locator('#mobile-shade.on').waitFor()
  }
+ await page.evaluate(()=>window.scrollTo(0,0))
+ await page.screenshot({path:'artifacts/standalone-mobile-editor.png',fullPage:true})
  const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}))
  if(dimensions.scroll>dimensions.viewport+1)throw new Error('Mobile horizontal overflow: '+JSON.stringify(dimensions))
  await page.locator('#bk').click()
