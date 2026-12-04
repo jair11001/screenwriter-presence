@@ -96,7 +96,7 @@ jobs:
       - name: Verify frontend API endpoint matches deployed Worker
         env:
           API_URL: ${{ steps.cloudflare.outputs.api_url }}
-        run: grep -Fq "$API_URL" dist/assets/*.js
+        run: grep -Fq "$API_URL" dist/screenwriter-ui.html
 
       - name: Deploy Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name screenwriter-presence --branch main --commit-dirty=true
