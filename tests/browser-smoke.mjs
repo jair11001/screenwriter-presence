@@ -59,10 +59,11 @@ async function verifyProductionWorkspace(viewport) {
     return json({ error: `Unexpected QA request: ${method} ${path}` }, 404)
   })
 
+  const runtimePromise = page.waitForResponse(r => r.url().endsWith('/app.js'), { timeout: 10000 })
   const response = await page.goto(baseURL, { waitUntil: 'networkidle' })
   if (!response?.ok()) throw new Error(`[${viewport.name}] production entry HTTP status: ${response?.status()}`)
   await page.locator('#af').waitFor({ state: 'visible' })
-  const runtimeResponse = await page.waitForResponse(r => r.url().endsWith('/app.js'), { timeout: 10000 })
+  const runtimeResponse = await runtimePromise
   if (!runtimeResponse.ok()) throw new Error(`[${viewport.name}] application runtime failed to load: HTTP ${runtimeResponse.status()}`)
   await page.waitForFunction(() => !!window.ScreenwriterAPI && typeof document.querySelector('#af')?.onsubmit === 'function')
   await page.waitForFunction(() => (document.querySelector('#typ')?.textContent || '').trim().length > 0, { timeout: 8000 })
