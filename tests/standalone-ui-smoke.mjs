@@ -85,6 +85,8 @@ try{
  }
  const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}))
  if(dimensions.scroll>dimensions.viewport+1)throw new Error('Mobile horizontal overflow: '+JSON.stringify(dimensions))
+ await page.locator('#bk').click()
+ await page.locator('#s-home').waitFor({state:'visible'})
  await page.locator('#admin-nav').waitFor({state:'visible'})
  await page.locator('#admin-nav').click()
  await page.locator('#admin-list').waitFor()
