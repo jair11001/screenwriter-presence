@@ -36,6 +36,7 @@ export const api = {
   projects:()=>request<{projects:ApiProject[]}>('/projects'),
   createProject:(title:string,projectType:string,targetWords:number)=>request<{project:ApiProject}>('/projects',{method:'POST',body:JSON.stringify({title,projectType,targetWords})}),
   updateProject:(id:string,patch:Record<string,unknown>)=>request<{project:ApiProject}>(`/projects/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
+  deleteProject:(id:string)=>request<{ok:boolean}>(`/projects/${id}`,{method:'DELETE'}),
   materials:(projectId:string)=>request<{materials:ApiMaterial[]}>(`/projects/${projectId}/materials`),
   createMaterial:(projectId:string,materialType:string,title:string)=>request<{material:ApiMaterial}>(`/projects/${projectId}/materials`,{method:'POST',body:JSON.stringify({materialType,title})}),
   updateMaterial:(id:string,contentJson:Record<string,unknown>,plainText:string,expectedUpdatedAt:string,targetMinWords?:number,targetMaxWords?:number)=>request<{material:ApiMaterial}>(`/materials/${id}`,{method:'PATCH',body:JSON.stringify({contentJson,plainText,expectedUpdatedAt,targetMinWords,targetMaxWords})}),
