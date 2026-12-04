@@ -42,7 +42,7 @@ npm run build
 ```
 
 - `check:worker`：Worker 类型检查、API 回归测试和迁移语句测试。
-- `check:pages`：构建唯一 HTML 页面，生成 Pages 安全头，并验证产物与源文件一致。
+- `check:pages`：语法检查唯一 HTML 内联脚本，确认生产界面没有演示登录绕过，构建唯一 HTML 页面，生成 Pages 安全头，并验证产物与源文件一致。
 - Pages 构建只读取源文件，所有生成文件只写入 `dist/`，不会改写仓库源文件。
 
 ## 数据库迁移
