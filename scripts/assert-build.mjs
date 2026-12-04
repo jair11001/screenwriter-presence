@@ -18,7 +18,9 @@ const writerScript = await readFile('dist/screenwriter-ui.js','utf8')
 if (!writerHtml.includes('src="/screenwriter-ui.js"') || !writerScript.includes('window.ScreenwriterAPI')) {
   throw new Error('The original screenwriter UI or its production API adapter is missing from the build.')
 }
-if (/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/i.test(writerHtml) || /\\son[a-z]+\\s*=/i.test(writerHtml)) {
+const writerInlineScripts = [...writerHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
+if (writerInlineScripts.length || /\son[a-z]+\s*=/i.test(writerHtml)) {
   throw new Error('The original screenwriter UI must use same-origin external scripts without inline event handlers.')
 }
 await access('dist/_headers')
