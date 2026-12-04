@@ -13,6 +13,11 @@ const scriptId='44444444-4444-4444-8444-444444444444'
 const storyboardId='55555555-5555-4555-8555-555555555555'
 const episodeId='66666666-6666-4666-8666-666666666666'
 const submissionSynopsisId='77777777-7777-4777-8777-777777777777'
+const docSourcesId='88888888-8888-4888-8888-888888888888'
+const docInterviewId='99999999-9999-4999-8999-999999999999'
+const docFactCheckId='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+const docShootPlanId='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+const visualStyleId='cccccccc-cccc-4ccc-8ccc-cccccccccccc'
 const updatedAt='2026-12-04T00:00:00.000Z'
 const submissionText='主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。'.repeat(5).slice(0,350)
 
@@ -32,7 +37,12 @@ try{
    {id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:episodeId,material_type:'分集梗概',title:'分集梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
-   {id:submissionSynopsisId,material_type:'投稿梗概（300—500字）',title:'投稿梗概（300—500字）',content_json:{v:2,k:'submissionSynopsis',f:[submissionText],l:[]},plain_text:submissionText,updated_at:updatedAt,status:'创作中'}
+   {id:submissionSynopsisId,material_type:'投稿梗概（300—500字）',title:'投稿梗概（300—500字）',content_json:{v:2,k:'submissionSynopsis',f:[submissionText],l:[]},plain_text:submissionText,updated_at:updatedAt,status:'创作中'},
+   {id:docSourcesId,material_type:'资料与史料',title:'资料与史料',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:docInterviewId,material_type:'采访提纲',title:'采访提纲',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:docFactCheckId,material_type:'事实核查记录',title:'事实核查记录',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:docShootPlanId,material_type:'拍摄计划',title:'拍摄计划',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:visualStyleId,material_type:'视觉风格设定',title:'视觉风格设定',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
   ]})
   if(path===`/api/materials/${pitchId}`&&method==='GET')return json({material:{id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{v:2,k:'pitch',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${synopsisId}`&&method==='GET')return json({material:{id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{v:2,k:'synopsis',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
@@ -125,6 +135,19 @@ try{
  const episodeSelect=page.locator('.it select[data-episode-number]').first()
  await episodeSelect.selectOption({label:'第 3 集'})
  if(await episodeSelect.inputValue()!=='第 3 集')throw new Error('Episode synopsis does not preserve the selected episode number')
+ const documentaryTemplates=[
+  [docSourcesId,'原始出处 / 链接 / 档案号'],
+  [docInterviewId,'交叉验证对象'],
+  [docFactCheckId,'支持证据及来源'],
+  [docShootPlanId,'拍摄地点及许可状态'],
+  [visualStyleId,'色彩体系及情绪对应']
+ ]
+ for(const [id,marker] of documentaryTemplates){
+  await page.locator('[data-mnav="menu"]').click()
+  await page.locator('.mt[data-id="'+id+'"]').click()
+  await page.locator('#pa').getByText(marker,{exact:false}).waitFor()
+  if((await page.locator('#pa').innerText()).includes('记点什么：参考片'))throw new Error('Documentary material fell back to the generic field-notes template')
+ }
  await page.locator('[data-mnav="menu"]').click()
  await page.locator('.mt[data-id="'+scriptId+'"]').click()
  await page.waitForFunction(()=>typeof window.ScreenwriterDocxExport==='function')
