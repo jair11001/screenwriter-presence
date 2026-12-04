@@ -40,6 +40,8 @@ jobs:
           exit 1
       - name: Run desktop and mobile browser checks
         run: node tests/browser-smoke.mjs
+      - name: Verify original writer UI mobile navigation and draft recovery
+        run: node tests/standalone-ui-smoke.mjs
       - name: Upload browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
