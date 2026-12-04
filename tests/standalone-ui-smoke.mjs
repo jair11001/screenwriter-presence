@@ -1,0 +1,73 @@
+import { chromium } from 'playwright'
+
+const baseURL=process.env.BASE_URL||'http://127.0.0.1:4173'
+const browser=await chromium.launch({headless:true})
+const failures=[]
+let patchCount=0
+let storedContent=null
+const projectId='11111111-1111-4111-8111-111111111111'
+const pitchId='22222222-2222-4222-8222-222222222222'
+const synopsisId='33333333-3333-4333-8333-333333333333'
+const updatedAt='2026-12-04T00:00:00.000Z'
+
+try{
+ const context=await browser.newContext({viewport:{width:390,height:844}})
+ const page=await context.newPage()
+ page.on('pageerror',error=>failures.push(error.message))
+ await page.route('**/api/**',async route=>{
+  const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method()
+  const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)})
+  if(path==='/api/auth/register'&&method==='POST')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'user',project_limit:10,status:'active'},token:'standalone-qa-token'},201)
+  if(path==='/api/auth/me')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'user',project_limit:10,status:'active'}})
+  if(path==='/api/projects'&&method==='GET')return json({projects:[{id:projectId,title:'移动端验收项目',project_type:'电影',status:'创作中',updated_at:updatedAt}]})
+  if(path===`/api/projects/${projectId}/materials')return json({materials:[
+   {id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
+  ]})
+  if(path===`/api/materials/${pitchId}`&&method==='GET')return json({material:{id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{v:2,k:'pitch',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
+  if(path===`/api/materials/${synopsisId}`&&method==='GET')return json({material:{id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{v:2,k:'synopsis',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
+  if(path.startsWith('/api/materials/')&&method==='PATCH'){
+   patchCount++
+   const body=req.postDataJSON()
+   if(patchCount===1)return json({error:'QA 模拟断网，云端暂不可用'},503)
+   storedContent=body.contentJson
+   return json({material:{id:path.split('/').pop(),updated_at:new Date().toISOString(),target_min_words:null,target_max_words:null}})
+  }
+  if(path.endsWith('/revisions')&&method==='GET')return json({revisions:[]})
+  return json({error:'Unexpected QA request '+method+' '+path},404)
+ })
+ await page.goto(baseURL+'/screenwriter-ui.html',{waitUntil:'networkidle'})
+ await page.getByRole('button',{name:'注册'}).click()
+ await page.locator('#em').fill('writer@example.invalid')
+ await page.locator('#pw').fill('qa-password-2026')
+ await page.locator('#ab').click()
+ await page.locator('#s-home').waitFor({state:'visible'})
+ await page.locator('.pj[data-o]').first().click()
+ await page.locator('#s-edit').waitFor({state:'visible'})
+ await page.locator('.mt[data-id="'+pitchId+'"]').waitFor()
+ await page.locator('.fd').filter({hasText:'题材与类型'}).locator('[contenteditable="true"]').fill('刷新恢复验收内容')
+ await page.locator('#st[data-s="error"]').waitFor({timeout:7000})
+ await page.reload({waitUntil:'networkidle'})
+ await page.locator('#s-edit').waitFor({state:'visible'})
+ const pitchField=page.locator('.fd').filter({hasText:'题材与类型'}).locator('[contenteditable="true"]')
+ await pitchField.waitFor()
+ if((await pitchField.innerText())!=='刷新恢复验收内容')throw new Error('Refresh did not restore the unsynced local draft')
+ await page.locator('#st[data-s="synced"]').waitFor({timeout:8000})
+ if(!storedContent)throw new Error('Restored local draft was not synchronized to the API')
+ await page.locator('[data-mnav="menu"]').click()
+ if(await page.locator('#mats').evaluate(el=>getComputedStyle(el).display)==='none')throw new Error('Mobile material directory remains hidden')
+ await page.locator('.mt[data-id="'+synopsisId+'"]').click()
+ await page.locator('#mats.mobile-open').waitFor({state:'detached',timeout:3000}).catch(async()=>{if(await page.locator('#mats').evaluate(el=>el.classList.contains('mobile-open')))throw new Error('Directory did not close after selecting a material')})
+ if(!(await page.locator('#pa').innerText()).includes('故事梗概'))throw new Error('Selecting a material did not change the editor')
+ for(const key of ['scn','pgs','ast','ver']){
+  await page.locator('[data-mnav="'+key+'"]').click()
+  if(!(await page.locator('.panel').evaluate(el=>el.classList.contains('mobile-open'))))throw new Error('Mobile panel did not open for '+key)
+  await page.locator('#mobile-shade.on').waitFor()
+ }
+ const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}))
+ if(dimensions.scroll>dimensions.viewport+1)throw new Error('Mobile horizontal overflow: '+JSON.stringify(dimensions))
+ await page.screenshot({path:'artifacts/standalone-mobile.png',fullPage:true})
+ if(failures.length)throw new Error(failures.join(' | '))
+ console.log('Standalone writer UI checks passed: mobile material navigation, panel navigation, local draft restoration after refresh, and subsequent cloud synchronization.')
+ await context.close()
+}finally{await browser.close()}
