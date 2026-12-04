@@ -170,6 +170,26 @@
     {
       "title": "Cairo第47届获奖名单报道",
       "url": "https://english.ahram.org.eg/UI/Front/Inner.aspx?NewsContentID=582982"
+    },
+    {
+      "title": "2026届官方获奖资料：jeonju",
+      "url": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+    },
+    {
+      "title": "2026届官方获奖资料：seattle",
+      "url": "https://www.siff.net/festival/archives/festival-2026"
+    },
+    {
+      "title": "2026届官方获奖资料：sarajevo",
+      "url": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+    },
+    {
+      "title": "2026届官方获奖资料：sitges",
+      "url": "https://sitgesfilmfestival.com/en/edition/award-winners"
+    },
+    {
+      "title": "2026届官方获奖资料：dok",
+      "url": "https://www.dok-leipzig.de/en"
     }
   ],
   "festivals": [
@@ -3148,7 +3168,56 @@
       "intro": "历史悠久的纪录片与动画节展，重视非虚构影像和动画纪录片。",
       "officialUrl": "https://www.dok-leipzig.de/",
       "archiveUrl": "https://www.dok-leipzig.de/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第69届（2026）",
+          "jury": "国际纪录片竞赛评审团由Diana El Jeiroudi、Ivan Ramljak、Raul Niño Zambrano组成。",
+          "theme": "收录Golden Dove与Silver Dove主要获奖影片；其余合作奖项待逐项核验。",
+          "sourceUrl": "https://www.dok-leipzig.de/en",
+          "films": [
+            {
+              "title": "Letters from the Silenced Country",
+              "awards": [
+                "国际纪录片竞赛·Golden Dove最佳长片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Andrei Kutsila",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.dok-leipzig.de/en"
+            },
+            {
+              "title": "They’re Here",
+              "awards": [
+                "国际纪录片竞赛·Golden Dove最佳短片"
+              ],
+              "country": "美国",
+              "director": "Laura Poitras、Rachel Lauren Mueller",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.dok-leipzig.de/en"
+            },
+            {
+              "title": "Concrete Land",
+              "awards": [
+                "国际纪录片竞赛·Silver Dove最佳长片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Asmahan Bkerat",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.dok-leipzig.de/en"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第69届（2026）",
+        "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+        "sourceUrl": "https://www.dok-leipzig.de/en"
+      }
     },
     {
       "id": "sheffield",
@@ -3243,7 +3312,155 @@
       "intro": "东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。",
       "officialUrl": "https://www.sff.ba/",
       "archiveUrl": "https://www.sff.ba/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第32届（2026）",
+          "jury": "剧情长片竞赛评审团由Emily Watson担任主席；其他单元另设评审团。",
+          "theme": "收录Heart of Sarajevo剧情长片、纪录片、短片、学生片及青年视角奖项。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival",
+          "films": [
+            {
+              "title": "Everytime",
+              "awards": [
+                "Heart of Sarajevo·最佳剧情长片"
+              ],
+              "country": "奥地利、德国",
+              "director": "Sandra Wollner",
+              "writer": "Sandra Wollner",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Supporting Role",
+              "awards": [
+                "Heart of Sarajevo·最佳导演（Ana Urushadze）"
+              ],
+              "country": "格鲁吉亚、爱沙尼亚、土耳其",
+              "director": "Ana Urushadze",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "17",
+              "awards": [
+                "Heart of Sarajevo·最佳女演员（Eva Kostić）"
+              ],
+              "country": "北马其顿、塞尔维亚、斯洛文尼亚",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "You Don’t Belong Here",
+              "awards": [
+                "Heart of Sarajevo·最佳男演员（Adrian Văncică）"
+              ],
+              "country": "罗马尼亚",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "To Hold a Mountain",
+              "awards": [
+                "Heart of Sarajevo·最佳纪录长片"
+              ],
+              "country": "塞尔维亚、法国",
+              "director": "Biljana Tutorov、Petar Glomazić",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Holy Defiance",
+              "awards": [
+                "Heart of Sarajevo·最佳短纪录片"
+              ],
+              "country": "克罗地亚",
+              "director": "Karla Jelić",
+              "writer": "Karla Jelić",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "The Ferry Flows",
+              "awards": [
+                "Heart of Sarajevo·评审团特别奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Zhora Papoian",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Nobody Said Anything",
+              "awards": [
+                "Heart of Sarajevo·最佳短片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Tamara Todorović",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Porkatal",
+              "awards": [
+                "Heart of Sarajevo·短片特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Sis Gurdal",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Unwellness",
+              "awards": [
+                "Heart of Sarajevo·最佳学生影片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Reka Pinczes",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Skateboarding Is Not for Girls",
+              "awards": [
+                "青年视角特别奖"
+              ],
+              "country": "北马其顿、比利时、斯洛文尼亚、克罗地亚",
+              "director": "Dina Duma",
+              "writer": "Dina Duma",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            },
+            {
+              "title": "Don’t Ask Me If I Killed",
+              "awards": [
+                "青年视角特别提及"
+              ],
+              "country": "罗马尼亚、荷兰、德国、乌克兰",
+              "director": "Helena Maksyom",
+              "writer": "Helena Maksyom",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第32届（2026）",
+        "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+        "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+      }
     },
     {
       "id": "thessaloniki",
@@ -3327,7 +3544,199 @@
       "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。",
       "officialUrl": "https://sitgesfilmfestival.com/",
       "archiveUrl": "https://sitgesfilmfestival.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第59届（2026）",
+          "jury": "官方竞赛、Noves Visions、Òrbita、Anima’t、Brigadoon及影评人等单元分别设奖。",
+          "theme": "收录Fantàstic主竞赛及重要单元奖、Méliès、FIPRESCI和观众奖。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners",
+          "films": [
+            {
+              "title": "Sanguine",
+              "awards": [
+                "Fantàstic主竞赛·最佳长片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Drag",
+              "awards": [
+                "Fantàstic主竞赛·评审团特别奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Greg Yagolnitzer、Raviv Ullman",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Ghost in the Cell",
+              "awards": [
+                "Fantàstic主竞赛·最佳导演（Joko Anwar）"
+              ],
+              "country": "印度尼西亚",
+              "director": "Joko Anwar",
+              "writer": "Joko Anwar",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "The Spiral",
+              "awards": [
+                "Fantàstic主竞赛·最佳女演员（Jasmine Trinca）；Méliès d’Argent最佳奇幻长片"
+              ],
+              "country": "意大利、法国、比利时",
+              "director": "Paolo Strippoli",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "The Birthday Party (Historias de la noche)",
+              "awards": [
+                "Fantàstic主竞赛·最佳男演员（Benoît Magimel）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Buddy",
+              "awards": [
+                "Fantàstic主竞赛·最佳剧本（Casper Kelly、Jamie King）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Casper Kelly、Jamie King",
+              "writer": "Casper Kelly、Jamie King",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Mondo Boys",
+              "awards": [
+                "Fantàstic主竞赛·最佳摄影"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Colony",
+              "awards": [
+                "Fantàstic主竞赛·最佳音乐"
+              ],
+              "country": "韩国",
+              "director": "Hong Jeong-ho",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Man Eating Pussy",
+              "awards": [
+                "Fantàstic主竞赛·最佳特殊、视觉或化妆效果"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Emily Lawson",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Leviticus",
+              "awards": [
+                "Fantàstic主竞赛·最佳短片；Citizen Kane最佳新导演"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Adrian Chiarella",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Hen",
+              "awards": [
+                "Noves Visions单元·最佳影片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "The Flesh Dress",
+              "awards": [
+                "Anima’t单元·最佳动画短片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Joachim Hérissé",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "We Are Aliens",
+              "awards": [
+                "Anima’t单元·最佳动画长片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Kohei Kadowaki",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "The Last Snow",
+              "awards": [
+                "Brigadoon·Paul Naschy最佳短片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Rodolphe Bouquet-Populus",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "The Incomer",
+              "awards": [
+                "José Luis Guarner FIPRESCI奖"
+              ],
+              "country": "英国、爱尔兰",
+              "director": "Louis Paxton",
+              "writer": "Louis Paxton",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            },
+            {
+              "title": "Wildwood",
+              "awards": [
+                "Fantàstic主竞赛·最佳长片观众大奖"
+              ],
+              "country": "美国",
+              "director": "Travis Knight",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第59届（2026）",
+        "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+        "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+      }
     },
     {
       "id": "fantasia",
@@ -3868,7 +4277,221 @@
       "intro": "韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。",
       "officialUrl": "https://www.jeonjufest.kr/",
       "archiveUrl": "https://www.jeonjufest.kr/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第27届（2026）",
+          "jury": "官方国际竞赛、韩国竞赛、短片竞赛及特别奖项分别设立评审团。",
+          "theme": "收录国际竞赛、韩国竞赛、韩国短片竞赛及NETPAC等特别奖项。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617",
+          "films": [
+            {
+              "title": "The Night Is Fading Away",
+              "awards": [
+                "国际竞赛·大奖"
+              ],
+              "country": "阿根廷",
+              "director": "Ezequiel Salinas、Ramiro Sonzini",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Chronovisor",
+              "awards": [
+                "国际竞赛·最佳影片奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Jack Auen、Kevin Walker",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "The Visitor",
+              "awards": [
+                "国际竞赛·评审团特别奖"
+              ],
+              "country": "立陶宛",
+              "director": "Vytautas Katkus",
+              "writer": "Vytautas Katkus",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Michiyuki - Voices of Time",
+              "awards": [
+                "国际竞赛·特别提及"
+              ],
+              "country": "日本",
+              "director": "Nakao Hiromichi",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "The Summer That Slipped Away",
+              "awards": [
+                "韩国竞赛·大奖"
+              ],
+              "country": "韩国",
+              "director": "Lee Seonyeon",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Karma",
+              "awards": [
+                "韩国竞赛·评审团特别奖；纪录片奖"
+              ],
+              "country": "韩国",
+              "director": "Kim Myunwoo",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Water Deer",
+              "awards": [
+                "韩国竞赛·Nongshim Shin Ramyun奖"
+              ],
+              "country": "韩国",
+              "director": "Yu Soyoung",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "INSOMNIA",
+              "awards": [
+                "韩国竞赛·演员奖（Ki Jinwoo）"
+              ],
+              "country": "韩国",
+              "director": "So Seong-seop",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Living Through the Same Season",
+              "awards": [
+                "韩国竞赛·演员奖（Yeo Daehyun）；CGV奖"
+              ],
+              "country": "韩国",
+              "director": "Goh Seng-hyeon",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Touch, took",
+              "awards": [
+                "韩国短片竞赛·大奖"
+              ],
+              "country": "韩国",
+              "director": "Tae Jiwon",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Memil",
+              "awards": [
+                "韩国短片竞赛·最佳导演"
+              ],
+              "country": "韩国",
+              "director": "Kim Jungmin",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Sales log",
+              "awards": [
+                "韩国短片竞赛·评审团特别奖"
+              ],
+              "country": "韩国",
+              "director": "Kang Mina",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Post poo drop",
+              "awards": [
+                "韩国短片竞赛·Aero K奖"
+              ],
+              "country": "韩国",
+              "director": "Kang Seungho",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Whale Hunting",
+              "awards": [
+                "韩国短片竞赛·Aero K奖"
+              ],
+              "country": "韩国",
+              "director": "Ryu Dohyeon",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Dark Beginnings",
+              "awards": [
+                "特别单元·FUJIFILM Korea奖"
+              ],
+              "country": "韩国",
+              "director": "Mun Jeonghyun",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Numb",
+              "awards": [
+                "特别单元·NETPAC奖"
+              ],
+              "country": "日本",
+              "director": "Uchiyama Takuya",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "Halo",
+              "awards": [
+                "特别单元·墨西哥国家电影资料馆发行支持奖"
+              ],
+              "country": "韩国",
+              "director": "Roh Youngwan",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            },
+            {
+              "title": "The Yearbook: Waiting for the Teacher",
+              "awards": [
+                "特别单元·J Vision奖"
+              ],
+              "country": "韩国",
+              "director": "Kim Jongkwan",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第27届（2026）",
+        "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+        "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+      }
     },
     {
       "id": "new-horizons",
@@ -3928,7 +4551,155 @@
       "intro": "北美重要观众型电影节之一，重视国际影片、独立电影与公众电影教育。",
       "officialUrl": "https://www.siff.net/",
       "archiveUrl": "https://www.siff.net/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第52届（2026）",
+          "jury": "官方竞赛评审团由电影人、记者与行业人士组成；Golden Space Needle由观众投票产生。",
+          "theme": "收录最佳影片、纪录片、导演、表演、短片及官方竞赛奖。",
+          "sourceUrl": "https://www.siff.net/festival/archives/festival-2026",
+          "films": [
+            {
+              "title": "Edie Arnold is a Loser",
+              "awards": [
+                "Golden Space Needle·最佳影片"
+              ],
+              "country": "美国",
+              "director": "Megan Rico、Kade Atwood",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "The Life We Leave",
+              "awards": [
+                "Golden Space Needle·最佳纪录片"
+              ],
+              "country": "美国",
+              "director": "JJ Gerber",
+              "writer": "JJ Gerber",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Silent Friend",
+              "awards": [
+                "Golden Space Needle·最佳导演（Ildikó Enyedi）"
+              ],
+              "country": "德国、匈牙利",
+              "director": "Ildikó Enyedi",
+              "writer": "Ildikó Enyedi",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Obsession",
+              "awards": [
+                "Golden Space Needle·最佳表演（Inde Navarrette）"
+              ],
+              "country": "美国",
+              "director": "Curry Barker",
+              "writer": "Curry Barker",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "The Gnawer of Rocks",
+              "awards": [
+                "Golden Space Needle·最佳短片"
+              ],
+              "country": "加拿大",
+              "director": "Louise Flaherty",
+              "writer": "Louise Flaherty",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "The Big Cheese",
+              "awards": [
+                "Lena Sharpe Award·Persistence of Vision"
+              ],
+              "country": "美国",
+              "director": "Sara Joe Wolansky",
+              "writer": "Sara Joe Wolansky",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Mārama",
+              "awards": [
+                "官方竞赛·评审团大奖"
+              ],
+              "country": "新西兰",
+              "director": "Taratoa Stappard",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Burn",
+              "awards": [
+                "官方竞赛·评审团特别提及"
+              ],
+              "country": "日本",
+              "director": "Makoto Nagahisa",
+              "writer": "Makoto Nagahisa",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "The Garden We Dreamed",
+              "awards": [
+                "Ibero-American Competition·评审团大奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Shape of Momo",
+              "awards": [
+                "New Directors Competition·评审团大奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Lucky Lu",
+              "awards": [
+                "New American Cinema·评审团大奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            },
+            {
+              "title": "Birds of War",
+              "awards": [
+                "纪录片竞赛·评审团大奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第52届（2026）",
+        "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+        "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
+      }
     },
     {
       "id": "palm-springs",
