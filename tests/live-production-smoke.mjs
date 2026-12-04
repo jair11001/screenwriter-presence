@@ -109,12 +109,12 @@ async function verifyLivePage(viewport, createProject) {
       await page.locator('#hn').click()
       await page.locator('#nt').fill('线上端到端验收项目')
       const createProjectPromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'POST', { timeout: 20000 })
+      const materialsPromise = page.waitForResponse(r => r.url().startsWith(apiURL + '/api/projects/') && r.url().endsWith('/materials') && r.request().method() === 'GET', { timeout: 20000 })
       await page.locator('#nc').click()
       const createProjectResponse = await createProjectPromise
       if (!createProjectResponse.ok()) throw new Error(`[${viewport.name}] project creation failed: HTTP ${createProjectResponse.status()}`)
       const created = await createProjectResponse.json()
       testProjectId = created.project.id
-      const materialsPromise = page.waitForResponse(r => r.url() === apiURL + `/api/projects/${testProjectId}/materials` && r.request().method() === 'GET', { timeout: 20000 })
       await page.locator('#s-edit:not([hidden])').waitFor({ timeout: 20000 })
       const materialsResponse = await materialsPromise
       if (!materialsResponse.ok()) throw new Error(`[${viewport.name}] project materials failed: HTTP ${materialsResponse.status()}`)
