@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build && node scripts/assert-build.mjs",
+    "build": "tsc --noEmit && vite build && node scripts/publish-canonical-ui.mjs && node scripts/assert-build.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "dev:api": "wrangler dev worker/index.ts",
     "deploy:api": "wrangler deploy",
