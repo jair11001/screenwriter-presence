@@ -98,7 +98,7 @@ function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></d
 $("pg").onclick=function(e){if(e.target.closest("[data-retry-home]"))loadHome()};
 $("hr").onclick=loadHome;$("hn").onclick=newP;
 $("s-home").onclick=function(e){var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];openP(p)}var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)};
-$("lo").onclick=function(){A().auth.logout().then(function(){go("s-auth")})};
+$("lo").onclick=function(){A().auth.logout().then(function(){$("pw").value="";$("ae").textContent="";var b=$("ab");b.disabled=false;b.textContent="登录并进入创作空间";tabTo(tabs.querySelector('[data-m="login"]'));go("s-auth")})};
 function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="40"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
  $("nc").onclick=function(){var t=$("nt").value.trim();if(!t){$("ne").textContent="请填写项目名称";return}var ty=$("ot").querySelector(".on").textContent;this.disabled=true;A().projects.create({title:t,type:ty}).then(function(p){closeM();openP(p)})}}
