@@ -19,3 +19,8 @@ export async function readDraft<T>(key:string):Promise<T|null>{
   const record=await readDraftRecord<T>(key)
   return record?.value??null
 }
+
+export async function deleteDraft(key:string){
+  const db=await dbPromise
+  await db.delete('drafts',key)
+}
