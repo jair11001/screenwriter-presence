@@ -12,6 +12,14 @@
 =========================================
 -->
 <style>
+#s-auth[hidden]{display:none!important}
+body.app-boot>section{display:none!important}
+#app-boot{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(100% 80% at 50% 0%,#1b3025,var(--ink) 68%);color:var(--tx);text-align:center}
+#app-boot[hidden]{display:none!important}
+#app-boot .boot-mark{font:500 20px var(--serif);letter-spacing:.28em;color:var(--gold2)}
+#app-boot .boot-status{font-size:12px;color:var(--mute);letter-spacing:.08em}
+#app-boot .boot-retry{margin-top:8px;padding:9px 18px;border:1px solid var(--line);border-radius:4px;color:var(--gold2)}
+
 :root{color-scheme:dark;--ink:#080d0b;--bg2:#0e1613;--panel:#111b17;--panel2:#16231e;--line:rgba(207,174,114,.15);--line2:rgba(255,255,255,.07);--tx:#e8e4d8;--mute:#84938a;--gold:#cfae72;--gold2:#f0d9a6;--bad:#e0705c;--ok:#7bc79a;--screen:#ebe9df;--sc:#25251e;
 --serif:"Noto Serif SC","Songti SC",serif;--sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -53,14 +61,15 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 #s-home{display:flex;background:radial-gradient(100% 70% at 50% -10%,#16291f,var(--ink) 65%)}.dashboard-brand{position:fixed;right:20px;bottom:14px;z-index:120;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:11px;letter-spacing:.16em;text-align:right;backdrop-filter:none;pointer-events:none}
 .rail{position:fixed;z-index:180;left:0;top:0;bottom:0;width:142px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;padding:24px 12px 18px;gap:7px;background:rgba(8,13,11,.94);backdrop-filter:blur(18px);box-shadow:12px 0 40px rgba(0,0,0,.16)}
 .rail .mk{font:500 14px var(--serif);letter-spacing:.16em;color:var(--gold);margin:2px 8px 25px;padding:0 0 18px;border-bottom:1px solid var(--line);text-align:center}
-.rail .rail-brand{display:block;width:100%;padding:11px 12px;margin:0 0 2px;text-align:left;color:var(--mute);font:300 11px var(--serif);letter-spacing:.12em;text-decoration:none;white-space:nowrap;border-top:1px solid var(--line2);transition:.25s}
-.rail .rail-brand:hover{color:var(--gold2)}
-.rail button::before{width:7px;height:7px;margin:0 11px 1px 0;border:1px solid rgba(180,190,184,.45);background:rgba(180,190,184,.12);box-shadow:inset 0 0 2px rgba(0,0,0,.8)}
+.rail button{width:100%;padding:11px 12px;text-align:left;font-size:13px;letter-spacing:.04em;color:var(--mute);border-radius:4px;transition:color .25s,background .25s;white-space:nowrap}
+.rail button::before{content:"";display:inline-block;width:7px;height:7px;margin:0 11px 1px 0;border:1px solid rgba(180,190,184,.45);border-radius:50%;background:rgba(180,190,184,.12);box-shadow:inset 0 0 2px rgba(0,0,0,.8);transition:border-color .25s,background .25s,box-shadow .25s}
+.rail button.on,.rail button:hover{color:var(--gold2);background:rgba(207,174,114,.09)}
 .rail button.on::before{border-color:#8f2525;background:#8f2525;box-shadow:0 0 5px rgba(143,37,37,.55),inset 0 0 2px rgba(255,220,210,.35);animation:recordingPulse 1.8s ease-in-out infinite}
 @keyframes recordingPulse{0%,100%{opacity:.72;box-shadow:0 0 3px rgba(143,37,37,.35),inset 0 0 2px rgba(255,220,210,.2)}50%{opacity:1;box-shadow:0 0 8px rgba(143,37,37,.8),0 0 14px rgba(143,37,37,.22),inset 0 0 3px rgba(255,220,210,.45)}}
 @media(prefers-reduced-motion:reduce){.rail button.on::before{animation:none}}
-
-.rail button{width:100%;padding:11px 12px;text-align:left;font-size:13px;letter-spacing:.04em;color:var(--mute);border-radius:4px;transition:.3s;white-space:nowrap}.rail button::before{content:"";display:inline-block;width:5px;height:5px;margin:0 12px 2px 0;border:1px solid currentColor;border-radius:50%;transition:.3s}.rail button.on,.rail button:hover{color:var(--gold2);background:rgba(207,174,114,.09)}.rail button.on::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px rgba(207,174,114,.55)}.rail .sp{flex:1}
+.rail .sp{flex:1}
+.rail .rail-brand{display:block;width:100%;padding:11px 12px;margin:0 0 2px;text-align:left;color:var(--mute);font:300 11px var(--serif);letter-spacing:.12em;text-decoration:none;white-space:nowrap;border-top:1px solid var(--line2);transition:.25s}
+.rail .rail-brand:hover{color:var(--gold2)}
 body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-open #s-resources,body.workspace-open #s-submissions,body.workspace-open #s-festivals,body.workspace-open #s-achievements,body.workspace-open #s-admin{margin-left:142px}
 .workspace-page{display:block;min-height:100%;overflow:auto;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
 .workspace-page .resources-shell{width:min(1180px,100%);margin:0 auto;padding:36px clamp(18px,4vw,54px) 64px}
@@ -596,10 +605,63 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-dashboard-actions{display:flex;gap:10px;margin:18px 0}
 @media(max-width:1000px){#admin-nav{display:none!important}.rail .rail-brand{display:none}}
 @media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}}
-</style></head><body>
-<div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 
-<section id="s-auth">
+/* Responsive workspace: touch-first navigation and stacked storyboard cards. */
+@media(min-width:761px) and (max-width:1000px){
+ .rail{width:112px;padding:18px 8px}
+ .rail .mk{margin:2px 4px 18px;font-size:12px;letter-spacing:.1em}
+ .rail button{padding:10px 7px;font-size:11px}
+ .rail button::before{margin-right:8px}
+ .rail .rail-brand{padding:10px 7px;font-size:10px;letter-spacing:.04em}
+ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-open #s-resources,body.workspace-open #s-submissions,body.workspace-open #s-festivals,body.workspace-open #s-achievements,body.workspace-open #s-admin{margin-left:112px!important}
+}
+@media(max-width:760px){
+ .rail{top:auto;right:0;bottom:0;left:0;width:100%;height:calc(66px + env(safe-area-inset-bottom));padding:5px 7px calc(5px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;gap:3px;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:1px solid var(--line);box-shadow:0 -10px 34px rgba(0,0,0,.3);scrollbar-width:none}
+ .rail::-webkit-scrollbar{display:none}
+ .rail .mk{display:none}
+ .rail button{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto;min-width:60px;padding:6px 7px 4px;text-align:center;font-size:10px;letter-spacing:0;white-space:nowrap}
+ .rail button::before{width:5px;height:5px;margin:0}
+ .rail .sp{display:none}
+ .rail .rail-brand{flex:0 0 auto;align-self:center;width:auto;margin:0;padding:0 7px;border:0;font-size:9px;letter-spacing:0;white-space:nowrap}
+ .rail #lo{flex:0 0 auto;align-self:center;width:auto;padding:8px 9px;font-size:11px}
+ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-open #s-resources,body.workspace-open #s-submissions,body.workspace-open #s-festivals,body.workspace-open #s-achievements,body.workspace-open #s-admin{margin-left:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ #s-home>.hm{min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ #s-storyboard{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+ #s-storyboard .sb-shell{padding:22px 14px calc(94px + env(safe-area-inset-bottom))}
+ #s-storyboard .sb-head{align-items:flex-start;gap:10px;flex-wrap:wrap}
+ #s-storyboard .sb-head h1{font-size:22px}
+ #s-storyboard .sb-setup{grid-template-columns:minmax(0,1fr);max-width:none;padding:20px 0}
+ #s-storyboard .sb-setup #sb-open{width:100%}
+ #s-storyboard .sb-work-head{align-items:flex-start;flex-direction:column}
+ #s-storyboard .sb-work-actions{width:100%;flex-wrap:wrap}
+ #s-storyboard .sb-work-actions .btn{flex:1 1 130px;min-width:0}
+ #s-storyboard .sb-table-wrap{overflow:visible}
+ #s-storyboard .sb-table-head{display:none}
+ #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;padding:12px 8px}
+ #s-storyboard .sb-shot .sb-drag-handle{grid-column:1}
+ #s-storyboard .sb-shot .sb-actions{grid-column:1/-1;justify-self:end}
+ #s-storyboard .sb-shot>:nth-child(6),#s-storyboard .sb-shot>:nth-child(9){grid-column:1/-1}
+ #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:14px}
+ #s-edit .scroll{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+ .workspace-page{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+ .workspace-page .resources-shell{padding:24px 14px 32px}
+ .workspace-page .resources-top h1{font-size:25px}
+ .workspace-page .resource-content article{padding:16px}
+ #s-admin .admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #s-admin .admin-capacity{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+ .rail button{min-width:55px;padding-left:5px;padding-right:5px;font-size:9px}
+ .rail .rail-brand{font-size:8px;padding-left:4px;padding-right:4px}
+ #s-home>.hm{padding-left:12px;padding-right:12px}
+ #s-admin .admin-metric-grid{grid-template-columns:1fr 1fr;gap:8px}
+ #s-admin .admin-capacity{grid-template-columns:1fr}
+}
+</style></head><body class="app-boot">
+<div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
+<div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
+
+<section id="s-auth" hidden>
  <div class="hero"><div class="beam"></div>
   <div class="word rise" style="--d:0">编剧在场</div>
   <h2 class="rise" style="--d:2">故事，从这里<br>写到<em>终点</em>。</h2>
@@ -941,7 +1003,30 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0,user:null,ps:[]};
 /* ---------- 通用 ---------- */
 function toast(t,act){var e=$("toast");e.textContent=t;e.classList.toggle("act",!!act);if(act){var b=document.createElement("button");b.textContent=act.label;b.onclick=function(){e.classList.remove("on");act.fn()};e.appendChild(b)}e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},act?6000:2400)}
-function go(id,cb){if(id==="s-admin"&&(!ST.user||ST.user.role!=="admin")){toast("需要平台管理员权限");return}var w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-submissions","s-festivals","s-achievements","s-admin"].indexOf(id)>=0;w.className="in";setTimeout(function(){document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=id});document.body.classList.toggle("workspace-open",workspace);var rail=$("workspace-rail");if(rail)rail.hidden=!workspace;if(rail)[].forEach.call(rail.querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view===id)});cb&&cb();w.className="out"},450)}
+var NAVIGATION_SEQUENCE=0,WORKSPACE_ROUTE_KEY="sw_route_state_v1";
+function readWorkspaceRoute(){try{var raw=sessionStorage.getItem(WORKSPACE_ROUTE_KEY),route=raw?JSON.parse(raw):null;return route&&route.version===1&&typeof route.view==="string"?route:null}catch(e){return null}}
+function saveWorkspaceRoute(view){
+ if(view==="s-auth")return;
+ var route={version:1,view:view};
+ if(view==="s-edit"){route.projectId=ST.proj&&ST.proj.id||"";route.materialId=ST.cur||""}
+ if(view==="s-storyboard"){route.storyboardProjectId=typeof SB!=="undefined"&&SB.projectId||"";route.storyboardDocId=typeof SB!=="undefined"&&SB.docId||""}
+ if(view==="s-festivals")route.festivalId=activeFestivalId||"";
+ try{sessionStorage.setItem(WORKSPACE_ROUTE_KEY,JSON.stringify(route))}catch(e){}
+}
+function go(id,cb){
+ if(id==="s-admin"&&(!ST.user||ST.user.role!=="admin")){toast("需要平台管理员权限");return}
+ if(id!=="s-auth")saveWorkspaceRoute(id);
+ var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-submissions","s-festivals","s-achievements","s-admin"].indexOf(id)>=0;
+ w.className="in";
+ setTimeout(function(){
+  if(sequence!==NAVIGATION_SEQUENCE)return;
+  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!==id});
+  document.body.classList.toggle("workspace-open",workspace);
+  var rail=$("workspace-rail");if(rail)rail.hidden=!workspace;
+  if(rail)[].forEach.call(rail.querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view===id)});
+  cb&&cb();w.className="out";
+ },450)
+}
 function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function closeM(){$("md").classList.remove("on")}$("md").onclick=function(e){if(e.target==this)closeM()};
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
 /* ---------- 登录 ---------- */
@@ -951,7 +1036,7 @@ tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
 $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae");er.textContent="";b.disabled=true;b.textContent="请稍候…";
- A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(function(u){ST.user=u;startPresenceHeartbeat();updateAdminEntry();toHome()}).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake");b.disabled=false;tabTo(tabs.querySelector(".on"))})};
+ A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(function(u){ST.user=u;startPresenceHeartbeat();updateAdminEntry();restoreWorkspaceRoute()}).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake");b.disabled=false;tabTo(tabs.querySelector(".on"))})};
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
@@ -1096,7 +1181,7 @@ function festivalFilmsHtml(edition){
 }
 function renderFestivalDetail(id){
  var root=$("festival-content"),f=(festivalArchiveData.festivals||[]).find(function(x){return x.id===id});if(!f)return;
- activeFestivalId=id;root.replaceChildren();
+ activeFestivalId=id;saveWorkspaceRoute("s-festivals");root.replaceChildren();
  var back=document.createElement("button");back.className="btn festival-back";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
  var hero=document.createElement("article");hero.className="festival-detail-hero";
  hero.innerHTML='<div class="festival-kicker">'+esc(f.region)+' / '+esc(f.category)+' / '+esc(f.tier)+'</div><h2>'+esc(f.name)+'</h2><p>'+esc(f.intro)+'</p><div class="festival-facts"><span>创办年份：'+esc(f.startYear||"待核验")+'</span><span>档案届数：'+(f.awards||[]).length+' 届已录入</span><span>获奖影片：'+(f.awards||[]).reduce(function(n,e){return n+(e.films||[]).length},0)+' 部记录</span></div><p><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">电影节官方网站 ↗</a>　<a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方档案入口 ↗</a></p>';
@@ -1119,7 +1204,7 @@ function renderFestivalDetail(id){
  var note=document.createElement("p");note.className="library-note";note.textContent="档案字段：年份、届次、评委会成员/评选机制、当届主题、获奖影片、奖项、制片国家、导演、编剧及剧情简介。未公开或尚未完成核验的字段会明确标注，不以空白推测填充。";root.appendChild(note);
 }
 function renderFestivalCatalogue(){
- var root=$("festival-content");root.replaceChildren();
+ activeFestivalId="";saveWorkspaceRoute("s-festivals");var root=$("festival-content");root.replaceChildren();
  var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展档案…";return}
  var top=document.createElement("div");top.className="festival-catalogue-intro";top.innerHTML='<p>按地区与专业类别整理全球重要电影节、专项节展及电影奖项。目录共 '+data.festivals.length+' 项；点击电影节全称进入介绍与历届获奖档案。</p><p class="library-note">'+esc(data.editionBasis)+'</p>';root.appendChild(top);
  if(data.coverageNote){var coverage=document.createElement("p");coverage.className="library-note";coverage.textContent=data.coverageNote;root.appendChild(coverage)}
@@ -1143,10 +1228,12 @@ function renderFestivalCatalogue(){
  root.addEventListener("click",function(e){var b=e.target.closest("[data-festival-id]");if(b)renderFestivalDetail(b.dataset.festivalId)},{once:true});
 }
 function openFestivals(){
+ var route=readWorkspaceRoute();
  go("s-festivals");
- if(festivalArchiveData){renderFestivalCatalogue();return}
+ function render(){var detail=route&&route.view==="s-festivals"&&route.festivalId&&(festivalArchiveData.festivals||[]).some(function(f){return f.id===route.festivalId});if(detail)renderFestivalDetail(route.festivalId);else renderFestivalCatalogue()}
+ if(festivalArchiveData){render();return}
  $("festival-content").textContent="正在读取电影节展档案…";
- fetch("./data/film-festivals.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展档案读取失败");return r.json()}).then(function(data){festivalArchiveData=data;renderFestivalCatalogue()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
+ fetch("./data/film-festivals.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展档案读取失败");return r.json()}).then(function(data){festivalArchiveData=data;render()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
 }
 function openAchievements(){var root=$("achievement-content");root.replaceChildren();["国家级奖项","电影节展获奖","剧本征集与扶持","作品入选与展映","专业评审与学术成果","戏剧及其他创作"].forEach(function(name,i){var card=document.createElement("article");card.className="achievement-slot";var seal=document.createElement("div");seal.className="seal";seal.textContent=["奖","影","本","映","评","戏"][i];var title=document.createElement("b");title.textContent=name;var note=document.createElement("small");note.textContent="尚未录入本人获奖记录";card.append(seal,title,note);root.appendChild(card)});go("s-achievements")}
 var presenceTimer=null;
@@ -1222,7 +1309,7 @@ $("s-home").onclick=function(e){
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;if(ST.docs.length<=1){toast("项目至少保留一份创作材料；如需彻底移除，请返回工作台删除项目");return}var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("删除当前材料“"+(d?d.name:"")+"”？此操作无法撤销。")){var id=ST.cur;A().docs.delete(id).then(function(){localStorage.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料已删除");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
-$("lo").onclick=function(){stopPresenceHeartbeat();A().auth.logout().then(function(){ST.user=null;updateAdminEntry();go("s-auth")})};
+$("lo").onclick=function(){stopPresenceHeartbeat();A().auth.logout().then(function(){ST.user=null;updateAdminEntry();showAuthentication()})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,shots:[],saving:false,dirty:false,inflight:null,timer:0};
 var SB_FIELDS=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"];
@@ -1260,7 +1347,7 @@ function sbSave(){
  return SB.inflight;
 }
 function sbLoad(project,doc){
- SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;sbStatus("正在读取…");
+ SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
  return A().docs.get(project.id,doc.id).then(function(r){
   SB.rev=r.rev;var m=r.content?sane("storyboard",r.content):null;
   try{var draft=JSON.parse(localStorage.getItem(sbDraftKey())||"null");if(draft&&draft.content&&draft.at>Date.parse(r.updatedAt||0)){m=sane("storyboard",draft.content);SB.dirty=true}}catch(_){}
@@ -1269,12 +1356,23 @@ function sbLoad(project,doc){
   $("sb-work").hidden=false;sbRender();if(SB.dirty){sbStatus("已恢复本地草稿");sbQueueSave()}else sbStatus("已同步");
  }).catch(function(e){sbStatus("读取失败");toast("分镜头读取失败："+e.message)})
 }
-function openStoryboardHome(){
- clearTimeout(SB.timer);SB.projectId="";SB.docId="";SB.rev=0;SB.shots=[];SB.saving=false;SB.dirty=false;SB.inflight=null;
+function openStoryboardHome(restore,route){
+ clearTimeout(SB.timer);
+ if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.shots=[];SB.saving=false;SB.dirty=false;SB.inflight=null}
  var select=$("sb-project");select.innerHTML='<option value="">选择已有项目，或新建自命名项目</option><option value="__custom__">＋ 自命名项目</option>';
  (ST.ps||[]).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.title+" · "+p.type;select.insertBefore(o,select.querySelector('option[value="__custom__"]'))});
  $("sb-custom-name").value="";$("sb-custom-field").hidden=true;$("sb-work").hidden=true;sbStatus("选择项目后开始创作，或输入一个新项目名称");
  go("s-storyboard");
+ if(restore&&route&&route.storyboardProjectId&&route.storyboardDocId){
+  var project=(ST.ps||[]).find(function(p){return p.id===route.storyboardProjectId});
+  if(!project){sbStatus("原项目已不存在，请重新选择");return}
+  select.value=project.id;sbStatus("正在恢复上次的分镜头…");
+  A().docs.list(project.id).then(function(docs){
+   var doc=docs.find(function(d){return d.id===route.storyboardDocId});
+   if(!doc)throw new Error("原分镜头资料已不存在");
+   $("sb-work").hidden=false;return sbLoad(project,doc)
+  }).catch(function(e){sbStatus("恢复失败："+e.message);toast("分镜头页面恢复失败："+e.message)})
+ }
 }
 $("sb-project").onchange=function(){$("sb-custom-field").hidden=this.value!=="__custom__";if(this.value==="__custom__")$("sb-custom-name").focus()};
 $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-admin")openAdminDashboard()});
@@ -1440,7 +1538,7 @@ function mark(p){if(ST.kind!="script"){$("ft").textContent="结构化材料";ret
 document.addEventListener("selectionchange",function(){mark(curP())});
 function isStoryboardDoc(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0||d.name.indexOf("分镜头脚本")>=0}
 function openP(p,preferredId){
- ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
+ ST.proj=p;ST.cur=null;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
   ST.docs=ds;var visible=p.type==="纪录片"?ds:ds.filter(function(d){return!isStoryboardDoc(d)}),g="",h="";
   if(!visible.length)h='<div class="mute" style="padding:18px 10px">暂无其他创作材料</div>';
@@ -1450,7 +1548,7 @@ function openP(p,preferredId){
  }).catch(function(e){toast("材料目录加载失败："+e.message)})
 }
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
-function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
+function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;saveWorkspaceRoute("s-edit");ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
  var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;if(k==="script")configureScriptFormat(ST.proj.type);pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
   var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script",paged=isS&&SCRIPT_ACTIVE.paged;$("pgs").hidden=!paged;$("addpg").hidden=!paged;if(isS&&paged)reflow(true);else{ST.pages=1;$("fp").textContent="";} $("pgs").classList.remove("cut");
   $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0;
@@ -1841,9 +1939,51 @@ $("addpg").onclick=addPageEnd;
 if(window.ResizeObserver)new ResizeObserver(function(){reflow()}).observe($("sc"));
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){reflow()});
 /* 生产环境不提供绕过认证的页面入口。 */
+/* ---------- 页面与会话恢复 ---------- */
+function showAuthentication(message){
+ stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;
+ document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-auth"});
+ $("s-auth").hidden=false;$("workspace-rail").hidden=true;$("ae").textContent=message||"";
+}
+async function restoreWorkspaceRoute(){
+ var route=readWorkspaceRoute(),view=route&&route.view||"s-home";
+ if(["s-home","s-storyboard","s-resources","s-submissions","s-festivals","s-achievements","s-admin","s-edit"].indexOf(view)<0)view="s-home";
+ if(view==="s-edit"||view==="s-storyboard"){
+  try{ST.ps=await A().projects.list()}catch(e){if(e.status===401){ST.user=null;showAuthentication("登录状态已过期，请重新登录。");return}toHome();toast("页面恢复时项目列表读取失败："+e.message);return}
+ }
+ if(view==="s-edit"){
+  var project=(ST.ps||[]).find(function(p){return p.id===route.projectId});
+  if(project){openP(project,route.materialId||null);return}
+  toHome();return;
+ }
+ if(view==="s-storyboard"){openStoryboardHome(true,route);return}
+ if(view==="s-resources"){openResources();return}
+ if(view==="s-submissions"){openSubmissions();return}
+ if(view==="s-festivals"){openFestivals();return}
+ if(view==="s-achievements"){openAchievements();return}
+ if(view==="s-admin"&&ST.user&&ST.user.role==="admin"){openAdminDashboard();return}
+ toHome();
+}
+function bootWorkspace(){
+ var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot");
+ async function connect(){
+  retry.hidden=true;status.textContent="正在验证登录状态…";
+  try{
+   var user=await A().auth.me();
+   if(!user){showAuthentication();return}
+   ST.user=user;startPresenceHeartbeat();updateAdminEntry();
+   document.body.classList.remove("app-boot");boot.hidden=true;
+   await restoreWorkspaceRoute();
+  }catch(e){
+   status.textContent="暂时无法连接创作服务，页面状态已保留。";
+   retry.hidden=false;
+  }
+ }
+ retry.onclick=connect;connect();
+}
 /* ---------- 启动 ---------- */
 addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()});
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
 setTimeout(function(){$("l1").classList.add("o");$("l2").classList.add("o")},120);
-A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}}).catch(function(e){$("ae").textContent=e.message;go("s-auth")});
+bootWorkspace();
 </script></body></html>
