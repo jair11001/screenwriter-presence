@@ -151,3 +151,6 @@
 
 @media(max-width:760px){.dashboard-shell .concept-desk .project-type-group .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.dashboard-shell .concept-desk .project-type-group .project-grid{grid-template-columns:minmax(0,1fr)}}
+
+.dashboard-shell .concept-desk .cover.kind-storyboard{background:linear-gradient(135deg,#71604a,#332b21)}
+.dashboard-shell .concept-desk .project-type-group[data-kind="storyboard"]{--group-accent:#c5a777}
