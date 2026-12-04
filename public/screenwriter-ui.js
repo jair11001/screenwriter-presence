@@ -641,7 +641,7 @@ pa.addEventListener("click",function(e){
 function meter(){
  var m=pa.querySelector(".meter");if(!m)return;
  var n=0;ced(pa).forEach(function(e){if(!e.closest(".it"))n+=rd(e).replace(/\s/g,"").length});
- if(ST.kind==="episodeSynopsis"){n=0;pa.querySelectorAll(".it").forEach(function(it){var fields=ced(it);if(fields.length>1)n+=rd(fields[1]).replace(/\s/g,"").length})}
+ if(ST.kind==="episodeSynopsis"){n=0;pa.querySelectorAll(".it").forEach(function(it){fieldEls(it).forEach(function(field){if(!field.matches("select"))n+=readField(field).replace(/\s/g,"").length})})}
  var min=Number(m.dataset.min||0),max=Number(m.dataset.max||100);
  m.querySelector("b").textContent=n;
  m.style.setProperty("--w",Math.min(100,max?100*n/max:0)+"%");
