@@ -297,7 +297,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
  const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
  let token=localStorage.getItem(KEY)||"";
  const times=new Map();
- const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"outline","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"notes","拍摄对象":"notes","采访提纲":"notes","资料与史料":"notes","事实核查记录":"notes","解说词":"script","拍摄脚本":"storyboard","分镜头脚本":"storyboard","集数规划":"episodes","分集梗概":"episodes","分集大纲":"episodes","跨集情节线索":"beats","世界观设定":"world","视觉风格设定":"notes","拍摄计划":"notes","场景规划":"beats","项目创意":"pitch","创作阐述":"notes"};
+ const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"outline","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"notes","拍摄对象":"notes","采访提纲":"notes","资料与史料":"notes","事实核查记录":"notes","解说词":"script","拍摄脚本":"storyboard","分镜头脚本":"storyboard","集数规划":"episodes","分集梗概":"episodes","分集大纲":"episodes","跨集情节线索":"beats","世界观设定":"world","视觉风格设定":"notes","拍摄计划":"notes","场景规划":"beats","项目创意":"pitch","创作阐述":"notes","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"notes","题材来源与史料":"notes","人物行当与角色小传":"chars","分折大纲":"beats","唱词与念白":"script","舞台提示与身段":"notes","音乐唱腔设计":"notes","舞台调度与场面设计":"notes","声音世界设定":"notes","歌曲清单与戏剧情境":"notes","歌词与唱段":"script","录音提示":"notes"};
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");if(token)headers.set("Authorization","Bearer "+token);
@@ -389,7 +389,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   docs:{
    list:async function(id){var rows=(await req("/api/projects/"+encodeURIComponent(id)+"/materials")).materials;times.clear();return rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"填写创作内容，系统自动保存",group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}})},
    get:async function(projectId,id){var m=(await req("/api/materials/"+encodeURIComponent(id))).material;times.set(id,m.updated_at);return{content:m.content_json&&Object.keys(m.content_json).length?m.content_json:null,rev:Date.parse(m.updated_at)||0,updatedAt:m.updated_at}},
-   create:async function(projectId,v){var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify({materialType:v.materialType,title:v.title})})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"导入的剧本正文",group:"正文创作",kind:"script",materialType:m.material_type,updatedAt:m.updated_at}},
+   create:async function(projectId,v){var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify({materialType:v.materialType,title:v.title})})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"填写创作内容，系统自动保存",group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",materialType:m.material_type,updatedAt:m.updated_at}},
    save:async function(projectId,id,v){var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null})})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}},
    delete:async function(id){return req("/api/materials/"+encodeURIComponent(id),{method:"DELETE"})}
   },
@@ -480,7 +480,7 @@ $("s-home").onclick=function(e){
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;if(ST.docs.length<=1){toast("项目至少保留一份创作材料；如需彻底移除，请返回工作台删除项目");return}var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("删除当前材料“"+(d?d.name:"")+"”？此操作无法撤销。")){var id=ST.cur;A().docs.delete(id).then(function(){localStorage.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料已删除");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
 $("lo").onclick=function(){A().auth.logout().then(function(){ST.user=null;go("s-auth")})};
-function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="120"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>其他视听项目</button><button>分镜头创作</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
+function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="120"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>话剧</button><button>戏曲剧本</button><button>音乐剧</button><button>广播剧</button><button>其他视听项目</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
  $("nc").onclick=function(){var t=$("nt").value.trim();if(!t){$("ne").textContent="请填写项目名称";return}var ty=$("ot").querySelector(".on").textContent;this.disabled=true;A().projects.create({title:t,type:ty}).then(function(p){closeM();openP(p)}).catch(function(e){$("ne").textContent=e.message;$("nc").disabled=false})}}
 /* ---------- 编辑器 ---------- */
@@ -579,13 +579,13 @@ function mark(p){if(ST.kind!="script"){$("ft").textContent="结构化材料";ret
  var s=p;while(s&&!s.dataset.n)s=s.previousElementSibling;var n=s?s.dataset.n:"",m=[].indexOf.call(pa.children,p)+1,pg=pageOf(p);
  $("ft").textContent=(T.filter(function(t){return t[1]==k})[0]||["动作"])[0]+" · "+(n?"第 "+n+" 场 · ":"")+"第 "+pg+" / "+(ST.pages||1)+" 页 · 第 "+m+" 行";hiPane(n,pg);asst(p)}
 document.addEventListener("selectionchange",function(){mark(curP())});
-function openP(p){
+function openP(p,preferredId){
  ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
   ST.docs=ds;var h="",g="";
   ds.forEach(function(d){if(d.group!==g){g=d.group;h+='<div class="gp">'+esc(g)+'</div>'}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.hint)+'</small></button>'});
   $("mats").innerHTML='<i class="hl" id="hl"></i>'+h;
-  go("s-edit",function(){if(ds.length)loadDoc(ds[0].id,true);else{ST.cur=null;ST.kind="";pa.contentEditable="false";pa.className="paper board";pa.innerHTML="<h2>暂无创作材料</h2><p>该项目没有可编辑材料，请返回工作台删除项目或联系管理员恢复模板。</p>"}});tabP("scn")
+  go("s-edit",function(){if(ds.length)loadDoc((preferredId&&ds.some(function(d){return d.id===preferredId})?preferredId:ds[0].id),true);else{ST.cur=null;ST.kind="";pa.contentEditable="false";pa.className="paper board";pa.innerHTML="<h2>暂无创作材料</h2><p>该项目没有可编辑材料，请返回工作台删除项目或联系管理员恢复模板。</p>"}});tabP("scn")
  }).catch(function(e){toast("材料目录加载失败："+e.message)})
 }
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
@@ -656,7 +656,15 @@ $("pb").onclick=function(e){var t=e.target,m=t.closest("[data-mv]");
  if(t.closest("#pgbrk")){insertBreak();return}
  var r=t.closest("[data-r]");if(r)A().versions.restore(ST.proj.id,r.dataset.r).then(function(){toast("历史版本已恢复");loadDoc(ST.cur,true)}).catch(function(x){toast("恢复失败："+x.message)});
 }
-function assist(){$("pb").innerHTML='<div class="mute" style="margin-bottom:12px">采风记录、参考影片、史料来源与创作资料请在左侧对应材料中归档。当前不展示未接入的自动生成按钮。</div>'}
+function assist(){
+ var shots=ST.docs.filter(function(d){return d.kind==="storyboard"});
+ var h='<div class="resource-panel-head"><span>PROJECT MATERIALS</span><b>项目资料</b><p>分镜头创作独立于项目类型。可在当前项目中建立多份镜头表，按镜头行编辑并导出表格。</p></div><button class="btn pri resource-create" id="create-storyboard">＋ 新建分镜头创作</button>';
+ if(shots.length){h+='<div class="resource-materials"><b>已有分镜头表</b>';shots.forEach(function(d){h+='<button class="li" data-open-material="'+esc(d.id)+'">'+esc(d.name)+'<small>镜头表 · 自动保存</small></button>'});h+='</div>'}
+ h+='<div class="resource-notes"><b>项目资料归档</b><p>采风记录、参考影片、史料来源、事实核查与版权授权，请在左侧对应材料中持续归档。</p></div>';
+ $("pb").innerHTML=h;
+ var create=$("create-storyboard");if(create)create.onclick=function(){create.disabled=true;A().docs.create(ST.proj.id,{materialType:"分镜头创作",title:"分镜头创作"}).then(function(d){openP(ST.proj,d.id)}).catch(function(e){toast("创建分镜头表失败："+e.message);create.disabled=false})};
+ $("pb").onclick=function(e){var b=e.target.closest("[data-open-material]");if(b&&b.dataset.openMaterial!==ST.cur){flush().then(function(){loadDoc(b.dataset.openMaterial)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}}
+}
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'}).catch(function(e){$("pb").textContent="版本读取失败："+e.message})}
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.toggle("panel-open");else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)}).catch(function(){toast("云端保存失败，已保留本地草稿；请先处理同步状态")})};
