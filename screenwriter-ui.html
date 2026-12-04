@@ -510,7 +510,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  </div>
  <aside class="panel"><div class="ptabs" id="pt"><button class="on" data-p="scn">场景</button><button data-p="pgs">页面</button><button data-p="ast">项目资料</button><button data-p="ver">版本</button><button id="dm" title="删除当前材料">删除材料</button></div>
   <div class="pb" id="pb"></div></aside>
- <footer class="foot"><span id="fw">0 字</span><span id="fp"></span><span id="ft">动作</span><span class="sp"></span><span>Tab 切换格式 · Enter 接续 · ⌘/Ctrl+Enter 新场次 · ⌘/Ctrl+Shift+Enter 分页 · ⌘/Ctrl+S 同步</span></footer>
+ <footer class="foot"><span id="fw">0 字</span><span id="fp"></span><span id="ft">动作</span><span class="sp"></span><span>Tab 切换当前类型格式 · Enter 接续 · ⌘/Ctrl+Enter 新建单元 · ⌘/Ctrl+S 同步</span></footer>
 </section>
 
 <input id="script-file" type="file" accept=".txt,.fdx,.xml,.docx" hidden>
@@ -980,6 +980,41 @@ T.forEach(function(t,i){var b=document.createElement("button");b.dataset.k=t[1];
 /* ---------- 文档模型 v2 / 净化 / 历史 / 输入（P0） ---------- */
 var composing=false,docGen=0,HS={};
 var TYPES={s:1,c:1,d:1,b:1,t:1,pb:1},PH={pb:"","":"动作与环境描写",s:"场景标题，例如：内景 · 老屋 · 夜",c:"人物",d:"对白",b:"括号 · 表演提示",t:"转场"};
+var SCRIPT_FORMATS={
+ "电影":{segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电影文学剧本：场景标题、动作描写、人物、对白、表演提示与转场。以可拍摄的行动和场景冲突推进。"},
+ "短片":{segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"短片文学剧本：围绕单一核心事件压缩人物、场景与冲突，正文仍采用场景—行动—对白格式。"},
+ "电视剧":{segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电视剧单集正文：场景标题、动作描写、人物、对白、表演提示与转场；注意本集任务、人物关系推进和集尾钩子。"},
+ "网络剧":{segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
+ "网络微短剧":{segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
+ "动画":{segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
+ "纪录片":{segmentLabel:"段落",paged:false,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
+ "综艺":{segmentLabel:"节目环节",paged:false,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
+ "Vlog":{segmentLabel:"镜头段落",paged:false,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
+ "广告短片":{segmentLabel:"镜头段落",paged:false,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
+ "话剧":{segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","人物","对白","舞台提示","转场/音乐"],hints:["人物行动、舞台调度与可见变化","幕/场标题及时间地点","人物姓名与出入场","舞台对白","灯光、音响、布景、道具及表演提示","幕间、音乐、场景转换与节奏提示"],note:"话剧正文：以幕、场和舞台行动组织；舞台提示需可执行，明确人物出入场、空间调度、灯光音响与对白，不使用影视内外景格式。"},
+ "戏曲剧本":{segmentLabel:"折场",paged:true,labels:["程式行动","折/场","行当人物","唱词/念白","科介/锣鼓","上下场/过门"],hints:["身段、程式动作和舞台行动","折次、场次、地点与时辰","角色姓名及行当","唱词、念白与韵律","科介、身段、锣鼓点、曲牌和表演提示","上下场、换场、锣鼓/音乐过门"],note:"戏曲剧本正文：按折、场和传统舞台程式组织，区分唱、念、做、打；唱词念白、行当、科介、锣鼓与上下场提示须对应剧种规范。"},
+ "音乐剧":{segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","角色","对白","歌曲/唱段","音乐/转场"],hints:["人物行动、舞台调度与情境变化","幕/场标题","角色姓名","戏剧对白","歌曲名称、演唱者、唱段正文与戏剧任务","音乐动机、伴奏、转场和舞台变化"],note:"音乐剧正文：明确对白与歌曲/唱段的进入关系；每首歌须承担人物行动或戏剧情境变化，并标注演唱者、音乐风格和舞台调度。"},
+ "广播剧":{segmentLabel:"声音段落",paged:true,labels:["声音事件","场景/声音段落","人物声部","对白","旁白/内心声","音效/音乐转场"],hints:["拟音、声音事件、空间变化和听觉动作","场景或声音段落标题","人物姓名及声音身份","人物对白与可听见的现场语言","旁白、内心声、广播信息或叙述声音","音乐、音效、声场变化与声音转场"],note:"广播剧正文：以听觉叙事为中心，区分对白、旁白、内心声、环境声、拟音和音乐；用声音事件交代空间、动作与人物关系。"}
+};
+var SCRIPT_ACTIVE=SCRIPT_FORMATS["电影"];
+function configureScriptFormat(type){
+ var cfg=SCRIPT_FORMATS[type]||SCRIPT_FORMATS["电影"];SCRIPT_ACTIVE=cfg;
+ T=cfg.labels.map(function(label,i){return[label,["","s","c","d","b","t"][i]]});
+ PH={pb:"","":cfg.hints[0],s:cfg.hints[1],c:cfg.hints[2],d:cfg.hints[3],b:cfg.hints[4],t:cfg.hints[5]};
+ TYPES={s:1,c:1,d:1,b:1,t:1,pb:1};
+ NEXT={s:"",c:"d",d:"",b:"d",t:"s","":""};
+ tb.textContent="";
+ T.forEach(function(item,i){var button=document.createElement("button");button.dataset.k=item[1];button.innerHTML=item[0]+'<span class="k">'+(i+1)+"</span>";button.onmousedown=function(e){e.preventDefault()};button.onclick=function(){tbClick(item[1])};tb.appendChild(button)});
+ var spacer=document.createElement("span");spacer.className="v";tb.appendChild(spacer);
+ var actions=[["＋ 新"+cfg.segmentLabel,"⌘↵",function(){newScene()},"在当前光标后新建"+cfg.segmentLabel+"　⌘/Ctrl + Enter"]];
+ if(cfg.paged)actions.push(["＋ 分页","⌘⇧↵",function(){insertBreak()},"在光标处分页　⌘/Ctrl + Shift + Enter"]);
+ actions.forEach(function(item){var button=document.createElement("button");button.className="ac";button.title=item[3];button.innerHTML=item[0]+'<span class="k">'+item[1]+"</span>";button.onmousedown=function(e){e.preventDefault()};button.onclick=item[2];tb.appendChild(button)});
+ var tab=$("pt").querySelector('[data-p="scn"]');if(tab)tab.textContent=cfg.segmentLabel+"列表";
+ var pageTab=$("pt").querySelector('[data-p="pgs"]');if(pageTab)pageTab.hidden=!cfg.paged;
+ $("addpg").hidden=!cfg.paged;
+ $("pgs").hidden=!cfg.paged;
+ $("ft").textContent=cfg.note;
+}
 var BAD=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b\ufeff]/;
 function clean(x){x=String(x);return BAD.test(x)?x.replace(new RegExp(BAD.source,"g"),""):x}
 function S(x){return clean(typeof x=="string"?x:"").slice(0,200000)}
@@ -1066,7 +1101,7 @@ function curP(){var s=getSelection();if(!s.anchorNode||!pa.contains(s.anchorNode
 function setT(p,k){if(!p||p.dataset.t=="pb")return;if(k)p.dataset.t=k;else delete p.dataset.t;p.dataset.ph=PH[k||""];mark(p);record(false);dirty()}
 function mark(p){if(ST.kind!="script"){$("ft").textContent="结构化材料";return}if(!p)return;var k=p.dataset.t||"";[].forEach.call(tb.children,function(b){if(b.dataset.k!=null)b.classList.toggle("on",b.dataset.k==k)});
  var s=p;while(s&&!s.dataset.n)s=s.previousElementSibling;var n=s?s.dataset.n:"",m=[].indexOf.call(pa.children,p)+1,pg=pageOf(p);
- $("ft").textContent=(T.filter(function(t){return t[1]==k})[0]||["动作"])[0]+" · "+(n?"第 "+n+" 场 · ":"")+"第 "+pg+" / "+(ST.pages||1)+" 页 · 第 "+m+" 行";hiPane(n,pg);asst(p)}
+ $("ft").textContent=(T.filter(function(t){return t[1]==k})[0]||["动作"])[0]+" · "+(n?SCRIPT_ACTIVE.segmentLabel+" "+n+" · ":"")+(SCRIPT_ACTIVE.paged?"第 "+pg+" / "+(ST.pages||1)+" 页 · ":"")+"第 "+m+" 行";hiPane(n,pg);asst(p)}
 document.addEventListener("selectionchange",function(){mark(curP())});
 function isStoryboardDoc(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0||d.name.indexOf("分镜头脚本")>=0}
 function openP(p,preferredId){
@@ -1081,8 +1116,8 @@ function openP(p,preferredId){
 }
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
 function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
- var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
-  var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
+ var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;if(k==="script")configureScriptFormat(ST.proj.type);pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
+  var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script",paged=isS&&SCRIPT_ACTIVE.paged;$("pgs").hidden=!paged;$("addpg").hidden=!paged;if(isS&&paged)reflow(true);else{ST.pages=1;$("fp").textContent="";} $("pgs").classList.remove("cut");
   $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0;
   var draft=localStorage.getItem("sw_draft_"+ST.proj.id+":"+ST.cur);
   if(draft){try{var saved=JSON.parse(draft);if(saved&&saved.content&&saved.at>Date.parse(r.updatedAt||0)){buildDoc(ST.kind,sane(ST.kind,saved.content),d);fixDoc();h.cur=snap();dirty();toast("已恢复上次未同步的本地草稿")}}catch(_){}}
@@ -1127,16 +1162,16 @@ pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.
  if(k=="Tab"){e.preventDefault();var ks=T.map(function(t){return t[1]}),i=ks.indexOf(p.dataset.t||"");setT(p,ks[(i+(e.shiftKey?ks.length-1:1))%ks.length])}
  else if(k=="Enter"){e.preventDefault();doEnter(p,e.shiftKey)}
  else if(mod&&/^[1-6]$/.test(k)){e.preventDefault();setT(p,T[+k-1][1])}});
-function stats(){var c=Math.max(0,pa.innerText.replace(/\s/g,"").length-hl2());$("fw").textContent=c+" 字";meter();if(ST.kind=="script")reflow();else $("fp").textContent=""}
+function stats(){var c=Math.max(0,pa.innerText.replace(/\s/g,"").length-hl2());$("fw").textContent=c+" 字";meter();if(ST.kind=="script"&&SCRIPT_ACTIVE.paged)reflow();else $("fp").textContent=""}
 /* 右侧面板 */
 function tabP(k){ST.pane=k;[].forEach.call($("pt").children,function(b){b.classList.toggle("on",b.dataset.p==k)});({scn:scenes,pgs:pagesPane,ast:assist,ver:vers})[k]()}
 $("pt").onclick=function(e){if(e.target.dataset.p)tabP(e.target.dataset.p)};
 function refreshPane(){if(ST.pane=="scn")scenes();else if(ST.pane=="pgs")pagesPane()}
 function scenes(){if(ST.pane!="scn")return;var pb=$("pb");if(ST.kind!="script"){pb.innerHTML='<div class="mute">场景列表只在“剧本正文”中使用。这份材料按字段填写，内容自动保存。</div>';return}
  var L=sceneList(),g=GEO,n=ST.pages||1,cp=curP(),cs=cp;while(cs&&!cs.dataset.n)cs=cs.previousElementSibling;var cn=cs?cs.dataset.n:"",words=$("fw").textContent.replace(" 字","");
- var h='<div class="kpi"><div><b>'+L.length+'</b>场</div><div><b>'+n+'</b>页</div><div><b>'+words+'</b>字</div><div title="按行业惯例 1 页 ≈ 1 分钟估算"><b>'+n+'</b>分钟</div></div><div class="acts"><button class="btn" data-sa="end">＋ 在末尾新增一场</button></div>';
+ var h='<div class="kpi"><div><b>'+L.length+'</b>'+SCRIPT_ACTIVE.segmentLabel+'</div>'+(SCRIPT_ACTIVE.paged?'<div><b>'+n+'</b>页</div><div title="按行业惯例 1 页约 1 分钟估算"><b>'+n+'</b>分钟</div>':'<div><b>'+words+'</b>字</div>')+'<div><b>'+words+'</b>字</div></div><div class="acts"><button class="btn" data-sa="end">＋ 在末尾新增'+SCRIPT_ACTIVE.segmentLabel+'</button></div>';
  L.forEach(function(s,i){var fr=Math.max(.1,s.h/g.cw);h+='<div class="scn'+(String(s.n)==cn?" cur":"")+'" data-n="'+s.n+'"><button class="li" data-k="'+i+'"><span class="sn">'+(s.n<10?"0":"")+s.n+'</span><span class="tt">'+esc(s.p.textContent.trim())+'</span><small>第 '+pageOf(s.p)+' 页 · 约 '+fr.toFixed(1)+' 页 · '+s.w+' 字</small></button><button class="scene-add" data-sa="after" data-k="'+i+'" title="在其后新增一场">＋</button></div>'});
- if(!L.length)h+='<div class="mute" style="margin-top:14px">还没有场景。把一行设为“场景”（Tab 或 ⌘/Ctrl+2），或按 ⌘/Ctrl+Enter 新开一场，场次号会自动编排在这里。</div>';
+ if(!L.length)h+='<div class="mute" style="margin-top:14px">还没有'+SCRIPT_ACTIVE.segmentLabel+'。将正文中的一行设为“'+SCRIPT_ACTIVE.segmentLabel+'”（Tab 切换格式），或按 ⌘/Ctrl+Enter 新建一个单元。</div>';
  pb.innerHTML=h}
 $("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-material]");if(openMaterial&&openMaterial.dataset.openMaterial!==ST.cur){flush().then(function(){loadDoc(openMaterial.dataset.openMaterial)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")});return} var sa=t.closest("[data-sa]");if(sa){newScene(sa.dataset.sa,sa.dataset.k);return}
  var l=t.closest(".li[data-k]");if(l){var s=sceneList()[+l.dataset.k];if(s)focusP(s.p);return}
@@ -1357,16 +1392,32 @@ function scn(p,i,v){var o=parts(p.textContent);o[i]=v;p.textContent=[o[0],o[1],o
 function cen(p){var c=$("sc"),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();c.scrollBy({top:a.top-b.top-b.height/2+a.height/2,behavior:"smooth"})}
 function focusP(p){reflow(true);var r=document.createRange();r.selectNodeContents(p);r.collapse(false);var s=getSelection();pa.focus();s.removeAllRanges();s.addRange(r);mark(p);cen(p);p.classList.remove("pls");void p.offsetWidth;p.classList.add("pls")}
 function tbClick(k){if(ST.kind!="script")return;var p=curP()||[].filter.call(pa.children,function(x){return x.dataset.t!="pb"}).pop();if(!p)return;if(p.textContent.trim()&&(p.dataset.t||"")!=k){var n=mkP(k,"");p.after(n);p=n;record(false);dirty()}else setT(p,k);ST.ap=0;focusP(p)}
-function asst(p){var a=$("asl");if(ST.kind!="script"){a.innerHTML="";a.style.display="none";ST.ap=null;return}
- a.style.display="flex";
- var t=p?p.dataset.t||"":"";if(ST.ap===p&&a.dataset.k===t)return;ST.ap=p;a.dataset.k=t;var g=[],h;
- if(t=="s"){h="场景标题 · 点选即可组合";var L=[];pa.querySelectorAll("p[data-t=s]").forEach(function(x){var l=parts(x.textContent)[1];if(l&&L.indexOf(l)<0)L.push(l)});g=[["io",["内景","外景","内外景"]],["tm",["日","夜","晨","黄昏"]],["lc",L.slice(0,6)]]}
- else if(t=="c"){var N=[];pa.querySelectorAll("p[data-t=c]").forEach(function(x){var n=x.textContent.trim();if(n&&N.indexOf(n)<0&&x!==p)N.push(n)});g=[["c",N.slice(0,8)]];h=N.length?"人物 · 点选已出场人物，Enter 后接对白":"人物 · 直接输入姓名，Enter 后接对白"}
- else if(t=="d"){var w="",q=p&&p.previousElementSibling;while(q&&!w){if(q.dataset.t=="c")w=q.textContent.trim();q=q.previousElementSibling}h="对白 · "+(w||"未指定人物")+" 说";g=[["a",["……","——","？","！"]]]}
- else if(t=="b"){h="括号 · 表演提示";g=[["b",["低声","冷笑","迟疑","画外音","对自己","看向别处"]]]}
- else if(t=="t"){h="转场";g=[["t",["切至","淡入","淡出","叠化","闪回","黑场"]]]}
+function asst(p){
+ var a=$("asl");if(ST.kind!=="script"){a.innerHTML="";a.style.display="none";ST.ap=null;return}
+ a.style.display="flex";var t=p?p.dataset.t||"":"";
+ if(SCRIPT_ACTIVE!==SCRIPT_FORMATS["电影"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["短片"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["电视剧"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["网络剧"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["网络微短剧"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["动画"]){
+  if(ST.ap===p&&a.dataset.k===t)return;ST.ap=p;a.dataset.k=t;
+  var index={"":0,s:1,c:2,d:3,b:4,t:5}[t],hint=SCRIPT_ACTIVE.hints[index==null?0:index],examples={
+   "纪录片":["观察现场","人物行动","采访提问","同期声原话","解说信息","档案出处"],
+   "综艺":["流程节点","环节任务","主持串词","嘉宾指令","屏幕字幕","音乐起落"],
+   "Vlog":["画面细节","镜头段落","出镜者","口播句子","地点字幕","环境声"],
+   "广告短片":["产品特写","镜头任务","出镜主体","核心口播","品牌信息","音效强调"],
+   "话剧":["舞台行动","幕场任务","人物出入","对白节奏","灯光/音响","音乐转场"],
+   "戏曲剧本":["程式动作","折场提示","行当声口","唱念节奏","科介锣鼓","上下场过门"],
+   "音乐剧":["舞台行动","幕场结构","角色行动","对白","唱段进入","音乐动机"],
+   "广播剧":["声音事件","声音段落","人物声部","对白","旁白","声场转场"]
+  }[ST.proj.type]||[];
+  var s="<span>"+hint+"</span>";(examples[index==null?0:index]?[examples[index==null?0:index]]:[]).forEach(function(v){s+='<button class="chip" data-k="a" data-v="'+esc(v)+'">'+v+"</button>"});a.innerHTML=s;return;
+ }
+ if(ST.ap===p&&a.dataset.k===t)return;ST.ap=p;a.dataset.k=t;var g=[],h;
+ if(t==="s"){h="场景标题 · 点选即可组合";var L=[];pa.querySelectorAll("p[data-t=s]").forEach(function(x){var l=parts(x.textContent)[1];if(l&&L.indexOf(l)<0)L.push(l)});g=[["io",["内景","外景","内外景"]],["tm",["日","夜","晨","黄昏"]],["lc",L.slice(0,6)]]}
+ else if(t==="c"){var N=[];pa.querySelectorAll("p[data-t=c]").forEach(function(x){var n=x.textContent.trim();if(n&&N.indexOf(n)<0&&x!==p)N.push(n)});g=[["c",N.slice(0,8)]];h=N.length?"人物 · 点选已出场人物，Enter 后接对白":"人物 · 直接输入姓名，Enter 后接对白"}
+ else if(t==="d"){var w="",q=p&&p.previousElementSibling;while(q&&!w){if(q.dataset.t==="c")w=q.textContent.trim();q=q.previousElementSibling}h="对白 · "+(w||"未指定人物")+" 说";g=[["a",["……","——","？","！"]]]}
+ else if(t==="b"){h="括号 · 表演提示";g=[["b",["低声","冷笑","迟疑","画外音","对自己","看向别处"]]]}
+ else if(t==="t"){h="转场";g=[["t",["切至","淡入","淡出","叠化","闪回","黑场"]]]}
  else{h="动作 · 常用起笔";g=[["a",["沉默片刻","转身","走向","看向","推开门","点燃一支烟"]]]}
- var s="<span>"+h+"</span>",i=0;g.forEach(function(x){x[1].forEach(function(v){s+='<button class="chip" style="--i:'+i+++'" data-k="'+x[0]+'" data-v="'+v+'">'+v+"</button>"});s+='<span class="vs"></span>'});a.innerHTML=s}
+ var out="<span>"+h+"</span>",i=0;g.forEach(function(x){x[1].forEach(function(v){out+='<button class="chip" style="--i:'+i+++'" data-k="'+x[0]+'" data-v="'+v+'">'+v+"</button>"});out+='<span class="vs"></span>'});a.innerHTML=out
+}
 $("asl").onmousedown=function(e){if(e.target.closest(".chip"))e.preventDefault()};
 $("asl").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;var p=ST.ap||curP();if(!p)return;var k=c.dataset.k,v=c.dataset.v;
  if(k=="io")scn(p,0,v);else if(k=="tm")scn(p,2,v);else if(k=="lc")scn(p,1,v);else if(k=="c"||k=="t")p.textContent=v;else if(k=="b")p.textContent="（"+v+"）";
