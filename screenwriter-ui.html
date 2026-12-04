@@ -309,15 +309,42 @@ $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae");er.text
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
+function openAdmin(){
+ modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。项目数量按账户单独设置。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
+ A().admin.users().then(function(users){
+  var root=$("admin-users");if(!root)return;
+  root.innerHTML=users.map(function(u){return '<div class="admin-user" data-user="'+esc(u.id)+'"><b>'+esc(u.email)+'</b><small>'+esc(u.role)+' · '+u.project_count+' 个项目 · '+(u.status==="active"?"正常":"已停用")+'</small><label>项目上限<input class="in" data-limit type="number" min="1" max="500" value="'+u.project_limit+'"></label><div class="admin-actions"><button class="btn" data-act="limit">保存上限</button><button class="btn" data-act="kick">踢出登录</button><button class="btn" data-act="status">'+(u.status==="active"?"封禁":"解除封禁")+'</button></div></div>'}).join("")||'<p class="mute">暂无账户。</p>';
+  root.onclick=function(e){var b=e.target.closest("[data-act]");if(!b)return;var row=b.closest(".admin-user"),u=users.find(function(x){return x.id===row.dataset.user}),body={};
+   if(b.dataset.act==="limit")body.projectLimit=Number(row.querySelector("[data-limit]").value);
+   if(b.dataset.act==="kick")body.revokeSessions=true;
+   if(b.dataset.act==="status")body.status=u.status==="active"?"disabled":"active";
+   b.disabled=true;A().admin.update(u.id,body).then(function(){toast("账户设置已更新");openAdmin()}).catch(function(x){toast("操作失败："+x.message);b.disabled=false})
+  }
+ }).catch(function(e){var root=$("admin-users");if(root)root.textContent="账户列表读取失败："+e.message})
+}
 /* ---------- 项目 ---------- */
 function toHome(){go("s-home",loadHome)}
-function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';$("lastw").innerHTML="";
- A().projects.list().then(function(ps){$("hc").textContent=ps.length+" 个项目 · 云端空间";var p=ps[0],h="";
+function loadHome(){
+ $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';$("lastw").innerHTML="";
+ var oldAdmin=$("adm");if(oldAdmin)oldAdmin.remove();
+ if(ST.user&&ST.user.role==="admin"){var ab=document.createElement("button");ab.id="adm";ab.className="btn";ab.textContent="账户管理";ab.onclick=openAdmin;$("hn").before(ab)}
+ A().projects.list().then(function(ps){
+  ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
+  var p=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
   if(p)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(p.type)+'</span><h2>'+esc(p.title)+'</h2><span class="mute">最近更新于 '+fmt(p.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(p.id)+'">继续创作</button></div>';
-  ps.forEach(function(p){h+='<button class="pj" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.type)+' / '+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button>'});
-  $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP;ST.ps=ps}).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" onclick="loadHome()">重试</button></div>'})}
+  var h="",order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","分镜头创作","其他视听项目"];
+  ps.sort(function(a,b){var ai=order.indexOf(a.type),bi=order.indexOf(b.type);return(ai<0?99:ai)-(bi<0?99:bi)||new Date(b.updatedAt)-new Date(a.updatedAt)});
+  ps.forEach(function(p){h+='<div class="project-card" data-kind="'+esc(p.type)+'"><button class="pj" data-type="'+esc(p.type)+'" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.type)+' / '+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button><button class="project-delete" data-delete="'+esc(p.id)+'" title="删除项目" aria-label="删除项目">×</button></div>'});
+  $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP
+ }).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" id="retry-home">重试</button></div>';var b=$("retry-home");if(b)b.onclick=loadHome})
+}
 $("hr").onclick=loadHome;$("hn").onclick=newP;
-$("s-home").onclick=function(e){var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];openP(p)}var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)};
+$("s-home").onclick=function(e){
+ var del=e.target.closest("[data-delete]");
+ if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;if(confirm("删除这个项目？项目及其创作材料将从工作台移除。"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
+ var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p)openP(p)}
+ var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
+};
 $("lo").onclick=function(){A().auth.logout().then(function(){ST.user=null;go("s-auth")})};
 function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="40"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
@@ -418,8 +445,15 @@ function mark(p){if(ST.kind!="script"){$("ft").textContent="结构化材料";ret
  var s=p;while(s&&!s.dataset.n)s=s.previousElementSibling;var n=s?s.dataset.n:"",m=[].indexOf.call(pa.children,p)+1,pg=pageOf(p);
  $("ft").textContent=(T.filter(function(t){return t[1]==k})[0]||["动作"])[0]+" · "+(n?"第 "+n+" 场 · ":"")+"第 "+pg+" / "+(ST.pages||1)+" 页 · 第 "+m+" 行";hiPane(n,pg);asst(p)}
 document.addEventListener("selectionchange",function(){mark(curP())});
-function openP(p){ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside");
- A().docs.list(p.id).then(function(ds){ST.docs=ds;var h="",g="";ds.forEach(function(d){if(d.group!=g){g=d.group;h+='<div class="gp">'+esc(g)+"</div>"}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+"</b><small>"+esc(d.hint)+"</small></button>"});$("mats").innerHTML='<i class="hl" id="hl"></i>'+h;go("s-edit",function(){loadDoc(ds[0].id,true)});tabP("scn")})}
+function openP(p){
+ ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
+ A().docs.list(p.id).then(function(ds){
+  ST.docs=ds;var h="",g="";
+  ds.forEach(function(d){if(d.group!==g){g=d.group;h+='<div class="gp">'+esc(g)+'</div>'}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.hint)+'</small></button>'});
+  $("mats").innerHTML='<i class="hl" id="hl"></i>'+h;
+  go("s-edit",function(){if(ds.length)loadDoc(ds[0].id,true);else toast("该项目暂无创作材料")});tabP("scn")
+ }).catch(function(e){toast("材料目录加载失败："+e.message)})
+}
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)})}};
 function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
  var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
