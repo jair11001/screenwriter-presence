@@ -26,7 +26,7 @@ jobs:
 
       - name: Fetch official submission notices
         env:
-          SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest?refresh=bootstrap-20261204
+          SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest?refresh=bootstrap-20261204&debug=1
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --retry 3 --retry-delay 5 "$SUBMISSION_API" -o /tmp/submissions-source.json
@@ -35,6 +35,7 @@ jobs:
           const source = JSON.parse(readFileSync('/tmp/submissions-source.json', 'utf8'));
           const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
           console.log('Discovery source:', JSON.stringify((source.groups || []).map(group => ({ category: group.category, searchStatus: group.searchStatus, found: (group.items || []).length }))));
+          console.log('Discovery diagnostics:', JSON.stringify(source.diagnostics || {}));
           const groups = (source.groups || []).map(group => {
             const latest = new Map();
             for (const item of group.items || []) {
