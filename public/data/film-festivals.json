@@ -1700,8 +1700,8 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第57届（2026）",
-        "note": "2026年11月20日至28日在果阿举行，主题为“Stories Without Borders”。已核验官方章程与届次资料；金孔雀等竞赛获奖名单尚待逐项核对。",
-        "sourceUrl": "https://www.iffigoa.org/hi/images/pdfs/57th%20IFFI_Final.pdf"
+        "note": "官方资料确认2026年11月20日至28日于果阿举行，主题为“Stories Without Borders”；已核验届次与竞赛奖项设置，主竞赛获奖名单仍待官方获奖公告逐项录入。",
+        "sourceUrl": "https://www.iffigoa.org/media/news-and-update"
       }
     },
     {
@@ -3396,7 +3396,7 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第20届（2026）",
-        "note": "官方竞赛章程已确认主竞赛、FIRST FRAME、FIRST PIONEER及奖项设置；本轮尚未核实完整获奖名单。",
+        "note": "官方章程确认2026年7月17日至25日在西宁举行，设主竞赛、FIRST FRAME、FIRST PIONEER三大竞赛板块及最佳剧本等奖项；本轮未找到完整官方获奖名单，暂不以入围信息代替获奖。",
         "sourceUrl": "https://www.firstfilm.org.cn/wp-content/uploads/2025/12/The-20th-FIRST-International-Film-Festival-General-Guidelines-for-Competition-Submission-and-Participation.pdf"
       }
     },
@@ -3532,11 +3532,131 @@
       "intro": "东南亚重要国际电影节，支持区域电影、独立创作与亚洲新导演。",
       "officialUrl": "https://sgiff.com/",
       "archiveUrl": "https://sgiff.com/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第37届（2026）",
+          "jury": "Silver Screen Awards评审团；各单元完整评委信息以官方页面为准。",
+          "theme": "收录亚洲长片竞赛及东南亚短片竞赛的主要奖项；项目创投奖与荣誉奖不混入影片获奖记录。",
+          "sourceUrl": "https://sgiff.com/silver-screen-awards/",
+          "films": [
+            {
+              "title": "Ah Girl",
+              "awards": [
+                "Asian Feature Film Competition·最佳亚洲长片"
+              ],
+              "country": "新加坡",
+              "director": "Ang Geck Geck",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Burn",
+              "awards": [
+                "Asian Feature Film Competition·评审团特别奖"
+              ],
+              "country": "日本",
+              "director": "Makoto Nagahisa",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "No Good Men",
+              "awards": [
+                "Asian Feature Film Competition·最佳导演（Shahrbanoo Sadat）"
+              ],
+              "country": "阿富汗、德国",
+              "director": "Shahrbanoo Sadat",
+              "writer": "Shahrbanoo Sadat",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Elephants in the Fog",
+              "awards": [
+                "Asian Feature Film Competition·最佳表演（Pushpa Thing Lama）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Four Seasons in Java",
+              "awards": [
+                "Asian Feature Film Competition·最佳表演（Putri Marino）"
+              ],
+              "country": "印度尼西亚",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Golden Island",
+              "awards": [
+                "Southeast Asian Short Film Competition·最佳短片"
+              ],
+              "country": "印度尼西亚",
+              "director": "Arief Budiman",
+              "writer": "Arief Budiman",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Vaterland (or A Bule Named Yanto)",
+              "awards": [
+                "Southeast Asian Short Film Competition·评审团特别奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Berthold Wahjudi",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Singapore God",
+              "awards": [
+                "Southeast Asian Short Film Competition·最佳新加坡短片"
+              ],
+              "country": "新加坡",
+              "director": "EXYL",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "The Bovine Comedy",
+              "awards": [
+                "Southeast Asian Short Film Competition·最佳导演（Ratchapoom Boonbunchachoke）"
+              ],
+              "country": "泰国",
+              "director": "Ratchapoom Boonbunchachoke",
+              "writer": "Ratchapoom Boonbunchachoke",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            },
+            {
+              "title": "Flame of the Forest",
+              "awards": [
+                "Southeast Asian Short Film Competition·最佳表演（Sarah Lingam）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+              "sourceUrl": "https://sgiff.com/silver-screen-awards/"
+            }
+          ]
+        }
+      ],
       "latestEdition": {
         "year": 2026,
         "edition": "第37届（2026）",
-        "note": "官方资料确认本届于2026年10月21日至11月1日举行，Silver Screen Awards于10月31日颁发；获奖影片清单待补。",
+        "note": "已录入官方Silver Screen Awards主要影片奖项。",
         "sourceUrl": "https://sgiff.com/silver-screen-awards/"
       }
     },
