@@ -1,7 +1,25 @@
+import { createHmac } from 'node:crypto'
 import { chromium } from 'playwright'
 
 const baseURL = process.env.BASE_URL || 'https://screenwriter-presence.pages.dev'
 const apiURL = process.env.API_URL || 'https://screenwriter-presence-api.shanshifilm.workers.dev'
+const jwtSecret = process.env.JWT_SECRET
+if (!jwtSecret || jwtSecret.length < 32) throw new Error('JWT_SECRET is missing or shorter than 32 characters; live auth verification cannot run.')
+
+function makeLiveToken() {
+  const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url')
+  const header = encode({ alg: 'HS256', typ: 'JWT' })
+  const payload = encode({
+    sub: '00000000-0000-4000-8000-000000000099',
+    email: 'live-smoke@screenwriter-presence.invalid',
+    exp: Math.floor(Date.now() / 1000) + 3600,
+  })
+  const input = `${header}.${payload}`
+  const signature = createHmac('sha256', jwtSecret).update(input).digest('base64url')
+  return `${input}.${signature}`
+}
+
+const liveToken = makeLiveToken()
 const browser = await chromium.launch({ headless: true })
 
 async function verifyLivePage(viewport) {
@@ -34,34 +52,56 @@ async function verifyLivePage(viewport) {
       throw new Error(`[${viewport.name}] transition curtains still cover the page: ${JSON.stringify(visual)}`)
     }
     if (visual.documentWidth > visual.viewportWidth + 1) throw new Error(`[${viewport.name}] horizontal overflow: ${JSON.stringify(visual)}`)
-    if (errors.length) throw new Error(`[${viewport.name}] JavaScript runtime errors: ${errors.join('; ')}`)
-
     await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
 
-    // This runs in the real browser against the deployed Worker. The deliberately
-    // invalid token should produce a readable 401, not a CORS/network failure.
-    const api = await page.evaluate(async url => {
+    // Put a valid JWT signed with the production secret into this browser's
+    // localStorage, then exercise the actual page boot, /auth/me and /projects.
+    await page.evaluate(token => localStorage.setItem('screenwriter-presence-token', token), liveToken)
+    const projectsResponse = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
+    await page.reload({ waitUntil: 'networkidle', timeout: 45000 })
+    await page.locator('#s-home:not([hidden])').waitFor({ timeout: 20000 })
+    const projects = await projectsResponse
+    if (!projects.ok()) throw new Error(`[${viewport.name}] authenticated project list failed: HTTP ${projects.status()}`)
+    await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
+    const home = await page.evaluate(() => ({
+      authHidden: document.querySelector('#s-auth').hidden,
+      homeVisible: !document.querySelector('#s-home').hidden,
+      projectCount: document.querySelector('#hc').textContent,
+      createProjectVisible: !!document.querySelector('#np') && document.querySelector('#np').getBoundingClientRect().width > 0,
+      width: document.documentElement.scrollWidth,
+      viewport: window.innerWidth,
+    }))
+    if (!home.authHidden || !home.homeVisible || !home.createProjectVisible) throw new Error(`[${viewport.name}] valid session did not enter the real workspace: ${JSON.stringify(home)}`)
+    if (home.width > home.viewport + 1) throw new Error(`[${viewport.name}] authenticated workspace has horizontal overflow: ${JSON.stringify(home)}`)
+    await page.screenshot({ path: `artifacts/live-production-workspace-${viewport.name}.png`, fullPage: true })
+
+    // Exercise valid and invalid bearer tokens from the real browser. A CORS
+    // failure rejects fetch; a working API returns 200 and 401 respectively.
+    const api = await page.evaluate(async ({ url, token }) => {
       const healthResponse = await fetch(url + '/api/health')
       const health = await healthResponse.json()
-      const sessionResponse = await fetch(url + '/api/auth/me', {
-        headers: { Authorization: 'Bearer deliberately-invalid-e2e-token' },
-      })
-      const session = await sessionResponse.json()
+      const validResponse = await fetch(url + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
+      const validSession = await validResponse.json()
+      const invalidResponse = await fetch(url + '/api/auth/me', { headers: { Authorization: 'Bearer deliberately-invalid-e2e-token' } })
+      const invalidSession = await invalidResponse.json()
       return {
-        healthStatus: healthResponse.status,
-        health,
-        sessionStatus: sessionResponse.status,
-        session,
+        healthStatus: healthResponse.status, health,
+        validStatus: validResponse.status, validSession,
+        invalidStatus: invalidResponse.status, invalidSession,
       }
-    }, apiURL)
+    }, { url: apiURL, token: liveToken })
     if (api.healthStatus !== 200 || api.health?.ok !== true || api.health?.database !== 'connected' ||
         api.health?.users_table !== 'ready' || api.health?.jwt_secret_configured !== true) {
       throw new Error(`[${viewport.name}] live API/database/JWT health check failed: ${JSON.stringify(api.health)}`)
     }
-    if (api.sessionStatus !== 401 || !api.session?.error) {
-      throw new Error(`[${viewport.name}] authenticated API CORS/session check failed: ${JSON.stringify(api)}`)
+    if (api.validStatus !== 200 || api.validSession?.user?.email !== 'live-smoke@screenwriter-presence.invalid') {
+      throw new Error(`[${viewport.name}] production JWT could not authenticate: ${JSON.stringify(api.validSession)}`)
     }
-    console.log(`Live production browser passed (${viewport.name}): rendered login, curtain animation, no runtime errors, responsive width, API health, database/JWT configuration, and readable CORS-protected 401.`)
+    if (api.invalidStatus !== 401 || !api.invalidSession?.error) {
+      throw new Error(`[${viewport.name}] invalid token was not rejected cleanly: ${JSON.stringify(api.invalidSession)}`)
+    }
+    if (errors.length) throw new Error(`[${viewport.name}] JavaScript runtime errors: ${errors.join('; ')}`)
+    console.log(`Live production browser passed (${viewport.name}): visible login, curtain animation, authenticated page boot, real /auth/me and /projects, database/JWT health, valid/invalid token checks, CORS, and responsive layout.`)
   } finally {
     await page.close()
   }
