@@ -108,16 +108,6 @@ async function verifyProductionWorkspace(viewport) {
   await page.waitForFunction(() => document.querySelector('#clap')?.classList.contains('go'))
   if (revisionRows.length !== 1) throw new Error(`[${viewport.name}] version was not created through the API`)
 
-  // Category-specific template regression: relationship records must not inherit research-note copy.
-  const relationButton = page.locator('#mats .mt').filter({ hasText: '人物关系表' })
-  await relationButton.waitFor({ state: 'visible' })
-  if ((await relationButton.innerText()).includes('采风')) throw new Error(`[${viewport.name}] relationship material received documentary research hint`)
-  await relationButton.click()
-  await page.locator('#pa .relation-guide').waitFor({ state: 'visible' })
-  for (const label of ['人物A','人物B','关系性质','形成原因','利益或情感连接','潜在矛盾','关系变化节点']) {
-    if (!(await page.locator('#pa').getByText(label, { exact: true }).count())) throw new Error(`[${viewport.name}] relationship template missing field: ${label}`)
-  }
-
   // Real client-side exports: TXT, DOCX package and Final Draft XML must all download.
   await page.locator('#ex').click()
   await page.locator('[data-f="txt"]').click()
@@ -140,6 +130,17 @@ async function verifyProductionWorkspace(viewport) {
   await page.locator('#xg').click()
   const fdxDownload = await fdxPromise
   if (!fdxDownload.suggestedFilename().endsWith('.fdx')) throw new Error('Final Draft export has the wrong filename')
+
+
+  // Category-specific template regression: relationship records must not inherit research-note copy.
+  const relationButton = page.locator('#mats .mt').filter({ hasText: '人物关系表' })
+  await relationButton.waitFor({ state: 'visible' })
+  if ((await relationButton.innerText()).includes('采风')) throw new Error(`[${viewport.name}] relationship material received documentary research hint`)
+  await relationButton.click()
+  await page.locator('#pa .relation-guide').waitFor({ state: 'visible' })
+  for (const label of ['人物A','人物B','关系性质','形成原因','利益或情感连接','潜在矛盾','关系变化节点']) {
+    if (!(await page.locator('#pa').getByText(label, { exact: true }).count())) throw new Error(`[${viewport.name}] relationship template missing field: ${label}`)
+  }
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
   if (overflow) throw new Error(`[${viewport.name}] production workspace has horizontal overflow`)
