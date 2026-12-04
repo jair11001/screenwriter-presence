@@ -147,7 +147,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   if (!dashboardTheme) throw new Error(`[${viewport.name}] 正式工作台夜场主题未应用`)
   if (await page.locator('.dashboard-shell > .sidebar').isVisible()) throw new Error(`[${viewport.name}] 旧版侧边栏仍显示`)
   await page.screenshot({ path: `artifacts/production-dashboard-${viewport.name}.png`, fullPage: true })
-  await page.locator('.project-card').click()
+  await page.locator('.project-cover').click()
   await page.locator('.script-prose').waitFor({ state: 'visible' })
   await page.waitForTimeout(200)
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH')
