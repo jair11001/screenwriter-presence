@@ -917,7 +917,7 @@ export default function App() {
           <header className="sw-topbar">
             <button className="sw-back" onClick={()=>transitionView('projects')}>← 项目档案</button>
             <div className="sw-project-title"><span>SCREENWRITER / WORKSPACE</span><h2>{active.title}</h2><small>{active.project_type}　·　{active.status}　·　{activeMaterial?.title??'正在加载材料'}</small></div>
-            <div className="sw-top-actions"><span className={'sw-save-state '+saved}><i/>{saved==='saving'?'正在同步':saved==='offline'?'离线草稿':saved==='conflict'?'保存冲突':saved==='error'?'保存失败':'已同步'}</span><button onClick={()=>void saveVersion()}><Save size={14}/> 保存版本</button><button onClick={()=>void openHistory()}><BookOpen size={14}/> 历史版本</button><details className="export-menu"><summary><Download size={14}/> 导出</summary><div className="export-menu-popover"><button type="button" onClick={()=>void exportDocx()}>Word 文档（DOCX）</button><button type="button" onClick={exportPdf}>打印 / 保存 PDF</button><button type="button" onClick={exportTxt}>纯文本（TXT）</button></div></details></div>
+            <div className="sw-top-actions"><button type="button" className="sw-inspector-toggle" aria-expanded={drawerOpen} onClick={()=>setDrawerOpen(v=>!v)}>创作面板</button><span className={'sw-save-state '+saved}><i/>{saved==='saving'?'正在同步':saved==='offline'?'离线草稿':saved==='conflict'?'保存冲突':saved==='error'?'保存失败':'已同步'}</span><button onClick={()=>void saveVersion()}><Save size={14}/> 保存版本</button><button onClick={()=>void openHistory()}><BookOpen size={14}/> 历史版本</button><details className="export-menu"><summary><Download size={14}/> 导出</summary><div className="export-menu-popover"><button type="button" onClick={()=>void exportDocx()}>Word 文档（DOCX）</button><button type="button" onClick={exportPdf}>打印 / 保存 PDF</button><button type="button" onClick={exportTxt}>纯文本（TXT）</button></div></details></div>
           </header>
           <div className="sw-workspace-grid">
             <aside className="sw-material-rail" aria-label="真实创作材料">
@@ -939,7 +939,7 @@ export default function App() {
               </div>
               <footer className="sw-editor-footer"><span>{notice||'自动保存开启 · 支持离线草稿'}</span><span>{words.toLocaleString()} 字</span><span>目标 {targetMinWords.toLocaleString()}–{wordTarget.toLocaleString()} 字</span></footer>
             </div>
-            <aside className="sw-inspector">
+            <aside className={drawerOpen?"sw-inspector is-open":"sw-inspector"} aria-label="创作辅助面板">
               <nav className="sw-inspector-tabs" aria-label="创作辅助面板">
                 <button className={workspacePanel==='scenes'?'active':''} onClick={()=>setWorkspacePanel('scenes')}>场景</button><button className={workspacePanel==='pages'?'active':''} onClick={()=>setWorkspacePanel('pages')}>页面</button><button className={workspacePanel==='assist'?'active':''} onClick={()=>setWorkspacePanel('assist')}>辅助</button><button className={workspacePanel==='versions'?'active':''} onClick={()=>{setWorkspacePanel('versions');void openHistory()}}>版本</button>
               </nav>
