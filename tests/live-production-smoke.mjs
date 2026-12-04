@@ -77,10 +77,17 @@ async function verifyLivePage(viewport, createProject) {
     await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
 
     // Real production login against a short-lived test account created for this run.
+    await page.locator('#em').fill(testEmail)
+    await page.locator('#pw').fill('deliberately-wrong-password')
+    const rejectedLoginPromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/login' && r.request().method() === 'POST', { timeout: 20000 })
+    await page.locator('#ab').click()
+    const rejectedLogin = await rejectedLoginPromise
+    await page.waitForFunction(() => document.querySelector('#ae')?.textContent.includes('邮箱或密码不正确'))
+    if (rejectedLogin.status() !== 401) throw new Error(`[${viewport.name}] invalid credentials were not rejected with 401`)
+
     const loginResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/login' && r.request().method() === 'POST', { timeout: 20000 })
     const sessionResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/me' && r.request().method() === 'GET', { timeout: 20000 })
     const projectsResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
-    await page.locator('#em').fill(testEmail)
     await page.locator('#pw').fill(testPassword)
     await page.locator('#ab').click()
     await page.locator('#s-home:not([hidden])').waitFor({ timeout: 25000 })
