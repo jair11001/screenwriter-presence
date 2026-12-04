@@ -606,11 +606,12 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   const discover=async(url:string,engine:string)=>{
     const response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
     if(!response.ok)throw new Error('RSS search unavailable')
-    const parsed=parseRss(await response.text())
+    const body=await response.text()
+    const parsed=parseRss(body)
     const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
     if(diagnostics){
       const detail=diagnostics[category.key]??(diagnostics[category.key]={})
-      detail[engine]={rssCount:parsed.length,candidateCount:candidates.length,sample:parsed.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost,linkHost:(()=>{try{return new URL(x.link).hostname}catch{return ''}})()}))}
+      detail[engine]={httpStatus:response.status,rssCount:parsed.length,candidateCount:candidates.length,bodySample:body.slice(0,420),sample:parsed.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost,linkHost:(()=>{try{return new URL(x.link).hostname}catch{return ''}})()}))}
     }
     return candidates
   }
@@ -657,13 +658,13 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
     return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
   }
   let candidates:ReturnType<typeof parseRss>=[]
-  try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans','google')}catch{}
+  try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans','google')}catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.googleError=String(error)}}
   let results=candidates.length?await verify(candidates):[]
   if(!results.length){
     try{
       candidates=await discover('https://www.bing.com/news/search?q='+q+'&format=rss','bing')
       results=await verify(candidates)
-    }catch{}
+    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.bingError=String(error)}}
   }
   if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
   return results
