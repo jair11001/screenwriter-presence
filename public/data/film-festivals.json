@@ -234,6 +234,14 @@
     {
       "title": "HKIFF50完整获奖名单报道",
       "url": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+    },
+    {
+      "title": "SXSW 2026评审团与特别奖原始公告",
+      "url": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+    },
+    {
+      "title": "SXSW 2026观众奖原始公告",
+      "url": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
     }
   ],
   "festivals": [
@@ -2963,7 +2971,391 @@
       "intro": "融合电影、电视、音乐与科技文化，强调新锐内容和跨媒介创新。",
       "officialUrl": "https://www.sxsw.com/festivals/film/",
       "archiveUrl": "https://www.sxsw.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第33届（2026）",
+          "jury": "官方评审团涵盖叙事长片、纪录长片、短片、动画、午夜短片、XR等单元；各单元评委名单见SXSW Jury & Special Awards原始公告。",
+          "theme": "本届共展映120部长片、52部短片及20部音乐视频；本档案收录电影、短片、XR评审奖与观众奖，不将音乐人Grulke奖或TV项目奖混入电影获奖名单。",
+          "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf",
+          "officialAudienceSourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf",
+          "films": [
+            {
+              "title": "Wishful Thinking",
+              "awards": [
+                "叙事长片竞赛·评审团最佳影片"
+              ],
+              "country": "美国",
+              "director": "Graham Parkes",
+              "writer": "Graham Parkes",
+              "synopsis": "一对拥有强烈吸引力的情侣逐渐发现，他们之间的化学反应会对外部世界产生巨大影响。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "The Snake",
+              "awards": [
+                "叙事长片竞赛·评审团表演特别奖（Susan Kent）"
+              ],
+              "country": "爱尔兰",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Plantman & Blondie: A Dress Up Gang Film",
+              "awards": [
+                "叙事长片竞赛·编剧特别奖",
+                "叙事长片竞赛·观众奖",
+                "Green Lens Award"
+              ],
+              "country": "美国",
+              "director": "Robb Boardman",
+              "writer": "Robb Boardman、Cory Loykasek、Donny Divianian、Frankie Quinones",
+              "synopsis": "一部以荒诞喜剧讨论社会孤立、邻里关系与人与自然联结的群像作品。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Summer 2000: The X-Cetra Story",
+              "awards": [
+                "纪录长片竞赛·评审团最佳影片"
+              ],
+              "country": "美国",
+              "director": "Ayden Mayeri",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "影片追踪四位女性的关系与童年创造力，观察成长如何改变她们的友谊和自我认知。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "The Last Critic",
+              "awards": [
+                "纪录长片竞赛·评审团特别奖"
+              ],
+              "country": "美国",
+              "director": "Matty Wishnow",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Stormbound",
+              "awards": [
+                "纪录长片竞赛·评审团特别奖"
+              ],
+              "country": "美国",
+              "director": "Miko Lim",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Over Your Dead Body",
+              "awards": [
+                "Headliner单元·观众奖"
+              ],
+              "country": "美国",
+              "director": "Jorma Taccone",
+              "writer": "Nick Kocher、Brian McElhaney",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "The Ascent",
+              "awards": [
+                "纪录长片竞赛·观众奖"
+              ],
+              "country": "美国",
+              "director": "Edward Drake、Scott Veltri、Francis Cronin",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Campeón Gabacho",
+              "awards": [
+                "Narrative Spotlight·观众奖"
+              ],
+              "country": "墨西哥",
+              "director": "Jonás Cuarón",
+              "writer": "Jonás Cuarón、Aura Xilonen",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Ceremony",
+              "awards": [
+                "Documentary Spotlight·观众奖"
+              ],
+              "country": "加拿大",
+              "director": "Banchi Hanuse",
+              "writer": "Banchi Hanuse",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Never After Dark",
+              "awards": [
+                "Midnighter·观众奖"
+              ],
+              "country": "美国、日本",
+              "director": "Dave Boyle",
+              "writer": "Dave Boyle",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Daughters of the Forest",
+              "awards": [
+                "Visions·观众奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Otilia Portillo Padua",
+              "writer": "Otilia Portillo Padua",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Mickey",
+              "awards": [
+                "Global·观众奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Dano García",
+              "writer": "Dano García、Tonatiuh Israel",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Noah Kahan: Out of Body",
+              "awards": [
+                "24 Beats Per Second·观众奖"
+              ],
+              "country": "美国",
+              "director": "Nick Sweeney",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Cookie Queens",
+              "awards": [
+                "Festival Favorite·观众奖"
+              ],
+              "country": "美国",
+              "director": "Alysa Nahmias",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Souvenir",
+              "awards": [
+                "叙事短片竞赛·评审团最佳影片"
+              ],
+              "country": "美国",
+              "director": "Renée Marie Petropoulos",
+              "writer": "Renée Marie Petropoulos",
+              "synopsis": "官方评审称影片以亲密视角处理爱情、信任与被观看的脆弱感。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Supper",
+              "awards": [
+                "叙事短片竞赛·评审团特别奖"
+              ],
+              "country": "美国",
+              "director": "Savannah Braswell",
+              "writer": "Savannah Braswell",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "In The Morning Sun",
+              "awards": [
+                "纪录短片竞赛·评审团最佳影片"
+              ],
+              "country": "菲律宾、美国",
+              "director": "Serville Poblete",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "影片通过回乡经验呈现一个家庭的幽默、恐惧、失落与情感牵连。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Eructation",
+              "awards": [
+                "纪录短片竞赛·评审团特别奖"
+              ],
+              "country": "美国",
+              "director": "Victoria Trow",
+              "writer": "Victoria Trow",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Paper Trail",
+              "awards": [
+                "动画短片竞赛·评审团最佳影片",
+                "动画短片竞赛·观众奖"
+              ],
+              "country": "美国",
+              "director": "Don Hertzfeldt",
+              "writer": "Don Hertzfeldt",
+              "synopsis": "影片从一张空白纸页出发，以手绘涂鸦记录一个人物的一生。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Hag",
+              "awards": [
+                "动画短片竞赛·评审团特别奖"
+              ],
+              "country": "英国",
+              "director": "Anna Ginsburg",
+              "writer": "Anna Ginsburg",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Tongue",
+              "awards": [
+                "Midnight短片竞赛·评审团最佳影片"
+              ],
+              "country": "韩国",
+              "director": "Lim Da-seul",
+              "writer": "Lim Da-seul",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Man Eating Pussy",
+              "awards": [
+                "Midnight短片竞赛·评审团特别奖"
+              ],
+              "country": "美国",
+              "director": "Emily Lawson",
+              "writer": "Emily Lawson",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Forcefield of Love",
+              "awards": [
+                "Texas短片竞赛·评审团最佳影片"
+              ],
+              "country": "美国",
+              "director": "Liz Moskowitz、Riley Engemoen",
+              "writer": "Liz Moskowitz、Riley Engemoen",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Stalin Boys",
+              "awards": [
+                "Texas短片竞赛·评审团群像表演特别奖；Texas短片观众奖"
+              ],
+              "country": "美国",
+              "director": "Ora DeKornfeld、Bianca Giaever",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "We Were Here",
+              "awards": [
+                "叙事短片竞赛·观众奖",
+                "Redbreast Unhidden Award"
+              ],
+              "country": "印度",
+              "director": "Pranav Bhasin",
+              "writer": "Pranav Bhasin",
+              "synopsis": "官方评审称影片以简洁幽默的视角观察科技如何进入日常生活。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "I Got My Brother",
+              "awards": [
+                "纪录短片竞赛·观众奖"
+              ],
+              "country": "美国",
+              "director": "Victor K. Gabriel",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "The Seeing Eye Dog Who Saw Too Much",
+              "awards": [
+                "Midnight短片竞赛·观众奖"
+              ],
+              "country": "美国",
+              "director": "Eric Jackowitz",
+              "writer": "Eric Jackowitz",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/Film-TV-Festival-Audience-Awards-Release.pdf"
+            },
+            {
+              "title": "Stages",
+              "awards": [
+                "SXSW Best of Texas Award"
+              ],
+              "country": "美国",
+              "director": "Ryan Booth",
+              "writer": "Ryan Booth",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "The Peril at Pincer Point",
+              "awards": [
+                "NEON Auteur Award"
+              ],
+              "country": "美国",
+              "director": "Jake Kuhn、Noah Stratton-Twine",
+              "writer": "Jake Kuhn、Noah Stratton-Twine",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "Body Proxy",
+              "awards": [
+                "XR Experience·评审团最佳作品"
+              ],
+              "country": "美国",
+              "director": "Danny Cannizzaro、Samantha Gorman",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "The Forgotten War",
+              "awards": [
+                "XR Experience·评审团特别奖"
+              ],
+              "country": "韩国、法国",
+              "director": "Hayoun Kwon",
+              "writer": "Hayoun Kwon",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            },
+            {
+              "title": "A Long Goodbye",
+              "awards": [
+                "Agog Immersive Impact Award"
+              ],
+              "country": "比利时、荷兰、卢森堡",
+              "director": "Kate Voet、Victor Maes",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第33届（2026）",
+        "note": "已录入官方评审奖、特别奖与观众奖；长片、短片、XR各类别均保留原始奖项层级。",
+        "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
+      }
     },
     {
       "id": "bfi-london",
