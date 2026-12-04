@@ -412,7 +412,7 @@ function rd(el){if(!el.firstElementChild)return clean(el.textContent).replace(/\
 function ced(root){return[].slice.call(root.querySelectorAll('[contenteditable="true"]'))}
 function readModel(k,root){
  if(k=="script"){var b=[];[].forEach.call(root.children,function(p){if(p.tagName!="P"&&p.tagName!="DIV")return;var t=p.getAttribute("data-t")||"";b.push([TYPES[t]?t:"",rd(p).replace(/\n/g," ")])});return{v:2,k:k,b:b}}
- var f=ced(root).filter(function(e){return!e.closest(".it")}).map(rd);
+ var f=[].slice.call(root.querySelectorAll("[data-field], [contenteditable='true']")).filter(function(e){return!e.closest(".it")}).map(function(e){return e.matches("select,input,textarea")?e.value:rd(e)});
  var l=[].map.call(root.querySelectorAll(".lst"),function(ls){return[].filter.call(ls.children,function(c){return c.classList.contains("it")&&!c.hasAttribute("data-del")}).map(function(it){return ced(it).map(rd)})});
  return{v:2,k:k,f:f,l:l}}
 function sane(k,c){if(!c||typeof c!="object")return null;
@@ -425,9 +425,9 @@ function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln
 function buildDoc(k,m,d){pa.textContent="";
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[["s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
- var box=document.createElement("div");box.innerHTML=KIND[k]();while(box.firstChild)pa.appendChild(box.firstChild);
+ var box=document.createElement("div");box.innerHTML=(KIND[k]||KIND.notes)();while(box.firstChild)pa.appendChild(box.firstChild);
  if(!m)return;
- ced(pa).filter(function(e){return!e.closest(".it")}).forEach(function(e,i){if(m.f&&i<m.f.length)put(e,m.f[i])});
+ [].slice.call(pa.querySelectorAll("[data-field], [contenteditable='true']")).filter(function(e){return!e.closest(".it")}).forEach(function(e,i){if(m.f&&i<m.f.length){if(e.matches("select,input,textarea"))e.value=m.f[i];else put(e,m.f[i])}});
  [].forEach.call(pa.querySelectorAll(".lst"),function(ls,i){var items=m.l&&m.l[i];if(!items)return;var ad=ls.parentNode.querySelector("[data-add]"),t=ad&&ad.dataset.add;if(!t||!TP[t])return;ls.textContent="";
   items.forEach(function(vals){ls.insertAdjacentHTML("beforeend",TP[t]());var it=ls.lastElementChild;ced(it).forEach(function(e,j){put(e,vals[j])})})})}
 function still(){pa.querySelectorAll(".it,.fd,.sy,h2").forEach(function(e){e.style.animation="none"})}
@@ -556,18 +556,22 @@ $("ex").onclick=function(){modal('<h3>导出与交付</h3><label>格式</label><
  $("xg").onclick=function(){var f=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="排版中…";flush().then(function(){return A().export(ST.proj.id,{format:f})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}};
 /* ---------- v3：分材料视图 / 格式辅助 / 质感交互 ---------- */
 function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?a.innerText.replace(/\s/g,"").length:0)+(b?b.innerText.replace(/\s/g,"").length:0)}
-function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-ph="'+ph+'"></div></div>'}
-function E(ph,c){return'<div contenteditable="true" class="'+(c||"")+'" data-ph="'+ph+'"></div>'}
+function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-field data-ph="'+ph+'"></div></div>'}
+function E(ph,c){return'<div contenteditable="true" data-field class="'+(c||"")+'" data-ph="'+ph+'"></div>'}
 var X='<span class="mv2"><button data-up aria-label="上移" title="上移">↑</button><button data-dn aria-label="下移" title="下移">↓</button></span><button class="x" data-x aria-label="删除">×</button>';
-var TP={char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"}};
+var TP={shot:function(){return'<div class="it shot-row">'+X+F("镜号","如 01-01")+F("时长","秒")+F("景别","远景 / 全景 / 中景 / 近景 / 特写")+F("运动方式","固定 / 推 / 拉 / 摇 / 移 / 跟 / 升降 / 手持")+F("画面内容","人物动作、构图与画面信息")+F("光线","光源、方向、质感")+F("声音","对白、环境声、音乐")+F("备注","")+"</div>"},char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"}};
 function LS(t,n,lb,ex){var h='<div class="wrap"><div class="lst '+(ex||"")+'">';for(var i=0;i<n;i++)h+=TP[t]();return h+'</div><button class="add" data-add="'+t+'">'+lb+"</button></div>"}
-var KIND={pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("一句话故事","谁想要什么，被什么阻止")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
-synopsis:function(){var h="";[["起","故事如何开始"],["承","矛盾如何展开"],["转","最大的转折"],["合","如何收束"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300 字<div class="b"><span></span></div></div>'},
+var KIND={pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("核心议题","作品真正要讨论的问题")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
+synopsis:function(){var h="";[["起","人物与故事如何开始"],["承","主要矛盾如何持续发展"],["转","关键转折如何改变人物处境"],["合","结局与人物命运如何落定"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 800—1500 字<div class="b"><span></span></div></div>'},
+logline:function(){return'<div class="g2">'+F("一句话故事","建议 80—120 字，交代主角、目标与核心阻碍","w")+'</div><div class="meter"><b>0</b> / 120 字<div class="b"><span></span></div></div>'},
+submission:function(){return'<div class="g2">'+F("投稿梗概（300—500字）","用于投稿材料，交代完整故事与结局","w")+'</div><div class="meter"><b>0</b> / 500 字<div class="b"><span></span></div></div>'},
+episodes:function(){var opts="";for(var i=1;i<=100;i++)opts+='<option value="第'+i+'集">第'+i+'集</option>';return'<div class="g2"><div class="fd"><label>集数</label><select data-field class="in">'+opts+'</select></div>'+F("本集标题","本集标题")+F("分集梗概","本集完整故事推进与结尾","w")+F("核心冲突","本集主要矛盾")+F("结尾钩子","推动下一集的悬念")+'</div>'},
+storyboard:function(){return'<div class="mute">分镜头创作使用独立项目类型。镜头表包含镜号、时长、景别、运动方式、画面内容、光线、声音与备注。</div>'+LS("shot",3,"＋ 添加镜头","rows")},
 chars:function(){return LS("char",1,"＋ 添加人物","cg")},world:function(){return'<div class="g3"><div>'+F("时间","故事发生的年代与时长")+"</div><div>"+F("地点","主要空间与地理")+'</div><div><div class="gl2">规则</div>'+LS("rule",2,"＋ 添加规则")+"</div></div>"},
 outline:function(){var h='<div class="g3">';["第一幕 · 建置","第二幕 · 对抗","第三幕 · 解决"].forEach(function(a){h+='<div class="act"><h4>'+a+"</h4>"+LS("beat",2,"＋ 添加节点")+"</div>"});return h+"</div>"},
 beats:function(){return'<div class="syncbar"><button class="btn" data-sync>从剧本正文同步场次</button><span>按场景标题生成分场表，已有同名场景不会重复。</span></div><div class="rh"><span></span><span>场景</span><span>人物</span><span>事件</span></div>'+LS("scene",3,"＋ 添加一场","rows")},
 script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
-revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return LS("note",2,"＋ 添加笔记","mas")}};
+revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return'<div class="g2">'+F("采风记录","时间、地点、访谈对象与现场细节","w")+F("参考影片","片名、导演、年份及可借鉴之处")+F("创作资料","史料、图片、链接来源与版权说明","w")+F("待核实事项","需要进一步查证的事实","w")+"</div>"+LS("note",2,"＋ 添加资料卡","mas")}};
 function meter(){if(ST.kind!="synopsis")return;var n=0;pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;m.style.setProperty("--w",Math.min(100,n/3)+"%")}}
 pa.addEventListener("click",function(e){
  var pbk=e.target.closest("p[data-t=pb]");if(pbk&&ST.kind=="script"){pbk.remove();afterInput(false);toast("已移除分页",{label:"撤销",fn:function(){hist(-1)}});return}
