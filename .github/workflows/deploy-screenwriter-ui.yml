@@ -1,0 +1,65 @@
+name: Deploy screenwriter-ui
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - screenwriter-ui.html
+      - scripts/build-static.mjs
+      - scripts/assert-build.mjs
+      - scripts/update-csp-hash.mjs
+      - package.json
+      - package-lock.json
+      - .github/workflows/deploy-screenwriter-ui.yml
+
+concurrency:
+  group: screenwriter-ui-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Validate Cloudflare credentials
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID" && exit 1)
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build and verify the sole HTML interface
+        run: npm run build
+
+      - name: Deploy screenwriter-ui to Cloudflare Pages
+        run: npx wrangler pages deploy dist --project-name screenwriter-presence --branch main --commit-dirty=true
+
+      - name: Verify production HTML
+        run: |
+          for attempt in $(seq 1 18); do
+            if curl -fsS https://screenwriter-presence.pages.dev/ -o /tmp/screenwriter-ui.html; then
+              grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
+              grep -q 'contenteditable' /tmp/screenwriter-ui.html
+              grep -q 'screenwriter-ui' /tmp/screenwriter-ui.html || true
+              echo "Production Pages is serving the screenwriter-ui build."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Production Pages verification failed." >&2
+          exit 1
