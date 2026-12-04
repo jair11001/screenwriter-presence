@@ -103,10 +103,12 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if curl -fsS "$PAGES_ORIGIN" -o /tmp/screenwriter-presence.html; then
-              grep -q 'id="af"' /tmp/screenwriter-presence.html && grep -q 'src="/app.js"' /tmp/screenwriter-presence.html
-              curl -fsS "$PAGES_ORIGIN/app.js" -o /tmp/screenwriter-presence-app.js
-              grep -q 'Production API adapter' /tmp/screenwriter-presence-app.js
-              curl -fsSI "$PAGES_ORIGIN/app.js" | grep -Eqi 'content-type:.*(javascript|ecmascript)'
+              grep -q 'id="root"' /tmp/screenwriter-presence.html && grep -q 'type="module"' /tmp/screenwriter-presence.html && grep -q '/assets/' /tmp/screenwriter-presence.html
+              asset=$(grep -oE '/assets/[^"]+\\.js' /tmp/screenwriter-presence.html | head -n 1)
+              test -n "$asset"
+              curl -fsS "$PAGES_ORIGIN$asset" -o /tmp/screenwriter-presence-app.js
+              grep -q 'auth-screen-redesign' /tmp/screenwriter-presence-app.js
+              curl -fsSI "$PAGES_ORIGIN$asset" | grep -Eqi 'content-type:.*(javascript|ecmascript)'
               exit 0
             fi
             sleep 5
