@@ -669,6 +669,35 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
       }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail['bingError_'+index]=String(error)}}
     }
   }
+  if(!results.length){
+    const phrase=category.query.split(/\s+OR\s+/)[0]
+    try{
+      const response=await fetch('https://html.duckduckgo.com/html/?q='+encodeURIComponent(phrase),{
+        headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (compatible; ScreenwriterPresenceBot/1.0)'},
+        signal:AbortSignal.timeout(9000)
+      })
+      const html=await response.text()
+      const discovered:ReturnType<typeof parseRss>=[]
+      for(const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
+        const attrs=match[1]
+        if(!/result__a/.test(attrs))continue
+        const href=attrs.match(/href=["']([^"']+)["']/i)?.[1]
+        if(!href)continue
+        try{
+          const parsedUrl=new URL(href, 'https://html.duckduckgo.com')
+          const embedded=parsedUrl.searchParams.get('uddg')
+          const target=embedded||parsedUrl.toString()
+          const host=new URL(target).hostname.replace(/^www\./,'')
+          if(!officialHost(host))continue
+          const title=cleanXml(match[2])
+          if(!isSolicitationTitle(title))continue
+          discovered.push({title,link:target,publishedAt:new Date().toISOString(),sourceName:host,sourceHost:host})
+        }catch{}
+      }
+      if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.duckduckgo={httpStatus:response.status,candidateCount:discovered.length,sample:discovered.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost}))}}
+      results=await verify(discovered)
+    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.duckduckgoError=String(error)}}
+  }
   if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
   return results
 }
