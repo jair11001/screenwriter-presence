@@ -312,6 +312,11 @@ TP.relation=function(){return '<div class="it">'+X+F("人物A","填写人物姓�
 TP.source=function(){return '<div class="it">'+X+F("资料名称","")+F("作者 / 发布机构","")+F("出处与日期","")+F("关键内容","")+F("版权 / 授权备注","")+'</div>'};
 TP.question=function(){return '<div class="it">'+X+F("采访问题","开放式问题")+F("追问方向","")+F("采访对象 / 目的","")+'</div>'};
 TP.fact=function(){return '<div class="it">'+X+F("待核事实","")+F("证据来源","")+F("核查结论","")+F("核查日期 / 责任人","")+'</div>'};
+TP.thread=function(){return '<div class="it">'+X+F("线索内容","")+F("埋设位置","")+F("预期回收位置","")+F("实际回收位置","")+F("当前状态与备注","")+'</div>'};
+TP.visual=function(){return '<div class="it">'+X+F("参考对象 / 作品","")+F("视觉特征","")+F("可借鉴元素","")+F("适用场景","")+F("出处 / 链接","")+'</div>'};
+TP.narration=function(){return '<div class="it">'+X+F("解说段落","")+F("对应画面 / 时间码","")+F("事实依据","")+F("来源标注","")+'</div>'};
+TP.editSegment=function(){return '<div class="it">'+X+F("段落 / 时间码","")+F("核心素材","")+F("段落叙事功能","")+F("声音 / 转场设计","")+F("删改备注","")+'</div>'};
+TP.episode=function(){return '<div class="it">'+X+F("集数 / 阶段","")+F("本集核心事件","")+F("人物行动","")+F("冲突升级","")+F("结尾钩子","")+'</div>'};
 function LS(t,n,lb,ex){var h='<div class="wrap"><div class="lst '+(ex||"")+'">';for(var i=0;i<n;i++)h+=TP[t]();return h+'</div><button class="add" data-add="'+t+'">'+lb+"</button></div>"}
 var KIND={pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("一句话故事","谁想要什么，被什么阻止")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
 synopsis:function(){var h="";[["起","故事如何开始"],["承","矛盾如何展开"],["转","最大的转折"],["合","如何收束"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300 字<div class="b"><span></span></div></div>'},
@@ -354,13 +359,13 @@ KIND.relations=function(){return '<div class="relation-guide"><b>人物关系记
 KIND.research=function(){return '<div class="g2">'+FORM_TEMPLATES.research.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("source",1,"＋ 添加一条资料来源","rows")};
 KIND.interview=function(){return '<div class="g2">'+FORM_TEMPLATES.interview.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("question",2,"＋ 添加采访问题","rows")};
 KIND.factcheck=function(){return '<div class="g2">'+FORM_TEMPLATES.factcheck.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("fact",1,"＋ 添加一条核查记录","rows")};
-KIND.thread=function(){return '<div class="g2">'+FORM_TEMPLATES.thread.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("note",1,"＋ 添加一条线索记录","rows")};
-KIND.episodePlan=function(){return '<div class="g2">'+FORM_TEMPLATES.episodePlan.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加逐集规划","rows")};
-KIND.editing=function(){return '<div class="g2">'+FORM_TEMPLATES.editing.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加剪辑段落","rows")};
+KIND.thread=function(){return '<div class="g2">'+FORM_TEMPLATES.thread.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("thread",1,"＋ 添加一条线索记录","rows")};
+KIND.episodePlan=function(){return '<div class="g2">'+FORM_TEMPLATES.episodePlan.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("episode",1,"＋ 添加逐集规划","rows")};
+KIND.editing=function(){return '<div class="g2">'+FORM_TEMPLATES.editing.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("editSegment",1,"＋ 添加剪辑段落","rows")};
 KIND.scenePlan=function(){return '<div class="g2">'+FORM_TEMPLATES.scenePlan.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("scene",1,"＋ 添加拍摄场景","rows")};
 KIND.shooting=function(){return '<div class="g2">'+FORM_TEMPLATES.shooting.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("scene",1,"＋ 添加拍摄场次","rows")};
 KIND.docOutline=function(){return '<div class="g2">'+FORM_TEMPLATES.docOutline.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加叙事段落","rows")};
-KIND.visual=function(){return '<div class="g2">'+FORM_TEMPLATES.visual.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("note",1,"＋ 添加视觉参考","rows")};KIND.narration=function(){return '<div class="g2">'+FORM_TEMPLATES.narration.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加解说段落","rows")};
+KIND.visual=function(){return '<div class="g2">'+FORM_TEMPLATES.visual.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("visual",1,"＋ 添加视觉参考","rows")};KIND.narration=function(){return '<div class="g2">'+FORM_TEMPLATES.narration.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("narration",1,"＋ 添加解说段落","rows")};
 function meter(){if(ST.kind!="synopsis")return;var n=0;pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;m.style.setProperty("--w",Math.min(100,n/3)+"%")}}
 pa.addEventListener("click",function(e){
  var pbk=e.target.closest("p[data-t=pb]");if(pbk&&ST.kind=="script"){pbk.remove();afterInput(false);toast("已移除分页",{label:"撤销",fn:function(){hist(-1)}});return}
