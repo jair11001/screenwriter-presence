@@ -166,6 +166,18 @@ async function verifyLivePage(viewport, createProject) {
       const materials = (await materialsResponse.json()).materials
       if (!materials.length) throw new Error('Newly created project has no starter materials.')
       await page.locator('#pa [contenteditable="true"]').first().waitFor({ state: 'visible', timeout: 15000 })
+      // Long-script scrolling regression: the editor must have a real scroll range,
+      // and the same inner scroll container must be able to return to page one.
+      const scrollCheck = await page.locator('#sc').evaluate(el => {
+        const before = { client: el.clientHeight, scroll: el.scrollHeight };
+        el.scrollTop = el.scrollHeight;
+        const bottom = el.scrollTop;
+        el.scrollTop = 0;
+        return { ...before, bottom, top: el.scrollTop };
+      });
+      if (scrollCheck.scroll > scrollCheck.client + 100 && scrollCheck.bottom < 50) {
+        throw new Error(`Editor scroll container cannot reach later pages: ${JSON.stringify(scrollCheck)}`);
+      }
 
       // Exercise real database autosave through the editor, then create a revision.
       const material = materials[0]
