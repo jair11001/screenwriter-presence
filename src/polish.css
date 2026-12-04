@@ -79,3 +79,14 @@
 .dashboard-shell .concept-write .drawer .workflow-step.completed-step .workflow-step-state{
   color:#b9cba9
 }
+
+/* On narrow screens the assistant is a real overlay drawer, not a dead toggle hidden by
+   the prototype's desktop-only media rule. */
+@media(max-width:760px){
+  .dashboard-shell .concept-write .write-layout.drawer-open .drawer{
+    display:block;position:fixed;z-index:35;top:116px;right:0;bottom:42px;
+    width:min(320px,calc(100vw - 56px));max-height:calc(100vh - 158px);
+    overflow:auto;border-left:1px solid rgba(239,232,216,.16);
+    background:#151e18;box-shadow:-18px 0 42px rgba(0,0,0,.42)
+  }
+}
