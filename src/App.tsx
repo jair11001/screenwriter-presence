@@ -273,10 +273,12 @@ export default function App() {
     if(materialConflictIdsRef.current.has(materialId))return
     const requestedRevision=materialRevisionsRef.current.get(materialId)??0
     const savedRevision=materialSavedRevisionsRef.current.get(materialId)??0
+    console.info('[material-autosave] effect', {materialId,requestedRevision,savedRevision,suppressSave,materialType:activeMaterial.material_type})
     const savedTargets=materialTargetsRef.current.get(materialId)
     const targetsChanged=materialTargetsChanged(savedTargets,targetMinWords,wordTarget)
     if(requestedRevision<=savedRevision&&!targetsChanged)return
     const timer=window.setTimeout(()=>{
+      console.info('[material-autosave] debounce-fired', {materialId,requestedRevision})
       const html=editor.getHTML()
       const plain=editor.getText()
       const queue=materialSaveQueuesRef.current.get(materialId)??Promise.resolve()
@@ -288,6 +290,7 @@ export default function App() {
             return
           }
           const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(materialId)??activeMaterial.updated_at
+          console.info('[material-autosave] patch-start', {materialId,requestedRevision,expectedUpdatedAt})
           const result=await api.updateMaterial(materialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
           materialUpdatedAtByIdRef.current.set(materialId,result.material.updated_at)
           materialSavedRevisionsRef.current.set(materialId,requestedRevision)
