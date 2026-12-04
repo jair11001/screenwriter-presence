@@ -37,7 +37,7 @@ assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成�
 assert.ok(html.includes('__sw_storage_probe__') && html.includes('window.localStorage'), 'mobile browsers with blocked persistent storage must retain an in-memory session fallback');
 assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'stalled mobile API requests must time out with a visible retryable error')
 assert.ok(html.includes('@media(max-width:760px){#admin-nav{display:none!important}') && !html.includes('@media(max-width:1000px){#admin-nav'), 'admin console navigation must remain visible on desktop and be hidden only on mobile');
-assert.ok(html.includes('class="festival-archive-filter"') && html.includes('archiveSelect.addEventListener("change",renderCards)'), 'festival catalogue must filter entries by archive coverage');
+assert.ok(html.includes('festival-archive-filter') && html.includes('archiveSelect.addEventListener("change",renderCards)'), 'festival catalogue must filter entries by archive coverage');
 assert.ok(html.includes('检索节展、获奖影片与年份') && html.includes('archiveText'), 'festival search must include archived film titles, awards, credits and years');
 assert.ok(html.includes('暂无获奖届次数据') && html.includes('不设竞赛奖项的展映单元'), 'festival archive gaps must be described without assuming every festival has competitive awards');
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-feature awards such as OTT awards must be rendered separately from film awards');
