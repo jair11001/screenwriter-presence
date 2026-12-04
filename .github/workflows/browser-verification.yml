@@ -23,7 +23,7 @@ jobs:
         run: npm ci
       - name: Install Playwright Chromium
         run: |
-          npm ci --no-save playwright
+          npm install --no-save --package-lock=false playwright@1.58.1
           npx playwright install --with-deps chromium
       - name: Build production bundle
         run: npm run build
