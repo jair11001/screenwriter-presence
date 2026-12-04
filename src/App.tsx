@@ -58,6 +58,10 @@ export default function App() {
   const [materialUpdatedAt,setMaterialUpdatedAt] = useState('')
   const [materialConflictMessage,setMaterialConflictMessage] = useState('')
   const currentMaterialIdRef = useRef('')
+  const activeProjectIdRef = useRef(activeId)
+  activeProjectIdRef.current = activeId
+  const projectsRequestRef = useRef(0)
+  const materialLoadRequestRef = useRef(0)
   const materialConflictIdsRef = useRef(new Set<string>())
   const materialSuppressRef = useRef(true)
   const materialRevisionCounterRef = useRef(0)
@@ -137,12 +141,19 @@ export default function App() {
   })
 
   const refreshProjects = useCallback(async (preferredId?:string) => {
+    const requestId = ++projectsRequestRef.current
     const result = await api.projects()
+    if (requestId !== projectsRequestRef.current) return
     setProjects(result.projects)
-    const nextId = preferredId && result.projects.some(p=>p.id===preferredId) ? preferredId : (activeId && result.projects.some(p=>p.id===activeId) ? activeId : result.projects[0]?.id ?? '')
+    const currentId = activeProjectIdRef.current
+    const nextId = preferredId && result.projects.some(p=>p.id===preferredId)
+      ? preferredId
+      : currentId && result.projects.some(p=>p.id===currentId)
+        ? currentId
+        : result.projects[0]?.id ?? ''
     setActiveId(nextId)
     if(!nextId) transitionView('projects')
-  },[activeId])
+  },[])
 
   useEffect(()=>{
     const instance=initMotion()
@@ -186,20 +197,36 @@ export default function App() {
   }
 
   useEffect(()=>{
+    const requestId = ++materialLoadRequestRef.current
+    currentMaterialIdRef.current = ''
+    materialSuppressRef.current = true
+    setSuppressSave(true)
+    setLoadingMaterials(false)
+    setMaterials([])
+    setMaterialId('')
+    setMaterialUpdatedAt('')
+    setMaterialConflictMessage('')
     if(!user || !activeId) return
     let cancelled=false
-    setLoadingMaterials(true);setMaterials([]);setMaterialId('');setSuppressSave(true)
+    setLoadingMaterials(true)
     api.materials(activeId).then(async r=>{
-      if(cancelled)return
+      if(cancelled || requestId !== materialLoadRequestRef.current || activeProjectIdRef.current !== activeId)return
       let list=r.materials
       if(!list.length){
         const created=await api.createMaterial(activeId,'文学剧本','文学剧本')
         list=[created.material]
       }
-      if(cancelled)return
-      setMaterials(list);currentMaterialIdRef.current=list[0]?.id??'';setMaterialId(list[0]?.id??'')
+      if(cancelled || requestId !== materialLoadRequestRef.current || activeProjectIdRef.current !== activeId)return
+      setMaterials(list)
+      currentMaterialIdRef.current=list[0]?.id??''
+      setMaterialId(list[0]?.id??'')
       setLoadingMaterials(false)
-    }).catch(e=>{if(!cancelled){setNotice(e instanceof Error?e.message:'创作材料加载失败');setLoadingMaterials(false)}})
+    }).catch(e=>{
+      if(!cancelled && requestId === materialLoadRequestRef.current && activeProjectIdRef.current === activeId){
+        setNotice(e instanceof Error?e.message:'创作材料加载失败')
+        setLoadingMaterials(false)
+      }
+    })
     return()=>{cancelled=true}
   },[user,activeId])
 
