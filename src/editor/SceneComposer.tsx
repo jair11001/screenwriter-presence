@@ -18,7 +18,10 @@ function initialContent(scene:Scene){
 
 export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
   const [revision,setRevision]=useState(0)
-  const [status,setStatus]=useState<'saved'|'saving'|'error'|'conflict'>('saved')
+  const [status,setStatus]=useState<'saved'|'saving'|'offline'|'error'|'conflict'>('saved')
+  const [retryNonce,setRetryNonce]=useState(0)
+  const statusRef=useRef(status)
+  statusRef.current=status
   const [ready,setReady]=useState(false)
   const [wordCount,setWordCount]=useState((scene.plain_text??'').replace(/\s/g,'').length)
   const [saveError,setSaveError]=useState('')
@@ -35,6 +38,21 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
     onUpdate:({editor})=>{if(!suppress.current){latestRevision.current+=1;setStatus('saving');setSaveError('');setWordCount(editor.getText().replace(/\s/g,'').length);setRevision(latestRevision.current);void saveDraft(scene.id,{html:editor.getHTML()}).catch(()=>setSaveError('本地草稿写入失败'))}}, 
   },[scene.id])
   useEffect(()=>{saveRef.current=onSave},[onSave])
+  useEffect(()=>{
+    const handleOffline=()=>{if(latestRevision.current>0&&statusRef.current!=='conflict')setStatus('offline')}
+    const handleOnline=()=>{
+      if(latestRevision.current>0&&statusRef.current==='offline'){
+        setStatus('saving')
+        setRetryNonce(value=>value+1)
+      }
+    }
+    window.addEventListener('offline',handleOffline)
+    window.addEventListener('online',handleOnline)
+    return()=>{
+      window.removeEventListener('offline',handleOffline)
+      window.removeEventListener('online',handleOnline)
+    }
+  },[])
   useEffect(()=>{
     if(!editor)return
     let live=true
@@ -67,7 +85,7 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
     return()=>{live=false}
   },[editor,scene.id])
   useEffect(()=>{
-    if(!editor||!ready||suppress.current||revision===0)return
+    if(!editor||!ready||suppress.current||revision===0||status==='conflict')return
     const timer=window.setTimeout(()=>{
       const html=editor.getHTML()
       const plainText=editor.getText()
@@ -79,12 +97,12 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
           if(requestedRevision===latestRevision.current){setStatus('saved');setSaveError('')}
         }catch(error){
           const message=error instanceof Error?error.message:'保存失败'
-          if(requestedRevision===latestRevision.current){setSaveError(message);setStatus(message.includes('冲突')||message.includes('其他位置更新')||message.includes('409')?'conflict':'error')}
+          if(requestedRevision===latestRevision.current){setSaveError(message);setStatus(message.includes('冲突')||message.includes('其他位置更新')||message.includes('409')?'conflict':navigator.onLine?'error':'offline')}
         }
       })
     },850)
     return()=>window.clearTimeout(timer)
-  },[editor,revision,ready,scene.id])
+  },[editor,revision,ready,scene.id,retryNonce,status])
   useEffect(()=>{
     if(!editor)return
     return()=>{
@@ -147,7 +165,7 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
       <div className="scene-toolbar-meta">
         <span className="scene-word-count">{wordCount.toLocaleString('zh-CN')} 字</span>
         <span className={`scene-save-dot ${status}`}/>
-        <span role="status" aria-live="polite" title={saveError||undefined} className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'保存中':status==='conflict'?'版本冲突：云端内容未覆盖':status==='error'?'保存失败':'已同步'}</span>
+        <span role="status" aria-live="polite" title={saveError||undefined} className={status==='error'||status==='conflict'?'scene-save-status error':'scene-save-status'}>{status==='saving'?'保存中':status==='conflict'?'版本冲突：云端内容未覆盖':status==='offline'?'离线保存于本机':status==='error'?'保存失败':'已同步'}</span>
       </div>
     </div>
     {status==='conflict'&&<div className="scene-conflict-panel" role="alert"><div><b>检测到云端版本已变化</b><p>为避免覆盖其他设备或协作者的修改，本次保存已停止。请先复制本地稿，再决定是否载入云端版本。</p>{saveError&&<small>{saveError}</small>}</div><div className="scene-conflict-actions"><button type="button" onClick={()=>void copyLocalDraft()}>复制本地稿</button><button type="button" disabled={reloadBusy} onClick={()=>void reloadCloudVersion()}>{reloadBusy?'正在载入…':'载入云端版本'}</button></div></div>}
