@@ -30,6 +30,16 @@ assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
+for (const id of ["cannes","berlin","venice"]) {
+  const festival = festivals.festivals.find(f => f.id === id);
+  const edition = festival && festival.awards.find(e => e.year === 2026);
+  assert.ok(edition, "verified 2026 edition exists for " + id);
+  assert.ok(edition.edition && edition.jury && edition.theme && edition.sourceUrl, "edition metadata and primary source exist for " + id);
+  assert.ok(edition.films.length >= 15, "official award-winning films are recorded for " + id);
+  assert.equal(new Set(edition.films.map(f => f.title)).size, edition.films.length, "films are deduplicated within " + id);
+  assert.ok(edition.films.every(f => f.awards?.length && f.country && f.director && f.writer && f.synopsis && f.sourceUrl), "every 2026 award-film record has credits, synopsis and source for " + id);
+}
+
 assert.equal(library.books.length, 10, "ten core screenwriting books exist");
 assert.equal(library.writers.length, 40, "forty screenwriters exist");
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
