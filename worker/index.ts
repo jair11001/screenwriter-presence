@@ -566,9 +566,11 @@ const OFFICIAL_HOSTS = new Set([
   'gdj.shandong.gov.cn','gdj.henan.gov.cn','gdj.anhui.gov.cn','gdj.jiangxi.gov.cn',
   'gdj.jilin.gov.cn','gdj.hainan.gov.cn','gdj.gansu.gov.cn','gdj.qinghai.gov.cn',
   'gdj.nmg.gov.cn','gdj.xizang.gov.cn','gdj.xinjiang.gov.cn','gdj.yunnan.gov.cn',
-  'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn'
+  'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn',
+  'gdj.gansu.gov.cn','whlyj.beijing.gov.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn',
+  'sta.edu.cn','xiaoxiangfilm.com','cctv.cn','cast.org.cn','nwu.edu.cn'
 ])
-const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn'])
+const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn','cctv.cn','cast.org.cn'])
 function officialHost(host: string) {
   const h=host.toLowerCase().replace(/^www\./,''); return [...OFFICIAL_HOSTS].some(domain=>h===domain||h.endsWith('.'+domain))
 }
@@ -610,37 +612,39 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   }
   if(!feed.ok)throw new Error('RSS search unavailable')
   const candidates=parseRss(await feed.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&officialHost(x.sourceHost))
-  const items:any[]=[]
-  for(const candidate of candidates.slice(0,12)){
-    if(items.length>=5)break
+  const checked=await Promise.all(candidates.slice(0,8).map(async candidate=>{
     try{
       const page=await fetch(candidate.link,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
-      const finalUrl=new URL(page.url||candidate.link), host=finalUrl.hostname.replace(/^www\./,'')
-      if(!page.ok||!officialHost(host))continue
+      const finalUrl=new URL(page.url||candidate.link),host=finalUrl.hostname.replace(/^www\\./,'')
+      if(!page.ok||!officialHost(host))return null
       const html=await page.text()
-      const plain=cleanXml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' '))
+      const plain=cleanXml(html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>/gi,' '))
       const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
       let deadline=''
       for(const context of deadlineContexts){
-        const dates=context.match(/20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}日?/g)||[]
-        if(dates.length&&( /截止|至|—|–|~/ .test(context) || dates.length>1 )){
-          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\//g,'-').replace(/--+/g,'-')
+        const dates=context.match(/20\\d{2}[年./-]\\d{1,2}[月./-]\\d{1,2}日?/g)||[]
+        if(dates.length&&(/截止|至|—|–|~/.test(context)||dates.length>1)){
+          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\\//g,'-').replace(/--+/g,'-')
           const parsed=new Date(d)
           if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
         }
       }
-      if(deadline&&deadline<new Date().toISOString().slice(0,10))continue
       const published=new Date(candidate.publishedAt)
       const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
-      items.push({category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
-        url:finalUrl.toString(),publishedAt,seriesKey:makeSeriesKey(candidate.title),
+      const today=new Date().toISOString().slice(0,10)
+      const statusLabel=deadline?(deadline<today?'已截止':'截止 '+deadline):'截止时间见公告'
+      return {category:category.key,title:candidate.title.replace(/\\s+-\\s+[^-]+$/,'').trim(),
+        url:finalUrl.toString(),publishedAt,deadline,statusLabel,seriesKey:makeSeriesKey(candidate.title),
         sourceName:candidate.sourceName||host,sourceHost:host,
         sourceLevel:CENTRAL_HOSTS.has(host)?'国家级':'省级',
-        linkText:(candidate.sourceName||host)+' · '+publishedAt+' · 官方公告'})
-    }catch{}
-  }
+        linkText:(candidate.sourceName||host)+' · '+publishedAt+' · '+statusLabel}
+    }catch{return null}
+  }))
   const latest=new Map<string,any>()
-  for(const item of items){const old=latest.get(item.seriesKey);if(!old||item.publishedAt>old.publishedAt)latest.set(item.seriesKey,item)}
+  for(const item of checked.filter(Boolean) as any[]){
+    const old=latest.get(item.seriesKey)
+    if(!old||item.publishedAt>old.publishedAt)latest.set(item.seriesKey,item)
+  }
   return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
 }
 app.get('/api/submissions/latest', async c => {
