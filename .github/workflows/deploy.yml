@@ -68,6 +68,7 @@ jobs:
         run: |
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL
           printf '%s' "$JWT_SECRET" | npx wrangler secret put JWT_SECRET
+          if [ -n "$ADMIN_EMAILS" ]; then printf '%s' "$ADMIN_EMAILS" | npx wrangler secret put ADMIN_EMAILS; fi
 
       - name: Deploy API Worker
         run: npx wrangler deploy --var "ALLOWED_ORIGIN:$PAGES_ORIGIN"
@@ -126,6 +127,7 @@ jobs:
           BASE_URL: ${{ env.PAGES_ORIGIN }}
           API_URL: ${{ steps.cloudflare.outputs.api_url }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
         run: |
           mkdir -p artifacts
           node tests/live-production-smoke.mjs
