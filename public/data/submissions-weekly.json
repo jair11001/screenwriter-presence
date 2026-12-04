@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T14:07:25.000Z",
+  "checkedAt": "2026-12-04T14:37:07.878Z",
   "weekOf": "2026-12-04",
   "schedule": "每周一 08:00（Asia/Shanghai）",
   "sourcePolicy": "国家级、省级主管部门及经核验的省级官方机构、主办方官网",
@@ -7,6 +7,18 @@
     {
       "category": "电影",
       "items": [
+        {
+          "title": "科学家精神宣传题材剧本作品征集公告（电影剧本方向）",
+          "url": "https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",
+          "publishedAt": "2026-11-26",
+          "deadline": "2026-12-31",
+          "statusLabel": "征集中",
+          "seriesKey": "scientist-spirit-script",
+          "sourceName": "中国科协科学技术传播中心",
+          "sourceLevel": "国家级",
+          "kind": "主题剧本征集",
+          "description": "征集范围包括电影、电视剧、网络剧及舞台剧等题材剧本。"
+        },
         {
           "title": "第十七届北京国际电影节项目创投",
           "url": "https://www.bjiff.com/shoujiapp/sydt/202611/t20261116_195857.html",
@@ -42,35 +54,12 @@
           "sourceLevel": "省级",
           "kind": "青年电影创作者训练营",
           "description": "导演报名须提交短片剧本及既往作品；制片、摄影、美术岗位按要求提交作品材料。"
-        },
-        {
-          "title": "科学家精神宣传题材剧本作品征集公告（电影剧本方向）",
-          "url": "https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",
-          "publishedAt": "2026-11-26",
-          "deadline": "2026-12-31",
-          "statusLabel": "征集中",
-          "seriesKey": "scientist-spirit-script",
-          "sourceName": "中国科协科学技术传播中心",
-          "sourceLevel": "国家级",
-          "kind": "主题剧本征集",
-          "description": "征集范围包括电影、电视剧、网络剧及舞台剧等题材剧本。"
         }
       ]
     },
     {
       "category": "电视剧",
       "items": [
-        {
-          "title": "“剧美中国”优秀剧本征集推荐活动（2026）",
-          "url": "https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",
-          "publishedAt": "2026-04-09",
-          "deadline": "2026-12-31",
-          "statusLabel": "征集中",
-          "seriesKey": "jumei-china",
-          "sourceName": "国家广播电视总局、中国作协",
-          "sourceLevel": "国家级",
-          "kind": "电视剧 / 网络剧剧本征集"
-        },
         {
           "title": "科学家精神宣传题材剧本作品征集公告（电视剧方向）",
           "url": "https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",
@@ -81,14 +70,9 @@
           "sourceName": "中国科协科学技术传播中心",
           "sourceLevel": "国家级",
           "kind": "主题剧本征集"
-        }
-      ]
-    },
-    {
-      "category": "网络剧",
-      "items": [
+        },
         {
-          "title": "“剧美中国”优秀剧本征集推荐活动（网络剧方向）",
+          "title": "“剧美中国”优秀剧本征集推荐活动（2026）",
           "url": "https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",
           "publishedAt": "2026-04-09",
           "deadline": "2026-12-31",
@@ -96,8 +80,13 @@
           "seriesKey": "jumei-china",
           "sourceName": "国家广播电视总局、中国作协",
           "sourceLevel": "国家级",
-          "kind": "网络剧 / 网络故事片剧本征集"
-        },
+          "kind": "电视剧 / 网络剧剧本征集"
+        }
+      ]
+    },
+    {
+      "category": "网络剧",
+      "items": [
         {
           "title": "科学家精神宣传题材剧本作品征集公告（网络剧、微短剧方向）",
           "url": "https://www.cccst.org.cn/zxyw/tzgg/art/2026/art_223e96045483418dbd37674d24a9d1a9.html",
@@ -108,24 +97,23 @@
           "sourceName": "中国科协科学技术传播中心",
           "sourceLevel": "国家级",
           "kind": "主题剧本征集"
+        },
+        {
+          "title": "“剧美中国”优秀剧本征集推荐活动（网络剧方向）",
+          "url": "https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",
+          "publishedAt": "2026-04-09",
+          "deadline": "2026-12-31",
+          "statusLabel": "征集中",
+          "seriesKey": "jumei-china",
+          "sourceName": "国家广播电视总局、中国作协",
+          "sourceLevel": "国家级",
+          "kind": "网络剧 / 网络故事片剧本征集"
         }
       ]
     },
     {
       "category": "纪录片",
       "items": [
-        {
-          "title": "山海计划·林芝驻地影像创作",
-          "url": "https://ysln.ycwb.com/content/2026-11/16/content_54349315.html",
-          "publishedAt": "2026-11-16",
-          "deadline": "2026-12-16",
-          "statusLabel": "征集中",
-          "seriesKey": "shanhai-linzhi-residency",
-          "sourceName": "羊城晚报·金羊网",
-          "sourceLevel": "省级官方媒体",
-          "kind": "青年短片剧本扶持",
-          "description": "征集原创短片剧本，项目类型包括剧情片、纪录片等影像创作方向。"
-        },
         {
           "title": "江苏省广播电视局2027年度电视纪录片重点项目申报",
           "url": "https://jsgd.jiangsu.gov.cn/art/2026/12/2/art_91594_11868584.html",
@@ -137,6 +125,18 @@
           "sourceLevel": "省级",
           "kind": "电视纪录片项目申报",
           "description": "面向符合条件的机构开展重点项目申报，并非个人剧本投稿。"
+        },
+        {
+          "title": "山海计划·林芝驻地影像创作",
+          "url": "https://ysln.ycwb.com/content/2026-11/16/content_54349315.html",
+          "publishedAt": "2026-11-16",
+          "deadline": "2026-12-16",
+          "statusLabel": "征集中",
+          "seriesKey": "shanhai-linzhi-residency",
+          "sourceName": "羊城晚报·金羊网",
+          "sourceLevel": "省级官方媒体",
+          "kind": "青年短片剧本扶持",
+          "description": "征集原创短片剧本，项目类型包括剧情片、纪录片等影像创作方向。"
         }
       ]
     },
@@ -173,6 +173,5 @@
         }
       ]
     }
-  ],
-  "bootstrap": "runner-script-test"
+  ]
 }
