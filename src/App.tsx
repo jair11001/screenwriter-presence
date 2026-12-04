@@ -24,6 +24,21 @@ import './screenplay-workspace.css'
 
 type User = {id:string;email:string}
 
+function defaultMaterialTargets(type:string):{min:number;max:number} {
+  const targets:Record<string,{min:number;max:number}>={
+    '一句话故事':{min:30,max:100},
+    '故事梗概':{min:800,max:1500},
+    '项目梗概':{min:800,max:1500},
+    '分集梗概':{min:300,max:800},
+    '分集大纲':{min:600,max:1200},
+    '人物小传':{min:500,max:900},
+    '全剧人物小传':{min:500,max:1000},
+    '选题策划':{min:500,max:1200},
+    '创作阐述':{min:800,max:1500},
+  }
+  return targets[type]??{min:0,max:0}
+}
+
 export default function App() {
   const motionRef = useRef<ReturnType<typeof initMotion>|null>(null)
   const [user,setUser] = useState<User|null>(null)
@@ -262,8 +277,11 @@ export default function App() {
         materialRevisionsRef.current.set(materialId,revision)
       }
       setMaterialUpdatedAt(activeMaterial.updated_at)
-      setTargetMinWords(activeMaterial.target_min_words ?? 0)
-      setWordTarget(activeMaterial.target_max_words ?? 0)
+      const defaults=defaultMaterialTargets(activeMaterial.material_type)
+      const minTarget=activeMaterial.target_min_words??defaults.min
+      const maxTarget=activeMaterial.target_max_words??defaults.max
+      setTargetMinWords(minTarget)
+      setWordTarget(maxTarget)
       materialTargetsRef.current.set(materialId,{min:activeMaterial.target_min_words??0,max:activeMaterial.target_max_words??0})
       setEditorRevision(n=>n+1)
       window.setTimeout(()=>{if(live){materialSuppressRef.current=false;setSuppressSave(false)}},0)
