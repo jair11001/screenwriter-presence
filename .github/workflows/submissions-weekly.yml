@@ -34,6 +34,7 @@ jobs:
           import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
           const source = JSON.parse(readFileSync('/tmp/submissions-source.json', 'utf8'));
           const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+          console.log('Discovery source:', JSON.stringify((source.groups || []).map(group => ({ category: group.category, searchStatus: group.searchStatus, found: (group.items || []).length }))));
           const groups = (source.groups || []).map(group => {
             const latest = new Map();
             for (const item of group.items || []) {
