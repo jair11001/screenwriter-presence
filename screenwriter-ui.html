@@ -318,8 +318,8 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   var all=locals.concat(centrals,[end]),size=all.reduce(function(a,b){return a+b.length},0),out=new Uint8Array(size),at=0;all.forEach(function(x){out.set(x,at);at+=x.length});return out
  }
  function makeDocx(title,blocks,summary){
-  var escx=xml,paragraphs='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="5400" w:after="600"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="48"/></w:rPr><w:t>'+escx(title)+'</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="28"/></w:rPr><w:t>电影文学剧本</w:t></w:r></w:p><w:p><w:r><w:br w:type="page"/></w:r></w:p>';
-  if(summary){paragraphs+='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="360"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>故事梗概</w:t></w:r></w:p>';String(summary).split(/\n+/).forEach(function(line){if(line.trim())paragraphs+='<w:p><w:pPr><w:spacing w:line="360" w:lineRule="auto"/><w:ind w:firstLine="420"/></w:pPr><w:r><w:rPr><w:rFonts w:eastAsia="宋体"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">'+escx(line)+'</w:t></w:r></w:p>'});paragraphs+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'}
+  var escx=xml,paragraphs='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="5400" w:after="600"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:b/><w:sz w:val="48"/></w:rPr><w:t>'+escx(title)+'</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:sz w:val="28"/></w:rPr><w:t>电影文学剧本</w:t></w:r></w:p><w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  if(summary){paragraphs+='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="360"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:b/><w:sz w:val="28"/></w:rPr><w:t>故事梗概</w:t></w:r></w:p>';String(summary).split(/\n+/).forEach(function(line){if(line.trim())paragraphs+='<w:p><w:pPr><w:spacing w:line="360" w:lineRule="auto"/><w:ind w:firstLine="420"/></w:pPr><w:r><w:rPr><w:rFonts w:eastAsia="宋体"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">'+escx(line)+'</w:t></w:r></w:p>'});paragraphs+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'}
   paragraphs+='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="360"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>电影剧本</w:t></w:r></w:p>';
   blocks.forEach(function(row){
    var t=row[0],v=row[1]||"";if(t==="pb"){paragraphs+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';return}
@@ -361,7 +361,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   }
   var blocks=model.b||[];
   if(opt.format==="txt"){download(title+".txt","text/plain;charset=utf-8",blocks.map(function(x){var t=x[0],v=x[1];return t==="s"?"\n"+v:t==="c"?"\n          "+v:t==="d"?"     "+v:t==="b"?"（"+v+"）":t==="t"?"\n"+v:v}).join("\n"));return{downloaded:true}}
-  if(opt.format==="fdx"){var map={s:"Scene Heading",c:"Character",d:"Dialogue",b:"Parenthetical",t:"Transition","":"Action"};var body=blocks.map(function(x){return'<Paragraph Type="'+(map[x[0]]||"Action")+'"><Text>'+xml(x[1])+'</Text></Paragraph>'}).join("");download(title+".fdx","application/xml;charset=utf-8",'<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="5"><Content>'+body+'</Content></FinalDraft>');return{downloaded:true}}
+  if(opt.format==="fdx"){var map={s:"Scene Heading",c:"Character",d:"Dialogue",b:"Parenthetical",t:"Transition",pb:"Page Break","":"Action"};var body=blocks.map(function(x){return'<Paragraph Type="'+(map[x[0]]||"Action")+'"><Text>'+xml(x[1])+'</Text></Paragraph>'}).join("");download(title+".fdx","application/xml;charset=utf-8",'<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="5"><Content>'+body+'</Content></FinalDraft>');return{downloaded:true}}
   if(opt.format==="docx"){if(ST.kind!=="script")error("DOCX 文学剧本导出仅适用于剧本正文");var summaryDoc=ST.docs.find(function(x){return x.kind==="submission"})||ST.docs.find(function(x){return x.kind==="synopsis"}),summary="";if(summaryDoc){var sm=(await req("/api/materials/"+encodeURIComponent(summaryDoc.id))).material;summary=plain(sm.content_json)}download(title+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",makeDocx(title,blocks,summary));return{downloaded:true}}
   error("不支持该导出格式，未生成伪格式文件")
  }
@@ -667,7 +667,7 @@ function parsePlainScript(text){
  var lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="";
  lines.forEach(function(raw){
   var line=raw.trim();if(!line){if(out.length&&out[out.length-1][1]!=="")out.push(["",""]);last="";return}
-  if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){out.push(["s",line]);last="s";return}
+  if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^第[一二三四五六七八九十百0-9]+场/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){out.push(["s",line]);last="s";return}
   if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){out.push(["b",line.replace(/^[（(]|[）)]$/g,"")]);last="b";return}
   if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){out.push(["t",line]);last="t";return}
   if(line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)&&!/^第.{1,5}场/.test(line)){out.push(["c",line]);last="c";return}
@@ -681,7 +681,7 @@ async function parseScriptFile(file){
  if(ext==="txt")return parsePlainScript(await file.text());
  if(ext==="fdx"||ext==="xml"){
   var x=new DOMParser().parseFromString(await file.text(),"application/xml");if(x.querySelector("parsererror"))throw new Error("FDX/XML 文件解析失败");
-  var map={"Scene Heading":"s",Character:"c",Dialogue:"d",Parenthetical:"b",Transition:"t",Action:""};
+  var map={"Scene Heading":"s",Character:"c",Dialogue:"d",Parenthetical:"b",Transition:"t","Page Break":"pb",Action:""};
   var rows=[].slice.call(x.querySelectorAll("Paragraph")).map(function(p){return[map[p.getAttribute("Type")]||"",[].slice.call(p.querySelectorAll("Text")).map(function(t){return t.textContent}).join("")]});
   return{v:2,k:"script",b:rows.length?rows:[["s",""],["",""]]}
  }
@@ -690,7 +690,9 @@ async function parseScriptFile(file){
   if(doc.querySelector("parsererror"))throw new Error("DOCX 正文 XML 无法解析");
   var ns="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   var paragraphs=[].slice.call(doc.getElementsByTagNameNS(ns,"p"));
-  var text=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")}).join("\n");
+  var texts=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")});
+  if(texts[1]==="电影文学剧本"){var marker=texts.findIndex(function(t,i){return i>1&&t.trim()==="电影剧本"});if(marker>=0)texts=texts.slice(marker+1)}
+  var text=texts.join("\n");
   return parsePlainScript(text)
  }
  throw new Error("支持的导入格式：DOCX、FDX、TXT")
