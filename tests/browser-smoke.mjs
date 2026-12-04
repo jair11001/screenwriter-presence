@@ -131,17 +131,11 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.locator('.app-dialog').getByRole('button', { name: '载入云端版本' }).click()
   await page.waitForFunction(() => document.querySelector('.script-prose')?.textContent === '云端最新稿')
   if (await page.locator('.material-conflict-panel').count()) throw new Error('载入云端版本后冲突提示未清除')
-  const fullCharacterStage = page.locator('.workflow-step').filter({ hasText: '全剧人物小传' })
-  if (viewport.width > 1020) await fullCharacterStage.waitFor()
-  else if (await fullCharacterStage.count() !== 1) throw new Error('移动端项目工作流阶段未正确生成')
+  await page.locator('.workflow-step').filter({ hasText: '全剧人物小传' }).waitFor()
   if (await page.locator('.workflow-step').filter({ hasText: '集数规划' }).count()) {
     throw new Error('电视剧项目错误显示了微短剧专属创作阶段')
   }
-  if (viewport.width > 1020) {
-    await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
-  } else {
-    await page.locator('.rail-btn[title="人物资料"]').click()
-  }
+  await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
   await page.getByRole('heading', { name: '人物资料库' }).waitFor()
   await page.getByRole('button', { name: '新增人物' }).click()
   await page.locator('.app-dialog input').fill('测试人物')
