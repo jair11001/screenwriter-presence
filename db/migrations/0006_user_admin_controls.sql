@@ -1,7 +1,7 @@
 ALTER TABLE users ADD COLUMN IF NOT EXISTS role varchar(16) NOT NULL DEFAULT 'user';
 ALTER TABLE users ADD COLUMN IF NOT EXISTS status varchar(16) NOT NULL DEFAULT 'active';
 ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version integer NOT NULL DEFAULT 0;
-ALTER TABLE users ADD COLUMN IF NOT EXISTS project_limit integer NOT NULL DEFAULT 20;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS project_limit integer NOT NULL DEFAULT 10;
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check;
 ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('user','admin'));
 ALTER TABLE users DROP CONSTRAINT IF EXISTS users_status_check;
