@@ -9,9 +9,12 @@ const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 app.use('*', async (c, next) => {
   c.header('X-Content-Type-Options', 'nosniff')
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
+  c.header('X-Frame-Options', 'DENY')
+  c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()')
+  c.header('Cross-Origin-Resource-Policy', 'same-site')
   await next()
 })
-app.use('/api/*', (c, next) => cors({ origin: c.env.ALLOWED_ORIGIN ?? '*', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
+app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && origin === context.env.ALLOWED_ORIGIN ? origin : '', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
 
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
@@ -35,13 +38,21 @@ async function sign(payload: Record<string, unknown>, secret: string) {
   return data+'.'+b64(sig)
 }
 async function verify(token: string, secret: string) {
-  const [h,p,s] = token.split('.')
-  if (!h || !p || !s) return null
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['verify'])
-  const valid = await crypto.subtle.verify('HMAC', key, unb64(s), enc.encode(h+'.'+p))
-  if (!valid) return null
-  const payload = JSON.parse(new TextDecoder().decode(unb64(p))) as { sub:string; exp:number; email:string }
-  return payload.exp > Math.floor(Date.now()/1000) ? payload : null
+  try {
+    const parts=token.split('.')
+    if(parts.length!==3||parts.some(part=>!part))return null
+    const [h,p,s]=parts
+    const header=JSON.parse(new TextDecoder().decode(unb64(h))) as {alg?:string;typ?:string}
+    if(header.alg!=='HS256'||header.typ!=='JWT')return null
+    const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['verify'])
+    const valid=await crypto.subtle.verify('HMAC',key,unb64(s),enc.encode(h+'.'+p))
+    if(!valid)return null
+    const payload=JSON.parse(new TextDecoder().decode(unb64(p))) as {sub?:unknown;exp?:unknown;email?:unknown}
+    if(typeof payload.sub!=='string'||!payload.sub||typeof payload.email!=='string'||!Number.isFinite(payload.exp))return null
+    return Number(payload.exp)>Math.floor(Date.now()/1000)?{sub:payload.sub,exp:Number(payload.exp),email:payload.email}:null
+  } catch {
+    return null
+  }
 }
 app.use('/api/*', async (c,next) => {
   if (['/api/health','/api/auth/register','/api/auth/login'].includes(new URL(c.req.url).pathname)) return next()
@@ -93,18 +104,33 @@ app.post('/api/auth/register', async c => {
     const detail = stage === 'password_hash_derive_bits' && error instanceof Error
       ? { diagnostic: error.name, reason: error.message.slice(0,240) }
       : {}
+    if(stage==='parse_request')return c.json({error:'请求内容格式不正确'},400)
     return c.json({error:'注册暂时失败，请稍后重试',code,...detail},500)
   }
 })
+function constantTimeEqual(left: Uint8Array, right: Uint8Array) {
+  if(left.length!==right.length)return false
+  let difference=0
+  for(let i=0;i<left.length;i++)difference|=left[i]^right[i]
+  return difference===0
+}
 app.post('/api/auth/login', async c => {
-  const body = await c.req.json<{email?:string;password?:string}>()
-  const email = body.email?.trim().toLowerCase() ?? ''
-  const rows = await sqlFor(c.env)`select id,email,password_hash,password_salt from users where email = ${email} limit 1`
-  if (!rows.length) return c.json({error:'邮箱或密码不正确'},401)
-  const user = rows[0] as {id:string;email:string;password_hash:string;password_salt:string}
-  const check = await passwordHash(body.password ?? '',unb64(user.password_salt))
-  if (check.hash !== user.password_hash) return c.json({error:'邮箱或密码不正确'},401)
-  const token = await sign({sub:user.id,email:user.email,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
+  let body:{email?:string;password?:string}
+  try { body=await c.req.json<{email?:string;password?:string}>() }
+  catch { return c.json({error:'请求内容格式不正确'},400) }
+  const email=typeof body.email==='string'?body.email.trim().toLowerCase():''
+  const password=typeof body.password==='string'?body.password:''
+  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||password.length<1||password.length>200)
+    return c.json({error:'邮箱或密码不正确'},400)
+  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt from users where email=${email} limit 1`
+  if(!rows.length){
+    await passwordHash(password,new Uint8Array(16))
+    return c.json({error:'邮箱或密码不正确'},401)
+  }
+  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string}
+  const check=await passwordHash(password,unb64(user.password_salt))
+  if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
+  const token=await sign({sub:user.id,email:user.email,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
   return c.json({user:{id:user.id,email:user.email},token})
 })
 app.get('/api/auth/me', c => c.json({user:{id:c.get('userId'),email:c.get('email')}}))
