@@ -1037,14 +1037,16 @@ export default function App() {
     const projectId=activeId,projectTitle=active?.title
     if(!projectId||!projectTitle||active?.project_type!=='电影')return
     const synopsisMaterial=materials.find(item=>item.material_type==='投稿梗概（300—500字）')
-    const synopsis=(synopsisMaterial?.plain_text??'').trim()
-    const count=synopsis.replace(/\s/g,'').length
-    if(count<300||count>500){
-      setNotice('投稿梗概目前为 '+count+' 字；夏衍杯征集启事要求 300—500 字。请先补齐或精简“投稿梗概（300—500字）”材料。')
-      if(synopsisMaterial){currentMaterialIdRef.current=synopsisMaterial.id;setMaterialId(synopsisMaterial.id);transitionView('editor')}
-      return
-    }
+    if(!synopsisMaterial){setNotice('当前项目缺少“投稿梗概（300—500字）”材料，请先新增该材料。');return}
     try{
+      const synopsisResult=await api.material(synopsisMaterial.id)
+      const synopsis=synopsisResult.material.plain_text.trim()
+      const count=synopsis.replace(/\s/g,'').length
+      if(count<300||count>500){
+        setNotice('投稿梗概目前为 '+count+' 字；夏衍杯征集启事要求 300—500 字。请先补齐或精简“投稿梗概（300—500字）”材料。')
+        currentMaterialIdRef.current=synopsisMaterial.id;setMaterialId(synopsisMaterial.id);transitionView('editor')
+        return
+      }
       const screenplay=await screenplayRepository.load(projectId)
       if(!screenplay.scenes.length){setNotice('整部剧本尚无已保存场次正文，暂不能生成投稿准备版');return}
       const {exportScreenplayDocx}=await import('./lib/exportDocx')
