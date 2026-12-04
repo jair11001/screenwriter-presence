@@ -107,9 +107,9 @@ assert.equal(validEmailLogin.status, 401, 'valid email syntax must reach credent
 assert.equal(loginLookupEmail, 'writer@example.com', 'login must normalize and query a valid email')
 const malformedEmailLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ email: 'writer@example.com', password: 'correct-horse-battery-staple' }),
+  body: JSON.stringify({ email: 'writer@', password: 'correct-horse-battery-staple' }),
 }, { ...envBase, __testSql: loginSql })
-assert.equal(malformedEmailLogin.status, 401)
+assert.equal(malformedEmailLogin.status, 400, 'malformed email must be rejected before database lookup')
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
 }, { ...envBase, __testSql: plotSql })
