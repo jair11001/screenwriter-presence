@@ -1,19 +1,29 @@
-import { readFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { readFile, writeFile } from 'node:fs/promises'
 
-const html = await readFile('index.html', 'utf8')
+const html = await readFile('screenwriter-ui.html', 'utf8')
 const headers = await readFile('public/_headers', 'utf8')
+const hashes = new Set()
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
-if (inlineScripts.length) throw new Error('Inline scripts are not allowed; load the application through the Vite module entry.')
-if (!/<script\b[^>]*type=["']module["'][^>]*src=["']\/src\/main\.tsx["'][^>]*><\/script>/i.test(html)) {
-  throw new Error('The React module entry /src/main.tsx is missing from index.html')
+for (const match of inlineScripts) {
+  hashes.add(createHash('sha256').update(match[2]).digest('base64'))
 }
-if (!html.includes('id="root"')) throw new Error('The React application root is missing from index.html')
-if (/\son[a-z]+\s*=/i.test(html)) throw new Error('Inline event-handler attributes are not allowed by the production CSP')
-const policy = headers.match(/^  Content-Security-Policy: (.+)$/m)
-if (!policy) throw new Error('Content-Security-Policy header not found in public/_headers')
-if (!/script-src\s+'self'(?:\s|;)/.test(policy[1]) || /script-src[^;]*unsafe-inline/.test(policy[1])) {
-  throw new Error('Production script-src must allow same-origin scripts without unsafe-inline')
+
+const eventHandlers = [...html.matchAll(/\son[a-z]+\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)]
+for (const match of eventHandlers) {
+  const value = match[1] ?? match[2] ?? match[3] ?? ''
+  if (value) hashes.add(createHash('sha256').update(value).digest('base64'))
 }
-console.log('CSP check passed: React uses same-origin Vite modules and a strict script-src policy.')
+
+const tokens = ["'self'"]
+if (eventHandlers.length) tokens.push("'unsafe-hashes'")
+for (const hash of hashes) tokens.push("'sha256-" + hash + "'")
+const nextPolicy = 'script-src ' + tokens.join(' ')
+const nextHeaders = headers.replace(/script-src\s+[^;]+/, nextPolicy)
+if (nextHeaders === headers && !headers.includes(nextPolicy)) {
+  throw new Error('Unable to update script-src in public/_headers')
+}
+await writeFile('public/_headers', nextHeaders)
+console.log('CSP updated for the single inline script and its inline event handlers.')

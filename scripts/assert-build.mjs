@@ -1,17 +1,16 @@
-import { access, readFile, readdir } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 
-const html = await readFile('dist/index.html', 'utf8')
-if (!html.includes('id="root"') || !html.includes('type="module"') || !html.includes('/assets/')) {
-  throw new Error('Production HTML is missing the React root or bundled module entry.')
+const [source, built, headers, redirects] = await Promise.all([
+  readFile('screenwriter-ui.html', 'utf8'),
+  readFile('dist/index.html', 'utf8'),
+  readFile('dist/_headers', 'utf8'),
+  readFile('dist/_redirects', 'utf8'),
+])
+if (source !== built) throw new Error('dist/index.html must be an exact copy of screenwriter-ui.html.')
+if (built.includes('id="root"') || built.includes('/src/main.tsx') || built.includes('/assets/')) {
+  throw new Error('A secondary React/Vite application entry was found in the static output.')
 }
-const assets = await readdir('dist/assets')
-const jsFiles = assets.filter(name => name.endsWith('.js'))
-const cssFiles = assets.filter(name => name.endsWith('.css'))
-if (!jsFiles.length || !cssFiles.length) throw new Error('Production React JavaScript/CSS bundles are missing.')
-const bundles = await Promise.all(jsFiles.map(name => readFile('dist/assets/'+name,'utf8')))
-const source = bundles.join('\n')
-for (const marker of ['auth-screen-redesign','项目档案','创作材料','分集与场次']) {
-  if (!source.includes(marker)) throw new Error('Production React bundle is missing core interface marker: '+marker)
+if (!headers.includes('Content-Security-Policy:') || !redirects.includes('/* /index.html 200')) {
+  throw new Error('Static Pages security headers or root routing are missing.')
 }
-await access('dist/_headers')
-console.log('Build artifact check passed: React entry, application bundles, workspace navigation and security headers are present.')
+console.log('Static build check passed: one HTML source, exact output copy, no React/Vite entry.')
