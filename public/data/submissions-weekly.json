@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "official-domain-whitelist-update"
+  "bootstrap": "throttled-google-rss"
 }
