@@ -466,17 +466,25 @@ export default function App() {
     }
   }
   const openHistory=async()=>{
-    if(!materialId)return
+    const targetMaterialId=materialId
+    const projectId=activeProjectIdRef.current
+    if(!targetMaterialId||!projectId)return
+    const isCurrent=()=>activeProjectIdRef.current===projectId&&currentMaterialIdRef.current===targetMaterialId
     try{
-      const r=await api.revisions(materialId)
+      const r=await api.revisions(targetMaterialId)
+      if(!isCurrent())return
       setRevisions(r.revisions)
       setSelectedRevision(null)
       setShowHistory(true)
-    }catch(e){setNotice(e instanceof Error?e.message:'历史版本加载失败')}
+    }catch(e){if(isCurrent())setNotice(e instanceof Error?e.message:'历史版本加载失败')}
   }
   const inspectRevision=async(id:string)=>{
-    try{const r=await api.revision(id);setSelectedRevision(r.revision)}
-    catch(e){setNotice(e instanceof Error?e.message:'版本详情读取失败')}
+    const targetMaterialId=materialId
+    const projectId=activeProjectIdRef.current
+    if(!targetMaterialId||!projectId)return
+    const isCurrent=()=>activeProjectIdRef.current===projectId&&currentMaterialIdRef.current===targetMaterialId
+    try{const r=await api.revision(id);if(isCurrent())setSelectedRevision(r.revision)}
+    catch(e){if(isCurrent())setNotice(e instanceof Error?e.message:'版本详情读取失败')}
   }
   const restoreRevision=async()=>{
     const targetMaterialId=materialId
@@ -822,29 +830,40 @@ export default function App() {
     }catch(e){if(isCurrent())setNotice(e instanceof Error?e.message:'版本保存失败')}
   }
   const exportCanonicalScreenplay=async(format:'docx'|'pdf'|'txt')=>{
-    if(!activeId||!active)return
+    const projectId=activeId
+    const projectTitle=active?.title
+    if(!projectId||!projectTitle)return
     const printWindow=format==='pdf'?window.open('about:blank','_blank'):undefined
     if(format==='pdf'&&!printWindow){setNotice('浏览器阻止了打印窗口，请允许本站打开弹窗后重试。');return}
+    const isCurrent=()=>activeProjectIdRef.current===projectId
     try{
-      const screenplay=await screenplayRepository.load(activeId)
+      const screenplay=await screenplayRepository.load(projectId)
+      if(!isCurrent()){printWindow?.close();return}
       if(!screenplay.scenes.length){printWindow?.close();setNotice('当前项目还没有已保存的场次正文，暂不能导出整部剧本');return}
       const title='文学剧本'
-      if(format==='docx'){const {exportScreenplayDocx}=await import('./lib/exportDocx');await exportScreenplayDocx(screenplay.html,title,active.title)}
-      else if(format==='pdf')printScreenplay(screenplay.html,title,active.title,printWindow)
+      if(format==='docx'){const {exportScreenplayDocx}=await import('./lib/exportDocx');if(!isCurrent())return;await exportScreenplayDocx(screenplay.html,title,projectTitle)}
+      else if(format==='pdf')printScreenplay(screenplay.html,title,projectTitle,printWindow)
       else{
         const blob=new Blob(['\ufeff'+screenplay.plainText],{type:'text/plain;charset=utf-8'})
         const url=URL.createObjectURL(blob)
         const anchor=document.createElement('a')
-        anchor.href=url;anchor.download=active.title+'-文学剧本.txt';anchor.click()
+        anchor.href=url;anchor.download=projectTitle+'-文学剧本.txt';anchor.click()
         URL.revokeObjectURL(url)
       }
-      setNotice('已按场次目录导出云端已保存的整部剧本文本')
-    }catch(e){printWindow?.close();setNotice(e instanceof Error?e.message:'整部剧本导出失败')}
+      if(isCurrent())setNotice('已按场次目录导出云端已保存的整部剧本文本')
+    }catch(e){printWindow?.close();if(isCurrent())setNotice(e instanceof Error?e.message:'整部剧本导出失败')}
   }
   const exportDocx=async()=>{
-    if(!editor||!activeMaterial||!active)return
-    try{const {exportScreenplayDocx}=await import('./lib/exportDocx');await exportScreenplayDocx(editor.getHTML(),activeMaterial.title,active.title);setNotice('DOCX 文件已生成')}
-    catch(e){setNotice(e instanceof Error?e.message:'DOCX 导出失败')}
+    const targetEditor=editor
+    const targetMaterial=activeMaterial
+    const targetProject=active
+    const projectId=activeId
+    const materialKey=materialId
+    if(!targetEditor||!targetMaterial||!targetProject||!projectId||!materialKey)return
+    const html=targetEditor.getHTML()
+    const isCurrent=()=>activeProjectIdRef.current===projectId&&currentMaterialIdRef.current===materialKey
+    try{const {exportScreenplayDocx}=await import('./lib/exportDocx');if(!isCurrent())return;await exportScreenplayDocx(html,targetMaterial.title,targetProject.title);if(isCurrent())setNotice('DOCX 文件已生成')}
+    catch(e){if(isCurrent())setNotice(e instanceof Error?e.message:'DOCX 导出失败')}
   }
   const exportPdf=()=>{
     if(!editor||!activeMaterial||!active)return
