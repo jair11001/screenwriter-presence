@@ -194,7 +194,11 @@ async function verifyPlotThreadWorkflow(viewport) {
     revisionBeforeEdit,
     { timeout: 5000 },
   ).catch(() => { throw new Error('编辑器文本已变化，但 Tiptap onUpdate 未推动 editorRevision；自动保存未被触发') })
-  const conflictResponse = await conflictRequest
+  const conflictResponse = await conflictRequest.catch(async error => {
+    const debug = await paper.getAttribute('data-save-debug')
+    const state = await paper.getAttribute('data-save-state')
+    throw new Error(`自动保存未发出 PATCH。运行时诊断：${debug}；保存状态：${state}；原始错误：${error.message}`)
+  })
   if (conflictResponse.status() !== 409) throw new Error(`材料冲突场景未按预期返回 409，实际为 ${conflictResponse.status()}：${conflictResponse.url()}`)
   await page.locator('.material-conflict-panel').waitFor()
   await page.locator('.material-conflict-panel').getByRole('button', { name: '载入云端版本' }).click()
