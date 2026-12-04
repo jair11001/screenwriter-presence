@@ -5581,7 +5581,45 @@
       "intro": "波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。",
       "officialUrl": "https://www.nowehoryzonty.pl/",
       "archiveUrl": "https://www.nowehoryzonty.pl/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "2026年度（官方资料页未列届次编号）",
+          "jury": "官方资料页未列明评审团成员。",
+          "theme": "官方资料页未公布统一年度主题。",
+          "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en",
+          "films": [
+            {
+              "title": "Dry Leaf",
+              "awards": [
+                "新视野国际竞赛·Grand Prix（最高奖）"
+              ],
+              "country": "官方资料页未单列",
+              "director": "Aleksandre Koberidze",
+              "writer": "官方资料页未单列",
+              "synopsis": "官方资料页未提供剧情简介。",
+              "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+            },
+            {
+              "title": "La Gradiva",
+              "awards": [
+                "新视野国际竞赛·观众奖"
+              ],
+              "country": "官方资料页未单列",
+              "director": "Marine Atlan",
+              "writer": "官方资料页未单列",
+              "synopsis": "官方资料页未提供剧情简介。",
+              "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "2026年度",
+        "note": "官方节展介绍页确认，Dry Leaf（Aleksandre Koberidze）获国际竞赛Grand Prix，La Gradiva（Marine Atlan）获观众奖；该页面未列届次编号、评审团名单及完整影片资料。",
+        "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+      }
     },
     {
       "id": "sydney",
