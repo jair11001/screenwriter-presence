@@ -331,6 +331,13 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
  #s-home .dashboard-brand{font-size:9px;right:8px;bottom:8px}
 }
 @media(max-width:420px){.project-group-grid{grid-template-columns:1fr}.archive-summary>b{font-size:25px}}
+/* Final layout corrections: archive stays in document flow; non-script helper strip is suppressed. */
+#s-home>.hm{position:relative;display:block;flex:1 1 auto;min-width:0;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+#s-home #pg{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;min-width:0}
+#s-home #pg>.archive-summary{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;float:none!important;clear:both!important;transform:none!important;display:flex!important;flex:0 0 auto;width:100%;max-width:none;box-sizing:border-box;margin:28px 0 20px!important;padding:14px 2px!important;align-self:stretch;z-index:auto!important}
+#s-home #pg>.project-group{position:relative;inset:auto;float:none;transform:none;width:100%;flex:0 0 auto}
+#s-home #pg>.pj.new{position:relative;align-self:stretch;width:100%;margin:4px 0 32px}
+#s-edit #asl[style*="display: none"]{display:none!important}
 </style></head><body>
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 
@@ -939,7 +946,8 @@ function scn(p,i,v){var o=parts(p.textContent);o[i]=v;p.textContent=[o[0],o[1],o
 function cen(p){var c=$("sc"),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();c.scrollBy({top:a.top-b.top-b.height/2+a.height/2,behavior:"smooth"})}
 function focusP(p){reflow(true);var r=document.createRange();r.selectNodeContents(p);r.collapse(false);var s=getSelection();pa.focus();s.removeAllRanges();s.addRange(r);mark(p);cen(p);p.classList.remove("pls");void p.offsetWidth;p.classList.add("pls")}
 function tbClick(k){if(ST.kind!="script")return;var p=curP()||[].filter.call(pa.children,function(x){return x.dataset.t!="pb"}).pop();if(!p)return;if(p.textContent.trim()&&(p.dataset.t||"")!=k){var n=mkP(k,"");p.after(n);p=n;record(false);dirty()}else setT(p,k);ST.ap=0;focusP(p)}
-function asst(p){var a=$("asl");if(ST.kind!="script"){a.innerHTML="<span>按字段填写，内容自动保存。点“＋”添加条目，悬停条目右上角可删除。</span>";ST.ap=null;return}
+function asst(p){var a=$("asl");if(ST.kind!="script"){a.innerHTML="";a.style.display="none";ST.ap=null;return}
+ a.style.display="flex";
  var t=p?p.dataset.t||"":"";if(ST.ap===p&&a.dataset.k===t)return;ST.ap=p;a.dataset.k=t;var g=[],h;
  if(t=="s"){h="场景标题 · 点选即可组合";var L=[];pa.querySelectorAll("p[data-t=s]").forEach(function(x){var l=parts(x.textContent)[1];if(l&&L.indexOf(l)<0)L.push(l)});g=[["io",["内景","外景","内外景"]],["tm",["日","夜","晨","黄昏"]],["lc",L.slice(0,6)]]}
  else if(t=="c"){var N=[];pa.querySelectorAll("p[data-t=c]").forEach(function(x){var n=x.textContent.trim();if(n&&N.indexOf(n)<0&&x!==p)N.push(n)});g=[["c",N.slice(0,8)]];h=N.length?"人物 · 点选已出场人物，Enter 后接对白":"人物 · 直接输入姓名，Enter 后接对白"}
