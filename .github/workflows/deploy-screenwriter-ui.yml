@@ -41,6 +41,28 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
           test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID" && exit 1)
 
+      - name: Read Cloudflare Pages production target
+        id: pages_project
+        run: |
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT" -o /tmp/pages-project.json
+          node <<'NODE'
+          const fs = require("node:fs");
+          const data = JSON.parse(fs.readFileSync("/tmp/pages-project.json", "utf8"));
+          if (!data.success || !data.result) throw new Error("Cloudflare Pages project lookup failed");
+          const project = data.result;
+          const branch = project.production_branch;
+          const subdomain = project.subdomain;
+          const domains = (project.domains || []).map(value => typeof value === "string" ? value : value.name).filter(Boolean);
+          if (!branch || !subdomain) throw new Error("Cloudflare Pages project is missing its production branch or pages.dev subdomain");
+          const originHost = new URL(process.env.PAGES_ORIGIN).host;
+          if (originHost !== subdomain && !domains.includes(originHost)) throw new Error("PAGES_ORIGIN is not attached to this Cloudflare Pages project: " + originHost);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "production_branch=" + branch + "\n");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "subdomain=" + subdomain + "\n");
+          console.log("Cloudflare Pages production branch: " + branch);
+          console.log("Cloudflare Pages subdomain: " + subdomain);
+          console.log("Cloudflare Pages custom domains: " + domains.join(", "));
+          NODE
+
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
@@ -48,29 +70,57 @@ jobs:
         run: npm run check:pages
 
       - name: Deploy the only supported interface
-        run: npx wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true
+        id: deploy_pages
+        env:
+          PRODUCTION_BRANCH: ${{ steps.pages_project.outputs.production_branch }}
+        run: |
+          npx wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch "$PRODUCTION_BRANCH" --commit-dirty=true 2>&1 | tee /tmp/pages-deploy.log
+          DEPLOYMENT_URL=$(grep -Eo 'https://[A-Za-z0-9.-]+\\.pages\\.dev' /tmp/pages-deploy.log | tail -1)
+          test -n "$DEPLOYMENT_URL" || (echo "Could not read the deployment URL from Wrangler output" && exit 1)
+          echo "url=$DEPLOYMENT_URL" >> "$GITHUB_OUTPUT"
 
       - name: Verify production HTML and archive data
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy_pages.outputs.url }}
+          PAGES_SUBDOMAIN: ${{ steps.pages_project.outputs.subdomain }}
+          PRODUCTION_BRANCH: ${{ steps.pages_project.outputs.production_branch }}
         run: |
+          verify_origin() {
+            local origin="$1"
+            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.html
+            grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
+            grep -q 'contenteditable' /tmp/screenwriter-ui.html
+            grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
+            grep -q '@media(max-width:760px){#admin-nav' /tmp/screenwriter-ui.html
+            grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
+            grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
+            grep -q 'controller.abort()' /tmp/screenwriter-ui.html
+            grep -q 'project-archive-shell' /tmp/screenwriter-ui.html
+            grep -q 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html
+            grep -q 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html
+            grep -q 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html
+            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/film-festivals.json?verify=$GITHUB_SHA" -o /tmp/film-festivals.json
+            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/screenwriting-library.json?verify=$GITHUB_SHA" -o /tmp/screenwriting-library.json
+            node -e 'const fs=require("node:fs");const f=JSON.parse(fs.readFileSync("/tmp/film-festivals.json","utf8"));const y=f.festivals.filter(x=>(x.awards||[]).some(e=>e.year===2026)).length;const n=f.festivals.reduce((a,x)=>a+(x.awards||[]).reduce((b,e)=>b+(e.films||[]).length,0),0);const latest=f.festivals.filter(x=>x.latestEdition&&x.archiveStatus).length;const status=f.festivals.reduce((a,x)=>(a[x.archiveStatus]=(a[x.archiveStatus]||0)+1,a),{});const iffi=f.festivals.find(x=>x.id==="iffi");const toronto=f.festivals.find(x=>x.id==="toronto");if(f.festivals.length!==56||latest!==56||y<48||n<564||status["已有获奖档案"]!==49||status["获奖档案待补录"]!==5||status["非竞赛型节展"]!==2||!iffi||!iffi.awards.some(e=>e.year===2026&&(e.otherAwards||[]).some(a=>a.title==="Made in India: A Titan Story"))||!toronto||toronto.archiveStatus!=="获奖档案待补录"||!toronto.awards.some(e=>e.year===2026&&e.films.some(x=>x.title==="La Bola Negra")))throw Error("Festival archive mismatch: "+f.festivals.length+" festivals, "+latest+" latest-edition records, "+y+" 2026 award layers, "+n+" film records, "+JSON.stringify(status));const l=JSON.parse(fs.readFileSync("/tmp/screenwriting-library.json","utf8"));if((l.policyDocs||[]).length<10)throw Error("Policy library is incomplete");console.log("Production archive verified: "+y+" 2026 award layers, "+n+" film records, status counts "+JSON.stringify(status)+".");'
+          }
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/deployments?per_page=20" -o /tmp/pages-deployments.json
+          node <<'NODE'
+          const fs = require("node:fs");
+          const data = JSON.parse(fs.readFileSync("/tmp/pages-deployments.json", "utf8"));
+          if (!data.success) throw new Error("Cloudflare Pages deployment list lookup failed");
+          const url = process.env.DEPLOYMENT_URL.replace(/\\/$/, "");
+          const deployment = (data.result || []).find(item => (item.url || "").replace(/\\/$/, "") === url);
+          if (!deployment) throw new Error("The new Pages deployment URL was not found in the project deployment list: " + url);
+          if (deployment.environment !== "production") throw new Error("The uploaded deployment is not production; environment=" + deployment.environment);
+          console.log("Verified Cloudflare production deployment: " + deployment.url + " (" + deployment.environment + ")");
+          NODE
+          verify_origin "$DEPLOYMENT_URL"
           for attempt in $(seq 1 18); do
-            if curl -fsS "$PAGES_ORIGIN/?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.html; then
-              grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
-              grep -q 'contenteditable' /tmp/screenwriter-ui.html
-              grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
-              grep -q '@media(max-width:760px){#admin-nav' /tmp/screenwriter-ui.html
-              grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
-              grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
-              grep -q 'controller.abort()' /tmp/screenwriter-ui.html
-              grep -q 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html
-              grep -q 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html
-              grep -q 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html
-              curl -fsS "$PAGES_ORIGIN/data/film-festivals.json?verify=$GITHUB_SHA" -o /tmp/film-festivals.json
-              curl -fsS "$PAGES_ORIGIN/data/screenwriting-library.json?verify=$GITHUB_SHA" -o /tmp/screenwriting-library.json
-              node -e 'const fs=require("node:fs");const f=JSON.parse(fs.readFileSync("/tmp/film-festivals.json","utf8"));const y=f.festivals.filter(x=>(x.awards||[]).some(e=>e.year===2026)).length;const n=f.festivals.reduce((a,x)=>a+(x.awards||[]).reduce((b,e)=>b+(e.films||[]).length,0),0);const latest=f.festivals.filter(x=>x.latestEdition&&x.archiveStatus).length;const status=f.festivals.reduce((a,x)=>(a[x.archiveStatus]=(a[x.archiveStatus]||0)+1,a),{});const iffi=f.festivals.find(x=>x.id==="iffi");const toronto=f.festivals.find(x=>x.id==="toronto");if(f.festivals.length!==56||latest!==56||y<48||n<564||status["已有获奖档案"]!==49||status["获奖档案待补录"]!==5||status["非竞赛型节展"]!==2||!iffi||!iffi.awards.some(e=>e.year===2026&&(e.otherAwards||[]).some(a=>a.title==="Made in India: A Titan Story"))||!toronto||toronto.archiveStatus!=="获奖档案待补录"||!toronto.awards.some(e=>e.year===2026&&e.films.some(x=>x.title==="La Bola Negra")))throw Error("Festival archive mismatch: "+f.festivals.length+" festivals, "+latest+" latest-edition records, "+y+" 2026 award layers, "+n+" film records, "+JSON.stringify(status));const l=JSON.parse(fs.readFileSync("/tmp/screenwriting-library.json","utf8"));if((l.policyDocs||[]).length<10)throw Error("Policy library is incomplete");console.log("Production archive verified: "+y+" 2026 award layers, "+n+" film records, status counts "+JSON.stringify(status)+".");'
-              echo "Production Pages is serving the admin entry, rebuilt library, festival archive and static data."
+            if verify_origin "$PAGES_ORIGIN"; then
+              echo "Production alias $PAGES_ORIGIN serves the new deployment and current archive data."
               exit 0
             fi
             sleep 5
           done
-          echo "Production Pages verification failed." >&2
+          echo "The production alias did not serve the verified deployment after 90 seconds." >&2
           exit 1
