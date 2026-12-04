@@ -120,7 +120,7 @@ const authSql = async (strings, ...values) => {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
   if (query.includes('insert into users(email,password_hash,password_salt,role)')) {
-    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], status:'active', project_limit:20, token_version:0, created_at: updatedAt }
+    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], status:'active', project_limit:10, token_version:0, created_at: updatedAt }
     return [{ id: authUser.id, email: authUser.email, role:authUser.role, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
   }
   if (query.includes('select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=')) {
@@ -143,7 +143,7 @@ const registrationSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${registrationBody.token}` },
 }, authEnv)
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
-assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', project_limit:20, status:'active' } })
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', project_limit:10, status:'active' } })
 
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
