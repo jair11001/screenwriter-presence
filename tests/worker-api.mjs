@@ -110,6 +110,56 @@ const malformedEmailLogin = await app.request('/api/auth/login', {
   body: JSON.stringify({ email: 'writer@', password: 'correct-horse-battery-staple' }),
 }, { ...envBase, __testSql: loginSql })
 assert.equal(malformedEmailLogin.status, 400, 'malformed email must be rejected before database lookup')
+// Exercise a complete registration -> login -> authenticated-session round trip.
+let authUser = null
+const authSql = async (strings, ...values) => {
+  const query = strings.join('?')
+  if (query.includes('select id from users where email=')) {
+    return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
+  }
+  if (query.includes('insert into users(email,password_hash,password_salt)')) {
+    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], created_at: updatedAt }
+    return [{ id: authUser.id, email: authUser.email, created_at: authUser.created_at }]
+  }
+  if (query.includes('select id,email,password_hash,password_salt from users where email=')) {
+    return authUser && authUser.email === values[0] ? [authUser] : []
+  }
+  throw new Error(`Unexpected auth SQL: ${query}`)
+}
+const authEnv = { ...envBase, __testSql: authSql }
+const registrationResponse = await app.request('/api/auth/register', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple' }),
+}, authEnv)
+assert.equal(registrationResponse.status, 201, 'registration must create a user and issue a token')
+const registrationBody = await registrationResponse.json()
+assert.ok(registrationBody.token, 'registration must return a signed token')
+assert.equal(registrationBody.user.email, 'writer@example.com', 'registration must normalize email')
+const registrationSession = await app.request('/api/auth/me', {
+  headers: { authorization: `Bearer ${registrationBody.token}` },
+}, authEnv)
+assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com' } })
+
+const successfulLogin = await app.request('/api/auth/login', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'WRITER@example.com', password: 'correct-horse-battery-staple' }),
+}, authEnv)
+assert.equal(successfulLogin.status, 200, 'valid credentials must return a login token')
+const successfulLoginBody = await successfulLogin.json()
+assert.ok(successfulLoginBody.token, 'login must return a signed token')
+const loginSession = await app.request('/api/auth/me', {
+  headers: { authorization: `Bearer ${successfulLoginBody.token}` },
+}, authEnv)
+assert.equal(loginSession.status, 200, 'login token must pass /auth/me verification')
+assert.equal((await loginSession.json()).user.email, 'writer@example.com')
+const rejectedLogin = await app.request('/api/auth/login', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'writer@example.com', password: 'incorrect-password' }),
+}, authEnv)
+assert.equal(rejectedLogin.status, 401, 'incorrect credentials must not issue a session')
+console.log('Worker auth round-trip passed: register, login, signed token, /auth/me, email normalization, and bad-password rejection.')
+
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
 }, { ...envBase, __testSql: plotSql })
