@@ -791,23 +791,32 @@ export default function App() {
     }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'人物创建失败')}
   }
   const saveVersion=async()=>{
-    if(!materialId||!editor||!activeMaterial)return
+    const targetMaterialId=materialId
+    const projectId=activeProjectIdRef.current
+    const targetEditor=editor
+    const targetMaterial=activeMaterial
+    if(!targetMaterialId||!projectId||!targetEditor||!targetMaterial)return
+    const isCurrent=()=>activeProjectIdRef.current===projectId&&currentMaterialIdRef.current===targetMaterialId
     try{
-      const r=await api.revisions(materialId)
+      const r=await api.revisions(targetMaterialId)
+      if(!isCurrent())return
       const label=await promptValue('保存创作版本','为当前正文命名，便于后续对比和恢复。',`修改稿 ${r.revisions.length+1}`,'保存版本')
-      if(!label?.trim())return
-      await (materialSaveQueuesRef.current.get(materialId)??Promise.resolve()).catch(()=>undefined)
-      const html=editor.getHTML()
-      const plain=editor.getText()
-      const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(materialId)??activeMaterial.updated_at
-      const saved=await api.updateMaterial(materialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
-      materialUpdatedAtByIdRef.current.set(materialId,saved.material.updated_at)
-      materialTargetsRef.current.set(materialId,{min:targetMinWords,max:wordTarget})
-      materialSavedRevisionsRef.current.set(materialId,materialRevisionsRef.current.get(materialId)??0)
-      setMaterialUpdatedAt(saved.material.updated_at)
-      const created=await api.createRevision(materialId,label.trim(),'编剧手动保存版本')
-      setNotice(`已保存版本：${created.revision.version_label}`)
-    }catch(e){setNotice(e instanceof Error?e.message:'版本保存失败')}
+      if(!label?.trim()||!isCurrent())return
+      await (materialSaveQueuesRef.current.get(targetMaterialId)??Promise.resolve()).catch(()=>undefined)
+      if(!isCurrent())return
+      const html=targetEditor.getHTML()
+      const plain=targetEditor.getText()
+      const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(targetMaterialId)??targetMaterial.updated_at
+      const saved=await api.updateMaterial(targetMaterialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
+      materialUpdatedAtByIdRef.current.set(targetMaterialId,saved.material.updated_at)
+      materialTargetsRef.current.set(targetMaterialId,{min:targetMinWords,max:wordTarget})
+      materialSavedRevisionsRef.current.set(targetMaterialId,materialRevisionsRef.current.get(targetMaterialId)??0)
+      const created=await api.createRevision(targetMaterialId,label.trim(),'编剧手动保存版本')
+      if(isCurrent()){
+        setMaterialUpdatedAt(saved.material.updated_at)
+        setNotice(`已保存版本：${created.revision.version_label}`)
+      }
+    }catch(e){if(isCurrent())setNotice(e instanceof Error?e.message:'版本保存失败')}
   }
   const exportCanonicalScreenplay=async(format:'docx'|'pdf'|'txt')=>{
     if(!activeId||!active)return
