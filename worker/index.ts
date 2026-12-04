@@ -602,10 +602,10 @@ function isSolicitationTitle(title: string) {
 async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number], diagnostics?: Record<string,any>) {
   const since=Date.now()-120*86400000
   const q=encodeURIComponent('('+category.query+')')
-  const headers={'Accept':'application/rss+xml, application/xml, text/xml'}
+  const headers={'Accept':'application/rss+xml, application/xml, text/xml','User-Agent':'Mozilla/5.0 (compatible; ScreenwriterPresenceBot/1.0; +https://screenwriter-presence.pages.dev)'}
   const discover=async(url:string,engine:string)=>{
     const response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
-    if(!response.ok)throw new Error('RSS search unavailable')
+    if(!response.ok)throw new Error('RSS search unavailable: HTTP '+response.status)
     const body=await response.text()
     const parsed=parseRss(body).filter(x=>{const date=new Date(x.publishedAt);return !Number.isNaN(date.getTime())&&date.getTime()>=since})
     const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
