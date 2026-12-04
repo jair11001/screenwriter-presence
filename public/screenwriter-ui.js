@@ -301,14 +301,17 @@ function S(x){return clean(typeof x=="string"?x:"").slice(0,200000)}
 var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEMPLATE:1,IFRAME:1,OBJECT:1,EMBED:1,TEXTAREA:1,SELECT:1,BUTTON:1};
 function rd(el){if(!el.firstElementChild)return clean(el.textContent).replace(/\n+$/,"");var o="";(function w(n){for(var c=n.firstChild;c;c=c.nextSibling){if(c.nodeType==3)o+=c.data;else if(c.nodeType==1){if(c.tagName=="BR")o+="\n";else if(SKIP[c.tagName]);else{if(/^(DIV|P)$/.test(c.tagName)&&o&&o.slice(-1)!="\n")o+="\n";w(c)}}}})(el);return clean(o).replace(/\n+$/,"")}
 function ced(root){return[].slice.call(root.querySelectorAll('[contenteditable="true"]'))}
+function fieldEls(root){return[].slice.call(root.querySelectorAll('[contenteditable="true"],input,textarea,select'))}
+function readField(field){return field.matches("input,textarea,select")?clean(field.value||""):rd(field)}
+function putField(field,value){if(field.matches("input,textarea,select"))field.value=String(value||"");else put(field,value)}
 function readModel(k,root){
  if(k==="storyboard"){
   var shots=[].slice.call(root.querySelectorAll("[data-shot-row]")).map(function(row){var shot={};row.querySelectorAll("[data-shot]").forEach(function(field){shot[field.dataset.shot]=field.value});return shot});
   return {v:3,kind:"storyboard",shots:shots};
  }
  if(k=="script"){var b=[];[].forEach.call(root.children,function(p){if(p.tagName!="P"&&p.tagName!="DIV")return;var t=p.getAttribute("data-t")||"";b.push([TYPES[t]?t:"",rd(p).replace(/\n/g," ")])});return{v:2,k:k,b:b}}
- var f=ced(root).filter(function(e){return!e.closest(".it")}).map(rd);
- var l=[].map.call(root.querySelectorAll(".lst"),function(ls){return[].filter.call(ls.children,function(c){return c.classList.contains("it")&&!c.hasAttribute("data-del")}).map(function(it){return ced(it).map(rd)})});
+ var f=fieldEls(root).filter(function(e){return!e.closest(".it")}).map(readField);
+ var l=[].map.call(root.querySelectorAll(".lst"),function(ls){return[].filter.call(ls.children,function(c){return c.classList.contains("it")&&!c.hasAttribute("data-del")}).map(function(it){return fieldEls(it).map(readField)})});
  return{v:2,k:k,f:f,l:l}}
 function sane(k,c){if(!c||typeof c!="object")return null;
  if(k==="storyboard"){
@@ -336,13 +339,13 @@ function buildDoc(k,m,d){pa.textContent="";
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
  var box=document.createElement("div");box.innerHTML=KIND[k]();while(box.firstChild)pa.appendChild(box.firstChild);
  if(!m)return;
- ced(pa).filter(function(e){return!e.closest(".it")}).forEach(function(e,i){if(m.f&&i<m.f.length)put(e,m.f[i])});
+ fieldEls(pa).filter(function(e){return!e.closest(".it")}).forEach(function(e,i){if(m.f&&i<m.f.length)putField(e,m.f[i])});
  [].forEach.call(pa.querySelectorAll(".lst"),function(ls,i){var items=m.l&&m.l[i];if(!items)return;var ad=ls.parentNode.querySelector("[data-add]"),t=ad&&ad.dataset.add;if(!t||!TP[t])return;ls.textContent="";
-  items.forEach(function(vals){ls.insertAdjacentHTML("beforeend",TP[t]());var it=ls.lastElementChild;ced(it).forEach(function(e,j){put(e,vals[j])})})})}
+  items.forEach(function(vals){ls.insertAdjacentHTML("beforeend",TP[t]());var it=ls.lastElementChild;fieldEls(it).forEach(function(e,j){putField(e,vals[j])})})})}
 function still(){pa.querySelectorAll(".it,.fd,.sy,h2").forEach(function(e){e.style.animation="none"})}
 function curDoc(){return ST.docs.filter(function(x){return x.id==ST.cur})[0]}
 function unitOf(n){var e=n&&(n.nodeType==3?n.parentNode:n);if(!e||e===pa||!pa.contains(e))return null;return ST.kind=="script"?e.closest("p"):e.closest('[contenteditable="true"]')}
-function units(){return ST.kind=="script"?[].slice.call(pa.children):ced(pa)}
+function units(){return ST.kind=="script"?[].slice.call(pa.children):fieldEls(pa)}
 function caret(){var s=getSelection();if(!s.rangeCount||!pa.contains(s.anchorNode))return null;var u=unitOf(s.anchorNode);if(!u)return null;var r=document.createRange();r.selectNodeContents(u);r.setEnd(s.anchorNode,s.anchorOffset);return{i:units().indexOf(u),o:r.toString().length}}
 function setCaret(c){var u=units()[c.i];if(!u)return;var w=document.createTreeWalker(u,NodeFilter.SHOW_TEXT),n,left=c.o,r=document.createRange(),done=false;
  while((n=w.nextNode())){if(left<=n.data.length){r.setStart(n,left);done=true;break}left-=n.data.length}
@@ -387,6 +390,7 @@ var ime=function(e){return composing||e.isComposing||e.keyCode===229};
 pa.addEventListener("compositionstart",function(){composing=true});
 pa.addEventListener("compositionend",function(){composing=false;afterInput(true)});
 pa.addEventListener("input",function(e){if(composing||e.isComposing)return;afterInput(true)});
+pa.addEventListener("change",function(e){if(e.target&&e.target.matches("select"))afterInput(false)});
 pa.addEventListener("beforeinput",function(e){var t=e.inputType||"";
  if(/^format/.test(t)||t=="insertFromDrop"||t=="insertFromYank"){e.preventDefault();return}
  if(t=="historyUndo"||t=="historyRedo"){e.preventDefault();hist(t=="historyUndo"?-1:1);return}
@@ -512,7 +516,11 @@ var TP={
  log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},
  note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"},
  relation:function(){return'<div class="it">'+X+F("人物 A","姓名")+F("人物 B","姓名")+F("关系性质","亲属 / 合作 / 对立 / 利益关系")+F("利益或情感连接","")+F("潜在冲突与权力差","")+F("关系变化节点","")+"</div>"},
- episode:function(){return'<div class="it">'+X+F("第几集","例如：第 1 集")+F("本集核心事件","")+F("人物行动与关系变化","")+F("关键转折","")+F("结尾状态 / 钩子","")+"</div>"},
+ episode:function(){
+  var options='<option value="">选择集数</option>';
+  for(var n=1;n<=100;n++)options+='<option value="第 '+n+' 集">第 '+n+' 集</option>';
+  return '<div class="it">'+X+'<label class="fd"><span>第几集</span><select class="in" data-episode-number>'+options+'</select></label>'+F("本集核心事件","")+F("人物行动与关系变化","")+F("关键转折","")+F("结尾状态 / 钩子","")+"</div>"
+ },
  source:function(){return'<div class="it">'+X+F("资料名称","书籍 / 论文 / 档案 / 影像 / 新闻")+F("作者 / 发布机构","")+F("形成时间 / 发布日期","")+F("原始出处 / 链接 / 档案号","")+F("关键内容摘录与对应议题","")+F("可信度与交叉核验","")+F("版权 / 授权限制","")+"</div>"},
  question:function(){return'<div class="it">'+X+F("采访对象 / 信息位置","")+F("核心问题","")+F("递进追问","")+F("待核实事实","")+F("交叉验证对象","")+"</div>"},
  thread:function(){return'<div class="it">'+X+F("线索 / 伏笔名称","")+F("关联人物","")+F("首次埋设集数 / 场次","")+F("预期回收位置","")+F("实际回收位置与结果","")+F("当前状态","未埋设 / 已埋设 / 推进中 / 已回收")+"</div>"},
