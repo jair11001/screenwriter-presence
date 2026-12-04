@@ -579,24 +579,34 @@ export default function App() {
     }catch(e){setNotice(e instanceof Error?e.message:'场次删除失败')}
   }
   const reloadScene=async(id:string)=>{
+    const projectId=activeProjectIdRef.current
+    const episodeId=isEpisodicProject?selectedEpisodeId:null
     if(isEpisodicProject){
-      if(!selectedEpisodeId)return null
-      const result=await api.scenes(selectedEpisodeId)
+      if(!episodeId)return null
+      const result=await api.scenes(episodeId)
+      if(activeProjectIdRef.current!==projectId||selectedEpisodeId!==episodeId)return null
       setScenes(result.scenes)
       const scene=result.scenes.find(item=>String(item.id)===id)
       return scene?{id:String(scene.id),heading:String(scene.heading??''),plain_text:String(scene.plain_text??''),content_json:scene.content_json??{},updated_at:String((scene as Record<string,unknown>).updated_at??'')}:null
     }
-    if(!activeId)return null
-    const result=await api.screenplayScenes(activeId)
+    if(!projectId)return null
+    const result=await api.screenplayScenes(projectId)
+    if(activeProjectIdRef.current!==projectId)return null
     setProjectScenes(result.scenes)
     const scene=result.scenes.find(item=>item.id===id)
     return scene?{id:scene.id,heading:scene.heading,plain_text:scene.plain_text,content_json:scene.content_json,updated_at:scene.updated_at}:null
   }
   const updateSceneText=async(id:string,html:string,plainText:string,expectedUpdatedAt:string):Promise<string>=>{
+    const projectId=activeProjectIdRef.current
+    const episodeId=isEpisodicProject?selectedEpisodeId:null
     const r=await api.updateScene(id,{contentJson:{html},plainText},expectedUpdatedAt)
-    setScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
-    setProjectScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
-    if(activeId){void api.structureSummary(activeId).then(setStructureSummary).catch(()=>undefined)}
+    if(activeProjectIdRef.current===projectId){
+      setScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
+      setProjectScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
+      void api.structureSummary(projectId).then(summary=>{
+        if(activeProjectIdRef.current===projectId&&(!episodeId||selectedEpisodeId===episodeId))setStructureSummary(summary)
+      }).catch(()=>undefined)
+    }
     return String(r.scene.updated_at??'')
   }
   const copyLocalMaterialDraft=async()=>{
