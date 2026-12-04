@@ -18,14 +18,46 @@
       })});
   }
   function project(p){return {id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at||p.updatedAt||Date.now()}}
-  var kindMap={
-    "选题策划":"pitch","一句话故事":"synopsis","故事梗概":"synopsis","项目梗概":"synopsis",
-    "人物小传":"chars","全剧人物小传":"chars","世界观设定":"world","故事大纲":"outline",
-    "全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","修改记录":"revlog",
-    "创作阐述":"notes","资料与史料":"notes","备注资料":"notes"
-  };
-  function groupFor(kind){return ({pitch:"前期策划",synopsis:"前期策划",chars:"前期策划",world:"结构搭建",outline:"结构搭建",beats:"结构搭建",script:"正文写作",revlog:"正文写作",notes:"正文写作"})[kind]||"创作材料"}
-  function hintFor(kind){return ({pitch:"题材、类型与核心冲突",synopsis:"用简洁文字讲清故事",chars:"人物欲望、阻碍与转变",world:"时间、地点与故事规则",outline:"故事结构与关键节点",beats:"逐场梳理场景、人物与事件",script:"按规范格式撰写剧本正文",revlog:"记录每次修改的意图与结果",notes:"采风、参考片与创作资料"})[kind]||"创作材料"}
+var materialMeta={
+"选题策划":["pitch","前期策划","明确题材价值、现实基础、核心议题与可拍性"],
+"项目创意":["pitch","前期策划","提炼核心创意、类型定位、叙事方式与视听辨识度"],
+"一句话故事":["synopsis","前期策划","用一句话呈现主人公、目标、阻碍与独特情境"],
+"故事梗概":["synopsis","前期策划","完整讲清故事开端、转折、高潮与结局"],
+"项目梗概":["synopsis","前期策划","说明项目设定、核心人物、持续冲突与故事引擎"],
+"人物小传":["chars","人物塑造","梳理人物经历、欲望、缺陷、关系与人物弧光"],
+"全剧人物小传":["chars","人物塑造","从全剧视角梳理人物前史、目标、秘密与阶段变化"],
+"核心人物设定":["chars","人物塑造","建立微短剧核心人物的辨识度、动机、反差与反转空间"],
+"角色设定":["chars","人物塑造","建立角色戏剧功能、行为逻辑、视觉特征与变化"],
+"人物关系表":["relations","人物塑造","逐组记录人物关系、形成原因、利益连接、潜在矛盾与变化节点"],
+"故事大纲":["outline","结构搭建","按因果关系组织主要事件、转折、危机与高潮"],
+"全剧故事大纲":["outline","结构搭建","组织全剧主线、支线、阶段转折与人物终局"],
+"分集梗概":["episodeSynopsis","分集开发","按集讲清主要事件、人物行动、转折与结尾状态"],
+"分集大纲":["episodeOutline","分集开发","拆解单集段落功能、冲突升级、信息揭示与结尾钩子"],
+"分场大纲":["beats","结构搭建","逐场明确时空、人物目标、行动冲突与场尾结果"],
+"文学剧本":["script","正文写作","按场景标题、动作、人物、对白与转场撰写文学剧本"],
+"单集剧本":["script","正文写作","按单集场次组织动作、人物、对白与转场"],
+"创作阐述":["statement","项目阐述","说明创作立场、主题理解、叙事策略与视听表达"],
+"项目简介":["projectIntro","项目阐述","面向合作方准确介绍项目类型、故事、人物与开发阶段"],
+"修改说明":["revlog","修改与复盘","逐项说明本轮修改目标、具体改动、原因与遗留问题"],
+"修改记录":["revlog","修改与复盘","记录每轮修改的意图、具体结果与待解决问题"],
+"集数规划":["episodePlan","分集开发","规划总集数、阶段任务、逐集事件、钩子与伏笔回收"],
+"跨集情节线索":["thread","分集开发","记录线索埋设、关联人物、预期回收与实际回收"],
+"核心议题":["issue","纪录片开发","把抽象主题转化为可观察、可调查、可验证的现实问题"],
+"拍摄对象":["subject","纪录片开发","建立拍摄对象档案，评估处境、行动变化与拍摄伦理"],
+"采访提纲":["interview","纪录片开发","按采访对象与议题组织开放式问题及追问"],
+"资料与史料":["research","纪录片开发","记录资料来源、作者、时间、关键内容与使用权限"],
+"事实核查记录":["factcheck","纪录片开发","记录待核事实、证据来源、交叉验证与核查结论"],
+"叙事大纲":["docOutline","纪录片开发","组织纪录片人物线、事件线、观察段落与结构转折"],
+"场景规划":["scenePlan","纪录片开发","规划拍摄场景、对象行动、画面内容与声音线索"],
+"解说词":["narration","纪录片制作","撰写解说段落、对应画面、事实依据与来源标注"],
+"拍摄脚本":["shooting","纪录片制作","按拍摄场景记录对象行动、景别、声音与现场执行"],
+"剪辑结构":["editing","纪录片制作","按素材与时间码组织段落、信息顺序、声音及结构调整"],
+"世界观设定":["world","动画开发","明确时代背景、世界规则、空间秩序与特殊机制"],
+"视觉风格设定":["visual","动画开发","统一色彩、构图、材质、光线、镜头与动画节奏"]
+};
+var kindMap={};Object.keys(materialMeta).forEach(function(name){kindMap[name]=materialMeta[name][0]});
+function groupFor(kind,type){return materialMeta[type]?materialMeta[type][1]:"创作材料"}
+function hintFor(kind,type){return materialMeta[type]?materialMeta[type][2]:"请先选择明确的创作材料类型"}
   function plain(value){
     var out=[];
     function walk(v){if(typeof v==="string"){if(v.trim())out.push(v.trim())}else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==="object")Object.keys(v).forEach(function(k){walk(v[k])})}
@@ -52,7 +84,7 @@
     },
     docs:{
       list:function(projectId){return request("/projects/"+encodeURIComponent(projectId)+"/materials").then(function(r){
-        return r.materials.map(function(m){var kind=kindMap[m.material_type]||"notes";kindById[m.id]=kind;return {id:m.id,kind:kind,name:m.title||m.material_type,hint:hintFor(kind),group:groupFor(kind),status:m.plain_text?1:0,materialType:m.material_type}})
+        return r.materials.map(function(m){var kind=kindMap[m.material_type]||("custom_"+m.id);kindById[m.id]=kind;return {id:m.id,kind:kind,name:m.title||m.material_type,hint:hintFor(kind,m.material_type),group:groupFor(kind,m.material_type),status:m.plain_text?1:0,materialType:m.material_type}})
           .filter(function(m){return !!m.id});
       })},
       get:function(projectId,docId){return materialFor(projectId,docId).then(function(m){var content=m.content_json||null;if(content&&typeof content.html==="string")content=legacy(kindById[docId]||"notes",content.html);return {content:content,rev:Date.parse(m.updated_at)||0}})},
