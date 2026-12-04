@@ -14,6 +14,7 @@ const storyboardId='55555555-5555-4555-8555-555555555555'
 const episodeId='66666666-6666-4666-8666-666666666666'
 const submissionSynopsisId='77777777-7777-4777-8777-777777777777'
 const updatedAt='2026-12-04T00:00:00.000Z'
+const submissionText='主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。'.repeat(5).slice(0,350)
 
 try{
  const context=await browser.newContext({viewport:{width:390,height:844}})
@@ -31,7 +32,7 @@ try{
    {id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:episodeId,material_type:'分集梗概',title:'分集梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
-   {id:submissionSynopsisId,material_type:'投稿梗概（300—500字）',title:'投稿梗概（300—500字）',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
+   {id:submissionSynopsisId,material_type:'投稿梗概（300—500字）',title:'投稿梗概（300—500字）',content_json:{v:2,k:'submissionSynopsis',f:[submissionText],l:[]},plain_text:submissionText,updated_at:updatedAt,status:'创作中'}
   ]})
   if(path===`/api/materials/${pitchId}`&&method==='GET')return json({material:{id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{v:2,k:'pitch',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${synopsisId}`&&method==='GET')return json({material:{id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{v:2,k:'synopsis',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
