@@ -254,6 +254,11 @@ app.patch('/api/materials/:id', async c => {
   }
   return c.json({material:rows[0]})
 })
+app.delete('/api/materials/:id', async c => {
+  const rows=await sqlFor(c.env)`update creative_materials m set deleted_at=now(),updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null returning m.id`
+  if(!rows.length)return c.json({error:'材料不存在'},404)
+  return c.json({ok:true})
+})
 app.get('/api/materials/:id/revisions', async c => {
   const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by r.revision_number desc limit 100`
   return c.json({revisions:rows})
