@@ -560,7 +560,7 @@ const SUBMISSION_CATEGORIES = [
 const OFFICIAL_HOSTS = new Set([
   'nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn',
   'ahwl.org.cn','bjwl.org.cn','shwl.org.cn','jswyw.com',
-  'gdj.ln.gov.cn','gdj.beijing.gov.cn','gdj.fujian.gov.cn','whlyj.sh.gov.cn',
+  'gdj.ln.gov.cn','gdj.beijing.gov.cn','gdj.fujian.gov.cn','gdj.fj.gov.cn','whlyj.sh.gov.cn',
   'jsgd.jiangsu.gov.cn','gdj.gd.gov.cn','gdj.zj.gov.cn','gdj.hunan.gov.cn',
   'gdj.hubei.gov.cn','gdj.shaanxi.gov.cn','gdj.sichuan.gov.cn','gdj.hebei.gov.cn',
   'gdj.shandong.gov.cn','gdj.henan.gov.cn','gdj.anhui.gov.cn','gdj.jiangxi.gov.cn',
