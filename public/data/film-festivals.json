@@ -880,7 +880,7 @@
           "edition": "第74届（2026）",
           "jury": "官方竞赛评审团名单及奖项见本届官方Awards and Jury Members页面。",
           "theme": "收录官方FIAPF奖项及部分官方单元奖；不把非官方合作奖项与主竞赛奖项混并。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in",
+          "sourceUrl": "https://www.sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in",
           "films": [
             {
               "title": "Tender Loving Care",
@@ -968,7 +968,7 @@
         "year": 2026,
         "edition": "第74届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-        "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+        "sourceUrl": "https://www.sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
       }
     },
     {
@@ -1353,7 +1353,7 @@
           "edition": "第31届（2026）",
           "jury": "官方获奖名单列出Busan Awards、New Currents及其他单元奖项。",
           "theme": "收录釜山奖最佳影片、评审团特别奖、最佳导演、表演与New Currents奖。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121",
+          "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04",
           "films": [
             {
               "title": "Midday Meal",
@@ -1384,17 +1384,6 @@
               ],
               "country": "中国台湾",
               "director": "Lee Yun Chan",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
-            },
-            {
-              "title": "The First Taste of Loneliness",
-              "awards": [
-                "釜山奖·最佳男演员（周迅）及艺术贡献奖（声音·李丹枫）"
-              ],
-              "country": "中国",
-              "director": "Gu You",
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖名单未提供剧情简介。",
               "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
@@ -1431,6 +1420,18 @@
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖名单未提供剧情简介。",
               "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "The First Taste of Loneliness",
+              "awards": [
+                "釜山奖·最佳表演（周迅）",
+                "釜山奖·艺术贡献奖（声音·李丹枫）"
+              ],
+              "country": "中国",
+              "director": "顾游",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04"
             }
           ]
         }
@@ -1439,7 +1440,7 @@
         "year": 2026,
         "edition": "第31届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-        "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+        "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04"
       }
     },
     {
@@ -1825,7 +1826,7 @@
           "edition": "第39届（2026）",
           "jury": "官方获奖公告列出International、Envision、DocLab及短片等竞赛单元评审团与结果。",
           "theme": "收录国际竞赛、Envision、沉浸式非虚构、数字叙事及短纪录片主要奖项。",
-          "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/",
+          "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/",
           "films": [
             {
               "title": "The Year of the Ghost",
@@ -1864,18 +1865,6 @@
               "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
             },
             {
-              "title": "Hazara Town",
-              "awards": [
-                "国际竞赛·特别提及",
-                "最佳首部长片奖"
-              ],
-              "country": "比利时、澳大利亚、德国",
-              "director": "Khadim Dai",
-              "writer": "Khadim Dai",
-              "synopsis": "官方获奖公告未提供剧情简介。",
-              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
-            },
-            {
               "title": "Being in You",
               "awards": [
                 "DocLab·沉浸式非虚构最佳作品"
@@ -1907,6 +1896,85 @@
               "writer": "Sabine Groenewegen",
               "synopsis": "官方获奖公告未提供剧情简介。",
               "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "Hazara Town",
+              "awards": [
+                "国际竞赛·特别提及",
+                "最佳首部长片奖",
+                "FIPRESCI奖"
+              ],
+              "country": "比利时、澳大利亚、德国",
+              "director": "Khadim Dai",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
+            },
+            {
+              "title": "Lonan Tché",
+              "awards": [
+                "国际竞赛·最佳导演（Joël Richmond Mathieu Akafou）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Joël Richmond Mathieu Akafou",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
+            },
+            {
+              "title": "The Black Box Is Orange",
+              "awards": [
+                "Envision竞赛·最佳导演（Yuula Benivolski）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Yuula Benivolski",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
+            },
+            {
+              "title": "Memories",
+              "awards": [
+                "Envision竞赛·特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Anna Falguères",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
+            },
+            {
+              "title": "all that appears solid is built on blood",
+              "awards": [
+                "最佳短纪录片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Izdihar Afyouni、Gelare Khoshgozaran",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
+            },
+            {
+              "title": "A Modern Roma Fairytale",
+              "awards": [
+                "最佳荷兰影片·特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Raluca Lupaşcu",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
+            },
+            {
+              "title": "Revolutionaries Never Die",
+              "awards": [
+                "ReFrame Award·特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Mohanad Yaqubi",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
             }
           ]
         }
@@ -1915,7 +1983,7 @@
         "year": 2026,
         "edition": "第39届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-        "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+        "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
       }
     },
     {
@@ -2010,6 +2078,50 @@
               ],
               "country": "美国、墨西哥",
               "director": "Stephen Maing、Eric Daniel Metzgar",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "Dream of Another Summer",
+              "awards": [
+                "NEXT:WAVE·最佳影片"
+              ],
+              "country": "西班牙、黎巴嫩",
+              "director": "Irene Bartolomé",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "The Phantom Pain of Rojava",
+              "awards": [
+                "HUMAN:RIGHTS·最佳影片"
+              ],
+              "country": "瑞典、挪威",
+              "director": "Maryam Embrahimi",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "The Secret Reading Club of Kabul",
+              "awards": [
+                "NORDIC:DOX·最佳影片"
+              ],
+              "country": "芬兰、挪威",
+              "director": "Shakiba Adil、Elina Hirvonen",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "Amazomania",
+              "awards": [
+                "FIPRESCI影评人奖"
+              ],
+              "country": "瑞典、丹麦、法国",
+              "director": "Nathan Grossman",
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖公告未提供剧情简介。",
               "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
