@@ -18,7 +18,7 @@
   }
   function project(p){return {id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at||p.updatedAt||Date.now()}}
   var kindMap={
-    "选题策划":"pitch","项目创意":"projectIdea","项目简介":"projectIntro","一句话故事":"oneLine","故事梗概":"storySynopsis","项目梗概":"projectSynopsis",
+    "选题策划":"pitch","项目创意":"projectIdea","项目简介":"projectIntro","一句话故事":"oneLine","一句话简述":"oneLine","故事梗概":"storySynopsis","项目梗概":"projectSynopsis",
     "人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","核心人物设定":"coreCharacter","角色设定":"roleDesign",
     "世界观设定":"world","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script",
     "修改记录":"revlog","修改说明":"changeNote","创作阐述":"notes","备注资料":"notes","投稿梗概（300—500字）":"submissionSynopsis",
