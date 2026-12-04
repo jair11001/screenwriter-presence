@@ -43,6 +43,7 @@ async function loadTypeScriptModule(path) {
 
 const materials = await loadTypeScriptModule('../src/domain/materials.ts')
 const workflows = await loadTypeScriptModule('../src/domain/workflows.ts')
+const projectTypeModule = await loadTypeScriptModule('../src/domain/projectTypes.ts')
 const definitions = materials.materialTypeOptions
 assert.ok(definitions.length >= 25, 'the creative workspace must expose a broad set of writing templates')
 assert.equal(new Set(definitions).size, definitions.length, 'material template types must be unique')
@@ -69,4 +70,7 @@ for (const type of ['电影','电视剧','网络剧','网络微短剧','纪录�
   assert.ok(workflows.getWorkflowStages(type).length>=7, type+' must have a complete workflow')
 }
 assert.equal(workflows.getWorkflowView('拍摄脚本'),'episodes','documentary shooting script must open the scene-based workspace')
+assert.equal(workflows.getWorkflowView('分镜头脚本'),'storyboard','shot-list material must open the dedicated storyboard workspace')
+assert.ok(projectTypeModule.projectTypes.includes('分镜头创作'),'storyboard creation must be available as a standalone project type')
+assert.ok(definitions.includes('分镜头脚本'),'documentary and visual projects must support a dedicated shot-list material')
 console.log('Domain checks passed: every material has a dedicated writing template; logline, synopsis and documentary modules are distinct.')
