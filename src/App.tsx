@@ -524,18 +524,20 @@ export default function App() {
     }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'创建剧集失败')}
   }
   const createScene=async()=>{
-    if(!selectedEpisodeId||sceneBusy)return
+    const episodeId=selectedEpisodeId
+    if(!episodeId||sceneBusy)return
     const heading=await promptValue('新增场次','填写场景标题，例如：日 外 老城区街道。','日 外 新场景','创建场次')
-    if(heading===null)return
+    if(heading===null||selectedEpisodeId!==episodeId)return
     const normalized=heading.trim()
     if(!normalized){setNotice('场次标题不能为空');return}
     setSceneBusy(true)
     try{
-      const r=await api.createScene(selectedEpisodeId,{heading:normalized,sceneNumber:nextSceneNumber(scenes,Number(episodes.find(episode=>episode.id===selectedEpisodeId)?.episode_number??0)||null),location:normalized,contentJson:{html:'<p></p>'},plainText:''})
-      setScenes(items=>[...items,r.scene])
+      const r=await api.createScene(episodeId,{heading:normalized,sceneNumber:nextSceneNumber(scenes,Number(episodes.find(episode=>episode.id===episodeId)?.episode_number??0)||null),location:normalized,contentJson:{html:'<p></p>'},plainText:''})
+      if(selectedEpisodeId!==episodeId)return
+      setScenes(items=>items.some(scene=>String(scene.id)===String(r.scene.id))?items:[...items,r.scene])
       setNotice('场次已创建')
-    }catch(e){setNotice(e instanceof Error?e.message:'创建场次失败')}
-    finally{setSceneBusy(false)}
+    }catch(e){if(selectedEpisodeId===episodeId)setNotice(e instanceof Error?e.message:'创建场次失败')}
+    finally{if(selectedEpisodeId===episodeId)setSceneBusy(false)}
   }
   const createProjectScene=async()=>{
     const projectId=activeProjectIdRef.current
