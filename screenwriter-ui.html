@@ -523,7 +523,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
  let token=localStorage.getItem(KEY)||"";
  const times=new Map();
- const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"outline","分场大纲":"beats","分幕大纲":"outline","分折大纲":"operaStructure","场次大纲":"beats","分集/分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"shootplan","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline"};
+ const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"outline","分场大纲":"beats","分幕大纲":"outline","分折大纲":"operaStructure","场次大纲":"beats","分集/分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"shootplan","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"chars","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"episodes","环节设计与游戏规则":"beats","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"synopsis","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"shootplan","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"sources","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"sceneplan","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"pitch","声音与音乐设计":"sounddesign","制作执行与交付要求":"shootplan"};
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");if(token)headers.set("Authorization","Bearer "+token);
@@ -596,7 +596,39 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
    "戏曲剧本":"场次 · 人物行当 · 唱念做打 · 唱词念白 · 锣鼓提示",
    "音乐剧剧本":"场次 · 对白 · 歌曲进入点 · 唱段行动 · 音乐转场",
    "广播剧剧本":"人物对白 · 旁白 · 音效 · 音乐 · 声音转场",
-   "创作阐述":"创作缘起 · 主题表达 · 人物叙事选择 · 形式选择 · 现实意义"
+   "创作阐述":"创作缘起 · 主题表达 · 人物叙事选择 · 形式选择 · 现实意义",
+   "节目定位与受众":"节目类型 · 目标观众 · 播出场景 · 核心看点 · 差异化定位",
+   "节目创意与核心机制":"核心创意 · 节目机制 · 参与方式 · 情绪体验 · 可持续性",
+   "节目规则与流程":"环节顺序 · 时长 · 规则 · 任务 · 淘汰/计分 · 衔接",
+   "主持人与嘉宾设定":"主持功能 · 嘉宾特质 · 人物关系 · 参与任务 · 现场反应",
+   "单期主题与内容策划":"单期主题 · 核心事件 · 环节安排 · 主要看点 · 情绪曲线",
+   "环节设计与游戏规则":"环节目标 · 参与者 · 规则 · 道具 · 判定方式 · 风险预案",
+   "现场执行台本":"时间码 · 主持串词 · 嘉宾任务 · 导播提示 · 机位/屏幕 · 现场调度",
+   "主持串词与嘉宾任务":"主持词 · 嘉宾行动 · 提问/回应 · 转场句 · 现场提示",
+   "舞美与视听包装":"舞台空间 · 视觉主题 · 灯光 · 屏幕包装 · 音乐音效",
+   "拍摄及后期方案":"机位规划 · 拍摄流程 · 素材管理 · 剪辑结构 · 包装与交付",
+   "账号/栏目定位":"账号主题 · 目标受众 · 内容边界 · 个人视角 · 更新节奏",
+   "内容主题与叙事视角":"本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点",
+   "人物与出镜设定":"出镜身份 · 人物关系 · 表达方式 · 拍摄授权 · 隐私边界",
+   "拍摄地点与行动路线":"地点 · 行动路线 · 时间安排 · 可拍事件 · 现场限制",
+   "素材采集清单":"必拍画面 · 现场声 · 采访/口播 · 补拍素材 · 授权与备份",
+   "段落结构与节奏":"开场 · 进入主题 · 行动过程 · 变化/发现 · 收束",
+   "Vlog正文脚本":"镜头段落 · 画面 · 口播/同期声 · 字幕 · 声音/剪辑提示",
+   "口播与旁白":"叙述视角 · 口语节奏 · 信息量 · 画面关系 · 情绪变化",
+   "镜头及现场声提示":"镜头内容 · 景别 · 运动 · 环境声 · 同期声 · 补拍提示",
+   "剪辑与字幕设计":"素材顺序 · 节奏 · 字幕信息 · 音乐 · 转场 · 片尾",
+   "发布文案与封面方向":"标题 · 发布文案 · 封面主体 · 核心信息 · 平台适配",
+   "品牌与产品资料":"品牌定位 · 产品功能 · 核心卖点 · 事实依据 · 禁用表述",
+   "传播目标与受众":"传播目标 · 目标人群 · 使用场景 · 行为期待 · 衡量指标",
+   "核心创意与传播主张":"创意概念 · 核心主张 · 情绪价值 · 记忆点 · 传播语",
+   "创意阐述":"洞察 · 创意策略 · 叙事形式 · 视听表达 · 品牌关联",
+   "人物/场景设定":"人物功能 · 场景价值 · 产品关系 · 拍摄可行性",
+   "分段/分镜脚本":"镜头编号 · 时长 · 画面 · 产品露出 · 声音 · 字幕",
+   "画面与动作设计":"构图 · 动作 · 产品细节 · 色彩 · 光线 · 视觉记忆点",
+   "对白/旁白/字幕":"对白 · 口播 · 旁白 · 屏幕文字 · 品牌信息",
+   "品牌露出与产品信息":"露出时点 · 产品信息 · 视觉识别 · 法务审核 · 露出时长",
+   "声音与音乐设计":"音乐方向 · 声音标识 · 音效 · 旁白 · 混音要求",
+   "制作执行与交付要求":"时长规格 · 画幅 · 平台版本 · 素材清单 · 版权授权 · 交付节点"
   };
   if(title==="选题策划"&&ST.proj){
    if(ST.proj.type==="纪录片")return "现实议题 · 观察视角 · 拍摄对象 · 现场事件 · 资料核实 · 伦理边界";
@@ -604,6 +636,9 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
    if(["话剧","戏曲剧本","音乐剧"].includes(ST.proj.type))return "戏剧命题 · 戏剧情境 · 核心冲突 · 舞台呈现 · 观众体验 · 演出条件";
    if(ST.proj.type==="广播剧")return "声音创意 · 听觉视角 · 人物声音 · 声音事件 · 目标听众 · 制作可行性";
    if(ST.proj.type==="网络微短剧")return "核心设定 · 主角目标 · 持续冲突 · 单集钩子 · 人物反转 · 集数节奏";
+   if(ST.proj.type==="综艺")return "节目定位 · 目标观众 · 核心机制 · 环节设计 · 嘉宾关系 · 可持续看点";
+   if(ST.proj.type==="Vlog")return "栏目定位 · 个人视角 · 本期主题 · 可拍行动 · 真实细节 · 发布平台";
+   if(ST.proj.type==="广告短片")return "品牌洞察 · 传播目标 · 核心主张 · 创意概念 · 产品露出 · 交付规格";
   }
   return hints[title]||hints[type]||"核心内容 · 关键细节 · 依据来源 · 待解决问题";
  }
@@ -1355,6 +1390,9 @@ var KIND={pitch:function(){
  if(type==="话剧"||type==="戏曲剧本"||type==="音乐剧")return '<div class="g2">'+F("戏剧命题","作品要追问的核心问题","w")+F("戏剧情境","人物被置于怎样无法回避的处境")+F("核心冲突","人物之间或人物与制度、命运的对抗","w")+F("舞台呈现可能","空间、行动、程式或音乐如何参与叙事")+F("观众体验","现场观看的情绪路径与审美期待")+F("演出条件","演员规模、场地、制作资源及可行性","w")+'</div>';
  if(type==="广播剧")return '<div class="g2">'+F("声音创意","作品最独特的声音叙事设定","w")+F("听觉视角","听众从谁的听觉经验进入故事")+F("人物与声音关系","人物声音特征、关系及辨识方式")+F("声音驱动事件","必须通过声音才能成立的关键事件","w")+F("类型与受众","类型承诺、收听场景及目标听众")+F("制作可行性","演员、场景、拟音、音乐及录音规模")+'</div>';
  if(type==="网络微短剧")return '<div class="g2">'+F("核心设定与类型","一句话说明故事设定及类型吸引力","w")+F("主角目标","主角迫切想要什么，为什么必须现在行动")+F("持续性冲突机制","什么矛盾能够持续推动多集剧情","w")+F("单集钩子机制","如何形成开场抓力、过程反转与集尾悬念")+F("人物关系与反转","关系变化、秘密及信息差")+F("集数与节奏","计划集数、单集时长及阶段高潮")+'</div>';
+ if(type==="综艺")return '<div class="g2">'+F("节目定位","节目类型、播出场景与核心受众","w")+F("核心机制","节目如何持续产生内容与变化","w")+F("单期结构","每期主题、环节顺序与节奏")+F("主持与嘉宾关系","主持功能、嘉宾特质及互动关系")+F("观众看点","参与感、悬念、情绪价值与记忆点")+F("制作可行性","场地、嘉宾资源、拍摄周期与预算边界")+'</div>';
+ if(type==="Vlog")return '<div class="g2">'+F("栏目定位","账号/栏目主题与目标受众","w")+F("个人视角","创作者从何种经验进入本期主题")+F("本期内容","可真实拍摄的行动、地点与事件","w")+F("叙事路径","开场、行动过程、变化与收束")+F("视听风格","镜头距离、现场声、口播和剪辑节奏")+F("发布策略","时长、平台、标题与封面方向")+'</div>';
+ if(type==="广告短片")return '<div class="g2">'+F("品牌与产品","品牌定位、产品事实与核心卖点","w")+F("传播目标","希望目标受众理解、记住或采取什么行动","w")+F("核心创意","以何种故事/视觉概念表达传播主张","w")+F("受众洞察","目标人群、使用场景与真实需求")+F("产品露出","产品出现方式、时点与信息边界")+F("制作交付","片长、平台版本、画幅及审核要求")+'</div>';
  return '<div class="g2">'+F("题材与类型","明确类型、亚类型及作品气质")+F("核心议题","作品真正要讨论的问题")+F("主人公与目标","主角是谁，主动追求什么","w")+F("核心冲突","人物与何种力量持续对抗","w")+F("类型承诺与观众","观众为何观看，期待获得何种体验")+F("独特卖点与可行性","作品差异、制作体量及实现条件","w")+'</div>';
  },
 synopsis:function(){var h="";[["起","人物与故事如何开始"],["承","主要矛盾如何持续发展"],["转","关键转折如何改变人物处境"],["合","结局与人物命运如何落定"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300—1500 字<div class="b"><span></span></div></div>'},
