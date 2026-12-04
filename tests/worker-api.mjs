@@ -126,7 +126,7 @@ const authSql = async (strings, ...values) => {
   }
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
-const authEnv = { ...envBase, __testSql: authSql }
+const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
 const registrationResponse = await app.request('/api/auth/register', {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple' }),
