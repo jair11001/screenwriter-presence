@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import ts from 'typescript'
-import { isMaterialConflictError, materialTargetsChanged } from '../src/domain/materialSave'
 
 const source = await readFile(new URL('../src/domain/screenplay.ts', import.meta.url), 'utf8')
 const compiled = ts.transpileModule(source, {
@@ -9,6 +8,13 @@ const compiled = ts.transpileModule(source, {
 }).outputText
 const moduleUrl = `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`
 const { nextSceneNumber } = await import(moduleUrl)
+
+const materialSaveSource = await readFile(new URL('../src/domain/materialSave.ts', import.meta.url), 'utf8')
+const materialSaveCompiled = ts.transpileModule(materialSaveSource, {
+  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+}).outputText
+const materialSaveUrl = `data:text/javascript;base64,${Buffer.from(materialSaveCompiled).toString('base64')}`
+const { isMaterialConflictError, materialTargetsChanged } = await import(materialSaveUrl)
 
 assert.equal(nextSceneNumber([], 1), '1-01', 'new episodes start with a two-digit scene suffix')
 assert.equal(nextSceneNumber([{ scene_number: '1-01' }, { scene_number: '1-03' }], 1), '1-04', 'episode numbering follows the highest existing scene number')
