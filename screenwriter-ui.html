@@ -783,7 +783,7 @@ var submissionImportant=[
  {category:"电影",title:"2026全国青年剧作计划",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202604/t20260421_985810.html",deadline:"2026-07-29",kind:"青年编剧扶持计划"},
  {category:"电影",title:"第十七届北京国际电影节项目创投",url:"https://www.bjiff.com/shoujiapp/sydt/202611/t20261116_195857.html",deadline:"2027-02-10",kind:"电影项目创投"}
 ];
-function submissionIsOpen(deadline){if(!deadline)return true;return deadline>=new Date().toISOString().slice(0,10)}
+function submissionIsOpen(deadline){if(!deadline)return true;var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(new Date());return deadline>=today}
 function submissionDateLabel(date){if(!date)return"截止时间见公告";return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$1年$2月$3日")}
 function submissionCard(item,important){
  var card=document.createElement("article");card.className="submission-card"+(important?" submission-important":"");
