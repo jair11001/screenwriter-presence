@@ -358,7 +358,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-head h1{font:400 28px var(--serif);letter-spacing:.1em;margin:2px 0}
 .sb-status{font-size:12px;color:var(--mute)}
 .sb-setup{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto;gap:8px 14px;align-items:end;max-width:1000px;padding:28px 0}
-.sb-setup label{margin:0 0 2px}.sb-setup .in{min-width:0}.sb-setup #sb-open{height:42px}
+.sb-field label{margin:0 0 2px}.sb-field .in{min-width:0}.sb-setup #sb-open{height:42px}
 .sb-work{border-top:1px solid var(--line);padding-top:24px}
 .sb-work-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .sb-work-head h2{font:500 22px var(--serif);margin:0 0 4px}.sb-work-head p{font-size:12px;color:var(--mute);margin:0}
@@ -413,8 +413,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  <div class="sb-shell">
   <header class="sb-head"><button class="btn" id="sb-back">← 返回工作台</button><div><span>STORYBOARD</span><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
   <div class="sb-setup">
-   <label for="sb-project">所属项目</label><select class="in" id="sb-project"><option value="">选择一个项目</option></select>
-   <label for="sb-title">分镜头名称</label><input class="in" id="sb-title" maxlength="120" value="分镜头创作" placeholder="为这份分镜头命名">
+   <div class="sb-field"><label for="sb-project">所属项目</label><select class="in" id="sb-project"><option value="">选择一个项目</option></select></div>
+   <div class="sb-field"><label for="sb-title">分镜头名称</label><input class="in" id="sb-title" maxlength="120" value="分镜头创作" placeholder="为这份分镜头命名"></div>
    <button class="btn pri" id="sb-open">创建 / 打开分镜头</button>
   </div>
   <main class="sb-work" id="sb-work" hidden>
