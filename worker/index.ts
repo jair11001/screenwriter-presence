@@ -665,7 +665,10 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
       results=await verify(candidates)
     }catch{}
   }
-  if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}\n  return results\n}\napp.get('/api/submissions/latest', async c => {
+  if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
+  return results
+}
+app.get('/api/submissions/latest', async c => {
   const cache=(globalThis as any).caches?.default
   const cacheKey=new Request(new URL(c.req.url).toString(),{method:'GET'})
   if(cache){const hit=await cache.match(cacheKey);if(hit)return hit}
