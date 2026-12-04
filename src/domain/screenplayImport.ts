@@ -88,8 +88,9 @@ export function groupImportedParagraphs(paragraphs:ImportedParagraph[]):Imported
  let heading='导入剧本'
  const flush=()=>{
   if(!current.length)return
-  const html=current.map(item=>item.type==='sceneHeading'?'<h2 data-screenplay="sceneHeading">'+escapeHtml(item.text)+'</h2>':'<p data-screenplay="'+item.type+'">'+escapeHtml(item.text)+'</p>').join('')
-  scenes.push({heading,html,plainText:current.map(item=>item.text).join('\n')})
+  const body=current.filter(item=>item.type!=='sceneHeading')
+  const html=body.map(item=>'<p data-screenplay="'+item.type+'">'+escapeHtml(item.text)+'</p>').join('')
+  scenes.push({heading,html,plainText:body.map(item=>item.text).join('\n')})
  }
  usable.forEach(item=>{
   if(item.type==='sceneHeading'){
