@@ -1199,7 +1199,7 @@ function toHome(){go("s-home",loadHome)}
 function loadHome(){
  $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';$("lastw").innerHTML="";
  var oldAdmin=$("adm");if(oldAdmin)oldAdmin.remove();
- if(ST.user&&ST.user.role==="admin"){var ab=document.createElement("button");ab.id="adm";ab.className="btn";ab.textContent="账户管理";ab.onclick=openAdmin;$("hn").before(ab)}
+ if(ST.user&&ST.user.role==="admin"){var ab=document.createElement("button");ab.id="adm";ab.className="btn";ab.textContent="管理者控制台";ab.onclick=openAdminDashboard;$("hn").before(ab)}
  A().projects.list().then(function(ps){
   ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
   var p=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
@@ -1274,7 +1274,7 @@ function openStoryboardHome(){
  go("s-storyboard");
 }
 $("sb-project").onchange=function(){$("sb-custom-field").hidden=this.value!=="__custom__";if(this.value==="__custom__")$("sb-custom-name").focus()};
-$("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements()});
+$("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-admin")openAdminDashboard()});
 $("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
 $("sb-open").onclick=function(){
  var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",customName=$("sb-custom-name").value.trim();
