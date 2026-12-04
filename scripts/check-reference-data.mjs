@@ -14,13 +14,14 @@ const createStart = ui.indexOf("function newP()");
 const createEnd = ui.indexOf("/* ---------- 编辑器", createStart);
 assert.ok(createStart >= 0 && createEnd > createStart, "new project selector exists");
 const createMarkup = ui.slice(createStart, createEnd);
-for (const type of expectedTypes) assert.ok(createMarkup.includes("<button" + (type === "电影" ? ' class="on">电影' : ">"+type)), "new project selector includes " + type);
-assert.equal((createMarkup.match(/<button(?: class="on")?>/g) || []).length, 14, "new project selector has exactly 14 options");
+const optionBlock = createMarkup.match(/<div class="opt" id="ot">([\\s\\S]*?)<\\/div>/);
+assert.ok(optionBlock, "new project type options exist");
+const actualTypes = [...optionBlock[1].matchAll(/<button(?: class="on")?>([^<]+)<\\/button>/g)].map(m => m[1]);
+assert.deepEqual(actualTypes, expectedTypes, "new project selector has exactly the 14 intended types");
 for (const type of expectedTypes) {
   assert.ok(ui.includes('"'+type+'":{segmentLabel:'), "type-specific body format exists for " + type);
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
-assert.ok(!createMarkup.includes("其他视听项目"), "legacy catch-all is not shown in new project selector");
 
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
