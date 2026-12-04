@@ -18,6 +18,10 @@ const writerScript = await readFile('dist/screenwriter-ui.js','utf8')
 if (!writerHtml.includes('src="/screenwriter-ui.js"') || !writerScript.includes('window.ScreenwriterAPI')) {
   throw new Error('The original screenwriter UI or its production API adapter is missing from the build.')
 }
+const expectedApiBase = process.env.VITE_API_BASE_URL || 'https://screenwriter-presence-api.shanshifilm.workers.dev'
+if (!writerHtml.includes('content="'+expectedApiBase+'"')) {
+  throw new Error('The original writer UI is not configured for the deployed API endpoint.')
+}
 const writerInlineScripts = [...writerHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 if (writerInlineScripts.length || /\son[a-z]+\s*=/i.test(writerHtml)) {
