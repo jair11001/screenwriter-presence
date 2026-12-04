@@ -1,0 +1,53 @@
+/* Layout fixes — loaded last so it wins over styles.css / dashboard.css / concept-integration.css.
+   Each block names the cause, because every one of these was a rule fighting an older rule. */
+
+/* ── Login ───────────────────────────────────────────────────────────── */
+/* Cause: .auth-fields had no width rule, so inputs shrank to their content
+   (email and password boxes ended up different widths, "显示" floated outside). */
+.auth-entry-redesign .auth-fields{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.auth-entry-redesign .auth-fields input,
+.auth-entry-redesign .auth-password-wrap,
+.auth-entry-redesign .auth-password-label{width:100%}
+.auth-entry-redesign .auth-password-wrap input{padding-right:64px}
+.auth-entry-redesign .auth-password-toggle{right:4px}
+.auth-entry-redesign .auth-text-action{text-underline-offset:4px}
+.auth-entry-redesign .auth-tabs{display:flex;gap:28px}
+.auth-entry-redesign .auth-tabs button{padding:0 2px}
+
+/* Cause: the brand lockup is an <a>, so it inherited link underline and inline flow. */
+.auth-brand-panel .auth-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.auth-brand-panel .auth-brand-mark{flex:none;display:grid;place-items:center}
+.auth-brand-panel .auth-brand b,
+.auth-brand-panel .auth-brand small{display:block}
+.auth-brand-panel .auth-brand small{margin-top:5px}
+
+/* ── Home ────────────────────────────────────────────────────────────── */
+/* Cause: .project-card is a <button> with align-items:flex-start, so .cover shrank to a
+   thin strip instead of spanning the card. */
+.dashboard-shell .concept-desk .project-card{align-items:stretch;border-radius:2px}
+.dashboard-shell .concept-desk .project-card .cover,
+.dashboard-shell .concept-desk .project-card .project-info{width:100%}
+
+/* Cause: .global-notice was a full-width block in the page flow, pushing the header down.
+   Make it a compact toast instead. */
+.dashboard-shell .global-notice{
+  position:fixed;top:14px;right:18px;z-index:60;margin:0;
+  width:max-content;max-width:min(420px,calc(100vw - 110px));
+  padding:11px 12px 11px 15px;border:1px solid rgba(232,196,138,.3);border-left:3px solid #e8c48a;border-radius:2px;
+  background:#202b24;color:#e6d7b8;font-size:12px;line-height:1.7;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+
+/* ── Writing screen ──────────────────────────────────────────────────── */
+/* Cause: the prototype's global .paper-stage sets justify-content:center. The production
+   stage is a column flex, so that vertically centred the content inside a tall box and left
+   a ~340px empty band under the header. Pin content to the top. */
+.dashboard-shell .concept-write .production-paper-stage{justify-content:flex-start}
+
+.dashboard-shell .concept-write .editor-heading{padding:18px 28px}
+
+/* Cause: base .material-guide summary colour (#617263) was written for a light page. */
+.dashboard-shell .concept-write .material-guide>summary{min-height:0;padding:0;color:#b6c0b6;font-size:12px}
+.dashboard-shell .concept-write .material-guide>summary span:last-child{color:#829087}
+
+/* Cause: base .version-tag is a pale-green pill meant for a light page; on dark it glared. */
+.dashboard-shell .concept-write .version-tag{
+  padding:5px 10px;border:1px solid rgba(239,232,216,.14);border-radius:0;background:transparent;color:#9aa79f;font-size:11px}
