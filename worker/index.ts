@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ADMIN_EMAILS?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ADMIN_EMAILS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -157,6 +157,37 @@ app.post('/api/auth/login', async c => {
   return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
 })
 app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??10,status:u?.status??'active'}}) })
+app.post('/api/presence/heartbeat', async c => {
+  await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
+  return c.json({ok:true,recordedAt:new Date().toISOString()})
+})
+app.get('/api/admin/metrics', async c => {
+  if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
+  const rows=await sqlFor(c.env)`select
+    (select count(*)::int from users where deleted_at is null) as total_users,
+    (select count(*)::int from users where deleted_at is null and status='active') as active_users,
+    (select count(*)::int from projects where deleted_at is null) as total_projects,
+    (select count(*)::int from creative_materials where deleted_at is null) as total_materials,
+    (select count(*)::int from document_revisions) as total_revisions,
+    (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
+    pg_database_size(current_database())::text as database_bytes,
+    (select max(updated_at) from projects where deleted_at is null) as latest_project_update`
+  const row=rows[0] as Record<string,unknown>
+  const usedBytes=Number(row.database_bytes??0)
+  const configuredLimit=Number(c.env.ADMIN_STORAGE_LIMIT_BYTES??0)
+  const storageLimitBytes=Number.isFinite(configuredLimit)&&configuredLimit>0?Math.floor(configuredLimit):null
+  const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
+  return c.json({
+    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
+    totalProjects:Number(row.total_projects??0),totalMaterials:Number(row.total_materials??0),
+    totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
+    databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
+    estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/3),
+    estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(3*30000)),
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；剩余字数按每个中文字符约3字节估算，包含数据库索引与结构开销，属于容量估算而非可写入字数承诺。',
+    latestProjectUpdate:row.latest_project_update
+  })
+})
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
@@ -180,7 +211,7 @@ app.get('/api/projects', async c => {
 app.post('/api/projects', async c => {
   const b = await c.req.json<{title?:string;projectType?:string;targetWords?:number}>()
   const title = b.title?.trim()
-  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','其他视听项目']
+  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','分镜头项目']
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
   if(c.get('role')!=='admin'){
     const accountRows=await sqlFor(c.env)`select project_limit from users where id=${c.get('userId')} limit 1`
@@ -205,7 +236,7 @@ app.post('/api/projects', async c => {
     '综艺':['节目定位与受众','节目创意与核心机制','节目规则与流程','主持人与嘉宾设定','常驻/飞行嘉宾关系','单期主题与内容策划','环节设计与游戏规则','现场执行台本','主持串词与嘉宾任务','舞美与视听包装','拍摄及后期方案','创作阐述'],
     'Vlog':['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向'],
     '广告短片':['品牌与产品资料','传播目标与受众','核心创意与传播主张','创意阐述','人物/场景设定','故事梗概','分段/分镜脚本','画面与动作设计','对白/旁白/字幕','品牌露出与产品信息','声音与音乐设计','制作执行与交付要求'],
-    '其他视听项目':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','文学剧本','创作阐述']
+    '分镜头项目':['分镜头创作'],
   }
   const defaults=templates[b.projectType??'']??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']
   const materialRows=defaults.map((name,index)=>({material_type:name,title:name,sort_order:index}))

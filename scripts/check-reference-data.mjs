@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, library] = await Promise.all([
+const [ui, worker, festivals, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
   readFile(new URL("public/data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const createStart = ui.indexOf("function newP()");
@@ -18,8 +19,13 @@ const optionEnd = createMarkup.indexOf("</div>", optionStart);
 const optionBlock = createMarkup.slice(optionStart, optionEnd);
 const actualTypes = optionBlock.split("<button").slice(1).map(part => part.slice(part.indexOf(">") + 1, part.indexOf("</button>")));
 assert.deepEqual(actualTypes, expectedTypes, "new project selector has exactly the 14 intended types");
+const unitKeys = expectedTypes.map(type => {
+  const match = ui.match(new RegExp('"' + type + '"\\s*:\\s*\\{unitKey:"([^"]+)"'));
+  assert.ok(match, "type-specific body unit exists for " + type);
+  return match[1];
+});
+assert.equal(new Set(unitKeys).size, expectedTypes.length, "each project type has its own body-unit identity");
 for (const type of expectedTypes) {
-  assert.ok(ui.includes('"'+type+'":{segmentLabel:'), "type-specific body format exists for " + type);
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
@@ -36,4 +42,41 @@ for (const group of ["中国与华语","亚洲（不含中国）","美国","欧�
   assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
+assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
+assert.ok(library.writers.every(w => w.introduction && w.method && w.timeline.length >= 2 && w.representativeWorks), "writer profiles include introduction, method, works and timeline");
+assert.ok(library.writers.some(w => w.name === "赵冬苓") && library.writers.some(w => w.name === "海岩"), "Chinese writer list includes Zhao Dongling and Hai Yan");
+assert.equal(library.policyDocs.length, 10, "ten official policy and filing resources exist");
+assert.ok(library.policyDocs.every(d => d.title && d.issuer && d.date && d.summary && d.keyPoints?.length && d.sourceUrl), "policy resources include source, summary and key points");
+assert.ok(library.policyDocs.some(d => d.title.includes("十四五") && d.issuer === "国家电影局"), "official 14th Five-Year China Film Plan is indexed");
+assert.ok(library.policyDocs.some(d => d.title.includes("第十五个五年规划纲要")), "national 15th Five-Year Plan is indexed");
+assert.ok(library.policyDocs.some(d => d.title.includes("文化产业发展“十五五”规划")), "15th Five-Year cultural-industry plan is indexed");
+assert.ok(library.policyStatusNote.includes("暂未检索到国家电影局正式印发"), "film-specific 15th Five-Year plan status is not overstated");
+assert.ok(library.policyDocs.some(d => d.title.includes("申报用户操作手册") && d.date.includes("2025-09")), "latest filing platform manual is indexed");
+const importantStart = ui.indexOf("var submissionImportant=[");
+const importantEnd = ui.indexOf("function submissionIsOpen", importantStart);
+assert.ok(importantStart >= 0 && importantEnd > importantStart, "featured competitions data exists");
+const importantBlock = ui.slice(importantStart, importantEnd);
+assert.equal((importantBlock.match(/\{category:/g) || []).length, 10, "exactly ten featured programs are displayed");
+assert.ok(ui.includes('<title>编剧在场</title>'), "browser tab title is Screenwriter Presence");
+assert.ok(ui.includes('href="https://jszc2023.pages.dev/#hero"'), "Jinshi brand links to the requested homepage");
+assert.ok(ui.includes('id="admin-nav" data-view="s-admin"'), "admin navigation entry exists");
+assert.ok(ui.includes("function openAdminDashboard()"), "admin dashboard UI exists");
+assert.ok(ui.includes("function startPresenceHeartbeat()"), "online presence heartbeat is enabled");
+assert.ok(ui.includes("festival-edition-meta") && ui.includes("festival-film-grid"), "festival detail uses responsive edition and film cards");
+assert.ok(ui.includes("library-policy-grid") && ui.includes("library-overview-grid"), "library uses grouped policy and overview layouts");
+
+for (const id of ["cannes","berlin","venice"]) {
+  const festival = festivals.festivals.find(f => f.id === id);
+  const edition = festival && festival.awards.find(e => e.year === 2026);
+  assert.ok(edition, "verified 2026 edition exists for " + id);
+  assert.ok(edition.edition && edition.jury && edition.theme && edition.sourceUrl, "edition metadata and primary source exist for " + id);
+  assert.ok(edition.films.length >= 15, "official award-winning films are recorded for " + id);
+  assert.equal(new Set(edition.films.map(f => f.title)).size, edition.films.length, "films are deduplicated within " + id);
+  assert.ok(edition.films.every(f => f.awards?.length && f.country && f.director && f.writer && f.synopsis && f.sourceUrl), "every 2026 award-film record has credits, synopsis and source for " + id);
+}
+assert.ok(weekly.includes("Math.ceil(data.festivals.length * 0.5)"), "weekly discovery aborts only when more than half of feeds fail");
+assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discovery checks RSS titles and descriptions");
+assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
+assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
+
 console.log("Reference data checks passed: 14 project formats, 56 festivals, 10 books, and 40 writer profiles.");
