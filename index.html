@@ -245,7 +245,8 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   var updatedAt={},currentDoc={},kindById={};
   function request(path,options){
     options=options||{};
-    var headers={"Content-Type":"application/json"};
+    var headers={};
+    if(options.body!==undefined)headers["Content-Type"]="application/json";
     var token=localStorage.getItem(TOKEN);
     if(token)headers.Authorization="Bearer "+token;
     return fetch(BASE+"/api"+path,{method:options.method||"GET",headers:headers,body:options.body?JSON.stringify(options.body):undefined})
