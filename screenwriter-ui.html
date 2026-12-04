@@ -983,7 +983,7 @@ function renderScreenwritingLibrary(data){
  var groups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
  groups.forEach(function(group){
   var people=(data.writers||[]).filter(function(w){return w.group===group});
-  var section=document.createElement("article");section.className="library-writer-group";section.dataset.search=group.toLowerCase();
+  var section=document.createElement("article");section.className="library-writer-group";section.dataset.search=(group+" "+people.map(function(w){return w.name+" "+w.representativeWorks+" "+w.method}).join(" ")).toLowerCase();
   var h=document.createElement("h3");h.textContent=group+" · "+people.length+" 位";section.appendChild(h);
   var grid=document.createElement("div");grid.className="library-writer-grid";
   people.forEach(function(w){
@@ -1103,9 +1103,8 @@ function renderFestivalDetail(id){
  if(editions.length){
   editions.forEach(function(e){
    var card=document.createElement("article");card.className="festival-edition";
-   var unique={};(e.films||[]).forEach(function(x){if(!unique[x.title])unique[x.title]=x});
-   var films=Object.keys(unique).map(function(k){return unique[k]});
-   card.innerHTML='<header class="festival-edition-head"><div><h3>'+esc(e.year)+' · '+esc(e.edition||"届次待核验")+'</h3><small>'+films.length+' 部去重后的获奖影片记录</small></div><span class="library-policy-tag">OFFICIAL AWARDS</span></header><div class="festival-edition-meta"><div><b>评委会成员 / 评选机制</b><p>'+esc(e.jury||"官方未公布或尚待核验")+'</p></div><div><b>当届主题 / 档案范围</b><p>'+esc(e.theme||"官方未公布或尚待核验")+'</p></div></div><div class="festival-film-grid">'+festivalFilmsHtml({films:films})+'</div>'+(e.sourceUrl?'<a class="festival-edition-source" href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">本届官方获奖名单与来源 ↗</a>':"");
+   var filmCount=new Set((e.films||[]).map(function(x){return x.title})).size;
+   card.innerHTML='<header class="festival-edition-head"><div><h3>'+esc(e.year)+' · '+esc(e.edition||"届次待核验")+'</h3><small>'+filmCount+' 部去重后的获奖影片记录</small></div><span class="library-policy-tag">OFFICIAL AWARDS</span></header><div class="festival-edition-meta"><div><b>评委会成员 / 评选机制</b><p>'+esc(e.jury||"官方未公布或尚待核验")+'</p></div><div><b>当届主题 / 档案范围</b><p>'+esc(e.theme||"官方未公布或尚待核验")+'</p></div></div><div class="festival-film-grid">'+festivalFilmsHtml(e)+'</div>'+(e.sourceUrl?'<a class="festival-edition-source" href="'+esc(e.sourceUrl)+'" target="_blank" rel="noopener noreferrer">本届官方获奖名单与来源 ↗</a>':"");
    root.appendChild(card);
   });
  }else{
