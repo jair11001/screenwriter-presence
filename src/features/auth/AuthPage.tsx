@@ -15,7 +15,6 @@ type AuthPageProps = {
 
 export default function AuthPage({ mode, onModeChange, email, onEmailChange, password, onPasswordChange, error, busy, onSubmit }: AuthPageProps) {
   const [showPassword, setShowPassword] = useState(false)
-  const [recoveryOpen, setRecoveryOpen] = useState(false)
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!busy) onSubmit()
@@ -60,14 +59,13 @@ export default function AuthPage({ mode, onModeChange, email, onEmailChange, pas
             <input id="auth-email" autoComplete="email" value={email} onChange={event => onEmailChange(event.target.value)} type="email" placeholder="请输入邮箱地址" required disabled={busy}/>
             <div className="auth-password-label">
               <label htmlFor="auth-password">密码</label>
-              {mode === 'login' && <button type="button" className="auth-text-action" onClick={() => setRecoveryOpen(value => !value)}>忘记密码？</button>}
+              {mode === 'login' && <span className="auth-text-action-static">忘记密码请联系平台管理员</span>}
             </div>
             <div className="auth-password-wrap">
               <input id="auth-password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={event => onPasswordChange(event.target.value)} type={showPassword ? 'text' : 'password'} placeholder={mode === 'register' ? '设置至少 10 位密码' : '请输入密码'} minLength={mode === 'register' ? 10 : undefined} maxLength={200} required disabled={busy}/>
               <button type="button" className="auth-password-toggle" aria-label={showPassword ? '隐藏密码' : '显示密码'} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? '隐藏' : '显示'}</button>
             </div>
             {mode === 'register' && <p className="auth-password-note">密码长度为 10–200 位。</p>}
-            {recoveryOpen && <div className="auth-recovery-note" role="status">目前尚未开通自助找回密码。请联系平台管理员处理账户恢复。</div>}
             {error && <div className="form-error" role="alert">{error}</div>}
             <button data-m="magnet" data-m-press className="primary-btn auth-submit" type="submit" disabled={busy || !email.trim() || !password}>
               {busy && <span className="auth-spinner" aria-hidden="true"/>}
