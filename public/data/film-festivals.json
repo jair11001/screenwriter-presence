@@ -48,7 +48,7 @@
           "year": 2026,
           "edition": "第79届（2026年5月12日至23日）",
           "jury": "主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。",
-          "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）与金摄影机奖的正式获奖结果。",
+          "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）、金摄影机奖及技术委员会公布的影片相关奖项；影评人周、导演双周、独立评审团和沉浸式作品奖另行统计。",
           "sourceUrl": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
           "films": [
             {
@@ -98,7 +98,8 @@
             {
               "title": "NOTRE SALUT (A Man of His Time)",
               "awards": [
-                "主竞赛·最佳剧本（Emmanuel Marre）"
+                "主竞赛·最佳剧本（Emmanuel Marre）",
+                "技术委员会·最佳艺术技术人员奖（剪辑师 Nicolas Rumpl）"
               ],
               "country": "比利时、法国",
               "director": "Emmanuel Marre",
@@ -259,6 +260,17 @@
               "writer": "Roozbeh Gezerseh、Soraya Shamsi",
               "synopsis": "独裁统治逐渐抬头，一名隐居公寓的作家秘密记录真相。邻居则在夜晚走上街头反抗。当她遭到威胁，他成为唯一的目击者，必须在沉默与行动之间作出选择。",
               "sourceUrl": "https://www.festival-cannes.com/en/f/growing-stones-flying-papers/"
+            },
+            {
+              "title": "HISTOIRES DE LA NUIT (THE BIRTHDAY PARTY)",
+              "awards": [
+                "技术委员会·最佳年轻女性电影技术人员奖（美术指导 Esther Mysius）"
+              ],
+              "country": "法国",
+              "director": "Léa Mysius",
+              "writer": "Léa Mysius",
+              "synopsis": "托马斯、诺拉和他们十几岁的女儿艾达住在偏远的沼泽地，唯一的邻居是一位意大利画家。两家人正筹划为诺拉举办惊喜生日派对，周围却开始出现诡异动静，原本平静的湿地逐渐被不安笼罩。",
+              "sourceUrl": "https://www.festival-cannes.com/en/f/histoires-de-la-nuit/"
             }
           ]
         }
