@@ -102,7 +102,7 @@ GitHub Actions 需要配置以下 Secrets：
 
 - 数据文件：`public/data/film-festivals.json`；目前收录56项国际主流、专项及地区重要节展/奖项，包含FIAPF 2026新认证体系中的17项A类节展，并补充平遥国际电影展、FIRST青年电影展、北京国际电影节、香港国际电影节、台北金马影展及奥斯卡。
 - 点击节展全称进入介绍页。获奖档案统一采用年份/届次、评委会成员或评选机制、当届主题、获奖影片、奖项、制片国家、导演、编剧和剧情简介字段。同一影片同届多奖合并为一条。
-- 每周一北京时间09:00由 `.github/workflows/festival-archive-weekly.yml` 调用 `scripts/festival-archive-weekly.mjs` 检索官方获奖公告。自动检索只将官方域名线索写入 `pendingUpdates` 待核验队列，不会把搜索摘要或不完整信息直接发布为获奖事实。
+- 每周一北京时间09:00由 `.github/workflows/festival-archive-weekly.yml` 调用 `scripts/festival-archive-weekly.mjs` 检索官方获奖公告。自动检索只将官方域名线索写入 `pendingUpdates` 待核验队列，不会把搜索摘要或不完整信息直接发布为获奖事实。 周更工作流随后直接构建并部署静态档案到 Pages，避免自动提交不会触发的独立部署流程。
 - **档案覆盖说明：** 当前完成奥斯卡第98届（2026）获奖影片首批数据录入；奥斯卡1929年至2025年及其他节展的历届档案尚需逐届依据官方原始资料回填。目录数量不代表历史获奖档案已全部完成。评委和主题未公开时不推测填充。
 
 ## 编剧资料库
