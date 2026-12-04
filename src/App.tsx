@@ -258,6 +258,7 @@ export default function App() {
 
   useEffect(()=>{
     if(activeMaterial?.material_type!=='分镜头脚本'){setStoryboardShots([]);storyboardDirtyRef.current=false;return}
+    storyboardDirtyRef.current=false
     let live=true
     api.material(activeMaterial.id).then(async({material})=>{
       if(!live)return
@@ -282,6 +283,7 @@ export default function App() {
       }else{
         setStoryboardShots(cloudRows)
         storyboardDirtyRef.current=false
+        setSaved('saved')
       }
     }).catch(error=>{if(live){setSaved('error');setNotice(error instanceof Error?error.message:'分镜头材料读取失败')}})
     return()=>{live=false}
