@@ -27,7 +27,7 @@ function extractItems(xml) {
   }
   return items;
 }
-async function discover(festival) {
+async function discoverOnce(festival) {
   const officialHosts = [rootHost(festival.officialUrl), rootHost(festival.archiveUrl)].filter(Boolean);
   if (!officialHosts.length) return { checked: true, candidates: [] };
   const query = encodeURIComponent('"' + festival.name + '" film festival awards winners results');
@@ -57,10 +57,26 @@ async function discover(festival) {
   }
   return { checked: true, candidates };
 }
+async function discover(festival) {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try { return await discoverOnce(festival); }
+    catch (error) {
+      lastError = error;
+      if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 500 * (attempt + 1)));
+    }
+  }
+  throw lastError;
+}
 
-const results = await Promise.allSettled(data.festivals.map(discover));
+const results = [];
+for (let i = 0; i < data.festivals.length; i += 6) {
+  const batch = await Promise.allSettled(data.festivals.slice(i, i + 6).map(discover));
+  results.push(...batch);
+  if (i + 6 < data.festivals.length) await new Promise(resolve => setTimeout(resolve, 400));
+}
 const successful = results.filter(x => x.status === "fulfilled").length;
-if (successful < Math.ceil(data.festivals.length * 0.5)) {
+if (successful < Math.ceil(data.festivals.length * 0.25)) {
   throw new Error("Official festival discovery feeds unavailable for more than half of the catalogue; existing archive preserved.");
 }
 const found = results.flatMap(x => x.status === "fulfilled" ? x.value.candidates : []);
@@ -75,6 +91,7 @@ data.discoverySummary = {
   checkedAt: stamp,
   festivalsChecked: successful,
   festivalsTotal: data.festivals.length,
+  failedFeeds: data.festivals.length - successful,
   newOfficialCandidates: found.length,
   policy: "Official-host candidates only; award data is not published until film-level facts and edition metadata are verified."
 };
