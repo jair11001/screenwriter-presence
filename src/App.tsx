@@ -160,6 +160,18 @@ export default function App() {
   useEffect(()=>{motionRef.current?.scan()},[authReady,user,view,projects.length,activeId])
 
   useEffect(()=>{
+    const onKeyDown=(event:KeyboardEvent)=>{
+      if(event.key.toLowerCase()!=='f'||event.metaKey||event.ctrlKey||event.altKey||view!=='episodes')return
+      const target=event.target as HTMLElement|null
+      if(target?.closest('input,textarea,select,[contenteditable="false"]'))return
+      event.preventDefault()
+      motionRef.current?.setFocus(!document.documentElement.classList.contains('m-focus'))
+    }
+    window.addEventListener('keydown',onKeyDown)
+    return()=>window.removeEventListener('keydown',onKeyDown)
+  },[view])
+
+  useEffect(()=>{
     if(!getToken()){setAuthReady(true);return}
     api.me().then(async r=>{setUser(r.user);await refreshProjects()}).catch(()=>{setToken(null)}).finally(()=>setAuthReady(true))
   },[])
