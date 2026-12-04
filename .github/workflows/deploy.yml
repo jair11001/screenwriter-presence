@@ -88,15 +88,15 @@ jobs:
           echo "Deployed API health check failed." >&2
           exit 1
 
-      - name: Verify frontend API endpoint matches deployed Worker
-        env:
-          API_URL: ${{ steps.cloudflare.outputs.api_url }}
-        run: grep -F "var BASE=\"$API_URL\"" public/app.js
-
       - name: Build web application
         env:
           VITE_API_BASE_URL: ${{ steps.cloudflare.outputs.api_url }}
         run: npm run build
+
+      - name: Verify frontend API endpoint matches deployed Worker
+        env:
+          API_URL: ${{ steps.cloudflare.outputs.api_url }}
+        run: grep -Fq "$API_URL" dist/assets/*.js
 
       - name: Deploy Cloudflare Pages
         run: npx wrangler pages deploy dist --project-name screenwriter-presence --branch main --commit-dirty=true
