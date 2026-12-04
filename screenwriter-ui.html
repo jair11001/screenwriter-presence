@@ -290,7 +290,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
  const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
  let token=localStorage.getItem(KEY)||"";
  const times=new Map();
- const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","投稿梗概（300—500字）":"submission","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"notes","拍摄对象":"notes","采访提纲":"notes","资料与史料":"notes","事实核查记录":"notes","解说词":"script","拍摄脚本":"storyboard","分镜头脚本":"storyboard","集数规划":"episodes","分集梗概":"episodes","分集大纲":"episodes","跨集情节线索":"beats","世界观设定":"world","视觉风格设定":"notes","拍摄计划":"notes","场景规划":"beats","项目创意":"pitch","创作阐述":"notes"};
+ const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"outline","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"notes","拍摄对象":"notes","采访提纲":"notes","资料与史料":"notes","事实核查记录":"notes","解说词":"script","拍摄脚本":"storyboard","分镜头脚本":"storyboard","集数规划":"episodes","分集梗概":"episodes","分集大纲":"episodes","跨集情节线索":"beats","世界观设定":"world","视觉风格设定":"notes","拍摄计划":"notes","场景规划":"beats","项目创意":"pitch","创作阐述":"notes"};
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");if(token)headers.set("Authorization","Bearer "+token);
