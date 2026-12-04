@@ -603,6 +603,50 @@ $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae");er.text
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
+function openProjectMaterials(){
+ go("s-project-materials",function(){$("pm-list").innerHTML='<p class="mute">正在读取项目资料…</p>'});
+ A().projects.list().then(function(ps){
+  ST.pmProjects=ps||[];
+  var sel=$("pm-project");
+  sel.innerHTML=ps.length?ps.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.title)+' · '+esc(p.type)+'</option>'}).join(""):'<option value="">暂无项目，请先创建项目</option>';
+  if(ps.length){
+   var remembered=ST.pmProject&&ps.some(function(p){return p.id===ST.pmProject});
+   ST.pmProject=remembered?ST.pmProject:ps[0].id;sel.value=ST.pmProject;
+   $("pm-create").disabled=false;renderProjectMaterials();
+  }else{
+   $("pm-list").innerHTML='<div class="pm-empty"><b>还没有项目</b><p>请先在工作台创建一个项目，再在这里建立对应的分镜头表。</p></div>';
+   $("pm-create").disabled=true;
+  }
+ }).catch(function(e){$("pm-list").innerHTML='<p class="mute">项目读取失败：'+esc(e.message)+'</p>'});
+}
+function renderProjectMaterials(){
+ var id=ST.pmProject,project=(ST.pmProjects||[]).find(function(p){return p.id===id});if(!project)return;
+ $("pm-list").innerHTML='<p class="mute">正在读取 '+esc(project.title)+' 的材料…</p>';
+ A().docs.list(id).then(function(ds){
+  if(ST.pmProject!==id)return;
+  var shots=ds.filter(function(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0||d.name.indexOf("分镜头脚本")>=0});
+  var other=ds.filter(function(d){return shots.indexOf(d)<0});
+  var h='<section class="pm-section"><header><div><span>STORYBOARD</span><h2>分镜头创作</h2><p>独立于项目类别的镜头设计工作区。</p></div><button class="btn pri" id="pm-create-inline">＋ 新建分镜头创作</button></header>';
+  h+=shots.length?'<div class="pm-doc-grid">'+shots.map(function(d){return '<button class="pm-doc" data-open-doc="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>镜头表 · 自动保存</small></button>'}).join("")+'</div>':'<div class="pm-empty"><b>尚无分镜头表</b><p>为当前项目创建独立镜头表，按镜头逐行填写与自动保存。</p></div>';
+  h+='</section><section class="pm-section"><header><div><span>PROJECT DOCUMENTS</span><h2>其他创作材料</h2><p>项目中的策划、剧本、采风和参考资料。</p></div></header>';
+  h+=other.length?'<div class="pm-doc-grid">'+other.map(function(d){return '<button class="pm-doc" data-open-doc="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.group||"项目材料")+' · '+(d.status?"已编辑":"待填写")+'</small></button>'}).join("")+'</div>':'<p class="mute">当前项目暂无其他材料。</p>';
+  $("pm-list").innerHTML=h+'</section>';
+  var create=$("pm-create-inline");if(create)create.onclick=createProjectStoryboard;
+ }).catch(function(e){$("pm-list").innerHTML='<p class="mute">材料读取失败：'+esc(e.message)+'</p>'});
+}
+function createProjectStoryboard(){
+ var p=(ST.pmProjects||[]).find(function(x){return x.id===ST.pmProject});
+ if(!p){toast("请先选择一个项目");return}
+ var b=$("pm-create"),inline=$("pm-create-inline");
+ if(b)b.disabled=true;if(inline)inline.disabled=true;
+ A().docs.create(p.id,{materialType:"分镜头创作",title:"分镜头创作"}).then(function(d){openP(p,d.id)}).catch(function(e){toast("创建分镜头表失败："+e.message);if(b)b.disabled=false;if(inline)inline.disabled=false});
+}
+$("pm-project").onchange=function(){ST.pmProject=this.value;renderProjectMaterials()};
+$("pm-create").onclick=createProjectStoryboard;
+$("pm-list").onclick=function(e){
+ var b=e.target.closest("[data-open-doc]");if(!b)return;
+ var p=(ST.pmProjects||[]).find(function(x){return x.id===ST.pmProject});if(p)openP(p,b.dataset.openDoc);
+};
 function openResources(){
  var root=$("resource-content");root.replaceChildren();
  function section(title,items){var box=document.createElement("article"),head=document.createElement("h2");head.textContent=title;box.appendChild(head);items.forEach(function(item){var el;if(item.url){el=document.createElement("a");el.href=item.url;el.target="_blank";el.rel="noopener noreferrer";el.textContent=item.title}else{el=document.createElement("p");el.textContent=item.title}box.appendChild(el)});root.appendChild(box)}
