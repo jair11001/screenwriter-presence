@@ -190,6 +190,8 @@ const adminSql = async (strings, ...values) => {
   if (query.includes('select role,status,token_version from users')) return [{role:'admin',status:'active',token_version:0}]
   if (query.includes('select u.id,u.email,u.role,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',status:'active',project_limit:20,project_count:2,created_at:updatedAt}]
   if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',status:'disabled',project_limit:20,token_version:1}]
+  if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',latest_project_update:updatedAt}]
+  if (query.includes('insert into user_presence')) return [{user_id:userId,last_seen_at:updatedAt}]
   throw new Error('Unexpected admin SQL: '+query)
 }
 const adminToken=await makeToken()
@@ -197,6 +199,18 @@ const adminHeaders={authorization:'Bearer '+adminToken,'content-type':'applicati
 const adminUsersResponse=await app.request('/api/admin/users',{headers:adminHeaders},{...envBase,__testSql:adminSql})
 assert.equal(adminUsersResponse.status,200,'administrator can list accounts')
 assert.equal((await adminUsersResponse.json()).users[0].project_count,2)
+const metricsResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,ADMIN_STORAGE_LIMIT_BYTES:'1073741824',__testSql:adminSql})
+assert.equal(metricsResponse.status,200,'administrator can read platform metrics')
+const metricsBody=await metricsResponse.json()
+assert.equal(metricsBody.onlineUsers,3)
+assert.equal(metricsBody.databaseUsedBytes,104857600)
+assert.equal(metricsBody.remainingBytes,968884224)
+assert.equal(metricsBody.estimatedRemainingChars,Math.floor(968884224/3))
+assert.equal(metricsBody.estimatedRemainingScripts,Math.floor(968884224/(3*30000)))
+const heartbeatResponse=await app.request('/api/presence/heartbeat',{method:'POST',headers:adminHeaders,body:'{}'},{...envBase,__testSql:adminSql})
+assert.equal(heartbeatResponse.status,200,'authenticated user can publish a presence heartbeat')
+const noLimitResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,__testSql:adminSql})
+assert.equal((await noLimitResponse.json()).remainingBytes,null,'metrics must not invent a provider quota when no capacity limit is configured')
 const banResponse=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({status:'disabled',revokeSessions:true})},{...envBase,__testSql:adminSql})
 assert.equal(banResponse.status,200,'administrator can ban an account and revoke its sessions')
 const nonAdminResponse=await app.request('/api/admin/users',{headers:authHeaders},{...envBase,__testSql:plotSql})
