@@ -22,7 +22,11 @@ const enc = new TextEncoder()
 // Keep registration and login on the same runtime-supported work factor.
 const PASSWORD_HASH_ITERATIONS = 100000
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
-const unb64 = (s: string) => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0))
+const unb64 = (s: string) => {
+  const normalized = s.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'')
+  const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4)
+  return Uint8Array.from(atob(padded), c => c.charCodeAt(0))
+}
 async function passwordHash(password: string, salt = crypto.getRandomValues(new Uint8Array(16))) {
   const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
   const saltBuffer = salt.buffer.slice(salt.byteOffset, salt.byteOffset + salt.byteLength) as ArrayBuffer
@@ -33,7 +37,7 @@ async function sign(payload: Record<string, unknown>, secret: string) {
   const header = b64(enc.encode(JSON.stringify({alg:'HS256',typ:'JWT'})))
   const body = b64(enc.encode(JSON.stringify(payload)))
   const data = header+'.'+body
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret), {name:'HMAC',hash:'SHA-256'}, false, ['sign'])
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret.trim()), {name:'HMAC',hash:'SHA-256'}, false, ['sign'])
   const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(data)))
   return data+'.'+b64(sig)
 }
@@ -44,7 +48,7 @@ async function verify(token: string, secret: string) {
     const [h,p,s]=parts
     const header=JSON.parse(new TextDecoder().decode(unb64(h))) as {alg?:string;typ?:string}
     if(header.alg!=='HS256'||header.typ!=='JWT')return null
-    const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['verify'])
+    const key=await crypto.subtle.importKey('raw',enc.encode(secret.trim()),{name:'HMAC',hash:'SHA-256'},false,['verify'])
     const valid=await crypto.subtle.verify('HMAC',key,unb64(s),enc.encode(h+'.'+p))
     if(!valid)return null
     const payload=JSON.parse(new TextDecoder().decode(unb64(p))) as {sub?:unknown;exp?:unknown;email?:unknown}
@@ -68,7 +72,13 @@ app.get('/api/health', async c => {
     const sql = sqlFor(c.env)
     await sql`select 1 as database_ready`
     await sql`select id,email,password_hash,password_salt from users limit 0`
-    return c.json({ok:true,service:'screenwriter-presence-api',database:'connected',users_table:'ready',jwt_secret_configured:Boolean(c.env.JWT_SECRET && c.env.JWT_SECRET.length >= 32),time:new Date().toISOString()})
+    const jwtSecret = c.env.JWT_SECRET?.trim() ?? ''
+    const jwtSecretConfigured = jwtSecret.length >= 32
+    const probeToken = jwtSecretConfigured
+      ? await sign({sub:'health-check',email:'health-check@invalid.local',exp:Math.floor(Date.now()/1000)+60},jwtSecret)
+      : ''
+    const jwtRoundTrip = jwtSecretConfigured && Boolean(await verify(probeToken,jwtSecret))
+    return c.json({ok:true,service:'screenwriter-presence-api',database:'connected',users_table:'ready',jwt_secret_configured:jwtSecretConfigured,jwt_round_trip:jwtRoundTrip,time:new Date().toISOString()})
   } catch (error) {
     console.error('Database/schema health check failed', error)
     return c.json({ok:false,service:'screenwriter-presence-api',database:'connected',users_table:'unavailable',error:'用户表结构检查失败',time:new Date().toISOString()},503)
