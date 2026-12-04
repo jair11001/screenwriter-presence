@@ -12,6 +12,8 @@ import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './li
 import { getMaterialDefinition, materialTypeOptions } from './domain/materials'
 import { projectTypes } from './domain/projectTypes'
 import { EMPTY_DOCUMENT as emptyDoc, initialMaterialContent, normalizeMaterialHtml } from './domain/materialContent'
+import { isMaterialConflictError, materialTargetsChanged } from './domain/materialSave'
+
 import { getWorkflowStages, getWorkflowView } from './domain/workflows'
 import { nextSceneNumber } from './domain/screenplay'
 import AuthPage from './features/auth/AuthPage'
@@ -243,7 +245,7 @@ export default function App() {
     const requestedRevision=materialRevisionsRef.current.get(materialId)??0
     const savedRevision=materialSavedRevisionsRef.current.get(materialId)??0
     const savedTargets=materialTargetsRef.current.get(materialId)
-    const targetsChanged=!savedTargets||savedTargets.min!==targetMinWords||savedTargets.max!==wordTarget
+    const targetsChanged=materialTargetsChanged(savedTargets,targetMinWords,wordTarget)
     if(requestedRevision<=savedRevision&&!targetsChanged)return
     const timer=window.setTimeout(()=>{
       const html=editor.getHTML()
@@ -268,7 +270,7 @@ export default function App() {
         }catch(e){
           const message=e instanceof Error?e.message:'保存失败'
           if(currentMaterialIdRef.current===materialId && (materialRevisionsRef.current.get(materialId)??0)===requestedRevision){
-            const conflict=message.includes('冲突')||message.includes('409')
+            const conflict=isMaterialConflictError(e)
             if(conflict)materialConflictIdsRef.current.add(materialId)
             setSaved(conflict?'conflict':navigator.onLine?'error':'offline')
             setMaterialConflictMessage(conflict?message:'')
@@ -293,7 +295,7 @@ export default function App() {
       const min=targetMinWords
       const max=wordTarget
       const savedTargets=materialTargetsRef.current.get(id)
-      const targetsChanged=!savedTargets||savedTargets.min!==min||savedTargets.max!==max
+      const targetsChanged=materialTargetsChanged(savedTargets,min,max)
       if(revision<=savedRevision&&!targetsChanged)return
       const queue=materialSaveQueuesRef.current.get(id)??Promise.resolve()
       const flush=queue.catch(()=>undefined).then(async()=>{
@@ -307,8 +309,8 @@ export default function App() {
       }).catch(error=>{
         const message=error instanceof Error?error.message:'离开材料前保存失败'
         if(currentMaterialIdRef.current===id){
-          const conflict=message.includes('冲突')||message.includes('409')
-          if(conflict){setSaved('conflict');setMaterialConflictMessage(message)}
+          const conflict=isMaterialConflictError(error)
+          if(conflict){materialConflictIdsRef.current.add(id);setSaved('conflict');setMaterialConflictMessage(message)}
           else setNotice(message+'；本地草稿仍保留，请检查网络后重试。')
         }
       })
