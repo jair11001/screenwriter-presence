@@ -80,3 +80,32 @@ const missingTokenResponse = await app.request('/api/revisions/revision-id/resto
 }, { ...envBase, __testSql: restoreSql })
 assert.equal(missingTokenResponse.status, 400)
 console.log('Worker API test passed: restore rejects requests without a current-version token.')
+
+const malformedTokenResponse = await app.request('/api/projects', {
+  headers: { authorization: 'Bearer not.a.valid.jwt' },
+}, { ...envBase, __testSql: plotSql })
+assert.equal(malformedTokenResponse.status, 401, 'malformed JWTs must be rejected as unauthorized, not 500')
+const malformedLoginResponse = await app.request('/api/auth/login', {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: '{',
+}, envBase)
+assert.equal(malformedLoginResponse.status, 400, 'malformed login JSON must return 400')
+const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
+  method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
+}, { ...envBase, __testSql: plotSql })
+assert.equal(invalidBatchResponse.status, 400, 'invalid episode numbers must be rejected before SQL')
+const invalidReorderResponse = await app.request(`/api/projects/${projectId}/screenplay-scenes/reorder`, {
+  method: 'POST', headers: authHeaders, body: JSON.stringify({ sceneIds: ['not-a-uuid'] }),
+}, { ...envBase, __testSql: plotSql })
+assert.equal(invalidReorderResponse.status, 400, 'non-UUID scene IDs must be rejected before SQL')
+const blockedCors = await app.request('/api/health', {
+  method: 'OPTIONS',
+  headers: { origin: 'https://attacker.example', 'access-control-request-method': 'GET' },
+}, { ...envBase, ALLOWED_ORIGIN: 'https://screenwriter-presence.pages.dev', __testSql: plotSql })
+assert.notEqual(blockedCors.headers.get('access-control-allow-origin'), '*')
+assert.notEqual(blockedCors.headers.get('access-control-allow-origin'), 'https://attacker.example')
+const allowedCors = await app.request('/api/health', {
+  method: 'OPTIONS',
+  headers: { origin: 'https://screenwriter-presence.pages.dev', 'access-control-request-method': 'GET' },
+}, { ...envBase, ALLOWED_ORIGIN: 'https://screenwriter-presence.pages.dev', __testSql: plotSql })
+assert.equal(allowedCors.headers.get('access-control-allow-origin'), 'https://screenwriter-presence.pages.dev')
+console.log('Worker API tests passed: malformed auth, input validation, and strict CORS.');
