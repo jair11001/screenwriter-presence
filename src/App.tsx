@@ -507,18 +507,21 @@ export default function App() {
     }catch(e){if(isCurrent())setNotice(e instanceof Error?e.message:'版本恢复失败')}
   }
   const createEpisodes=async()=>{
-    if(!activeId)return
+    const projectId=activeProjectIdRef.current
+    if(!projectId)return
     const raw=await promptValue('批量创建剧集','请输入需要建立的集数（1–300）。','12','创建剧集')
-    if(raw===null)return
+    if(raw===null||activeProjectIdRef.current!==projectId)return
     const count=Number(raw)
     if(!Number.isInteger(count)||count<1||count>300){setNotice('集数须为 1–300 之间的整数');return}
     try{
-      const r=await api.createEpisodes(activeId,count)
-      const list=await api.episodes(activeId)
+      const r=await api.createEpisodes(projectId,count)
+      if(activeProjectIdRef.current!==projectId)return
+      const list=await api.episodes(projectId)
+      if(activeProjectIdRef.current!==projectId)return
       setEpisodes(list.episodes)
       setSelectedEpisodeId(list.episodes[0]?.id??'')
       setNotice(`已创建 ${r.count} 集。已有集数不会被覆盖。`)
-    }catch(e){setNotice(e instanceof Error?e.message:'创建剧集失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'创建剧集失败')}
   }
   const createScene=async()=>{
     if(!selectedEpisodeId||sceneBusy)return
@@ -535,18 +538,20 @@ export default function App() {
     finally{setSceneBusy(false)}
   }
   const createProjectScene=async()=>{
-    if(!activeId||sceneBusy)return
+    const projectId=activeProjectIdRef.current
+    if(!projectId||sceneBusy)return
     const heading=await promptValue('新增场次','填写场景标题，例如：日 外 老城区街道。','日 外 新场景','创建场次')
-    if(heading===null)return
+    if(heading===null||activeProjectIdRef.current!==projectId)return
     const normalized=heading.trim()
     if(!normalized){setNotice('场次标题不能为空');return}
     setSceneBusy(true)
     try{
-      const r=await api.createProjectScene(activeId,{heading:normalized,sceneNumber:nextSceneNumber(projectScenes),location:normalized})
+      const r=await api.createProjectScene(projectId,{heading:normalized,sceneNumber:nextSceneNumber(projectScenes),location:normalized})
+      if(activeProjectIdRef.current!==projectId)return
       setProjectScenes(items=>[...items,r.scene])
       setNotice('场次已创建，可直接在场次编辑器中创作')
-    }catch(e){setNotice(e instanceof Error?e.message:'场次创建失败')}
-    finally{setSceneBusy(false)}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'场次创建失败')}
+    finally{if(activeProjectIdRef.current===projectId)setSceneBusy(false)}
   }
   const reorderScenes=async(episodeId:string|null,index:number,direction:-1|1)=>{
     const current=episodeId===null?projectScenes:scenes as unknown as ApiScene[]
