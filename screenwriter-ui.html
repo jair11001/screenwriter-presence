@@ -669,6 +669,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
    forgot:async function(){error("密码重置邮件服务尚未配置，请联系平台管理员")},
    logout:async function(){token="";localStorage.removeItem(KEY);return true}
   },
+  submissions:{latest:async function(){return req("/api/submissions/latest")}},
   projects:{
    list:async function(){return(await req("/api/projects")).projects.map(project)},
    create:async function(v){return project((await req("/api/projects",{method:"POST",body:JSON.stringify({title:v.title,projectType:v.type})})).project)},
@@ -738,7 +739,43 @@ function latestSubmissionItems(items){
  return Object.keys(latestBySeries).map(function(key){return latestBySeries[key];})
   .sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt));}).slice(0,5);
 }
-function openSubmissions(){renderWorkspaceSections($("submission-content"),[
+var submissionFallbackGroups=null,submissionSearchPromise=null,submissionSearchData=null;
+function startSubmissionSearch(){
+ if(submissionSearchData)return Promise.resolve(submissionSearchData);
+ if(submissionSearchPromise)return submissionSearchPromise;
+ submissionSearchPromise=A().submissions.latest().then(function(data){submissionSearchData=data;return data})
+  .catch(function(error){console.warn("征集公告更新失败",error);return null}).finally(function(){submissionSearchPromise=null});
+ return submissionSearchPromise;
+}
+function submissionSeriesKey(title){
+ return String(title||"").toLowerCase().replace(/第[一二三四五六七八九十百零〇\\d]+届/g,"").replace(/20\\d{2}/g,"")
+  .replace(/[（(][^）)]*[）)]/g,"").replace(/[“”‘’「」『』《》【】\\[\\]·：:，,。；;！!？?\\s]/g,"");
+}
+function mergeSubmissionGroups(fallback,live){
+ return (fallback||[]).map(function(group){
+  var found=(live||[]).find(function(x){return x.category===group.title});
+  var merged=[].concat(found&&found.items||[],group.items||[]),seen={},items=[];
+  merged.forEach(function(item){if(!item||!item.title||!item.url)return;var key=item.seriesKey||submissionSeriesKey(item.title);if(seen[key])return;seen[key]=true;items.push(item)});
+  items.sort(function(a,b){return String(b.publishedAt||"").localeCompare(String(a.publishedAt||""))});
+  return {title:group.title,items:items.slice(0,5)};
+ });
+}
+function renderSubmissionFeed(groups,checkedAt,status){
+ var root=$("submission-content");renderWorkspaceSections(root,groups);
+ var note=document.createElement("p");note.className="resource-note";
+ note.textContent=status||(checkedAt?"最近核验："+new Date(checkedAt).toLocaleString("zh-CN")+" · 仅收录国家级、省级主管部门及省级文联/文艺家协会官网":"正在核验官方征集来源");
+ root.prepend(note);
+}
+function refreshSubmissionFeed(){
+ if(!submissionFallbackGroups)return;
+ if(submissionSearchData){renderSubmissionFeed(mergeSubmissionGroups(submissionFallbackGroups,submissionSearchData.groups),submissionSearchData.checkedAt);return}
+ renderSubmissionFeed(submissionFallbackGroups,null,"正在检索国家级、省级官方征集公告……");
+ startSubmissionSearch().then(function(data){
+  if(!data){renderSubmissionFeed(submissionFallbackGroups,null,"本次更新未完成，暂时保留上次收录内容");return}
+  renderSubmissionFeed(mergeSubmissionGroups(submissionFallbackGroups,data.groups),data.checkedAt);
+ });
+}
+function openSubmissions(){var groups=[
  {title:"电影",items:latestSubmissionItems([
   {title:"第二十一届夏衍杯优秀电影剧本征集活动（2026）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html",linkText:"国家电影局官方征集启事",publishedAt:"2026-05-27",seriesKey:"xia-yan-cup"},
   {title:"第二届“田汉杯”电影剧本征集评选活动（2026）",url:"https://www.hunantoday.cn/news/xhn/202603/31708350.html",linkText:"新湖南／潇湘电影集团征集启事",publishedAt:"2026-03-10",seriesKey:"tianhan-cup"},
@@ -781,7 +818,7 @@ function openSubmissions(){renderWorkspaceSections($("submission-content"),[
   {title:"2026年新时代首都剧本孵化项目征集",url:"https://whlyj.beijing.gov.cn/zwgk/2024zcwj/202605/t20260506_4638154.html",linkText:"北京市文化和旅游局官方征集公告",publishedAt:"2026-05-06",seriesKey:"beijing-stage-script-incubation"},
   {title:"上海戏剧学院“双尖计划”第三季（2026）剧本征集（限该校在读研究生）",url:"https://yjs.sta.edu.cn/ee/d9/c782a126681/page.htm",linkText:"上海戏剧学院官方征集通知",publishedAt:"2026-07-20",seriesKey:"sta-double-peak"}
  ])}
- ]);go("s-submissions")}
+ ];submissionFallbackGroups=groups;renderWorkspaceSections($("submission-content"),groups);go("s-submissions");refreshSubmissionFeed()}
 function openFestivals(){renderWorkspaceSections($("festival-content"),[
  {title:"国际A类及重要综合电影节",items:["戛纳、柏林、威尼斯、圣塞巴斯蒂安、洛迦诺等","展示最新一届主竞赛及重要单元获奖结果，附官方获奖名单来源"]},
  {title:"北美重要电影节",items:["圣丹斯、多伦多、特柳赖德、纽约等","展示最新一届主要奖项、评审团奖与观众选择奖"]},
@@ -803,7 +840,7 @@ function openAdmin(){
  }).catch(function(e){var root=$("admin-users");if(root)root.textContent="账户列表读取失败："+e.message})
 }
 /* ---------- 项目 ---------- */
-function toHome(){go("s-home",loadHome)}
+function toHome(){go("s-home",loadHome);startSubmissionSearch()}
 function loadHome(){
  $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';$("lastw").innerHTML="";
  var oldAdmin=$("adm");if(oldAdmin)oldAdmin.remove();
