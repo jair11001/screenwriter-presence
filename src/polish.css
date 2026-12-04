@@ -51,3 +51,31 @@
 /* Cause: base .version-tag is a pale-green pill meant for a light page; on dark it glared. */
 .dashboard-shell .concept-write .version-tag{
   padding:5px 10px;border:1px solid rgba(239,232,216,.14);border-radius:0;background:transparent;color:#9aa79f;font-size:11px}
+
+/* Cause: the legacy .insight-section and .workflow-step states are light-theme rules.
+   The optional production drawer must keep its workflow list in the night palette. */
+.dashboard-shell .concept-write .drawer .workflow-section.insight-section{
+  padding:14px 0;border:0;background:transparent;color:#c8d0c7
+}
+.dashboard-shell .concept-write .drawer .workflow-steps .workflow-step{
+  border:1px solid rgba(239,232,216,.1);border-radius:2px;background:transparent;color:#c8d0c7
+}
+.dashboard-shell .concept-write .drawer .workflow-steps .workflow-step:hover{
+  border-color:rgba(232,196,138,.28);background:#202b24;color:#efe8d8
+}
+.dashboard-shell .concept-write .drawer .workflow-steps .workflow-step.completed-step{
+  background:rgba(232,196,138,.05)
+}
+.dashboard-shell .concept-write .drawer .workflow-steps .workflow-step.current-step{
+  border-color:rgba(232,196,138,.4);background:#26352b;color:#efe8d8
+}
+.dashboard-shell .concept-write .drawer .workflow-step-number{
+  border-radius:2px;background:#26352b;color:#b6c0b6
+}
+.dashboard-shell .concept-write .drawer .workflow-step.completed-step .workflow-step-name,
+.dashboard-shell .concept-write .drawer .workflow-step.current-step .workflow-step-name{
+  color:#efe8d8
+}
+.dashboard-shell .concept-write .drawer .workflow-step.completed-step .workflow-step-state{
+  color:#b9cba9
+}
