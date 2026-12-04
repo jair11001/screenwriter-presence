@@ -1,0 +1,40 @@
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+
+const root = new URL("../", import.meta.url);
+const [ui, worker, festivals, library] = await Promise.all([
+  readFile(new URL("screenwriter-ui.html", root), "utf8"),
+  readFile(new URL("worker/index.ts", root), "utf8"),
+  readFile(new URL("public/data/film-festivals.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
+]);
+
+const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
+const createStart = ui.indexOf("function newP()");
+const createEnd = ui.indexOf("/* ---------- 编辑器", createStart);
+assert.ok(createStart >= 0 && createEnd > createStart, "new project selector exists");
+const createMarkup = ui.slice(createStart, createEnd);
+for (const type of expectedTypes) assert.ok(createMarkup.includes("<button" + (type === "电影" ? ' class="on">电影' : ">"+type)), "new project selector includes " + type);
+assert.equal((createMarkup.match(/<button(?: class="on")?>/g) || []).length, 14, "new project selector has exactly 14 options");
+for (const type of expectedTypes) {
+  assert.ok(ui.includes('"'+type+'":{segmentLabel:'), "type-specific body format exists for " + type);
+  assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
+}
+assert.ok(!createMarkup.includes("其他视听项目"), "legacy catch-all is not shown in new project selector");
+
+assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
+assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
+assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
+const oscar = festivals.festivals.find(f => f.id === "oscars");
+assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive entry exists");
+const oscarEdition = oscar.awards.find(e => e.year === 2026);
+assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
+assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
+
+assert.equal(library.books.length, 10, "ten core screenwriting books exist");
+assert.equal(library.writers.length, 40, "forty screenwriters exist");
+for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
+  assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
+}
+assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
+console.log("Reference data checks passed: 14 project formats, 56 festivals, 10 books, and 40 writer profiles.");
