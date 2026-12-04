@@ -6,7 +6,7 @@ import { BookOpen, Check, Cloud, FilePlus2, FolderOpen, GitBranch, LayoutDashboa
 import { readDraftRecord, saveDraft } from './lib/local'
 import { ScreenplayNodes } from './editor/ScreenplayNodes'
 import SceneComposer from './editor/SceneComposer'
-import { exportScreenplayDocx, printScreenplay } from './lib/export'
+import { printScreenplay } from './lib/export'
 import { screenplayRepository } from './lib/screenplayRepository'
 import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './lib/api'
 import { getMaterialDefinition, materialTypeOptions } from './domain/materials'
@@ -621,7 +621,7 @@ export default function App() {
       const screenplay=await screenplayRepository.load(activeId)
       if(!screenplay.scenes.length){setNotice('当前项目还没有已保存的场次正文，暂不能导出整部剧本');return}
       const title='文学剧本'
-      if(format==='docx')await exportScreenplayDocx(screenplay.html,title,active.title)
+      if(format==='docx'){const {exportScreenplayDocx}=await import('./lib/export');await exportScreenplayDocx(screenplay.html,title,active.title)}
       else if(format==='pdf')printScreenplay(screenplay.html,title,active.title)
       else{
         const blob=new Blob(['\ufeff'+screenplay.plainText],{type:'text/plain;charset=utf-8'})
@@ -635,7 +635,7 @@ export default function App() {
   }
   const exportDocx=async()=>{
     if(!editor||!activeMaterial||!active)return
-    try{await exportScreenplayDocx(editor.getHTML(),activeMaterial.title,active.title);setNotice('DOCX 文件已生成')}
+    try{const {exportScreenplayDocx}=await import('./lib/export');await exportScreenplayDocx(editor.getHTML(),activeMaterial.title,active.title);setNotice('DOCX 文件已生成')}
     catch(e){setNotice(e instanceof Error?e.message:'DOCX 导出失败')}
   }
   const exportPdf=()=>{
