@@ -453,15 +453,20 @@ export default function App() {
   const restoreRevision=async()=>{
     if(!selectedRevision||!(await confirmAction('恢复历史版本',`确定将“${selectedRevision.version_label}”恢复为当前内容吗？系统会另存一条恢复记录，不会删除现有版本。`,'恢复版本')))return
     try{
-      const r=await api.restoreRevision(selectedRevision.id)
+      await (materialSaveQueuesRef.current.get(materialId)??Promise.resolve()).catch(()=>undefined)
+      const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(materialId)??materialUpdatedAt
+      if(!expectedUpdatedAt)throw new Error('当前材料版本信息缺失，请刷新材料后重试')
+      const r=await api.restoreRevision(selectedRevision.id,expectedUpdatedAt)
       setSuppressSave(true)
       editor?.commands.setContent(initialMaterialContent(r.material))
+      materialUpdatedAtByIdRef.current.set(materialId,r.material.updated_at)
+      materialSavedRevisionsRef.current.set(materialId,materialRevisionsRef.current.get(materialId)??0)
       setMaterialUpdatedAt(r.material.updated_at)
       setEditorRevision(n=>n+1)
       await saveDraft(materialId,{html:initialMaterialContent(r.material)})
       window.setTimeout(()=>setSuppressSave(false),0)
       setShowHistory(false)
-      setNotice(`已恢复版本：${r.restoredFrom}。系统已自动创建恢复快照。`)
+      setNotice(`已恢复版本：${r.restoredFrom}。恢复前内容已自动保存为独立快照。`)
     }catch(e){setNotice(e instanceof Error?e.message:'版本恢复失败')}
   }
   const createEpisodes=async()=>{
