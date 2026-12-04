@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "baidu-fallback"
+  "bootstrap": "jina-fallback"
 }
