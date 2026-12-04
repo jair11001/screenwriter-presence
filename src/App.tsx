@@ -430,13 +430,16 @@ export default function App() {
     setShowSettings(true)
   }
   const saveProjectSettings=async()=>{
-    if(!activeId||!projectSettings.title.trim())return
+    const projectId=activeProjectIdRef.current
+    if(!projectId||!projectSettings.title.trim())return
     try{
-      const result=await api.updateProject(activeId,{title:projectSettings.title.trim(),status:projectSettings.status,targetWords:Math.max(0,Math.floor(projectSettings.targetWords||0))})
-      setProjects(items=>items.map(item=>item.id===activeId?{...item,...result.project}:item))
-      setShowSettings(false)
-      setNotice('项目设置已保存')
-    }catch(e){setNotice(e instanceof Error?e.message:'项目设置保存失败')}
+      const result=await api.updateProject(projectId,{title:projectSettings.title.trim(),status:projectSettings.status,targetWords:Math.max(0,Math.floor(projectSettings.targetWords||0))})
+      setProjects(items=>items.map(item=>item.id===projectId?{...item,...result.project}:item))
+      if(activeProjectIdRef.current===projectId){
+        setShowSettings(false)
+        setNotice('项目设置已保存')
+      }
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'项目设置保存失败')}
   }
   const createProject=async()=>{
     const title=newTitle.trim()
@@ -586,28 +589,36 @@ export default function App() {
     catch{setNotice('浏览器未允许剪贴板访问，请在编辑区选中正文并手动复制。')}
   }
   const reloadCloudMaterial=async()=>{
-    if(!activeId||!materialId||!editor)return
+    const projectId=activeProjectIdRef.current
+    const targetMaterialId=materialId
+    if(!projectId||!targetMaterialId||!editor)return
     if(!(await confirmAction('载入云端材料','这将用云端最新版本替换当前本地材料稿。建议先复制本地稿，再继续。','载入云端版本')))return
+    const loadRequestId=materialLoadRequestRef.current
+    const isCurrent=()=>activeProjectIdRef.current===projectId&&currentMaterialIdRef.current===targetMaterialId&&materialLoadRequestRef.current===loadRequestId
     setSuppressSave(true)
     materialSuppressRef.current=true
     setSaved('saving')
     try{
       await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()))
-      await materialSaveQueuesRef.current.get(materialId)?.catch(()=>undefined)
-      const result=await api.materials(activeId)
-      const latest=result.materials.find(item=>item.id===materialId)
+      if(!isCurrent())return
+      await materialSaveQueuesRef.current.get(targetMaterialId)?.catch(()=>undefined)
+      if(!isCurrent())return
+      const result=await api.materials(projectId)
+      if(!isCurrent())return
+      const latest=result.materials.find(item=>item.id===targetMaterialId)
       if(!latest)throw new Error('云端材料已不存在，请刷新项目后重试。')
       const html=initialMaterialContent(latest)
       editor.commands.setContent(html)
-      await deleteDraft(materialId)
-      setMaterials(items=>items.map(item=>item.id===materialId?latest:item))
-      materialUpdatedAtByIdRef.current.set(materialId,latest.updated_at)
-      materialTargetsRef.current.set(materialId,{min:latest.target_min_words??0,max:latest.target_max_words??0})
-      materialConflictIdsRef.current.delete(materialId)
+      await deleteDraft(targetMaterialId)
+      if(!isCurrent())return
+      setMaterials(items=>items.map(item=>item.id===targetMaterialId?latest:item))
+      materialUpdatedAtByIdRef.current.set(targetMaterialId,latest.updated_at)
+      materialTargetsRef.current.set(targetMaterialId,{min:latest.target_min_words??0,max:latest.target_max_words??0})
+      materialConflictIdsRef.current.delete(targetMaterialId)
       const resolvedRevision=materialRevisionCounterRef.current+1
       materialRevisionCounterRef.current=resolvedRevision
-      materialRevisionsRef.current.set(materialId,resolvedRevision)
-      materialSavedRevisionsRef.current.set(materialId,resolvedRevision)
+      materialRevisionsRef.current.set(targetMaterialId,resolvedRevision)
+      materialSavedRevisionsRef.current.set(targetMaterialId,resolvedRevision)
       setMaterialUpdatedAt(latest.updated_at)
       setTargetMinWords(latest.target_min_words??0)
       setWordTarget(latest.target_max_words??0)
@@ -616,14 +627,17 @@ export default function App() {
       setSaved('saved')
       setNotice('已载入云端最新版本，本地冲突稿已替换。')
     }catch(error){
+      if(!isCurrent())return
       const message=error instanceof Error?error.message:'载入云端材料失败'
-      materialConflictIdsRef.current.add(materialId)
+      materialConflictIdsRef.current.add(targetMaterialId)
       setMaterialConflictMessage(message)
       setNotice(message)
       setSaved('conflict')
     }finally{
-      materialSuppressRef.current=false
-      setSuppressSave(false)
+      if(isCurrent()){
+        materialSuppressRef.current=false
+        setSuppressSave(false)
+      }
     }
   }
   const saveEpisode=async()=>{
