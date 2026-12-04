@@ -183,9 +183,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   const editorSurface = page.locator('.script-prose[contenteditable="true"]')
   await editorSurface.waitFor({ state: 'visible' })
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH', { timeout: 15000 })
-  await editorSurface.click()
-  await page.keyboard.press('ControlOrMeta+A')
-  await page.keyboard.type('本地冲突稿', { delay: 35 })
+  await editorSurface.fill('本地冲突稿')
   await page.waitForFunction(() => document.querySelector('.script-prose')?.textContent?.includes('本地冲突稿'))
   const conflictResponse = await conflictRequest
   if (conflictResponse.status() !== 409) throw new Error(`材料冲突场景未按预期返回 409，实际为 ${conflictResponse.status()}：${conflictResponse.url()}`)
