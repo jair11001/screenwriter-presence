@@ -570,7 +570,7 @@ const OFFICIAL_HOSTS = new Set([
 ])
 const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn'])
 function officialHost(host: string) {
-  return OFFICIAL_HOSTS.has(host.toLowerCase().replace(/^www\./,''))
+  const h=host.toLowerCase().replace(/^www\./,''); return [...OFFICIAL_HOSTS].some(domain=>h===domain||h.endsWith('.'+domain))
 }
 function cleanXml(value: string) {
   return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,' ')
@@ -600,17 +600,36 @@ function isSolicitationTitle(title: string) {
 async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number]) {
   const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10).replace(/-/g,'')
   const q=encodeURIComponent('('+category.query+') after:'+after)
-  const feed=await fetch('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',
-    {headers:{'Accept':'application/rss+xml, application/xml, text/xml'},signal:AbortSignal.timeout(9000)})
+  const headers={'Accept':'application/rss+xml, application/xml, text/xml'}
+  let feed:Response
+  try{
+    feed=await fetch('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',{headers,signal:AbortSignal.timeout(9000)})
+    if(!feed.ok)throw new Error('Google News RSS unavailable')
+  }catch{
+    feed=await fetch('https://www.bing.com/news/search?q='+q+'&format=rss',{headers,signal:AbortSignal.timeout(9000)})
+  }
   if(!feed.ok)throw new Error('RSS search unavailable')
   const candidates=parseRss(await feed.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&officialHost(x.sourceHost))
   const items:any[]=[]
   for(const candidate of candidates.slice(0,12)){
     if(items.length>=5)break
     try{
-      const page=await fetch(candidate.link,{redirect:'follow',headers:{'Range':'bytes=0-0'},signal:AbortSignal.timeout(6000)})
+      const page=await fetch(candidate.link,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
       const finalUrl=new URL(page.url||candidate.link), host=finalUrl.hostname.replace(/^www\./,'')
       if(!page.ok||!officialHost(host))continue
+      const html=await page.text()
+      const plain=cleanXml(html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>/gi,' '))
+      const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
+      let deadline=''
+      for(const context of deadlineContexts){
+        const dates=context.match(/20\\d{2}[年./-]\\d{1,2}[月./-]\\d{1,2}日?/g)||[]
+        if(dates.length&&( /截止|至|—|–|~/ .test(context) || dates.length>1 )){
+          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\\//g,'-').replace(/--+/g,'-')
+          const parsed=new Date(d)
+          if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
+        }
+      }
+      if(deadline&&deadline<new Date().toISOString().slice(0,10))continue
       const published=new Date(candidate.publishedAt)
       const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
       items.push({category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
@@ -634,7 +653,7 @@ app.get('/api/submissions/latest', async c => {
   }))
   const response=c.json({groups,checkedAt:new Date().toISOString(),
     sourcePolicy:'仅收录中央主管部门及已核验省级主管部门、文联/文艺家协会官网；不收录商业赛事和个人公众号。',
-    cacheTtlSeconds:3600},200,{'Cache-Control':'public, max-age=0, s-maxage=3600'})
+    cacheTtlSeconds:900},200,{'Cache-Control':'public, max-age=0, s-maxage=3600'})
   if(cache)await cache.put(cacheKey,response.clone())
   return response
 })
