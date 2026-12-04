@@ -76,7 +76,7 @@ export function nextSceneNumber(scenes:Array<{scene_number?:string|null}>,episod
     }
     if(values.length===0)return episodeNumber+'-01'
   }
-  const numeric=values.filter(value=>/^\\d+$/.test(value))
+  const numeric=values.filter(value=>/^\d+$/.test(value))
   if(numeric.length){
     const width=Math.max(...numeric.map(value=>value.length))
     const next=Math.max(...numeric.map(Number))+1
