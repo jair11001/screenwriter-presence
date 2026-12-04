@@ -11,7 +11,7 @@
   Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
 
 /data/screenwriting-library.json
-  Cache-Control: public, max-age=3600, s-maxage=21600, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
 
 /data/submissions-weekly.json
   Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
