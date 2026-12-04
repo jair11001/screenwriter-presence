@@ -603,51 +603,63 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10)
   const q=encodeURIComponent('('+category.query+') after:'+after)
   const headers={'Accept':'application/rss+xml, application/xml, text/xml'}
-  let feed:Response
-  try{
-    feed=await fetch('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans',{headers,signal:AbortSignal.timeout(9000)})
-    if(!feed.ok)throw new Error('Google News RSS unavailable')
-  }catch{
-    feed=await fetch('https://www.bing.com/news/search?q='+q+'&format=rss',{headers,signal:AbortSignal.timeout(9000)})
+  const discover=async(url:string)=>{
+    const response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
+    if(!response.ok)throw new Error('RSS search unavailable')
+    return parseRss(await response.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
   }
-  if(!feed.ok)throw new Error('RSS search unavailable')
-  const candidates=parseRss(await feed.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&officialHost(x.sourceHost))
-  const checked=await Promise.all(candidates.slice(0,8).map(async candidate=>{
-    try{
-      const discoveryUrl=new URL(candidate.link)
-      if(!officialHost(discoveryUrl.hostname)&&!['news.google.com','www.bing.com','bing.com'].includes(discoveryUrl.hostname))return null
-      const page=await fetch(candidate.link,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
-      const finalUrl=new URL(page.url||candidate.link),host=finalUrl.hostname.replace(/^www\./,'')
-      if(!page.ok||!officialHost(host))return null
-      const html=await page.text()
-      const plain=cleanXml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' '))
-      const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
-      let deadline=''
-      for(const context of deadlineContexts){
-        const dates=context.match(/20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}日?/g)||[]
-        if(dates.length&&(/截止|至|—|–|~/.test(context)||dates.length>1)){
-          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\//g,'-').replace(/--+/g,'-')
-          const parsed=new Date(d)
-          if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
+  const verify=async(candidates:ReturnType<typeof parseRss>)=>{
+    const checked=await Promise.all(candidates.slice(0,12).map(async candidate=>{
+      try{
+        const discoveryUrl=new URL(candidate.link)
+        if(!officialHost(discoveryUrl.hostname)&&!['news.google.com','www.google.com','google.com','www.bing.com','bing.com'].includes(discoveryUrl.hostname))return null
+        let targetUrl=candidate.link
+        const embedded=discoveryUrl.searchParams.get('url')||discoveryUrl.searchParams.get('q')
+        if(embedded){try{if(officialHost(new URL(embedded).hostname))targetUrl=embedded}catch{}}
+        const page=await fetch(targetUrl,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
+        const finalUrl=new URL(page.url||targetUrl),host=finalUrl.hostname.replace(/^www\./,'')
+        if(!page.ok||!officialHost(host))return null
+        const html=await page.text()
+        const plain=cleanXml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' '))
+        const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
+        let deadline=''
+        for(const context of deadlineContexts){
+          const dates=context.match(/20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}日?/g)||[]
+          if(dates.length&&(/截止|至|—|–|~/.test(context)||dates.length>1)){
+            const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\//g,'-').replace(/--+/g,'-')
+            const parsed=new Date(d)
+            if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
+          }
         }
-      }
-      const published=new Date(candidate.publishedAt)
-      const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
-      const today=new Date().toISOString().slice(0,10)
-      const statusLabel=deadline?(deadline<today?'已截止':'截止 '+deadline):'截止时间见公告'
-      return {category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
-        url:finalUrl.toString(),publishedAt,deadline,statusLabel,seriesKey:makeSeriesKey(candidate.title),
-        sourceName:candidate.sourceName||host,sourceHost:host,
-        sourceLevel:CENTRAL_HOSTS.has(host)?'国家级':'省级',
-        linkText:(candidate.sourceName||host)+' · '+publishedAt+' · '+statusLabel}
-    }catch{return null}
-  }))
-  const latest=new Map<string,any>()
-  for(const item of checked.filter(Boolean) as any[]){
-    const old=latest.get(item.seriesKey)
-    if(!old||item.publishedAt>old.publishedAt)latest.set(item.seriesKey,item)
+        const published=new Date(candidate.publishedAt)
+        const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
+        const today=new Date().toISOString().slice(0,10)
+        if(deadline&&deadline<today)return null
+        const statusLabel=deadline?'正在征集 · 截止 '+deadline:'截止时间见公告'
+        return {category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
+          url:finalUrl.toString(),publishedAt,deadline,statusLabel,seriesKey:makeSeriesKey(candidate.title),
+          sourceName:candidate.sourceName||host,sourceHost:host,
+          sourceLevel:CENTRAL_HOSTS.has(host)?'国家级':'省级',
+          linkText:(candidate.sourceName||host)+' · '+publishedAt+' · '+statusLabel}
+      }catch{return null}
+    }))
+    const latest=new Map<string,any>()
+    for(const item of checked.filter(Boolean) as any[]){
+      const old=latest.get(item.seriesKey)
+      if(!old||item.publishedAt>old.publishedAt)latest.set(item.seriesKey,item)
+    }
+    return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
   }
-  return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
+  let candidates:ReturnType<typeof parseRss>=[]
+  try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans')}catch{}
+  let results=candidates.length?await verify(candidates):[]
+  if(!results.length){
+    try{
+      candidates=await discover('https://www.bing.com/news/search?q='+q+'&format=rss')
+      results=await verify(candidates)
+    }catch{}
+  }
+  return results
 }
 app.get('/api/submissions/latest', async c => {
   const cache=(globalThis as any).caches?.default
