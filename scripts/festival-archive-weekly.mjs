@@ -22,8 +22,9 @@ function extractItems(xml) {
     const body = match[1];
     const title = decode((body.match(/<title>([\s\S]*?)<\/title>/i) || [,""])[1].replace(/^<!\[CDATA\[|\]\]>$/g, "").trim());
     const link = decode((body.match(/<link>([\s\S]*?)<\/link>/i) || [,""])[1].trim());
+    const description = decode((body.match(/<description>([\s\S]*?)<\/description>/i) || [,""])[1].replace(/^<!\[CDATA\[|\]\]>$/g, "").trim());
     const pubDate = decode((body.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [,""])[1].trim());
-    if (title && link) items.push({ title, link, pubDate });
+    if (title && link) items.push({ title, link, description, pubDate });
   }
   return items;
 }
