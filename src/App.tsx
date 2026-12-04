@@ -120,6 +120,8 @@ export default function App() {
   const [threadActualSceneId,setThreadActualSceneId] = useState('')
   const [episodeDraft,setEpisodeDraft] = useState<Record<string,string>>({})
   const [storyboardShots,setStoryboardShots] = useState<StoryboardShot[]>([])
+  const storyboardDirtyRef=useRef(false)
+  const storyboardRevisionRef=useRef(0)
   const [adminUsers,setAdminUsers] = useState<AdminUser[]>([])
   const [adminLoading,setAdminLoading] = useState(false)
   const [adminQuotaDrafts,setAdminQuotaDrafts] = useState<Record<string,string>>({})
@@ -266,22 +268,35 @@ export default function App() {
   },[view,activeMaterial?.id,activeMaterial?.material_type])
 
   useEffect(()=>{
-    if(activeMaterial?.material_type!=='分镜头脚本'){setStoryboardShots([]);return}
+    if(activeMaterial?.material_type!=='分镜头脚本'){setStoryboardShots([]);storyboardDirtyRef.current=false;return}
+    let live=true
     const stored=activeMaterial.content_json?.shots
-    if(Array.isArray(stored)){
-      const rows=stored as Array<Record<string,unknown>>
-      setStoryboardShots(rows.map((row,index)=>({
-        id:typeof row.id==='string'?row.id:crypto.randomUUID(),
-        shotNumber:String(row.shotNumber??String(index+1).padStart(3,'0')),
-        duration:String(row.duration??''),shotSize:String(row.shotSize??''),angle:String(row.angle??''),
-        movement:String(row.movement??''),content:String(row.content??''),lighting:String(row.lighting??''),
-        sound:String(row.sound??''),lens:String(row.lens??''),notes:String(row.notes??'')
-      })))
-    }else setStoryboardShots([emptyShot(1)])
+    const cloudRows=Array.isArray(stored)?(stored as Array<Record<string,unknown>>).map((row,index)=>({
+      id:typeof row.id==='string'?row.id:crypto.randomUUID(),
+      shotNumber:String(row.shotNumber??String(index+1).padStart(3,'0')),
+      duration:String(row.duration??''),shotSize:String(row.shotSize??''),angle:String(row.angle??''),
+      movement:String(row.movement??''),content:String(row.content??''),lighting:String(row.lighting??''),
+      sound:String(row.sound??''),lens:String(row.lens??''),notes:String(row.notes??'')
+    })):[emptyShot(1)]
+    readDraftRecord<{shots:StoryboardShot[]}>(activeMaterial.id).then(record=>{
+      if(!live)return
+      const localTime=record?new Date(record.savedAt).getTime():0
+      const cloudTime=new Date(activeMaterial.updated_at).getTime()
+      if(record&&Array.isArray(record.value?.shots)&&localTime>cloudTime){
+        setStoryboardShots(record.value.shots)
+        storyboardDirtyRef.current=true
+        storyboardRevisionRef.current++
+        setSaved('saving')
+      }else{
+        setStoryboardShots(cloudRows)
+        storyboardDirtyRef.current=false
+      }
+    }).catch(()=>{if(live)setStoryboardShots(cloudRows)})
+    return()=>{live=false}
   },[activeMaterial?.id])
 
   useEffect(()=>{
-    if(!editor || !materialId || !activeMaterial) return
+    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='分镜头脚本') return
     let live=true
     currentMaterialIdRef.current=materialId
     setSaved(materialConflictIdsRef.current.has(materialId)?'conflict':'saved');setMaterialConflictMessage('')
@@ -314,7 +329,7 @@ export default function App() {
 
   useEffect(()=>{
     console.info('[material-autosave] render-effect '+JSON.stringify({hasEditor:!!editor,materialId,hasMaterial:!!activeMaterial,materialType:activeMaterial?.material_type,suppressSave,conflicted:materialConflictIdsRef.current.has(materialId),editorRevision,materialSaveTrigger,saved}))
-    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave) return
+    if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || activeMaterial.material_type==='分镜头脚本' || suppressSave) return
     if(materialConflictIdsRef.current.has(materialId))return
     const requestedRevision=materialRevisionsRef.current.get(materialId)??0
     const savedRevision=materialSavedRevisionsRef.current.get(materialId)??0
@@ -362,7 +377,7 @@ export default function App() {
   },[editorRevision,materialSaveTrigger,materialId,suppressSave,targetMinWords,wordTarget,saved])
 
   useEffect(()=>{
-    if(!editor||!materialId||!activeMaterial||activeMaterial.material_type==='文学剧本')return
+    if(!editor||!materialId||!activeMaterial||activeMaterial.material_type==='文学剧本'||activeMaterial.material_type==='分镜头脚本')return
     return()=>{
       const id=materialId
       if(materialConflictIdsRef.current.has(id))return
@@ -483,6 +498,12 @@ export default function App() {
       arc:String(character.arc??''),notes:String(character.notes??'')
     })
   },[selectedCharacterId,characters])
+
+  useEffect(()=>{
+    const warn=(event:BeforeUnloadEvent)=>{if(['saving','offline','error','conflict'].includes(saved)){event.preventDefault();event.returnValue=''}}
+    window.addEventListener('beforeunload',warn)
+    return()=>window.removeEventListener('beforeunload',warn)
+  },[saved])
 
   useEffect(()=>{
     const online=()=>{setNotice('网络已恢复，正在重试尚未同步的本地草稿。');setEditorRevision(n=>n+1)}
@@ -765,13 +786,21 @@ export default function App() {
     }
   }
   const updateStoryboardShot=(id:string,key:keyof Omit<StoryboardShot,'id'>,value:string)=>{
-    setStoryboardShots(items=>items.map(item=>item.id===id?{...item,[key]:value}:item))
+    setStoryboardShots(items=>{
+      const next=items.map(item=>item.id===id?{...item,[key]:value}:item)
+      storyboardDirtyRef.current=true
+      storyboardRevisionRef.current++
+      setSaved('saving')
+      void saveDraft(materialId,{shots:next}).catch(()=>setSaved('offline'))
+      return next
+    })
   }
   const saveStoryboard=async()=>{
     const targetMaterial=activeMaterial
     const projectId=activeProjectIdRef.current
     if(!targetMaterial||!projectId||targetMaterial.material_type!=='分镜头脚本')return
     const rows=storyboardShots.map((shot,index)=>({...shot,shotNumber:shot.shotNumber.trim()||String(index+1).padStart(3,'0')}))
+    const revision=storyboardRevisionRef.current
     const plain=rows.map(shot=>[shot.shotNumber,shot.duration,shot.shotSize,shot.angle,shot.movement,shot.content,shot.lighting,shot.sound,shot.lens,shot.notes].join(' | ')).join('\n')
     try{
       setSaved('saving')
@@ -781,11 +810,14 @@ export default function App() {
       materialUpdatedAtByIdRef.current.set(targetMaterial.id,result.material.updated_at)
       setMaterials(items=>items.map(item=>item.id===targetMaterial.id?result.material:item))
       setMaterialUpdatedAt(result.material.updated_at)
-      setSaved('saved')
-      setNotice('分镜头表已保存到云端')
+      if(storyboardRevisionRef.current===revision){
+        storyboardDirtyRef.current=false
+        await deleteDraft(targetMaterial.id).catch(()=>undefined)
+        setSaved('saved')
+      }else setSaved('saving')
     }catch(error){
       setSaved('error')
-      setNotice(error instanceof Error?error.message:'分镜头表保存失败；请保留当前页面并重试')
+      setNotice(error instanceof Error?error.message:'分镜头表保存失败；本地草稿仍保留，请重试')
     }
   }
   const exportStoryboardCsv=()=>{
@@ -799,6 +831,12 @@ export default function App() {
     anchor.href=url;anchor.download=(active?.title??'项目')+'-分镜头脚本.csv';anchor.click()
     window.setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
+  useEffect(()=>{
+    if(view!=='storyboard'||activeMaterial?.material_type!=='分镜头脚本'||!storyboardDirtyRef.current)return
+    const timer=window.setTimeout(()=>{void saveStoryboard()},850)
+    return()=>window.clearTimeout(timer)
+  },[storyboardShots,activeMaterial?.id,view])
+
   const saveEpisode=async()=>{
     const episodeId=selectedEpisodeId
     const projectId=activeProjectIdRef.current
