@@ -11,8 +11,9 @@
     "deploy:api": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
-    "check": "npm run typecheck && npm run typecheck:worker && node --check scripts/migrate.mjs && node --check tests/browser-smoke.mjs && npm run build",
-    "db:migrate": "node scripts/migrate.mjs"
+    "check": "npm run typecheck && npm run typecheck:worker && node --check scripts/migrate.mjs && node --check tests/browser-smoke.mjs && npm run test:domain && npm run build",
+    "db:migrate": "node scripts/migrate.mjs",
+    "test:domain": "node tests/domain-smoke.mjs"
   },
   "dependencies": {
     "@tiptap/extension-placeholder": "^2.11.5",
