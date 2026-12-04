@@ -59,4 +59,14 @@ const missingTemplates = materialMap.map(match => ({type:match[1],kind:match[2]}
 assert.deepEqual(missingTemplates, [], 'every mapped material category must resolve to a concrete editor template')
 assert.equal(materialMap.find(match => match[1] === '人物关系表')?.[2], 'relations', 'relationship table must use its dedicated relationship template')
 assert.match(legacyApp, /KIND\.relations=function/, 'relationship template must be explicitly defined')
+const kindGroups = new Map()
+for (const match of materialMap) {
+  const types = kindGroups.get(match[2]) ?? []
+  types.push(match[1])
+  kindGroups.set(match[2], types)
+}
+const duplicatedKinds = [...kindGroups.entries()].filter(([kind, types]) =>
+  types.length > 1 && !(kind === 'script' && types.length === 2 && types.includes('文学剧本') && types.includes('单集剧本')))
+assert.deepEqual(duplicatedKinds, [], 'each material category must have a distinct template; only screenplay formats may share the screenplay editor')
+
 console.log('Material template checks passed: all project defaults map to dedicated editor templates, including the relationship table.')
