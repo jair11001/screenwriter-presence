@@ -3265,15 +3265,81 @@
       "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
       "officialUrl": "https://www.tiff.net/",
       "archiveUrl": "https://www.tiff.net/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第51届（2026年9月10日至20日）",
+          "jury": "人民选择奖由观众投票决定；Platform Prize由评审团评选。当前可核验的官方资料未列出完整评审团成员名单。",
+          "theme": "官方未公布统一年度主题。本届主要奖项包括人民选择奖、Platform Prize，以及纪录片、午夜疯狂、短片等专项类别。",
+          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637",
+          "officialSourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI",
+          "films": [
+            {
+              "title": "La Bola Negra",
+              "awards": [
+                "People’s Choice Award"
+              ],
+              "country": "西班牙",
+              "director": "Javier Calvo、Javier Ambrossi",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+            },
+            {
+              "title": "Elsinore",
+              "awards": [
+                "People’s Choice Award · International"
+              ],
+              "country": "官方公告未单列",
+              "director": "Simon Stone",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+            },
+            {
+              "title": "Darlene Love: I Know Where I’ve Been",
+              "awards": [
+                "People’s Choice Award · Documentary"
+              ],
+              "country": "美国",
+              "director": "Barry Avrich",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+            },
+            {
+              "title": "Ladies and Gentlemen, Brian Mulroney",
+              "awards": [
+                "People’s Choice Award · Midnight Madness"
+              ],
+              "country": "加拿大",
+              "director": "Matthew Rankin",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+            },
+            {
+              "title": "Angh",
+              "awards": [
+                "Platform Prize"
+              ],
+              "country": "官方公告未单列",
+              "director": "Theja Rio",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+            }
+          ]
+        }
+      ],
       "latestEdition": {
         "year": 2026,
         "edition": "第51届（2026）",
-        "note": "已登记2026届次；观众选择奖及各官方奖项的完整获奖名单尚待逐项核验，暂不以入围名单代替获奖。",
-        "sourceUrl": "https://www.tiff.net/"
+        "note": "官方闭幕视频与加拿大新闻社报道确认主要人民选择奖及Platform Prize结果，已录入5项可核验的主要获奖记录。Short Cuts、FIPRESCI、NETPAC及其他专项奖项仍待逐项核对，因此本届状态仍标记为“获奖档案待补录”，不将部分名单误标为完整档案。",
+        "sourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI"
       },
       "archiveStatus": "获奖档案待补录",
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "sundance",
@@ -8214,7 +8280,7 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中47项已录入2026届获奖档案（官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含559条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
+  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中48项已录入2026届获奖档案（官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含564条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
   "pendingUpdates": [],
   "checkedAt": "2026-12-04T15:53:34.139Z",
   "discoverySummary": {
