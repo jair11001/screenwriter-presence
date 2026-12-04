@@ -11,6 +11,7 @@ const synopsisId='33333333-3333-4333-8333-333333333333'
 const scriptId='44444444-4444-4444-8444-444444444444'
 const storyboardId='55555555-5555-4555-8555-555555555555'
 const episodeId='66666666-6666-4666-8666-666666666666'
+const submissionSynopsisId='77777777-7777-4777-8777-777777777777'
 const updatedAt='2026-12-04T00:00:00.000Z'
 
 try{
@@ -28,13 +29,15 @@ try{
    {id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
-   {id:episodeId,material_type:'分集梗概',title:'分集梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
+   {id:episodeId,material_type:'分集梗概',title:'分集梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
+   {id:submissionSynopsisId,material_type:'投稿梗概（300—500字）',title:'投稿梗概（300—500字）',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
   ]})
   if(path===`/api/materials/${pitchId}`&&method==='GET')return json({material:{id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{v:2,k:'pitch',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${synopsisId}`&&method==='GET')return json({material:{id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{v:2,k:'synopsis',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${scriptId}`&&method==='GET')return json({material:{id:scriptId,material_type:'文学剧本',title:'文学剧本',content_json:{v:2,k:'script',b:[['s',''],['','']]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${storyboardId}`&&method==='GET')return json({material:{id:storyboardId,material_type:'分镜头脚本',title:'分镜头脚本',content_json:{v:3,kind:'storyboard',shots:[]},plain_text:'',updated_at:updatedAt}})
   if(path===`/api/materials/${episodeId}`&&method==='GET')return json({material:{id:episodeId,material_type:'分集梗概',title:'分集梗概',content_json:{v:2,k:'episodeSynopsis',f:[],l:[]},plain_text:'',updated_at:updatedAt}})
+  if(path===`/api/materials/${submissionSynopsisId}`&&method==='GET')return json({material:{id:submissionSynopsisId,material_type:'投稿梗概（300—500字）',title:'投稿梗概（300—500字）',content_json:{v:2,k:'submissionSynopsis',f:["主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。"],l:[]},plain_text:"主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。",updated_at:updatedAt}})
   if(path.startsWith('/api/materials/')&&method==='PATCH'){
    patchCount++
    const body=req.postDataJSON()
@@ -102,6 +105,17 @@ try{
  const episodeSelect=page.locator('.it select[data-episode-number]').first()
  await episodeSelect.selectOption({label:'第 3 集'})
  if(await episodeSelect.inputValue()!=='第 3 集')throw new Error('Episode synopsis does not preserve the selected episode number')
+ await page.locator('[data-mnav="menu"]').click()
+ await page.locator('.mt[data-id="'+scriptId+'"]').click()
+ await page.waitForFunction(()=>typeof window.ScreenwriterDocxExport==='function')
+ await page.locator('#ex').click()
+ await page.locator('#export-synopsis-status').waitFor()
+ if(!(await page.locator('#export-synopsis-status').innerText()).includes('350'))throw new Error('DOCX export did not load the submission synopsis')
+ await page.locator('#export-anon').check()
+ const docxDownload=page.waitForEvent('download')
+ await page.locator('#xg').click()
+ const docxFile=await docxDownload,docxPath=await docxFile.path(),docxBytes=await (await import('node:fs/promises')).readFile(docxPath)
+ if(!docxFile.suggestedFilename().endsWith('.docx')||docxBytes.readUInt32LE(0)!==0x04034b50)throw new Error('DOCX export did not produce a valid Word package')
  for(const key of ['scn','pgs','ast','ver']){
   await page.locator('[data-mnav="'+key+'"]').click()
   if(!(await page.locator('.panel').evaluate(el=>el.classList.contains('mobile-open'))))throw new Error('Mobile panel did not open for '+key)
