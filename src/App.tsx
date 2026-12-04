@@ -10,6 +10,7 @@ import { printScreenplay } from './lib/export'
 import { screenplayRepository } from './lib/screenplayRepository'
 import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './lib/api'
 import { getMaterialDefinition, materialTypeOptions } from './domain/materials'
+import { initialMaterialContent } from './domain/materialContent'
 import { getWorkflowStages, getWorkflowView } from './domain/workflows'
 import { nextSceneNumber } from './domain/screenplay'
 import AuthPage from './features/auth/AuthPage'
@@ -19,17 +20,6 @@ import { titleCard } from './motion/title-card.js'
 const projectTypes = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
 const materialTypes = materialTypeOptions
 
-const emptyDoc = '<p></p>'
-function normalizeMaterialHtml(value:string):string {
-  const html=value.trim()
-  if(!html)return emptyDoc
-  const isUntouchedSceneScaffold=/^\s*<h2(?:\s[^>]*)?>\s*第一场\s*日\s*外\s*地点\s*<\/h2>\s*<p>(?:\s|<br\s*\/?\s*>|&nbsp;)*<\/p>\s*$/i.test(html)
-  return isUntouchedSceneScaffold?emptyDoc:html
-}
-function initialMaterialContent(material:ApiMaterial):string {
-  const html=typeof material.content_json?.html==='string'?material.content_json.html:''
-  return normalizeMaterialHtml(html)
-}
 type User = {id:string;email:string}
 
 export default function App() {
