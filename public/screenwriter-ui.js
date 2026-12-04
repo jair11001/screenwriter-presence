@@ -128,7 +128,7 @@ $("s-home").onclick=function(e){
  var del=e.target.closest("[data-delete-project]");
  if(del){e.preventDefault();e.stopPropagation();var target=ST.ps.filter(function(x){return x.id===del.dataset.deleteProject})[0];if(!target)return;
   modal('<h3>删除项目</h3><p class="mute">确定删除「'+esc(target.title)+'」吗？项目及其材料将从工作台移除。</p><div class="acts"><button class="btn" id="pd-cancel">取消</button><button class="btn pri" id="pd-confirm">确认删除</button></div>');
-  $("pd-cancel").onclick=closeM;$("pd-confirm").onclick=function(){this.disabled=true;this.textContent="删除中…";A().projects.remove(target.id).then(function(){closeM();toast("项目已删除");loadHome()}).catch(function(error){this.disabled=false;this.textContent="确认删除";toast("删除失败："+error.message)}.bind(this))};return
+  $("pd-cancel").onclick=closeM;$("pd-confirm").onclick=function(){var button=this;button.disabled=true;button.textContent="删除中…";A().projects.remove(target.id).then(function(){closeM();toast("项目已删除");loadHome()}).catch(function(error){button.disabled=false;button.textContent="确认删除";toast("删除失败："+error.message)})};return
  }
  var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];if(p)openP(p)}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
