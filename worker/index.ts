@@ -120,7 +120,7 @@ app.post('/api/auth/login', async c => {
   catch { return c.json({error:'请求内容格式不正确'},400) }
   const email=typeof body.email==='string'?body.email.trim().toLowerCase():''
   const password=typeof body.password==='string'?body.password:''
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)||password.length<1||password.length>200)
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<1||password.length>200)
     return c.json({error:'邮箱或密码不正确'},400)
   const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt from users where email=${email} limit 1`
   if(!rows.length){
