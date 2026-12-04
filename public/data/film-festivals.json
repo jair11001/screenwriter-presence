@@ -278,6 +278,54 @@
     {
       "title": "平遥第十届官方章程",
       "url": "https://www.pyiffestival.com/assets/file/film/2026%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%B9%B3%E9%81%A5%E5%9B%BD%E9%99%85%E7%94%B5%E5%BD%B1%E5%B1%95%E7%AB%A0%E7%A8%8B%E5%B1%95%E6%98%A0%E5%8D%95%E元.pdf"
+    },
+    {
+      "title": "Annecy 2026 film detail brave",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/feature-films/2026-annecy-presents/brave-cat"
+    },
+    {
+      "title": "Annecy 2026 film detail piccolo",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/young-audiences/piccolo-piccolo"
+    },
+    {
+      "title": "Annecy 2026 film detail forest",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/young-audiences/the-forest"
+    },
+    {
+      "title": "Annecy 2026 film detail hold",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/perspectives/hold-it-together"
+    },
+    {
+      "title": "Annecy 2026 film detail uka",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/short-films-official/uka-uka"
+    },
+    {
+      "title": "Annecy 2026 film detail vooo",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/2026-immersive-works/voooooo-peeeeee"
+    },
+    {
+      "title": "Annecy 2026 film detail creation",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/short-films-official/creation"
+    },
+    {
+      "title": "Annecy 2026 film detail pianist",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/graduation-films/the-12-inch-pianist"
+    },
+    {
+      "title": "Annecy 2026 film detail eclosion",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/midnight-shorts/eclosion"
+    },
+    {
+      "title": "Annecy 2026 film detail saturday",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/perspectives/because-today-saturday"
+    },
+    {
+      "title": "Annecy 2026 film detail cake",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/you-are-not-part-the-cake"
+    },
+    {
+      "title": "Annecy 2026 film detail ihave",
+      "url": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/i-have"
     }
   ],
   "festivals": [
@@ -2002,9 +2050,10 @@
           "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards",
           "films": [
             {
-              "title": "The Violinist",
+              "title": "A Long Goodbye",
               "awards": [
-                "水晶奖·最佳动画长片"
+                "水晶奖·最佳沉浸式作品",
+                "Festivals Connexion奖·最佳沉浸式作品"
               ],
               "country": "官方获奖页面未列",
               "director": "官方获奖页面未列",
@@ -2013,15 +2062,37 @@
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
             },
             {
-              "title": "Iron Boy",
+              "title": "A New Dawn",
               "awards": [
-                "评审团奖·最佳动画长片"
+                "Contrechamp单元·评审团奖"
               ],
-              "country": "官方获奖页面未列",
-              "director": "官方获奖页面未列",
-              "writer": "官方获奖页面未列",
-              "synopsis": "官方获奖页面未提供剧情简介。",
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Ball Face",
+              "awards": [
+                "水晶奖·最佳毕业作品"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Because Today Is Saturday",
+              "awards": [
+                "安纳西市政府奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/perspectives/because-today-saturday"
             },
             {
               "title": "Blaise",
@@ -2032,6 +2103,164 @@
               "director": "官方获奖页面未列",
               "writer": "官方获奖页面未列",
               "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Brave Cat",
+              "awards": [
+                "Annecy Presents·观众奖"
+              ],
+              "country": "智利",
+              "director": "Gabriel Osorio",
+              "writer": "Gabriel Osorio",
+              "synopsis": "森林猫Kona踏上寻找失踪母亲的旅程，并与小狗和离群的熊结伴，在危险中学习信任。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/feature-films/2026-annecy-presents/brave-cat"
+            },
+            {
+              "title": "CORE DUMP",
+              "awards": [
+                "Off-Limits奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Creation",
+              "awards": [
+                "Vimeo Staff Pick短片奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/short-films-official/creation"
+            },
+            {
+              "title": "Decorado",
+              "awards": [
+                "Paul Grimault奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Dying Embers",
+              "awards": [
+                "毕业作品评审团奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Eclosión",
+              "awards": [
+                "午夜短片奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/midnight-shorts/eclosion"
+            },
+            {
+              "title": "Eco Beat",
+              "awards": [
+                "委托影片评审团奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Gently",
+              "awards": [
+                "Lotte Reiniger奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "God Is Shy",
+              "awards": [
+                "动画短片评审团奖及观众奖",
+                "短片观众奖",
+                "SACEM奖·最佳短片原创配乐"
+              ],
+              "country": "法国",
+              "director": "Jocelyn Charles",
+              "writer": "Jocelyn Charles",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Hold It Together",
+              "awards": [
+                "André Martin奖·最佳法国短片"
+              ],
+              "country": "冰岛、法国、比利时",
+              "director": "Fan Sissoko",
+              "writer": "Fan Sissoko",
+              "synopsis": "移民冰岛的年轻女性Neema每周去游泳池时，总觉得自己格格不入；她在努力保持自我时发现，孤独与悲伤并非只属于她一人。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/perspectives/hold-it-together"
+            },
+            {
+              "title": "I Have a",
+              "awards": [
+                "Titmouse WTF评审团特别提及"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/i-have"
+            },
+            {
+              "title": "Into the Forest",
+              "awards": [
+                "Young Audience Award"
+              ],
+              "country": "瑞士",
+              "director": "Antonin Niclass",
+              "writer": "Cécile Vargaftig、Antonin Niclass",
+              "synopsis": "一只小猴子在静止的工作室里醒来，看到屏幕中的丛林后，与伙伴们用想象力创造自己的森林。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/young-audiences/the-forest"
+            },
+            {
+              "title": "Iron Boy",
+              "awards": [
+                "评审团奖·最佳动画长片",
+                "Gan基金会发行奖",
+                "长片观众奖"
+              ],
+              "country": "官方获奖页面未列",
+              "director": "官方获奖页面未列",
+              "writer": "官方获奖页面未列",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "My Bellyaching Skin",
+              "awards": [
+                "Alexeïeff–Parker奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
             },
             {
@@ -2046,20 +2275,76 @@
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
             },
             {
-              "title": "God Is Shy",
+              "title": "Piccolo Piccolo",
               "awards": [
-                "动画短片评审团奖及观众奖"
+                "CANAL+ Junior评审团奖"
               ],
-              "country": "法国",
-              "director": "Jocelyn Charles",
-              "writer": "Jocelyn Charles",
-              "synopsis": "官方获奖页面未提供剧情简介。",
+              "country": "法国、瑞士",
+              "director": "Marta Gennari",
+              "writer": "Marta Gennari",
+              "synopsis": "一只小老鼠想暂时摆脱烦恼，于是决定攀登一座很高的山。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/young-audiences/piccolo-piccolo"
+            },
+            {
+              "title": "Please",
+              "awards": [
+                "Jean-Luc Xiberras奖·最佳首部短片"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
             },
             {
-              "title": "The Great Dreamscape",
+              "title": "Song of the Storms",
               "awards": [
-                "水晶奖·最佳电视制作"
+                "TV特别节目评审团奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Takopi’s Original Sin",
+              "awards": [
+                "TV系列评审团奖"
+              ],
+              "country": "日本",
+              "director": "Shingo Natsume",
+              "writer": "Shingo Natsume",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "The 12 Inch Pianist",
+              "awards": [
+                "华纳兄弟动画奖·最佳毕业作品"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/graduation-films/the-12-inch-pianist"
+            },
+            {
+              "title": "The Broos",
+              "awards": [
+                "TV制作观众奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "The Violinist",
+              "awards": [
+                "水晶奖·最佳动画长片",
+                "SACEM奖·最佳长片原创配乐"
               ],
               "country": "官方获奖页面未列",
               "director": "官方获奖页面未列",
@@ -2068,15 +2353,48 @@
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
             },
             {
-              "title": "A Long Goodbye",
+              "title": "Uka-uka",
               "awards": [
-                "水晶奖·最佳沉浸式作品"
+                "ARTE奖·最佳欧洲短片"
               ],
-              "country": "官方获奖页面未列",
-              "director": "官方获奖页面未列",
-              "writer": "官方获奖页面未列",
-              "synopsis": "官方获奖页面未提供剧情简介。",
+              "country": "爱沙尼亚",
+              "director": "Henri Veermäe",
+              "writer": "Henri Veermäe",
+              "synopsis": "一个男孩在无聊中钻进汽车后备箱，出来时却已不再是原来的自己。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/short-films-official/uka-uka"
+            },
+            {
+              "title": "Unloved",
+              "awards": [
+                "水晶奖·最佳委托影片"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Voooooo---Peeeeee---",
+              "awards": [
+                "Festivals Connexion奖·最佳沉浸式作品"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/2026-immersive-works/voooooo-peeeeee"
+            },
+            {
+              "title": "You Are Not Part of the Cake",
+              "awards": [
+                "Titmouse WTF奖"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/you-are-not-part-the-cake"
             }
           ]
         }
@@ -2084,7 +2402,7 @@
       "latestEdition": {
         "year": 2026,
         "edition": "2026届",
-        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "note": "已录入长片、短片、TV与委托制作、毕业作品、沉浸式及特别奖项；获奖信息以官方年度奖项页为准，部分影片主创字段以官方影片页补充。",
         "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
       },
       "archiveStatus": "已有获奖档案",
