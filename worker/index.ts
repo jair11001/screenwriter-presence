@@ -180,7 +180,7 @@ app.get('/api/projects', async c => {
 app.post('/api/projects', async c => {
   const b = await c.req.json<{title?:string;projectType?:string;targetWords?:number}>()
   const title = b.title?.trim()
-  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧']
+  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','分镜头项目']
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
   if(c.get('role')!=='admin'){
     const accountRows=await sqlFor(c.env)`select project_limit from users where id=${c.get('userId')} limit 1`
@@ -205,6 +205,7 @@ app.post('/api/projects', async c => {
     '综艺':['节目定位与受众','节目创意与核心机制','节目规则与流程','主持人与嘉宾设定','常驻/飞行嘉宾关系','单期主题与内容策划','环节设计与游戏规则','现场执行台本','主持串词与嘉宾任务','舞美与视听包装','拍摄及后期方案','创作阐述'],
     'Vlog':['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向'],
     '广告短片':['品牌与产品资料','传播目标与受众','核心创意与传播主张','创意阐述','人物/场景设定','故事梗概','分段/分镜脚本','画面与动作设计','对白/旁白/字幕','品牌露出与产品信息','声音与音乐设计','制作执行与交付要求'],
+    '分镜头项目':['分镜头创作'],
   }
   const defaults=templates[b.projectType??'']??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']
   const materialRows=defaults.map((name,index)=>({material_type:name,title:name,sort_order:index}))
