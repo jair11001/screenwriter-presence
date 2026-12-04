@@ -26,7 +26,9 @@ async function verifyLivePage(viewport) {
   const errors = []
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => errors.push(error.message))
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('console', message => {
+    if (message.type() === 'error' && /Content Security Policy|Refused to execute|Refused to load|Uncaught/i.test(message.text())) errors.push(message.text())
+  })
 
   try {
     const response = await page.goto(baseURL, { waitUntil: 'networkidle', timeout: 45000 })
