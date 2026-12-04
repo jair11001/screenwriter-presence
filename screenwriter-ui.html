@@ -756,7 +756,7 @@ $("s-home").onclick=function(e){
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;if(ST.docs.length<=1){toast("项目至少保留一份创作材料；如需彻底移除，请返回工作台删除项目");return}var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("删除当前材料“"+(d?d.name:"")+"”？此操作无法撤销。")){var id=ST.cur;A().docs.delete(id).then(function(){localStorage.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料已删除");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
 $("lo").onclick=function(){A().auth.logout().then(function(){ST.user=null;go("s-auth")})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
-var SB={projectId:"",docId:"",rev:0,shots:[],saving:false,pending:false,timer:0};
+var SB={projectId:"",docId:"",rev:0,shots:[],saving:false,dirty:false,inflight:null,timer:0};
 var SB_FIELDS=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"];
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
 function sbStatus(t){$("sb-status").textContent=t}
@@ -776,14 +776,17 @@ function sbRender(){
  });
 }
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
-function sbQueueSave(){clearTimeout(SB.timer);sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)}
+function sbQueueSave(){clearTimeout(SB.timer);SB.dirty=true;sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)}
 function sbSave(){
- if(!SB.projectId||!SB.docId)return Promise.resolve();if(SB.saving){SB.pending=true;return Promise.resolve()}
- SB.saving=true;SB.pending=false;sbStatus("正在同步…");
- return A().docs.save(SB.projectId,SB.docId,{content:sbModel(),rev:SB.rev}).then(function(r){SB.rev=r.rev;sbStatus("已同步")}).catch(function(e){sbStatus("同步失败，修改仍留在当前页面");toast("分镜头同步失败："+e.message)}).finally(function(){SB.saving=false;if(SB.pending){SB.pending=false;sbSave()}})
+ if(!SB.projectId||!SB.docId||!SB.dirty)return Promise.resolve(true);
+ if(SB.saving)return SB.inflight||Promise.resolve(false);
+ SB.saving=true;SB.dirty=false;sbStatus("正在同步…");
+ var request=A().docs.save(SB.projectId,SB.docId,{content:sbModel(),rev:SB.rev});
+ SB.inflight=request.then(function(r){SB.rev=r.rev;sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，修改仍留在当前页面");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
+ return SB.inflight;
 }
 function sbLoad(project,doc){
- SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;sbStatus("正在读取…");
+ SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;sbStatus("正在读取…");
  return A().docs.get(project.id,doc.id).then(function(r){
   SB.rev=r.rev;var m=r.content?sane("storyboard",r.content):null;SB.shots=m&&m.l&&m.l[0]?m.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];
   $("sb-title").value=doc.name;$("sb-doc-title").textContent=doc.name;$("sb-project-title").textContent=project.title;
@@ -791,20 +794,20 @@ function sbLoad(project,doc){
  }).catch(function(e){sbStatus("读取失败");toast("分镜头读取失败："+e.message)})
 }
 function openStoryboardHome(){
- clearTimeout(SB.timer);SB.projectId="";SB.docId="";SB.rev=0;SB.shots=[];SB.saving=false;SB.pending=false;
+ clearTimeout(SB.timer);SB.projectId="";SB.docId="";SB.rev=0;SB.shots=[];SB.saving=false;SB.dirty=false;SB.inflight=null;
  var select=$("sb-project");select.innerHTML='<option value="">选择一个项目</option>';
  (ST.ps||[]).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.title+" · "+p.type;select.appendChild(o)});
  $("sb-title").value="分镜头创作";$("sb-work").hidden=true;sbStatus("选择项目并命名后开始");
  go("s-storyboard");
 }
 $("workbench-storyboard").onclick=openStoryboardHome;
-$("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().finally(toHome)};
+$("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
 $("sb-open").onclick=function(){
  var project=sbProject(),title=$("sb-title").value.trim();
  if(!project){sbStatus("请先选择所属项目");$("sb-project").focus();return}
  if(!title){sbStatus("请填写分镜头名称");$("sb-title").focus();return}
- var b=$("sb-open");b.disabled=true;sbStatus("正在准备分镜头…");
- A().docs.list(project.id).then(function(ds){
+ var b=$("sb-open");b.disabled=true;clearTimeout(SB.timer);sbStatus("正在准备分镜头…");
+ sbSave().then(function(ok){if(!ok)throw new Error("当前分镜头未能同步，请先确认网络后重试");return A().docs.list(project.id)}).then(function(ds){
   var existing=ds.find(function(d){return isStoryboardDoc(d)&&d.name===title});
   if(existing)return existing;
   return A().docs.create(project.id,{materialType:"分镜头创作",title:title});
