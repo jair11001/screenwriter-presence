@@ -18,32 +18,40 @@
   }
   function project(p){return {id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at||p.updatedAt||Date.now()}}
   var kindMap={
-    "选题策划":"pitch","一句话故事":"oneLine","故事梗概":"storySynopsis","项目梗概":"projectSynopsis",
-    "人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","世界观设定":"world",
-    "故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script",
-    "修改记录":"revlog","创作阐述":"notes","备注资料":"notes","资料与史料":"docSources",
-    "核心议题":"docIssue","拍摄对象":"docSubject","采访提纲":"docInterview","事实核查记录":"docFactCheck",
-    "叙事大纲":"docNarrative","场景规划":"docScenePlan","解说词":"docNarration","拍摄脚本":"docShooting",
-    "剪辑结构":"docEdit","分集梗概":"episodeSynopsis","分集大纲":"episodeOutline","分镜头脚本":"storyboard"
+    "选题策划":"pitch","项目创意":"projectIdea","项目简介":"projectIntro","一句话故事":"oneLine","故事梗概":"storySynopsis","项目梗概":"projectSynopsis",
+    "人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","核心人物设定":"coreCharacter","角色设定":"roleDesign",
+    "世界观设定":"world","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script",
+    "修改记录":"revlog","修改说明":"changeNote","创作阐述":"notes","备注资料":"notes","投稿梗概（300—500字）":"submissionSynopsis",
+    "资料与史料":"docSources","核心议题":"docIssue","拍摄对象":"docSubject","采访提纲":"docInterview","事实核查记录":"docFactCheck",
+    "叙事大纲":"docNarrative","场景规划":"docScenePlan","解说词":"docNarration","拍摄脚本":"docShooting","剪辑结构":"docEdit",
+    "分集梗概":"episodeSynopsis","分集大纲":"episodeOutline","集数规划":"episodePlan","单集剧本":"singleEpisode","跨集情节线索":"plotThread",
+    "分镜头脚本":"storyboard","视觉风格设定":"visualStyle","拍摄计划":"docShootPlan"
   };
   function groupFor(kind){return ({
-    pitch:"前期策划",oneLine:"前期策划",storySynopsis:"前期策划",projectSynopsis:"前期策划",chars:"前期策划",relations:"前期策划",
+    pitch:"前期策划",projectIdea:"前期策划",projectIntro:"前期策划",oneLine:"前期策划",storySynopsis:"前期策划",projectSynopsis:"前期策划",
+    chars:"人物开发",relations:"人物开发",coreCharacter:"人物开发",roleDesign:"人物开发",
     docIssue:"纪录片开发",docSubject:"纪录片开发",docInterview:"纪录片开发",docSources:"纪录片开发",docFactCheck:"纪录片开发",
-    world:"结构搭建",outline:"结构搭建",beats:"结构搭建",episodeSynopsis:"分集开发",episodeOutline:"分集开发",
-    docNarrative:"纪录片结构",docScenePlan:"纪录片结构",docNarration:"纪录片结构",docShooting:"拍摄执行",docEdit:"后期剪辑",
-    storyboard:"镜头创作",script:"正文写作",revlog:"正文写作",notes:"创作资料"
+    world:"结构搭建",outline:"结构搭建",beats:"结构搭建",episodeSynopsis:"分集开发",episodeOutline:"分集开发",episodePlan:"分集开发",
+    singleEpisode:"正文写作",plotThread:"分集开发",docNarrative:"纪录片结构",docScenePlan:"纪录片结构",docNarration:"纪录片结构",
+    docShooting:"拍摄执行",docShootPlan:"拍摄执行",docEdit:"后期剪辑",storyboard:"镜头创作",visualStyle:"镜头创作",
+    submissionSynopsis:"投稿交付",script:"正文写作",revlog:"正文写作",changeNote:"正文写作",notes:"创作资料"
   })[kind]||"创作材料"}
   function hintFor(kind){return ({
-    pitch:"题材、类型与核心冲突",oneLine:"30—100字，压缩主角、目标与核心阻碍",storySynopsis:"800—1500字，完整叙述故事起承转合",
+    pitch:"题材、类型与核心冲突",projectIdea:"核心创意、叙事方式与差异化表达",projectIntro:"项目定位、主题、主要人物与表达方向",
+    oneLine:"30—100字，压缩主角、目标与核心阻碍",storySynopsis:"800—1500字，完整叙述故事起承转合",
     projectSynopsis:"项目定位、主要人物与持续性冲突",chars:"人物欲望、阻碍与转变",relations:"人物关系、利益连接与变化节点",
+    coreCharacter:"人物身份、目标、阻碍与弧光",roleDesign:"角色功能、行为习惯与视觉识别",
     world:"时间、地点与故事规则",outline:"故事结构与关键节点",beats:"逐场梳理场景、人物与事件",
-    episodeSynopsis:"逐集梳理事件、转折与结尾状态",episodeOutline:"逐集拆解戏剧段落与钩子",
+    episodeSynopsis:"逐集梳理事件、转折与结尾状态",episodeOutline:"逐集拆解戏剧段落与钩子",episodePlan:"集数、每集任务与结尾悬念",
+    singleEpisode:"先选集数，再写本集完整剧本",plotThread:"伏笔、人物关联、埋设与回收位置",
     docIssue:"议题、现实背景与可核查问题",docSubject:"拍摄对象处境、行动与拍摄伦理",
     docInterview:"采访目标、主问题、追问与交叉核实",docSources:"资料来源、形成时间、可信度与版权",
     docFactCheck:"事实陈述、证据来源与核查结论",docNarrative:"真实事件、人物行动与信息揭示顺序",
     docScenePlan:"地点、行动、拍摄条件与许可",docNarration:"解说词与影像段落对应",docShooting:"拍摄对象、画面、声音与执行要点",
-    docEdit:"素材、段落结构、时间码与剪辑逻辑",storyboard:"镜号、时长、景别、运动、画面、光线与声音",
-    script:"按规范格式撰写剧本正文",revlog:"记录每次修改的意图与结果",notes:"采风、参考片与创作资料"
+    docShootPlan:"拍摄日程、人员、设备、许可与风险预案",docEdit:"素材、段落结构、时间码与剪辑逻辑",
+    storyboard:"镜号、时长、景别、运动、画面、光线与声音",visualStyle:"色彩、构图、材质、光线与镜头运动",
+    submissionSynopsis:"300—500字，符合夏衍杯投稿梗概要求",script:"按规范格式撰写剧本正文",
+    revlog:"记录每次改稿的意图与结果",changeNote:"本次修改范围、原因与遗留问题",notes:"采风、参考片与创作资料"
   })[kind]||"创作材料"}
   function plain(value){
     var out=[];
@@ -536,6 +544,18 @@ var KIND={
  docShooting:function(){return'<div class="gl2">拍摄脚本 · 现场执行记录</div>'+LS("docshot",1,"＋ 添加拍摄镜头","")},
  docEdit:function(){return'<div class="gl2">剪辑结构 · 从已拍摄素材组织叙事</div>'+LS("segment",1,"＋ 添加剪辑段落","")},
  storyboard:function(){return '<div class="shot-toolbar"><div><span class="gl2">分镜头脚本 · 镜头为最小执行单位</span><small>景别、角度、运动、光线与声音支持下拉建议，也可直接输入自定义内容</small></div><div class="shot-actions"><button class="btn" type="button" id="add-shot">＋ 添加镜头</button><button class="btn pri" type="button" id="export-shots">导出表格 CSV</button></div></div><datalist id="shot-size-options"><option value="大远景"><option value="远景"><option value="全景"><option value="中景"><option value="近景"><option value="特写"><option value="大特写"></datalist><datalist id="shot-angle-options"><option value="平视"><option value="俯拍"><option value="仰拍"><option value="过肩"><option value="主观视角"><option value="侧面"><option value="正面"></datalist><datalist id="shot-move-options"><option value="固定"><option value="推镜"><option value="拉镜"><option value="摇镜"><option value="横移"><option value="跟拍"><option value="升降"><option value="手持"><option value="轨道"><option value="航拍"></datalist><datalist id="shot-light-options"><option value="自然光"><option value="硬光"><option value="柔光"><option value="逆光"><option value="侧光"><option value="顶光"><option value="低照度"><option value="高反差"></datalist><datalist id="shot-sound-options"><option value="同期声"><option value="环境声"><option value="对白"><option value="旁白"><option value="音乐"><option value="静默"></datalist><div class="shot-scroll"><table class="shot-table"><thead><tr><th>镜号</th><th>时长（秒）</th><th>景别</th><th>角度</th><th>运动方式</th><th>画面内容 / 调度</th><th>光线 / 影调</th><th>声音设计</th><th>备注</th><th>操作</th></tr></thead><tbody id="shot-rows"></tbody></table></div>'},
+ projectIdea:function(){return'<div class="g2">'+F("核心创意","一句话说明项目最独特的切入角度")+F("题材与类型","")+F("叙事方式与视听风格","")+F("目标受众与项目定位","")+F("创新点与实现路径","w")+"</div>"},
+ projectIntro:function(){return'<div class="g2">'+F("项目定位","")+F("主题表达","")+F("主要人物 / 拍摄对象","")+F("故事或议题入口","")+F("创作方向与视听表达","w")+"</div>"},
+ coreCharacter:function(){return'<div class="g2">'+F("人物身份与现实处境","")+F("人物目标与核心欲望","")+F("主要阻碍与内在矛盾","")+F("关键行动与人物弧光","")+F("与其他人物的关系","w")+"</div>"},
+ roleDesign:function(){return'<div class="g2">'+F("角色定位与叙事功能","")+F("性格、欲望与行为习惯","")+F("人物关系及冲突","")+F("视觉轮廓、服装道具与动作特征","")+F("角色变化及关键表演节点","w")+"</div>"},
+ changeNote:function(){return'<div class="g2">'+F("版本 / 修改日期","")+F("本次修改目标","")+F("涉及材料与场次","")+F("主要修改内容","")+F("仍待解决的问题","w")+"</div>"},
+ episodePlan:function(){return'<div class="gl2">集数规划 · 每集明确独立任务和结尾钩子</div>'+LS("episode",1,"＋ 添加一集规划","")},
+ singleEpisode:function(){return'<div class="gl2">单集剧本 · 先确定集数，再进入本集写作</div>'+F("第几集","例如：第 01 集")+F("本集标题 / 核心任务","")+F("本集完整剧本 / 场次安排","w")},
+ plotThread:function(){return'<div class="gl2">跨集情节线索 · 记录埋设、推进与回收</div>'+LS("thread",1,"＋ 添加一条情节线索","")},
+ submissionSynopsis:function(){return'<div class="gl2">投稿梗概 · 300—500 字</div>'+E("用 300—500 字概括主人公、目标、主要冲突、关键转折与结局走向")+'<div class="meter" data-min="300" data-max="500"><b>0</b><span class="meter-limit"> / 300—500 字</span><div class="b"><span></span></div></div>'},
+ visualStyle:function(){return'<div class="g2">'+F("整体视觉方向与参考依据","")+F("色彩体系及情绪对应","")+F("造型、场景与材质规范","")+F("镜头、构图与运动原则","")+F("光线、特效与动画节奏","")+F("跨场景一致性检查","w")+"</div>"},
+ docShootPlan:function(){return'<div class="g2">'+F("拍摄周期与日程安排","")+F("拍摄地点及许可状态","")+F("拍摄对象与现场联系人","")+F("人员分工与设备需求","")+F("天气、交通、安全与隐私风险","w")+F("备选方案与现场应急预案","w")+"</div>"},
+,
  script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
  revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},
  notes:function(){return LS("note",2,"＋ 添加笔记","mas")}
