@@ -270,13 +270,33 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   }
   function project(p){return {id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at||p.updatedAt||Date.now()}}
   var kindMap={
-    "选题策划":"pitch","一句话故事":"synopsis","故事梗概":"synopsis","项目梗概":"synopsis",
-    "人物小传":"chars","全剧人物小传":"chars","世界观设定":"world","故事大纲":"outline",
-    "全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","修改记录":"revlog",
-    "创作阐述":"notes","资料与史料":"notes","备注资料":"notes"
+    "选题策划":"pitch","一句话故事":"oneLine","故事梗概":"storySynopsis","项目梗概":"projectSynopsis",
+    "人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","世界观设定":"world",
+    "故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script",
+    "修改记录":"revlog","创作阐述":"notes","备注资料":"notes","资料与史料":"docSources",
+    "核心议题":"docIssue","拍摄对象":"docSubject","采访提纲":"docInterview","事实核查记录":"docFactCheck",
+    "叙事大纲":"docNarrative","场景规划":"docScenePlan","解说词":"docNarration","拍摄脚本":"docShooting",
+    "剪辑结构":"docEdit","分集梗概":"episodeSynopsis","分集大纲":"episodeOutline","分镜头脚本":"storyboard"
   };
-  function groupFor(kind){return ({pitch:"前期策划",synopsis:"前期策划",chars:"前期策划",world:"结构搭建",outline:"结构搭建",beats:"结构搭建",script:"正文写作",revlog:"正文写作",notes:"正文写作"})[kind]||"创作材料"}
-  function hintFor(kind){return ({pitch:"题材、类型与核心冲突",synopsis:"用简洁文字讲清故事",chars:"人物欲望、阻碍与转变",world:"时间、地点与故事规则",outline:"故事结构与关键节点",beats:"逐场梳理场景、人物与事件",script:"按规范格式撰写剧本正文",revlog:"记录每次修改的意图与结果",notes:"采风、参考片与创作资料"})[kind]||"创作材料"}
+  function groupFor(kind){return ({
+    pitch:"前期策划",oneLine:"前期策划",storySynopsis:"前期策划",projectSynopsis:"前期策划",chars:"前期策划",relations:"前期策划",
+    docIssue:"纪录片开发",docSubject:"纪录片开发",docInterview:"纪录片开发",docSources:"纪录片开发",docFactCheck:"纪录片开发",
+    world:"结构搭建",outline:"结构搭建",beats:"结构搭建",episodeSynopsis:"分集开发",episodeOutline:"分集开发",
+    docNarrative:"纪录片结构",docScenePlan:"纪录片结构",docNarration:"纪录片结构",docShooting:"拍摄执行",docEdit:"后期剪辑",
+    storyboard:"镜头创作",script:"正文写作",revlog:"正文写作",notes:"创作资料"
+  })[kind]||"创作材料"}
+  function hintFor(kind){return ({
+    pitch:"题材、类型与核心冲突",oneLine:"30—100字，压缩主角、目标与核心阻碍",storySynopsis:"800—1500字，完整叙述故事起承转合",
+    projectSynopsis:"项目定位、主要人物与持续性冲突",chars:"人物欲望、阻碍与转变",relations:"人物关系、利益连接与变化节点",
+    world:"时间、地点与故事规则",outline:"故事结构与关键节点",beats:"逐场梳理场景、人物与事件",
+    episodeSynopsis:"逐集梳理事件、转折与结尾状态",episodeOutline:"逐集拆解戏剧段落与钩子",
+    docIssue:"议题、现实背景与可核查问题",docSubject:"拍摄对象处境、行动与拍摄伦理",
+    docInterview:"采访目标、主问题、追问与交叉核实",docSources:"资料来源、形成时间、可信度与版权",
+    docFactCheck:"事实陈述、证据来源与核查结论",docNarrative:"真实事件、人物行动与信息揭示顺序",
+    docScenePlan:"地点、行动、拍摄条件与许可",docNarration:"解说词与影像段落对应",docShooting:"拍摄对象、画面、声音与执行要点",
+    docEdit:"素材、段落结构、时间码与剪辑逻辑",storyboard:"镜号、时长、景别、运动、画面、光线与声音",
+    script:"按规范格式撰写剧本正文",revlog:"记录每次修改的意图与结果",notes:"采风、参考片与创作资料"
+  })[kind]||"创作材料"}
   function plain(value){
     var out=[];
     function walk(v){if(typeof v==="string"){if(v.trim())out.push(v.trim())}else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==="object")Object.keys(v).forEach(function(k){walk(v[k])})}
@@ -551,16 +571,58 @@ function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?
 function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-ph="'+ph+'"></div></div>'}
 function E(ph,c){return'<div contenteditable="true" class="'+(c||"")+'" data-ph="'+ph+'"></div>'}
 var X='<span class="mv2"><button data-up aria-label="上移" title="上移">↑</button><button data-dn aria-label="下移" title="下移">↓</button></span><button class="x" data-x aria-label="删除">×</button>';
-var TP={char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"}};
+var TP={
+ char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},
+ beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},
+ rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},
+ scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},
+ log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},
+ note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"},
+ relation:function(){return'<div class="it">'+X+F("人物 A","姓名")+F("人物 B","姓名")+F("关系性质","亲属 / 合作 / 对立 / 利益关系")+F("利益或情感连接","")+F("潜在冲突与权力差","")+F("关系变化节点","")+"</div>"},
+ episode:function(){return'<div class="it">'+X+F("第几集","例如：第 1 集")+F("本集核心事件","")+F("人物行动与关系变化","")+F("关键转折","")+F("结尾状态 / 钩子","")+"</div>"},
+ source:function(){return'<div class="it">'+X+F("资料名称","书籍 / 论文 / 档案 / 影像 / 新闻")+F("作者 / 发布机构","")+F("形成时间 / 发布日期","")+F("原始出处 / 链接 / 档案号","")+F("关键内容摘录与对应议题","")+F("可信度与交叉核验","")+F("版权 / 授权限制","")+"</div>"},
+ question:function(){return'<div class="it">'+X+F("采访对象 / 信息位置","")+F("核心问题","")+F("递进追问","")+F("待核实事实","")+F("交叉验证对象","")+"</div>"},
+ claim:function(){return'<div class="it">'+X+F("待核查陈述","")+F("对应场景 / 时间","")+F("支持证据及来源","")+F("反向证据 / 不同说法","")+F("核查结论与置信程度","")+F("待补证事项","")+"</div>"},
+ segment:function(){return'<div class="it">'+X+F("段落 / 时间码","")+F("核心素材及来源编号","")+F("叙事功能与信息增量","")+F("声音 / 转场设计","")+F("删减、补拍与待办","")+"</div>"},
+ docscene:function(){return'<div class="it">'+X+F("场景 / 地点","")+F("时间与拍摄对象","")+F("可观察行动及叙事功能","")+F("机位、景别与声音需求","")+F("许可、安全与隐私风险","")+"</div>"},
+ docshot:function(){return'<div class="it">'+X+F("镜号 / 场次","")+F("时长与景别","")+F("画面内容 / 人物调度","")+F("运动方式与机位","")+F("光线 / 影调","")+F("同期声 / 环境声 / 音乐","")+F("执行备注","")+"</div>"}
+};
 function LS(t,n,lb,ex){var h='<div class="wrap"><div class="lst '+(ex||"")+'">';for(var i=0;i<n;i++)h+=TP[t]();return h+'</div><button class="add" data-add="'+t+'">'+lb+"</button></div>"}
-var KIND={pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("一句话故事","谁想要什么，被什么阻止")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
-synopsis:function(){var h="";[["起","故事如何开始"],["承","矛盾如何展开"],["转","最大的转折"],["合","如何收束"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300 字<div class="b"><span></span></div></div>'},
-chars:function(){return LS("char",1,"＋ 添加人物","cg")},world:function(){return'<div class="g3"><div>'+F("时间","故事发生的年代与时长")+"</div><div>"+F("地点","主要空间与地理")+'</div><div><div class="gl2">规则</div>'+LS("rule",2,"＋ 添加规则")+"</div></div>"},
-outline:function(){var h='<div class="g3">';["第一幕 · 建置","第二幕 · 对抗","第三幕 · 解决"].forEach(function(a){h+='<div class="act"><h4>'+a+"</h4>"+LS("beat",2,"＋ 添加节点")+"</div>"});return h+"</div>"},
-beats:function(){return'<div class="syncbar"><button class="btn" data-sync>从剧本正文同步场次</button><span>按场景标题生成分场表，已有同名场景不会重复。</span></div><div class="rh"><span></span><span>场景</span><span>人物</span><span>事件</span></div>'+LS("scene",3,"＋ 添加一场","rows")},
-script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
-revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return LS("note",2,"＋ 添加笔记","mas")}};
-function meter(){if(ST.kind!="synopsis")return;var n=0;pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;m.style.setProperty("--w",Math.min(100,n/3)+"%")}}
+var KIND={
+ pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("一句话故事","谁想要什么，被什么阻止")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
+ oneLine:function(){return'<div class="gl2">一句话故事 · 30—100 字</div>'+E("用一句完整的话写清主人公、目标、核心阻碍与独特情境")+'<div class="meter" data-min="30" data-max="100"><b>0</b><span class="meter-limit"> / 30—100 字</span><div class="b"><span></span></div></div>'},
+ storySynopsis:function(){return'<div class="gl2">完整故事梗概 · 800—1500 字</div>'+E("以连贯叙事讲清故事开端、主要事件、关键转折、人物选择、高潮与结局")+'<div class="meter" data-min="800" data-max="1500"><b>0</b><span class="meter-limit"> / 800—1500 字</span><div class="b"><span></span></div></div>'},
+ projectSynopsis:function(){return'<div class="gl2">项目梗概 · 800—1500 字</div>'+E("说明项目定位、核心设定、主要人物、持续性冲突与全剧走向")+'<div class="meter" data-min="800" data-max="1500"><b>0</b><span class="meter-limit"> / 800—1500 字</span><div class="b"><span></span></div></div>'},
+ chars:function(){return LS("char",1,"＋ 添加人物","cg")},
+ relations:function(){return LS("relation",2,"＋ 添加一组人物关系","cg")},
+ world:function(){return'<div class="g3"><div>'+F("时间","故事发生的年代与时长")+"</div><div>"+F("地点","主要空间与地理")+'</div><div><div class="gl2">规则</div>'+LS("rule",2,"＋ 添加规则")+"</div></div>"},
+ outline:function(){var h='<div class="g3">';["第一幕 · 建置","第二幕 · 对抗","第三幕 · 解决"].forEach(function(a){h+='<div class="act"><h4>'+a+"</h4>"+LS("beat",2,"＋ 添加节点")+"</div>"});return h+"</div>"},
+ beats:function(){return'<div class="syncbar"><button class="btn" data-sync>从剧本正文同步场次</button><span>按场景标题生成分场表，已有同名场景不会重复。</span></div><div class="rh"><span></span><span>场景</span><span>人物</span><span>事件</span></div>'+LS("scene",3,"＋ 添加一场","rows")},
+ episodeSynopsis:function(){return'<div class="gl2">分集梗概 · 每条记录必须标明集数</div>'+LS("episode",1,"＋ 添加一集梗概","")+'<div class="meter" data-min="300" data-max="800"><b>0</b><span class="meter-limit"> / 每集建议 300—800 字</span><div class="b"><span></span></div></div>'},
+ episodeOutline:function(){return'<div class="gl2">分集大纲 · 按集拆解戏剧推进</div>'+LS("episode",1,"＋ 添加一集大纲","")+'<div class="mute" style="margin-top:12px">每集分别填写开场任务、主要行动、冲突升级、关键转折与结尾钩子。</div>'},
+ docIssue:function(){return'<div class="g2">'+F("核心议题与关键问题","影片究竟要追问什么？","w")+F("议题产生的现实背景","")+F("不同主体的立场与利益关系","")+F("可调查、可验证的事实问题","")+F("影片希望形成的观察与思考","w")+"</div>"},
+ docSubject:function(){return'<div class="g2">'+F("拍摄对象 / 基本身份","")+F("现实处境与关键经历","")+F("主要诉求、矛盾与关系网络","")+F("可持续观察的行动与变化","")+F("拍摄可及性、授权与伦理风险","w")+"</div>"},
+ docInterview:function(){return'<div class="gl2">采访提纲 · 问题必须服务于事实核实</div>'+F("采访目标与待核实问题","")+F("受访者背景及其信息位置","")+LS("question",2,"＋ 添加主问题与追问","")+'<div class="mute" style="margin-top:12px">避免诱导式提问；重要事实应记录交叉验证对象与证据来源。</div>'},
+ docSources:function(){return'<div class="gl2">资料与史料 · 每项材料都要保留可追溯来源</div>'+LS("source",1,"＋ 添加一项资料","")+'<div class="mute" style="margin-top:12px">建议区分一手档案、当事人材料、研究文献、媒体报道与影像资料。</div>'},
+ docFactCheck:function(){return'<div class="gl2">事实核查 · 记录证据而不是只记录结论</div>'+LS("claim",1,"＋ 添加一条待核查陈述","")},
+ docNarrative:function(){return'<div class="g2">'+F("叙事视角与核心问题","")+F("现实时间线与关键事件","")+F("人物行动线及关系变化","")+F("主要段落、转折与信息揭示","")+F("现场观察、采访与史料的组合方式","w")+F("结尾状态及开放性问题","w")+"</div>"},
+ docScenePlan:function(){return'<div class="gl2">场景规划 · 以可拍摄行动组织场景</div>'+LS("docscene",1,"＋ 添加拍摄场景","")},
+ docNarration:function(){return'<div class="gl2">解说词 · 标明对应影像段落与事实来源</div>'+F("对应段落 / 时间码","")+E("解说词正文")+F("必要背景与事实来源","")+F("观点表达与证据依据","")},
+ docShooting:function(){return'<div class="gl2">拍摄脚本 · 现场执行记录</div>'+LS("docshot",1,"＋ 添加拍摄镜头","")},
+ docEdit:function(){return'<div class="gl2">剪辑结构 · 从已拍摄素材组织叙事</div>'+LS("segment",1,"＋ 添加剪辑段落","")},
+ storyboard:function(){return'<div class="gl2">分镜头创作 · 镜头为最小执行单位</div>'+LS("docshot",1,"＋ 添加镜头","")},
+ script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
+ revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},
+ notes:function(){return LS("note",2,"＋ 添加笔记","mas")}
+};
+function meter(){
+ var m=pa.querySelector(".meter");if(!m)return;
+ var n=0;ced(pa).forEach(function(e){if(!e.closest(".it"))n+=rd(e).replace(/\s/g,"").length});
+ if(ST.kind==="episodeSynopsis"){n=0;pa.querySelectorAll(".it").forEach(function(it){var fields=ced(it);if(fields.length>1)n+=rd(fields[1]).replace(/\s/g,"").length})}
+ var min=Number(m.dataset.min||0),max=Number(m.dataset.max||100);
+ m.querySelector("b").textContent=n;
+ m.style.setProperty("--w",Math.min(100,max?100*n/max:0)+"%");
+}
 pa.addEventListener("click",function(e){
  var pbk=e.target.closest("p[data-t=pb]");if(pbk&&ST.kind=="script"){pbk.remove();afterInput(false);toast("已移除分页",{label:"撤销",fn:function(){hist(-1)}});return}
  var mvb=e.target.closest("[data-up],[data-dn]");if(mvb){var mit=mvb.closest(".it"),up=mvb.hasAttribute("data-up"),sib=mit&&(up?mit.previousElementSibling:mit.nextElementSibling);
