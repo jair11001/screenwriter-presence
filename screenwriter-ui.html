@@ -707,12 +707,10 @@ function refreshPane(){if(ST.pane=="scn")scenes();else if(ST.pane=="pgs")pagesPa
 function scenes(){if(ST.pane!="scn")return;var pb=$("pb");if(ST.kind!="script"){pb.innerHTML='<div class="mute">场景列表只在“剧本正文”中使用。这份材料按字段填写，内容自动保存。</div>';return}
  var L=sceneList(),g=GEO,n=ST.pages||1,cp=curP(),cs=cp;while(cs&&!cs.dataset.n)cs=cs.previousElementSibling;var cn=cs?cs.dataset.n:"",words=$("fw").textContent.replace(" 字","");
  var h='<div class="kpi"><div><b>'+L.length+'</b>场</div><div><b>'+n+'</b>页</div><div><b>'+words+'</b>字</div><div title="按行业惯例 1 页 ≈ 1 分钟估算"><b>'+n+'</b>分钟</div></div><div class="acts"><button class="btn" data-sa="end">＋ 在末尾新增一场</button></div>';
- L.forEach(function(s,i){var fr=Math.max(.1,s.h/g.cw);h+='<div class="scn'+(String(s.n)==cn?" cur":"")+'" data-n="'+s.n+'"><button class="li" data-k="'+i+'"><span class="sn">'+(s.n<10?"0":"")+s.n+'</span><span class="tt">'+esc(s.p.textContent.trim())+'</span><small>第 '+pageOf(s.p)+' 页 · 约 '+fr.toFixed(1)+' 页 · '+s.w+' 字</small></button><span class="mv"><button data-mv="-1" title="上移一场"'+(i?"":" disabled")+'>↑</button><button data-mv="1" title="下移一场"'+(i<L.length-1?"":" disabled")+'>↓</button><button data-sa="after" data-k="'+i+'" title="在其后新增一场">＋</button></span></div>'});
+ L.forEach(function(s,i){var fr=Math.max(.1,s.h/g.cw);h+='<div class="scn'+(String(s.n)==cn?" cur":"")+'" data-n="'+s.n+'"><button class="li" data-k="'+i+'"><span class="sn">'+(s.n<10?"0":"")+s.n+'</span><span class="tt">'+esc(s.p.textContent.trim())+'</span><small>第 '+pageOf(s.p)+' 页 · 约 '+fr.toFixed(1)+' 页 · '+s.w+' 字</small></button><button class="scene-add" data-sa="after" data-k="'+i+'" title="在其后新增一场">＋</button></div>'});
  if(!L.length)h+='<div class="mute" style="margin-top:14px">还没有场景。把一行设为“场景”（Tab 或 ⌘/Ctrl+2），或按 ⌘/Ctrl+Enter 新开一场，场次号会自动编排在这里。</div>';
  pb.innerHTML=h}
-$("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-material]");if(openMaterial&&openMaterial.dataset.openMaterial!==ST.cur){flush().then(function(){loadDoc(openMaterial.dataset.openMaterial)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")});return}var m=t.closest("[data-mv]");
- if(m){if(!m.disabled){var li=m.closest(".scn").querySelector(".li");moveScene(+li.dataset.k,+m.dataset.mv)}return}
- var sa=t.closest("[data-sa]");if(sa){newScene(sa.dataset.sa,sa.dataset.k);return}
+$("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-material]");if(openMaterial&&openMaterial.dataset.openMaterial!==ST.cur){flush().then(function(){loadDoc(openMaterial.dataset.openMaterial)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")});return} var sa=t.closest("[data-sa]");if(sa){newScene(sa.dataset.sa,sa.dataset.k);return}
  var l=t.closest(".li[data-k]");if(l){var s=sceneList()[+l.dataset.k];if(s)focusP(s.p);return}
  var pg=t.closest("[data-pg]");if(pg){goPage(+pg.dataset.pg);return}
  if(t.closest("#pgadd")){addPageEnd();return}
@@ -808,8 +806,8 @@ function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?
 function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-field data-ph="'+ph+'"></div></div>'}
 function E(ph,c){return'<div contenteditable="true" data-field class="'+(c||"")+'" data-ph="'+ph+'"></div>'}
 function I(l,ph,list,type){return'<div class="fd"><label>'+l+'</label><input class="in" data-field type="'+(type||"text")+'" list="'+list+'" placeholder="'+ph+'"></div>'}
-var X='<span class="mv2"><button data-up aria-label="上移" title="上移">↑</button><button data-dn aria-label="下移" title="下移">↓</button></span><button class="x" data-x aria-label="删除">×</button>';
-var TP={shot:function(){return'<div class="it shot-row"><span class="shot-order"><button data-up aria-label="上移镜头" title="上移镜头">↑</button><button data-dn aria-label="下移镜头" title="下移镜头">↓</button></span><button class="x" data-x aria-label="删除镜头">×</button>'+F("镜号","01-01")+I("时长","秒","shot-durations","number")+I("景别","选择或自填","shot-sizes")+I("运动方式","选择或自填","shot-moves")+F("画面内容","人物动作、构图与画面信息")+I("光线","选择或自填","shot-lights")+I("声音","选择或自填","shot-sounds")+F("备注","")+"</div>"},char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"}};
+var X='<button class="x" data-x aria-label="删除" title="删除">×</button>';
+var TP={shot:function(){return'<div class="it shot-row"><button class="shot-drag" type="button" aria-label="按住拖动调整镜头顺序" title="按住拖动调整顺序">☰</button><button class="x" data-x aria-label="删除镜头">×</button>'+F("镜号","01-01")+I("时长","秒","shot-durations","number")+I("景别","选择或自填","shot-sizes")+I("运动方式","选择或自填","shot-moves")+F("画面内容","人物动作、构图与画面信息")+I("光线","选择或自填","shot-lights")+I("声音","选择或自填","shot-sounds")+F("备注","")+"</div>"},char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"}};
 function LS(t,n,lb,ex){var h='<div class="wrap"><div class="lst '+(ex||"")+'">';for(var i=0;i<n;i++)h+=TP[t]();return h+'</div><button class="add" data-add="'+t+'">'+lb+"</button></div>"}
 var KIND={pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("核心议题","作品真正要讨论的问题")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
 synopsis:function(){var h="";[["起","人物与故事如何开始"],["承","主要矛盾如何持续发展"],["转","关键转折如何改变人物处境"],["合","结局与人物命运如何落定"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 800—1500 字<div class="b"><span></span></div></div>'},
@@ -830,14 +828,38 @@ function meter(){
 }
 pa.addEventListener("click",function(e){
  var pbk=e.target.closest("p[data-t=pb]");if(pbk&&ST.kind=="script"){pbk.remove();afterInput(false);toast("已移除分页",{label:"撤销",fn:function(){hist(-1)}});return}
- var mvb=e.target.closest("[data-up],[data-dn]");if(mvb){var mit=mvb.closest(".it"),up=mvb.hasAttribute("data-up"),sib=mit&&(up?mit.previousElementSibling:mit.nextElementSibling);
-  if(sib&&sib.classList.contains("it")&&!sib.hasAttribute("data-del")){mit.style.animation="none";sib.style.animation="none";if(up)mit.parentNode.insertBefore(mit,sib);else mit.parentNode.insertBefore(sib,mit);record(false);dirty()}return}
  var syb=e.target.closest("[data-sync]");if(syb){syncScenes(syb);return}
  var b=e.target.closest("[data-add]"),x=e.target.closest("[data-x]");
  if(b){var l=b.parentNode.querySelector(".lst");l.insertAdjacentHTML("beforeend",TP[b.dataset.add]());var n=l.lastElementChild;n.style.setProperty("--i",0);var f=n.querySelector("[contenteditable]");if(f)f.focus();record(false);dirty()}
  if(x){var it=x.closest(".it"),par=it.parentNode,nx=it.nextSibling,g=docGen;it.setAttribute("data-del","");it.style.opacity=0;it.style.transform="scale(.95)";record(false);dirty();
   setTimeout(function(){if(it.hasAttribute("data-del")&&it.parentNode)it.remove()},350);
   toast("已删除一项",{label:"撤销",fn:function(){if(g!==docGen)return;it.removeAttribute("data-del");it.style.opacity="";it.style.transform="";it.style.animation="none";if(!it.isConnected){if(nx&&nx.parentNode===par)par.insertBefore(it,nx);else par.appendChild(it)}record(false);dirty()}})}});
+/* 分镜头行排序：按住行首三道杠，鼠标或触屏上下拖动 */
+(function(){
+ var active=null,changed=false;
+ pa.addEventListener("pointerdown",function(e){
+  var handle=e.target.closest(".shot-drag");if(!handle||ST.kind!=="storyboard")return;
+  var row=handle.closest(".shot-row");if(!row)return;
+  active={row:row,id:e.pointerId};changed=false;row.classList.add("dragging");
+  try{handle.setPointerCapture(e.pointerId)}catch(_){}
+  e.preventDefault();
+ });
+ pa.addEventListener("pointermove",function(e){
+  if(!active||e.pointerId!==active.id)return;
+  var target=document.elementFromPoint(e.clientX,e.clientY),row=target&&target.closest(".shot-row");
+  if(!row||row===active.row||row.parentNode!==active.row.parentNode)return;
+  var r=row.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;
+  if(after){if(row.nextElementSibling!==active.row)row.after(active.row)}
+  else if(row!==active.row.nextElementSibling)row.before(active.row);
+  changed=true;
+ });
+ function finish(e){
+  if(!active||e.pointerId!==active.id)return;
+  active.row.classList.remove("dragging");active=null;
+  if(changed){record(false);dirty();toast("镜头顺序已调整并自动保存")}
+ }
+ pa.addEventListener("pointerup",finish);pa.addEventListener("pointercancel",finish);
+})();
 function parts(t){var o={0:0,1:0,2:0};t.split("·").map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){if(/^(内景|外景|内外景)$/.test(x))o[0]=x;else if(/^(日|夜|晨|黄昏|清晨|傍晚|凌晨)$/.test(x))o[2]=x;else o[1]=x});return o}
 function scn(p,i,v){var o=parts(p.textContent);o[i]=v;p.textContent=[o[0],o[1],o[2]].filter(Boolean).join(" · ")}
 function cen(p){var c=$("sc"),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();c.scrollBy({top:a.top-b.top-b.height/2+a.height/2,behavior:"smooth"})}
