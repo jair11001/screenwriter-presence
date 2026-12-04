@@ -59,6 +59,16 @@ assert.equal(importedScenes[0].heading,'内景 · 老矿区办公室 · 日','sc
 assert.ok(importedScenes[0].html.includes('data-screenplay="dialogue"'),'imported dialogue must become a native dialogue node')
 assert.ok(importedScenes[1].plainText.includes('风卷起路边的尘土'),'imported scene text must be preserved')
 
+const importedDocxScenes = screenplayImport.groupImportedParagraphs([
+  {type:'action',text:'项目封面标题'},
+  {type:'action',text:'内容梗概摘要'},
+  {type:'sceneHeading',text:'内景 · Word 导入场景 · 日'},
+  {type:'action',text:'门被推开。'},
+])
+assert.equal(importedDocxScenes.length,1,'Word cover and synopsis pages must not be imported as screenplay scenes')
+assert.equal(importedDocxScenes[0].heading,'内景 · Word 导入场景 · 日')
+
+
 const definitions = materials.materialTypeOptions
 assert.ok(definitions.length >= 25, 'the creative workspace must expose a broad set of writing templates')
 assert.deepEqual(materials.getDefaultMaterialTargets('一句话故事'),{min:30,max:100})
