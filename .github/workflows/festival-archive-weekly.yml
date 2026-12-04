@@ -59,6 +59,8 @@ jobs:
     steps:
       - name: Checkout updated archive snapshot
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
