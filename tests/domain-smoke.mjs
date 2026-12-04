@@ -33,40 +33,40 @@ assert.equal(isMaterialConflictError(new Error('版本冲突')), true, 'conflict
 assert.equal(isMaterialConflictError(new Error('HTTP 409')), true, 'HTTP 409 is recognized')
 assert.equal(isMaterialConflictError(new Error('网络连接失败')), false, 'network errors are not conflicts')
 
-const legacyApp = await readFile(new URL('../public/app.js', import.meta.url), 'utf8')
-const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
-const defaultTemplateBlock = workerSource.match(/const templates:Record<string,string\[\]> = \{([\s\S]*?)\n  \}/)
-assert.ok(defaultTemplateBlock, 'project creation defaults must be discoverable')
-const defaultMaterialTypes = [...defaultTemplateBlock[1].matchAll(/'[^']+':\[(.*?)\]/gs)]
-  .flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]))
-const materialMetaBlock = legacyApp.match(/var materialMeta=\{([\s\S]*?)\n\};/)
-assert.ok(materialMetaBlock, 'production material metadata map must exist')
-const materialMap = [...materialMetaBlock[1].matchAll(/"([^"]+)":\["([^"]+)"/g)]
-const mappedTypes = new Set(materialMap.map(match => match[1]))
-const missingMaterialTypes = [...new Set(defaultMaterialTypes)].filter(type => !mappedTypes.has(type))
-assert.deepEqual(missingMaterialTypes, [], 'every default material category must have its own label, group and guidance mapping')
-const baseKinds = legacyApp.match(/var KIND=\{([\s\S]*?)\nfunction meter/)
-assert.ok(baseKinds, 'production material template registry must exist')
-const availableKinds = new Set([
-  ...[...baseKinds[1].matchAll(/\b([A-Za-z]+):function/g)].map(match => match[1]),
-  ...[...legacyApp.matchAll(/KIND\.([A-Za-z]+)\s*=/g)].map(match => match[1]),
-])
-const formBlock = legacyApp.match(/var FORM_TEMPLATES=\{([\s\S]*?)\n\};/)
-assert.ok(formBlock, 'structured template definitions must exist')
-for (const match of formBlock[1].matchAll(/^([A-Za-z]+):\[/gm)) availableKinds.add(match[1])
-const missingTemplates = materialMap.map(match => ({type:match[1],kind:match[2]}))
-  .filter(item => !availableKinds.has(item.kind))
-assert.deepEqual(missingTemplates, [], 'every mapped material category must resolve to a concrete editor template')
-assert.equal(materialMap.find(match => match[1] === '人物关系表')?.[2], 'relations', 'relationship table must use its dedicated relationship template')
-assert.match(legacyApp, /KIND\.relations=function/, 'relationship template must be explicitly defined')
-const kindGroups = new Map()
-for (const match of materialMap) {
-  const types = kindGroups.get(match[2]) ?? []
-  types.push(match[1])
-  kindGroups.set(match[2], types)
+async function loadTypeScriptModule(path) {
+  const source = await readFile(new URL(path, import.meta.url), 'utf8')
+  const output = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  return import('data:text/javascript;base64,'+Buffer.from(output).toString('base64'))
 }
-const duplicatedKinds = [...kindGroups.entries()].filter(([kind, types]) =>
-  types.length > 1 && !(kind === 'script' && types.length === 2 && types.includes('文学剧本') && types.includes('单集剧本')))
-assert.deepEqual(duplicatedKinds, [], 'each material category must have a distinct template; only screenplay formats may share the screenplay editor')
 
-console.log('Material template checks passed: all project defaults map to dedicated editor templates, including the relationship table.')
+const materials = await loadTypeScriptModule('../src/domain/materials.ts')
+const workflows = await loadTypeScriptModule('../src/domain/workflows.ts')
+const definitions = materials.materialTypeOptions
+assert.ok(definitions.length >= 25, 'the creative workspace must expose a broad set of writing templates')
+assert.equal(new Set(definitions).size, definitions.length, 'material template types must be unique')
+for (const type of definitions) {
+  const definition = materials.getMaterialDefinition(type)
+  assert.equal(definition.title, type, 'every material type must resolve to its own named template')
+  assert.ok(definition.description.length > 30, type+' must explain its purpose')
+  assert.ok(definition.sections.length >= 3, type+' must provide a useful writing structure')
+}
+const logline = materials.getMaterialDefinition('一句话故事')
+const synopsis = materials.getMaterialDefinition('故事梗概')
+assert.notDeepEqual(logline.sections, synopsis.sections, 'logline and synopsis must have different writing structures')
+assert.notEqual(logline.writingMode, synopsis.writingMode, 'logline and synopsis must not share the same writing mode')
+assert.ok(logline.sections.some(x=>/主人公|一句话/.test(x)), 'logline should focus on protagonist and concise premise')
+assert.ok(synopsis.sections.some(x=>/高潮|结局|转折/.test(x)), 'synopsis should cover complete story development')
+const relation = materials.getMaterialDefinition('人物关系表')
+assert.ok(relation.sections.some(x=>/关系性质/.test(x)) && relation.sections.some(x=>/利益/.test(x)), 'relationship table must be about character relations')
+for (const type of ['核心议题','拍摄对象','采访提纲','资料与史料','事实核查记录','叙事大纲','场景规划','解说词','拍摄脚本','剪辑结构']) {
+  const definition=materials.getMaterialDefinition(type)
+  assert.equal(definition.title,type, type+' must not fall back to a generic note template')
+  assert.ok(!/参考片、采风、素材/.test(definition.description), type+' must not show unrelated fieldwork hints')
+}
+for (const type of ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画']) {
+  assert.ok(workflows.getWorkflowStages(type).length>=7, type+' must have a complete workflow')
+}
+assert.equal(workflows.getWorkflowView('拍摄脚本'),'episodes','documentary shooting script must open the scene-based workspace')
+console.log('Domain checks passed: every material has a dedicated writing template; logline, synopsis and documentary modules are distinct.')
