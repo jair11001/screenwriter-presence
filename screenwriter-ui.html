@@ -720,16 +720,36 @@ function openResources(){renderWorkspaceSections($("resource-content"),[
  {title:"备案与法规",items:[{title:"《电影剧本（梗概）备案、电影片管理规定》",url:"https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/P020220929667244193450.pdf"}]},
  {title:"创作资料工作表",items:["采风记录：时间、地点、对象、现场细节、录音/照片授权与待核实信息。","参考影片：片名、导演、年份、具体段落、视听方法与可借鉴之处，避免只记片名。","事实核查：事实陈述、来源链接、核实日期、可信等级与责任人。","版权记录：素材来源、权利人、许可范围、期限、署名方式与授权凭证。"]}
  ]);go("s-resources")}
-function openSubmissions(){renderWorkspaceSections($("submission-content"),[
+// 投稿征集维护规则：分类固定；每类只展示一条最新公告；仅收录可核验的官方公告链接；
+ // 不展示往届重复启事、过期旧项目堆叠、摘要/规则说明或空白占位文案。
+ // 新增同类公告时填写 publishedAt（YYYY-MM-DD），由 latestSubmissionOnly 自动保留日期最新的一条。
+function latestSubmissionOnly(sections){
+ return sections.map(function(section){
+  var items=(section.items||[]).filter(function(item){return item&&item.title&&item.url;}).slice()
+   .sort(function(a,b){return String(b.publishedAt||"").localeCompare(String(a.publishedAt||""))});
+  return {title:section.title,items:items.slice(0,1)};
+ });
+}
+function openSubmissions(){renderWorkspaceSections($("submission-content"),latestSubmissionOnly([
  {title:"电影",items:[
-  {title:"第二十一届夏衍杯优秀电影剧本征集活动（2026）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html",linkText:"国家电影局官方征集启事"}
+  {title:"第二十一届夏衍杯优秀电影剧本征集活动（2026）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html",linkText:"国家电影局官方征集启事",publishedAt:"2026-05-26"}
  ]},
- {title:"电视剧",items:[]},
- {title:"网络剧",items:[]},
- {title:"纪录片",items:[]},
- {title:"动画",items:[]},
- {title:"戏剧",items:[]}
- ]);go("s-submissions")}
+ {title:"电视剧",items:[
+  {title:"“剧美中国”优秀剧本征集推荐活动（2026）",url:"https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",linkText:"国家广播电视总局官方征集通知",publishedAt:"2026-04-09"}
+ ]},
+ {title:"网络剧",items:[
+  {title:"“剧美中国”优秀剧本征集推荐活动（2026）",url:"https://www.nrta.gov.cn/art/2026/4/9/art_113_73042.html",linkText:"国家广播电视总局官方征集通知",publishedAt:"2026-04-09"}
+ ]},
+ {title:"纪录片",items:[
+  {title:"2026年“网络视听节目精品创作传播工程”扶持项目申报",url:"https://www.nrta.gov.cn/art/2026/5/26/art_113_73368.html",linkText:"国家广播电视总局官方申报通知",publishedAt:"2026-05-26"}
+ ]},
+ {title:"动画",items:[
+  {title:"北京市促进动画产业高质量发展重点项目申报指南（2026年）",url:"https://www.beijing.gov.cn/zhengce/zhengcefagui/202609/t20260915_4865073.html",linkText:"北京市人民政府官方申报指南",publishedAt:"2026-09-15"}
+ ]},
+ {title:"戏剧",items:[
+  {title:"科学家精神宣传题材剧本作品征集公告",url:"https://mmcs.cast.org.cn/zxgg/art/2026/art_2d2f80617d0748b7a2cd7be148378d41.html",linkText:"中国科学家博物馆官方征集公告",publishedAt:"2026-11-26"}
+ ]}
+ ]));go("s-submissions")}
 function openFestivals(){renderWorkspaceSections($("festival-content"),[
  {title:"国际A类及重要综合电影节",items:["戛纳、柏林、威尼斯、圣塞巴斯蒂安、洛迦诺等","展示最新一届主竞赛及重要单元获奖结果，附官方获奖名单来源"]},
  {title:"北美重要电影节",items:["圣丹斯、多伦多、特柳赖德、纽约等","展示最新一届主要奖项、评审团奖与观众选择奖"]},
