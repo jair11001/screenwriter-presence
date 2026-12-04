@@ -10,5 +10,5 @@ export function materialTargetsChanged(
 
 export function isMaterialConflictError(error: unknown): boolean {
   const message = error instanceof Error ? error.message : String(error ?? '')
-  return message.includes('冲突') || /(?:^|\\D)409(?:\\D|$)/.test(message)
+  return message.includes('冲突') || /(?:^|\D)409(?:\D|$)/.test(message)
 }
