@@ -1,0 +1,70 @@
+name: Weekly submission discovery
+
+on:
+  schedule:
+    # 00:00 UTC = 08:00 China Standard Time, every Monday
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-submission-discovery
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch official submission notices
+        env:
+          SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 "$SUBMISSION_API" -o /tmp/submissions-source.json
+          node --input-type=module <<'NODE'
+          import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+          const source = JSON.parse(readFileSync('/tmp/submissions-source.json', 'utf8'));
+          const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+          const groups = (source.groups || []).map(group => {
+            const latest = new Map();
+            for (const item of group.items || []) {
+              if (!item?.title || !item?.url) continue;
+              const deadline = /^\\d{4}-\\d{2}-\\d{2}$/.test(item.deadline || '') ? item.deadline : '';
+              if (deadline && deadline < today) continue;
+              if (!deadline && item.statusLabel === '已截止') continue;
+              const key = item.seriesKey || item.title.replace(/20\\d{2}/g, '').replace(/第[一二三四五六七八九十百零〇\\d]+届/g, '').replace(/[\\s·：:，,。；;！!？?]/g, '');
+              const previous = latest.get(key);
+              if (!previous || String(item.publishedAt || '') > String(previous.publishedAt || '')) latest.set(key, item);
+            }
+            return { category: group.category, items: [...latest.values()].sort((a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || ''))).slice(0, 5) };
+          });
+          const output = {
+            checkedAt: source.checkedAt || new Date().toISOString(),
+            weekOf: today,
+            schedule: '每周一 08:00（Asia/Shanghai）',
+            sourcePolicy: source.sourcePolicy || '仅收录经核验的国家级、省级主管部门及省级官方机构来源',
+            groups
+          };
+          mkdirSync('public/data', { recursive: true });
+          writeFileSync('public/data/submissions-weekly.json', JSON.stringify(output, null, 2) + '\\n');
+          console.log('Weekly snapshot written for ' + today);
+          for (const group of groups) console.log(group.category + ': ' + group.items.length);
+          NODE
+
+      - name: Commit weekly snapshot
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/submissions-weekly.json
+          if git diff --cached --quiet; then
+            echo "No weekly submission changes."
+            exit 0
+          fi
+          git commit -m "Refresh weekly official submission notices"
+          git push
