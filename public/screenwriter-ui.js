@@ -506,7 +506,7 @@ $("ex").onclick=function(){
  var title=ST.proj.title;
  modal('<h3>夏衍杯投稿准备版 · Word</h3><p class="mute">平台排版预设：A4、宋体 12 磅、约 1.5 倍行距、场景标题 / 人物 / 对白分层排版、页码、剧名页与投稿梗概页。</p><div class="export-check"><b>剧本正文</b><span>'+count.toLocaleString("zh-CN")+' 字 · 要求范围 25,000—50,000 字</span><b>投稿梗概</b><span id="export-synopsis-status">正在检查 300—500 字梗概…</span><b>匿名要求</b><span>剧名页、扉页、尾页、页眉、页脚及正文不得出现可识别作者身份的信息。</span></div><label for="export-title">剧名</label><input class="in" id="export-title" maxlength="80" value="'+esc(title)+'"><label class="export-anon"><input type="checkbox" id="export-anon"> 我已检查并确认稿件不含作者身份信息</label><div class="err" id="xe"></div><div class="acts"><button class="btn" id="export-cancel">取消</button><button class="btn pri" id="xg">生成 DOCX</button></div>');
  $("export-cancel").onclick=closeM;
- var synopsisPromise=synopsisDoc?A().docs.get(ST.proj.id,synopsisDoc.id).then(function(result){return plain(result.content)}):Promise.resolve("");
+ var synopsisPromise=synopsisDoc?A().docs.get(ST.proj.id,synopsisDoc.id):Promise.resolve({content:{f:[]}});
  synopsisPromise.then(function(result){
   var content=result&&result.content||{},text=Array.isArray(content.f)?content.f.filter(Boolean).join("\n"):plain(content);
   var status=$("export-synopsis-status");if(!status)return;
