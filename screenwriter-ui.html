@@ -230,7 +230,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .mv2{position:absolute;right:30px;top:3px;display:flex;gap:2px;opacity:0;transition:.3s;z-index:2}.it:hover .mv2{opacity:1}.mv2 button{color:var(--mute);font-size:13px;padding:0 4px}.mv2 button:hover{color:var(--gold2)}
 .syncbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--mute)}.syncbar .btn{padding:6px 14px;font-size:12px}
 .scroll{min-height:0;overscroll-behavior:contain;touch-action:pan-y}.stage{min-height:0;overflow:hidden}.paper.board{min-height:calc(100% - 20px);outline:0;cursor:text}.paper.board [contenteditable]{user-select:text;-webkit-user-select:text;cursor:text}.project-card{position:relative;min-width:0}.project-card .pj{width:100%;min-height:154px}.project-delete{position:absolute;right:10px;top:10px;z-index:3;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;color:var(--mute);background:rgba(8,13,11,.8);opacity:0;transition:.2s}.project-card:hover .project-delete,.project-delete:focus-visible{opacity:1}.project-delete:hover{color:var(--bad);border-color:var(--bad)}.project-card .pj{border-top:2px solid var(--type,var(--gold));background:linear-gradient(145deg,color-mix(in srgb,var(--type,var(--gold)) 8%,var(--panel)),var(--panel) 60%)}.project-card[data-kind="电影"]{--type:#cfae72}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="分镜头创作"]{--type:#86aaa8}@media print{
- @page{size:A4;margin:25mm 25mm 22mm}
+ @page{size:A4;margin:25mm 25mm 22mm;@bottom-center{content:counter(page);font-family:"宋体",serif;font-size:10pt}}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#000!important}
  body>*:not(#s-edit){display:none!important}
  #s-edit{display:block!important;position:static!important;inset:auto!important;background:#fff!important}
@@ -259,7 +259,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
   <div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
   <form id="af" novalidate>
    <label for="em">邮箱地址</label><input class="in" id="em" type="email" autocomplete="email" required>
-   <label for="pw">密码</label><a class="lk" id="fg" href="#" role="button">忘记密码？</a>
+   <label for="pw">密码</label><a class="lk" id="fg" href="#" role="button">忘记密码？</a><div class="mute" id="phint" style="font-size:11px">登录请输入注册时的密码。</div>
    <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
    <div class="err" id="ae" role="alert"></div>
    <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
@@ -405,7 +405,7 @@ function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function close
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
 /* ---------- 登录 ---------- */
 var mode="login",tabs=$("tabs"),ink=tabs.querySelector("i");
-function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("ae").textContent=""}
+function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("phint").textContent=mode=="login"?"登录请输入注册时的密码。":"注册密码至少 10 位，请妥善保管。";$("ae").textContent=""}
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
@@ -618,9 +618,9 @@ $("pb").onclick=function(e){var t=e.target,m=t.closest("[data-mv]");
  if(t.closest("#pgadd")){addPageEnd();return}
  if(t.closest("#pgbrk")){insertBreak();return}
  var a=t.closest("[data-a]");if(a){A().assist.decide(a.dataset.id,a.dataset.a);a.closest(".sg").remove();toast(a.dataset.a=="accept"?"已采纳（请在此处接入插入逻辑）":"已忽略")}
- var r=t.closest("[data-r]");if(r)A().versions.restore(ST.proj.id,r.dataset.r).then(function(){toast("已请求恢复（请在此处重新加载文档）")});
+ var r=t.closest("[data-r]");if(r)A().versions.restore(ST.proj.id,r.dataset.r).then(function(){toast("历史版本已恢复");loadDoc(ST.cur,true)}).catch(function(x){toast("恢复失败："+x.message)});
  if(t.id=="ga"){t.disabled=true;t.textContent="分析中…";A().assist.suggest(ST.proj.id,ST.cur,{text:pa.innerText}).then(function(ss){var h="";ss.forEach(function(s){h+='<div class="sg">'+esc(s.text)+'<div><button class="btn" data-a="accept" data-id="'+esc(s.id)+'">采纳</button><button class="btn" data-a="ignore" data-id="'+esc(s.id)+'">忽略</button></div></div>'});if($("sl"))$("sl").innerHTML=h;t.disabled=false;t.textContent="重新获取建议"})}}
-function assist(){$("pb").innerHTML='<div class="mute" style="margin-bottom:12px">建议需你逐条确认，不会擅自改写正文。</div><button class="btn pri" id="ga" style="width:100%">针对当前材料获取建议</button><div id="sl" style="margin-top:14px"></div>'}
+function assist(){$("pb").innerHTML='<div class="mute" style="margin-bottom:12px">采风记录、参考影片、史料来源与创作资料请在左侧对应材料中归档。当前不展示未接入的自动生成按钮。</div>'}
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'})}
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.toggle("panel-open");else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)})};
