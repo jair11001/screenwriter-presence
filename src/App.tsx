@@ -259,18 +259,21 @@ export default function App() {
   useEffect(()=>{
     if(activeMaterial?.material_type!=='分镜头脚本'){setStoryboardShots([]);storyboardDirtyRef.current=false;return}
     let live=true
-    const stored=activeMaterial.content_json?.shots
-    const cloudRows=Array.isArray(stored)?(stored as Array<Record<string,unknown>>).map((row,index)=>({
-      id:typeof row.id==='string'?row.id:crypto.randomUUID(),
-      shotNumber:String(row.shotNumber??String(index+1).padStart(3,'0')),
-      duration:String(row.duration??''),shotSize:String(row.shotSize??''),angle:String(row.angle??''),
-      movement:String(row.movement??''),content:String(row.content??''),lighting:String(row.lighting??''),
-      sound:String(row.sound??''),lens:String(row.lens??''),notes:String(row.notes??'')
-    })):[emptyShot(1)]
-    readDraftRecord<{shots:StoryboardShot[]}>(activeMaterial.id).then(record=>{
+    api.material(activeMaterial.id).then(async({material})=>{
+      if(!live)return
+      setMaterials(items=>items.map(item=>item.id===material.id?material:item))
+      const stored=material.content_json?.shots
+      const cloudRows=Array.isArray(stored)?(stored as Array<Record<string,unknown>>).map((row,index)=>({
+        id:typeof row.id==='string'?row.id:crypto.randomUUID(),
+        shotNumber:String(row.shotNumber??String(index+1).padStart(3,'0')),
+        duration:String(row.duration??''),shotSize:String(row.shotSize??''),angle:String(row.angle??''),
+        movement:String(row.movement??''),content:String(row.content??''),lighting:String(row.lighting??''),
+        sound:String(row.sound??''),lens:String(row.lens??''),notes:String(row.notes??'')
+      })):[emptyShot(1)]
+      const record=await readDraftRecord<{shots:StoryboardShot[]}>(material.id)
       if(!live)return
       const localTime=record?new Date(record.savedAt).getTime():0
-      const cloudTime=new Date(activeMaterial.updated_at).getTime()
+      const cloudTime=new Date(material.updated_at).getTime()
       if(record&&Array.isArray(record.value?.shots)&&localTime>cloudTime){
         setStoryboardShots(record.value.shots)
         storyboardDirtyRef.current=true
@@ -280,7 +283,7 @@ export default function App() {
         setStoryboardShots(cloudRows)
         storyboardDirtyRef.current=false
       }
-    }).catch(()=>{if(live)setStoryboardShots(cloudRows)})
+    }).catch(error=>{if(live){setSaved('error');setNotice(error instanceof Error?error.message:'分镜头材料读取失败')}})
     return()=>{live=false}
   },[activeMaterial?.id])
 
@@ -291,27 +294,34 @@ export default function App() {
     setSaved(materialConflictIdsRef.current.has(materialId)?'conflict':'saved');setMaterialConflictMessage('')
     materialSuppressRef.current=true
     setSuppressSave(true)
-    const html=initialMaterialContent(activeMaterial)
-    readDraftRecord<{html:string}>(materialId).then(record=>{
+    api.material(materialId).then(async({material})=>{
       if(!live)return
-      const cloudTime=new Date(activeMaterial.updated_at).getTime()
+      setMaterials(items=>items.map(item=>item.id===materialId?material:item))
+      const html=initialMaterialContent(material)
+      const record=await readDraftRecord<{html:string}>(materialId)
+      if(!live)return
+      const cloudTime=new Date(material.updated_at).getTime()
       const localTime=record ? new Date(record.savedAt).getTime() : 0
       const localIsNewer=!!record && localTime>cloudTime
       editor.commands.setContent(localIsNewer ? normalizeMaterialHtml(record.value.html) : html)
-      materialUpdatedAtByIdRef.current.set(materialId,activeMaterial.updated_at)
+      materialUpdatedAtByIdRef.current.set(materialId,material.updated_at)
       if(localIsNewer){
         const revision=++materialRevisionCounterRef.current
         materialRevisionsRef.current.set(materialId,revision)
       }
-      setMaterialUpdatedAt(activeMaterial.updated_at)
-      const defaults=getDefaultMaterialTargets(activeMaterial.material_type)
-      const minTarget=activeMaterial.target_min_words??defaults.min
-      const maxTarget=activeMaterial.target_max_words??defaults.max
+      setMaterialUpdatedAt(material.updated_at)
+      const defaults=getDefaultMaterialTargets(material.material_type)
+      const minTarget=material.target_min_words??defaults.min
+      const maxTarget=material.target_max_words??defaults.max
       setTargetMinWords(minTarget)
       setWordTarget(maxTarget)
-      materialTargetsRef.current.set(materialId,{min:activeMaterial.target_min_words??0,max:activeMaterial.target_max_words??0})
+      materialTargetsRef.current.set(materialId,{min:material.target_min_words??0,max:material.target_max_words??0})
       setEditorRevision(n=>n+1)
       window.setTimeout(()=>{if(live){materialSuppressRef.current=false;setSuppressSave(false)}},0)
+    }).catch(error=>{
+      if(!live)return
+      setSaved('error')
+      setNotice(error instanceof Error?error.message:'材料正文读取失败；本地草稿仍保留')
     })
     return()=>{live=false}
   },[editor,materialId,activeMaterial?.id])
