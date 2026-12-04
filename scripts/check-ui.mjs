@@ -5,7 +5,8 @@ import vm from 'node:vm'
 const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
-const pagesConfig = await readFile(new URL('../wrangler.pages.toml', import.meta.url), 'utf8')
+const pagesConfig = await readFile(new URL('../wrangler.toml', import.meta.url), 'utf8')
+const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.meta.url), 'utf8')
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
@@ -72,7 +73,10 @@ for (const path of ['/data/film-festivals.json','/data/screenwriting-library.jso
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
 }
 assert.ok(headers.includes('s-maxage=60, must-revalidate') && !headers.includes('stale-while-revalidate'), 'archive data must not remain stale for days after a production deployment');
-assert.ok(pagesConfig.includes('name = "screenwriter-presence"') && pagesConfig.includes('pages_build_output_dir = "dist"'), 'Cloudflare Pages must use a dedicated config that identifies the production output directory');
+assert.ok(pagesConfig.includes('name = "screenwriter-presence"') && pagesConfig.includes('pages_build_output_dir = "dist"'), 'default Wrangler config must identify the Cloudflare Pages production output directory');
+assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerConfig.includes('main = "worker/index.ts"'), 'Worker must use a separate Wrangler config and entry point');
+assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
+assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config');
 for (const workflow of workflowFiles) {
   assert.ok(workflow.includes('actions/checkout@v5') && workflow.includes('actions/setup-node@v5'), 'GitHub workflows must use the supported Node 24 action versions');
   assert.ok(!workflow.includes('actions/checkout@v4') && !workflow.includes('actions/setup-node@v4'), 'legacy Node 20 action versions must not be reintroduced');
