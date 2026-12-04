@@ -604,13 +604,8 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   const q=encodeURIComponent('('+category.query+')')
   const headers={'Accept':'application/rss+xml, application/xml, text/xml','User-Agent':'Mozilla/5.0 (compatible; ScreenwriterPresenceBot/1.0; +https://screenwriter-presence.pages.dev)'}
   const discover=async(url:string,engine:string)=>{
-    let response:Response|undefined
-    for(let attempt=0;attempt<2;attempt++){
-      response=await fetch(url,{headers,signal:AbortSignal.timeout(9000)})
-      if(response.ok)break
-      if(attempt===0)await new Promise(resolve=>setTimeout(resolve,600))
-    }
-    if(!response||!response.ok)throw new Error('RSS search unavailable: HTTP '+(response?.status||0))
+    const response=await fetch(url,{headers,signal:AbortSignal.timeout(7000)})
+    if(!response.ok)throw new Error('RSS search unavailable: HTTP '+response.status)
     const body=await response.text()
     const parsed=parseRss(body).filter(x=>{const date=new Date(x.publishedAt);return !Number.isNaN(date.getTime())&&date.getTime()>=since})
     const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
@@ -673,10 +668,14 @@ app.get('/api/submissions/latest', async c => {
   const cacheKey=new Request(new URL(c.req.url).toString(),{method:'GET'})
   if(cache){const hit=await cache.match(cacheKey);if(hit)return hit}
   const diagnostics:Record<string,any>={}
-  const groups=await Promise.all(SUBMISSION_CATEGORIES.map(async category=>{
-    try{return {category:category.key,items:await searchSubmissionCategory(category,diagnostics),searchStatus:'ok'}}
-    catch(error){console.error('Submission search failed: '+category.key,error);return {category:category.key,items:[],searchStatus:'unavailable'}}
-  }))
+  const groups:any[]=[]
+  for(let i=0;i<SUBMISSION_CATEGORIES.length;i+=3){
+    const batch=await Promise.all(SUBMISSION_CATEGORIES.slice(i,i+3).map(async category=>{
+      try{return {category:category.key,items:await searchSubmissionCategory(category,diagnostics),searchStatus:'ok'}}
+      catch(error){console.error('Submission search failed: '+category.key,error);return {category:category.key,items:[],searchStatus:'unavailable'}}
+    }))
+    groups.push(...batch)
+  }
   const payload:any={groups,checkedAt:new Date().toISOString(),
     sourcePolicy:'仅收录中央主管部门及已核验省级主管部门、文联/文艺家协会官网；不收录商业赛事和个人公众号。',
     cacheTtlSeconds:900}
