@@ -29,7 +29,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
 body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:200;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .9s steps(6) infinite}
 @keyframes gr{20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
-section{position:absolute;inset:0;padding-top:env(safe-area-inset-top,0px)}
+body>section{position:absolute;inset:0;min-width:0;min-height:0;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
 .btn{padding:8px 16px;border:1px solid var(--line);border-radius:4px;font-size:13px;transition:.3s var(--ease);white-space:nowrap}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn:disabled{opacity:.5;pointer-events:none}
 .btn.pri{background:linear-gradient(var(--gold2),var(--gold));color:#18130a;border-color:transparent;font-weight:500}.btn.pri:hover{color:#18130a;filter:brightness(1.08);transform:translateY(-1px)}
 .mute{color:var(--mute)}.serif{font-family:var(--serif)}
@@ -71,13 +71,13 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .rail .rail-brand{display:block;width:100%;padding:11px 12px;margin:0 0 2px;text-align:left;color:var(--mute);font:300 11px var(--serif);letter-spacing:.12em;text-decoration:none;white-space:nowrap;border-top:1px solid var(--line2);transition:.25s}
 .rail .rail-brand:hover{color:var(--gold2)}
 body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-open #s-resources,body.workspace-open #s-submissions,body.workspace-open #s-festivals,body.workspace-open #s-achievements,body.workspace-open #s-admin{margin-left:142px}
-.workspace-page{display:block;min-height:100%;overflow:auto;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
+.workspace-page{position:absolute;inset:0;display:block;width:auto;height:100%;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
 .workspace-page .resources-shell{width:min(1180px,100%);margin:0 auto;padding:36px clamp(18px,4vw,54px) 64px}
 .workspace-page .resources-top{grid-template-columns:minmax(0,1fr);gap:6px}
 .workspace-page .resources-top>div>span{font:400 10px var(--sans);letter-spacing:.2em;color:var(--gold)}
 .workspace-page .resources-top h1{margin:6px 0;font:500 30px var(--serif);letter-spacing:.12em}
 .workspace-page .resources-top p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
-.workspace-page .resource-content{padding-top:24px}
+.workspace-page .resource-content{display:block;width:100%;min-width:0;padding-top:24px}
 .workspace-page .resource-content article{min-height:0;padding:22px 24px;margin:0 0 14px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}.workspace-page .resource-content article h2{margin:0 0 14px;font:500 18px var(--serif);letter-spacing:.08em;color:var(--gold2)}.workspace-page .resource-content article p{margin:8px 0;color:var(--tx);font-size:13px;line-height:1.9;overflow-wrap:anywhere}.workspace-page .resource-content article a{display:inline-block;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(207,174,114,.35);padding-bottom:2px}.workspace-page .resource-content article a:hover{color:var(--gold);border-color:var(--gold)}.workspace-page .resource-content article .resource-note{color:var(--mute)}
 .achievement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;padding-top:24px}
 .achievement-slot{min-height:176px;padding:22px 18px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -305,7 +305,7 @@ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-ope
 .resources-top h1{margin:6px 0;font:500 28px var(--serif);letter-spacing:.12em}
 .resources-top p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}
 .resource-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:20px}
-.resource-content section{min-width:0;padding:20px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
+.resource-content>section{min-width:0;padding:20px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(255,255,255,.008))}
 .resource-content h2{display:flex;align-items:center;gap:9px;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid var(--line2);color:var(--gold2);font:500 15px var(--serif);letter-spacing:.1em}
 .resource-content a,.resource-content p{display:block;margin:0;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.045);color:var(--tx);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 .resource-content a{color:#d7c49f;text-decoration:none;transition:color .2s,padding-left .2s}
@@ -896,7 +896,11 @@ var SW_STORAGE=(function(){
   opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");if(token)headers.set("Authorization","Bearer "+token);
   var response,controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},25000);
   try{response=await fetch(BASE+path,{...opts,headers:headers,credentials:"omit",signal:controller.signal})}
-  catch(e){error(e&&e.name==="AbortError"?"连接超时，请检查网络后重试":"无法连接创作服务，请检查网络后重试")}
+  catch(e){
+   if(e&&e.name==="AbortError")error("账户服务连接超时（25秒）。请切换网络后重试。");
+   if(typeof navigator!=="undefined"&&navigator.onLine===false)error("设备当前处于离线状态，请恢复网络后重试。");
+   error("无法连接创作服务。请检查当前网络，以及是否通过平台正式 HTTPS 地址访问。");
+  }
   finally{clearTimeout(timeout)}
   var data={};try{data=await response.json()}catch(e){}
   if(response.status===401){token="";SW_STORAGE.removeItem(KEY)}
@@ -1188,12 +1192,22 @@ function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
-$("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae"),label=mode==="login"?"登录并进入创作空间":"创建账号并进入";er.textContent="";b.disabled=true;b.textContent="请稍候…";
- A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(async function(u){
-  ST.user=u;startPresenceHeartbeat();updateAdminEntry();showAuthenticatedWorkspace();
+$("af").addEventListener("submit",async function(e){
+ e.preventDefault();var b=$("ab"),er=$("ae"),form=$("af"),label=mode==="login"?"登录并进入创作空间":"创建账号并进入";
+ if(b.disabled)return;
+ var email=$("em").value.trim(),password=$("pw").value;
+ if(!email||!password){er.textContent="请填写邮箱和密码。";return}
+ er.textContent="正在连接账户服务…";b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="正在验证…";form.setAttribute("aria-busy","true");
+ try{
+  var u=await A().auth[mode]({email:email,password:password});
+  if(!u||!u.id)throw new Error("服务端未返回有效账户信息，请重试。");
+  ST.user=u;showAuthenticatedWorkspace();updateAdminEntry();startPresenceHeartbeat();
   try{await restoreWorkspaceRoute()}catch(x){console.error("Workspace route restore failed after authentication",x);toHome();toast("登录成功，已打开项目档案；上次页面恢复失败。")}
- }).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake")})
- .finally(function(){b.disabled=false;b.textContent=label})};
+ }catch(x){
+  if(ST.user&&ST.user.id){console.error("Authenticated session UI recovery",x);showAuthenticatedWorkspace();toHome();toast("账户已验证，页面恢复异常，已返回项目档案。")}
+  else{er.textContent=x&&x.message?x.message:"登录失败，请检查网络后重试。";form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}
+ }finally{b.disabled=false;b.removeAttribute("aria-busy");b.textContent=label;form.removeAttribute("aria-busy")}
+});
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
