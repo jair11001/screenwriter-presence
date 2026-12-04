@@ -158,7 +158,7 @@ try{
  await page.locator('.mt[data-id="'+scriptId+'"]').click()
  await page.waitForFunction(()=>typeof window.ScreenwriterDocxExport==='function')
  await page.locator('#ex').click()
- await page.locator('#export-synopsis-status').waitFor()
+ await page.waitForFunction(()=>document.querySelector('#export-synopsis-status')?.textContent.includes('350'))
  if(!(await page.locator('#export-synopsis-status').innerText()).includes('350'))throw new Error('DOCX export did not load the submission synopsis')
  await page.locator('#export-anon').check()
  const docxDownload=page.waitForEvent('download')
