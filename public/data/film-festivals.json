@@ -222,6 +222,18 @@
     {
       "title": "Clermont-Ferrand第48届官方获奖名单",
       "url": "https://www.lecourt-clermont.org/en/winners/"
+    },
+    {
+      "title": "HKIFF50官方火鸟奖获奖视频",
+      "url": "https://www.youtube.com/watch?v=g-K1xTWoilw"
+    },
+    {
+      "title": "HKIFF50官方节目册与评审团",
+      "url": "https://usercontent.hkiff.org.hk/Press/HKIFF_50/20260309_Press%20Conference/hk23RjdiTsN-HKIFF50-BF%20%281%29.pdf"
+    },
+    {
+      "title": "HKIFF50完整获奖名单报道",
+      "url": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
     }
   ],
   "festivals": [
@@ -4119,7 +4131,157 @@
       "intro": "亚洲历史悠久的重要电影节展，关注华语电影、亚洲新作与世界电影经典。",
       "officialUrl": "https://www.hkiff.org.hk/",
       "archiveUrl": "https://www.hkiff.org.hk/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第50届（2026）",
+          "jury": "华语新秀单元评审包括Philip Yung、梁鸣、林奕华；世界新秀单元由Ildikó Enyedi、Edwin、Wim De Witte评审；纪录片与短片单元另设评审团。",
+          "theme": "收录华语新秀、世界新秀、纪录片、短片及FIPRESCI主要奖项；获奖结果以HKIFFS官方获奖视频与行业完整名单交叉核验。",
+          "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article",
+          "officialSourceUrl": "https://www.youtube.com/watch?v=g-K1xTWoilw",
+          "officialArchiveUrl": "https://usercontent.hkiff.org.hk/Press/HKIFF_50/20260309_Press%20Conference/hk23RjdiTsN-HKIFF50-BF%20%281%29.pdf",
+          "films": [
+            {
+              "title": "一個夜晚與三個夏天 Linka Linka",
+              "awards": [
+                "新秀电影竞赛（华语）·火鸟大奖最佳影片；FIPRESCI国际影评人奖"
+              ],
+              "country": "中国（西藏）",
+              "director": "崗珍 Kangdrun",
+              "writer": "崗珍 Kangdrun",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "核 Amoeba",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳导演（陈思攸 Tan Si You）"
+              ],
+              "country": "新加坡",
+              "director": "陈思攸 Tan Si You",
+              "writer": "陈思攸 Tan Si You",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "恨女的逆袭 A Dance With Rainbows",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳男演员（游安顺）"
+              ],
+              "country": "中国台湾",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "泡泡糖女孩 Ah Girl",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳女演员（王宣静 Ong Xuan Jing）"
+              ],
+              "country": "新加坡",
+              "director": "洪玉桔 Ang Geck Geck",
+              "writer": "洪玉桔 Ang Geck Geck",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "Rose",
+              "awards": [
+                "新秀电影竞赛（世界）·火鸟大奖最佳影片"
+              ],
+              "country": "奥地利、德国",
+              "director": "Markus Schleinzer",
+              "writer": "Markus Schleinzer",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "How To Divorce During The War",
+              "awards": [
+                "新秀电影竞赛（世界）·最佳导演（Andrius Blaževičius）"
+              ],
+              "country": "立陶宛",
+              "director": "Andrius Blaževičius",
+              "writer": "Andrius Blaževičius",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "Blue Heron",
+              "awards": [
+                "新秀电影竞赛（世界）·最佳男演员（Edik Beddoes）"
+              ],
+              "country": "加拿大",
+              "director": "Sophy Romvari",
+              "writer": "Sophy Romvari",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "I Understand Your Displeasure",
+              "awards": [
+                "新秀电影竞赛（世界）·最佳女演员（Sabine Thalau）"
+              ],
+              "country": "德国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "Past Future Continuous",
+              "awards": [
+                "纪录片竞赛·火鸟大奖"
+              ],
+              "country": "伊朗",
+              "director": "Morteza Ahmadvand、Firouzeh Khosrovani",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "The Ground Beneath Our Feet",
+              "awards": [
+                "纪录片竞赛·评审团奖"
+              ],
+              "country": "冰岛",
+              "director": "Yrsa Roca Fannberg",
+              "writer": "Yrsa Roca Fannberg",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "God Is Shy",
+              "awards": [
+                "短片竞赛·火鸟大奖"
+              ],
+              "country": "法国",
+              "director": "Jocelyn Charles",
+              "writer": "Jocelyn Charles",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            },
+            {
+              "title": "Robert and June (And All the Time in the World)",
+              "awards": [
+                "短片竞赛·评审团奖"
+              ],
+              "country": "美国",
+              "director": "Jem Cohen",
+              "writer": "Jem Cohen",
+              "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.screendaily.com/news/linka-linka-rose-win-top-firebird-awards-at-50th-hong-kong-film-festival/5215598.article"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第50届（2026）",
+        "note": "已录入四个火鸟奖竞赛类别与FIPRESCI主要获奖结果；评审团和届次资料另以官方节目册核验。",
+        "sourceUrl": "https://www.youtube.com/watch?v=g-K1xTWoilw"
+      }
     },
     {
       "id": "golden-horse",
