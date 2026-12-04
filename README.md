@@ -100,8 +100,8 @@ GitHub Actions 需要配置以下 Secrets：
 
 ### Cloudflare 资源边界
 
-- Pages 仅托管由 `screenwriter-ui.html` 与 `public/**` 构建的静态站点；唯一生产发布入口为 `.github/workflows/deploy-screenwriter-ui.yml`。发布后会读取线上 HTML、节展 JSON 与资料库 JSON 做生产冒烟验证，保留部署历史和预览版本。
-- Worker 由 `wrangler.toml` 指向 `worker/index.ts`，独立通过 `.github/workflows/deploy-worker.yml` 发布；当前配置没有声明 Cloudflare D1、KV 或 R2 绑定。
+- Pages 仅托管由 `screenwriter-ui.html` 与 `public/**` 构建的静态站点；使用独立的 `wrangler.pages.toml` 指定 `dist`，避免与 Worker 的 `wrangler.toml` 混用；唯一生产发布入口为 `.github/workflows/deploy-screenwriter-ui.yml`。发布后会读取线上 HTML、节展 JSON 与资料库 JSON 做生产冒烟验证，保留部署历史和预览版本。
+- Worker 由 `wrangler.toml` 指向 `worker/index.ts`，独立通过 `.github/workflows/deploy-worker.yml` 发布；CI 与部署工作流使用 Node 24 兼容的 Actions，并通过 `npm ci` 锁定依赖安装；当前配置没有声明 Cloudflare D1、KV 或 R2 绑定。
 - 业务数据库使用 Neon Postgres（`@neondatabase/serverless`），不是 Cloudflare D1。数据库连接串、JWT 密钥和管理员邮箱名单通过部署密钥注入，不在仓库保存明文。
 - 仓库配置与 GitHub Actions 可验证部署流程，但 Cloudflare 控制台中的 DNS、账户资源清单、实际密钥值与访问策略仍需在已授权的 Cloudflare 账户连接中核对；本仓库变更不会读取或改写这些账户级设置。
 
