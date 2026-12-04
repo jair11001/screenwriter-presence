@@ -30,10 +30,17 @@ const browser = await chromium.launch({ headless: true })
 async function verifyLivePage(viewport, createProject) {
   const errors = []
   const apiEvents = []
+  const assetEvents = []
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => {
-    if (message.type() === 'error' && /Content Security Policy|Refused to execute|Refused to load|Uncaught/i.test(message.text())) errors.push(message.text())
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('response', response => {
+    if (response.url().endsWith('/app.js')) assetEvents.push(`app.js HTTP ${response.status()} ${response.headers()['content-type'] || ''}`)
+  })
+  page.on('requestfailed', request => {
+    if (request.url().endsWith('/app.js')) assetEvents.push(`app.js request failed: ${request.failure()?.errorText}`)
   })
   page.on('request', request => {
     if (request.url().startsWith(apiURL)) apiEvents.push(`request ${request.method()} ${request.url()}`)
