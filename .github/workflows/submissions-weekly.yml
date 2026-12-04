@@ -26,7 +26,7 @@ jobs:
 
       - name: Fetch official submission notices
         env:
-          SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest?refresh=bootstrap-20261204-v4&debug=1
+          SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest?refresh=bootstrap-20261204-v5&debug=1
         run: |
           set -euo pipefail
           curl --fail --silent --show-error --retry 3 --retry-delay 5 "$SUBMISSION_API" -o /tmp/submissions-source.json
