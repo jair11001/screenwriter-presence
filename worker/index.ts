@@ -619,7 +619,7 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
     const checked=await Promise.all(candidates.slice(0,12).map(async candidate=>{
       try{
         const discoveryUrl=new URL(candidate.link)
-        if(!officialHost(discoveryUrl.hostname)&&!['news.google.com','www.google.com','google.com','www.bing.com','bing.com'].includes(discoveryUrl.hostname))return null
+        if(!officialHost(discoveryUrl.hostname)&&!['news.google.com','www.google.com','google.com','www.bing.com','bing.com','www.baidu.com','baidu.com'].includes(discoveryUrl.hostname))return null
         let targetUrl=candidate.link
         const embedded=discoveryUrl.searchParams.get('url')||discoveryUrl.searchParams.get('q')
         if(embedded){try{if(officialHost(new URL(embedded).hostname))targetUrl=embedded}catch{}}
@@ -697,6 +697,30 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
       if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.duckduckgo={httpStatus:response.status,candidateCount:discovered.length,sample:discovered.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost}))}}
       results=await verify(discovered)
     }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.duckduckgoError=String(error)}}
+  }
+  if(!results.length){
+    const phrase=category.query.split(/\s+OR\s+/)[0]
+    try{
+      const response=await fetch('https://www.baidu.com/s?wd='+encodeURIComponent(phrase)+'&rn=50',{
+        headers:{'Accept':'text/html','User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0.0.0 Safari/537.36'},
+        signal:AbortSignal.timeout(9000)
+      })
+      const html=await response.text()
+      const discovered:ReturnType<typeof parseRss>=[]
+      for(const match of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)){
+        const attrs=match[1],href=attrs.match(/href=["']([^"']+)["']/i)?.[1]
+        if(!href)continue
+        const title=cleanXml(match[2])
+        if(!isSolicitationTitle(title))continue
+        try{
+          const link=new URL(href,'https://www.baidu.com')
+          if(!officialHost(link.hostname)&&!['www.baidu.com','baidu.com'].includes(link.hostname))continue
+          discovered.push({title,link:link.toString(),publishedAt:new Date().toISOString(),sourceName:link.hostname,sourceHost:officialHost(link.hostname)?link.hostname:''})
+        }catch{}
+      }
+      if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.baidu={httpStatus:response.status,candidateCount:discovered.length,sample:discovered.slice(0,5).map(x=>({title:x.title,link:x.link}))}}
+      results=await verify(discovered)
+    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.baiduError=String(error)}}
   }
   if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
   return results
