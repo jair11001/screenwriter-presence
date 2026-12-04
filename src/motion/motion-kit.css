@@ -27,4 +27,4 @@
 .m-titlecard{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;gap:14px;text-align:center;background:var(--stage-bg,#0e1411);color:#efe8d8;opacity:0}
 .m-tc-text{font:600 clamp(40px,7vw,96px)/1.1 "Noto Serif SC","Songti SC",serif;letter-spacing:.08em;opacity:0}
 .m-tc-sub{font:400 15px/1.6 system-ui,sans-serif;letter-spacing:.3em;color:#9aa79f;opacity:0}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.m-on [data-m="rise"],.m-on [data-m="ink"] .m-ch{opacity:1;transform:none;filter:none}[data-m="card"]{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.m-on [data-m="rise"],.m-on [data-m="ink"] .m-ch{opacity:1;transform:none;filter:none}[data-m-card]{transform:none!important}}
