@@ -9,7 +9,7 @@ on:
       - 'db/migrations/**'
       - 'db/schema.sql'
       - 'scripts/migrate.mjs'
-      - 'wrangler.toml'
+      - 'wrangler.worker.toml'
       - '.github/workflows/deploy-worker.yml'
 
 concurrency:
@@ -66,18 +66,18 @@ jobs:
 
       - name: Configure Worker secrets
         run: |
-          printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL
-          printf '%s' "$JWT_SECRET" | npx wrangler secret put JWT_SECRET
+          printf '%s' "$DATABASE_URL" | npx wrangler --config wrangler.worker.toml secret put DATABASE_URL
+          printf '%s' "$JWT_SECRET" | npx wrangler --config wrangler.worker.toml secret put JWT_SECRET
           if [ -n "$ADMIN_EMAILS" ]; then
-            printf '%s' "$ADMIN_EMAILS" | npx wrangler secret put ADMIN_EMAILS
+            printf '%s' "$ADMIN_EMAILS" | npx wrangler --config wrangler.worker.toml secret put ADMIN_EMAILS
           fi
 
       - name: Deploy Worker API
         run: |
           if [ -n "$ADMIN_STORAGE_LIMIT_BYTES" ]; then
-            npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
+            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
           else
-            npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
+            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
           fi
 
       - name: Verify deployed API health
