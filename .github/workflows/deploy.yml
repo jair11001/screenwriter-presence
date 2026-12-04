@@ -86,6 +86,11 @@ jobs:
           echo "Deployed API health check failed." >&2
           exit 1
 
+      - name: Verify frontend API endpoint matches deployed Worker
+        env:
+          API_URL: ${{ steps.cloudflare.outputs.api_url }}
+        run: grep -F "var BASE=\"$API_URL\"" index.html
+
       - name: Build web application
         env:
           VITE_API_BASE_URL: ${{ steps.cloudflare.outputs.api_url }}
@@ -115,6 +120,7 @@ jobs:
         env:
           BASE_URL: ${{ env.PAGES_ORIGIN }}
           API_URL: ${{ steps.cloudflare.outputs.api_url }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
         run: |
           mkdir -p artifacts
           node tests/live-production-smoke.mjs
