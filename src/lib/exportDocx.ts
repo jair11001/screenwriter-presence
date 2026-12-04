@@ -16,7 +16,7 @@ function inlineRuns(element: Element): TextRun[] {
   return runs.length ? runs : [new TextRun({text:'',font:'宋体',size:24})]
 }
 
-export async function exportScreenplayDocx(html: string, title: string, projectName: string, synopsis?:string) {
+export async function exportScreenplayDocx(html: string, title: string, synopsis?:string) {
   const parsed = new DOMParser().parseFromString(html,'text/html')
   const paragraphs: Paragraph[] = []
   parsed.body.querySelectorAll('h1,h2,h3,p,li').forEach(node => {
@@ -40,12 +40,10 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
   })
   const doc = new Document({
     title,
-    description:`项目：${projectName}`,
     sections:[{
       properties:{page:{size:{width:11906,height:16838},margin:{top:1440,right:1440,bottom:1440,left:1700}}},
       footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:'第 ',font:'宋体',size:18}),new TextRun({children:[PageNumber.CURRENT],font:'宋体',size:18}),new TextRun({text:' 页',font:'宋体',size:18})],alignment:AlignmentType.CENTER})]})},
       children:[
-        new Paragraph({children:[new TextRun({text:projectName,font:'宋体',size:24,color:'777777'})],alignment:AlignmentType.CENTER,spacing:{before:4200,after:900}}),
         new Paragraph({children:[new TextRun({text:title,font:'宋体',bold:true,size:36})],alignment:AlignmentType.CENTER,spacing:{after:900}}),
         new Paragraph({children:[new PageBreak()]}),
         ...(synopsis!==undefined?[
@@ -59,6 +57,6 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
   })
   const blob=await Packer.toBlob(doc)
   const url=URL.createObjectURL(blob)
-  const a=document.createElement('a');a.href=url;a.download=`${projectName}-${title}.docx`;a.click()
+  const a=document.createElement('a');a.href=url;a.download=`${title}.docx`;a.click()
   window.setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
