@@ -718,20 +718,24 @@ export default function App() {
     }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'伏笔创建失败')}
   }
   const changeThreadStatus=async(id:string,status:string)=>{
-    try{const r=await api.updatePlotThread(id,{status});setThreads(items=>items.map(x=>x.id===id?r.thread:x));setNotice('伏笔状态已更新')}
-    catch(e){setNotice(e instanceof Error?e.message:'伏笔状态更新失败')}
+    const projectId=activeProjectIdRef.current
+    try{const r=await api.updatePlotThread(id,{status});if(activeProjectIdRef.current!==projectId)return;setThreads(items=>items.map(x=>x.id===id?r.thread:x));setNotice('伏笔状态已更新')}
+    catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'伏笔状态更新失败')}
   }
   const updateThreadReference=async(id:string,field:'characterId'|'plantedSceneId'|'expectedPayoffSceneId'|'actualPayoffSceneId',value:string)=>{
+    const projectId=activeProjectIdRef.current
     try{
       const r=await api.updatePlotThread(id,{[field]:value||null})
+      if(activeProjectIdRef.current!==projectId)return
       setThreads(items=>items.map(x=>x.id===id?{...x,...r.thread}:x))
       setNotice('伏笔关联已保存')
-    }catch(e){setNotice(e instanceof Error?e.message:'伏笔关联保存失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'伏笔关联保存失败')}
   }
   const removeThread=async(id:string)=>{
-    if(!(await confirmAction('删除伏笔记录','确定删除这条伏笔记录吗？','删除伏笔')))return
-    try{await api.deletePlotThread(id);setThreads(items=>items.filter(x=>x.id!==id))}
-    catch(e){setNotice(e instanceof Error?e.message:'伏笔删除失败')}
+    const projectId=activeProjectIdRef.current
+    if(!(await confirmAction('删除伏笔记录','确定删除这条伏笔记录吗？','删除伏笔'))||activeProjectIdRef.current!==projectId)return
+    try{await api.deletePlotThread(id);if(activeProjectIdRef.current===projectId)setThreads(items=>items.filter(x=>x.id!==id))}
+    catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'伏笔删除失败')}
   }
   const openWorkflowStage=async(type:string)=>{
     const projectId=activeProjectIdRef.current
@@ -756,18 +760,20 @@ export default function App() {
     }
   }
   const createCharacter=async()=>{
-    if(!activeId)return
+    const projectId=activeProjectIdRef.current
+    if(!projectId)return
     const name=await promptValue('新增人物','填写人物姓名。建立后可继续补充完整人物小传。','','建立人物')
-    if(!name?.trim())return
+    if(!name?.trim()||activeProjectIdRef.current!==projectId)return
     const normalized=name.trim()
     const existing=characters.find(item=>String(item.name??'').trim()===normalized)
     if(existing){setSelectedCharacterId(String(existing.id));setNotice('该人物已经存在，已定位到现有人物档案');return}
     try{
-      const r=await api.createCharacter(activeId,normalized)
-      setCharacters(items=>[...items,r.character])
+      const r=await api.createCharacter(projectId,normalized)
+      if(activeProjectIdRef.current!==projectId)return
+      setCharacters(items=>items.some(item=>String(item.id)===String(r.character.id))?items:[...items,r.character])
       setSelectedCharacterId(String(r.character.id))
       setNotice(`已建立人物档案：${normalized}。请补充人物欲望、需求、缺陷与人物弧光。`)
-    }catch(e){setNotice(e instanceof Error?e.message:'人物创建失败')}
+    }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'人物创建失败')}
   }
   const saveVersion=async()=>{
     if(!materialId||!editor||!activeMaterial)return
