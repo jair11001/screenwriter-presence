@@ -574,7 +574,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  <header class="top">
   <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
   <div class="st" id="st" data-s="synced"><i></i><span>已同步</span></div>
-  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存版本</button><button class="btn" id="im">导入剧本</button><button class="btn pri" id="ex">导出与交付</button>
+  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出与交付</button>
  </header>
  <aside class="side" id="mats" aria-label="材料目录"></aside>
  <div class="stage"><div class="beam" style="opacity:.5"></div>
@@ -1016,6 +1016,11 @@ function renderFestivalCatalogue(){
  var root=$("festival-content");root.replaceChildren();
  var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展档案…";return}
  var top=document.createElement("div");top.className="festival-catalogue-intro";top.innerHTML='<p>按地区与专业类别整理全球重要电影节、专项节展及电影奖项。目录共 '+data.festivals.length+' 项；点击电影节全称进入介绍与历届获奖档案。</p><p class="library-note">'+esc(data.editionBasis)+'</p>';root.appendChild(top);
+ if(data.coverageNote){var coverage=document.createElement("p");coverage.className="library-note";coverage.textContent=data.coverageNote;root.appendChild(coverage)}
+ if(data.discoverySummary){var ds=document.createElement("p");ds.className="library-note";ds.textContent="最近周更核查："+data.discoverySummary.checkedAt+" · 核查 "+data.discoverySummary.festivalsChecked+"/"+data.discoverySummary.festivalsTotal+" 项 · 新发现 "+data.discoverySummary.newOfficialCandidates+" 条官方线索（待人工核验）";root.appendChild(ds)}
+ if(data.pendingUpdates&&data.pendingUpdates.length){
+  var pending=document.createElement("article");pending.className="festival-pending";pending.innerHTML="<h3>本周发现的官方获奖公告线索</h3><p>以下为自动检索发现的官方页面，尚未核验届次、评审名单及完整获奖影片，暂不计入正式获奖表。</p>"+data.pendingUpdates.slice(0,12).map(function(item){return'<p><b>'+esc(item.festivalName)+'</b> · '+esc(item.title)+'<br><a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">打开官方公告</a></p>'}).join("");root.appendChild(pending);
+ }
  var search=document.createElement("input");search.className="in festival-search";search.placeholder="搜索电影节全称、地区、类别或认证";search.setAttribute("aria-label","搜索电影节");root.appendChild(search);
  var regions=["欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"];
  var sections={};
@@ -1192,7 +1197,7 @@ function configureScriptFormat(type){
  PH={pb:"","":cfg.hints[0],s:cfg.hints[1],c:cfg.hints[2],d:cfg.hints[3],b:cfg.hints[4],t:cfg.hints[5]};
  TYPES={s:1,c:1,d:1,b:1,t:1,pb:1};
  NEXT={s:"",c:"d",d:"",b:"d",t:"s","":""};
- tb.textContent="";
+ tb.textContent="";tb.setAttribute("aria-label",type+"正文格式");
  T.forEach(function(item,i){var button=document.createElement("button");button.dataset.k=item[1];button.innerHTML=item[0]+'<span class="k">'+(i+1)+"</span>";button.onmousedown=function(e){e.preventDefault()};button.onclick=function(){tbClick(item[1])};tb.appendChild(button)});
  var spacer=document.createElement("span");spacer.className="v";tb.appendChild(spacer);
  var actions=[["＋ 新"+cfg.segmentLabel,"⌘↵",function(){newScene()},"在当前光标后新建"+cfg.segmentLabel+"　⌘/Ctrl + Enter"]];
