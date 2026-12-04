@@ -502,7 +502,15 @@
             }
           ]
         }
-      ]
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第79届（2026）",
+        "note": "已录入官方主竞赛、导演双周、影评人周等获奖档案；影片奖项按官方公布单元分别归档。",
+        "sourceUrl": "https://www.festival-cannes.com/"
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "berlin",
@@ -828,7 +836,15 @@
             }
           ]
         }
-      ]
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第76届（2026）",
+        "note": "已录入官方主竞赛及主要平行单元获奖档案；评审团与奖项按官方届次资料整理。",
+        "sourceUrl": "https://www.berlinale.de/en/archive/"
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "venice",
@@ -1018,7 +1034,15 @@
             }
           ]
         }
-      ]
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第83届（2026）",
+        "note": "已录入官方主竞赛及主要平行单元获奖档案；金狮奖与各单元奖项分别记录。",
+        "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival"
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "locarno",
@@ -1098,11 +1122,13 @@
         }
       ],
       "latestEdition": {
-        "year": 2025,
-        "edition": "第78届（2025）",
-        "note": "当前已核验的最新完整官方获奖名单为第78届；第79届（2026）获奖结果尚待补录。",
-        "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf"
-      }
+        "year": 2026,
+        "edition": "第79届（2026）",
+        "note": "2026届已作为最新届次登记；本库目前可核验的完整官方获奖名单为第78届（2025），第79届获奖名单仍待补录。",
+        "sourceUrl": "https://www.locarnofestival.ch/"
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2025
     },
     {
       "id": "san-sebastian",
@@ -1209,7 +1235,9 @@
         "edition": "第74届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://www.sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "karlovy-vary",
@@ -1293,7 +1321,9 @@
         "edition": "第60届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "mar-del-plata",
@@ -1399,7 +1429,9 @@
         "edition": "第41届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "cairo",
@@ -1611,7 +1643,9 @@
         "edition": "第47届（2026）",
         "note": "已录入主要获奖名单；奖项报道来自Ahram Online，届次、15个展映单元及影片目录由电影节官方第47届档案交叉核验。",
         "sourceUrl": "https://www.ciff.org.eg/en/program/archive/47th"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "tallinn",
@@ -1925,7 +1959,9 @@
         "edition": "第30届（2026）",
         "note": "已按官方获奖公告录入主要竞赛与特别奖项，覆盖多单元，不将入围影片计作获奖。",
         "sourceUrl": "https://poff.ee/en/news/p-oe-ff-30-announced-the-winners/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "annecy",
@@ -2030,7 +2066,9 @@
         "edition": "2026届",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "clermont",
@@ -2318,7 +2356,9 @@
         "edition": "第48届（2026）",
         "note": "已依据官方获奖档案录入国际、国家、Lab与XR竞赛主要获奖影片。",
         "sourceUrl": "https://www.lecourt-clermont.org/en/winners/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "iffi",
@@ -2336,7 +2376,9 @@
         "edition": "第57届（2026）",
         "note": "官方资料确认2026年11月20日至28日于果阿举行，主题为“Stories Without Borders”；已核验届次与竞赛奖项设置，主竞赛获奖名单仍待官方获奖公告逐项录入。",
         "sourceUrl": "https://www.iffigoa.org/media/news-and-update"
-      }
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "tokyo",
@@ -2441,7 +2483,9 @@
         "edition": "第39届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "warsaw",
@@ -2513,7 +2557,9 @@
         "edition": "第42届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://wff.pl/en/news/42-winners"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "busan",
@@ -2619,7 +2665,9 @@
         "edition": "第31届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "shanghai",
@@ -2714,7 +2762,9 @@
         "edition": "第28届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "toronto",
@@ -2726,7 +2776,15 @@
       "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
       "officialUrl": "https://www.tiff.net/",
       "archiveUrl": "https://www.tiff.net/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第51届（2026）",
+        "note": "已登记2026届次；观众选择奖及各官方奖项的完整获奖名单尚待逐项核验，暂不以入围名单代替获奖。",
+        "sourceUrl": "https://www.tiff.net/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "sundance",
@@ -2843,7 +2901,9 @@
         "edition": "第42届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "rotterdam",
@@ -2926,7 +2986,9 @@
         "edition": "第55届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "new-york",
@@ -2938,7 +3000,15 @@
       "intro": "林肯中心主办的重要非竞赛电影节，重视电影艺术价值与年度代表作品。",
       "officialUrl": "https://www.filmlinc.org/nyff/",
       "archiveUrl": "https://www.filmlinc.org/nyff/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第64届（2026）",
+        "note": "本节展为非竞赛型策展展映活动，不设传统年度主竞赛奖项；档案以官方片单、策展专题及年度放映资料为主。",
+        "sourceUrl": "https://www.filmlinc.org/nyff/"
+      },
+      "archiveStatus": "非竞赛型节展",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "telluride",
@@ -2950,7 +3020,15 @@
       "intro": "以策展品质、年度作者电影发现和口碑传播著称，通常不设传统竞赛奖。",
       "officialUrl": "https://www.telluridefilmfestival.org/",
       "archiveUrl": "https://www.telluridefilmfestival.org/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第53届（2026）",
+        "note": "以策展与首映展映为主，通常不设传统竞赛获奖名单；本条保留届次资料，影片入选不记作获奖。",
+        "sourceUrl": "https://www.telluridefilmfestival.org/"
+      },
+      "archiveStatus": "非竞赛型节展",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "tribeca",
@@ -3047,7 +3125,9 @@
         "edition": "第25届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "sxsw",
@@ -3443,7 +3523,9 @@
         "edition": "第33届（2026）",
         "note": "已录入官方评审奖、特别奖与观众奖；长片、短片、XR各类别均保留原始奖项层级。",
         "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "bfi-london",
@@ -3515,7 +3597,9 @@
         "edition": "第70届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "idfa",
@@ -3691,7 +3775,9 @@
         "edition": "第39届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "hotdocs",
@@ -3818,7 +3904,9 @@
         "edition": "2026届",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "cphdox",
@@ -3956,7 +4044,9 @@
         "edition": "2026届",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
         "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "dok-leipzig",
@@ -4017,7 +4107,9 @@
         "edition": "第69届（2026）",
         "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
         "sourceUrl": "https://www.dok-leipzig.de/en"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "sheffield",
@@ -4100,7 +4192,9 @@
         "edition": "第33届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "sarajevo",
@@ -4260,7 +4354,9 @@
         "edition": "第32届（2026）",
         "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
         "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "thessaloniki",
@@ -4332,7 +4428,9 @@
         "edition": "第67届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "sitges",
@@ -4536,7 +4634,9 @@
         "edition": "第59届（2026）",
         "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
         "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "fantasia",
@@ -4599,7 +4699,9 @@
         "edition": "第30届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "hkiff",
@@ -4761,7 +4863,9 @@
         "edition": "第50届（2026）",
         "note": "已录入四个火鸟奖竞赛类别与FIPRESCI主要获奖结果；评审团和届次资料另以官方节目册核验。",
         "sourceUrl": "https://www.youtube.com/watch?v=g-K1xTWoilw"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "golden-horse",
@@ -4919,7 +5023,9 @@
         "edition": "第63届（2026）",
         "note": "已依据金马官方获奖资料及单片页面录入正式获奖影片；提名不计作获奖。",
         "sourceUrl": "https://www.goldenhorse.org.tw/awards/nw/?ins=55&sc=8&search_regist_year=2026&serach_type=award"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "pingyao",
@@ -4937,7 +5043,9 @@
         "edition": "第十届（2026）",
         "note": "2026年9月24日至30日举办。官方章程明确展映、产业、教育、学术四大板块及卧虎、藏龙等展映单元；本轮尚未录入获奖名单。",
         "sourceUrl": "https://www.pyiffestival.com/assets/file/film/2026%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%B9%B3%E9%81%A5%E5%9B%BD%E9%99%85%E7%94%B5%E5%BD%B1%E5%B1%95%E7%AB%A0%E7%A8%8B%E5%B1%95%E6%98%A0%E5%8D%95%E5%85%83.pdf"
-      }
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "first",
@@ -4955,7 +5063,9 @@
         "edition": "第20届（2026）",
         "note": "官方章程确认2026年7月17日至25日在西宁举行，设主竞赛、FIRST FRAME、FIRST PIONEER三大竞赛板块及最佳剧本等奖项；本轮未找到完整官方获奖名单，暂不以入围信息代替获奖。",
         "sourceUrl": "https://www.firstfilm.org.cn/wp-content/uploads/2025/12/The-20th-FIRST-International-Film-Festival-General-Guidelines-for-Competition-Submission-and-Participation.pdf"
-      }
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "beijing",
@@ -5053,7 +5163,9 @@
         "edition": "第16届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "golden-rooster",
@@ -5065,7 +5177,15 @@
       "intro": "中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。",
       "officialUrl": "https://www.cfa.org.cn/",
       "archiveUrl": "https://www.cfa.org.cn/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第37届（2026）",
+        "note": "已登记2026届次；本轮未找到可完整交叉核验的官方获奖清单，待补录各影片奖项与主创信息。",
+        "sourceUrl": "https://www.cfa.org.cn/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "changchun",
@@ -5077,7 +5197,15 @@
       "intro": "中国重要电影节展之一，关注华语电影创作与产业发展。",
       "officialUrl": "https://www.changchun.gov.cn/",
       "archiveUrl": "https://www.changchun.gov.cn/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第20届（2026）",
+        "note": "已登记2026届次；金鹿奖各单项获奖名单及影片主创资料待补充官方核验。",
+        "sourceUrl": "https://www.changchun.gov.cn/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "sgiff",
@@ -5215,7 +5343,9 @@
         "edition": "第37届（2026）",
         "note": "已录入官方Silver Screen Awards主要影片奖项。",
         "sourceUrl": "https://sgiff.com/silver-screen-awards/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "jeonju",
@@ -5441,7 +5571,9 @@
         "edition": "第27届（2026）",
         "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
         "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "new-horizons",
@@ -5502,7 +5634,9 @@
         "edition": "第26届（2026）",
         "note": "已录入官方国际竞赛Grand Prix、特别提及及观众奖。",
         "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "sydney",
@@ -5596,7 +5730,9 @@
         "edition": "第73届（2026）",
         "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
         "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "melbourne",
@@ -5701,7 +5837,9 @@
         "edition": "第74届（2026）",
         "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
         "sourceUrl": "https://miff.com.au/miff-awards"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "vancouver",
@@ -5861,7 +5999,9 @@
         "edition": "第45届（2026）",
         "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
         "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "seattle",
@@ -6021,7 +6161,9 @@
         "edition": "第52届（2026）",
         "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
         "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "palm-springs",
@@ -6225,7 +6367,9 @@
         "edition": "第37届（2026）",
         "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
         "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "fajr",
@@ -6237,7 +6381,15 @@
       "intro": "伊朗重要国际电影节，呈现伊朗电影及地区电影创作。",
       "officialUrl": "https://www.fajriff.com/",
       "archiveUrl": "https://www.fajriff.com/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第44届（2026）",
+        "note": "已登记2026届次；国际竞赛与伊朗电影单元获奖名单尚待核验，暂不以入围片单代替获奖。",
+        "sourceUrl": "https://www.fajriff.com/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "kerala",
@@ -6343,7 +6495,9 @@
         "edition": "第30届（2025）",
         "note": "已录入第30届官方获奖档案；第31届（2026）定于12月举行，截至2026年12月5日尚未形成可核验的本届获奖名单。",
         "sourceUrl": "https://www.iffk.in/archives"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2025
     },
     {
       "id": "kolkata",
@@ -6355,7 +6509,15 @@
       "intro": "印度重要国际电影节，关注印度多语种电影与世界电影。",
       "officialUrl": "https://kiff.in/",
       "archiveUrl": "https://kiff.in/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第32届（2026）",
+        "note": "已登记2026届次；官方竞赛获奖名单及影片资料待补录。",
+        "sourceUrl": "https://kiff.in/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "tampere",
@@ -6471,7 +6633,9 @@
         "edition": "2026届",
         "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
         "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "torino",
@@ -6631,7 +6795,9 @@
         "edition": "第44届（2026）",
         "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
         "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
-      }
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     },
     {
       "id": "fantastic-fest",
@@ -6643,7 +6809,15 @@
       "intro": "美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。",
       "officialUrl": "https://fantasticfest.com/",
       "archiveUrl": "https://fantasticfest.com/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第21届（2026）",
+        "note": "已登记2026届次；主竞赛、恐怖片、Next Wave与短片单元奖项待补录官方获奖结果。",
+        "sourceUrl": "https://fantasticfest.com/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "new-york-asian",
@@ -6655,7 +6829,15 @@
       "intro": "北美重要亚洲电影展映平台，推动东亚与东南亚类型及作者电影传播。",
       "officialUrl": "https://www.nyaff.org/",
       "archiveUrl": "https://www.nyaff.org/",
-      "awards": []
+      "awards": [],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第25届（2026）",
+        "note": "官方资料确认2026年7月10日至26日举行；Uncaged、观众奖及其他奖项的完整获奖名单待补录。",
+        "sourceUrl": "https://www.nyaff.org/"
+      },
+      "archiveStatus": "获奖档案待补录",
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "oscars",
@@ -6828,7 +7010,15 @@
             }
           ]
         }
-      ]
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第98届（2026）",
+        "note": "已录入第98届奥斯卡主要获奖影片。奥斯卡为学院奖项而非电影节竞赛，评选机制与节展评审团不同。",
+        "sourceUrl": "https://awardsdatabase.oscars.org/"
+      },
+      "archiveStatus": "已有获奖档案",
+      "latestVerifiedAwardYear": 2026
     }
   ],
   "notes": [
@@ -6836,7 +7026,7 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "当前目录收录56项主流、重要及地区性节展/奖项。现阶段已录入2026届戛纳（20部影片记录）、柏林（27部）、威尼斯（15部）及奥斯卡获奖档案；其余52项节展/奖项尚未形成完整届次档案，且上述四项的更早历史年份仍需逐届回填。各届具体奖项范围以官方来源链接和档案范围说明为准。目录覆盖率不等于历史档案完成率；未核验的字段不以推测补齐。",
+  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中41项已录入2026届官方获奖档案，另有2025届最新可核验档案。全库当前含467条影片获奖记录。其余条目已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
   "pendingUpdates": [],
   "checkedAt": "2026-12-04T15:53:34.139Z",
   "discoverySummary": {
