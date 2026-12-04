@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "duckduckgo-fallback"
+  "bootstrap": "baidu-fallback"
 }
