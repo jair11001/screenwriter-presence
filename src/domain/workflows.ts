@@ -16,7 +16,7 @@ export function getWorkflowStages(projectType: string): string[] {
 }
 
 export function getWorkflowView(type: string): WorkflowView {
-  if (['文学剧本', '单集剧本', '拍摄脚本'].includes(type)) return 'episodes'
+  if (['文学剧本', '单集剧本', '拍摄脚本', '分集梗概', '分集大纲', '分场大纲'].includes(type)) return 'episodes'
   if (['人物小传', '全剧人物小传', '核心人物设定', '角色设定', '人物关系表'].includes(type)) return 'characters'
   if (type === '跨集情节线索') return 'threads'
   return 'editor'
