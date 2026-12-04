@@ -203,7 +203,7 @@ try {
     await verifyPlotThreadWorkflow(viewport)
   }
   if (failures.length) throw new Error(failures.join('\n'))
-  console.log('Browser checks passed: desktop/mobile authentication, registration constraints, project boot, plot thread creation, linked references, status persistence, reload recovery and responsive overflow.')
+  console.log('Browser checks passed: desktop/mobile authentication, registration constraints, material conflict recovery, responsive workflow navigation, plot thread creation, linked references, status persistence, reload recovery and overflow.')
 } finally {
   await browser.close()
 }
