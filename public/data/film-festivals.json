@@ -72,10 +72,6 @@
       "url": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
     },
     {
-      "title": "Shanghai 2026 awards",
-      "url": "https://www.siff.com/archives/awards_2026_en.html"
-    },
-    {
       "title": "Annecy 2026 awards",
       "url": "https://www.annecyfestival.com/en/the-festival/2026-awards"
     },
@@ -258,6 +254,10 @@
     {
       "title": "喀拉拉第30届获奖名单",
       "url": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+    },
+    {
+      "title": "上海国际电影节第28届金爵奖官方获奖名单",
+      "url": "https://www.siff.com/archives/awards_2026_cn.html"
     }
   ],
   "festivals": [
@@ -2685,18 +2685,19 @@
           "edition": "第28届（2026）",
           "jury": "金爵奖官方获奖名单涵盖主竞赛、亚洲新人、动画、纪录片与短片单元。",
           "theme": "收录金爵奖主竞赛单元主要影片奖项及官方公布的制片地区、导演信息。",
-          "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html",
           "films": [
             {
               "title": "Atlantic Rhapsody",
               "awards": [
-                "金爵奖·最佳影片"
+                "金爵奖·最佳影片",
+                "金爵奖·最佳摄影"
               ],
               "country": "中国",
               "director": "钟凯峰",
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
             },
             {
               "title": "Iluminada",
@@ -2707,7 +2708,7 @@
               "director": "Nicolás Rincón Gille",
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
             },
             {
               "title": "Halima",
@@ -2719,7 +2720,7 @@
               "director": "Yassine El Idrissi",
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
             },
             {
               "title": "Secret in the Box",
@@ -2730,7 +2731,7 @@
               "director": "官方获奖公告未单列",
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
             },
             {
               "title": "Night of Blindness",
@@ -2741,7 +2742,7 @@
               "director": "Reis Çelik",
               "writer": "Reis Çelik",
               "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
             },
             {
               "title": "The Miserable Mother",
@@ -2752,7 +2753,7 @@
               "director": "Susanne Heinrich",
               "writer": "Susanne Heinrich",
               "synopsis": "官方获奖名单未提供剧情简介。",
-              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
             }
           ]
         }
@@ -2761,7 +2762,7 @@
         "year": 2026,
         "edition": "第28届（2026）",
         "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-        "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+        "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
       },
       "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026
@@ -7026,7 +7027,7 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中41项已录入2026届官方获奖档案，另有2025届最新可核验档案。全库当前含467条影片获奖记录。其余条目已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
+  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中42项已录入2026届官方获奖档案，另有2025届最新可核验档案。全库当前含467条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
   "pendingUpdates": [],
   "checkedAt": "2026-12-04T15:53:34.139Z",
   "discoverySummary": {
