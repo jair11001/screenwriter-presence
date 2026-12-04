@@ -608,9 +608,9 @@ export default function App() {
       const latest=result.materials.find(item=>item.id===targetMaterialId)
       if(!latest)throw new Error('云端材料已不存在，请刷新项目后重试。')
       const html=initialMaterialContent(latest)
-      editor.commands.setContent(html)
       await deleteDraft(targetMaterialId)
       if(!isCurrent())return
+      editor.commands.setContent(html)
       setMaterials(items=>items.map(item=>item.id===targetMaterialId?latest:item))
       materialUpdatedAtByIdRef.current.set(targetMaterialId,latest.updated_at)
       materialTargetsRef.current.set(targetMaterialId,{min:latest.target_min_words??0,max:latest.target_max_words??0})
