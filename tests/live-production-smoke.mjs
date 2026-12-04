@@ -104,11 +104,17 @@ async function verifyLivePage(viewport) {
       homeVisible: !document.querySelector('#s-home').hidden,
       projectCount: document.querySelector('#hc').textContent,
       createProjectVisible: !!document.querySelector('#np') && document.querySelector('#np').getBoundingClientRect().width > 0,
+      headerHeight: document.querySelector('#s-home .bar h1').getBoundingClientRect().height,
+      headerScrollWidth: document.querySelector('#s-home .bar h1').scrollWidth,
+      headerClientWidth: document.querySelector('#s-home .bar h1').clientWidth,
       width: document.documentElement.scrollWidth,
       viewport: window.innerWidth,
     }))
     if (!home.authHidden || !home.homeVisible || !home.createProjectVisible) throw new Error(`[${viewport.name}] valid session did not enter the real workspace: ${JSON.stringify(home)}`)
     if (home.width > home.viewport + 1) throw new Error(`[${viewport.name}] authenticated workspace has horizontal overflow: ${JSON.stringify(home)}`)
+    if (viewport.width <= 600 && (home.headerHeight > 45 || home.headerScrollWidth > home.headerClientWidth + 1)) {
+      throw new Error(`[${viewport.name}] mobile workspace heading wraps or clips: ${JSON.stringify(home)}`)
+    }
     await page.screenshot({ path: `artifacts/live-production-workspace-${viewport.name}.png`, fullPage: true })
 
     // Exercise valid and invalid bearer tokens from the real browser. A CORS
