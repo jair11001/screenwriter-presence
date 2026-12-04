@@ -56,7 +56,7 @@ jobs:
           fi
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Verify application and Worker
         run: npm run check
