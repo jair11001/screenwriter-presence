@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, library] = await Promise.all([
+const [ui, worker, festivals, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
   readFile(new URL("public/data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const createStart = ui.indexOf("function newP()");
@@ -42,6 +43,11 @@ for (const id of ["cannes","berlin","venice"]) {
 
 assert.equal(library.books.length, 10, "ten core screenwriting books exist");
 assert.equal(library.writers.length, 40, "forty screenwriters exist");
+assert.ok(weekly.includes("Math.ceil(data.festivals.length * 0.5)"), "weekly discovery aborts only when more than half of feeds fail");
+assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discovery checks RSS titles and descriptions");
+assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
+assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
+
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
   assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
 }
