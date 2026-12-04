@@ -76,7 +76,29 @@ async function verifyLivePage(viewport, createProject) {
     if (visual.documentWidth > visual.viewportWidth + 1) throw new Error(`[${viewport.name}] login page has horizontal overflow: ${JSON.stringify(visual)}`)
     await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
 
-    // Real production login against a short-lived test account created for this run.
+    // Create the temporary account through the actual registration UI on desktop.
+    if (createProject) {
+      await page.locator('#tabs button[data-m="register"]').click()
+      const registerResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/register' && r.request().method() === 'POST', { timeout: 20000 })
+      const registerSessionPromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/me' && r.request().method() === 'GET', { timeout: 20000 })
+      const registerProjectsPromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
+      await page.locator('#em').fill(testEmail)
+      await page.locator('#pw').fill(testPassword)
+      await page.locator('#ab').click()
+      const registerResponse = await registerResponsePromise
+      const registered = await registerResponse.json()
+      testUserId = registered.user?.id
+      if (registerResponse.status() !== 201 || !testUserId) throw new Error('Real registration UI did not create the temporary test account.')
+      await page.locator('#s-home:not([hidden])').waitFor({ timeout: 25000 })
+      if (!(await registerSessionPromise).ok() || !(await registerProjectsPromise).ok()) {
+        throw new Error(`[${viewport.name}] registration did not establish a working session: ${apiEvents.join(' | ')}`)
+      }
+      await page.locator('#lo').click()
+      await page.locator('#s-auth:not([hidden])').waitFor({ timeout: 15000 })
+      await page.locator('#tabs button[data-m="login"]').click()
+    }
+
+    // Reject a wrong password visibly, then authenticate with the real account.
     await page.locator('#em').fill(testEmail)
     await page.locator('#pw').fill('deliberately-wrong-password')
     const rejectedLoginPromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/login' && r.request().method() === 'POST', { timeout: 20000 })
@@ -198,13 +220,6 @@ async function verifyLivePage(viewport, createProject) {
 }
 
 try {
-  const registration = await api('/auth/register', {
-    method: 'POST',
-    body: { email: testEmail, password: testPassword },
-  })
-  testUserId = registration.payload.user?.id
-  if (!testUserId) throw new Error('Production test account registration returned no user ID.')
-
   await verifyLivePage({ width: 1440, height: 960, name: 'desktop' }, true)
   await verifyLivePage({ width: 390, height: 844, name: 'mobile' }, false)
 
