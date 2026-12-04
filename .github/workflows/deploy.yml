@@ -89,7 +89,7 @@ jobs:
       - name: Verify frontend API endpoint matches deployed Worker
         env:
           API_URL: ${{ steps.cloudflare.outputs.api_url }}
-        run: grep -F "var BASE=\"$API_URL\"" index.html
+        run: grep -F "var BASE=\"$API_URL\"" public/app.js
 
       - name: Build web application
         env:
