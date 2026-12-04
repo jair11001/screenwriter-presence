@@ -279,6 +279,7 @@ export default function App() {
     const savedTargets=materialTargetsRef.current.get(materialId)
     const targetsChanged=materialTargetsChanged(savedTargets,targetMinWords,wordTarget)
     if(requestedRevision<=savedRevision&&!targetsChanged)return
+    if(requestedRevision>savedRevision&&saved!=='saving'&&!targetsChanged)return
     const timer=window.setTimeout(()=>{
       console.info('[material-autosave] debounce-fired', {materialId,requestedRevision})
       const html=editor.getHTML()
@@ -315,7 +316,7 @@ export default function App() {
       materialSaveQueuesRef.current.set(materialId,nextQueue)
     },900)
     return()=>window.clearTimeout(timer)
-  },[editorRevision,materialSaveTrigger,materialId,suppressSave,targetMinWords,wordTarget])
+  },[editorRevision,materialSaveTrigger,materialId,suppressSave,targetMinWords,wordTarget,saved])
 
   useEffect(()=>{
     if(!editor||!materialId||!activeMaterial||activeMaterial.material_type==='文学剧本')return
