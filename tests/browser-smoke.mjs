@@ -149,7 +149,7 @@ async function verifyPlotThreadWorkflow() {
 
   const card = page.locator('.thread-card').filter({ has: page.getByRole('heading', { name: '老照片上的日期' }) })
   await card.getByLabel('当前状态').selectOption('已回收')
-  await page.waitForFunction(() => document.querySelector('.thread-card select[aria-label="当前状态"]')?.value === '已回收')
+  await page.waitForFunction(() => document.querySelector('.thread-card .thread-status-row select')?.value === '已回收')
   if (threads[0].status !== '已回收') throw new Error('伏笔状态没有持久化到 API')
 
   await page.reload({ waitUntil: 'networkidle' })
