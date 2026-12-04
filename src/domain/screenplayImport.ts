@@ -7,7 +7,7 @@ function classifyLine(line:string,previous:string,next:string):ImportedParagraph
  if(/^(内景|外景|内外景|INT\.?|EXT\.?|INT\.\/EXT\.?|I\/E\.?)\s*[·. ]/i.test(value))return 'sceneHeading'
  if(/^(切至|切入|淡出|淡入|叠化|转场|CUT TO:|FADE (IN|OUT)|DISSOLVE TO:)/i.test(value))return 'transition'
  if(/^（[^）]+）$|^\([^)]{1,40}\)$/.test(value))return 'parenthetical'
- if(previous.trim()&&/^[\u4e00-\u9fa5·]{2,6}$/.test(value)&&next.trim()&&!/[，。！？；：,.!?;:]$/.test(next.trim()))return 'characterCue'
+ if(/^[\u4e00-\u9fa5·]{2,6}$/.test(value)&&next.trim()&&next.trim().length<100&&!/^(内景|外景|内外景|INT\.|EXT\.)/i.test(next.trim()))return 'characterCue'
  if(/^[A-Z][A-Z0-9 .()'_-]{1,28}$/.test(value)&&next.trim())return 'characterCue'
  if(previous.trim()&&/^[\u4e00-\u9fa5·]{2,6}$/.test(previous.trim()))return 'dialogue'
  if(/^[A-Z][A-Z0-9 .()'_-]{1,28}$/.test(previous.trim()))return 'dialogue'
@@ -62,11 +62,12 @@ async function paragraphsFromDocx(buffer:ArrayBuffer):Promise<ImportedParagraph[
  const document=new DOMParser().parseFromString(xml,'application/xml')
  if(document.querySelector('parsererror'))throw new Error('Word 正文 XML 无法解析')
  const nodes=Array.from(document.getElementsByTagNameNS(xmlNS,'p'))
+ const texts=nodes.map(node=>Array.from(node.getElementsByTagNameNS(xmlNS,'t')).map(item=>item.textContent??'').join('').trim())
  const result:ImportedParagraph[]=[]
- for(const node of nodes){
-  const text=Array.from(node.getElementsByTagNameNS(xmlNS,'t')).map(item=>item.textContent??'').join('').trim()
+ for(let index=0;index<nodes.length;index++){
+  const text=texts[index]
   if(!text)continue
-  const styleNode=node.getElementsByTagNameNS(xmlNS,'pStyle')[0]
+  const styleNode=nodes[index].getElementsByTagNameNS(xmlNS,'pStyle')[0]
   const style=(styleNode?.getAttributeNS(xmlNS,'val')??'').toLowerCase()
   let type:ImportedParagraph['type']='action'
   if(/scene.?heading|场景标题|场次标题/.test(style))type='sceneHeading'
@@ -74,7 +75,7 @@ async function paragraphsFromDocx(buffer:ArrayBuffer):Promise<ImportedParagraph[
   else if(/dialogue|对白/.test(style))type='dialogue'
   else if(/parenthetical|括号/.test(style))type='parenthetical'
   else if(/transition|转场/.test(style))type='transition'
-  else type=classifyLine(text,'','')
+  else type=classifyLine(text,texts[index-1]??'',texts[index+1]??'')
   result.push({type,text})
  }
  return result
