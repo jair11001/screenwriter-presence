@@ -614,6 +614,8 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   const candidates=parseRss(await feed.text()).filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&officialHost(x.sourceHost))
   const checked=await Promise.all(candidates.slice(0,8).map(async candidate=>{
     try{
+      const discoveryUrl=new URL(candidate.link)
+      if(!officialHost(discoveryUrl.hostname)&&!['news.google.com','www.bing.com','bing.com'].includes(discoveryUrl.hostname))return null
       const page=await fetch(candidate.link,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
       const finalUrl=new URL(page.url||candidate.link),host=finalUrl.hostname.replace(/^www\./,'')
       if(!page.ok||!officialHost(host))return null
