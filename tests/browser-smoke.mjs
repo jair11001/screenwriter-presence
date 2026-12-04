@@ -142,7 +142,11 @@ async function verifyPlotThreadWorkflow(viewport) {
   if (await page.locator('.workflow-step').filter({ hasText: '集数规划' }).count()) {
     throw new Error('电视剧项目错误显示了微短剧专属创作阶段')
   }
-  await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
+  if (viewport.width > 1020) {
+    await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
+  } else {
+    await page.locator('.rail-btn[title="人物资料"]').click()
+  }
   await page.getByRole('heading', { name: '人物资料库' }).waitFor()
   await page.getByRole('button', { name: '新增人物' }).click()
   await page.locator('.app-dialog input').fill('测试人物')
