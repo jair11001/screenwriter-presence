@@ -67,7 +67,8 @@
     },
     projects:{
       list:function(){return request("/projects").then(function(r){return r.projects.map(project)})},
-      create:function(a){return request("/projects",{method:"POST",body:{title:a.title,projectType:a.type,targetWords:0}}).then(function(r){return project(r.project)})}
+      create:function(a){return request("/projects",{method:"POST",body:{title:a.title,projectType:a.type,targetWords:0}}).then(function(r){return project(r.project)})},
+      remove:function(id){return request("/projects/"+encodeURIComponent(id),{method:"DELETE"})}
     },
     docs:{
       list:function(projectId){return request("/projects/"+encodeURIComponent(projectId)+"/materials").then(function(r){
@@ -109,15 +110,31 @@ var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。�
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
 /* ---------- 项目 ---------- */
 function toHome(){go("s-home",loadHome)}
-function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';$("lastw").innerHTML="";
- A().projects.list().then(function(ps){$("hc").textContent=ps.length+" 个项目 · 云端空间";var p=ps[0],h="";
+function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; $("lastw").innerHTML="";
+ A().projects.list().then(function(ps){$("hc").textContent=ps.length+" 个项目 · 云端空间";var p=ps[0],order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","其他视听项目","分镜头创作"],h="";
   if(p)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(p.type)+'</span><h2>'+esc(p.title)+'</h2><span class="mute">最近更新于 '+fmt(p.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(p.id)+'">继续创作</button></div>';
-  ps.forEach(function(p){h+='<button class="pj" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.type)+' / '+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button>'});
-  $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP;ST.ps=ps}).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" onclick="loadHome()">重试</button></div>'})}
-$("hr").onclick=loadHome;$("hn").onclick=newP;
-$("s-home").onclick=function(e){var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];openP(p)}var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)};
+  order.forEach(function(type){var items=ps.filter(function(item){return item.type===type});if(!items.length)return;
+   h+='<section class="type-row" data-kind="'+esc(type)+'"><div class="type-head"><span>'+esc(type)+'</span><small>'+items.length+' 个项目</small></div><div class="grid">';
+   items.forEach(function(item){h+='<div class="pj-wrap"><button class="pj" data-g="'+esc(item.title.charAt(0))+'" data-o="'+esc(item.id)+'"><span class="tag">'+esc(item.type)+' / '+esc(item.status)+'</span><b>'+esc(item.title)+'</b><span class="mute">更新于 '+fmt(item.updatedAt)+'</span></button><button class="pj-delete" type="button" data-delete-project="'+esc(item.id)+'" aria-label="删除项目" title="删除项目">×</button></div>'});
+   h+='</div></section>';
+  });
+  var unknown=ps.filter(function(item){return order.indexOf(item.type)<0});
+  if(unknown.length){h+='<section class="type-row"><div class="type-head"><span>其他项目</span><small>'+unknown.length+' 个项目</small></div><div class="grid">'+unknown.map(function(item){return '<div class="pj-wrap"><button class="pj" data-g="'+esc(item.title.charAt(0))+'" data-o="'+esc(item.id)+'"><span class="tag">'+esc(item.type)+' / '+esc(item.status)+'</span><b>'+esc(item.title)+'</b><span class="mute">更新于 '+fmt(item.updatedAt)+'</span></button><button class="pj-delete" type="button" data-delete-project="'+esc(item.id)+'" aria-label="删除项目">×</button></div>'}).join('')+'</div></section>'}
+  $("pg").innerHTML=h+'<div class="grid"><button class="pj new" id="np">＋　开启一个新故事</button></div>'; $("np").onclick=newP;ST.ps=ps
+ }).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" data-retry-projects>重试</button></div>'})
+}$("hr").onclick=loadHome;$("hn").onclick=newP;
+$("s-home").onclick=function(e){
+ var retry=e.target.closest("[data-retry-projects]");if(retry){loadHome();return}
+ var del=e.target.closest("[data-delete-project]");
+ if(del){e.preventDefault();e.stopPropagation();var target=ST.ps.filter(function(x){return x.id===del.dataset.deleteProject})[0];if(!target)return;
+  modal('<h3>删除项目</h3><p class="mute">确定删除「'+esc(target.title)+'」吗？项目及其材料将从工作台移除。</p><div class="acts"><button class="btn" id="pd-cancel">取消</button><button class="btn pri" id="pd-confirm">确认删除</button></div>');
+  $("pd-cancel").onclick=closeM;$("pd-confirm").onclick=function(){this.disabled=true;this.textContent="删除中…";A().projects.remove(target.id).then(function(){closeM();toast("项目已删除");loadHome()}).catch(function(error){this.disabled=false;this.textContent="确认删除";toast("删除失败："+error.message)}.bind(this))};return
+ }
+ var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];if(p)openP(p)}
+ var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
+};
 $("lo").onclick=function(){A().auth.logout().then(function(){go("s-auth")})};
-function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="40"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
+function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="40"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>其他视听项目</button><button>分镜头创作</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
  $("nc").onclick=function(){var t=$("nt").value.trim();if(!t){$("ne").textContent="请填写项目名称";return}var ty=$("ot").querySelector(".on").textContent;this.disabled=true;A().projects.create({title:t,type:ty}).then(function(p){closeM();openP(p)})}}
 /* ---------- 编辑器 ---------- */
