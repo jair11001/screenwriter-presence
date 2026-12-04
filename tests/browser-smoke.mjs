@@ -132,7 +132,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH')
   await page.locator('.script-prose').fill('本地冲突稿')
   const conflictResponse = await conflictRequest
-  if (conflictResponse.status() !== 409) throw new Error('材料冲突场景未按预期返回 409')
+  if (conflictResponse.status() !== 409) throw new Error(`材料冲突场景未按预期返回 409，实际为 ${conflictResponse.status()}：${conflictResponse.url()}`)
   await page.locator('.material-conflict-panel').waitFor()
   await page.locator('.material-conflict-panel').getByRole('button', { name: '载入云端版本' }).click()
   await page.locator('.app-dialog').getByRole('button', { name: '载入云端版本' }).click()
