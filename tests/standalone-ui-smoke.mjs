@@ -151,7 +151,7 @@ try{
  for(const [id,marker] of documentaryTemplates){
   await page.locator('[data-mnav="menu"]').click()
   await page.locator('.mt[data-id="'+id+'"]').click()
-  await page.locator('#pa').getByText(marker,{exact:false}).waitFor()
+  await page.locator('#pa').getByText(marker,{exact:false}).first().waitFor()
   if((await page.locator('#pa').innerText()).includes('记点什么：参考片'))throw new Error('Documentary material fell back to the generic field-notes template')
  }
  await page.locator('[data-mnav="menu"]').click()
