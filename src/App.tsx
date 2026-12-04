@@ -795,6 +795,8 @@ export default function App() {
     const projectId=activeProjectIdRef.current
     const targetEditor=editor
     const targetMaterial=activeMaterial
+    const targetMin=targetMinWords
+    const targetMax=wordTarget
     if(!targetMaterialId||!projectId||!targetEditor||!targetMaterial)return
     const isCurrent=()=>activeProjectIdRef.current===projectId&&currentMaterialIdRef.current===targetMaterialId
     try{
@@ -807,9 +809,9 @@ export default function App() {
       const html=targetEditor.getHTML()
       const plain=targetEditor.getText()
       const expectedUpdatedAt=materialUpdatedAtByIdRef.current.get(targetMaterialId)??targetMaterial.updated_at
-      const saved=await api.updateMaterial(targetMaterialId,{html},plain,expectedUpdatedAt,targetMinWords,wordTarget)
+      const saved=await api.updateMaterial(targetMaterialId,{html},plain,expectedUpdatedAt,targetMin,targetMax)
       materialUpdatedAtByIdRef.current.set(targetMaterialId,saved.material.updated_at)
-      materialTargetsRef.current.set(targetMaterialId,{min:targetMinWords,max:wordTarget})
+      materialTargetsRef.current.set(targetMaterialId,{min:targetMin,max:targetMax})
       materialSavedRevisionsRef.current.set(targetMaterialId,materialRevisionsRef.current.get(targetMaterialId)??0)
       const created=await api.createRevision(targetMaterialId,label.trim(),'编剧手动保存版本')
       if(isCurrent()){
