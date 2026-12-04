@@ -26,6 +26,7 @@ const plotSql = async (strings, ...values) => {
   const query = strings.join('?')
   plotQueries.push({ query, values })
   if (query.includes('select id from projects')) return [{ id: projectId }]
+  if (query.includes('select (select count(*) from characters')) return [{ characters: 1, scenes: 3 }]
   if (query.includes('insert into plot_threads')) return [{
     id: 'thread-id', title: '人物失踪的原因', description: '', character_id: null,
     planted_scene_id: null, expected_payoff_scene_id: null, actual_payoff_scene_id: null,
@@ -35,13 +36,13 @@ const plotSql = async (strings, ...values) => {
 }
 const plotResponse = await app.request(`/api/projects/${projectId}/plot-threads`, {
   method: 'POST', headers: authHeaders,
-  body: JSON.stringify({ title: '人物失踪的原因' }),
+  body: JSON.stringify({ title: '人物失踪的原因', characterId: '11111111-1111-4111-8111-111111111111', plantedSceneId: '22222222-2222-4222-8222-222222222222', expectedPayoffSceneId: '33333333-3333-4333-8333-333333333333', actualPayoffSceneId: '44444444-4444-4444-8444-444444444444' }),
 }, { ...envBase, __testSql: plotSql })
 assert.equal(plotResponse.status, 201)
-assert.equal(plotQueries.length, 2)
+assert.equal(plotQueries.length, 3)
 assert.deepEqual(plotQueries[0].values, [projectId, userId], 'project and owner IDs must be bound SQL parameters')
-assert.equal(plotQueries[1].values[0], projectId, 'insert must bind the project ID')
-assert.equal(plotQueries[1].values[1], '人物失踪的原因', 'insert must bind the title')
+assert.deepEqual(plotQueries[1].values, [projectId, '11111111-1111-4111-8111-111111111111', projectId, '22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'], 'character and scene references must be bound parameters')
+assert.deepEqual(plotQueries[2].values.slice(0, 7), [projectId, '人物失踪的原因', '', '11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'], 'insert must bind all plot-thread values')
 assert.ok(plotQueries.every(({ query }) => !query.includes('${c.req.param')))
 console.log('Worker API test passed: plot-thread creation binds project, owner, and title values.')
 
