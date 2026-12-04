@@ -2018,6 +2018,28 @@
               "writer": "Halkawt Mustafa",
               "synopsis": "官方获奖公告未提供剧情简介；本条记录自由世界奖获奖信息。",
               "sourceUrl": "https://poff.ee/en/news/p-oe-ff-30-announced-the-winners/"
+            },
+            {
+              "title": "Arrow for a Stone Heart",
+              "awards": [
+                "Rebels with a Cause竞赛·特别提及"
+              ],
+              "country": "巴西",
+              "director": "Luiza Calagian",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方评审肯定影片将宇宙观、社群与政治议题交织的表达。",
+              "sourceUrl": "https://poff.ee/en/news/p-oe-ff-30-announced-the-winners/"
+            },
+            {
+              "title": "If Only",
+              "awards": [
+                "Rebels with a Cause竞赛·最佳短片"
+              ],
+              "country": "比利时",
+              "director": "Ada Güvenir",
+              "writer": "Ada Güvenir",
+              "synopsis": "官方评审称影片以富有想象力的方式探索日常生活中的多重现实、幽默与矛盾。",
+              "sourceUrl": "https://poff.ee/en/news/p-oe-ff-30-announced-the-winners/"
             }
           ]
         }
@@ -2395,6 +2417,17 @@
               "writer": "官方影片资料未单列",
               "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
               "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/you-are-not-part-the-cake"
+            },
+            {
+              "title": "The Great Dreamscape",
+              "awards": [
+                "水晶奖·最佳TV制作"
+              ],
+              "country": "官方影片资料未单列",
+              "director": "官方影片资料未单列",
+              "writer": "官方影片资料未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
             }
           ]
         }
@@ -7992,7 +8025,7 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中46项已录入2026届获奖档案，另有2025届最新可核验档案。全库当前含519条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
+  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中46项已录入2026届获奖档案，另有2025届最新可核验档案。全库当前含546条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
   "pendingUpdates": [],
   "checkedAt": "2026-12-04T15:53:34.139Z",
   "discoverySummary": {
