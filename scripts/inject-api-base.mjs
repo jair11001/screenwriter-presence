@@ -5,6 +5,7 @@ const apiBase = (process.env.VITE_API_BASE_URL || fallback).replace(/\/$/, '')
 if (!/^https:\/\//.test(apiBase)) throw new Error('VITE_API_BASE_URL must be an absolute HTTP(S) URL.')
 const path = 'screenwriter-ui.html'
 const html = await readFile(path, 'utf8')
-if (!html.includes('__SCREENWRITER_API_BASE__')) throw new Error('Canonical writer UI API placeholder is missing.')
-await writeFile(path, html.replaceAll('__SCREENWRITER_API_BASE__', apiBase))
+const metaPattern = /(<meta name="screenwriter-api-base" content=")[^"]*(">)/ 
+if (!metaPattern.test(html)) throw new Error('Canonical writer UI API meta tag is missing.')
+await writeFile(path, html.replace(metaPattern, '$1' + apiBase + '$2'))
 console.log('Configured original writer UI API endpoint:', apiBase)
