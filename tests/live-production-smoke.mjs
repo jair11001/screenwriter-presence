@@ -11,7 +11,7 @@ async function verifyProjectFeatures(page){
   if(await page.locator('.project-card').count()){
     await page.locator('.project-card').first().click()
   }else{
-    await page.locator('.empty-state').getByRole('button',{name:/新建项目/}).click()
+    await page.locator('.projects-page .empty-state').getByRole('button',{name:/创建第一个项目/}).click()
     await page.locator('.modal input').fill('生产验收项目')
     await page.locator('.modal select').selectOption({label:'电影'})
     await page.locator('.modal .modal-actions .primary-btn').click()
