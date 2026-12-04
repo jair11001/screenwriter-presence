@@ -62,3 +62,27 @@ export function screenplayPlainText(scenes:ApiScene[]):string {
     ).join('\n\n')
   }).join('\n\n')
 }
+
+export function nextSceneNumber(scenes:Array<{scene_number?:string|null}>,episodeNumber?:number|null):string {
+  const existing=new Set(scenes.map(scene=>(scene.scene_number??'').trim()).filter(Boolean))
+  const values=[...existing]
+  if(episodeNumber!=null){
+    const prefixPattern=new RegExp('^'+episodeNumber+'-(\\d+)$')
+    const prefixed=values.map(value=>value.match(prefixPattern)).filter(Boolean) as RegExpMatchArray[]
+    if(prefixed.length){
+      const width=Math.max(2,...prefixed.map(match=>match[1].length))
+      const next=Math.max(...prefixed.map(match=>Number(match[1])))+1
+      return episodeNumber+'-'+String(next).padStart(width,'0')
+    }
+    if(values.length===0)return episodeNumber+'-01'
+  }
+  const numeric=values.filter(value=>/^\\d+$/.test(value))
+  if(numeric.length){
+    const width=Math.max(...numeric.map(value=>value.length))
+    const next=Math.max(...numeric.map(Number))+1
+    return String(next).padStart(width,'0')
+  }
+  let candidate=String(scenes.length+1).padStart(2,'0')
+  while(existing.has(candidate))candidate=String(Number(candidate)+1).padStart(2,'0')
+  return candidate
+}
