@@ -678,7 +678,7 @@ export default function App() {
         imported++
       }
       if(episodeId){const result=await api.scenes(episodeId);setScenes(result.scenes)}
-      else await reloadProjectScenes()
+      else {const result=await api.screenplayScenes(projectId);setProjectScenes(result.scenes)}
       if(isEpisodicProject){const summary=await api.structureSummary(projectId);setStructureSummary(summary)}
       setNotice('剧本导入完成：成功拆分并保存 '+imported+' 场。请逐场检查场景标题、人物与对白识别。')
     }catch(error){
