@@ -251,7 +251,7 @@ export default function App() {
             const conflict=message.includes('冲突')||message.includes('409')
             setSaved(conflict?'conflict':navigator.onLine?'error':'offline')
             setMaterialConflictMessage(conflict?message:'')
-            setNotice(message)
+            if(!conflict)setNotice(message)
           }
         }
       })
@@ -284,7 +284,11 @@ export default function App() {
         materialTargetsRef.current.set(id,{min,max})
       }).catch(error=>{
         const message=error instanceof Error?error.message:'离开材料前保存失败'
-        setNotice(message+'；本地草稿仍保留，请检查网络后重试。')
+        if(currentMaterialIdRef.current===id){
+          const conflict=message.includes('冲突')||message.includes('409')
+          if(conflict){setSaved('conflict');setMaterialConflictMessage(message)}
+          else setNotice(message+'；本地草稿仍保留，请检查网络后重试。')
+        }
       })
       materialSaveQueuesRef.current.set(id,flush)
     }
