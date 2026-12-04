@@ -24,8 +24,8 @@ const authHeaders = { authorization: `Bearer ${token}`, 'content-type': 'applica
 const plotQueries = []
 const plotSql = async (strings, ...values) => {
   const query = strings.join('?')
-  plotQueries.push({ query, values })
   if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
+  plotQueries.push({ query, values })
   if (query.includes('select id from projects')) return [{ id: projectId }]
   if (query.includes('select (select count(*) from characters')) return [{ characters: 1, scenes: 3 }]
   if (query.includes('insert into plot_threads')) return [{
