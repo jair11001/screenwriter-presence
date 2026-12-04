@@ -3,22 +3,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
 <!--
-================ 对接说明 ================
-所有数据与动作都经过 window.ScreenwriterAPI（见底部 <script> 中的 MOCK 实现）。
-对接时在本脚本之前定义同名对象即可覆盖，每个方法返回 Promise，失败请 reject(new Error("中文提示"))：
- auth.me() / auth.login({email,password}) / auth.register({email,password}) / auth.forgot(email) / auth.logout()
- projects.list() / projects.create({title,type})
- docs.list(projectId)  -> [{id,name,hint,group,status,progress}]  (材料目录；可改由后端下发)
- docs.get(projectId,docId) -> {content,rev}（content 为下方 v2 结构化 JSON；旧数据可返回 {html,rev}，前端会白名单净化后迁移）
- docs.save(projectId,docId,{content,rev}) -> {rev}  冲突时 reject(Object.assign(new Error("conflict"),{conflict:true}))
- versions.list(projectId) / versions.create(projectId,{note}) / versions.restore(projectId,versionId)
- export(projectId,{format})  format: pdf | docx | fdx | txt
- assist.suggest(projectId,docId,{text}) -> [{id,text}] ；assist.decide(id,"accept"|"ignore")
-页面事件：document 上派发 CustomEvent "sw:sync"(detail.state = local|syncing|synced|error|conflict)
-存储格式 v2（不再存 HTML）：
- 剧本正文 {v:2,k:"script",b:[[类型,文本],...]}，类型 s场景 c人物 d对白 b括号 t转场 pb分页（手动分页符，文本恒为空；场次号与页码由前端按排版自动计算，不入库） ""动作；空行也保留为 ["",""]。
- 其他材料 {v:2,k:材料id,f:[列表之外的字段文本...],l:[[[该条目各字段文本...],...],...]}（每个列表一组，顺序与界面一致）。
- 文本一律是纯文本，换行为 \n；后端只需按 JSON 存取并限制体积，展示层由前端用 textContent 重建，天然无脚本注入。
+================ 生产接口与内容模型说明 ================
+所有账户、项目、材料、版本与管理动作均通过 window.ScreenwriterAPI 连接真实 Worker API。
+生产页面不提供演示账号、模拟登录或认证绕过；接口失败时显示真实错误，不模拟成功。
+剧本正文存储为结构化纯文本块，手动分页符保留在文档中，场次号与页码由排版引擎计算。
+其他材料以字段和条目列表的 JSON 结构保存，展示层通过 textContent 重建，不存储可执行 HTML。
+本地草稿先写入浏览器存储，再同步到云端；冲突时保留本地草稿并要求用户选择。
 =========================================
 -->
 <style>
@@ -599,7 +589,15 @@ function flush(){
   throw x
  })
 }
-$("st").onclick=function(){var s=this.dataset.s;if(s=="error"){setS("local","本地已保存");flush()}if(s=="conflict")toast("请在此处接入冲突处理界面（两个版本并排对比）")};
+$("st").onclick=function(){
+ var state=this.dataset.s;
+ if(state==="error"){setS("local","本地草稿已保存");flush().catch(function(){})}
+ if(state==="conflict"){
+  modal('<h3>检测到版本冲突</h3><p class="mute">服务器上的材料已被其他位置更新。本地草稿仍保存在当前浏览器中，平台不会自动覆盖服务器版本。</p><button class="btn" id="keep-local">导出本地草稿</button><button class="btn pri" id="load-cloud" style="margin-left:8px">放弃本地草稿并载入云端版本</button>');
+  $("keep-local").onclick=function(){var v=localStorage.getItem("sw_draft_"+ST.proj.id+":"+ST.cur);if(v){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([v],{type:"application/json"}));a.href=u;a.download="本地草稿.json";a.click();URL.revokeObjectURL(u)}};
+  $("load-cloud").onclick=function(){localStorage.removeItem("sw_draft_"+ST.proj.id+":"+ST.cur);closeM();setS("synced","读取云端版本");loadDoc(ST.cur,true)}
+ }
+};
 pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.ctrlKey,k=e.key;
  if(mod&&!e.altKey&&(k=="z"||k=="Z")){e.preventDefault();hist(e.shiftKey?1:-1);return}
  if(mod&&(k=="y"||k=="Y")){e.preventDefault();hist(1);return}
@@ -631,9 +629,8 @@ $("pb").onclick=function(e){var t=e.target,m=t.closest("[data-mv]");
  var pg=t.closest("[data-pg]");if(pg){goPage(+pg.dataset.pg);return}
  if(t.closest("#pgadd")){addPageEnd();return}
  if(t.closest("#pgbrk")){insertBreak();return}
- var a=t.closest("[data-a]");if(a){A().assist.decide(a.dataset.id,a.dataset.a);a.closest(".sg").remove();toast(a.dataset.a=="accept"?"已采纳（请在此处接入插入逻辑）":"已忽略")}
  var r=t.closest("[data-r]");if(r)A().versions.restore(ST.proj.id,r.dataset.r).then(function(){toast("历史版本已恢复");loadDoc(ST.cur,true)}).catch(function(x){toast("恢复失败："+x.message)});
- if(t.id=="ga"){t.disabled=true;t.textContent="分析中…";A().assist.suggest(ST.proj.id,ST.cur,{text:pa.innerText}).then(function(ss){var h="";ss.forEach(function(s){h+='<div class="sg">'+esc(s.text)+'<div><button class="btn" data-a="accept" data-id="'+esc(s.id)+'">采纳</button><button class="btn" data-a="ignore" data-id="'+esc(s.id)+'">忽略</button></div></div>'});if($("sl"))$("sl").innerHTML=h;t.disabled=false;t.textContent="重新获取建议"})}}
+}
 function assist(){$("pb").innerHTML='<div class="mute" style="margin-bottom:12px">采风记录、参考影片、史料来源与创作资料请在左侧对应材料中归档。当前不展示未接入的自动生成按钮。</div>'}
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'})}
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.toggle("panel-open");else $("s-edit").classList.toggle("noside")};
