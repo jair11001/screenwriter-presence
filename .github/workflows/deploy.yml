@@ -78,7 +78,7 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if response=$(curl -fsS "$API_URL/api/health"); then
-              echo "$response" | jq -e '.ok == true and .database == "connected" and .users_table == "ready" and .jwt_secret_configured == true'
+              echo "$response" | jq -e '.ok == true and .database == "connected" and .users_table == "ready" and .jwt_secret_configured == true and .jwt_round_trip == true'
               exit 0
             fi
             sleep 5
