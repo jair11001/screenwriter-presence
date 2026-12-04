@@ -79,6 +79,12 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .pj-delete{position:absolute;right:10px;top:10px;width:26px;height:26px;border:1px solid var(--line2);border-radius:4px;color:var(--mute);font-size:17px;opacity:0;transition:.25s;z-index:3}
 .pj-wrap:hover .pj-delete,.pj-delete:focus-visible{opacity:1}.pj-delete:hover{border-color:var(--bad);color:var(--bad)}
 .type-row[data-kind="电影"]{--kind-accent:#cfae72}.type-row[data-kind="电视剧"]{--kind-accent:#8fa9c9}.type-row[data-kind="网络剧"]{--kind-accent:#8eb7a0}.type-row[data-kind="网络微短剧"]{--kind-accent:#c99a84}.type-row[data-kind="纪录片"]{--kind-accent:#91aaa2}.type-row[data-kind="短片"]{--kind-accent:#b5a0cf}.type-row[data-kind="动画"]{--kind-accent:#c9b27d}.type-row[data-kind="其他视听项目"]{--kind-accent:#9da5ae}.type-row[data-kind="分镜头创作"]{--kind-accent:#d29c68}
+.admin-user{display:grid;grid-template-columns:minmax(0,1fr) 112px auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2)}
+.admin-user b{display:block;font:500 14px var(--serif);overflow-wrap:anywhere}.admin-user small{display:block;color:var(--mute);font-size:11px;margin-top:4px}
+.admin-user label{margin:0;font-size:11px}.admin-user input{padding:7px 8px;margin-top:4px}
+.admin-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-actions .btn{padding:6px 9px;font-size:11px}
+@media(max-width:700px){.admin-user{grid-template-columns:1fr 90px}.admin-actions{grid-column:1/-1}}
+
 @media(max-width:1000px){.pj-delete{opacity:1}}
 
 .sk{border-radius:6px;min-height:168px;background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);background-size:300% 100%;animation:shm 1.4s linear infinite}@keyframes shm{to{background-position:-300% 0}}
@@ -230,7 +236,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 </section>
 
 <section id="s-home" hidden>
- <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button data-t="资料库将在后续开放">资料</button><button data-t="协作将在后续开放">协作</button><div class="sp"></div><button id="lo">退出</button></nav>
+ <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button data-t="资料库将在后续开放">资料</button><button data-t="协作将在后续开放">协作</button><button id="admin-nav" hidden>管理</button><div class="sp"></div><button id="lo">退出</button></nav>
  <div class="hm">
   <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn pri" id="hn">新建项目</button></div>
   <div id="lastw"></div><div class="sec">项目档案</div><div class="grid" id="pg"></div><div class="cred" style="margin-top:56px;text-align:left">编剧在场 · 晋师在场出品</div>
