@@ -137,9 +137,9 @@ async function verifyPlotThreadWorkflow(viewport) {
   })
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
-  await page.locator('.dashboard-heading').waitFor({ state: 'visible' })
-  await page.locator('.continue-banner').waitFor({ state: 'visible' })
-  await page.locator('.dashboard-project-grid .project-cover').waitFor({ state: 'visible' })
+  await page.locator('.concept-desk .topline').waitFor({ state: 'visible' })
+  await page.locator('.concept-desk .continue').waitFor({ state: 'visible' })
+  await page.locator('.concept-desk .project-card').first().waitFor({ state: 'visible' })
   const dashboardTheme = await page.locator('.dashboard-shell').evaluate(el => {
     const style = getComputedStyle(el)
     return style.backgroundColor === 'rgb(14, 20, 17)' && style.color !== ''
@@ -147,7 +147,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   if (!dashboardTheme) throw new Error(`[${viewport.name}] 正式工作台夜场主题未应用`)
   if (await page.locator('.dashboard-shell > .sidebar').isVisible()) throw new Error(`[${viewport.name}] 旧版侧边栏仍显示`)
   await page.screenshot({ path: `artifacts/production-dashboard-${viewport.name}.png`, fullPage: true })
-  await page.locator('.project-cover').click()
+  await page.locator('.concept-desk .project-card').first().click()
   await page.locator('.script-prose').waitFor({ state: 'visible' })
   await page.waitForTimeout(200)
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH')
