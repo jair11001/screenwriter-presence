@@ -54,14 +54,37 @@ async function verifyLivePage(viewport) {
     if (visual.documentWidth > visual.viewportWidth + 1) throw new Error(`[${viewport.name}] horizontal overflow: ${JSON.stringify(visual)}`)
     await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
 
-    // Put a valid JWT signed with the production secret into this browser's
-    // localStorage, then exercise the actual page boot, /auth/me and /projects.
+    // First prove the live Worker accepts a JWT signed with the production
+    // secret from this browser origin. Then persist it and test the page boot.
+    const directSession = await page.evaluate(async ({ url, token }) => {
+      const response = await fetch(url + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
+      return { status: response.status, body: await response.json() }
+    }, { url: apiURL, token: liveToken })
+    if (directSession.status !== 200 || directSession.body?.user?.email !== 'live-smoke@screenwriter-presence.invalid') {
+      throw new Error(`[${viewport.name}] production Worker rejected a correctly signed session: ${JSON.stringify(directSession)}`)
+    }
+
+    const apiEvents = []
+    page.on('requestfailed', request => {
+      if (request.url().startsWith(apiURL)) apiEvents.push(`request failed ${request.method()} ${request.url()}: ${request.failure()?.errorText}`)
+    })
+    page.on('response', response => {
+      if (response.url().startsWith(apiURL)) apiEvents.push(`response ${response.status()} ${response.url()}`)
+    })
     await page.evaluate(token => localStorage.setItem('screenwriter-presence-token', token), liveToken)
-    const projectsResponse = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
     await page.reload({ waitUntil: 'networkidle', timeout: 45000 })
-    await page.locator('#s-home:not([hidden])').waitFor({ timeout: 20000 })
-    const projects = await projectsResponse
-    if (!projects.ok()) throw new Error(`[${viewport.name}] authenticated project list failed: HTTP ${projects.status()}`)
+    await page.waitForTimeout(1500)
+    const boot = await page.evaluate(() => ({
+      authHidden: document.querySelector('#s-auth').hidden,
+      homeVisible: !document.querySelector('#s-home').hidden,
+      authError: document.querySelector('#ae').textContent,
+      projectCount: document.querySelector('#hc').textContent,
+      projectList: document.querySelector('#pg').innerText,
+    }))
+    await page.screenshot({ path: `artifacts/live-production-after-session-${viewport.name}.png`, fullPage: true })
+    if (!boot.homeVisible) throw new Error(`[${viewport.name}] valid session did not enter the workspace; boot state=${JSON.stringify(boot)}; API events=${apiEvents.join(' | ')}`)
+    const projectsResponse = await page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 10000 })
+    if (!projectsResponse.ok()) throw new Error(`[${viewport.name}] authenticated project list failed: HTTP ${projectsResponse.status()}`)
     await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
     const home = await page.evaluate(() => ({
       authHidden: document.querySelector('#s-auth').hidden,
