@@ -338,6 +338,41 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 #s-home #pg>.project-group{position:relative;inset:auto;float:none;transform:none;width:100%;flex:0 0 auto}
 #s-home #pg>.pj.new{position:relative;align-self:stretch;width:100%;margin:4px 0 32px}
 #s-edit #asl[style*="display: none"]{display:none!important}
+/* Workbench-level project materials */
+.pm-workspace{padding-top:24px}
+.pm-toolbar{display:grid;grid-template-columns:auto minmax(220px,1fr) auto;align-items:center;gap:14px;padding:18px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.025)}
+.pm-toolbar label{font-size:12px;color:var(--mute);letter-spacing:.08em}
+.pm-toolbar select{min-width:0;width:100%;height:40px;padding:0 34px 0 12px}
+.pm-list{display:grid;gap:16px;margin-top:20px}
+.pm-section{padding:22px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
+.pm-section>header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.pm-section>header span{font:400 10px var(--sans);letter-spacing:.2em;color:var(--gold)}
+.pm-section h2{margin:5px 0;font:500 19px var(--serif);letter-spacing:.08em}
+.pm-section p{margin:0;color:var(--mute);font-size:12px;line-height:1.8}
+.pm-doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.pm-doc{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:16px;border:1px solid var(--line2);border-radius:4px;background:rgba(255,255,255,.018);text-align:left}
+.pm-doc:hover{border-color:var(--gold);background:rgba(207,174,114,.06)}
+.pm-doc b{font:500 15px var(--serif);overflow-wrap:anywhere}
+.pm-doc small{font-size:11px;color:var(--mute)}
+.pm-empty{padding:24px;border:1px dashed var(--line2);border-radius:4px;color:var(--mute)}
+.pm-empty b{display:block;margin-bottom:7px;color:var(--tx);font:500 15px var(--serif)}
+.pm-empty p{margin:0;font-size:12px;line-height:1.8}
+#s-project-materials[hidden]{display:none}
+#s-project-materials .resources-shell{max-width:1180px}
+#s-project-materials .resources-top{margin-bottom:0}
+#s-project-materials .pm-toolbar .in{font-size:14px!important}
+#s-edit .lst.rows{overflow-x:auto;overscroll-behavior-x:contain}
+#s-edit .shot-row{display:grid!important;grid-template-columns:52px 58px 70px 78px minmax(180px,2fr) 76px 88px minmax(100px,1fr)!important;grid-auto-flow:row;gap:8px!important;align-items:center!important;min-width:980px!important;padding:10px 36px 10px 42px!important}
+#s-edit .shot-row .fd:nth-of-type(5),#s-edit .shot-row .fd:nth-of-type(8){grid-column:auto!important}
+#s-edit .shot-row .fd [contenteditable]{min-height:34px!important;max-height:36px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-edit .shot-row .fd label{margin-bottom:4px}
+@media(max-width:700px){
+ .pm-toolbar{grid-template-columns:1fr;gap:9px;padding:14px}
+ .pm-section{padding:16px}
+ .pm-section>header{align-items:flex-start;flex-direction:column}
+ .pm-section>header .btn{width:100%}
+ #s-edit .shot-row{min-width:980px!important;grid-template-columns:52px 58px 70px 78px minmax(180px,2fr) 76px 88px minmax(100px,1fr)!important}
+}
 </style></head><body>
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 
@@ -360,13 +395,15 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 </section>
 
 <section id="s-home" hidden>
- <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button id="resources">资料</button><div class="sp"></div><button id="lo">退出</button></nav>
+ <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button id="resources">项目、资料</button><div class="sp"></div><button id="lo">退出</button></nav>
  <div class="hm">
-  <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn" id="rl">资料库</button><button class="btn pri" id="hn">新建项目</button></div>
+  <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn" id="pm">项目、资料</button><button class="btn" id="rl">资料库</button><button class="btn pri" id="hn">新建项目</button></div>
   <div id="lastw"></div><div id="pg"></div>
  </div>
  <div class="cred dashboard-brand">编剧在场 · 晋师在场出品</div>
 </section>
+
+<section id="s-project-materials" hidden><div class="resources-shell"><header class="resources-top"><button class="btn" id="pm-back">← 返回工作台</button><div><span>PROJECT MATERIALS</span><h1>项目、资料</h1><p>按项目集中管理分镜头创作与其他创作材料。分镜头创作是工作台级的独立入口，不属于任何单一创作类别。</p></div></header><main class="pm-workspace"><div class="pm-toolbar"><label for="pm-project">选择项目</label><select class="in" id="pm-project"><option value="">正在读取项目…</option></select><button class="btn pri" id="pm-create">＋ 新建分镜头创作</button></div><div id="pm-list" class="pm-list"><p class="mute">正在读取项目资料…</p></div></main></div></section>
 
 <section id="s-resources" hidden>
  <div class="resources-shell">
@@ -583,7 +620,7 @@ function openResources(){
  section("格式说明",[{title:"夏衍杯 2026 年征集启事明确要求中文完整电影剧本、Word 文档、剧名页及 300—500 字梗概，剧本篇幅 2.5 万至 5 万字，并要求匿名提交。该届公告未统一规定正文字号、字体和行距；本平台提供的是可编辑的行业通用排版模板，不宣称是组委会唯一指定版式。"}]);
  go("s-resources");
 }
-$("resources").onclick=openResources;$("rl").onclick=openResources;$("resource-back").onclick=toHome;
+$("resources").onclick=openProjectMaterials;$("pm").onclick=openProjectMaterials;$("rl").onclick=openResources;$("resource-back").onclick=toHome;$("pm-back").onclick=toHome;
 function openAdmin(){
  modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。项目数量按账户单独设置。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
  A().admin.users().then(function(users){
@@ -607,7 +644,7 @@ function loadHome(){
   ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
   var p=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
   if(p)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(p.type)+'</span><h2>'+esc(p.title)+'</h2><span class="mute">最近更新于 '+fmt(p.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(p.id)+'">继续创作</button></div>';
-  var h='<header class="archive-summary"><div><span>PROJECT ARCHIVE</span><h2>项目档案</h2><p>按创作类型整理，最近更新的项目优先显示。</p></div><b>'+ps.length+'<small>个项目</small></b></header>',order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","话剧","戏曲剧本","音乐剧","广播剧","其他视听项目","分镜头创作"],groups=[];
+  var h='<header class="archive-summary"><div><span>PROJECT ARCHIVE</span><h2>项目档案</h2><p>按创作类型整理，最近更新的项目优先显示。</p></div><b>'+ps.length+'<small>个项目</small></b></header>',order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","话剧","戏曲剧本","音乐剧","广播剧","其他视听项目"],groups=[];
   ps.sort(function(a,b){var ai=order.indexOf(a.type),bi=order.indexOf(b.type);return(ai<0?99:ai)-(bi<0?99:bi)||new Date(b.updatedAt)-new Date(a.updatedAt)});
   ps.forEach(function(p){var g=groups.find(function(x){return x.type===p.type});if(!g){g={type:p.type,items:[]};groups.push(g)}g.items.push(p)});
   groups.forEach(function(g,i){h+='<section class="project-group" data-kind="'+esc(g.type)+'"><div class="project-group-head"><span class="group-index">'+("0"+(i+1)).slice(-2)+'</span><b>'+esc(g.type)+'</b><span class="group-count">'+g.items.length+' 个项目</span></div><div class="project-group-grid">';g.items.forEach(function(p){h+='<article class="project-card" data-kind="'+esc(p.type)+'"><button class="pj" data-type="'+esc(p.type)+'" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button><button class="project-delete" data-delete="'+esc(p.id)+'" title="删除项目" aria-label="删除项目">×</button></article>'});h+='</div></section>'});
@@ -727,12 +764,11 @@ function openP(p,preferredId){
  A().docs.list(p.id).then(function(ds){
   ST.docs=ds;var h="",g="";
   ds.forEach(function(d){if(d.group!==g){g=d.group;h+='<div class="gp">'+esc(g)+'</div>'}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.hint)+'</small></button>'});
-  h+='<div class="gp">项目与资料</div><button class="mt project-material-nav" data-project-resources="1"><b>项目资料与分镜头创作</b><small>镜头表 · 采风 · 参考片 · 创作资料</small></button>';
   $("mats").innerHTML='<i class="hl" id="hl"></i>'+h;
   go("s-edit",function(){if(ds.length)loadDoc((preferredId&&ds.some(function(d){return d.id===preferredId})?preferredId:ds[0].id),true);else{ST.cur=null;ST.kind="";pa.contentEditable="false";pa.className="paper board";pa.innerHTML="<h2>暂无创作材料</h2><p>该项目没有可编辑材料，请返回工作台删除项目或联系管理员恢复模板。</p>"}});tabP("scn")
  }).catch(function(e){toast("材料目录加载失败："+e.message)})
 }
-$("mats").onclick=function(e){var resource=e.target.closest("[data-project-resources]");if(resource){flush().catch(function(){toast("当前内容尚未同步，已保留本地草稿")});tabP("ast");if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.add("panel-open");return}var m=e.target.closest(".mt");if(m&&m.dataset.id&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
+$("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
 function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
  var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
   var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
@@ -799,12 +835,7 @@ $("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-ma
  var r=t.closest("[data-r]");if(r)A().versions.restore(ST.proj.id,r.dataset.r).then(function(){toast("历史版本已恢复");loadDoc(ST.cur,true)}).catch(function(x){toast("恢复失败："+x.message)});
 }
 function assist(){
- var shots=ST.docs.filter(function(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0});
- var h='<div class="resource-panel-head"><span>PROJECT MATERIALS</span><b>项目资料</b><p>分镜头创作作为独立创作工具，不依附于纪录片或其他项目模板。镜头表与采风、参考片、创作资料统一归档于此。</p></div><button class="btn pri resource-create" id="create-storyboard">＋ 新建分镜头创作</button>';
- if(shots.length){h+='<div class="resource-materials"><b>已有分镜头表</b>';shots.forEach(function(d){h+='<button class="li" data-open-material="'+esc(d.id)+'">'+esc(d.name)+'<small>镜头表 · 自动保存</small></button>'});h+='</div>'}
- h+='<div class="resource-notes"><b>项目资料归档</b><p>采风记录、参考影片、史料来源、事实核查与版权授权，请在左侧对应材料中持续归档。</p></div>';
- $("pb").innerHTML=h;
- var create=$("create-storyboard");if(create)create.onclick=function(){create.disabled=true;A().docs.create(ST.proj.id,{materialType:"分镜头创作",title:"分镜头创作"}).then(function(d){openP(ST.proj,d.id)}).catch(function(e){toast("创建分镜头表失败："+e.message);create.disabled=false})};
+ $("pb").innerHTML='<div class="resource-panel-head"><span>WRITING NOTES</span><b>辅助资料</b><p>当前编辑类别的创作提示与结构辅助显示于此。分镜头创作及项目资料统一从工作台顶部的“项目、资料”入口进入。</p></div>';
  }
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'}).catch(function(e){$("pb").textContent="版本读取失败："+e.message})}
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches){var opening=!$("s-edit").classList.contains("panel-open");$("s-edit").classList.toggle("panel-open");if(opening)tabP("ast")}else $("s-edit").classList.toggle("noside")};
