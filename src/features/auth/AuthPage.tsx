@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 
 type AuthMode = 'login' | 'register'
 type AuthPageProps = {
@@ -14,63 +14,70 @@ type AuthPageProps = {
 }
 
 export default function AuthPage({ mode, onModeChange, email, onEmailChange, password, onPasswordChange, error, busy, onSubmit }: AuthPageProps) {
+  const [showPassword, setShowPassword] = useState(false)
+  const [recoveryOpen, setRecoveryOpen] = useState(false)
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    onSubmit()
+    if (!busy) onSubmit()
   }
 
   return (
-    <main className="auth-screen">
-      <header className="auth-masthead">
+    <main className="auth-screen auth-screen-redesign">
+      <section className="auth-brand-panel" aria-label="创作理念">
         <a className="auth-brand" href="/" aria-label="编剧在场创作平台">
           <span className="auth-brand-mark">在</span>
-          <span><b>晋师在场</b><small>SCREENWRITER PRESENCE</small></span>
+          <span><b>晋师在场</b><small>编剧在场创作平台</small></span>
         </a>
-        <span className="auth-edition">创作工作室 <i>／</i> 2026</span>
-        <span className="auth-masthead-note">为故事，留出完整的空间。</span>
-      </header>
-
-      <section className="auth-cover">
-        <div className="auth-cover-copy">
-          <div className="auth-cover-kicker"><span>01</span> THE WRITER'S ROOM <i>—</i> EST. 2026</div>
-          <h1>故事尚未<br/><em>抵达终点。</em></h1>
-          <p className="auth-cover-deck">从第一束灵感，到人物、结构与场景。<br/>让每一次书写，都成为作品向前的证据。</p>
-          <div className="auth-cover-rule"><span>创作</span><span>结构</span><span>修订</span><span>交付</span></div>
-        </div>
-
-        <div className="auth-visual" aria-hidden="true">
-          <div className="auth-visual-index">FIG. 01 <span>STORY IN PROGRESS</span></div>
-          <div className="auth-visual-frame">
-            <div className="auth-visual-orbit orbit-one"/><div className="auth-visual-orbit orbit-two"/>
-            <div className="auth-visual-cross cross-one"/><div className="auth-visual-cross cross-two"/>
-            <span className="auth-visual-character">在</span>
-            <span className="auth-visual-caption">A PLACE<br/>FOR STORIES</span>
+        <div className="auth-brand-story">
+          <p className="auth-story-label">让故事继续发生</p>
+          <h1>故事，从这里<br/>写到<em>终点。</em></h1>
+          <div className="script-excerpt" aria-label="剧本片段">
+            <div className="script-excerpt-heading">内景 · 老屋 · 夜</div>
+            <p>雨水顺着窗框渗进来。桌上的录音机还亮着红灯。</p>
+            <div className="script-excerpt-character">陈 默</div>
+            <p className="script-excerpt-dialogue">如果还有下一页，<br/>我想把没说完的话写下来。</p>
+            <span className="script-caret" aria-hidden="true"/>
           </div>
-          <div className="auth-visual-foot"><span>WRITE / REWRITE / REMEMBER</span><span>山西 · 中国</span></div>
         </div>
+        <div className="auth-brand-footer">为每一份尚在生长的剧本，留一处位置。</div>
+      </section>
 
-        <aside className="auth-entry">
-          <div className="auth-entry-top"><span>YOUR PRIVATE STUDIO</span><span>02 / ACCESS</span></div>
-          <h2>{mode === 'login' ? '继续创作。' : '开始一段创作。'}</h2>
-          <p className="auth-entry-desc">{mode === 'login' ? '回到你的项目，接着上一次停下的地方。' : '创建账户，保存作品并在不同设备间继续创作。'}</p>
+      <section className="auth-form-panel">
+        <div className="auth-entry auth-entry-redesign">
+          <div className="auth-entry-heading">
+            <span className="auth-entry-mark">在</span>
+            <span>{mode === 'login' ? '欢迎回来' : '创建创作账户'}</span>
+          </div>
+          <h2>{mode === 'login' ? '继续你的创作' : '开启新的创作'}</h2>
+          <p className="auth-entry-desc">{mode === 'login' ? '登录后回到项目，接着上一次停下的地方。' : '注册后即可保存作品，并在不同设备间继续创作。'}</p>
           <div className="auth-tabs" role="tablist" aria-label="账户操作">
             <button type="button" role="tab" aria-selected={mode === 'login'} className={mode === 'login' ? 'active' : ''} onClick={() => onModeChange('login')}>登录</button>
             <button type="button" role="tab" aria-selected={mode === 'register'} className={mode === 'register' ? 'active' : ''} onClick={() => onModeChange('register')}>注册</button>
           </div>
           <form className="auth-fields" onSubmit={handleSubmit}>
-            <label htmlFor="auth-email">邮箱地址 <span>EMAIL ADDRESS</span></label>
-            <input id="auth-email" autoComplete="email" value={email} onChange={event => onEmailChange(event.target.value)} type="email" placeholder="name@example.com" required/>
-            <label htmlFor="auth-password">登录密码 <span>PASSWORD</span></label>
-            <input id="auth-password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={event => onPasswordChange(event.target.value)} type="password" placeholder="请输入密码" minLength={mode === 'register' ? 10 : undefined} maxLength={200} required/>
-            {mode === 'register' && <p className="auth-password-note">密码长度为 10–200 位，请妥善保管。</p>}
+            <label htmlFor="auth-email">邮箱地址</label>
+            <input id="auth-email" autoComplete="email" value={email} onChange={event => onEmailChange(event.target.value)} type="email" placeholder="请输入邮箱地址" required disabled={busy}/>
+            <div className="auth-password-label">
+              <label htmlFor="auth-password">密码</label>
+              {mode === 'login' && <button type="button" className="auth-text-action" onClick={() => setRecoveryOpen(value => !value)}>忘记密码？</button>}
+            </div>
+            <div className="auth-password-wrap">
+              <input id="auth-password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={password} onChange={event => onPasswordChange(event.target.value)} type={showPassword ? 'text' : 'password'} placeholder={mode === 'register' ? '设置至少 10 位密码' : '请输入密码'} minLength={mode === 'register' ? 10 : undefined} maxLength={200} required disabled={busy}/>
+              <button type="button" className="auth-password-toggle" aria-label={showPassword ? '隐藏密码' : '显示密码'} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>{showPassword ? '隐藏' : '显示'}</button>
+            </div>
+            {mode === 'register' && <p className="auth-password-note">密码长度为 10–200 位。</p>}
+            {recoveryOpen && <div className="auth-recovery-note" role="status">目前尚未开通自助找回密码。请联系平台管理员处理账户恢复。</div>}
             {error && <div className="form-error" role="alert">{error}</div>}
-            <button className="primary-btn auth-submit" type="submit" disabled={busy}>{busy ? '正在处理…' : mode === 'login' ? '进入创作空间' : '创建账户'}<span aria-hidden="true">↗</span></button>
+            <button className="primary-btn auth-submit" type="submit" disabled={busy || !email.trim() || !password}>
+              {busy && <span className="auth-spinner" aria-hidden="true"/>}
+              {busy ? '正在处理…' : mode === 'login' ? '登录并进入创作空间' : '创建账户'}
+              {!busy && <span aria-hidden="true">→</span>}
+            </button>
           </form>
-          <p className="auth-privacy">你的作品由你掌握。请使用个人邮箱，并避免在公共设备保留登录状态。</p>
-        </aside>
+          <p className="auth-privacy">请妥善保管账户密码。你的作品由你掌握。</p>
+        </div>
+        <footer className="auth-form-footer">编剧在场创作平台 <span>·</span> 晋师在场出品</footer>
       </section>
-
-      <footer className="auth-colophon"><span>编剧在场创作平台 <i>·</i> 晋师在场出品</span><span>专注于故事本身 <b>© 2026</b></span></footer>
     </main>
   )
 }
