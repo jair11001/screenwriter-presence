@@ -131,6 +131,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.locator('.app-dialog').getByRole('button', { name: '载入云端版本' }).click()
   await page.waitForFunction(() => document.querySelector('.script-prose')?.textContent === '云端最新稿')
   if (await page.locator('.material-conflict-panel').count()) throw new Error('载入云端版本后冲突提示未清除')
+  if (await page.locator('.global-notice').filter({ hasText: '材料已在其他位置更新' }).count()) throw new Error('冲突解决后仍显示过期错误通知')
   await page.locator('.workflow-step').filter({ hasText: '全剧人物小传' }).waitFor()
   if (await page.locator('.workflow-step').filter({ hasText: '集数规划' }).count()) {
     throw new Error('电视剧项目错误显示了微短剧专属创作阶段')
