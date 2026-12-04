@@ -1669,7 +1669,7 @@ function newScene(mode,k){if(ST.kind!="script")return;var n,p;
   n=mkP(SCRIPT_ACTIVE.unitKey||"s","");if(at)at.after(n);else pa.appendChild(n);n.after(mkP("",""))}
  else{p=curP()||pa.lastElementChild;if(!p)return;
   if(p.dataset.t!="pb"&&p.dataset.t!=(SCRIPT_ACTIVE.unitKey||"s")&&!p.textContent.trim()){setT(p,SCRIPT_ACTIVE.unitKey||"s");n=p;if(!p.nextElementSibling)p.after(mkP("",""))}
-  else{n=mkP("s","");p.after(n);n.after(mkP("",""))}}
+  else{n=mkP(SCRIPT_ACTIVE.unitKey||"s","");p.after(n);n.after(mkP("",""))}}
  fixDoc();record(false);dirty();focusP(n)}
 function insertBreak(){if(ST.kind!="script")return;var p=curP()||pa.lastElementChild;if(!p||p.dataset.t=="pb")return;
  var c=caret(),L=p.textContent.length,o=c?c.o:L,n,b=newPb();
@@ -1688,7 +1688,7 @@ function pagesPane(){if(ST.pane!="pgs")return;var pb=$("pb");if(ST.kind!="script
  var g=GEO,n=ST.pages||1,pg=[],cp=curP(),cur=cp?pageOf(cp)-1:-1,i;for(i=0;i<n;i++)pg.push({t:"",s:[],f:0});
  [].forEach.call(pa.children,function(p){if(p.dataset.t=="pb")return;var k=Math.min(n-1,Math.max(0,Math.floor((p.offsetTop+2)/g.step))),o=pg[k],tx=p.textContent.trim();if(!o.t&&tx)o.t=tx;if(p.dataset.n)o.s.push(+p.dataset.n);var b=p.offsetTop+p.offsetHeight-k*g.step-g.PT;if(b>o.f)o.f=b});
  var estimate=["电影","短片","电视剧","网络剧","网络微短剧","动画"].indexOf(ST.proj.type)>=0?"按行业惯例 1 页 ≈ 1 分钟估算。":"分页用于整理稿件版式，不代表固定时长。";var h='<div class="acts"><button class="btn pri" id="pgadd">＋ 末尾添加新页</button><button class="btn" id="pgbrk" title="⌘/Ctrl+Shift+Enter">在光标处分页</button></div><div class="mute" style="font-size:12px;margin:0 0 12px">页面按 A4 排版自动计算，'+estimate+'需要强制换页时插入分页符。</div>';
- pg.forEach(function(o,k){var f=Math.round(Math.max(0,Math.min(1,o.f/g.cw))*100),sc=o.s.length?"场 "+o.s[0]+(o.s.length>1?"–"+o.s[o.s.length-1]:""):"续";h+='<button class="pgr'+(k==cur?" cur":"")+'" data-pg="'+k+'"><i>'+(k+1)+'</i><span><b>'+(esc(o.t.slice(0,26))||"空白页")+'</b><small>'+sc+' · 已用 '+f+'%</small></span><em style="--f:'+f+'%"></em></button>'});
+ pg.forEach(function(o,k){var f=Math.round(Math.max(0,Math.min(1,o.f/g.cw))*100),sc=o.s.length?SCRIPT_ACTIVE.segmentLabel+" "+o.s[0]+(o.s.length>1?"–"+o.s[o.s.length-1]:""):"续";h+='<button class="pgr'+(k==cur?" cur":"")+'" data-pg="'+k+'"><i>'+(k+1)+'</i><span><b>'+(esc(o.t.slice(0,26))||"空白页")+'</b><small>'+sc+' · 已用 '+f+'%</small></span><em style="--f:'+f+'%"></em></button>'});
  pb.innerHTML=h}
 function syncScenes(btn){var lb="从剧本正文同步"+SCRIPT_ACTIVE.segmentLabel;btn.disabled=true;btn.textContent="读取中…";
  flush().then(function(){return A().docs.get(ST.proj.id,"script")}).then(function(r){var m=null;try{m=r.content?sane("script",r.content):(r.html?legacy("script",r.html):null)}catch(x){}
