@@ -78,7 +78,7 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if response=$(curl -fsS "$API_URL/api/health"); then
-              echo "$response" | jq -e '.ok == true'
+              echo "$response" | jq -e '.ok == true and .database == "connected" and .users_table == "ready" and .jwt_secret_configured == true'
               exit 0
             fi
             sleep 5
@@ -105,3 +105,24 @@ jobs:
           done
           echo "Deployed Pages health check failed." >&2
           exit 1
+
+      - name: Install live browser verification
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.1
+          npx playwright install --with-deps chromium
+
+      - name: Verify deployed production UI and API in a real browser
+        env:
+          BASE_URL: ${{ env.PAGES_ORIGIN }}
+          API_URL: ${{ steps.cloudflare.outputs.api_url }}
+        run: |
+          mkdir -p artifacts
+          node tests/live-production-smoke.mjs
+
+      - name: Upload live production screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-production-browser-verification
+          path: artifacts/
+          if-no-files-found: ignore
