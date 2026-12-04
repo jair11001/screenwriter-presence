@@ -214,6 +214,7 @@ async function verifyLivePage(viewport, createProject) {
       projectCount: document.querySelector('#hc').textContent,
       createProjectVisible: !!document.querySelector('#np') && document.querySelector('#np').getBoundingClientRect().width > 0,
       headerHeight: document.querySelector('#s-home .bar h1').getBoundingClientRect().height,
+      lastTitleHeight: document.querySelector('#s-home .last h2')?.getBoundingClientRect().height ?? 0,
       headerScrollWidth: document.querySelector('#s-home .bar h1').scrollWidth,
       headerClientWidth: document.querySelector('#s-home .bar h1').clientWidth,
       width: document.documentElement.scrollWidth,
@@ -227,6 +228,9 @@ async function verifyLivePage(viewport, createProject) {
     if (home.width > home.viewport + 1) throw new Error(`[${viewport.name}] authenticated workspace has horizontal overflow: ${JSON.stringify(home)}`)
     if (viewport.width <= 600 && (home.headerHeight > 45 || home.headerScrollWidth > home.headerClientWidth + 1)) {
       throw new Error(`[${viewport.name}] mobile workspace heading wraps or clips: ${JSON.stringify(home)}`)
+    }
+    if (viewport.width <= 600 && home.lastTitleHeight > 42) {
+      throw new Error(`[${viewport.name}] mobile latest-project title wraps excessively: ${JSON.stringify(home)}`)
     }
     if (errors.length) throw new Error(`[${viewport.name}] JavaScript/CSP errors: ${errors.join('; ')}`)
     console.log(`Live production E2E passed (${viewport.name}): CSP-safe JavaScript, real account login, session restore, project/material loading, responsive layout${createProject ? ', project creation, database autosave, version creation and restore' : ''}.`)
