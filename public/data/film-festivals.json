@@ -1,0 +1,848 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04",
+  "editionBasis": "节展名录以FIAPF 2026认证体系为参照，并补充具有行业影响力的区域性、专项及中国重要节展。FIAPF 2026采用新认证体系，非A类不一概称作旧制B类。",
+  "sources": [
+    {
+      "title": "FIAPF Accredited Festivals",
+      "url": "https://fiapf.org/accredited-festivals/"
+    },
+    {
+      "title": "FIAPF Accreditation Program",
+      "url": "https://fiapf.org/accreditation-program/"
+    },
+    {
+      "title": "Academy Awards Database",
+      "url": "https://awardsdatabase.oscars.org/"
+    }
+  ],
+  "festivals": [
+    {
+      "id": "cannes",
+      "name": "戛纳国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1946,
+      "intro": "作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。",
+      "officialUrl": "https://www.festival-cannes.com/",
+      "archiveUrl": "https://www.festival-cannes.com/en/",
+      "awards": []
+    },
+    {
+      "id": "berlin",
+      "name": "柏林国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1951,
+      "intro": "以金熊奖为核心，长期关注社会现实、政治议题与电影语言。",
+      "officialUrl": "https://www.berlinale.de/",
+      "archiveUrl": "https://www.berlinale.de/en/archive/",
+      "awards": []
+    },
+    {
+      "id": "venice",
+      "name": "威尼斯国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1932,
+      "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。",
+      "officialUrl": "https://www.labiennale.org/en/cinema",
+      "archiveUrl": "https://www.labiennale.org/en/history-venice-film-festival",
+      "awards": []
+    },
+    {
+      "id": "locarno",
+      "name": "洛迦诺电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1946,
+      "intro": "重视电影语言探索、独立制作与新锐作者，金豹奖具有重要影响。",
+      "officialUrl": "https://www.locarnofestival.ch/",
+      "archiveUrl": "https://www.locarnofestival.ch/",
+      "awards": []
+    },
+    {
+      "id": "san-sebastian",
+      "name": "圣塞巴斯蒂安国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1953,
+      "intro": "西班牙语电影与欧洲作者电影的重要平台，最高奖为金贝壳奖。",
+      "officialUrl": "https://www.sansebastianfestival.com/",
+      "archiveUrl": "https://www.sansebastianfestival.com/",
+      "awards": []
+    },
+    {
+      "id": "karlovy-vary",
+      "name": "卡罗维发利国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1946,
+      "intro": "中东欧重要国际电影节，以水晶地球仪奖和中欧电影文化交流见长。",
+      "officialUrl": "https://www.kviff.com/",
+      "archiveUrl": "https://www.kviff.com/",
+      "awards": []
+    },
+    {
+      "id": "mar-del-plata",
+      "name": "马德普拉塔国际电影节",
+      "region": "拉丁美洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1954,
+      "intro": "拉丁美洲重要国际电影节，关注世界电影与地区电影创作。",
+      "officialUrl": "https://www.mardelplatafilmfest.com/",
+      "archiveUrl": "https://www.mardelplatafilmfest.com/",
+      "awards": []
+    },
+    {
+      "id": "cairo",
+      "name": "开罗国际电影节",
+      "region": "非洲与中东",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1976,
+      "intro": "阿拉伯世界重要国际电影节，连接非洲、中东与全球电影创作。",
+      "officialUrl": "https://www.ciff.org.eg/",
+      "archiveUrl": "https://www.ciff.org.eg/",
+      "awards": []
+    },
+    {
+      "id": "tallinn",
+      "name": "塔林黑夜电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1997,
+      "intro": "波罗的海地区重要国际电影节，关注国际新片、类型电影与新锐作者。",
+      "officialUrl": "https://poff.ee/",
+      "archiveUrl": "https://poff.ee/",
+      "awards": []
+    },
+    {
+      "id": "annecy",
+      "name": "安纳西国际动画电影节",
+      "region": "欧洲",
+      "category": "动画专项",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1960,
+      "intro": "全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。",
+      "officialUrl": "https://www.annecyfestival.com/",
+      "archiveUrl": "https://www.annecyfestival.com/",
+      "awards": []
+    },
+    {
+      "id": "clermont",
+      "name": "克莱蒙费朗国际短片电影节",
+      "region": "欧洲",
+      "category": "短片专项",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1979,
+      "intro": "全球短片创作、产业交流与发行的重要枢纽。",
+      "officialUrl": "https://www.clermont-filmfest.org/",
+      "archiveUrl": "https://www.clermont-filmfest.org/",
+      "awards": []
+    },
+    {
+      "id": "iffi",
+      "name": "印度国际电影节（果阿）",
+      "region": "亚洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1952,
+      "intro": "印度国家级国际电影节，集中展示印度电影与世界电影。",
+      "officialUrl": "https://iffigoa.org/",
+      "archiveUrl": "https://iffigoa.org/",
+      "awards": []
+    },
+    {
+      "id": "tokyo",
+      "name": "东京国际电影节",
+      "region": "亚洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1985,
+      "intro": "日本重要国际电影节，以东京大奖等竞赛单元推动亚洲与世界电影交流。",
+      "officialUrl": "https://www.tiff-jp.net/",
+      "archiveUrl": "https://www.tiff-jp.net/",
+      "awards": []
+    },
+    {
+      "id": "warsaw",
+      "name": "华沙国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1985,
+      "intro": "中东欧重要国际电影节，关注新导演、世界电影与地区电影生态。",
+      "officialUrl": "https://wff.pl/",
+      "archiveUrl": "https://wff.pl/",
+      "awards": []
+    },
+    {
+      "id": "busan",
+      "name": "釜山国际电影节",
+      "region": "亚洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1996,
+      "intro": "亚洲重要电影节与产业平台，重视亚洲电影之窗和新导演发现。",
+      "officialUrl": "https://www.biff.kr/",
+      "archiveUrl": "https://www.biff.kr/",
+      "awards": []
+    },
+    {
+      "id": "shanghai",
+      "name": "上海国际电影节",
+      "region": "亚洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1993,
+      "intro": "中国重要国际电影节，以金爵奖为核心，兼具展映和电影市场功能。",
+      "officialUrl": "https://www.siff.com/",
+      "archiveUrl": "https://www.siff.com/",
+      "awards": []
+    },
+    {
+      "id": "toronto",
+      "name": "多伦多国际电影节",
+      "region": "北美",
+      "category": "国际综合展映",
+      "tier": "FIAPF A类（2026新体系）",
+      "startYear": 1976,
+      "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
+      "officialUrl": "https://www.tiff.net/",
+      "archiveUrl": "https://www.tiff.net/",
+      "awards": []
+    },
+    {
+      "id": "sundance",
+      "name": "圣丹斯电影节",
+      "region": "北美",
+      "category": "独立电影专项",
+      "tier": "国际重要节展",
+      "startYear": 1978,
+      "intro": "美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。",
+      "officialUrl": "https://www.sundance.org/festivals/sundance-film-festival/",
+      "archiveUrl": "https://www.sundance.org/",
+      "awards": []
+    },
+    {
+      "id": "rotterdam",
+      "name": "鹿特丹国际电影节",
+      "region": "欧洲",
+      "category": "国际综合竞赛",
+      "tier": "FIAPF认证节展",
+      "startYear": 1972,
+      "intro": "以创新电影、实验影像和新锐作者为特色，老虎奖是重要竞赛荣誉。",
+      "officialUrl": "https://iffr.com/",
+      "archiveUrl": "https://iffr.com/",
+      "awards": []
+    },
+    {
+      "id": "new-york",
+      "name": "纽约电影节",
+      "region": "北美",
+      "category": "国际重要展映",
+      "tier": "国际重要节展",
+      "startYear": 1963,
+      "intro": "林肯中心主办的重要非竞赛电影节，重视电影艺术价值与年度代表作品。",
+      "officialUrl": "https://www.filmlinc.org/nyff/",
+      "archiveUrl": "https://www.filmlinc.org/nyff/",
+      "awards": []
+    },
+    {
+      "id": "telluride",
+      "name": "特柳赖德电影节",
+      "region": "北美",
+      "category": "国际重要展映",
+      "tier": "国际重要节展",
+      "startYear": 1974,
+      "intro": "以策展品质、年度作者电影发现和口碑传播著称，通常不设传统竞赛奖。",
+      "officialUrl": "https://www.telluridefilmfestival.org/",
+      "archiveUrl": "https://www.telluridefilmfestival.org/",
+      "awards": []
+    },
+    {
+      "id": "tribeca",
+      "name": "翠贝卡电影节",
+      "region": "北美",
+      "category": "综合节展",
+      "tier": "国际重要节展",
+      "startYear": 2002,
+      "intro": "纽约重要综合影像节展，覆盖剧情片、纪录片、短片、电视与沉浸式内容。",
+      "officialUrl": "https://tribecafilm.com/",
+      "archiveUrl": "https://tribecafilm.com/",
+      "awards": []
+    },
+    {
+      "id": "sxsw",
+      "name": "西南偏南电影与电视节",
+      "region": "北美",
+      "category": "综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1987,
+      "intro": "融合电影、电视、音乐与科技文化，强调新锐内容和跨媒介创新。",
+      "officialUrl": "https://www.sxsw.com/festivals/film/",
+      "archiveUrl": "https://www.sxsw.com/",
+      "awards": []
+    },
+    {
+      "id": "bfi-london",
+      "name": "英国电影协会伦敦电影节",
+      "region": "欧洲",
+      "category": "国际重要展映",
+      "tier": "国际重要节展",
+      "startYear": 1957,
+      "intro": "英国重要国际电影节，展示全球年度影片与英国本土创作。",
+      "officialUrl": "https://www.bfi.org.uk/london-film-festival",
+      "archiveUrl": "https://www.bfi.org.uk/london-film-festival",
+      "awards": []
+    },
+    {
+      "id": "idfa",
+      "name": "阿姆斯特丹国际纪录片电影节",
+      "region": "欧洲",
+      "category": "纪录片专项",
+      "tier": "国际重要节展",
+      "startYear": 1988,
+      "intro": "全球纪录片领域重要节展，关注作者纪录片与非虚构影像创新。",
+      "officialUrl": "https://www.idfa.nl/",
+      "archiveUrl": "https://www.idfa.nl/",
+      "awards": []
+    },
+    {
+      "id": "hotdocs",
+      "name": "加拿大Hot Docs纪录片节",
+      "region": "北美",
+      "category": "纪录片专项",
+      "tier": "FIAPF认证节展",
+      "startYear": 1993,
+      "intro": "北美重要纪录片节展与市场，连接创作者、发行机构和国际观众。",
+      "officialUrl": "https://hotdocs.ca/",
+      "archiveUrl": "https://hotdocs.ca/",
+      "awards": []
+    },
+    {
+      "id": "cphdox",
+      "name": "哥本哈根国际纪录片电影节",
+      "region": "欧洲",
+      "category": "纪录片专项",
+      "tier": "国际重要节展",
+      "startYear": 2003,
+      "intro": "欧洲重要纪录片节展，关注艺术表达、现实议题和跨媒介非虚构作品。",
+      "officialUrl": "https://cphdox.dk/",
+      "archiveUrl": "https://cphdox.dk/",
+      "awards": []
+    },
+    {
+      "id": "dok-leipzig",
+      "name": "莱比锡国际纪录片与动画电影节",
+      "region": "欧洲",
+      "category": "纪录片与动画",
+      "tier": "国际重要节展",
+      "startYear": 1955,
+      "intro": "历史悠久的纪录片与动画节展，重视非虚构影像和动画纪录片。",
+      "officialUrl": "https://www.dok-leipzig.de/",
+      "archiveUrl": "https://www.dok-leipzig.de/",
+      "awards": []
+    },
+    {
+      "id": "sheffield",
+      "name": "谢菲尔德纪录片节",
+      "region": "欧洲",
+      "category": "纪录片专项",
+      "tier": "国际重要节展",
+      "startYear": 1994,
+      "intro": "英国重要纪录片节展与行业市场，聚焦纪录片创作、发行和新形式。",
+      "officialUrl": "https://www.sheffdocfest.com/",
+      "archiveUrl": "https://www.sheffdocfest.com/",
+      "awards": []
+    },
+    {
+      "id": "sarajevo",
+      "name": "萨拉热窝电影节",
+      "region": "欧洲",
+      "category": "地区综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1995,
+      "intro": "东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。",
+      "officialUrl": "https://www.sff.ba/",
+      "archiveUrl": "https://www.sff.ba/",
+      "awards": []
+    },
+    {
+      "id": "thessaloniki",
+      "name": "塞萨洛尼基国际电影节",
+      "region": "欧洲",
+      "category": "地区综合节展",
+      "tier": "FIAPF认证节展",
+      "startYear": 1960,
+      "intro": "希腊重要国际电影节，关注欧洲及地中海地区电影与新导演。",
+      "officialUrl": "https://www.filmfestival.gr/",
+      "archiveUrl": "https://www.filmfestival.gr/",
+      "awards": []
+    },
+    {
+      "id": "sitges",
+      "name": "锡切斯国际奇幻电影节",
+      "region": "欧洲",
+      "category": "类型电影专项",
+      "tier": "FIAPF认证节展",
+      "startYear": 1968,
+      "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。",
+      "officialUrl": "https://sitgesfilmfestival.com/",
+      "archiveUrl": "https://sitgesfilmfestival.com/",
+      "awards": []
+    },
+    {
+      "id": "fantasia",
+      "name": "蒙特利尔奇幻电影节",
+      "region": "北美",
+      "category": "类型电影专项",
+      "tier": "国际重要节展",
+      "startYear": 1996,
+      "intro": "北美重要类型电影节展，集中展示奇幻、恐怖、动作与亚洲类型电影。",
+      "officialUrl": "https://fantasiafestival.com/",
+      "archiveUrl": "https://fantasiafestival.com/",
+      "awards": []
+    },
+    {
+      "id": "hkiff",
+      "name": "香港国际电影节",
+      "region": "亚洲",
+      "category": "地区综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1977,
+      "intro": "亚洲历史悠久的重要电影节展，关注华语电影、亚洲新作与世界电影经典。",
+      "officialUrl": "https://www.hkiff.org.hk/",
+      "archiveUrl": "https://www.hkiff.org.hk/",
+      "awards": []
+    },
+    {
+      "id": "golden-horse",
+      "name": "台北金马影展",
+      "region": "亚洲",
+      "category": "华语电影奖项与展映",
+      "tier": "地区重要节展",
+      "startYear": 1962,
+      "intro": "华语电影重要奖项与影展平台，金马奖具有重要专业影响力。",
+      "officialUrl": "https://www.goldenhorse.org.tw/",
+      "archiveUrl": "https://www.goldenhorse.org.tw/",
+      "awards": []
+    },
+    {
+      "id": "pingyao",
+      "name": "平遥国际电影展",
+      "region": "亚洲",
+      "category": "作者电影专项",
+      "tier": "中国重要节展",
+      "startYear": 2017,
+      "intro": "贾樟柯发起，重视作者电影、新导演和全球电影文化交流。",
+      "officialUrl": "https://www.pyiffestival.com/",
+      "archiveUrl": "https://www.pyiffestival.com/",
+      "awards": []
+    },
+    {
+      "id": "first",
+      "name": "FIRST青年电影展",
+      "region": "亚洲",
+      "category": "青年电影专项",
+      "tier": "中国重要节展",
+      "startYear": 2006,
+      "intro": "中国青年电影创作的重要发现与扶持平台，关注青年导演和电影产业成长。",
+      "officialUrl": "https://www.firstfilm.org.cn/",
+      "archiveUrl": "https://www.firstfilm.org.cn/",
+      "awards": []
+    },
+    {
+      "id": "beijing",
+      "name": "北京国际电影节",
+      "region": "亚洲",
+      "category": "综合节展与创投",
+      "tier": "中国重要节展",
+      "startYear": 2011,
+      "intro": "中国重要国际电影节展，涵盖天坛奖、北京展映、项目创投和产业交流。",
+      "officialUrl": "https://www.bjiff.com/",
+      "archiveUrl": "https://www.bjiff.com/",
+      "awards": []
+    },
+    {
+      "id": "golden-rooster",
+      "name": "中国电影金鸡奖",
+      "region": "亚洲",
+      "category": "国家级电影奖项",
+      "tier": "中国重要奖项",
+      "startYear": 1981,
+      "intro": "中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。",
+      "officialUrl": "https://www.cfa.org.cn/",
+      "archiveUrl": "https://www.cfa.org.cn/",
+      "awards": []
+    },
+    {
+      "id": "changchun",
+      "name": "中国长春电影节",
+      "region": "亚洲",
+      "category": "综合节展",
+      "tier": "中国重要节展",
+      "startYear": 1992,
+      "intro": "中国重要电影节展之一，关注华语电影创作与产业发展。",
+      "officialUrl": "https://www.changchun.gov.cn/",
+      "archiveUrl": "https://www.changchun.gov.cn/",
+      "awards": []
+    },
+    {
+      "id": "sgiff",
+      "name": "新加坡国际电影节",
+      "region": "亚洲",
+      "category": "地区综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1987,
+      "intro": "东南亚重要国际电影节，支持区域电影、独立创作与亚洲新导演。",
+      "officialUrl": "https://sgiff.com/",
+      "archiveUrl": "https://sgiff.com/",
+      "awards": []
+    },
+    {
+      "id": "jeonju",
+      "name": "全州国际电影节",
+      "region": "亚洲",
+      "category": "独立与实验电影",
+      "tier": "国际重要节展",
+      "startYear": 2000,
+      "intro": "韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。",
+      "officialUrl": "https://www.jeonjufest.kr/",
+      "archiveUrl": "https://www.jeonjufest.kr/",
+      "awards": []
+    },
+    {
+      "id": "new-horizons",
+      "name": "新视野国际电影节",
+      "region": "欧洲",
+      "category": "作者电影专项",
+      "tier": "国际重要节展",
+      "startYear": 2001,
+      "intro": "波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。",
+      "officialUrl": "https://www.nowehoryzonty.pl/",
+      "archiveUrl": "https://www.nowehoryzonty.pl/",
+      "awards": []
+    },
+    {
+      "id": "sydney",
+      "name": "悉尼电影节",
+      "region": "大洋洲",
+      "category": "地区综合节展",
+      "tier": "FIAPF认证节展",
+      "startYear": 1954,
+      "intro": "澳大利亚重要电影节，展示本土与国际电影作品。",
+      "officialUrl": "https://www.sff.org.au/",
+      "archiveUrl": "https://www.sff.org.au/",
+      "awards": []
+    },
+    {
+      "id": "melbourne",
+      "name": "墨尔本国际电影节",
+      "region": "大洋洲",
+      "category": "地区综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1952,
+      "intro": "澳大利亚历史悠久的重要电影节，关注世界电影与澳洲本土创作。",
+      "officialUrl": "https://miff.com.au/",
+      "archiveUrl": "https://miff.com.au/",
+      "awards": []
+    },
+    {
+      "id": "vancouver",
+      "name": "温哥华国际电影节",
+      "region": "北美",
+      "category": "地区综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1982,
+      "intro": "加拿大西海岸重要电影节，覆盖国际剧情片、纪录片与加拿大电影。",
+      "officialUrl": "https://viff.org/",
+      "archiveUrl": "https://viff.org/",
+      "awards": []
+    },
+    {
+      "id": "seattle",
+      "name": "西雅图国际电影节",
+      "region": "北美",
+      "category": "地区综合节展",
+      "tier": "国际重要节展",
+      "startYear": 1976,
+      "intro": "北美重要观众型电影节之一，重视国际影片、独立电影与公众电影教育。",
+      "officialUrl": "https://www.siff.net/",
+      "archiveUrl": "https://www.siff.net/",
+      "awards": []
+    },
+    {
+      "id": "palm-springs",
+      "name": "棕榈泉国际电影节",
+      "region": "北美",
+      "category": "国际电影展映",
+      "tier": "国际重要节展",
+      "startYear": 1990,
+      "intro": "国际电影与奥斯卡国际影片奖季的重要展映平台。",
+      "officialUrl": "https://www.psfilmfest.org/",
+      "archiveUrl": "https://www.psfilmfest.org/",
+      "awards": []
+    },
+    {
+      "id": "fajr",
+      "name": "曙光国际电影节",
+      "region": "亚洲",
+      "category": "地区综合节展",
+      "tier": "FIAPF认证节展",
+      "startYear": 1982,
+      "intro": "伊朗重要国际电影节，呈现伊朗电影及地区电影创作。",
+      "officialUrl": "https://www.fajriff.com/",
+      "archiveUrl": "https://www.fajriff.com/",
+      "awards": []
+    },
+    {
+      "id": "kerala",
+      "name": "喀拉拉邦国际电影节",
+      "region": "亚洲",
+      "category": "地区综合节展",
+      "tier": "FIAPF认证节展",
+      "startYear": 1996,
+      "intro": "印度重要公共电影文化节展，关注世界电影、亚洲电影和独立作者。",
+      "officialUrl": "https://www.iffk.in/",
+      "archiveUrl": "https://www.iffk.in/",
+      "awards": []
+    },
+    {
+      "id": "kolkata",
+      "name": "加尔各答国际电影节",
+      "region": "亚洲",
+      "category": "地区综合节展",
+      "tier": "FIAPF认证节展",
+      "startYear": 1995,
+      "intro": "印度重要国际电影节，关注印度多语种电影与世界电影。",
+      "officialUrl": "https://kiff.in/",
+      "archiveUrl": "https://kiff.in/",
+      "awards": []
+    },
+    {
+      "id": "tampere",
+      "name": "坦佩雷电影节",
+      "region": "欧洲",
+      "category": "短片专项",
+      "tier": "FIAPF认证节展",
+      "startYear": 1969,
+      "intro": "世界重要短片电影节之一，关注短片创作、青年作者与影像实验。",
+      "officialUrl": "https://tamperefilmfestival.fi/",
+      "archiveUrl": "https://tamperefilmfestival.fi/",
+      "awards": []
+    },
+    {
+      "id": "torino",
+      "name": "都灵电影节",
+      "region": "欧洲",
+      "category": "作者电影专项",
+      "tier": "FIAPF认证节展",
+      "startYear": 1982,
+      "intro": "意大利重要作者电影节，关注独立电影、新导演与电影语言探索。",
+      "officialUrl": "https://www.torinofilmfest.org/",
+      "archiveUrl": "https://www.torinofilmfest.org/",
+      "awards": []
+    },
+    {
+      "id": "fantastic-fest",
+      "name": "Fantastic Fest",
+      "region": "北美",
+      "category": "类型电影专项",
+      "tier": "国际重要节展",
+      "startYear": 2005,
+      "intro": "美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。",
+      "officialUrl": "https://fantasticfest.com/",
+      "archiveUrl": "https://fantasticfest.com/",
+      "awards": []
+    },
+    {
+      "id": "new-york-asian",
+      "name": "纽约亚洲电影节",
+      "region": "北美",
+      "category": "亚洲电影专项",
+      "tier": "地区重要节展",
+      "startYear": 2002,
+      "intro": "北美重要亚洲电影展映平台，推动东亚与东南亚类型及作者电影传播。",
+      "officialUrl": "https://www.nyaff.org/",
+      "archiveUrl": "https://www.nyaff.org/",
+      "awards": []
+    },
+    {
+      "id": "oscars",
+      "name": "奥斯卡金像奖（美国电影艺术与科学学院奖）",
+      "region": "北美",
+      "category": "国际电影奖项",
+      "tier": "全球主流电影奖项",
+      "startYear": 1929,
+      "intro": "由美国电影艺术与科学学院主办的年度电影奖项。自1929年首届颁奖以来，奖项覆盖最佳影片、导演、表演、编剧、技术部门、纪录片与动画等类别。奥斯卡并非电影节竞赛，不设单一评审团；获奖结果由学院相应成员依规则投票产生。",
+      "officialUrl": "https://www.oscars.org/oscars",
+      "archiveUrl": "https://awardsdatabase.oscars.org/",
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第98届（表彰2025年上映影片）",
+          "jury": "美国电影艺术与科学学院相应分支及合资格成员依各奖项规则投票；非评审团制。",
+          "theme": "学院未设官方年度主题。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026",
+          "films": [
+            {
+              "title": "One Battle After Another（《一战再战》）",
+              "awards": [
+                "最佳影片",
+                "最佳导演（保罗·托马斯·安德森）",
+                "最佳改编剧本（保罗·托马斯·安德森）",
+                "最佳男配角（西恩·潘）",
+                "最佳剪辑"
+              ],
+              "country": "美国",
+              "director": "保罗·托马斯·安德森",
+              "writer": "保罗·托马斯·安德森",
+              "synopsis": "一名前革命者为寻找并保护女儿重新卷入旧日政治冲突，个人关系与时代暴力交织。"
+            },
+            {
+              "title": "Sinners（《罪人》）",
+              "awards": [
+                "最佳原创剧本（瑞恩·库格勒）",
+                "最佳男主角（迈克尔·B·乔丹）",
+                "最佳摄影",
+                "最佳原创配乐"
+              ],
+              "country": "美国",
+              "director": "瑞恩·库格勒",
+              "writer": "瑞恩·库格勒",
+              "synopsis": "一对双胞胎兄弟回到密西西比经营音乐酒馆，却在家族记忆与超自然威胁中遭遇生存危机。"
+            },
+            {
+              "title": "KPop Demon Hunters（《K-POP：猎魔女团》）",
+              "awards": [
+                "最佳动画长片",
+                "最佳原创歌曲（Golden）"
+              ],
+              "country": "美国",
+              "director": "玛吉·康、克里斯·阿佩尔汉斯",
+              "writer": "玛吉·康、克里斯·阿佩尔汉斯等",
+              "synopsis": "一支走红的K-pop女团在舞台之外承担秘密使命，以音乐与团队协作对抗超自然威胁。"
+            },
+            {
+              "title": "Frankenstein（《弗兰肯斯坦》）",
+              "awards": [
+                "最佳制作设计",
+                "最佳服装设计",
+                "最佳化妆与发型设计"
+              ],
+              "country": "美国、墨西哥",
+              "director": "吉尔莫·德尔·托罗",
+              "writer": "吉尔莫·德尔·托罗",
+              "synopsis": "科学家创造出生命后，创造者与造物之间的关系演变为关于孤独、责任与人性边界的悲剧。"
+            },
+            {
+              "title": "Hamnet（《哈姆奈特》）",
+              "awards": [
+                "最佳女主角（杰西·巴克利）"
+              ],
+              "country": "英国、美国",
+              "director": "赵婷",
+              "writer": "赵婷、玛吉·奥法雷尔",
+              "synopsis": "以莎士比亚家庭经历为背景，描绘丧子之痛、婚姻关系与艺术创作之间的情感联系。"
+            },
+            {
+              "title": "F1（《F1：狂飙飞车》）",
+              "awards": [
+                "最佳音响"
+              ],
+              "country": "美国",
+              "director": "约瑟夫·科辛斯基",
+              "writer": "埃伦·克鲁格",
+              "synopsis": "一位曾经的赛车明星重返一级方程式赛场，与年轻队友并肩作战，帮助车队重回竞争行列。"
+            },
+            {
+              "title": "Avatar: Fire and Ash（《阿凡达：火与烬》）",
+              "awards": [
+                "最佳视觉效果"
+              ],
+              "country": "美国",
+              "director": "詹姆斯·卡梅隆",
+              "writer": "詹姆斯·卡梅隆、瑞克·杰法、阿曼达·西尔弗等",
+              "synopsis": "杰克与奈蒂莉一家在潘多拉面对新的部族冲突与生态威胁，故事继续拓展纳美人的社会与世界。"
+            },
+            {
+              "title": "Sentimental Value（《情感价值》）",
+              "awards": [
+                "最佳国际影片（挪威代表作）"
+              ],
+              "country": "挪威",
+              "director": "约阿希姆·提尔",
+              "writer": "约阿希姆·提尔、埃斯基尔·沃格特",
+              "synopsis": "一对姐妹与疏远多年的父亲重新相遇，家庭记忆、艺术创作和代际关系逐渐交织。"
+            },
+            {
+              "title": "Mr. Nobody Against Putin",
+              "awards": [
+                "最佳纪录长片"
+              ],
+              "country": "丹麦、捷克等",
+              "director": "大卫·博伦斯坦",
+              "writer": "大卫·博伦斯坦、帕维尔·塔兰金",
+              "synopsis": "通过一名俄罗斯学校教师的影像记录，观察战争背景下学校生活与国家宣传对日常生活的影响。"
+            },
+            {
+              "title": "All the Empty Rooms",
+              "awards": [
+                "最佳纪录短片"
+              ],
+              "country": "美国",
+              "director": "乔舒亚·塞夫特尔",
+              "writer": "乔舒亚·塞夫特尔、康纳尔·琼斯",
+              "synopsis": "以儿童因枪支暴力失去生命后的空房间为线索，呈现家庭创伤与公共议题。"
+            },
+            {
+              "title": "The Girl Who Cried Pearls",
+              "awards": [
+                "最佳动画短片"
+              ],
+              "country": "加拿大",
+              "director": "克里斯·拉维斯、麦切克·什切尔博夫斯基",
+              "writer": "克里斯·拉维斯、麦切克·什切尔博夫斯基",
+              "synopsis": "以寓言式动画讲述一名女孩的眼泪与一段关于贪欲、情感和命运的故事。"
+            },
+            {
+              "title": "The Singers",
+              "awards": [
+                "最佳真人短片（并列）"
+              ],
+              "country": "美国",
+              "director": "萨姆·A·戴维斯",
+              "writer": "萨姆·A·戴维斯、杰克·皮亚特",
+              "synopsis": "一群陌生人在酒吧通过歌声建立短暂联结，日常空间成为情感交流现场。"
+            },
+            {
+              "title": "Two People Exchanging Saliva",
+              "awards": [
+                "最佳真人短片（并列）"
+              ],
+              "country": "法国",
+              "director": "亚历山大·辛格、娜塔莉·穆斯特亚塔",
+              "writer": "亚历山大·辛格、娜塔莉·穆斯特亚塔",
+              "synopsis": "在亲密接触受到严苛规训的反乌托邦社会里，两个人之间的微小越界引发连锁变化。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "奖项档案按届次保存；同一影片如获多个奖项，在该届只保留一条影片记录，并将奖项合并列出。",
+    "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
+    "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
+  ]
+}
