@@ -2,6 +2,7 @@ export function splitSqlStatements(source) {
   const statements = []
   let statement = ''
   let quote = null
+  let escapeString = false
   let dollarTag = null
   let lineComment = false
   let blockDepth = 0
@@ -50,6 +51,7 @@ export function splitSqlStatements(source) {
           i += 1
         } else {
           quote = null
+          escapeString = false
         }
       }
       continue
@@ -65,6 +67,7 @@ export function splitSqlStatements(source) {
       i += 1
     } else if (char === "'" || char === '"') {
       quote = char
+      escapeString = char === "'" && /[eE]/.test(source[i - 1] ?? '') && (i < 2 || !/[A-Za-z0-9_$]/.test(source[i - 2]))
       statement += char
     } else if (char === '$') {
       const match = source.slice(i).match(/^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/)
