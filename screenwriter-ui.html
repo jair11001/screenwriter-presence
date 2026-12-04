@@ -731,18 +731,18 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
   var all=locals.concat(centrals,[end]),size=all.reduce(function(a,b){return a+b.length},0),out=new Uint8Array(size),at=0;all.forEach(function(x){out.set(x,at);at+=x.length});return out
  }
  function makeDocx(title,blocks,summary){
-  var escx=xml,paragraphs='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="5400" w:after="600"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:b/><w:sz w:val="48"/></w:rPr><w:t>'+escx(title)+'</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:sz w:val="28"/></w:rPr><w:t>电影文学剧本</w:t></w:r></w:p><w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  var escx=xml,paragraphs='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="5400" w:after="600"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:b/><w:sz w:val="48"/></w:rPr><w:t>'+escx(title)+'</w:t></w:r></w:p><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:sz w:val="28"/></w:rPr><w:t>'+escx(ST.proj.type)+'正文</w:t></w:r></w:p><w:p><w:r><w:br w:type="page"/></w:r></w:p>';
   if(summary){paragraphs+='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="360"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:b/><w:sz w:val="28"/></w:rPr><w:t>故事梗概</w:t></w:r></w:p>';String(summary).split(/\n+/).forEach(function(line){if(line.trim())paragraphs+='<w:p><w:pPr><w:spacing w:line="360" w:lineRule="auto"/><w:ind w:firstLine="420"/></w:pPr><w:r><w:rPr><w:rFonts w:eastAsia="宋体"/><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">'+escx(line)+'</w:t></w:r></w:p>'});paragraphs+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'}
-  paragraphs+='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="360"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>电影剧本</w:t></w:r></w:p>';
+  paragraphs+='<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="360"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>'+escx(ST.proj.type)+'正文</w:t></w:r></w:p>';
   blocks.forEach(function(row){
    var t=row[0],v=row[1]||"";if(t==="pb"){paragraphs+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';return}
    var ppr='<w:spacing w:line="360" w:lineRule="auto" w:after="80"/>';
-   if(t==="s")ppr+='<w:keepNext/><w:ind w:firstLine="420"/>';
+   if(t===(SCRIPT_ACTIVE.unitKey||"s"))ppr+='<w:keepNext/><w:ind w:firstLine="420"/>';
    else if(t==="c")ppr+='<w:jc w:val="center"/><w:keepNext/>';
    else if(t==="d")ppr+='<w:ind w:left="2400" w:right="2400"/>';
    else ppr+='<w:ind w:firstLine="420"/>';
    var rpr='<w:rFonts w:ascii="SimSun" w:hAnsi="SimSun" w:eastAsia="宋体"/><w:sz w:val="24"/>';
-   if(t==="s")rpr+='<w:b/>';
+   if(t===(SCRIPT_ACTIVE.unitKey||"s"))rpr+='<w:b/>';
    if(t==="b")rpr+='<w:i/>';
    paragraphs+='<w:p><w:pPr>'+ppr+'</w:pPr><w:r><w:rPr>'+rpr+'</w:rPr><w:t xml:space="preserve">'+escx(v)+'</w:t></w:r></w:p>'
   });
@@ -812,7 +812,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
    download(title+"—分镜头表.csv","text/csv;charset=utf-8","\ufeff"+csv);return{downloaded:true}
   }
   var blocks=model.b||[];
-  if(opt.format==="txt"){var txt=ST.kind==="script"?blocks.map(function(x){var t=x[0],v=x[1];return t==="s"?"\n"+v:t==="c"?"\n          "+v:t==="d"?"     "+v:t==="b"?"（"+v+"）":t==="t"?"\n"+v:v}).join("\n"):materialLines(model,pa).join("\n");download(title+".txt","text/plain;charset=utf-8",txt);return{downloaded:true}}
+  if(opt.format==="txt"){var txt=ST.kind==="script"?blocks.map(function(x){var t=x[0],v=x[1];return t===(SCRIPT_ACTIVE.unitKey||"s")?"\n"+v:t==="c"?"\n          "+v:t==="d"?"     "+v:t==="b"?"（"+v+"）":t==="t"?"\n"+v:v}).join("\n"):materialLines(model,pa).join("\n");download(title+".txt","text/plain;charset=utf-8",txt);return{downloaded:true}}
   if(opt.format==="docx"&&ST.kind!=="script"){download(title+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",makeMaterialDocx(title,(curDoc()&&curDoc().name)||"创作材料",materialLines(model,pa)));return{downloaded:true}}
   if(opt.format==="fdx"){var map={s:"Scene Heading",c:"Character",d:"Dialogue",b:"Parenthetical",t:"Transition",pb:"Page Break","":"Action"};var body=blocks.map(function(x){return'<Paragraph Type="'+(map[x[0]]||"Action")+'"><Text>'+xml(x[1])+'</Text></Paragraph>'}).join("");download(title+".fdx","application/xml;charset=utf-8",'<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="5"><Content>'+body+'</Content></FinalDraft>');return{downloaded:true}}
   if(opt.format==="docx"){if(ST.kind!=="script")error("DOCX 文学剧本导出仅适用于剧本正文");var summaryDoc=ST.docs.find(function(x){return x.kind==="submission"})||ST.docs.find(function(x){return x.kind==="synopsis"}),summary="";if(summaryDoc){var sm=(await req("/api/materials/"+encodeURIComponent(summaryDoc.id))).material;summary=plain(sm.content_json)}download(title+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",makeDocx(title,blocks,summary));return{downloaded:true}}
@@ -1067,7 +1067,7 @@ function loadHome(){
   ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
   var p=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
   if(p)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(p.type)+'</span><h2>'+esc(p.title)+'</h2><span class="mute">最近更新于 '+fmt(p.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(p.id)+'">继续创作</button></div>';
-  var h='<header class="archive-summary"><div><span>PROJECT ARCHIVE</span><h2>项目档案</h2><p>按创作类型整理，最近更新的项目优先显示。</p></div><b>'+ps.length+'<small>个项目</small></b></header>',order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","其他视听项目"],groups=[];
+  var h='<header class="archive-summary"><div><span>PROJECT ARCHIVE</span><h2>项目档案</h2><p>按创作类型整理，最近更新的项目优先显示。</p></div><b>'+ps.length+'<small>个项目</small></b></header>',order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"],groups=[];
   ps.sort(function(a,b){var ai=order.indexOf(a.type),bi=order.indexOf(b.type);return(ai<0?99:ai)-(bi<0?99:bi)||new Date(b.updatedAt)-new Date(a.updatedAt)});
   ps.forEach(function(p){var g=groups.find(function(x){return x.type===p.type});if(!g){g={type:p.type,items:[]};groups.push(g)}g.items.push(p)});
   groups.forEach(function(g,i){h+='<section class="project-group" data-kind="'+esc(g.type)+'"><div class="project-group-head"><span class="group-index">'+("0"+(i+1)).slice(-2)+'</span><b>'+esc(g.type)+'</b><span class="group-count">'+g.items.length+' 个项目</span></div><div class="project-group-grid">';g.items.forEach(function(p){h+='<article class="project-card" data-kind="'+esc(p.type)+'"><button class="pj" data-type="'+esc(p.type)+'" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button><button class="project-delete" data-delete="'+esc(p.id)+'" title="删除项目" aria-label="删除项目">×</button></article>'});h+='</div></section>'});
@@ -1596,7 +1596,7 @@ function asst(p){
  a.style.display="flex";var t=p?p.dataset.t||"":"";
  if(SCRIPT_ACTIVE!==SCRIPT_FORMATS["电影"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["短片"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["电视剧"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["网络剧"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["网络微短剧"]&&SCRIPT_ACTIVE!==SCRIPT_FORMATS["动画"]){
   if(ST.ap===p&&a.dataset.k===t)return;ST.ap=p;a.dataset.k=t;
-  var index={"":0,s:1,c:2,d:3,b:4,t:5}[t],hint=SCRIPT_ACTIVE.hints[index==null?0:index],examples={
+  var index=t===(SCRIPT_ACTIVE.unitKey||"s")?1:{"":0,c:2,d:3,b:4,t:5}[t],hint=SCRIPT_ACTIVE.hints[index==null?0:index],examples={
    "纪录片":["观察现场","人物行动","采访提问","同期声原话","解说信息","档案出处"],
    "综艺":["流程节点","环节任务","主持串词","嘉宾指令","屏幕字幕","音乐起落"],
    "Vlog":["画面细节","镜头段落","出镜者","口播句子","地点字幕","环境声"],
