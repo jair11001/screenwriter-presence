@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -12,16 +12,16 @@ const [html, headerTemplate, redirects] = await Promise.all([
   readFile(resolve(root, 'public/_redirects'), 'utf8'),
 ])
 
-const markup = html.replace(/<!--[\\s\\S]*?-->/g, '')
+const markup = html.replace(/<!--[\s\S]*?-->/g, '')
 const hashes = new Set()
-const inlineScripts = [...markup.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-  .filter((match) => !/\\bsrc\\s*=/.test(match[1]) && match[2].trim())
+const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter((match) => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 
 for (const match of inlineScripts) {
   hashes.add(createHash('sha256').update(match[2]).digest('base64'))
 }
 
-const eventHandlers = [...markup.matchAll(/\\son[a-z]+\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))/gi)]
+const eventHandlers = [...markup.matchAll(/\son[a-z]+\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)]
 for (const match of eventHandlers) {
   const value = match[1] ?? match[2] ?? match[3] ?? ''
   if (value) hashes.add(createHash('sha256').update(value).digest('base64'))
@@ -31,7 +31,7 @@ const scriptSources = ["'self'"]
 if (eventHandlers.length) scriptSources.push("'unsafe-hashes'")
 for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 
-const policies = headerTemplate.match(/script-src\\s+[^;]+/g) ?? []
+const policies = headerTemplate.match(/script-src\s+[^;]+/g) ?? []
 if (policies.length !== 1) {
   throw new Error('public/_headers must contain exactly one script-src directive.')
 }
@@ -40,13 +40,13 @@ const headers = headerTemplate.replace(policies[0], 'script-src ' + scriptSource
 if (!headers.includes('Content-Security-Policy:')) {
   throw new Error('Content-Security-Policy header is missing.')
 }
-if (!redirects.trim().split(/\\r?\\n/).includes('/* /index.html 200')) {
+if (!redirects.trim().split(/\r?\n/).includes('/* /index.html 200')) {
   throw new Error('The Pages root route must resolve to /index.html.')
 }
 if (!html.trimStart().startsWith('<!DOCTYPE html>') || !inlineScripts.length) {
   throw new Error('The sole HTML application source is invalid or has no inline application script.')
 }
-if (/id=["']root["']|src=["']\\/src\\/main\\.tsx["']|@vite\\/client/i.test(markup)) {
+if (/id=["']root["']|src=["']\/src\/main\.tsx["']|@vite\/client/i.test(markup)) {
   throw new Error('A secondary React/Vite application entry was found.')
 }
 
