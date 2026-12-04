@@ -684,10 +684,12 @@ export default function App() {
       const parsed=await parseScreenplayFile(file)
       if(!(await confirmAction('导入剧本','已识别 '+parsed.length+' 场。系统将按场次拆分为可编辑的场景标题、动作、人物、对白和转场记录。是否导入？','导入 '+parsed.length+' 场')))return
       const episodeNumber=episodes.find(item=>String(item.id)===episodeId)?.episode_number
+      const usedNumbers=(episodeId?scenes.filter(item=>String(item.episode_id)===episodeId):projectScenes).map(item=>({scene_number:item.scene_number}))
       for(let index=0;index<parsed.length;index++){
         if(activeProjectIdRef.current!==projectId)throw new Error('项目已切换，导入已停止')
         const scene=parsed[index]
-        const number=episodeId?String(episodeNumber??1)+'-'+String(index+1).padStart(2,'0'):String(projectScenes.length+index+1).padStart(2,'0')
+        const number=nextSceneNumber(usedNumbers,episodeId?Number(episodeNumber??1):null)
+        usedNumbers.push({scene_number:number})
         const created=await api.createProjectScene(projectId,{episodeId,heading:scene.heading,sceneNumber:number})
         await api.updateScene(created.scene.id,{heading:scene.heading,contentJson:{html:scene.html},plainText:scene.plainText},created.scene.updated_at)
         imported++
