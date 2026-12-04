@@ -17,7 +17,7 @@ try{
  await page.route('**/api/**',async route=>{
   const req=route.request(),url=new URL(req.url()),path=url.pathname,method=req.method()
   const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)})
-  if(path==='/api/auth/register'&&method==='POST')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'user',project_limit:10,status:'active'},token:'standalone-qa-token'},201)
+  if(path==='/api/auth/register'&&method==='POST')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'admin',project_limit:10,status:'active'},token:'standalone-qa-token'},201)
   if(path==='/api/auth/me')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'user',project_limit:10,status:'active'}})
   if(path==='/api/projects'&&method==='GET')return json({projects:[{id:projectId,title:'移动端验收项目',project_type:'电影',status:'创作中',updated_at:updatedAt}]})
   if(path===`/api/projects/${projectId}/materials`)return json({materials:[
@@ -33,6 +33,11 @@ try{
    storedContent=body.contentJson
    return json({material:{id:path.split('/').pop(),updated_at:new Date().toISOString(),target_min_words:null,target_max_words:null}})
   }
+  if(path==='/api/admin/users'&&method==='GET')return json({users:[
+   {id:'qa-user',email:'writer@example.invalid',role:'admin',status:'active',project_limit:10,project_count:1,created_at:updatedAt},
+   {id:'other-user',email:'another@example.invalid',role:'user',status:'active',project_limit:10,project_count:2,created_at:updatedAt}
+  ]})
+  if(path.startsWith('/api/admin/users/')&&method==='PATCH')return json({user:{id:path.split('/').pop(),status:'active',project_limit:10}})
   if(path.endsWith('/revisions')&&method==='GET')return json({revisions:[]})
   return json({error:'Unexpected QA request '+method+' '+path},404)
  })
@@ -68,6 +73,11 @@ try{
  }
  const dimensions=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}))
  if(dimensions.scroll>dimensions.viewport+1)throw new Error('Mobile horizontal overflow: '+JSON.stringify(dimensions))
+ await page.locator('#admin-nav').waitFor({state:'visible'})
+ await page.locator('#admin-nav').click()
+ await page.locator('#admin-list').waitFor()
+ if(!(await page.locator('#admin-list').innerText()).includes('another@example.invalid'))throw new Error('Admin UI did not list accounts')
+ await page.locator('[data-admin-revoke="other-user"]').click()
  await page.screenshot({path:'artifacts/standalone-mobile.png',fullPage:true})
  if(failures.length)throw new Error(failures.join(' | '))
  console.log('Standalone writer UI checks passed: mobile material navigation, panel navigation, local draft restoration after refresh, and subsequent cloud synchronization.')
