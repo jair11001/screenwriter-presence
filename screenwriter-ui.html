@@ -1361,7 +1361,7 @@ function renderFestivalCatalogue(){
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展档案…";return}
  var festivals=data.festivals||[];
  var totalFilms=festivals.reduce(function(n,f){return n+(f.awards||[]).reduce(function(m,e){return m+(e.films||[]).length},0)},0);
- var withArchive=festivals.filter(function(f){return(f.awards||[]).length}).length;
+ var withArchive=festivals.filter(function(f){return f.archiveStatus==="已有获奖档案"}).length;
  var pendingAwards=festivals.filter(function(f){return f.archiveStatus==="获奖档案待补录"}).length;
  var nonCompetitive=festivals.filter(function(f){return f.archiveStatus==="非竞赛型节展"}).length;
  var intro=document.createElement("section");intro.className="festival-editorial-intro";
