@@ -1503,13 +1503,13 @@ function loadHome(){
   ST.ps=ps;
   $("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
   var recent=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
-  if(recent)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(recent.type||"项目")+'</span><h2>'+esc(recent.title)+'</h2><span class="mute">最近更新于 '+fmt(recent.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(recent.id)+'">继续创作</button></div>';
+  if(recent)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(recent.type==="其他视听项目"?"历史项目":recent.type||"项目")+'</span><h2>'+esc(recent.title)+'</h2><span class="mute">最近更新于 '+fmt(recent.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(recent.id)+'">继续创作</button></div>';
   var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","历史项目"];
   var shell='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2><p>按创作类型归档；支持按名称、类型和状态快速检索。</p></div><b>'+ps.length+'<small>个项目</small></b></header><div class="project-archive-controls"><label class="project-archive-search"><span>搜索项目</span><input class="in" id="archive-search" type="search" placeholder="输入项目名称、创作类型或状态" aria-label="搜索项目档案"></label><label class="project-archive-type"><span>创作类型</span><select class="in" id="archive-type-filter" aria-label="筛选项目类型"><option value="">全部类型</option></select></label><span class="project-archive-count" id="archive-count" aria-live="polite"></span></div><div class="project-archive-groups" id="project-archive-groups"></div></div><button class="pj new" id="np">＋　开启一个新故事</button>';
   $("pg").innerHTML=shell;
-  var search=$("archive-search"),typeFilter=$("archive-type-filter"),count=$("archive-count"),groupsRoot=$("project-archive-groups");
-  order.forEach(function(type){var exists=ps.some(function(p){var t=p.type==="其他视听项目"||!p.type?"历史项目":p.type;return t===type});if(exists){var option=document.createElement("option");option.value=type;option.textContent=type;typeFilter.appendChild(option)}});
-  function displayType(p){return p.type==="其他视听项目"||!p.type?"历史项目":p.type}
+  var search=$("archive-search"),typeFilter=$("archive-type-filter"),count=$("archive-count"),groupsRoot=$("project-archive-groups"),projectTypes=order.slice(0,14);
+  function displayType(p){return projectTypes.indexOf(p.type)>=0?p.type:"历史项目"}
+  order.forEach(function(type){var exists=ps.some(function(p){return displayType(p)===type});if(exists){var option=document.createElement("option");option.value=type;option.textContent=type;typeFilter.appendChild(option)}});
   function renderArchive(){
    var q=search.value.trim().toLowerCase(),selectedType=typeFilter.value;
    var filtered=ps.filter(function(p){var type=displayType(p),text=[p.title,type,p.type,p.status].join(" ").toLowerCase();return(!selectedType||type===selectedType)&&(!q||text.indexOf(q)>=0)});
