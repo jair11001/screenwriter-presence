@@ -886,7 +886,7 @@ function renderScreenwritingLibrary(data){
  var groups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
  groups.forEach(function(group){
   var people=(data.writers||[]).filter(function(w){return w.group===group});
-  var section=document.createElement("section");section.className="library-writer-group";section.dataset.group=group;
+  var section=document.createElement("article");section.className="library-writer-group";section.dataset.group=group;
   var h=document.createElement("h3");h.textContent=group+" · "+people.length+" 位";section.appendChild(h);
   var grid=document.createElement("div");grid.className="library-writer-grid";
   people.forEach(function(w){
@@ -1025,7 +1025,7 @@ function renderFestivalCatalogue(){
  var regions=["欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"];
  var sections={};
  regions.forEach(function(region){var items=data.festivals.filter(function(f){return f.region===region});if(!items.length)return;
-  var section=document.createElement("section");section.className="festival-region";section.dataset.region=region;
+  var section=document.createElement("article");section.className="festival-region";section.dataset.region=region;
   var h=document.createElement("h3");h.textContent=region+" · "+items.length+" 项";section.appendChild(h);
   var grid=document.createElement("div");grid.className="festival-card-grid";
   items.forEach(function(f){var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.category+" "+f.tier).toLowerCase();
