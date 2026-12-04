@@ -44,6 +44,21 @@ async function loadTypeScriptModule(path) {
 const materials = await loadTypeScriptModule('../src/domain/materials.ts')
 const workflows = await loadTypeScriptModule('../src/domain/workflows.ts')
 const projectTypeModule = await loadTypeScriptModule('../src/domain/projectTypes.ts')
+
+const screenplayImport = await loadTypeScriptModule('../src/domain/screenplayImport.ts')
+const importedScenes = screenplayImport.groupImportedParagraphs([
+  {type:'sceneHeading',text:'内景 · 老矿区办公室 · 日'},
+  {type:'action',text:'桌上放着一张旧矿区地图。'},
+  {type:'characterCue',text:'老周'},
+  {type:'dialogue',text:'这里以前每天都有人进出。'},
+  {type:'sceneHeading',text:'外景 · 矿区道路 · 黄昏'},
+  {type:'action',text:'风卷起路边的尘土。'},
+])
+assert.equal(importedScenes.length,2,'script import must split text into separate scenes')
+assert.ok(importedScenes[0].html.includes('data-screenplay="sceneHeading"'),'imported scene headings must become native screenplay nodes')
+assert.ok(importedScenes[0].html.includes('data-screenplay="dialogue"'),'imported dialogue must become a native dialogue node')
+assert.ok(importedScenes[1].plainText.includes('风卷起路边的尘土'),'imported scene text must be preserved')
+
 const definitions = materials.materialTypeOptions
 assert.ok(definitions.length >= 25, 'the creative workspace must expose a broad set of writing templates')
 assert.deepEqual(materials.getDefaultMaterialTargets('一句话故事'),{min:30,max:100})
