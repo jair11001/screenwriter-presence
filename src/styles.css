@@ -701,3 +701,9 @@ a{color:inherit}
 @media(max-width:760px){.admin-summary{align-items:flex-start;flex-direction:column}.admin-page .page-intro{align-items:flex-start}}
 
 .submission-format-note,.import-format-note{margin:12px 0;padding:12px 14px;border-left:3px solid #bd9b65;background:rgba(189,155,101,.08);color:var(--muted);font-size:11px;line-height:1.8}
+
+.sw-material-row{display:flex;align-items:stretch;gap:3px}
+.sw-material-row .sw-material-item{flex:1;min-width:0}
+.sw-material-delete{width:28px;flex:0 0 28px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:var(--muted);opacity:.45;cursor:pointer}
+.sw-material-row:hover .sw-material-delete,.sw-material-delete:focus-visible{opacity:1}
+.sw-material-delete:hover{color:#b85f52;border-color:rgba(184,95,82,.28);background:rgba(184,95,82,.07)}
