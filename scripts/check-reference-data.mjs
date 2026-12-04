@@ -29,6 +29,25 @@ for (const type of expectedTypes) {
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
+assert.ok(festivals.festivals.every(f => f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl), "all festival entries must expose a sourced latest-edition record")
+assert.ok(festivals.festivals.every(f => ["已有获奖档案","获奖档案待补录","非竞赛型节展"].includes(f.archiveStatus)), "all festival entries must have an explicit archive status")
+assert.ok(festivals.festivals.every(f => Number.isInteger(f.latestVerifiedAwardYear) || f.latestVerifiedAwardYear === null), "latest verified award year must be explicit")
+const award2026Count = festivals.festivals.filter(f => (f.awards || []).some(e => e.year === 2026)).length
+assert.ok(award2026Count >= 40, "2026 official award layers must cover at least forty festivals")
+const allAwardFilmCount = festivals.festivals.reduce((n, f) => n + (f.awards || []).reduce((m, e) => m + (e.films || []).length, 0), 0)
+assert.ok(allAwardFilmCount >= 450, "festival archive must contain at least 450 film-award records")
+for (const festival of festivals.festivals) {
+  for (const edition of festival.awards || []) {
+    assert.ok(edition.edition && edition.sourceUrl && edition.jury && edition.theme, "edition metadata and source exist for " + festival.id + " " + edition.year)
+    assert.equal(new Set((edition.films || []).map(f => f.title)).size, (edition.films || []).length, "film titles are deduplicated in " + festival.id + " " + edition.year)
+    assert.ok((edition.films || []).every(f => f.title && f.awards?.length && f.country && f.director && f.writer && f.synopsis && /^https:\/\//.test(f.sourceUrl)), "film award record has complete explicit fields and source for " + festival.id + " " + edition.year)
+  }
+}
+assert.ok(festivals.coverageNote.includes(String(award2026Count) + "项已录入2026届官方获奖档案"), "festival coverage note must match current verified award coverage")
+assert.ok(festivals.festivals.some(f => f.archiveStatus === "非竞赛型节展"), "non-competitive festivals must be identified rather than given invented awards")
+assert.ok(festivals.festivals.some(f => f.id === "sxsw" && f.awards.some(e => e.year === 2026 && e.officialAudienceSourceUrl)), "SXSW 2026 archive must retain separate jury and audience award sources")
+assert.ok(festivals.festivals.some(f => f.id === "hkiff" && f.awards.some(e => e.year === 2026 && e.officialSourceUrl && e.officialArchiveUrl)), "HKIFF50 archive must retain official award video and programme booklet")
+assert.ok(festivals.festivals.some(f => f.id === "cairo" && f.awards.some(e => e.year === 2026 && e.officialArchiveUrl)), "Cairo 47th archive must distinguish official programme archive and award-list reporting")
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
 assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
 const oscar = festivals.festivals.find(f => f.id === "oscars");
