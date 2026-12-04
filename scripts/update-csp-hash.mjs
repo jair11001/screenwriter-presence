@@ -4,7 +4,9 @@ const html = await readFile('index.html', 'utf8')
 const app = await readFile('public/app.js', 'utf8')
 const headers = await readFile('public/_headers', 'utf8')
 
-if (/<script\b[^>]*>([\s\S]*?)<\/script>/i.test(html)) {
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
+if (inlineScripts.length) {
   throw new Error('Inline scripts are not allowed; load the application from public/app.js')
 }
 if (!/<script\b[^>]*src=["']\/app\.js["'][^>]*><\/script>/i.test(html)) {
