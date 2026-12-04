@@ -748,21 +748,21 @@ function startSubmissionSearch(){
  return submissionSearchPromise;
 }
 function submissionSeriesKey(title){
- return String(title||"").toLowerCase().replace(/第[一二三四五六七八九十百零〇\\d]+届/g,"").replace(/20\\d{2}/g,"")
-  .replace(/[（(][^）)]*[）)]/g,"").replace(/[“”‘’「」『』《》【】\\[\\]·：:，,。；;！!？?\\s]/g,"");
+ return String(title||"").toLowerCase().replace(/第[一二三四五六七八九十百零〇\d]+届/g,"").replace(/20\d{2}/g,"")
+  .replace(/[（(][^）)]*[）)]/g,"").replace(/[“”‘’「」『』《》【】\\[\\]·：:，,。；;！!？?\s]/g,"");
 }
 function mergeSubmissionGroups(fallback,live){
  return (fallback||[]).map(function(group){
   var found=(live||[]).find(function(x){return x.category===group.title});
   var merged=[].concat(found&&found.items||[],group.items||[]),seen={},items=[];
-  merged.forEach(function(item){if(!item||!item.title||!item.url)return;var key=item.seriesKey||submissionSeriesKey(item.title);if(seen[key])return;seen[key]=true;items.push(item)});
+  merged.forEach(function(item){if(!item||!item.title||!item.url)return;var key=submissionSeriesKey(item.title);if(seen[key])return;seen[key]=true;items.push(item)});
   items.sort(function(a,b){return String(b.publishedAt||"").localeCompare(String(a.publishedAt||""))});
   return {title:group.title,items:items.slice(0,5)};
  });
 }
 function renderSubmissionFeed(groups,checkedAt,status){
  var root=$("submission-content");renderWorkspaceSections(root,groups);
- var note=document.createElement("p");note.className="resource-note";
+ var note=document.createElement("p");note.className="resource-note";note.style.cssText="margin:0 0 14px;color:var(--mute);font-size:12px;line-height:1.8";
  note.textContent=status||(checkedAt?"最近核验："+new Date(checkedAt).toLocaleString("zh-CN")+" · 仅收录国家级、省级主管部门及省级文联/文艺家协会官网":"正在核验官方征集来源");
  root.prepend(note);
 }
