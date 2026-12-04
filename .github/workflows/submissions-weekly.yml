@@ -29,6 +29,10 @@ jobs:
           SUBMISSION_API: https://screenwriter-presence-api.shanshifilm.workers.dev/api/submissions/latest?refresh=bootstrap-20261204-v8&debug=1
         run: |
           set -euo pipefail
+          curl -L --silent --show-error --max-time 12 -A "Mozilla/5.0" -w "\\nGOOGLE_HTTP=%{http_code}\\n" "https://news.google.com/rss/search?q=%E7%94%B5%E5%BD%B1%E5%89%A7%E6%9C%AC%E5%BE%81%E9%9B%86&hl=zh-CN&gl=CN&ceid=CN:zh-Hans" -o /tmp/google-direct.rss
+          echo "Direct Google RSS sample:"
+          head -c 800 /tmp/google-direct.rss || true
+          echo
           curl --fail --silent --show-error --retry 3 --retry-delay 5 "$SUBMISSION_API" -o /tmp/submissions-source.json
           node --input-type=module <<'NODE'
           import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
