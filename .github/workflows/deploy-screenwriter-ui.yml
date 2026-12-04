@@ -108,7 +108,7 @@ jobs:
           const data = JSON.parse(fs.readFileSync("/tmp/pages-deployments.json", "utf8"));
           if (!data.success) throw new Error("Cloudflare Pages deployment list lookup failed");
           const url = process.env.DEPLOYMENT_URL.replace(/\/$/, "");
-          const deployment = (data.result || []).find(item => (item.url || "").replace(/\\/$/, "") === url);
+          const deployment = (data.result || []).find(item => (item.url || "").replace(/\/$/, "") === url);
           if (!deployment) throw new Error("The new Pages deployment URL was not found in the project deployment list: " + url);
           if (deployment.environment !== "production") throw new Error("The uploaded deployment is not production; environment=" + deployment.environment);
           console.log("Verified Cloudflare production deployment: " + deployment.url + " (" + deployment.environment + ")");
