@@ -42,7 +42,7 @@ export function splitSqlStatements(source) {
     }
     if (quote) {
       statement += char
-      if (quote === "'" && char === '\\' && i + 1 < source.length) {
+      if (quote === "'" && escapeString && char === '\\' && i + 1 < source.length) {
         statement += source[i + 1]
         i += 1
       } else if (char === quote) {
