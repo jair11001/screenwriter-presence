@@ -31,6 +31,17 @@ const scriptSources = ["'self'"]
 if (eventHandlers.length) scriptSources.push("'unsafe-hashes'")
 for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 
+const requiredCacheRules = [
+  '/data/film-festivals.json',
+  '/data/screenwriting-library.json',
+  '/data/submissions-weekly.json',
+]
+for (const path of requiredCacheRules) {
+  if (!headerTemplate.includes(path + '\n  Cache-Control:')) {
+    throw new Error('Active Pages header template is missing the static cache policy for ' + path)
+  }
+}
+
 const policies = headerTemplate.match(/script-src\s+[^;]+/g) ?? []
 if (policies.length !== 1) {
   throw new Error('public/_headers must contain exactly one script-src directive.')

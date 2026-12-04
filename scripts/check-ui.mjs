@@ -4,6 +4,7 @@ import vm from 'node:vm'
 
 const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
+const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
 new vm.Script(scripts[0][1], { filename: 'screenwriter-ui.html' })
@@ -45,3 +46,7 @@ assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background
 console.log('UI source test passed: inline JavaScript parses and production auth, import, export, drafts, deletion and admin workflows are present.')
 
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'unused legacy presentation and submission helpers must stay removed');
+
+for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
+  assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
+}

@@ -10,7 +10,7 @@
 - **数据：** PostgreSQL（Neon）。
 - **数据库结构：** `db/schema.sql`；增量变更由 `db/migrations/` 管理。
 
-Pages 与 Worker 是两个独立部署单元。Pages 推送部署不会迁移数据库或发布 Worker；Worker 发布不会重新构建或发布 Pages。
+Pages 与 Worker 是两个独立部署单元。Pages 推送部署不会迁移数据库或发布 Worker；Worker 发布不会重新构建或发布 Pages。Pages 自动保留 Cloudflare 部署历史和预览部署，不执行无差别清理。
 
 ## 本地开发
 
@@ -67,7 +67,7 @@ DATABASE_URL="你的 Neon 连接字符串" npm run db:migrate
 ### Cloudflare Worker API
 
 - 工作流：`.github/workflows/deploy-worker.yml`
-- 触发：在 GitHub Actions 中手动运行 **Deploy Worker API**。
+- 触发：推送修改 `worker/**`、`db/migrations/**`、`db/schema.sql`、`scripts/migrate.mjs` 或 `wrangler.toml` 的主干提交时自动运行；也可在 GitHub Actions 中手动运行 **Deploy Worker API**。
 - 发布：检查 Worker、执行数据库迁移、配置 Worker Secrets、部署 API 并验证健康检查。
 - API 健康检查：<https://screenwriter-presence-api.shanshifilm.workers.dev/api/health>
 
@@ -102,7 +102,7 @@ GitHub Actions 需要配置以下 Secrets：
 
 - 数据文件：`public/data/film-festivals.json`；目前收录56项国际主流、专项及地区重要节展/奖项，包含FIAPF 2026新认证体系中的17项A类节展，并补充平遥国际电影展、FIRST青年电影展、北京国际电影节、香港国际电影节、台北金马影展及奥斯卡。2026届已录入戛纳、柏林、威尼斯和奥斯卡四项档案；其余节展与历史年份仍按官方原始资料逐届补录。数据作为仓库静态文件部署，网页打开只读取静态快照，不在访问时触发搜索；通过 Pages `_headers` 对静态数据进行缓存。
 - 点击节展全称进入介绍页。获奖档案统一采用年份/届次、评委会成员或评选机制、当届主题、获奖影片、奖项、制片国家、导演、编剧和剧情简介字段。同一影片同届多奖合并为一条。
-- 每周一北京时间09:00由 `.github/workflows/festival-archive-weekly.yml` 调用 `scripts/festival-archive-weekly.mjs` 检索官方获奖公告。自动检索只将官方域名线索写入 `pendingUpdates` 待核验队列，不会把搜索摘要或不完整信息直接发布为获奖事实。 周更工作流随后直接构建并部署静态档案到 Pages，避免自动提交不会触发的独立部署流程。
+- 每周一北京时间09:00由 `.github/workflows/festival-archive-weekly.yml` 调用 `scripts/festival-archive-weekly.mjs` 检索官方获奖公告。自动检索只将官方域名线索写入 `pendingUpdates` 待核验队列，不会把搜索摘要或不完整信息直接发布为获奖事实。数据有变化时，工作流提交 JSON 快照；该提交会触发唯一的 Pages 部署工作流，不再重复部署。
 - **档案覆盖说明：** 当前完成奥斯卡第98届（2026）获奖影片首批数据录入；奥斯卡1929年至2025年及其他节展的历届档案尚需逐届依据官方原始资料回填。目录数量不代表历史获奖档案已全部完成。评委和主题未公开时不推测填充。
 
 ## 管理者控制台与账号初始化
