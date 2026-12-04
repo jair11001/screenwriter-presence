@@ -485,7 +485,7 @@ function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().ver
 $("tp").onclick=function(){$("s-edit").classList.toggle("noside")};
 /* 移动端目录与辅助面板导航 */
 (function(){
- var nav=$("mobile-nav"),shade=$("mobile-shade"),side=$("mats"),panel=document.querySelector("#s-edit .panel");
+ var nav=$("mobile-nav"),shade=$("mobile-shade"),side=document.querySelector("#s-edit .side"),panel=document.querySelector("#s-edit .panel");
  if(!nav||!shade||!side||!panel)return;
  function closeMobile(){side.classList.remove("mobile-open");panel.classList.remove("mobile-open");shade.classList.remove("on");[].forEach.call(nav.querySelectorAll("button"),function(b){b.classList.remove("on")})}
  function openMenu(){panel.classList.remove("mobile-open");side.classList.add("mobile-open");shade.classList.add("on");nav.querySelector('[data-mnav="menu"]').classList.add("on")}
