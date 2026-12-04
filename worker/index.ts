@@ -155,7 +155,7 @@ app.delete('/api/projects/:id', async c => {
 })
 
 app.get('/api/projects/:id/materials', async c => {
-  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
+  const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
   return c.json({materials:rows})
 })
 app.post('/api/projects/:id/materials', async c => {
@@ -165,7 +165,7 @@ app.post('/api/projects/:id/materials', async c => {
   if (!title || title.length > 200 || !type || type.length > 48) return c.json({error:'材料名称或类型不正确'},400)
   const owned = await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'项目不存在'},404)
-  const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title) values(${c.req.param('id')},${type},${title}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,updated_at`
+  const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title) values(${c.req.param('id')},${type},${title}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,to_char(updated_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') as updated_at`
   return c.json({material:rows[0]},201)
 })
 app.patch('/api/materials/:id', async c => {
@@ -175,7 +175,7 @@ app.patch('/api/materials/:id', async c => {
   const min = b.targetMinWords === undefined ? null : b.targetMinWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMinWords)))
   const max = b.targetMaxWords === undefined ? null : b.targetMaxWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMaxWords)))
   if (min !== null && max !== null && max > 0 && min > max) return c.json({error:'字数下限不能高于上限'},400)
-  const rows = await sqlFor(c.env)`update creative_materials m set content_json=coalesce(${b.contentJson === undefined ? null : JSON.stringify(b.contentJson)}::jsonb,m.content_json),plain_text=coalesce(${b.plainText ?? null},m.plain_text),target_min_words=case when ${b.targetMinWords === undefined} then m.target_min_words else ${min} end,target_max_words=case when ${b.targetMaxWords === undefined} then m.target_max_words else ${max} end,updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at`
+  const rows = await sqlFor(c.env)`update creative_materials m set content_json=coalesce(${b.contentJson === undefined ? null : JSON.stringify(b.contentJson)}::jsonb,m.content_json),plain_text=coalesce(${b.plainText ?? null},m.plain_text),target_min_words=case when ${b.targetMinWords === undefined} then m.target_min_words else ${min} end,target_max_words=case when ${b.targetMaxWords === undefined} then m.target_max_words else ${max} end,updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD\"T\"HH24:MI:SS.US\"Z\"') as updated_at`
   if (!rows.length) {
     const owned = await sqlFor(c.env)`select m.id from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
     return owned.length ? c.json({error:'该材料已在其他位置更新，请先刷新并处理冲突'},409) : c.json({error:'材料不存在'},404)

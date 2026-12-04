@@ -62,6 +62,7 @@ export default function App() {
   const [materialUpdatedAt,setMaterialUpdatedAt] = useState('')
   const [materialConflictMessage,setMaterialConflictMessage] = useState('')
   const currentMaterialIdRef = useRef('')
+  const materialConflictIdsRef = useRef(new Set<string>())
   const materialSuppressRef = useRef(true)
   const materialRevisionCounterRef = useRef(0)
   const materialRevisionsRef = useRef(new Map<string,number>())
@@ -176,7 +177,7 @@ export default function App() {
         list=[created.material]
       }
       if(cancelled)return
-      setMaterials(list);setMaterialId(list[0]?.id??'')
+      setMaterials(list);currentMaterialIdRef.current=list[0]?.id??'';setMaterialId(list[0]?.id??'')
       setLoadingMaterials(false)
     }).catch(e=>{if(!cancelled){setNotice(e instanceof Error?e.message:'创作材料加载失败');setLoadingMaterials(false)}})
     return()=>{cancelled=true}
@@ -193,7 +194,7 @@ export default function App() {
     if(!editor || !materialId || !activeMaterial) return
     let live=true
     currentMaterialIdRef.current=materialId
-    setSaved('saved');setMaterialConflictMessage('')
+    setSaved(materialConflictIdsRef.current.has(materialId)?'conflict':'saved');setMaterialConflictMessage('')
     materialSuppressRef.current=true
     setSuppressSave(true)
     const html=initialMaterialContent(activeMaterial)
@@ -220,6 +221,7 @@ export default function App() {
 
   useEffect(()=>{
     if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave) return
+    if(materialConflictIdsRef.current.has(materialId))return
     const requestedRevision=materialRevisionsRef.current.get(materialId)??0
     const savedRevision=materialSavedRevisionsRef.current.get(materialId)??0
     const savedTargets=materialTargetsRef.current.get(materialId)
@@ -249,6 +251,7 @@ export default function App() {
           const message=e instanceof Error?e.message:'保存失败'
           if(currentMaterialIdRef.current===materialId && (materialRevisionsRef.current.get(materialId)??0)===requestedRevision){
             const conflict=message.includes('冲突')||message.includes('409')
+            if(conflict)materialConflictIdsRef.current.add(materialId)
             setSaved(conflict?'conflict':navigator.onLine?'error':'offline')
             setMaterialConflictMessage(conflict?message:'')
             if(!conflict)setNotice(message)
@@ -264,6 +267,7 @@ export default function App() {
     if(!editor||!materialId||!activeMaterial||activeMaterial.material_type==='文学剧本')return
     return()=>{
       const id=materialId
+      if(materialConflictIdsRef.current.has(id))return
       const revision=materialRevisionsRef.current.get(id)??0
       const savedRevision=materialSavedRevisionsRef.current.get(id)??0
       const html=editor.getHTML()
@@ -401,7 +405,7 @@ export default function App() {
     if(!activeId)return
     try{
       const r=await api.createMaterial(activeId,newMaterialType,newMaterialType)
-      setMaterials(items=>[...items,r.material]);setMaterialId(r.material.id);setShowNewMaterial(false)
+      setMaterials(items=>[...items,r.material]);currentMaterialIdRef.current=r.material.id;setMaterialId(r.material.id);setShowNewMaterial(false)
     }catch(e){setNotice(e instanceof Error?e.message:'材料创建失败')}
   }
   const openHistory=async()=>{
@@ -540,6 +544,7 @@ export default function App() {
       setMaterials(items=>items.map(item=>item.id===materialId?latest:item))
       materialUpdatedAtByIdRef.current.set(materialId,latest.updated_at)
       materialTargetsRef.current.set(materialId,{min:latest.target_min_words??0,max:latest.target_max_words??0})
+      materialConflictIdsRef.current.delete(materialId)
       const resolvedRevision=materialRevisionCounterRef.current+1
       materialRevisionCounterRef.current=resolvedRevision
       materialRevisionsRef.current.set(materialId,resolvedRevision)
@@ -553,6 +558,7 @@ export default function App() {
       setNotice('已载入云端最新版本，本地冲突稿已替换。')
     }catch(error){
       const message=error instanceof Error?error.message:'载入云端材料失败'
+      materialConflictIdsRef.current.add(materialId)
       setMaterialConflictMessage(message)
       setNotice(message)
       setSaved('conflict')
@@ -629,6 +635,7 @@ export default function App() {
     if(!activeId)return
     const existing=materials.find(item=>item.material_type===type)
     if(existing){
+      currentMaterialIdRef.current=existing.id
       setMaterialId(existing.id)
       setView(getWorkflowView(type))
       return
@@ -636,6 +643,7 @@ export default function App() {
     try{
       const result=await api.createMaterial(activeId,type,type)
       setMaterials(items=>[...items,result.material])
+      currentMaterialIdRef.current=result.material.id
       setMaterialId(result.material.id)
       setView(getWorkflowView(type))
       setNotice('已建立'+type+'材料，可以开始创作')
@@ -736,7 +744,7 @@ export default function App() {
 <label>预期回收场次<select value={String(t.expected_payoff_scene_id??'')} onChange={e=>void updateThreadReference(String(t.id),'expectedPayoffSceneId',e.target.value)}><option value="">尚未确定</option>{projectScenes.map(sc=><option key={sc.id} value={sc.id}>{sc.episode_number?('第'+sc.episode_number+'集 · '):''}{sc.scene_number} {sc.heading}</option>)}</select></label>
 <label>实际回收场次<select value={String(t.actual_payoff_scene_id??'')} onChange={e=>void updateThreadReference(String(t.id),'actualPayoffSceneId',e.target.value)}><option value="">尚未回收</option>{projectScenes.map(sc=><option key={sc.id} value={sc.id}>{sc.episode_number?('第'+sc.episode_number+'集 · '):''}{sc.scene_number} {sc.heading}</option>)}</select></label>
 </div><div className="thread-status-row"><label>当前状态<select value={String(t.status)} onChange={e=>void changeThreadStatus(String(t.id),e.target.value)}><option>已埋设</option><option>待回收</option><option>已回收</option><option>已废弃</option></select></label><small>更新于 {t.updated_at?new Date(String(t.updated_at)).toLocaleDateString('zh-CN'):'刚刚'}</small></div></article>)}</div>{!threads.length&&<div className="empty-state">尚未记录伏笔。建议从关键道具、人物秘密、未解释事件和跨集线索开始建立记录。</div>}</section>:view==='projects'?<section className="projects-page"><div className="page-intro"><div><span className="eyebrow">YOUR WORKSPACE</span><h2>项目工作台</h2><p>把创意、人物、结构与剧本，放在同一个创作现场。</p></div><button className="primary-btn" onClick={()=>setShowNew(true)}><FilePlus2 size={16}/> 新建项目</button></div><div className="search-box"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="搜索项目名称"/></div><div className="project-grid">{filtered.map(p=><button className="project-card" key={p.id} onClick={()=>{setActiveId(p.id);setWordTarget(p.target_words||10000);setView('editor')}}><div className="card-top"><span className="project-icon large">{p.project_type==='电影'?'影':'剧'}</span></div><h3>{p.title}</h3><p>{p.project_type}项目</p><div className="card-foot"><span>更新于 {new Date(p.updated_at).toLocaleDateString('zh-CN')}</span><span>进入项目 ↗</span></div></button>)}</div>{!filtered.length&&<div className="empty-state">还没有项目。创建第一个创作项目，开始写作。</div>}</section>:<section className="editor-layout">
-        {!active?<div className="empty-state"><h2>还没有创作项目</h2><p>先创建一个项目，再开始整理创作材料。</p><button className="primary-btn" onClick={()=>setShowNew(true)}><Plus size={15}/> 新建项目</button></div>:<><div className="editor-heading"><div><div className="eyebrow">SCREENPLAY / WORKSPACE</div><h2>{active.title}</h2><div className="meta-line"><span>{active.project_type}</span><i/><span>{active.status}</span><i/><span>{activeMaterial?.title??'加载材料…'}</span></div></div><div className="heading-actions"><button className="outline-btn" onClick={()=>void saveVersion()}><Save size={15}/> 保存版本</button><button className="outline-btn" onClick={()=>void openHistory()}><BookOpen size={15}/> 历史版本</button><details className="export-menu"><summary><Download size={14}/> 导出与交付</summary><div className="export-menu-popover"><button type="button" onClick={()=>void exportDocx()}>Word 文档（DOCX）</button><button type="button" onClick={exportPdf}>打印 / 保存 PDF</button><button type="button" onClick={exportTxt}>纯文本（TXT）</button></div></details></div></div><div className="workbench"><aside className="outline-panel"><div className="panel-title">创作材料 <button className="tiny-btn" onClick={()=>setShowNewMaterial(true)}><Plus size={15}/></button></div>{materials.map(m=><button key={m.id} className={materialId===m.id?'scene-row selected':'scene-row'} onClick={()=>{setMaterialId(m.id);setView(getWorkflowView(m.material_type))}}><span>文</span><div><b>{m.title}</b><small>{m.material_type}</small></div></button>)}{loadingMaterials&&<p className="muted">正在加载材料…</p>}<button className="add-scene" onClick={()=>setShowNewMaterial(true)}><Plus size={14}/> 新建材料</button></aside><div className="writing-column">{saved==='conflict'&&<div className="scene-conflict-panel material-conflict-panel" role="alert"><div><b>材料版本发生冲突</b><p>云端内容已在其他位置更新。为避免覆盖他人的修改，自动保存已暂停。请先复制本地稿，再选择载入云端版本。</p>{materialConflictMessage&&<small>{materialConflictMessage}</small>}</div><div className="scene-conflict-actions"><button type="button" onClick={()=>void copyLocalMaterialDraft()}>复制本地稿</button><button type="button" onClick={()=>void reloadCloudMaterial()}>载入云端版本</button></div></div>}<details className="material-guide"><summary><span>写作结构参考 · {materialDefinition.title}</span><small>按需使用，不限制自由写作</small></summary><div className="material-guide-content"><p>{materialDefinition.description}</p><ol>{materialDefinition.sections.map((section,index)=><li key={section}><span>{String(index+1).padStart(2,'0')}</span>{section}</li>)}</ol></div></details><div className="writing-toolbar"><div className="format-tools"><button onClick={()=>editor?.chain().focus().toggleBold().run()} className={editor?.isActive('bold')?'tool active':'tool'}>B</button><button onClick={()=>editor?.chain().focus().toggleItalic().run()} className={editor?.isActive('italic')?'tool active':'tool'}>I</button><span className="tool-divider"/>{activeMaterial?.material_type==='文学剧本'&&<><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'sceneHeading',content:[{type:'text',text:'1. 日 外 地点'}]}).run()}>场景</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'action'}).run()}>动作</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'characterCue'}).run()}>人物</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'dialogue'}).run()}>对白</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'parenthetical'}).run()}>括号</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'transition',content:[{type:'text',text:'切至：'}]}).run()}>转场</button></>}</div><span className="version-tag">中文创作稿</span></div><div className="paper-wrap"><div className="paper"><div className="paper-kicker">{activeMaterial?.title??'创作材料'}</div><EditorContent editor={editor}/></div></div><div className="editor-footer"><span>{notice||'自动保存开启 · 支持离线草稿'}</span><span>{words.toLocaleString()} 字</span></div></div><aside className="insight-panel"><div className="panel-title">创作进度 <span className="live-dot">实时</span></div><div className="progress-card"><div className="progress-number">{progress}<small>%</small></div><p>当前材料目标完成度</p><div className="progress-track"><i style={{width:progress+'%'}}/></div><div className="target-row target-range"><span>当前 {words.toLocaleString()} 字</span><label>下限 <input aria-label="材料字数下限" type="number" min="0" value={targetMinWords} onChange={e=>setTargetMinWords(Math.max(0,Number(e.target.value)||0))}/> </label><label>上限 <input aria-label="材料字数上限" type="number" min="0" value={wordTarget} onChange={e=>setWordTarget(Math.max(0,Number(e.target.value)||0))}/> </label></div></div><div className="insight-section workflow-section"><div className="workflow-heading"><h4>创作流程</h4><small>{workflowStages.filter(type=>materials.some(item=>item.material_type===type)).length}/{workflowStages.length} 项已建立</small></div><div className="path-steps workflow-steps">{workflowStages.map((type,index)=>{const material=materials.find(item=>item.material_type===type);const current=material?.id===materialId;return <button type="button" key={type} className={current?'workflow-step current-step':material?'workflow-step completed-step':'workflow-step'} onClick={()=>void openWorkflowStage(type)}><span className="workflow-step-number">{String(index+1).padStart(2,'0')}</span><span className="workflow-step-name">{type}</span><span className="workflow-step-state">{current?'正在编辑':material?'已建立':'＋ 建立材料'}</span></button>})}</div></div><div className="tip-card"><b>国内优先</b><p>不同项目采用不同材料结构。创作流程可以跳过、返回或调整，不会强制按固定顺序填写。</p></div></aside></div></>}
+        {!active?<div className="empty-state"><h2>还没有创作项目</h2><p>先创建一个项目，再开始整理创作材料。</p><button className="primary-btn" onClick={()=>setShowNew(true)}><Plus size={15}/> 新建项目</button></div>:<><div className="editor-heading"><div><div className="eyebrow">SCREENPLAY / WORKSPACE</div><h2>{active.title}</h2><div className="meta-line"><span>{active.project_type}</span><i/><span>{active.status}</span><i/><span>{activeMaterial?.title??'加载材料…'}</span></div></div><div className="heading-actions"><button className="outline-btn" onClick={()=>void saveVersion()}><Save size={15}/> 保存版本</button><button className="outline-btn" onClick={()=>void openHistory()}><BookOpen size={15}/> 历史版本</button><details className="export-menu"><summary><Download size={14}/> 导出与交付</summary><div className="export-menu-popover"><button type="button" onClick={()=>void exportDocx()}>Word 文档（DOCX）</button><button type="button" onClick={exportPdf}>打印 / 保存 PDF</button><button type="button" onClick={exportTxt}>纯文本（TXT）</button></div></details></div></div><div className="workbench"><aside className="outline-panel"><div className="panel-title">创作材料 <button className="tiny-btn" onClick={()=>setShowNewMaterial(true)}><Plus size={15}/></button></div>{materials.map(m=><button key={m.id} className={materialId===m.id?'scene-row selected':'scene-row'} onClick={()=>{currentMaterialIdRef.current=m.id;setSaved(materialConflictIdsRef.current.has(m.id)?'conflict':'saved');setMaterialConflictMessage('');setMaterialId(m.id);setView(getWorkflowView(m.material_type))}}><span>文</span><div><b>{m.title}</b><small>{m.material_type}</small></div></button>)}{loadingMaterials&&<p className="muted">正在加载材料…</p>}<button className="add-scene" onClick={()=>setShowNewMaterial(true)}><Plus size={14}/> 新建材料</button></aside><div className="writing-column">{saved==='conflict'&&<div className="scene-conflict-panel material-conflict-panel" role="alert"><div><b>材料版本发生冲突</b><p>云端内容已在其他位置更新。为避免覆盖他人的修改，自动保存已暂停。请先复制本地稿，再选择载入云端版本。</p>{materialConflictMessage&&<small>{materialConflictMessage}</small>}</div><div className="scene-conflict-actions"><button type="button" onClick={()=>void copyLocalMaterialDraft()}>复制本地稿</button><button type="button" onClick={()=>void reloadCloudMaterial()}>载入云端版本</button></div></div>}<details className="material-guide"><summary><span>写作结构参考 · {materialDefinition.title}</span><small>按需使用，不限制自由写作</small></summary><div className="material-guide-content"><p>{materialDefinition.description}</p><ol>{materialDefinition.sections.map((section,index)=><li key={section}><span>{String(index+1).padStart(2,'0')}</span>{section}</li>)}</ol></div></details><div className="writing-toolbar"><div className="format-tools"><button onClick={()=>editor?.chain().focus().toggleBold().run()} className={editor?.isActive('bold')?'tool active':'tool'}>B</button><button onClick={()=>editor?.chain().focus().toggleItalic().run()} className={editor?.isActive('italic')?'tool active':'tool'}>I</button><span className="tool-divider"/>{activeMaterial?.material_type==='文学剧本'&&<><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'sceneHeading',content:[{type:'text',text:'1. 日 外 地点'}]}).run()}>场景</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'action'}).run()}>动作</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'characterCue'}).run()}>人物</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'dialogue'}).run()}>对白</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'parenthetical'}).run()}>括号</button><button className="tool text-tool" onClick={()=>editor?.chain().focus().insertContent({type:'transition',content:[{type:'text',text:'切至：'}]}).run()}>转场</button></>}</div><span className="version-tag">中文创作稿</span></div><div className="paper-wrap"><div className="paper"><div className="paper-kicker">{activeMaterial?.title??'创作材料'}</div><EditorContent editor={editor}/></div></div><div className="editor-footer"><span>{notice||'自动保存开启 · 支持离线草稿'}</span><span>{words.toLocaleString()} 字</span></div></div><aside className="insight-panel"><div className="panel-title">创作进度 <span className="live-dot">实时</span></div><div className="progress-card"><div className="progress-number">{progress}<small>%</small></div><p>当前材料目标完成度</p><div className="progress-track"><i style={{width:progress+'%'}}/></div><div className="target-row target-range"><span>当前 {words.toLocaleString()} 字</span><label>下限 <input aria-label="材料字数下限" type="number" min="0" value={targetMinWords} onChange={e=>setTargetMinWords(Math.max(0,Number(e.target.value)||0))}/> </label><label>上限 <input aria-label="材料字数上限" type="number" min="0" value={wordTarget} onChange={e=>setWordTarget(Math.max(0,Number(e.target.value)||0))}/> </label></div></div><div className="insight-section workflow-section"><div className="workflow-heading"><h4>创作流程</h4><small>{workflowStages.filter(type=>materials.some(item=>item.material_type===type)).length}/{workflowStages.length} 项已建立</small></div><div className="path-steps workflow-steps">{workflowStages.map((type,index)=>{const material=materials.find(item=>item.material_type===type);const current=material?.id===materialId;return <button type="button" key={type} className={current?'workflow-step current-step':material?'workflow-step completed-step':'workflow-step'} onClick={()=>void openWorkflowStage(type)}><span className="workflow-step-number">{String(index+1).padStart(2,'0')}</span><span className="workflow-step-name">{type}</span><span className="workflow-step-state">{current?'正在编辑':material?'已建立':'＋ 建立材料'}</span></button>})}</div></div><div className="tip-card"><b>国内优先</b><p>不同项目采用不同材料结构。创作流程可以跳过、返回或调整，不会强制按固定顺序填写。</p></div></aside></div></>}
       </section>}
     </main>
     {dialog&&<div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)finishDialog(null)}}><form role="dialog" aria-modal="true" aria-labelledby="app-dialog-title" className="modal app-dialog" onSubmit={e=>{e.preventDefault();finishDialog(dialog.kind==='prompt'?dialog.value:'confirm')}}><div className="modal-head"><div><span className="eyebrow">{dialog.kind==='prompt'?'CREATIVE INPUT':'CONFIRM ACTION'}</span><h3 id="app-dialog-title">{dialog.title}</h3></div><button type="button" className="icon-btn" onClick={()=>finishDialog(null)}>×</button></div><p className="app-dialog-message">{dialog.message}</p>{dialog.kind==='prompt'&&<input className="modal-input" aria-label={dialog.title} autoFocus value={dialog.value} onChange={e=>setDialog(current=>current?{...current,value:e.target.value}:current)}/>}<div className="modal-actions"><button type="button" className="outline-btn" onClick={()=>finishDialog(null)}>取消</button><button type="submit" className="primary-btn" autoFocus={dialog.kind==='confirm'}>{dialog.confirmLabel}</button></div></form></div>}
