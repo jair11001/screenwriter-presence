@@ -171,6 +171,10 @@ async function verifyPlotThreadWorkflow(viewport) {
     }
     await page.locator('.workflow-step').filter({ hasText: '人物关系表' }).click()
   } else {
+    await page.getByRole('button', { name: '创作辅助' }).click()
+    await page.locator('.drawer').waitFor({ state: 'visible' })
+    await page.screenshot({ path: `artifacts/production-editor-drawer-${viewport.name}.png`, fullPage: true })
+    await page.getByRole('button', { name: '收起辅助栏' }).click()
     await page.getByRole('button', { name: '人物资料' }).click()
   }
   await page.getByRole('heading', { name: '人物资料库' }).waitFor()
