@@ -1,33 +1,48 @@
-import { createHmac } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
+import { neon } from '@neondatabase/serverless'
 import { chromium } from 'playwright'
 
 const baseURL = process.env.BASE_URL || 'https://screenwriter-presence.pages.dev'
 const apiURL = process.env.API_URL || 'https://screenwriter-presence-api.shanshifilm.workers.dev'
-const jwtSecret = process.env.JWT_SECRET
-if (!jwtSecret || jwtSecret.trim().length < 32) throw new Error('JWT_SECRET is missing or shorter than 32 characters; live auth verification cannot run.')
+const databaseURL = process.env.DATABASE_URL
+if (!databaseURL) throw new Error('DATABASE_URL is required for isolated production end-to-end verification.')
 
-function makeLiveToken() {
-  const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url')
-  const header = encode({ alg: 'HS256', typ: 'JWT' })
-  const payload = encode({
-    sub: '00000000-0000-4000-8000-000000000099',
-    email: 'live-smoke@screenwriter-presence.invalid',
-    exp: Math.floor(Date.now() / 1000) + 3600,
+const sql = neon(databaseURL)
+const testEmail = `live-e2e-${randomUUID()}@example.invalid`
+const testPassword = 'Live-smoke-Password-2026!'
+let testUserId = null
+let testProjectId = null
+
+async function api(path, { method = 'GET', token, body } = {}) {
+  const headers = {}
+  if (token) headers.Authorization = 'Bearer ' + token
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const response = await fetch(apiURL + '/api' + path, {
+    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
   })
-  const input = `${header}.${payload}`
-  const signature = createHmac('sha256', jwtSecret.trim()).update(input).digest('base64url')
-  return `${input}.${signature}`
+  const payload = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(`API ${method} ${path} failed with HTTP ${response.status}: ${payload.error || 'unknown error'}`)
+  return { response, payload }
 }
 
-const liveToken = makeLiveToken()
 const browser = await chromium.launch({ headless: true })
 
-async function verifyLivePage(viewport) {
+async function verifyLivePage(viewport, createProject) {
   const errors = []
+  const apiEvents = []
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', message => {
     if (message.type() === 'error' && /Content Security Policy|Refused to execute|Refused to load|Uncaught/i.test(message.text())) errors.push(message.text())
+  })
+  page.on('request', request => {
+    if (request.url().startsWith(apiURL)) apiEvents.push(`request ${request.method()} ${request.url()}`)
+  })
+  page.on('requestfailed', request => {
+    if (request.url().startsWith(apiURL)) apiEvents.push(`request failed ${request.method()} ${request.url()}: ${request.failure()?.errorText}`)
+  })
+  page.on('response', response => {
+    if (response.url().startsWith(apiURL)) apiEvents.push(`response ${response.status()} ${response.url()}`)
   })
 
   try {
@@ -40,7 +55,6 @@ async function verifyLivePage(viewport) {
       const top = document.querySelector('.lb.t')?.getBoundingClientRect()
       const bottom = document.querySelector('.lb.b')?.getBoundingClientRect()
       return {
-        title: document.title,
         authVisible: !!document.querySelector('#s-auth') && !document.querySelector('#s-auth').hidden,
         formVisible: !!document.querySelector('#af') && document.querySelector('#af').getBoundingClientRect().width > 0,
         submitHandlerBound: typeof document.querySelector('#af')?.onsubmit === 'function',
@@ -53,55 +67,105 @@ async function verifyLivePage(viewport) {
         viewportWidth: window.innerWidth,
       }
     })
-    if (!visual.authVisible || !visual.formVisible || !visual.submitHandlerBound || !visual.apiAdapterLoaded || !visual.typewriterStarted) throw new Error(`[${viewport.name}] production JavaScript did not initialize the visible login interface: ${JSON.stringify(visual)}`)
+    if (!visual.authVisible || !visual.formVisible || !visual.submitHandlerBound || !visual.apiAdapterLoaded || !visual.typewriterStarted) {
+      throw new Error(`[${viewport.name}] production JavaScript did not initialize the visible login interface: ${JSON.stringify(visual)}`)
+    }
     if (visual.topCurtainBottom === null || visual.topCurtainBottom > 1 || visual.bottomCurtainTop === null || visual.bottomCurtainTop < visual.viewportHeight - 1) {
       throw new Error(`[${viewport.name}] transition curtains still cover the page: ${JSON.stringify(visual)}`)
     }
-    if (visual.documentWidth > visual.viewportWidth + 1) throw new Error(`[${viewport.name}] horizontal overflow: ${JSON.stringify(visual)}`)
+    if (visual.documentWidth > visual.viewportWidth + 1) throw new Error(`[${viewport.name}] login page has horizontal overflow: ${JSON.stringify(visual)}`)
     await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
 
-    // First prove the live Worker accepts a JWT signed with the production
-    // secret from this browser origin. Then persist it and test the page boot.
-    const directSession = await page.evaluate(async ({ url, token }) => {
-      const response = await fetch(url + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
-      return { status: response.status, body: await response.json() }
-    }, { url: apiURL, token: liveToken })
-    if (directSession.status !== 200 || directSession.body?.user?.email !== 'live-smoke@screenwriter-presence.invalid') {
-      throw new Error(`[${viewport.name}] production Worker rejected a correctly signed session: ${JSON.stringify(directSession)}`)
+    // Real production login against a short-lived test account created for this run.
+    const loginResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/login' && r.request().method() === 'POST', { timeout: 20000 })
+    const sessionResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/me' && r.request().method() === 'GET', { timeout: 20000 })
+    const projectsResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
+    await page.locator('#em').fill(testEmail)
+    await page.locator('#pw').fill(testPassword)
+    await page.locator('#ab').click()
+    await page.locator('#s-home:not([hidden])').waitFor({ timeout: 25000 })
+    const loginResponse = await loginResponsePromise
+    const sessionResponse = await sessionResponsePromise
+    const projectsResponse = await projectsResponsePromise
+    if (!loginResponse.ok() || !sessionResponse.ok() || !projectsResponse.ok()) {
+      throw new Error(`[${viewport.name}] real login/session/project requests failed: ${apiEvents.join(' | ')}`)
+    }
+    await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
+    const storedToken = await page.evaluate(() => localStorage.getItem('screenwriter-presence-token') || '')
+    if (storedToken.length < 80) throw new Error(`[${viewport.name}] login did not persist a bearer token`)
+    await page.screenshot({ path: `artifacts/live-production-workspace-${viewport.name}.png`, fullPage: true })
+
+    // Verify a refresh restores the actual account session and reloads real projects.
+    const reloadSessionPromise = page.waitForResponse(r => r.url() === apiURL + '/api/auth/me' && r.request().method() === 'GET', { timeout: 20000 })
+    const reloadProjectsPromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
+    await page.reload({ waitUntil: 'networkidle', timeout: 45000 })
+    await page.locator('#s-home:not([hidden])').waitFor({ timeout: 20000 })
+    if (!(await reloadSessionPromise).ok() || !(await reloadProjectsPromise).ok()) {
+      throw new Error(`[${viewport.name}] session did not survive reload: ${apiEvents.join(' | ')}`)
     }
 
-    const apiEvents = []
-    const browserErrors = []
-    page.on('request', request => {
-      if (request.url().startsWith(apiURL)) apiEvents.push(`request ${request.method()} ${request.url()}`)
-    })
-    page.on('requestfailed', request => {
-      if (request.url().startsWith(apiURL)) apiEvents.push(`request failed ${request.method()} ${request.url()}: ${request.failure()?.errorText}`)
-    })
-    page.on('response', response => {
-      if (response.url().startsWith(apiURL)) apiEvents.push(`response ${response.status()} ${response.url()}`)
-    })
-    page.on('pageerror', error => browserErrors.push(error.message))
-    await page.evaluate(token => localStorage.setItem('screenwriter-presence-token', token), liveToken)
-    const storedTokenLength = await page.evaluate(() => (localStorage.getItem('screenwriter-presence-token') || '').length)
-    await page.reload({ waitUntil: 'networkidle', timeout: 45000 })
-    await page.waitForTimeout(3000)
-    const boot = await page.evaluate(() => ({
-      authHidden: document.querySelector('#s-auth').hidden,
-      homeVisible: !document.querySelector('#s-home').hidden,
-      authError: document.querySelector('#ae').textContent,
-      projectCount: document.querySelector('#hc').textContent,
-      projectList: document.querySelector('#pg').innerText,
-      storedTokenLength: (localStorage.getItem('screenwriter-presence-token') || '').length,
-    }))
-    await page.screenshot({ path: `artifacts/live-production-after-session-${viewport.name}.png`, fullPage: true })
-    if (!boot.homeVisible) throw new Error(`[${viewport.name}] valid session did not enter the workspace; storedTokenLength=${storedTokenLength}; boot=${JSON.stringify(boot)}; API events=${apiEvents.join(' | ')}; JS errors=${browserErrors.join(' | ')}`)
-    const projectEvent = apiEvents.find(event => event.startsWith('response 200 ') && event.includes('/api/projects'))
-    if (!projectEvent) throw new Error(`[${viewport.name}] workspace opened but project list API did not return 200; API events=${apiEvents.join(' | ')}`)
-    await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
+    if (createProject) {
+      // Create a real project through the visible UI and verify its material list.
+      await page.locator('#hn').click()
+      await page.locator('#nt').fill('线上端到端验收项目')
+      const createProjectPromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'POST', { timeout: 20000 })
+      await page.locator('#nc').click()
+      const createProjectResponse = await createProjectPromise
+      if (!createProjectResponse.ok()) throw new Error(`[${viewport.name}] project creation failed: HTTP ${createProjectResponse.status()}`)
+      const created = await createProjectResponse.json()
+      testProjectId = created.project.id
+      const materialsPromise = page.waitForResponse(r => r.url() === apiURL + `/api/projects/${testProjectId}/materials` && r.request().method() === 'GET', { timeout: 20000 })
+      await page.locator('#s-edit:not([hidden])').waitFor({ timeout: 20000 })
+      const materialsResponse = await materialsPromise
+      if (!materialsResponse.ok()) throw new Error(`[${viewport.name}] project materials failed: HTTP ${materialsResponse.status()}`)
+      const materials = (await materialsResponse.json()).materials
+      if (!materials.length) throw new Error('Newly created project has no starter materials.')
+      await page.locator('#pa [contenteditable="true"]').first().waitFor({ state: 'visible', timeout: 15000 })
+
+      // Exercise real database autosave through the editor, then create a revision.
+      const material = materials[0]
+      const editor = page.locator('#pa [contenteditable="true"]').first()
+      const savePromise = page.waitForResponse(r => r.url() === apiURL + '/api/materials/' + material.id && r.request().method() === 'PATCH', { timeout: 20000 })
+      await editor.fill('线上真实数据库自动保存验收')
+      const saveResponse = await savePromise
+      if (!saveResponse.ok()) throw new Error(`[${viewport.name}] real material autosave failed: HTTP ${saveResponse.status()}`)
+
+      const token = await page.evaluate(() => localStorage.getItem('screenwriter-presence-token'))
+      const afterSave = await api(`/projects/${testProjectId}/materials`, { token })
+      const savedMaterial = afterSave.payload.materials.find(m => m.id === material.id)
+      if (!savedMaterial?.plain_text?.includes('线上真实数据库自动保存验收')) {
+        throw new Error('Material content did not persist in the production database.')
+      }
+
+      const revisionPromise = page.waitForResponse(r => r.url() === apiURL + '/api/materials/' + material.id + '/revisions' && r.request().method() === 'POST', { timeout: 20000 })
+      await page.locator('#sv').click()
+      const revisionResponse = await revisionPromise
+      if (!revisionResponse.ok()) throw new Error(`[${viewport.name}] real version creation failed: HTTP ${revisionResponse.status()}`)
+      const revision = (await revisionResponse.json()).revision
+
+      // Modify once more, then restore the saved revision using the server's optimistic-lock token.
+      const currentContent = structuredClone(savedMaterial.content_json)
+      currentContent.f[0] = '恢复前的临时内容'
+      const changed = await api('/materials/' + material.id, {
+        method: 'PATCH', token,
+        body: { contentJson: currentContent, plainText: '恢复前的临时内容', expectedUpdatedAt: savedMaterial.updated_at },
+      })
+      await api('/revisions/' + revision.id + '/restore', {
+        method: 'POST', token,
+        body: { expectedUpdatedAt: changed.payload.material.updated_at },
+      })
+      const restored = await api(`/projects/${testProjectId}/materials`, { token })
+      const restoredMaterial = restored.payload.materials.find(m => m.id === material.id)
+      if (!restoredMaterial?.plain_text?.includes('线上真实数据库自动保存验收')) {
+        throw new Error('Production version restore did not recover the saved material content.')
+      }
+      await page.screenshot({ path: `artifacts/live-production-editor-${viewport.name}.png`, fullPage: true })
+    }
+
     const home = await page.evaluate(() => ({
       authHidden: document.querySelector('#s-auth').hidden,
       homeVisible: !document.querySelector('#s-home').hidden,
+      editVisible: !document.querySelector('#s-edit').hidden,
       projectCount: document.querySelector('#hc').textContent,
       createProjectVisible: !!document.querySelector('#np') && document.querySelector('#np').getBoundingClientRect().width > 0,
       headerHeight: document.querySelector('#s-home .bar h1').getBoundingClientRect().height,
@@ -110,50 +174,43 @@ async function verifyLivePage(viewport) {
       width: document.documentElement.scrollWidth,
       viewport: window.innerWidth,
     }))
-    if (!home.authHidden || !home.homeVisible || !home.createProjectVisible) throw new Error(`[${viewport.name}] valid session did not enter the real workspace: ${JSON.stringify(home)}`)
+    if (createProject) {
+      if (!home.editVisible) throw new Error(`[${viewport.name}] created project did not open the editor`)
+    } else {
+      if (!home.authHidden || !home.homeVisible || !home.createProjectVisible) throw new Error(`[${viewport.name}] authenticated workspace is not usable: ${JSON.stringify(home)}`)
+    }
     if (home.width > home.viewport + 1) throw new Error(`[${viewport.name}] authenticated workspace has horizontal overflow: ${JSON.stringify(home)}`)
     if (viewport.width <= 600 && (home.headerHeight > 45 || home.headerScrollWidth > home.headerClientWidth + 1)) {
       throw new Error(`[${viewport.name}] mobile workspace heading wraps or clips: ${JSON.stringify(home)}`)
     }
-    await page.screenshot({ path: `artifacts/live-production-workspace-${viewport.name}.png`, fullPage: true })
-
-    // Exercise valid and invalid bearer tokens from the real browser. A CORS
-    // failure rejects fetch; a working API returns 200 and 401 respectively.
-    const api = await page.evaluate(async ({ url, token }) => {
-      const healthResponse = await fetch(url + '/api/health')
-      const health = await healthResponse.json()
-      const validResponse = await fetch(url + '/api/auth/me', { headers: { Authorization: 'Bearer ' + token } })
-      const validSession = await validResponse.json()
-      const invalidResponse = await fetch(url + '/api/auth/me', { headers: { Authorization: 'Bearer deliberately-invalid-e2e-token' } })
-      const invalidSession = await invalidResponse.json()
-      return {
-        healthStatus: healthResponse.status, health,
-        validStatus: validResponse.status, validSession,
-        invalidStatus: invalidResponse.status, invalidSession,
-      }
-    }, { url: apiURL, token: liveToken })
-    if (api.healthStatus !== 200 || api.health?.ok !== true || api.health?.database !== 'connected' ||
-        api.health?.users_table !== 'ready' || api.health?.jwt_secret_configured !== true || api.health?.jwt_round_trip !== true) {
-      throw new Error(`[${viewport.name}] live API/database/JWT health check failed: ${JSON.stringify(api.health)}`)
-    }
-    if (api.validStatus !== 200 || api.validSession?.user?.email !== 'live-smoke@screenwriter-presence.invalid') {
-      throw new Error(`[${viewport.name}] production JWT could not authenticate: ${JSON.stringify(api.validSession)}`)
-    }
-    if (api.invalidStatus !== 401 || !api.invalidSession?.error) {
-      throw new Error(`[${viewport.name}] invalid token was not rejected cleanly: ${JSON.stringify(api.invalidSession)}`)
-    }
-    if (errors.length) throw new Error(`[${viewport.name}] JavaScript runtime errors: ${errors.join('; ')}`)
-    console.log(`Live production browser passed (${viewport.name}): visible login, curtain animation, authenticated page boot, real /auth/me and /projects, database/JWT health, valid/invalid token checks, CORS, and responsive layout.`)
+    if (errors.length) throw new Error(`[${viewport.name}] JavaScript/CSP errors: ${errors.join('; ')}`)
+    console.log(`Live production E2E passed (${viewport.name}): CSP-safe JavaScript, real account login, session restore, project/material loading, responsive layout${createProject ? ', project creation, database autosave, version creation and restore' : ''}.`)
   } finally {
     await page.close()
   }
 }
 
 try {
-  for (const viewport of [
-    { width: 1440, height: 960, name: 'desktop' },
-    { width: 390, height: 844, name: 'mobile' },
-  ]) await verifyLivePage(viewport)
+  const registration = await api('/auth/register', {
+    method: 'POST',
+    body: { email: testEmail, password: testPassword },
+  })
+  testUserId = registration.payload.user?.id
+  if (!testUserId) throw new Error('Production test account registration returned no user ID.')
+
+  await verifyLivePage({ width: 1440, height: 960, name: 'desktop' }, true)
+  await verifyLivePage({ width: 390, height: 844, name: 'mobile' }, false)
+
+  const health = await api('/health')
+  if (health.payload?.ok !== true || health.payload?.database !== 'connected' ||
+      health.payload?.users_table !== 'ready' || health.payload?.jwt_secret_configured !== true ||
+      health.payload?.jwt_round_trip !== true) {
+    throw new Error('Production API/database/JWT health check failed.')
+  }
 } finally {
-  await browser.close()
+  try {
+    if (testUserId) await sql`delete from users where id = ${testUserId}`
+  } finally {
+    await browser.close()
+  }
 }
