@@ -899,7 +899,7 @@ var SW_STORAGE=(function(){
   catch(e){
    if(e&&e.name==="AbortError")error("账户服务连接超时（25秒）。请切换网络后重试。");
    if(typeof navigator!=="undefined"&&navigator.onLine===false)error("设备当前处于离线状态，请恢复网络后重试。");
-   error("无法连接创作服务。请检查当前网络，以及是否通过平台正式 HTTPS 地址访问。");
+   var origin=typeof location!=="undefined"?location.origin:"当前页面";error("无法连接创作服务。当前页面来源："+origin+"；请检查网络，或核对该域名是否已加入 API 跨域白名单。");
   }
   finally{clearTimeout(timeout)}
   var data={};try{data=await response.json()}catch(e){}
