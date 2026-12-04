@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type CSSProperties } from 'react'
 
 type AuthMode = 'login' | 'register'
 type AuthPageProps = {
@@ -23,7 +23,7 @@ export default function AuthPage({ mode, onModeChange, email, onEmailChange, pas
 
   return (
     <main className="auth-screen auth-screen-redesign">
-      <section className="auth-brand-panel" aria-label="创作理念" data-m="stage" style={{"--stage-bg":"#0e1411"} as React.CSSProperties}>
+      <section className="auth-brand-panel" aria-label="创作理念" data-m="stage" style={{"--stage-bg":"#0e1411"} as CSSProperties}>
         <canvas data-m-smoke aria-hidden="true"/>
         <a className="auth-brand" href="/" aria-label="编剧在场创作平台">
           <span className="auth-brand-mark">在</span>
