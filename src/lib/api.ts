@@ -36,6 +36,7 @@ export const api = {
   projects:()=>request<{projects:ApiProject[]}>('/projects'),
   createProject:(title:string,projectType:string,targetWords:number)=>request<{project:ApiProject}>('/projects',{method:'POST',body:JSON.stringify({title,projectType,targetWords})}),
   updateProject:(id:string,patch:Record<string,unknown>)=>request<{project:ApiProject}>(`/projects/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
+  deleteMaterial:(id:string)=>request<{ok:boolean}>(`/materials/${id}`,{method:'DELETE'}),
   adminUsers:()=>request<{users:Array<{id:string;email:string;role:string;status:string;project_limit:number;project_count:number;created_at:string}>}>('/admin/users'),
   adminUpdateUser:(id:string,patch:Record<string,unknown>)=>request<{user:Record<string,unknown>}>(`/admin/users/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
   deleteProject:(id:string)=>request<{ok:boolean}>(`/projects/${id}`,{method:'DELETE'}),
