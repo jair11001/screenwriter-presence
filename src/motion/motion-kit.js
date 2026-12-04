@@ -20,7 +20,7 @@ export function initMotion({root=document,failSafeMs=2500}={}){
    [...(seg?[...seg.segment(text)].map(s=>s.segment):text)].forEach((ch,i)=>{
     const span=document.createElement('span');
     span.className='m-ch';span.setAttribute('aria-hidden','true');
-    span.style.setProperty('--c',i);span.textContent=ch===' '?'\\u00a0':ch;
+    span.style.setProperty('--c',i);span.textContent=ch===' '?'\u00a0':ch;
     fragment.appendChild(span);
    });
    node.parentNode?.replaceChild(fragment,node);
