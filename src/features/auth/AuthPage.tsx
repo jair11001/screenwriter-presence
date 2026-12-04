@@ -23,14 +23,15 @@ export default function AuthPage({ mode, onModeChange, email, onEmailChange, pas
 
   return (
     <main className="auth-screen auth-screen-redesign">
-      <section className="auth-brand-panel" aria-label="创作理念">
+      <section className="auth-brand-panel" aria-label="创作理念" data-m="stage" style={{"--stage-bg":"#0e1411"} as React.CSSProperties}>
+        <canvas data-m-smoke aria-hidden="true"/>
         <a className="auth-brand" href="/" aria-label="编剧在场创作平台">
           <span className="auth-brand-mark">在</span>
           <span><b>晋师在场</b><small>编剧在场创作平台</small></span>
         </a>
         <div className="auth-brand-story">
           <p className="auth-story-label">让故事继续发生</p>
-          <h1>故事，从这里<br/>写到<em>终点。</em></h1>
+          <h1 data-m="ink">故事，从这里<br/>写到<em>终点。</em></h1>
           <div className="script-excerpt" aria-label="剧本片段">
             <div className="script-excerpt-heading">内景 · 老屋 · 夜</div>
             <p>雨水顺着窗框渗进来。桌上的录音机还亮着红灯。</p>
@@ -68,7 +69,7 @@ export default function AuthPage({ mode, onModeChange, email, onEmailChange, pas
             {mode === 'register' && <p className="auth-password-note">密码长度为 10–200 位。</p>}
             {recoveryOpen && <div className="auth-recovery-note" role="status">目前尚未开通自助找回密码。请联系平台管理员处理账户恢复。</div>}
             {error && <div className="form-error" role="alert">{error}</div>}
-            <button className="primary-btn auth-submit" type="submit" disabled={busy || !email.trim() || !password}>
+            <button data-m="magnet" data-m-press className="primary-btn auth-submit" type="submit" disabled={busy || !email.trim() || !password}>
               {busy && <span className="auth-spinner" aria-hidden="true"/>}
               {busy ? '正在处理…' : mode === 'login' ? '登录并进入创作空间' : '创建账户'}
               {!busy && <span aria-hidden="true">→</span>}
