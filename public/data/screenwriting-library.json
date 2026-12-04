@@ -3,15 +3,15 @@
   "updatedAt": "2026-12-04",
   "books": [
     {
-      "title": "《诗学》",
-      "author": "亚里士多德",
-      "year": "约公元前4世纪",
-      "originalTitle": "Poetics",
-      "coreConcept": "悲剧以行动为核心；情节因果、突转与发现共同产生戏剧效果。",
-      "method": "从行动而非人物标签入手；检查事件是否具有必然或或然的因果关系；用突转、发现和情感后果组织高潮。",
-      "use": "适合建立戏剧行动、情节因果和悲剧结构的基础认识。",
-      "caution": "古典悲剧理论不是现代影视剧本格式规范。",
-      "sourceUrl": "https://www.britannica.com/topic/Poetics-by-Aristotle"
+      "title": "Adventures in the Screen Trade（《电影编剧的冒险》）",
+      "author": "威廉·戈德曼",
+      "year": "1983",
+      "originalTitle": "Adventures in the Screen Trade",
+      "coreConcept": "从好莱坞编剧的职业经验出发，讨论故事构思、剧本开发、修改、合作关系与电影工业的不确定性；剧本既是作者表达，也是协作生产文本。",
+      "method": "结合具体项目经验分析故事卖点、人物、结构与剧本开发过程；观察编剧如何与制片人、导演及制片厂沟通，并在创作判断与工业条件之间做取舍。",
+      "use": "适合了解职业编剧的工作方式、项目开发、故事提案与好莱坞制片体系。",
+      "caution": "书中行业经验来自特定年代的好莱坞，不能直接套用到当代中国影视生产体系。",
+      "sourceUrl": "https://www.nfi.edu/screenwriting-books/"
     },
     {
       "title": "《戏剧写作的艺术》",
