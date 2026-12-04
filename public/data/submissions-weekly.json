@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "jina-fallback"
+  "bootstrap": "official-domain-whitelist-update"
 }
