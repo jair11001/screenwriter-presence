@@ -1,0 +1,30 @@
+/* motion-kit.css — zero-dependency motion layer */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.65,0,.35,1);--spring:linear(0,.009,.035 2.1%,.141 4.4%,.723 12.9%,.938 16.7%,1.017 20.3%,1.077 24.2%,1.097 27.4%,1.087 31%,1.011 40.4%,.994 48.5%,1 61%,1);--t-fast:160ms;--t-base:320ms;--t-slow:560ms;--t-cine:900ms;--m-stagger:70ms}
+.m-on [data-m="rise"]{opacity:0;transform:translate3d(0,44px,0) scale(.97)}
+.m-on [data-m="rise"].is-in{opacity:1;transform:none;transition:opacity var(--t-slow) var(--ease-out),transform 900ms var(--spring);transition-delay:calc(var(--i,0)*var(--m-stagger))}
+.m-on [data-m="ink"] .m-ch{display:inline-block;opacity:0;filter:blur(12px);transform:translate3d(0,.42em,0)}
+.m-on [data-m="ink"].is-in .m-ch{opacity:1;filter:blur(0);transform:none;transition:opacity var(--t-cine) var(--ease-out),filter var(--t-cine) var(--ease-out),transform var(--t-cine) var(--ease-out);transition-delay:calc(var(--c)*42ms)}
+[data-m="card"]{position:relative;transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--lift,0px),0);transition:box-shadow var(--t-base) var(--ease-out)}
+[data-m="card"]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity var(--t-base) var(--ease-out);background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(232,196,138,.16),transparent 62%)}
+[data-m="card"].is-hot::after{opacity:1}
+[data-m="magnet"]{transform:translate3d(var(--tx,0px),var(--ty,0px),0)}
+[data-m-press]{transition:transform var(--t-fast) var(--ease-out)}
+[data-m-press]:active{transform:scale(.97)}
+[data-m="stage"]{position:relative;overflow:hidden;background:radial-gradient(640px circle at var(--x,50%) var(--y,40%),rgba(232,196,138,.14),transparent 60%),var(--stage-bg,#0e1411)}
+[data-m="stage"] canvas[data-m-smoke]{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.m-focus .m-para{opacity:.35;transition:opacity var(--t-base) var(--ease-out)}
+.m-focus .m-para.is-current{opacity:1}
+.m-caret{position:absolute;width:2px;background:var(--caret,#e8c48a);pointer-events:none;transform:translate3d(var(--cx,0px),var(--cy,0px),0);transition:transform 110ms var(--ease-out),height 110ms var(--ease-out);animation:m-blink 1.1s steps(1) infinite}
+.m-caret.is-typing{animation:none}
+@keyframes m-blink{50%{opacity:0}}
+::view-transition-old(root){animation:m-out 260ms var(--ease-io) both}
+::view-transition-new(root){animation:m-in 520ms 80ms var(--ease-out) both}
+@keyframes m-out{to{opacity:0;transform:scale(.992)}}
+@keyframes m-in{from{opacity:0;transform:translate3d(0,14px,0)}}
+[data-m-vt]{view-transition-name:var(--vt)}
+.m-skel{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.08) 50%,transparent 70%) 0 0/220% 100%;animation:m-sweep 1.4s linear infinite}
+@keyframes m-sweep{to{background-position:-220% 0}}
+.m-titlecard{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;gap:14px;text-align:center;background:var(--stage-bg,#0e1411);color:#efe8d8;opacity:0}
+.m-tc-text{font:600 clamp(40px,7vw,96px)/1.1 "Noto Serif SC","Songti SC",serif;letter-spacing:.08em;opacity:0}
+.m-tc-sub{font:400 15px/1.6 system-ui,sans-serif;letter-spacing:.3em;color:#9aa79f;opacity:0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}.m-on [data-m="rise"],.m-on [data-m="ink"] .m-ch{opacity:1;transform:none;filter:none}[data-m="card"]{transform:none!important}}
