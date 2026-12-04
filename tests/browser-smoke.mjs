@@ -179,7 +179,7 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.screenshot({ path: `artifacts/production-dashboard-${viewport.name}.png`, fullPage: true })
   await page.locator('.concept-desk .project-card').first().click()
   await page.locator('.script-prose').waitFor({ state: 'visible' })
-  await page.waitForTimeout(200)
+  await page.locator('.paper-stage[data-material-ready="true"]').waitFor({ state: 'visible' })
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH')
   await page.locator('.script-prose').fill('本地冲突稿')
   const conflictResponse = await conflictRequest
