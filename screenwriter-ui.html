@@ -138,7 +138,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 #s-edit .side{grid-column:1;grid-row:2;display:flex;flex-direction:row;gap:4px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:5px 8px;border-right:0;border-bottom:1px solid var(--line)}
 #s-edit .side .gp,#s-edit .side .hl{display:none}
 #s-edit .side .mt{flex:0 0 auto;width:auto;min-width:max-content;padding:8px 12px}
-#s-edit .side .mt small{display:none}
+#s-edit .side .mt{min-width:180px;max-width:240px;white-space:normal}#s-edit .side .mt small{display:block;white-space:normal;line-height:1.35;margin-top:3px}
 #s-edit .stage{grid-column:1;grid-row:3;min-width:0;min-height:0;overflow:hidden}
 #s-edit .panel{display:none}
 #s-edit.panel-open .panel{display:flex;position:fixed;z-index:80;left:8px;right:8px;bottom:8px;height:min(55vh,520px);width:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 60px #000b}
@@ -338,29 +338,6 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 #s-home #pg>.project-group{position:relative;inset:auto;float:none;transform:none;width:100%;flex:0 0 auto}
 #s-home #pg>.pj.new{position:relative;align-self:stretch;width:100%;margin:4px 0 32px}
 #s-edit #asl[style*="display: none"]{display:none!important}
-/* Workbench-level project materials */
-.pm-workspace{padding-top:24px}
-.pm-toolbar{display:grid;grid-template-columns:auto minmax(220px,1fr) auto;align-items:center;gap:14px;padding:18px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.025)}
-.pm-toolbar label{font-size:12px;color:var(--mute);letter-spacing:.08em}
-.pm-toolbar select{min-width:0;width:100%;height:40px;padding:0 34px 0 12px}
-.pm-list{display:grid;gap:16px;margin-top:20px}
-.pm-section{padding:22px;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
-.pm-section>header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-.pm-section>header span{font:400 10px var(--sans);letter-spacing:.2em;color:var(--gold)}
-.pm-section h2{margin:5px 0;font:500 19px var(--serif);letter-spacing:.08em}
-.pm-section p{margin:0;color:var(--mute);font-size:12px;line-height:1.8}
-.pm-doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
-.pm-doc{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:16px;border:1px solid var(--line2);border-radius:4px;background:rgba(255,255,255,.018);text-align:left}
-.pm-doc:hover{border-color:var(--gold);background:rgba(207,174,114,.06)}
-.pm-doc b{font:500 15px var(--serif);overflow-wrap:anywhere}
-.pm-doc small{font-size:11px;color:var(--mute)}
-.pm-empty{padding:24px;border:1px dashed var(--line2);border-radius:4px;color:var(--mute)}
-.pm-empty b{display:block;margin-bottom:7px;color:var(--tx);font:500 15px var(--serif)}
-.pm-empty p{margin:0;font-size:12px;line-height:1.8}
-#s-project-materials[hidden]{display:none}
-#s-project-materials .resources-shell{max-width:1180px}
-#s-project-materials .resources-top{margin-bottom:0}
-#s-project-materials .pm-toolbar .in{font-size:14px!important}
 #s-edit .lst.rows{overflow-x:auto;overscroll-behavior-x:contain}
 #s-edit .shot-row{display:grid!important;grid-template-columns:52px 58px 70px 78px minmax(180px,2fr) 76px 88px minmax(100px,1fr)!important;grid-auto-flow:row;gap:8px!important;align-items:center!important;min-width:980px!important;padding:10px 36px 10px 42px!important}
 #s-edit .shot-row .fd:nth-of-type(5),#s-edit .shot-row .fd:nth-of-type(8){grid-column:auto!important}
@@ -374,6 +351,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
  #s-edit .shot-row{min-width:980px!important;grid-template-columns:52px 58px 70px 78px minmax(180px,2fr) 76px 88px minmax(100px,1fr)!important}
 }
 /* Native scrolling without visible scrollbar tracks */
+@media(max-width:1000px){#s-edit .side .storyboard-nav{min-width:180px;max-width:240px}}
 html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style:none!important}
 *::-webkit-scrollbar,*::-webkit-scrollbar-track,*::-webkit-scrollbar-thumb{display:none!important;width:0!important;height:0!important;background:transparent!important}
 #s-edit .side .storyboard-nav{border-top:1px solid var(--line2);margin-top:8px;padding-top:12px}
@@ -825,7 +803,7 @@ function openP(p,preferredId){
  ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
   ST.docs=ds;var h="",g="";
-  var storyboardDoc=ds.find(function(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0||d.name.indexOf("分镜头脚本")>=0||d.name.indexOf("拍摄脚本")>=0});
+  var storyboardDoc=ds.find(function(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0||d.name.indexOf("分镜头脚本")>=0});
   ds.forEach(function(d){if(d===storyboardDoc)return;if(d.group!==g){g=d.group;h+='<div class="gp">'+esc(g)+'</div>'}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.hint)+'</small></button>'});
   h+='<div class="gp">镜头创作</div><button class="mt storyboard-nav" data-storyboard-nav="1" data-id="'+(storyboardDoc?esc(storyboardDoc.id):"")+'"><b>分镜头创作</b><small>'+(storyboardDoc?esc(storyboardDoc.hint):"镜号、时长、景别、运动、画面、光线与声音")+"</small></button>";
   $("mats").innerHTML='<i class="hl" id="hl"></i>'+h;
@@ -845,7 +823,7 @@ function body(){return readModel(ST.kind,pa)}
 var tl,ts;function setS(s,t){var e=$("st");e.dataset.s=s;e.lastChild.textContent=t;document.dispatchEvent(new CustomEvent("sw:sync",{detail:{state:s}}))}
 function dirty(){if(ST.proj&&ST.cur){try{localStorage.setItem("sw_draft_"+ST.proj.id+":"+ST.cur,JSON.stringify({content:body(),at:Date.now()}))}catch(_){}}setS("local","本地草稿已保存");stats();clearTimeout(ts);ts=setTimeout(flush,1200)}
 function flush(){
- clearTimeout(ts);if($("st").dataset.s!=="local")return Promise.resolve();
+ clearTimeout(ts);if(!ST.proj||!ST.cur)return Promise.resolve();if($("st").dataset.s!=="local")return Promise.resolve();
  var current=body();setS("syncing","同步中…");
  return A().docs.save(ST.proj.id,ST.cur,{content:current,rev:ST.rev}).then(function(r){
   ST.rev=r.rev;setS("synced","已同步");
@@ -899,7 +877,7 @@ $("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-ma
  var r=t.closest("[data-r]");if(r)A().versions.restore(ST.proj.id,r.dataset.r).then(function(){toast("历史版本已恢复");loadDoc(ST.cur,true)}).catch(function(x){toast("恢复失败："+x.message)});
 }
 function assist(){
- $("pb").innerHTML='<div class="resource-panel-head"><span>WRITING NOTES</span><b>辅助资料</b><p>当前编辑类别的创作提示与结构辅助显示于此。分镜头创作及项目资料统一从工作台顶部的“项目、资料”入口进入。</p></div>';
+ $("pb").innerHTML='<div class="resource-panel-head"><span>WRITING NOTES</span><b>辅助资料</b><p>当前编辑类别的创作提示与结构辅助显示于此。分镜头创作已固定在项目编辑器侧边导航，不再混入各类模板。</p></div>';
  }
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'}).catch(function(e){$("pb").textContent="版本读取失败："+e.message})}
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches){var opening=!$("s-edit").classList.contains("panel-open");$("s-edit").classList.toggle("panel-open");if(opening)tabP("ast")}else $("s-edit").classList.toggle("noside")};
