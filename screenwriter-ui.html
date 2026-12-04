@@ -378,6 +378,12 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-work{border-top:1px solid var(--line);padding-top:24px}
 .sb-work-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
 .sb-work-head h2{font:500 22px var(--serif);margin:0 0 4px}.sb-work-head p{font-size:12px;color:var(--mute);margin:0}
+.sb-work-actions{display:flex;align-items:center;gap:9px;flex:none}.sb-work-actions .btn{min-width:108px}
+.sb-drag-handle{touch-action:none;-webkit-user-select:none;user-select:none}
+.sb-shot.sb-dragging{will-change:top,left;transition:box-shadow .18s,transform .18s}
+.sb-drop-placeholder{transition:height .16s ease,background .16s ease,border-color .16s ease}
+.sb-drop-placeholder:after{content:"放置到这里";font-weight:600;background:rgba(15,23,19,.82);padding:4px 9px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.sb-drop-placeholder.sb-drop-active{border-style:solid;background:linear-gradient(90deg,rgba(207,174,114,.24),rgba(207,174,114,.08));box-shadow:inset 3px 0 0 var(--gold)}
 .sb-sort-hint{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(207,174,114,.18);border-radius:4px;background:rgba(207,174,114,.045);font-size:12px;color:var(--mute)}
 .sb-sort-icon{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid rgba(207,174,114,.4);border-radius:4px;color:var(--gold2);font-size:16px}
 .sb-table-wrap{width:100%;overflow-x:auto}
@@ -397,7 +403,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-drop-placeholder:after{content:"放置到这里";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:11px;letter-spacing:.12em;color:var(--gold2)}
 .sb-actions{display:flex;justify-content:center;gap:2px}.sb-actions button{color:var(--mute);font-size:17px;padding:4px}.sb-actions button:hover{color:var(--bad)}
 .sb-empty{padding:36px 12px;text-align:center;color:var(--mute);border-top:1px solid var(--line2)}
-@media(max-width:760px){.sb-shell{padding:20px 14px 44px}.sb-head{gap:12px;flex-wrap:wrap}.sb-head h1{font-size:22px}.sb-setup{grid-template-columns:1fr;gap:8px}.sb-setup #sb-open{width:100%}.sb-work-head{align-items:flex-start;flex-direction:column}.sb-work-head .btn{width:100%}.sb-status{margin-left:auto}}
+@media(max-width:760px){.sb-shell{padding:20px 14px 44px}.sb-head{gap:12px;flex-wrap:wrap}.sb-head h1{font-size:22px}.sb-setup{grid-template-columns:1fr;gap:8px}.sb-setup #sb-open{width:100%}.sb-work-head{align-items:flex-start;flex-direction:column}.sb-work-actions{width:100%}.sb-work-actions .btn{flex:1;width:auto}.sb-status{margin-left:auto}}
 /* Native scrolling without visible scrollbar tracks */
 @media(max-width:1000px){#s-edit .side .storyboard-nav{min-width:180px;max-width:240px}}
 html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style:none!important}
@@ -475,7 +481,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
    <button class="btn pri" id="sb-open">开始创作</button>
   </div>
   <main class="sb-work" id="sb-work" hidden>
-   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><button class="btn" id="sb-add">＋ 添加镜头</button></div>
+   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
    <div class="sb-sort-hint"><span class="sb-sort-icon">☰</span> 按住每条镜头左侧的三道杠，上下拖动即可调整顺序</div>
    <div class="sb-table-wrap"><div class="sb-table-head"><span>排序</span><span>镜号</span><span>时长</span><span>景别</span><span>运动方式</span><span>画面内容</span><span>光线</span><span>声音</span><span>备注</span><span></span></div><div id="sb-rows"></div></div>
   </main>
@@ -902,10 +908,11 @@ function sbRender(){
   });
   var actions=document.createElement("div");actions.className="sb-actions";
   var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="×";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
-  del.onclick=function(){SB.shots.splice(i,1);sbRender();sbQueueSave()};actions.appendChild(del);
+  del.onclick=function(){SB.shots.splice(i,1);sbRenumberShots();sbRender();sbQueueSave()};actions.appendChild(del);
   row.appendChild(actions);root.appendChild(row);
  });
 }
+function sbRenumberShots(){SB.shots.forEach(function(shot,i){shot[0]=String(i+1).padStart(2,"0")})}
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
 function sbDraftKey(){return "sw_storyboard_draft_"+SB.projectId+":"+SB.docId}
 function sbQueueSave(){clearTimeout(SB.timer);SB.dirty=true;try{localStorage.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)}
@@ -950,6 +957,15 @@ $("sb-open").onclick=function(){
  }).then(function(doc){return sbLoad(project,doc)}).then(function(){b.disabled=false}).catch(function(e){b.disabled=false;sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
 $("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","","",""]);sbRender();sbQueueSave()};
+$("sb-export").onclick=function(){
+ if(!SB.shots.length){toast("当前没有可导出的镜头");return}
+ var rows=[SB_FIELDS].concat(SB.shots.map(function(shot,i){var row=SB_FIELDS.map(function(_,j){return String(shot[j]||"")});row[0]=String(i+1).padStart(2,"0");return row}));
+ function cell(value){return '"'+String(value==null?"":value).replace(/"/g,'""')+'"'}
+ var csv="\\uFEFF"+rows.map(function(row){return row.map(cell).join(",")}).join("\\r\\n");
+ var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ var url=URL.createObjectURL(blob),a=document.createElement("a"),name=($("sb-project-title").textContent||"分镜头").replace(/[\\\\/:*?"<>|]/g,"_").trim()||"分镜头";
+ a.href=url;a.download=name+"_分镜头表.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);toast("分镜头表格已导出，可用 Excel 或表格软件打开")
+};
 $("sb-rows").addEventListener("input",function(e){
  var row=e.target.closest(".sb-shot");if(!row)return;var i=+row.dataset.index,j=[].indexOf.call(row.children,e.target)-1;if(SB.shots[i]&&j>=0&&j<SB_FIELDS.length){SB.shots[i][j]=e.target.value;sbQueueSave()}
 });
@@ -1280,43 +1296,61 @@ pa.addEventListener("click",function(e){
  if(x){var it=x.closest(".it"),par=it.parentNode,nx=it.nextSibling,g=docGen;it.setAttribute("data-del","");it.style.opacity=0;it.style.transform="scale(.95)";record(false);dirty();
   setTimeout(function(){if(it.hasAttribute("data-del")&&it.parentNode)it.remove()},350);
   toast("已删除一项",{label:"撤销",fn:function(){if(g!==docGen)return;it.removeAttribute("data-del");it.style.opacity="";it.style.transform="";it.style.animation="none";if(!it.isConnected){if(nx&&nx.parentNode===par)par.insertBefore(it,nx);else par.appendChild(it)}record(false);dirty()}})}});
-/* 独立分镜头排序：仅通过每行左侧三道杠拖拽，拖动时显示浮层与明确落点 */
+/* 分镜头排序：拖动范围锁定在现有镜头列表内，最多放到当前最后一行之后 */
 (function(){
- var active=null;
- var root=$("sb-rows");
+ var active=null,root=$("sb-rows");
+ function orderedRows(){return[].slice.call(root.querySelectorAll(".sb-shot:not(.sb-dragging)"))}
+ function placeAt(y,a){
+  var rows=orderedRows();if(!rows.length)return;
+  var before=null;
+  for(var i=0;i<rows.length;i++){var r=rows[i].getBoundingClientRect();if(y<r.top+r.height/2){before=rows[i];break}}
+  if(before){if(a.placeholder!==before.previousElementSibling){before.before(a.placeholder);a.changed=true}}
+  else{var last=rows[rows.length-1];if(a.placeholder!==last.nextElementSibling){last.after(a.placeholder);a.changed=true}}
+  a.placeholder.classList.add("sb-drop-active");
+ }
+ function cleanup(a){
+  a.row.classList.remove("sb-dragging");a.row.style.left="";a.row.style.top="";a.row.style.width="";a.row.style.height="";a.row.style.transform="";
+  a.placeholder.classList.remove("sb-drop-active");
+ }
  function finish(e){
   if(!active||e.pointerId!==active.id)return;
   var a=active;active=null;
-  a.row.classList.remove("sb-dragging");
-  a.row.style.left="";a.row.style.top="";a.row.style.width="";a.row.style.height="";
-  if(a.placeholder&&a.placeholder.parentNode)a.placeholder.replaceWith(a.row);
+  if(e.type==="pointercancel"){
+   var current=orderedRows();
+   if(a.originalIndex>=current.length)root.appendChild(a.placeholder);else root.insertBefore(a.placeholder,current[a.originalIndex]);
+   a.changed=false;
+  }
+  if(a.placeholder.parentNode)a.placeholder.replaceWith(a.row);
+  cleanup(a);
   if(a.handle.hasPointerCapture&&a.handle.hasPointerCapture(e.pointerId))try{a.handle.releasePointerCapture(e.pointerId)}catch(_){}
   if(a.changed){
    SB.shots=[].slice.call(root.querySelectorAll(".sb-shot")).map(function(row){return[].slice.call(row.querySelectorAll("input,textarea")).map(function(el){return el.value})});
-   sbRender();sbQueueSave();sbStatus("顺序已调整，正在保存…");
-  }else a.row.style.transform="";
+   sbRenumberShots();sbRender();sbQueueSave();sbStatus("镜头顺序与镜号已更新，正在保存…");
+  }
  }
  root.addEventListener("pointerdown",function(e){
   var handle=e.target.closest(".sb-drag-handle");if(!handle||active)return;
   var row=handle.closest(".sb-shot");if(!row)return;
-  var rect=row.getBoundingClientRect(),ph=document.createElement("div");
-  ph.className="sb-drop-placeholder";ph.style.height=rect.height+"px";ph.style.width=rect.width+"px";
+  var rows=[].slice.call(root.querySelectorAll(".sb-shot")),originalIndex=rows.indexOf(row),rect=row.getBoundingClientRect();
+  var ph=document.createElement("div");ph.className="sb-drop-placeholder";ph.style.height=rect.height+"px";ph.style.width=rect.width+"px";
   row.parentNode.insertBefore(ph,row);
-  active={row:row,handle:handle,placeholder:ph,id:e.pointerId,offsetY:e.clientY-rect.top,offsetX:e.clientX-rect.left,width:rect.width,height:rect.height,changed:false};
+  active={row:row,handle:handle,placeholder:ph,id:e.pointerId,offsetY:e.clientY-rect.top,offsetX:e.clientX-rect.left,width:rect.width,height:rect.height,originalIndex:originalIndex,changed:false};
   row.classList.add("sb-dragging");row.style.left=rect.left+"px";row.style.top=rect.top+"px";row.style.width=rect.width+"px";row.style.height=rect.height+"px";
   try{handle.setPointerCapture(e.pointerId)}catch(_){}
   e.preventDefault();
  });
- root.addEventListener("pointermove",function(e){
+ document.addEventListener("pointermove",function(e){
   if(!active||e.pointerId!==active.id)return;
-  var a=active;a.row.style.top=(e.clientY-a.offsetY)+"px";a.row.style.left=(e.clientX-a.offsetX)+"px";
-  var under=document.elementFromPoint(e.clientX,e.clientY),target=under&&under.closest(".sb-shot:not(.sb-dragging)");
-  if(!target||target.parentNode!==root)return;
-  var r=target.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;
-  if(after){if(a.placeholder!==target.nextElementSibling){target.after(a.placeholder);a.changed=true}}
-  else if(a.placeholder!==target.previousElementSibling){target.before(a.placeholder);a.changed=true}
+  var a=active,rows=orderedRows();if(!rows.length)return;
+  var first=rows[0].getBoundingClientRect(),last=rows[rows.length-1].getBoundingClientRect(),rootRect=root.getBoundingClientRect();
+  var minTop=first.top,maxTop=Math.max(minTop,last.bottom-a.height);
+  var top=Math.max(minTop,Math.min(maxTop,e.clientY-a.offsetY));
+  var minLeft=rootRect.left,maxLeft=Math.max(minLeft,rootRect.right-a.width);
+  var left=Math.max(minLeft,Math.min(maxLeft,e.clientX-a.offsetX));
+  a.row.style.top=top+"px";a.row.style.left=left+"px";
+  placeAt(Math.max(first.top,Math.min(last.bottom,e.clientY)),a);
  });
- root.addEventListener("pointerup",finish);root.addEventListener("pointercancel",finish);
+ document.addEventListener("pointerup",finish);document.addEventListener("pointercancel",finish);
 })();
 function parts(t){var o={0:0,1:0,2:0};t.split("·").map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){if(/^(内景|外景|内外景)$/.test(x))o[0]=x;else if(/^(日|夜|晨|黄昏|清晨|傍晚|凌晨)$/.test(x))o[2]=x;else o[1]=x});return o}
 function scn(p,i,v){var o=parts(p.textContent);o[i]=v;p.textContent=[o[0],o[1],o[2]].filter(Boolean).join(" · ")}
