@@ -182,11 +182,18 @@ async function verifyPlotThreadWorkflow(viewport) {
   await page.locator('.sw-paper-scroll[data-material-ready="true"]').waitFor({ state: 'visible' })
   const editorSurface = page.locator('.script-prose[contenteditable="true"]')
   await editorSurface.waitFor({ state: 'visible' })
+  const paper = page.locator('.sw-paper-scroll')
+  const revisionBeforeEdit = Number(await paper.getAttribute('data-editor-revision') || 0)
   const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH', { timeout: 15000 })
   await editorSurface.click()
   await editorSurface.press('Control+A')
   await editorSurface.pressSequentially('本地冲突稿')
   await page.waitForFunction(() => document.querySelector('.script-prose')?.textContent?.includes('本地冲突稿'))
+  await page.waitForFunction(
+    previous => Number(document.querySelector('.sw-paper-scroll')?.getAttribute('data-editor-revision') || 0) > previous,
+    revisionBeforeEdit,
+    { timeout: 5000 },
+  ).catch(() => { throw new Error('编辑器文本已变化，但 Tiptap onUpdate 未推动 editorRevision；自动保存未被触发') })
   const conflictResponse = await conflictRequest
   if (conflictResponse.status() !== 409) throw new Error(`材料冲突场景未按预期返回 409，实际为 ${conflictResponse.status()}：${conflictResponse.url()}`)
   await page.locator('.material-conflict-panel').waitFor()
