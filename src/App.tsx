@@ -523,6 +523,24 @@ export default function App() {
       }
     }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'项目设置保存失败')}
   }
+  const deleteMaterial=async(target:ApiMaterial)=>{
+    if(target.id===materialId&&saved!=='saved'){setNotice('当前材料仍有未同步内容，请等待云端同步完成后再删除。');return}
+    if(!(await confirmAction('删除创作材料','确定删除“'+(target.title||target.material_type)+'”吗？该材料将从项目目录移除，历史版本不会在工作台中显示。','删除材料')))return
+    const projectId=activeProjectIdRef.current
+    try{
+      await api.deleteMaterial(target.id)
+      const remaining=materials.filter(item=>item.id!==target.id)
+      setMaterials(remaining)
+      if(materialId===target.id){
+        const next=remaining[0]
+        currentMaterialIdRef.current=next?.id??''
+        setMaterialId(next?.id??'')
+        if(next)transitionView(getWorkflowView(next.material_type))
+        else transitionView('projects')
+      }
+      if(activeProjectIdRef.current===projectId)setNotice('材料已删除')
+    }catch(error){setNotice(error instanceof Error?error.message:'材料删除失败')}
+  }
   const deleteProject=async()=>{
     const projectId=activeProjectIdRef.current
     if(!projectId||!active)return
@@ -1116,7 +1134,7 @@ export default function App() {
           <div className="sw-workspace-grid">
             <aside className="sw-material-rail" aria-label="真实创作材料">
               <div className="sw-rail-heading"><span>创作材料</span><button className="tiny-btn" aria-label="新增材料" onClick={()=>setShowNewMaterial(true)}><Plus size={15}/></button></div>
-              <div className="sw-material-list">{materials.map((m,i)=><button key={m.id} className={materialId===m.id?'sw-material-item active':'sw-material-item'} onClick={()=>{currentMaterialIdRef.current=m.id;setSaved(materialConflictIdsRef.current.has(m.id)?'conflict':'saved');setMaterialConflictMessage('');setMaterialId(m.id);transitionView(getWorkflowView(m.material_type))}}><span>{String(i+1).padStart(2,'0')}</span><b>{m.title||m.material_type}</b><small>{m.material_type}</small></button>)}</div>
+              <div className="sw-material-list">{materials.map((m,i)=><div className="sw-material-row" key={m.id}><button type="button" className={materialId===m.id?'sw-material-item active':'sw-material-item'} onClick={()=>{currentMaterialIdRef.current=m.id;setSaved(materialConflictIdsRef.current.has(m.id)?'conflict':'saved');setMaterialConflictMessage('');setMaterialId(m.id);transitionView(getWorkflowView(m.material_type))}}><span>{String(i+1).padStart(2,'0')}</span><b>{m.title||m.material_type}</b><small>{m.material_type}</small></button><button type="button" className="sw-material-delete" aria-label={'删除材料 '+(m.title||m.material_type)} title="删除材料" onClick={()=>void deleteMaterial(m)}><Trash2 size={13}/></button></div>)}</div>
               {loadingMaterials&&<p className="muted">正在读取云端材料…</p>}{!loadingMaterials&&!materials.length&&<p className="muted">当前项目尚无材料</p>}
               <button className="sw-add-material" onClick={()=>setShowNewMaterial(true)}><Plus size={14}/> 新建材料</button>
               <div className="sw-rail-foot">晋师在场出品</div>
