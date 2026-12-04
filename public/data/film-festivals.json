@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "editionBasis": "节展名录以FIAPF 2026认证体系为参照，并补充具有行业影响力的区域性、专项及中国重要节展。FIAPF 2026采用新认证体系，非A类不一概称作旧制B类。",
   "sources": [
     {
@@ -50,6 +50,46 @@
     {
       "title": "Berlinale: Awards of the 76th Berlin International Film Festival (2026)",
       "url": "https://www.berlinale.de/en/2026/news-press-releases/277999.html"
+    },
+    {
+      "title": "2026 Sundance awards",
+      "url": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+    },
+    {
+      "title": "IFFR 2026 awards",
+      "url": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+    },
+    {
+      "title": "San Sebastián 2026 awards",
+      "url": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+    },
+    {
+      "title": "Tokyo 2026 awards",
+      "url": "https://2026.tiff-jp.net/news/en/?p=21200"
+    },
+    {
+      "title": "Busan 2026 awards",
+      "url": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+    },
+    {
+      "title": "Shanghai 2026 awards",
+      "url": "https://www.siff.com/archives/awards_2026_en.html"
+    },
+    {
+      "title": "Annecy 2026 awards",
+      "url": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+    },
+    {
+      "title": "CPH:DOX 2026 awards",
+      "url": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+    },
+    {
+      "title": "IDFA 2026 awards",
+      "url": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+    },
+    {
+      "title": "Karlovy Vary 2026 archive",
+      "url": "https://www.kviff.com/en/about-us/festival-archive/2026"
     }
   ],
   "festivals": [
@@ -834,7 +874,102 @@
       "intro": "西班牙语电影与欧洲作者电影的重要平台，最高奖为金贝壳奖。",
       "officialUrl": "https://www.sansebastianfestival.com/",
       "archiveUrl": "https://www.sansebastianfestival.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第74届（2026）",
+          "jury": "官方竞赛评审团名单及奖项见本届官方Awards and Jury Members页面。",
+          "theme": "收录官方FIAPF奖项及部分官方单元奖；不把非官方合作奖项与主竞赛奖项混并。",
+          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in",
+          "films": [
+            {
+              "title": "Tender Loving Care",
+              "awards": [
+                "金贝壳奖·最佳影片",
+                "银贝壳奖·最佳主演表演（Kate O’Flynn）",
+                "评审团奖·最佳剧本"
+              ],
+              "country": "英国",
+              "director": "Mike Leigh",
+              "writer": "Mike Leigh",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            },
+            {
+              "title": "Bian jing (Border)",
+              "awards": [
+                "评审团特别奖"
+              ],
+              "country": "中国香港、美国、韩国",
+              "director": "Ah Biao",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            },
+            {
+              "title": "Garrat du váimmu (Brace Your Heart)",
+              "awards": [
+                "银贝壳奖·最佳导演（Amanda Kernell）"
+              ],
+              "country": "瑞典、挪威、丹麦、冰岛、保加利亚",
+              "director": "Amanda Kernell",
+              "writer": "Amanda Kernell",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            },
+            {
+              "title": "Markens grøde (Growth of the Soil)",
+              "awards": [
+                "银贝壳奖·最佳主演表演（Asta Kamma August）"
+              ],
+              "country": "挪威、丹麦、德国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            },
+            {
+              "title": "5 minutos más (5 More Minutes)",
+              "awards": [
+                "银贝壳奖·最佳配角表演（Javier Cámara）"
+              ],
+              "country": "西班牙",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            },
+            {
+              "title": "Body of Glass",
+              "awards": [
+                "Kutxabank新导演奖"
+              ],
+              "country": "德国、法国",
+              "director": "Naëmi Ada",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方新导演单元获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            },
+            {
+              "title": "The Illusion of an Everlasting Summer",
+              "awards": [
+                "Horizontes奖"
+              ],
+              "country": "阿根廷、美国",
+              "director": "Alessandra Sanguinetti",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖页面未提供剧情简介；本条记录官方单元获奖信息。",
+              "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第74届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+      }
     },
     {
       "id": "karlovy-vary",
@@ -846,7 +981,79 @@
       "intro": "中东欧重要国际电影节，以水晶地球仪奖和中欧电影文化交流见长。",
       "officialUrl": "https://www.kviff.com/",
       "archiveUrl": "https://www.kviff.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第60届（2026）",
+          "jury": "官方届次档案列出主竞赛评审团成员Justin Chang、Amanda Nell Eu、Pavel Rejholec、Nadia Turincev及Eskil Vogt。",
+          "theme": "收录水晶地球仪大奖、评审团特别奖、导演、表演与观众奖。",
+          "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026",
+          "films": [
+            {
+              "title": "Fruit Gathering (Thit-thee Khu)",
+              "awards": [
+                "水晶地球仪·最佳影片"
+              ],
+              "country": "缅甸、捷克、法国",
+              "director": "Aung Phyoe",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方届次档案未提供剧情简介。",
+              "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+            },
+            {
+              "title": "The Guest (Gæsten)",
+              "awards": [
+                "评审团特别奖",
+                "最佳导演（Mads Mengel）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Mads Mengel",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方届次档案未提供剧情简介。",
+              "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+            },
+            {
+              "title": "A Happy Family",
+              "awards": [
+                "最佳女演员（Anna Schinz）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方届次档案未提供剧情简介。",
+              "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+            },
+            {
+              "title": "Pipes",
+              "awards": [
+                "最佳男演员（Ghassan Saad）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方届次档案未提供剧情简介。",
+              "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+            },
+            {
+              "title": "Bára - Diary of a Rockstar",
+              "awards": [
+                "Právo观众奖"
+              ],
+              "country": "捷克",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方届次档案未提供剧情简介。",
+              "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第60届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+      }
     },
     {
       "id": "mar-del-plata",
@@ -894,7 +1101,100 @@
       "intro": "全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。",
       "officialUrl": "https://www.annecyfestival.com/",
       "archiveUrl": "https://www.annecyfestival.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "2026届",
+          "jury": "官方页面公布动画长片、短片、电视与委托制作、毕业作品、沉浸式作品及特别奖。",
+          "theme": "本条优先记录官方主奖类别；动画作品的导演、国家等未在奖项汇总页列出的字段明确标注待核验。",
+          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards",
+          "films": [
+            {
+              "title": "The Violinist",
+              "awards": [
+                "水晶奖·最佳动画长片"
+              ],
+              "country": "官方获奖页面未列",
+              "director": "官方获奖页面未列",
+              "writer": "官方获奖页面未列",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Iron Boy",
+              "awards": [
+                "评审团奖·最佳动画长片"
+              ],
+              "country": "官方获奖页面未列",
+              "director": "官方获奖页面未列",
+              "writer": "官方获奖页面未列",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Blaise",
+              "awards": [
+                "Contrechamp单元·大奖"
+              ],
+              "country": "官方获奖页面未列",
+              "director": "官方获奖页面未列",
+              "writer": "官方获奖页面未列",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "Paper Trail",
+              "awards": [
+                "水晶奖·最佳动画短片"
+              ],
+              "country": "美国",
+              "director": "Don Hertzfeldt",
+              "writer": "Don Hertzfeldt",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "God Is Shy",
+              "awards": [
+                "动画短片评审团奖及观众奖"
+              ],
+              "country": "法国",
+              "director": "Jocelyn Charles",
+              "writer": "Jocelyn Charles",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "The Great Dreamscape",
+              "awards": [
+                "水晶奖·最佳电视制作"
+              ],
+              "country": "官方获奖页面未列",
+              "director": "官方获奖页面未列",
+              "writer": "官方获奖页面未列",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            },
+            {
+              "title": "A Long Goodbye",
+              "awards": [
+                "水晶奖·最佳沉浸式作品"
+              ],
+              "country": "官方获奖页面未列",
+              "director": "官方获奖页面未列",
+              "writer": "官方获奖页面未列",
+              "synopsis": "官方获奖页面未提供剧情简介。",
+              "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "2026届",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+      }
     },
     {
       "id": "clermont",
@@ -930,7 +1230,100 @@
       "intro": "日本重要国际电影节，以东京大奖等竞赛单元推动亚洲与世界电影交流。",
       "officialUrl": "https://www.tiff-jp.net/",
       "archiveUrl": "https://www.tiff-jp.net/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第39届（2026）",
+          "jury": "官方闭幕新闻稿公布Competition、Asian Future、Nippon Cinema Now及学生电影会议等单元结果。",
+          "theme": "收录主要竞赛、亚洲未来、日本电影及学生电影会议获奖作品。",
+          "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200",
+          "films": [
+            {
+              "title": "Sister Brother Manhole Cover",
+              "awards": [
+                "东京大奖·东京都知事奖"
+              ],
+              "country": "北马其顿、保加利亚、塞尔维亚、阿尔巴尼亚、意大利、英国",
+              "director": "Milcho Manchevski",
+              "writer": "Milcho Manchevski",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            },
+            {
+              "title": "Magic Atlas",
+              "awards": [
+                "评审团特别奖"
+              ],
+              "country": "新加坡",
+              "director": "Sun Xun",
+              "writer": "Sun Xun",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            },
+            {
+              "title": "Double Freedom",
+              "awards": [
+                "最佳导演奖（Lisandro Alonso）"
+              ],
+              "country": "智利、阿根廷、卢森堡、德国、英国",
+              "director": "Lisandro Alonso",
+              "writer": "Lisandro Alonso",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            },
+            {
+              "title": "The Night That Binds Us",
+              "awards": [
+                "最佳女演员奖（Hu Ling）"
+              ],
+              "country": "法国、中国香港",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            },
+            {
+              "title": "Two Cigarettes, Three Nights",
+              "awards": [
+                "最佳男演员奖（Narita Ryo）"
+              ],
+              "country": "日本",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            },
+            {
+              "title": "Until the Day Ends",
+              "awards": [
+                "最佳艺术贡献奖"
+              ],
+              "country": "塞尔维亚、保加利亚、斯洛文尼亚、黑山、克罗地亚、德国",
+              "director": "Jelena Maksimović",
+              "writer": "Jelena Maksimović",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            },
+            {
+              "title": "Heysel 85",
+              "awards": [
+                "观众奖"
+              ],
+              "country": "比利时、荷兰、德国",
+              "director": "Teodora Ana Mihai",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+              "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第39届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
+      }
     },
     {
       "id": "warsaw",
@@ -954,7 +1347,100 @@
       "intro": "亚洲重要电影节与产业平台，重视亚洲电影之窗和新导演发现。",
       "officialUrl": "https://www.biff.kr/",
       "archiveUrl": "https://www.biff.kr/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第31届（2026）",
+          "jury": "官方获奖名单列出Busan Awards、New Currents及其他单元奖项。",
+          "theme": "收录釜山奖最佳影片、评审团特别奖、最佳导演、表演与New Currents奖。",
+          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121",
+          "films": [
+            {
+              "title": "Midday Meal",
+              "awards": [
+                "釜山奖·最佳影片"
+              ],
+              "country": "伊朗",
+              "director": "Majid Majidi",
+              "writer": "Majid Majidi",
+              "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖最佳影片。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "IBUKU",
+              "awards": [
+                "釜山奖·评审团特别奖"
+              ],
+              "country": "印度尼西亚、日本",
+              "director": "Eddie Cahyono",
+              "writer": "Eddie Cahyono",
+              "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖评审团特别奖。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "To Be Ordinary",
+              "awards": [
+                "釜山奖·最佳导演（Lee Yun Chan）"
+              ],
+              "country": "中国台湾",
+              "director": "Lee Yun Chan",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "The First Taste of Loneliness",
+              "awards": [
+                "釜山奖·最佳男演员（周迅）及艺术贡献奖（声音·李丹枫）"
+              ],
+              "country": "中国",
+              "director": "Gu You",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "Satoko Always",
+              "awards": [
+                "釜山奖·最佳男演员（Himeno Kashun）"
+              ],
+              "country": "日本",
+              "director": "Shuichi Okita",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "Birds in the Dark",
+              "awards": [
+                "New Currents Award"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Shashank Walia",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            },
+            {
+              "title": "Beach Fictions",
+              "awards": [
+                "New Currents Award·特别提及"
+              ],
+              "country": "韩国",
+              "director": "Lim Hayeon",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第31届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+      }
     },
     {
       "id": "shanghai",
@@ -966,7 +1452,90 @@
       "intro": "中国重要国际电影节，以金爵奖为核心，兼具展映和电影市场功能。",
       "officialUrl": "https://www.siff.com/",
       "archiveUrl": "https://www.siff.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第28届（2026）",
+          "jury": "金爵奖官方获奖名单涵盖主竞赛、亚洲新人、动画、纪录片与短片单元。",
+          "theme": "收录金爵奖主竞赛单元主要影片奖项及官方公布的制片地区、导演信息。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html",
+          "films": [
+            {
+              "title": "Atlantic Rhapsody",
+              "awards": [
+                "金爵奖·最佳影片"
+              ],
+              "country": "中国",
+              "director": "钟凯峰",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+            },
+            {
+              "title": "Iluminada",
+              "awards": [
+                "金爵奖·评委会大奖"
+              ],
+              "country": "比利时",
+              "director": "Nicolás Rincón Gille",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+            },
+            {
+              "title": "Halima",
+              "awards": [
+                "金爵奖·最佳导演（Yassine El Idrissi）",
+                "金爵奖·最佳女演员（Khadija Amari）"
+              ],
+              "country": "摩洛哥",
+              "director": "Yassine El Idrissi",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+            },
+            {
+              "title": "Secret in the Box",
+              "awards": [
+                "金爵奖·最佳男演员（张颂文）"
+              ],
+              "country": "中国内地、中国香港",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+            },
+            {
+              "title": "Night of Blindness",
+              "awards": [
+                "金爵奖·最佳编剧（Reis Çelik）"
+              ],
+              "country": "土耳其、德国",
+              "director": "Reis Çelik",
+              "writer": "Reis Çelik",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+            },
+            {
+              "title": "The Miserable Mother",
+              "awards": [
+                "金爵奖·艺术贡献奖"
+              ],
+              "country": "德国、法国",
+              "director": "Susanne Heinrich",
+              "writer": "Susanne Heinrich",
+              "synopsis": "官方获奖名单未提供剧情简介。",
+              "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第28届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://www.siff.com/archives/awards_2026_en.html"
+      }
     },
     {
       "id": "toronto",
@@ -990,7 +1559,112 @@
       "intro": "美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。",
       "officialUrl": "https://www.sundance.org/festivals/sundance-film-festival/",
       "archiveUrl": "https://www.sundance.org/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第42届（2026）",
+          "jury": "官方获奖公告按美国剧情、美国纪录片、世界电影剧情、世界电影纪录片及NEXT等竞赛单元公布结果。",
+          "theme": "本届收录主要评审奖、观众奖及NEXT单元奖项；不将所有特别荣誉混作主竞赛奖项。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/",
+          "films": [
+            {
+              "title": "Josephine",
+              "awards": [
+                "美国剧情片竞赛·评审团大奖",
+                "美国剧情片竞赛·观众奖"
+              ],
+              "country": "美国",
+              "director": "Beth de Araújo",
+              "writer": "Beth de Araújo",
+              "synopsis": "八岁的约瑟芬在旧金山金门公园意外目击犯罪，此后试图通过行动重新获得安全感，成年人却难以安抚她的恐惧。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "Nuisance Bear",
+              "awards": [
+                "美国纪录片竞赛·评审团大奖"
+              ],
+              "country": "美国、加拿大、英国",
+              "director": "Gabriela Osio Vanden、Jack Weisman",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "影片以北极熊与人类社区的相遇为线索，讨论野生动物、环境与人类活动之间的冲突。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "Shame and Money",
+              "awards": [
+                "世界电影剧情片竞赛·评审团大奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "To Hold a Mountain",
+              "awards": [
+                "世界电影纪录片竞赛·评审团大奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "American Pachuco: The Legend of Luis Valdez",
+              "awards": [
+                "美国纪录片竞赛·观众奖"
+              ],
+              "country": "美国",
+              "director": "David Alvarado",
+              "writer": "David Alvarado",
+              "synopsis": "影片记录奇卡诺戏剧与电影创作者路易斯·巴尔德斯的艺术实践，呈现其如何拓展美国文化叙事。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "HOLD ONTO ME (Κράτα Με)",
+              "awards": [
+                "世界电影剧情片竞赛·观众奖"
+              ],
+              "country": "塞浦路斯、丹麦、希腊",
+              "director": "Myrsini Aristidou",
+              "writer": "Myrsini Aristidou",
+              "synopsis": "十一岁的艾丽丝得知疏远的父亲回到镇上参加祖父葬礼，决定主动寻找他，两人逐渐建立起脆弱而真切的联系。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "One In A Million",
+              "awards": [
+                "世界电影纪录片竞赛·观众奖"
+              ],
+              "country": "英国",
+              "director": "Itab Azzam、Jack MacInnes",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "影片跟随一名女孩及其家庭十年间从叙利亚迁往德国又返回的经历，记录战争、流亡与家庭生活。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            },
+            {
+              "title": "The Incomer",
+              "awards": [
+                "NEXT单元·创新奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Louis Paxton",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第42届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+      }
     },
     {
       "id": "rotterdam",
@@ -1002,7 +1676,78 @@
       "intro": "以创新电影、实验影像和新锐作者为特色，老虎奖是重要竞赛荣誉。",
       "officialUrl": "https://iffr.com/",
       "archiveUrl": "https://iffr.com/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第55届（2026）",
+          "jury": "官方获奖公告公布Tiger Competition、Big Screen Competition及评审团特别奖。",
+          "theme": "收录Tiger大奖、Tiger评审团特别奖、Big Screen大奖及观众奖。",
+          "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners",
+          "films": [
+            {
+              "title": "Variations on a Theme",
+              "awards": [
+                "Tiger Award"
+              ],
+              "country": "南非、荷兰、卡塔尔",
+              "director": "Jason Jacobs、Devon Delmar",
+              "writer": "Jason Jacobs、Devon Delmar",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+            },
+            {
+              "title": "Master",
+              "awards": [
+                "Big Screen Award"
+              ],
+              "country": "孟加拉国",
+              "director": "Rezwan Shahriar Sumit",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+            },
+            {
+              "title": "La belle année",
+              "awards": [
+                "Tiger Competition·评审团特别奖"
+              ],
+              "country": "瑞典、挪威",
+              "director": "Angelica Ruffier",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+            },
+            {
+              "title": "Supporting Role",
+              "awards": [
+                "Tiger Competition·评审团特别奖"
+              ],
+              "country": "格鲁吉亚、爱沙尼亚、土耳其、瑞士、美国",
+              "director": "Ana Urushadze",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+            },
+            {
+              "title": "I Swear",
+              "awards": [
+                "观众奖"
+              ],
+              "country": "英国",
+              "director": "Kirk Jones",
+              "writer": "Kirk Jones",
+              "synopsis": "影片根据真实人物经历改编，讲述一名患有妥瑞症的苏格兰青年如何成长为倡导者。",
+              "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第55届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+      }
     },
     {
       "id": "new-york",
@@ -1074,7 +1819,104 @@
       "intro": "全球纪录片领域重要节展，关注作者纪录片与非虚构影像创新。",
       "officialUrl": "https://www.idfa.nl/",
       "archiveUrl": "https://www.idfa.nl/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第39届（2026）",
+          "jury": "官方获奖公告列出International、Envision、DocLab及短片等竞赛单元评审团与结果。",
+          "theme": "收录国际竞赛、Envision、沉浸式非虚构、数字叙事及短纪录片主要奖项。",
+          "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/",
+          "films": [
+            {
+              "title": "The Year of the Ghost",
+              "awards": [
+                "国际竞赛·最佳影片",
+                "国际竞赛·最佳剪辑",
+                "最佳荷兰影片"
+              ],
+              "country": "荷兰、中国",
+              "director": "Louis HotHotHot",
+              "writer": "Louis HotHotHot",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "Memories of Lightning",
+              "awards": [
+                "Envision竞赛·最佳影片",
+                "杰出艺术贡献奖"
+              ],
+              "country": "法国、意大利",
+              "director": "Riccardo Giacconi",
+              "writer": "Riccardo Giacconi",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "Bardi",
+              "awards": [
+                "国际竞赛·最佳摄影"
+              ],
+              "country": "摩洛哥",
+              "director": "Tala Hadid",
+              "writer": "Tala Hadid",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "Hazara Town",
+              "awards": [
+                "国际竞赛·特别提及",
+                "最佳首部长片奖"
+              ],
+              "country": "比利时、澳大利亚、德国",
+              "director": "Khadim Dai",
+              "writer": "Khadim Dai",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "Being in You",
+              "awards": [
+                "DocLab·沉浸式非虚构最佳作品"
+              ],
+              "country": "波兰",
+              "director": "Michał Stankiewicz",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "All the Downtime",
+              "awards": [
+                "DocLab·数字叙事奖"
+              ],
+              "country": "荷兰、比利时",
+              "director": "Ant Hampton",
+              "writer": "Ant Hampton",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            },
+            {
+              "title": "The Clearing",
+              "awards": [
+                "Beeld & Geluid IDFA ReFrame Award"
+              ],
+              "country": "荷兰、印度尼西亚",
+              "director": "Sabine Groenewegen",
+              "writer": "Sabine Groenewegen",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第39届（2026）",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://festival.idfa.nl/en/news/award-winners-idfa-2026/"
+      }
     },
     {
       "id": "hotdocs",
@@ -1098,7 +1940,89 @@
       "intro": "欧洲重要纪录片节展，关注艺术表达、现实议题和跨媒介非虚构作品。",
       "officialUrl": "https://cphdox.dk/",
       "archiveUrl": "https://cphdox.dk/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "2026届",
+          "jury": "官方获奖公告公布DOX:AWARD、NEW:VISION、F:ACT等竞赛单元结果。",
+          "theme": "收录国际竞赛及纪录片、互动影像等主要奖项。",
+          "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/",
+          "films": [
+            {
+              "title": "Whispers in May",
+              "awards": [
+                "DOX:AWARD·最佳影片"
+              ],
+              "country": "中国香港、荷兰、韩国、瑞典",
+              "director": "Dongnan Chen",
+              "writer": "Dongnan Chen",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "The Cord",
+              "awards": [
+                "DOX:AWARD·特别提及"
+              ],
+              "country": "法国",
+              "director": "Nolwenn Hervé",
+              "writer": "Nolwenn Hervé",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "Compact Disc",
+              "awards": [
+                "NEW:VISION单元·最佳影片"
+              ],
+              "country": "中国香港、英国",
+              "director": "Rico Wong",
+              "writer": "Rico Wong",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "Local Sensations",
+              "awards": [
+                "NEW:VISION单元·特别提及"
+              ],
+              "country": "泰国",
+              "director": "Tulapop Saenjaroen",
+              "writer": "Tulapop Saenjaroen",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "Just Look Up",
+              "awards": [
+                "F:ACT单元·最佳影片"
+              ],
+              "country": "美国、丹麦",
+              "director": "Emma Wall、Betsy Hershey",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            },
+            {
+              "title": "The Great Experiment",
+              "awards": [
+                "F:ACT单元·特别提及"
+              ],
+              "country": "美国、墨西哥",
+              "director": "Stephen Maing、Eric Daniel Metzgar",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介。",
+              "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "2026届",
+        "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+        "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
+      }
     },
     {
       "id": "dok-leipzig",
