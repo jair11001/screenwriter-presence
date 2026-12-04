@@ -600,7 +600,7 @@ function isSolicitationTitle(title: string) {
     && !/(备案公示|获奖名单|入选名单|拟扶持项目公示|结果公示|名单公示)/.test(title)
 }
 async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number]) {
-  const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10).replace(/-/g,'')
+  const after=new Date(Date.now()-120*86400000).toISOString().slice(0,10)
   const q=encodeURIComponent('('+category.query+') after:'+after)
   const headers={'Accept':'application/rss+xml, application/xml, text/xml'}
   let feed:Response
