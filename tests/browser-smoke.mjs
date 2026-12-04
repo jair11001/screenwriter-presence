@@ -31,7 +31,7 @@ async function verifyAuthentication(viewport) {
   await page.locator('#root > *').waitFor({ state: 'visible', timeout: 15000 })
   await page.getByRole('heading', { name: /继续你的创作/ }).waitFor()
   await page.getByLabel(/邮箱地址/).fill('qa@example.com')
-  await page.getByLabel('密码').fill('test-password')
+  await page.locator('#auth-password').fill('test-password')
   await page.getByRole('tab', { name: '注册' }).click()
   await page.getByRole('heading', { name: /开启新的创作/ }).waitFor()
   if (await page.getByLabel('密码').getAttribute('minlength') !== '10') {
