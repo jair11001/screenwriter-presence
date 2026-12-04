@@ -291,6 +291,10 @@ function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div c
 function E(ph,c){return'<div contenteditable="true" class="'+(c||"")+'" data-ph="'+ph+'"></div>'}
 var X='<span class="mv2"><button data-up aria-label="上移" title="上移">↑</button><button data-dn aria-label="下移" title="下移">↓</button></span><button class="x" data-x aria-label="删除">×</button>';
 var TP={char:function(){return'<div class="it">'+X+F("姓名","")+F("想要什么","")+F("被什么阻止","")+F("转变","")+"</div>"},beat:function(){return'<div class="it bt">'+X+E("这个节点发生了什么")+"</div>"},rule:function(){return'<div class="it bt">'+X+E("一条规则")+"</div>"},scene:function(){return'<div class="it sr">'+X+'<span class="no"></span>'+E("场景")+E("人物")+E("事件")+"</div>"},log:function(){var d=new Date();return'<div class="it lg">'+X+'<time contenteditable="true">'+(d.getMonth()+1)+"月"+d.getDate()+"日</time>"+F("这一稿的意图","")+F("结果","")+"</div>"},note:function(){return'<div class="it nt">'+X+E("标签","tg")+E("记点什么：参考片、采风、素材……")+"</div>"}};
+TP.relation=function(){return '<div class="it">'+X+F("人物A","填写人物姓名")+F("人物B","填写人物姓名")+F("关系性质","亲属 / 合作 / 对立")+F("形成原因","")+F("利益或情感连接","")+F("潜在矛盾","")+F("关系变化节点","")+'</div>'};
+TP.source=function(){return '<div class="it">'+X+F("资料名称","")+F("作者 / 发布机构","")+F("出处与日期","")+F("关键内容","")+F("版权 / 授权备注","")+'</div>'};
+TP.question=function(){return '<div class="it">'+X+F("采访问题","开放式问题")+F("追问方向","")+F("采访对象 / 目的","")+'</div>'};
+TP.fact=function(){return '<div class="it">'+X+F("待核事实","")+F("证据来源","")+F("核查结论","")+F("核查日期 / 责任人","")+'</div>'};
 function LS(t,n,lb,ex){var h='<div class="wrap"><div class="lst '+(ex||"")+'">';for(var i=0;i<n;i++)h+=TP[t]();return h+'</div><button class="add" data-add="'+t+'">'+lb+"</button></div>"}
 var KIND={pitch:function(){return'<div class="g2">'+F("题材与类型","例如：悬疑 / 家庭")+F("一句话故事","谁想要什么，被什么阻止")+F("核心冲突","主角与什么对抗","w")+F("目标观众","为谁而写")+F("独特卖点","这个故事凭什么不一样","w")+"</div>"},
 synopsis:function(){var h="";[["起","故事如何开始"],["承","矛盾如何展开"],["转","最大的转折"],["合","如何收束"]].forEach(function(x){h+='<div class="sy"><i>'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300 字<div class="b"><span></span></div></div>'},
@@ -299,6 +303,37 @@ outline:function(){var h='<div class="g3">';["第一幕 · 建置","第二幕 ·
 beats:function(){return'<div class="syncbar"><button class="btn" data-sync>从剧本正文同步场次</button><span>按场景标题生成分场表，已有同名场景不会重复。</span></div><div class="rh"><span></span><span>场景</span><span>人物</span><span>事件</span></div>'+LS("scene",3,"＋ 添加一场","rows")},
 script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
 revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return LS("note",2,"＋ 添加笔记","mas")}};
+var FORM_TEMPLATES={
+episodeSynopsis:["本集核心事件","主要人物行动与关系变化","本集关键转折","主线 / 支线推进","本集结尾状态"],
+episodeOutline:["开场状态与本集任务","主要段落及行动目标","冲突升级与信息揭示","关键转折与人物选择","结尾悬念 / 情绪落点"],
+statement:["创作缘起与核心表达","主题立场与现实观察","人物 / 事件的选择逻辑","叙事结构与视听策略","创作难点及处理方式"],
+projectIntro:["项目名称、类型与规格","核心故事 / 内容简介","主要人物或拍摄对象","主题价值与项目特色","主创信息与开发阶段"],
+episodePlan:["总集数、单集时长与整体节奏","全剧阶段划分及阶段任务","逐集核心事件与人物行动","每集冲突升级、信息揭示与情绪落点","每集结尾钩子及下一集承接","跨集伏笔、回收与连续性检查"],
+thread:["线索 / 伏笔内容","关联人物","首次埋设位置","预期回收位置","实际回收位置","当前状态与连续性备注"],
+issue:["核心议题与关键问题","议题产生的现实背景","不同主体的立场与利益关系","可调查、可验证的事实问题","影片希望形成的观察与思考"],
+subject:["基本身份与现实处境","人物经历及当前关键事件","主要诉求、矛盾与关系网络","可持续观察的行动与变化","拍摄可及性、授权与伦理风险"],
+interview:["采访对象与采访目标","核心问题","追问方向","需要核实的事实","采访伦理与敏感边界"],
+research:["资料名称与类型","作者 / 发布机构","发布时间与原始出处","关键内容与可用信息","与影片的关联","版权 / 授权及引用备注"],
+factcheck:["待核实事实","当前说法与出处","独立证据 / 交叉来源","核查过程","核查结论与可信程度"],
+docOutline:["影片核心问题与观察视角","主要人物 / 主体线","关键事件与阶段变化","段落组织与信息推进","结尾状态与开放问题"],
+scenePlan:["场景 / 地点与时间","拍摄对象及现场行动","预期画面与景别","同期声 / 采访 / 环境声","拍摄条件、许可与风险"],
+narration:["解说段落","对应画面 / 时间码","必要背景与事实信息","观点表达及证据依据","来源标注与事实核查"],
+shooting:["场景标题与拍摄时空","拍摄对象及现场行动","画面内容、景别与运动","同期声、采访与环境声","现场调度、素材编号与执行备注"],
+editing:["影片段落与时间码范围","核心素材及来源编号","段落叙事功能与信息增量","声音、音乐与转场设计","删减、补拍及结构调整说明","事实准确性与最终核对"],
+visual:["整体视觉方向与参考依据","色彩体系及情绪对应","造型、场景与材质规范","镜头、构图与运动原则","光线、特效与动画节奏","跨场景一致性检查"]
+};
+Object.keys(FORM_TEMPLATES).forEach(function(k){KIND[k]=function(){return '<div class="g2">'+FORM_TEMPLATES[k].map(function(label){return F(label,'填写'+label)}).join('')+'</div>'}});
+KIND.relations=function(){return '<div class="relation-guide"><b>人物关系记录</b><p>每条记录对应一组人物关系，填写双方人物、关系性质、形成原因、利益或情感连接及变化节点。</p></div>'+LS("relation",1,"＋ 添加一组人物关系","rows")};
+KIND.research=function(){return '<div class="g2">'+FORM_TEMPLATES.research.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("source",1,"＋ 添加一条资料来源","rows")};
+KIND.interview=function(){return '<div class="g2">'+FORM_TEMPLATES.interview.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("question",2,"＋ 添加采访问题","rows")};
+KIND.factcheck=function(){return '<div class="g2">'+FORM_TEMPLATES.factcheck.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("fact",1,"＋ 添加一条核查记录","rows")};
+KIND.thread=function(){return '<div class="g2">'+FORM_TEMPLATES.thread.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("note",1,"＋ 添加一条线索记录","rows")};
+KIND.episodePlan=function(){return '<div class="g2">'+FORM_TEMPLATES.episodePlan.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加逐集规划","rows")};
+KIND.editing=function(){return '<div class="g2">'+FORM_TEMPLATES.editing.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加剪辑段落","rows")};
+KIND.scenePlan=function(){return '<div class="g2">'+FORM_TEMPLATES.scenePlan.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("scene",1,"＋ 添加拍摄场景","rows")};
+KIND.shooting=function(){return '<div class="g2">'+FORM_TEMPLATES.shooting.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("scene",1,"＋ 添加拍摄场次","rows")};
+KIND.docOutline=function(){return '<div class="g2">'+FORM_TEMPLATES.docOutline.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("beat",1,"＋ 添加叙事段落","rows")};
+KIND.visual=function(){return '<div class="g2">'+FORM_TEMPLATES.visual.map(function(label){return F(label,'填写'+label)}).join('')+'</div>'+LS("note",1,"＋ 添加视觉参考","rows")};
 function meter(){if(ST.kind!="synopsis")return;var n=0;pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;m.style.setProperty("--w",Math.min(100,n/3)+"%")}}
 pa.addEventListener("click",function(e){
  var pbk=e.target.closest("p[data-t=pb]");if(pbk&&ST.kind=="script"){pbk.remove();afterInput(false);toast("已移除分页",{label:"撤销",fn:function(){hist(-1)}});return}
