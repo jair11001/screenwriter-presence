@@ -1,4 +1,5 @@
 import { chromium } from 'playwright'
+import { Document, HeadingLevel, Packer, Paragraph, TextRun } from 'docx'
 
 const baseURL=process.env.BASE_URL||'http://127.0.0.1:4173'
 const browser=await chromium.launch({headless:true})
@@ -87,6 +88,19 @@ try{
  await page.locator('#pa p[data-t="s"]').filter({hasText:'内景 · 老屋 · 夜'}).waitFor()
  if(!(await page.locator('#pa p[data-t="c"]').innerText()).includes('陈默'))throw new Error('FDX character cue was not parsed into screenplay format')
  if(!(await page.locator('#pa p[data-t="d"]').innerText()).includes('这是导入格式识别测试'))throw new Error('FDX dialogue was not parsed into screenplay format')
+ const docxFixture=new Document({sections:[{children:[
+  new Paragraph({heading:HeadingLevel.HEADING_2,children:[new TextRun('内景 · 车站 · 日')]}),
+  new Paragraph({children:[new TextRun('广播声从站台另一端传来。')]}),
+  new Paragraph({children:[new TextRun('林岚')]}),
+  new Paragraph({children:[new TextRun('这是 DOCX 导入识别测试。')]})
+ ]}]})
+ const docxBuffer=await Packer.toBuffer(docxFixture)
+ await page.locator('#import-script').click()
+ await page.locator('#script-import-file').setInputFiles({name:'import-test.docx',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',buffer:docxBuffer})
+ await page.getByRole('button',{name:'追加到末尾'}).click()
+ await page.locator('#pa p[data-t="s"]').filter({hasText:'内景 · 车站 · 日'}).waitFor()
+ if(!(await page.locator('#pa p[data-t="c"]').filter({hasText:'林岚'}).count()))throw new Error('DOCX character cue was not parsed')
+ if(!(await page.locator('#pa p[data-t="d"]').filter({hasText:'这是 DOCX 导入识别测试'}).count()))throw new Error('DOCX dialogue was not parsed')
  await page.locator('[data-mnav="menu"]').click()
  await page.locator('.mt[data-id="'+storyboardId+'"]').click()
  await page.locator('.shot-table').waitFor()
