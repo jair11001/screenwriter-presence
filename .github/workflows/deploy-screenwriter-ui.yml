@@ -50,13 +50,24 @@ jobs:
       - name: Deploy the only supported interface
         run: npx wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch main --commit-dirty=true
 
-      - name: Verify production HTML
+      - name: Verify production HTML and archive data
         run: |
           for attempt in $(seq 1 18); do
-            if curl -fsS "$PAGES_ORIGIN/" -o /tmp/screenwriter-ui.html; then
+            if curl -fsS "$PAGES_ORIGIN/?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.html; then
               grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
               grep -q 'contenteditable' /tmp/screenwriter-ui.html
-              echo "Production Pages is serving the sole HTML interface."
+              grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
+              grep -q '@media(max-width:760px){#admin-nav' /tmp/screenwriter-ui.html
+              grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
+              grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
+              grep -q 'controller.abort()' /tmp/screenwriter-ui.html
+              grep -q 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html
+              grep -q 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html
+              grep -q 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html
+              curl -fsS "$PAGES_ORIGIN/data/film-festivals.json?verify=$GITHUB_SHA" -o /tmp/film-festivals.json
+              curl -fsS "$PAGES_ORIGIN/data/screenwriting-library.json?verify=$GITHUB_SHA" -o /tmp/screenwriting-library.json
+              node -e 'const fs=require("node:fs");const f=JSON.parse(fs.readFileSync("/tmp/film-festivals.json","utf8"));const y=f.festivals.filter(x=>(x.awards||[]).some(e=>e.year===2026)).length;const n=f.festivals.reduce((a,x)=>a+(x.awards||[]).reduce((b,e)=>b+(e.films||[]).length,0),0);const latest=f.festivals.filter(x=>x.latestEdition&&x.archiveStatus).length;const status=f.festivals.reduce((a,x)=>(a[x.archiveStatus]=(a[x.archiveStatus]||0)+1,a),{});const iffi=f.festivals.find(x=>x.id==="iffi");if(f.festivals.length!==56||latest!==56||y<47||n<559||status["已有获奖档案"]!==48||status["获奖档案待补录"]!==6||status["非竞赛型节展"]!==2||!iffi||!iffi.awards.some(e=>e.year===2026&&(e.otherAwards||[]).some(a=>a.title==="Made in India: A Titan Story")))throw Error("Festival archive mismatch: "+f.festivals.length+" festivals, "+latest+" latest-edition records, "+y+" 2026 award layers, "+n+" film records, "+JSON.stringify(status));const l=JSON.parse(fs.readFileSync("/tmp/screenwriting-library.json","utf8"));if((l.policyDocs||[]).length<10)throw Error("Policy library is incomplete");console.log("Production archive verified: "+y+" 2026 award layers, "+n+" film records, status counts "+JSON.stringify(status)+".");'
+              echo "Production Pages is serving the admin entry, rebuilt library, festival archive and static data."
               exit 0
             fi
             sleep 5
