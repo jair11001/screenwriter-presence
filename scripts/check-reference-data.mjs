@@ -36,4 +36,8 @@ for (const group of ["中国与华语","亚洲（不含中国）","美国","欧�
   assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
+assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
+assert.ok(library.writers.every(w => w.introduction && w.method && w.timeline.length >= 2 && w.representativeWorks), "writer profiles include introduction, method, works and timeline");
+assert.ok(library.writers.some(w => w.name === "赵冬苓") && library.writers.some(w => w.name === "海岩"), "Chinese writer list includes Zhao Dongling and Hai Yan");
+
 console.log("Reference data checks passed: 14 project formats, 56 festivals, 10 books, and 40 writer profiles.");
