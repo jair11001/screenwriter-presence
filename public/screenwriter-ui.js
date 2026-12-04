@@ -124,17 +124,17 @@ var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。�
 /* ---------- 剧本导入：DOCX / FDX / TXT / Fountain -> 原生剧本段落 ---------- */
 function classifyImportedLine(line,previous,next){
  var value=line.trim();
- if(/^(内景|外景|内外景|INT\\.?|EXT\\.?|INT\\.\\/EXT\\.?|I\\/E\\.?)\\s*[·. ]/i.test(value))return "sceneHeading";
+ if(/^(内景|外景|内外景|INT\.?|EXT\.?|INT\.\/EXT\.?|I\/E\.?)\s*[·. ]/i.test(value))return "sceneHeading";
  if(/^(切至|切入|淡出|淡入|叠化|转场|CUT TO:|FADE (IN|OUT)|DISSOLVE TO:)/i.test(value))return "transition";
- if(/^（[^）]+）$|^\\([^)]{1,40}\\)$/.test(value))return "parenthetical";
- if(/^[\\u4e00-\\u9fa5·]{2,6}$/.test(value)&&next.trim()&&next.trim().length<100&&!/^(内景|外景|内外景|INT\\.|EXT\\.)/i.test(next.trim()))return "characterCue";
+ if(/^（[^）]+）$|^\([^)]{1,40}\)$/.test(value))return "parenthetical";
+ if(/^[\u4e00-\u9fa5·]{2,6}$/.test(value)&&next.trim()&&next.trim().length<100&&!/^(内景|外景|内外景|INT\.|EXT\.)/i.test(next.trim()))return "characterCue";
  if(/^[A-Z][A-Z0-9 .()'_-]{1,28}$/.test(value)&&next.trim())return "characterCue";
- if(previous.trim()&&/^[\\u4e00-\\u9fa5·]{2,6}$/.test(previous.trim()))return "dialogue";
+ if(previous.trim()&&/^[\u4e00-\u9fa5·]{2,6}$/.test(previous.trim()))return "dialogue";
  if(/^[A-Z][A-Z0-9 .()'_-]{1,28}$/.test(previous.trim()))return "dialogue";
  return "action";
 }
 function importedTextParagraphs(value){
- var lines=value.replace(/\\r\\n?/g,"\\n").split("\\n").map(function(line){return line.trim()}).filter(Boolean);
+ var lines=value.replace(/\r\n?/g,"\n").split("\n").map(function(line){return line.trim()}).filter(Boolean);
  return lines.map(function(line,index){return {text:line,type:classifyImportedLine(line,lines[index-1]||"",lines[index+1]||"")}});
 }
 function importedFdxParagraphs(value){
@@ -233,7 +233,6 @@ $("script-import-file").onchange=function(){
  parseImportedScreenplay(file).then(function(result){button.disabled=false;button.textContent="导入剧本";showImportPreview(result,file.name)})
  .catch(function(error){button.disabled=false;button.textContent="导入剧本";toast("导入失败："+error.message)});
 };
-
 /* ---------- 项目 ---------- */
 function toHome(){go("s-home",loadHome)}
 function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; $("lastw").innerHTML="";
