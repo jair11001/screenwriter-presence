@@ -148,7 +148,10 @@ async function verifyPlotThreadWorkflow() {
   }
 
   const card = page.locator('.thread-card').filter({ has: page.getByRole('heading', { name: '老照片上的日期' }) })
+  const statusUpdate = page.waitForResponse(response => response.url().includes(`/api/plot-threads/${threadId}`) && response.request().method() === 'PATCH')
   await card.getByLabel('当前状态').selectOption('已回收')
+  const statusResponse = await statusUpdate
+  if (!statusResponse.ok()) throw new Error('伏笔状态更新 API 请求失败')
   await page.waitForFunction(() => document.querySelector('.thread-card .thread-status-row select')?.value === '已回收')
   if (threads[0].status !== '已回收') throw new Error('伏笔状态没有持久化到 API')
 
