@@ -232,17 +232,67 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
 <script>
-/* ---------- MOCK API：对接时替换 ---------- */
-(function(){if(window.ScreenwriterAPI)return;var L=function(v,t){return new Promise(function(r){setTimeout(function(){r(v)},t||350)})},U=null,P=[{id:"p1",title:"abab",type:"电影",status:"创作中",updatedAt:Date.now()}],D={},V=[];
-var G=[["前期策划",[["pitch","选题策划","这部电影要讲什么？为谁而写？",["一句话写下题材、类型与核心冲突","目标观众与独特卖点"]],["synopsis","故事梗概","三百字讲完整个故事。",["起","承","转","合"]],["chars","人物小传","每个人想要什么，又被什么阻止。",["主角：欲望与缺陷"]]]],["结构搭建",[["world","世界观设定","时间、地点与规则。",["这个世界和我们的有什么不同"]],["outline","结构大纲","三幕或八段式的关键节点。",["开场画面","转折点"]],["beats","分场大纲","逐场写：场景、人物、事件。",["场景与事件"]]]],["正文写作",[["script","剧本正文","从场景标题开始。",null],["revlog","修改记录","每次改稿的意图与结果。",["这一稿改了什么，为什么"]],["notes","备注资料","参考片、采风与素材。",["随手记"]]]]];
-window.ScreenwriterAPI={
- auth:{me:function(){return L(U,200)},login:function(a){return L(0).then(function(){if(!/^\S+@\S+\.\S+$/.test(a.email))throw new Error("请输入有效的邮箱地址，例如 name@example.com");if(!a.password)throw new Error("请输入密码");return U={email:a.email}})},register:function(a){return this.login(a)},forgot:function(){return L(true)},logout:function(){U=null;return L(true,100)}},
- projects:{list:function(){return L(P.slice(),600)},create:function(a){var p={id:"p"+Date.now(),title:a.title,type:a.type,status:"创作中",updatedAt:Date.now()};P.unshift(p);return L(p)}},
- docs:{list:function(){var o=[];G.forEach(function(g){g[1].forEach(function(d){o.push({id:d[0],name:d[1],hint:d[2],ph:d[3],group:g[0],status:D[d[0]]?1:0})})});return L(o,200)},get:function(p,d){return L(D[d]||{content:null,rev:0},150)},save:function(p,d,b){D[d]={content:b.content,rev:(b.rev||0)+1};return L({rev:D[d].rev},700)}},
- versions:{list:function(){return L(V.slice(),150)},create:function(p,a){V.unshift({id:"v"+(V.length+1),n:V.length+1,note:a.note||"",at:Date.now()});return L(V[0])},restore:function(){return L(true)}},
- export:function(p,a){return L({url:"#"},900)},
- assist:{suggest:function(){return L([{id:"s1",text:"开场可以先给一个具体的声音或物件，再交代人物。"},{id:"s2",text:"这一场的冲突还不够明确，试着让人物想要的东西被阻止。"}],900)},decide:function(){return L(true,100)}}}})();
-var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0};
+/* ---------- 真实业务 API ---------- */
+(function(){
+ const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
+ let token=localStorage.getItem(KEY)||"";
+ const times=new Map();
+ const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","投稿梗概（300—500字）":"submission","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"notes","拍摄对象":"notes","采访提纲":"notes","资料与史料":"notes","事实核查记录":"notes","解说词":"script","拍摄脚本":"storyboard","分镜头脚本":"storyboard","集数规划":"episodes","分集梗概":"episodes","分集大纲":"episodes","跨集情节线索":"beats","世界观设定":"world","视觉风格设定":"notes","拍摄计划":"notes","场景规划":"beats","项目创意":"pitch","创作阐述":"notes"};
+ function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
+ async function req(path,opts){
+  opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");if(token)headers.set("Authorization","Bearer "+token);
+  var response;try{response=await fetch(BASE+path,{...opts,headers:headers,credentials:"omit"})}catch(e){error("无法连接创作服务，请检查网络后重试")}
+  var data={};try{data=await response.json()}catch(e){}
+  if(response.status===401){token="";localStorage.removeItem(KEY)}
+  if(!response.ok)error(data.error||("服务请求失败（"+response.status+"）"),response.status);
+  return data
+ }
+ function session(data){token=data.token||"";if(token)localStorage.setItem(KEY,token);return data.user}
+ function project(p){return{id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at,createdAt:p.created_at,targetWords:p.target_words}}
+ function group(n){if(/选题|一句话|梗概|人物|项目创意|核心议题|拍摄对象/.test(n))return"前期策划";if(/大纲|结构|分集|集数|场景规划/.test(n))return"结构搭建";if(/剧本|解说词|拍摄脚本|分镜/.test(n))return"正文创作";return"采风与创作资料"}
+ function plain(c){if(!c)return"";if(c.k==="script")return(c.b||[]).map(function(x){return x[1]||""}).join("\n");var a=(c.f||[]).filter(Boolean);(c.l||[]).forEach(function(x){x.forEach(function(y){a=a.concat(y)})});return a.join("\n")}
+ function download(name,mime,data){var u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
+ function xml(v){return String(v||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ async function exportDoc(id,opt){
+  if(opt.format==="pdf"){document.title=ST.proj.title+"—剧本";window.print();return{printed:true}}
+  var model=readModel(ST.kind,pa),rows=model.b||[],title=ST.proj.title||"未命名剧本";
+  if(opt.format==="txt"){download(title+".txt","text/plain;charset=utf-8",rows.map(function(x){var t=x[0],v=x[1];return t==="s"?"\n"+v:t==="c"?"\n          "+v:t==="d"?"     "+v:t==="b"?"（"+v+"）":t==="t"?"\n"+v:v}).join("\n"));return{downloaded:true}}
+  if(opt.format==="fdx"){var map={s:"Scene Heading",c:"Character",d:"Dialogue",b:"Parenthetical",t:"Transition","":"Action"};var body=rows.map(function(x){return'<Paragraph Type="'+(map[x[0]]||"Action")+'"><Text>'+xml(x[1])+'</Text></Paragraph>'}).join("");download(title+".fdx","application/xml;charset=utf-8",'<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="5"><Content>'+body+'</Content></FinalDraft>');return{downloaded:true}}
+  error("该导出格式尚未开放，未生成伪格式文件")
+ }
+ window.ScreenwriterAPI={
+  auth:{
+   me:async function(){if(!token)return null;try{return(await req("/api/auth/me")).user}catch(e){if(e.status===401)return null;throw e}},
+   login:async function(v){return session(await req("/api/auth/login",{method:"POST",body:JSON.stringify(v)}))},
+   register:async function(v){return session(await req("/api/auth/register",{method:"POST",body:JSON.stringify(v)}))},
+   forgot:async function(){error("密码重置邮件服务尚未配置，请联系平台管理员")},
+   logout:async function(){token="";localStorage.removeItem(KEY);return true}
+  },
+  projects:{
+   list:async function(){return(await req("/api/projects")).projects.map(project)},
+   create:async function(v){return project((await req("/api/projects",{method:"POST",body:JSON.stringify({title:v.title,projectType:v.type})})).project)},
+   delete:async function(id){return req("/api/projects/"+encodeURIComponent(id),{method:"DELETE"})}
+  },
+  docs:{
+   list:async function(id){var rows=(await req("/api/projects/"+encodeURIComponent(id)+"/materials")).materials;times.clear();return rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"填写创作内容，系统自动保存",group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}})},
+   get:async function(projectId,id){var m=(await req("/api/materials/"+encodeURIComponent(id))).material;times.set(id,m.updated_at);return{content:m.content_json&&Object.keys(m.content_json).length?m.content_json:null,rev:Date.parse(m.updated_at)||0,updatedAt:m.updated_at}},
+   create:async function(projectId,v){var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify({materialType:v.materialType,title:v.title})})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:"导入的剧本正文",group:"正文创作",kind:"script",materialType:m.material_type,updatedAt:m.updated_at}},
+   save:async function(projectId,id,v){var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null})})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}}
+  },
+  versions:{
+   list:async function(){return(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions")).revisions.map(function(v){return{id:v.id,n:v.revision_number,note:v.change_note||v.version_label,at:v.created_at}})},
+   create:async function(id,v){var x=(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions",{method:"POST",body:JSON.stringify({label:v.note||"手动版本",changeNote:v.note||""})})).revision;return{id:x.id,n:x.revision_number,note:x.change_note,at:x.created_at}},
+   restore:async function(id,revision){var r=await req("/api/revisions/"+encodeURIComponent(revision)+"/restore",{method:"POST",body:JSON.stringify({expectedUpdatedAt:times.get(ST.cur)})});times.set(ST.cur,r.material.updated_at);return r}
+  },
+  export:exportDoc,
+  admin:{
+   users:async function(){return(await req("/api/admin/users")).users},
+   update:async function(id,v){return req("/api/admin/users/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify(v)})}
+  },
+  assist:{suggest:async function(){error("智能创作服务尚未接入")},decide:async function(){error("智能创作服务尚未接入")}}
+ };
+})();
+var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0,user:null,ps:[]};
 /* ---------- 通用 ---------- */
 function toast(t,act){var e=$("toast");e.textContent=t;e.classList.toggle("act",!!act);if(act){var b=document.createElement("button");b.textContent=act.label;b.onclick=function(){e.classList.remove("on");act.fn()};e.appendChild(b)}e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},act?6000:2400)}
 function go(id,cb){var w=$("wipe");w.className="in";setTimeout(function(){document.querySelectorAll("section").forEach(function(s){s.hidden=s.id!=id});cb&&cb();w.className="out"},450)}
