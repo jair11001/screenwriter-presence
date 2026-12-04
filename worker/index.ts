@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown[]> }
 type Vars = { userId: string; email: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -13,7 +13,7 @@ app.use('*', async (c, next) => {
 })
 app.use('/api/*', (c, next) => cors({ origin: c.env.ALLOWED_ORIGIN ?? '*', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
 
-const sqlFor = (env: Env) => neon(env.DATABASE_URL)
+const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
 // Cloudflare Workers WebCrypto rejects PBKDF2 iteration counts above 100,000.
 // Keep registration and login on the same runtime-supported work factor.
