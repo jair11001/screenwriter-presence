@@ -7,7 +7,25 @@ export function initMotion({root=document,failSafeMs=2500}={}){
  if(reducedMQ.matches)return{scan(){},navigate:fn=>fn(),setFocus(){},destroy(){}};
  const ac=new AbortController(),{signal}=ac,timers=new Set(),cleanups=[];let raf=0;html.classList.add('m-on');
  const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh',{granularity:'grapheme'}):null;
- function splitInk(el){if(el.dataset.split)return;el.dataset.split='1';const value=el.textContent||'';el.setAttribute('aria-label',value);el.textContent='';[...(seg?[...seg.segment(value)].map(s=>s.segment):value)].forEach((ch,i)=>{const span=document.createElement('span');span.className='m-ch';span.setAttribute('aria-hidden','true');span.style.setProperty('--c',i);span.textContent=ch===' '?'\u00a0':ch;el.appendChild(span)})}
+ function splitInk(el){
+  if(el.dataset.split)return;
+  el.dataset.split='1';
+  const value=el.textContent||'';
+  el.setAttribute('aria-label',value);
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+   const text=node.textContent||'',fragment=document.createDocumentFragment();
+   [...(seg?[...seg.segment(text)].map(s=>s.segment):text)].forEach((ch,i)=>{
+    const span=document.createElement('span');
+    span.className='m-ch';span.setAttribute('aria-hidden','true');
+    span.style.setProperty('--c',i);span.textContent=ch===' '?'\\u00a0':ch;
+    fragment.appendChild(span);
+   });
+   node.parentNode?.replaceChild(fragment,node);
+  });
+ }
  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('is-in');if(e.target.dataset.mCount!=null)countUp(e.target);io.unobserve(e.target)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  function countUp(el){const to=Number(el.dataset.mCount);if(!Number.isFinite(to))return;const t0=performance.now(),fmt=new Intl.NumberFormat('zh-CN');(function tick(now){const p=clamp((now-t0)/800,0,1);el.textContent=fmt.format(Math.round(to*(1-Math.pow(1-p,3))));if(p<1&&!signal.aborted)requestAnimationFrame(tick)})(t0)}
  function mountSmoke(canvas){import('./smoke.js').then(({initSmoke})=>{if(signal.aborted)return;const s=initSmoke(canvas);if(s)cleanups.push(s.destroy)}).catch(()=>{})}
