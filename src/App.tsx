@@ -129,9 +129,9 @@ export default function App() {
   const materialDefinition = getMaterialDefinition(activeMaterial?.material_type ?? '')
 
   const editor = useEditor({
-    extensions:[StarterKit,Placeholder.configure({placeholder:'从一个场景开始写作。可先写场景标题，再写动作、人物与对白……'}),...ScreenplayNodes],
+    extensions:[StarterKit.configure({paragraph:{HTMLAttributes:{class:'m-para'}}}),Placeholder.configure({placeholder:'从一个场景开始写作。可先写场景标题，再写动作、人物与对白……'}),...ScreenplayNodes],
     content:emptyDoc,
-    editorProps:{attributes:{class:'script-prose',spellcheck:'false'}},
+    editorProps:{attributes:{class:'script-prose m-script',spellcheck:'false'}},
     onUpdate:({editor})=>{
       const id=currentMaterialIdRef.current
       if(!id||materialSuppressRef.current)return
