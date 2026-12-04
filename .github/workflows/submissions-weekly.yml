@@ -34,10 +34,10 @@ jobs:
             const latest = new Map();
             for (const item of group.items || []) {
               if (!item?.title || !item?.url) continue;
-              const deadline = /^\\d{4}-\\d{2}-\\d{2}$/.test(item.deadline || '') ? item.deadline : '';
+              const deadline = /^\d{4}-\d{2}-\d{2}$/.test(item.deadline || '') ? item.deadline : '';
               if (deadline && deadline < today) continue;
               if (!deadline && item.statusLabel === '已截止') continue;
-              const key = item.seriesKey || item.title.replace(/20\\d{2}/g, '').replace(/第[一二三四五六七八九十百零〇\\d]+届/g, '').replace(/[\\s·：:，,。；;！!？?]/g, '');
+              const key = item.seriesKey || item.title.replace(/20\d{2}/g, '').replace(/第[一二三四五六七八九十百零〇\d]+届/g, '').replace(/[\s·：:，,。；;！!？?]/g, '');
               const previous = latest.get(key);
               if (!previous || String(item.publishedAt || '') > String(previous.publishedAt || '')) latest.set(key, item);
             }
@@ -51,7 +51,7 @@ jobs:
             groups
           };
           mkdirSync('public/data', { recursive: true });
-          writeFileSync('public/data/submissions-weekly.json', JSON.stringify(output, null, 2) + '\\n');
+          writeFileSync('public/data/submissions-weekly.json', JSON.stringify(output, null, 2) + '\n');
           console.log('Weekly snapshot written for ' + today);
           for (const group of groups) console.log(group.category + ': ' + group.items.length);
           NODE
