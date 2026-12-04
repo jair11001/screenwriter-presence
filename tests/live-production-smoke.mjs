@@ -81,7 +81,7 @@ async function verifyProjectFeatures(page){
   const synopsis=page.locator('.sw-material-item').filter({hasText:'投稿梗概（300—500字）'}).first()
   await synopsis.waitFor()
   await synopsis.click()
-  const synopsisText=('主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。').repeat(2).slice(0,350)
+  const synopsisText=('主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。').repeat(6).slice(0,350)
   const synopsisSave=page.waitForResponse(response=>response.url().includes('/api/materials/')&&response.request().method()==='PATCH'&&(response.request().postData()||'').includes('主人公在一次偶然的调查'))
   await page.locator('.ProseMirror').fill(synopsisText)
   if(!(await synopsisSave).ok())throw new Error('Submission synopsis autosave failed')
