@@ -1,33 +1,43 @@
-# 开发状态与验收边界
+# 工程状态与部署边界
 
 更新：2026-12-04
 
-## 前端现状
+## 产品界面
 
-- 唯一保留的产品界面源文件为根目录 screenwriter-ui.html。
-- 旧 React 产品前端、组件、路由、挂载入口、专属样式、构建工具与前端专属依赖已按项目所有者命令删除。
-- 不迁移旧 React 实现。后续界面和业务能力从唯一 HTML 基准重新构筑。
-- 静态构建将 screenwriter-ui.html 原样复制为 dist/index.html；构建检查会验证两者字节一致，并拒绝 React/Vite 入口。
-- HTML 内目前仍使用演示 MOCK API。登录、项目、材料、版本、导出和辅助功能尚未接入真实 Worker API，不代表生产可用。
+- 唯一界面源文件：根目录 `screenwriter-ui.html`。
+- Pages 根路径只发布由该文件生成的 `dist/index.html`。
+- 旧 React/Vite 产品前端和第二套显示方案不属于当前架构。
+- 当前 HTML 中仍有演示 MOCK API。真实认证、会话恢复、项目与材料数据等业务接入尚未完成；页面部署成功不代表业务功能已经生产可用。
 
-## 后端与数据模型（保留）
+## 服务端
 
-- Cloudflare Workers + Hono API。
-- 邮箱注册、登录、JWT 会话和当前用户接口。
-- 项目、创作材料、剧集、场次、人物档案 CRUD。
-- 创作材料版本快照创建、列表、详情和恢复。
-- 人物关系 CRUD 与项目所有权校验。
-- 伏笔记录 CRUD 与项目所有权校验。
-- PostgreSQL schema：用户、项目、创作材料、剧集、场次、人物、人物关系、伏笔、结构模型、版本快照、政策模板。
-- 按项目类型初始化国内创作材料模板。
-- 数据库迁移脚本与现有数据表保留。
+- Cloudflare Workers + Hono 提供业务 API。
+- PostgreSQL（Neon）保存账户、项目、创作材料、剧集、场次、人物、关系、伏笔和版本数据。
+- `db/schema.sql` 描述完整数据库结构；`db/migrations/` 保存增量迁移。
+- Worker API 与 Pages 前端是两个独立部署单元。
 
 ## 自动化验证
 
-- CI 通过 Worker TypeScript 类型检查、SQL 迁移语句拆分测试、Worker API 路由回归测试和唯一 HTML 静态构建检查。
-- 静态构建验证 dist/index.html 与 screenwriter-ui.html 完全一致。
-- 旧 React 浏览器回归工作流及其测试已删除；新的 HTML 真实业务浏览器验收尚未建立。
-- 当前 CI：以 main 最新提交对应的 GitHub Actions 结果为准。
+- `check:worker`：Worker TypeScript 类型检查、API 回归测试、迁移语句测试。
+- `check:pages`：唯一 HTML 静态构建、安全头生成与产物一致性检查。
+- `npm run check`：运行两组检查。
+- CI 在 main 推送和 Pull Request 时运行。
+
+## 部署边界
+
+### Cloudflare Pages
+
+- 工作流：`.github/workflows/deploy-screenwriter-ui.yml`。
+- 修改唯一 HTML、静态构建脚本、Pages 安全头或相关依赖后推送到 main，自动发布 Pages。
+- 只部署静态页面；不部署 Worker，不执行数据库迁移。
+- 每次发布后清理旧 Pages 部署，仅保留当前通过 HTTP 验收的生产部署。
+
+### Cloudflare Worker
+
+- 工作流：`.github/workflows/deploy-worker.yml`。
+- 通过 GitHub Actions 手动触发。
+- 运行 Worker 检查、数据库迁移、配置 Worker Secrets、发布 Worker，并验证线上 API 健康状态。
+- 不构建或发布 Pages。
 
 ## 尚未达到生产可用的事项
 
@@ -38,16 +48,3 @@
 5. DOCX、FDX、TXT、PDF 的真实导入导出尚未在新界面实现。
 6. 新界面需要重新建立桌面/移动端浏览器回归、中文输入法、长文档压力、真实数据库端到端与跨设备验收。
 7. 生产安全仍需完善：邮箱验证、密码重置、可靠的分布式速率限制、HttpOnly 安全会话/令牌轮换、账户删除、审计日志、备份恢复和密钥轮换。
-
-## 部署边界
-
-- Worker、数据库 schema/migrations 和管理员配置保留。
-- 生产部署工作流已改为手动触发，不再因 main 推送自动发布当前演示 MOCK 页面。
-- 当前线上 Pages 版本没有因本次 GitHub 清理自动切换；生产前端只有在新 HTML 界面完成重建与验收后，才应手动部署。
-- API 健康检查与数据库连接状态应通过部署工作流和真实 HTTP 验收确认，不以代码存在代替线上成功。
-
-## 后续执行约束
-
-- 所有产品显示与交互只能直接构筑在 screenwriter-ui.html 这一唯一界面中。
-- 不迁移、不恢复、不兼容旧 React 页面或组件。
-- 后端能力可以重新调用，但前端实现必须重新构筑并通过真实端到端验收。

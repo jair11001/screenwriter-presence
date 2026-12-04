@@ -1,6 +1,8 @@
-# PostgreSQL connection string (Neon or compatible PostgreSQL)
+# Neon or compatible PostgreSQL connection string
 DATABASE_URL=postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=require
-# Generate a unique random secret of at least 32 bytes. Never commit production secrets.
+
+# Generate a unique random secret of at least 32 bytes
 JWT_SECRET=replace-with-a-long-random-secret
-ALLOWED_ORIGIN=http://localhost:5173
-VITE_API_BASE_URL=http://localhost:8787
+
+# Local Pages dev server origin (Wrangler Pages default port: 8788)
+ALLOWED_ORIGIN=http://localhost:8788

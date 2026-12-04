@@ -1,10 +1,10 @@
-name: Deploy production
+name: Deploy Worker API
 
 on:
   workflow_dispatch:
 
 concurrency:
-  group: production-deploy
+  group: worker-api-production
   cancel-in-progress: true
 
 jobs:
@@ -17,7 +17,8 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
-      PAGES_ORIGIN: https://screenwriter-presence.pages.dev
+      ALLOWED_ORIGIN: https://screenwriter-presence.pages.dev
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,38 +28,28 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate deployment credentials
+      - name: Validate Worker deployment secrets
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
           test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID" && exit 1)
           test -n "$DATABASE_URL" || (echo "Missing DATABASE_URL" && exit 1)
           test -n "$JWT_SECRET" || (echo "Missing JWT_SECRET" && exit 1)
 
-      - name: Resolve Cloudflare Workers subdomain
+      - name: Resolve Worker API URL
         id: cloudflare
         run: |
           response=$(curl -fsS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -H "Content-Type: application/json")
           subdomain=$(echo "$response" | jq -r '.result.subdomain // empty')
-          test -n "$subdomain" || (echo "Unable to resolve Workers subdomain. Enable Workers Scripts read permission and workers.dev." && exit 1)
+          test -n "$subdomain" || (echo "Unable to resolve Workers subdomain." && exit 1)
           echo "api_url=https://screenwriter-presence-api.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
-
-      - name: Ensure Cloudflare Pages project exists
-        run: |
-          project_url="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/screenwriter-presence"
-          if ! curl -fsS "$project_url" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" >/dev/null; then
-            curl -fsS -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects" \
-              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-              -H "Content-Type: application/json" \
-              --data '{"name":"screenwriter-presence","production_branch":"main"}'
-          fi
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Verify application and Worker
-        run: npm run check
+      - name: Verify Worker source and API
+        run: npm run check:worker
 
       - name: Apply database migrations
         run: npm run db:migrate
@@ -67,12 +58,14 @@ jobs:
         run: |
           printf '%s' "$DATABASE_URL" | npx wrangler secret put DATABASE_URL
           printf '%s' "$JWT_SECRET" | npx wrangler secret put JWT_SECRET
-          if [ -n "$ADMIN_EMAILS" ]; then printf '%s' "$ADMIN_EMAILS" | npx wrangler secret put ADMIN_EMAILS; fi
+          if [ -n "$ADMIN_EMAILS" ]; then
+            printf '%s' "$ADMIN_EMAILS" | npx wrangler secret put ADMIN_EMAILS
+          fi
 
-      - name: Deploy API Worker
-        run: npx wrangler deploy --var "ALLOWED_ORIGIN:$PAGES_ORIGIN"
+      - name: Deploy Worker API
+        run: npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
 
-      - name: Verify deployed API health over HTTP
+      - name: Verify deployed API health
         env:
           API_URL: ${{ steps.cloudflare.outputs.api_url }}
         run: |
@@ -83,25 +76,5 @@ jobs:
             fi
             sleep 5
           done
-          echo "Deployed API health check failed." >&2
+          echo "Worker API health check failed." >&2
           exit 1
-
-      - name: Build the sole HTML interface
-        run: npm run build
-
-      - name: Deploy Cloudflare Pages
-        run: npx wrangler pages deploy dist --project-name screenwriter-presence --branch main --commit-dirty=true
-
-      - name: Verify deployed Pages response over HTTP
-        run: |
-          for attempt in $(seq 1 12); do
-            if curl -fsS "$PAGES_ORIGIN" -o /tmp/screenwriter-presence.html; then
-              grep -q 'ScreenwriterAPI' /tmp/screenwriter-presence.html
-              grep -q 'contenteditable' /tmp/screenwriter-presence.html
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "Deployed Pages health check failed." >&2
-          exit 1
-
