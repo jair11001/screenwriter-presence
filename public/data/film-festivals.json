@@ -858,10 +858,10 @@
   ],
   "coverageNote": "当前目录收录56项主流、重要及地区性节展/奖项；档案表采用统一字段结构。现阶段仅完成奥斯卡第98届（2026）获奖影片数据的首批录入，其他节展与奥斯卡早期届次仍需按官方原始资料逐届回填。不得将目录覆盖率误读为历史档案已全部完成。",
   "pendingUpdates": [],
-  "checkedAt": "2026-12-04T15:01:24.417Z",
+  "checkedAt": "2026-12-04T15:02:49.652Z",
   "discoverySummary": {
-    "checkedAt": "2026-12-04T15:01:24.417Z",
-    "festivalsChecked": 42,
+    "checkedAt": "2026-12-04T15:02:49.652Z",
+    "festivalsChecked": 55,
     "festivalsTotal": 56,
     "newOfficialCandidates": 0,
     "policy": "Official-host candidates only; award data is not published until film-level facts and edition metadata are verified."
