@@ -231,8 +231,10 @@ app.get('/api/revisions/:id', async c => {
   return c.json({revision:rows[0]})
 })
 app.post('/api/revisions/:id/restore', async c => {
-  const body=await c.req.json<{expectedUpdatedAt?:string}>()
-  if(typeof body.expectedUpdatedAt!=='string'||!body.expectedUpdatedAt.trim())return c.json({error:'恢复前请刷新材料，缺少当前版本校验信息'},400)
+  let body:{expectedUpdatedAt?:string}
+  try { body=await c.req.json<{expectedUpdatedAt?:string}>() }
+  catch { return c.json({error:'恢复请求格式不正确'},400) }
+  if(typeof body.expectedUpdatedAt!=='string'||!Number.isFinite(Date.parse(body.expectedUpdatedAt)))return c.json({error:'恢复前请刷新材料，当前版本校验信息无效'},400)
   const restored=await sqlFor(c.env)`with target_revision as (
     select r.id,r.material_id,r.project_id,r.version_label,r.content_json,r.plain_text
     from document_revisions r
