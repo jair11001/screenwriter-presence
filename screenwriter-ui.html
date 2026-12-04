@@ -260,7 +260,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
  <nav class="rail"><div class="mk">编剧在场</div><button class="on">项目</button><button id="resources">资料</button><div class="sp"></div><button id="lo">退出</button></nav>
  <div class="hm">
   <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn" id="rl">资料库</button><button class="btn pri" id="hn">新建项目</button></div>
-  <div id="lastw"></div><div class="sec">项目档案</div><div class="grid" id="pg"></div><div class="cred" style="margin-top:56px;text-align:left">编剧在场 · 晋师在场出品</div>
+  <div id="lastw"></div><div id="pg"></div><div class="cred" style="margin-top:56px;text-align:left">编剧在场 · 晋师在场出品</div>
  </div>
 </section>
 
@@ -443,10 +443,10 @@ function loadHome(){
   ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
   var p=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
   if(p)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(p.type)+'</span><h2>'+esc(p.title)+'</h2><span class="mute">最近更新于 '+fmt(p.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(p.id)+'">继续创作</button></div>';
-  var h="",order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","分镜头创作","其他视听项目"],groups=[];
+  var h='<div class="archive-summary"><div><span>PROJECT ARCHIVE</span><h2>项目档案</h2><p>按创作类型整理项目。新项目自动归入对应档案，不为暂未创建的类型预留空位。</p></div><b>'+ps.length+'<small>个项目</small></b></div>',order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","话剧","戏曲剧本","音乐剧","广播剧","其他视听项目","分镜头创作"],groups=[];
   ps.sort(function(a,b){var ai=order.indexOf(a.type),bi=order.indexOf(b.type);return(ai<0?99:ai)-(bi<0?99:bi)||new Date(b.updatedAt)-new Date(a.updatedAt)});
   ps.forEach(function(p){var g=groups.find(function(x){return x.type===p.type});if(!g){g={type:p.type,items:[]};groups.push(g)}g.items.push(p)});
-  groups.forEach(function(g){h+='<section class="project-group" data-kind="'+esc(g.type)+'"><div class="project-group-head"><b>'+esc(g.type)+'</b><span>'+g.items.length+' 个项目</span></div><div class="project-group-grid">';g.items.forEach(function(p){h+='<div class="project-card" data-kind="'+esc(p.type)+'"><button class="pj" data-type="'+esc(p.type)+'" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.type)+' / '+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button><button class="project-delete" data-delete="'+esc(p.id)+'" title="删除项目" aria-label="删除项目">×</button></div>'});h+='</div></section>'});
+  groups.forEach(function(g,i){h+='<section class="project-group" data-kind="'+esc(g.type)+'"><div class="project-group-head"><span class="group-index">'+("0"+(i+1)).slice(-2)+'</span><b>'+esc(g.type)+'</b><span class="group-count">'+g.items.length+' 个项目</span></div><div class="project-group-grid">';g.items.forEach(function(p){h+='<article class="project-card" data-kind="'+esc(p.type)+'"><button class="pj" data-type="'+esc(p.type)+'" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button><button class="project-delete" data-delete="'+esc(p.id)+'" title="删除项目" aria-label="删除项目">×</button></article>'});h+='</div></section>'});
   $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP
  }).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" id="retry-home">重试</button></div>';var b=$("retry-home");if(b)b.onclick=loadHome})
 }
