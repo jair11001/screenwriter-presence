@@ -365,7 +365,7 @@ export default function App() {
   },[selectedEpisodeId,episodes])
 
   useEffect(()=>{
-    if(!user||!activeId||view!=='episodes'||isEpisodicProject)return
+    if(!user||!activeId||(view!=='episodes'&&view!=='editor')||isEpisodicProject)return
     let cancelled=false
     setProjectScenes([])
     api.screenplayScenes(activeId).then(r=>{if(!cancelled)setProjectScenes(r.scenes)}).catch(e=>{if(!cancelled)setNotice(e instanceof Error?e.message:'整部剧本场次加载失败')})
