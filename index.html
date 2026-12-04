@@ -332,7 +332,8 @@ function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></d
  A().projects.list().then(function(ps){$("hc").textContent=ps.length+" 个项目 · 云端空间";var p=ps[0],h="";
   if(p)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(p.type)+'</span><h2>'+esc(p.title)+'</h2><span class="mute">最近更新于 '+fmt(p.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(p.id)+'">继续创作</button></div>';
   ps.forEach(function(p){h+='<button class="pj" data-g="'+esc(p.title.charAt(0))+'" data-o="'+esc(p.id)+'"><span class="tag">'+esc(p.type)+' / '+esc(p.status)+'</span><b>'+esc(p.title)+'</b><span class="mute">更新于 '+fmt(p.updatedAt)+'</span></button>'});
-  $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP;ST.ps=ps}).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" onclick="loadHome()">重试</button></div>'})}
+  $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP;ST.ps=ps}).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" data-retry-home>重试</button></div>'})}
+$("pg").onclick=function(e){if(e.target.closest("[data-retry-home]"))loadHome()};
 $("hr").onclick=loadHome;$("hn").onclick=newP;
 $("s-home").onclick=function(e){var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];openP(p)}var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)};
 $("lo").onclick=function(){A().auth.logout().then(function(){go("s-auth")})};
