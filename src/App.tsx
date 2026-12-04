@@ -272,6 +272,7 @@ export default function App() {
   },[editor,materialId,activeMaterial?.id])
 
   useEffect(()=>{
+    console.info('[material-autosave] render-effect', {hasEditor:!!editor,materialId,hasMaterial:!!activeMaterial,materialType:activeMaterial?.material_type,suppressSave,conflicted:materialConflictIdsRef.current.has(materialId),editorRevision,materialSaveTrigger,saved})
     if(!editor || !materialId || !activeMaterial || activeMaterial.material_type==='文学剧本' || suppressSave) return
     if(materialConflictIdsRef.current.has(materialId))return
     const requestedRevision=materialRevisionsRef.current.get(materialId)??0
