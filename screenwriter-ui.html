@@ -99,7 +99,7 @@ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-ope
 .paper.cut{opacity:0;filter:blur(6px);transform:translateY(10px)}
 .paper h2{font:700 27px/1.3 var(--serif);letter-spacing:.14em;margin:0 0 6px}.paper .sub{font:400 13px var(--sans);color:#7b786b;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid #cdc9b8;user-select:none}
 .paper p{margin:0 0 6px;min-height:2em;border-radius:2px;transition:background .3s}.paper p:empty::before{content:attr(data-ph);color:#a5a292;pointer-events:none}
-.paper p[data-t=s]{font-weight:700;letter-spacing:.12em;margin-top:22px}.paper p[data-t=c]{text-align:center;letter-spacing:.5em;margin-top:14px}.paper p[data-t=d]{padding:0 14%;text-align:center}.paper p[data-t=b]{text-align:center;color:#7b786b;font-size:14px}.paper p[data-t=t]{text-align:right;font-weight:500;letter-spacing:.2em}
+.paper p[data-t=s],p[data-t=q],p[data-t=e],p[data-t=n],p[data-t=i],p[data-t=g],p[data-t=r],p[data-t=h],p[data-t=v],p[data-t=m],p[data-t=a],p[data-t=o],p[data-t=u],p[data-t=z]{font-weight:700;letter-spacing:.12em;margin-top:22px}.paper p[data-t=c]{text-align:center;letter-spacing:.5em;margin-top:14px}.paper p[data-t=d]{padding:0 14%;text-align:center}.paper p[data-t=b]{text-align:center;color:#7b786b;font-size:14px}.paper p[data-t=t]{text-align:right;font-weight:500;letter-spacing:.2em}
 .panel{background:var(--bg2);border-left:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .ptabs{display:flex;border-bottom:1px solid var(--line)}.ptabs button{flex:1;padding:14px 0;color:var(--mute);font-size:13px;position:relative;transition:.3s}.ptabs button.on{color:var(--gold2)}.ptabs button.on::after{content:"";position:absolute;left:25%;right:25%;bottom:-1px;height:2px;background:var(--gold)}
 .pb{flex:1;overflow:auto;padding:16px;width:300px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line2);color:var(--mute)}.row b{color:var(--tx);font-weight:400}
@@ -200,14 +200,16 @@ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-ope
 .scroll{scrollbar-gutter:stable}
 .paper.script{width:41.82em;max-width:none;min-height:0;padding:5em 5.1em 4.6em;background:none;box-shadow:none;font:300 var(--fs,16.5px)/2.05 var(--serif);z-index:1;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .4s var(--ease)}
 .paper.script p{position:relative;margin:.36em 0 0}
-.paper.script p[data-t=s]{margin-top:1.35em;letter-spacing:.12em}
+.paper.script p[data-t=s],p[data-t=q],p[data-t=e],p[data-t=n],p[data-t=i],p[data-t=g],p[data-t=r],p[data-t=h],p[data-t=v],p[data-t=m],p[data-t=a],p[data-t=o],p[data-t=u],p[data-t=z]{margin-top:1.35em;letter-spacing:.12em}
 .paper.script p[data-t=c]{margin-top:.85em}
 .paper.script p[data-t=t]{margin-top:.6em}
 .paper.script p[data-t=b]{font-size:.85em}
 .paper.script p:first-child{margin-top:0}
-.paper.script p[data-t=s][data-n]::before,.paper.script p[data-t=s][data-n]::after{content:attr(data-n);position:absolute;top:0;font:500 .78em/2.628 var(--serif);letter-spacing:.02em;color:#7d796a;font-variant-numeric:tabular-nums;pointer-events:none;user-select:none}
-.paper.script p[data-t=s][data-n]::before{right:100%;margin-right:1.4em}
-.paper.script p[data-t=s][data-n]::after{left:100%;margin-left:1.4em}
+.paper.script p[data-n]::before,.paper.script p[data-n]::after{content:attr(data-n);position:absolute;top:0;font:500 .78em/2.628 var(--serif);letter-spacing:.02em;color:#7d796a;font-variant-numeric:tabular-nums;pointer-events:none;user-select:none}
+.paper.script p[data-n]::before{right:100%;margin-right:1.4em}
+.paper.script p[data-n]::after{left:100%;margin-left:1.4em}
+.paper.script[data-format="纪录片"] p[data-t=c],.paper.script[data-format="综艺"] p[data-t=c],.paper.script[data-format="Vlog"] p[data-t=c],.paper.script[data-format="广告短片"] p[data-t=c]{text-align:left;letter-spacing:normal;margin-top:.36em}
+.paper.script[data-format="纪录片"] p[data-t=d],.paper.script[data-format="综艺"] p[data-t=d],.paper.script[data-format="Vlog"] p[data-t=d],.paper.script[data-format="广告短片"] p[data-t=d]{text-align:left;padding-left:0;padding-right:0}
 .paper.script p[data-t=pb]{min-height:0;height:0;margin:0;border-top:1px dashed rgba(143,29,29,.3);user-select:none;-webkit-user-select:none}
 .paper.script p[data-t=pb]::before{content:none!important}
 .paper.script p[data-t=pb]::after{content:"分页 · 点击移除";position:absolute;right:0;top:.55em;font:400 .6em/1 var(--sans);letter-spacing:.14em;padding:.6em 1.1em;border-radius:99px;color:#8f1d1d;background:rgba(143,29,29,.08);cursor:pointer;opacity:.65;transition:opacity .25s}
@@ -241,7 +243,7 @@ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-ope
  #s-edit .stage,#s-edit .scroll{display:block!important;position:static!important;overflow:visible!important;padding:0!important;background:#fff!important}
  #s-edit .paper.script{width:auto!important;max-width:none!important;min-height:0!important;padding:0!important;margin:0!important;color:#000!important;background:#fff!important;box-shadow:none!important;font-family:"宋体","SimSun",serif!important;font-size:12pt!important;line-height:1.5!important}
  #s-edit .paper.script p{break-inside:avoid;color:#000!important}
- #s-edit .paper.script p[data-t=s]{font-weight:bold!important;break-after:avoid}
+ #s-edit .paper.script p[data-n]{font-weight:bold!important;break-after:avoid}
  #s-edit .paper.script p[data-t=c]{text-align:center!important}
  #s-edit .paper.script p[data-t=d]{text-align:left!important;padding-left:2em!important;padding-right:2em!important}
  #s-edit .paper.script p[data-t=pb]{break-before:page!important;border:0!important}
@@ -1195,7 +1197,7 @@ var SCRIPT_FORMATS={
 };
 var SCRIPT_ACTIVE=SCRIPT_FORMATS["电影"];
 function configureScriptFormat(type){
- var cfg=SCRIPT_FORMATS[type]||SCRIPT_FORMATS["电影"];SCRIPT_ACTIVE=cfg;
+ var cfg=SCRIPT_FORMATS[type]||SCRIPT_FORMATS["电影"];SCRIPT_ACTIVE=cfg;pa.dataset.format=type;
  T=cfg.labels.map(function(label,i){return[label,["",cfg.unitKey||"s","c","d","b","t"][i]]});
  PH={pb:"","":cfg.hints[0],c:cfg.hints[2],d:cfg.hints[3],b:cfg.hints[4],t:cfg.hints[5]};PH[cfg.unitKey||"s"]=cfg.hints[1];
  TYPES={};T.forEach(function(item){if(item[1])TYPES[item[1]]=1});TYPES.pb=1;
