@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 const baseURL = process.env.BASE_URL || 'https://screenwriter-presence.pages.dev'
 const apiURL = process.env.API_URL || 'https://screenwriter-presence-api.shanshifilm.workers.dev'
 const jwtSecret = process.env.JWT_SECRET
-if (!jwtSecret || jwtSecret.length < 32) throw new Error('JWT_SECRET is missing or shorter than 32 characters; live auth verification cannot run.')
+if (!jwtSecret || jwtSecret.trim().length < 32) throw new Error('JWT_SECRET is missing or shorter than 32 characters; live auth verification cannot run.')
 
 function makeLiveToken() {
   const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url')
@@ -15,7 +15,7 @@ function makeLiveToken() {
     exp: Math.floor(Date.now() / 1000) + 3600,
   })
   const input = `${header}.${payload}`
-  const signature = createHmac('sha256', jwtSecret).update(input).digest('base64url')
+  const signature = createHmac('sha256', jwtSecret.trim()).update(input).digest('base64url')
   return `${input}.${signature}`
 }
 
@@ -115,7 +115,7 @@ async function verifyLivePage(viewport) {
       }
     }, { url: apiURL, token: liveToken })
     if (api.healthStatus !== 200 || api.health?.ok !== true || api.health?.database !== 'connected' ||
-        api.health?.users_table !== 'ready' || api.health?.jwt_secret_configured !== true) {
+        api.health?.users_table !== 'ready' || api.health?.jwt_secret_configured !== true || api.health?.jwt_round_trip !== true) {
       throw new Error(`[${viewport.name}] live API/database/JWT health check failed: ${JSON.stringify(api.health)}`)
     }
     if (api.validStatus !== 200 || api.validSession?.user?.email !== 'live-smoke@screenwriter-presence.invalid') {
