@@ -98,7 +98,7 @@ jobs:
         run: |
           for attempt in $(seq 1 12); do
             if curl -fsS "$PAGES_ORIGIN" -o /tmp/screenwriter-presence.html; then
-              grep -q 'id="root"' /tmp/screenwriter-presence.html
+              grep -q 'id="af"' /tmp/screenwriter-presence.html && grep -q 'Production API adapter' /tmp/screenwriter-presence.html
               exit 0
             fi
             sleep 5
