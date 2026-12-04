@@ -70,7 +70,7 @@ async function paragraphsFromDocx(buffer:ArrayBuffer):Promise<ImportedParagraph[
   const styleNode=nodes[index].getElementsByTagNameNS(xmlNS,'pStyle')[0]
   const style=(styleNode?.getAttributeNS(xmlNS,'val')??'').toLowerCase()
   let type:ImportedParagraph['type']='action'
-  if(/scene.?heading|场景标题|场次标题/.test(style))type='sceneHeading'
+  if(/scene.?heading|场景标题|场次标题|heading[23]/.test(style))type='sceneHeading'
   else if(/character|人物/.test(style))type='characterCue'
   else if(/dialogue|对白/.test(style))type='dialogue'
   else if(/parenthetical|括号/.test(style))type='parenthetical'
@@ -81,7 +81,9 @@ async function paragraphsFromDocx(buffer:ArrayBuffer):Promise<ImportedParagraph[
  return result
 }
 export function groupImportedParagraphs(paragraphs:ImportedParagraph[]):ImportedScene[]{
- const usable=paragraphs.filter(item=>item.text.trim())
+ let usable=paragraphs.filter(item=>item.text.trim())
+ const firstSceneHeading=usable.findIndex(item=>item.type==='sceneHeading')
+ if(firstSceneHeading>0)usable=usable.slice(firstSceneHeading)
  if(!usable.length)throw new Error('文件中没有识别到可导入的剧本文字')
  const scenes:ImportedScene[]=[]
  let current:ImportedParagraph[]=[]
