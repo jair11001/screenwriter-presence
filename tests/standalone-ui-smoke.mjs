@@ -23,7 +23,7 @@ const updatedAt='2026-12-04T00:00:00.000Z'
 const submissionText='主人公在一次偶然的调查中发现被忽略的线索，决定追查事件背后的真相。随着采访深入，他必须在个人选择、现实阻力与他人的命运之间作出判断。故事通过具体行动呈现人物关系的变化，并在一次关键抉择后抵达结局。'.repeat(5).slice(0,350)
 
 try{
- const context=await browser.newContext({viewport:{width:390,height:844}})
+ const context=await browser.newContext({viewport:{width:1440,height:900}})
  const page=await context.newPage()
  page.on('pageerror',error=>failures.push(error.message))
  await page.route('**/api/**',async route=>{
