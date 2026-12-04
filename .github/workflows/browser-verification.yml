@@ -20,10 +20,10 @@ jobs:
         with:
           node-version: 22
       - name: Install application dependencies
-        run: npm install
+        run: npm ci
       - name: Install Playwright Chromium
         run: |
-          npm install --no-save playwright
+          npm ci --no-save playwright
           npx playwright install --with-deps chromium
       - name: Build production bundle
         run: npm run build
