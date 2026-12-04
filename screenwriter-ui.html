@@ -1177,11 +1177,11 @@ var composing=false,docGen=0,HS={};
 var TYPES={s:1,c:1,d:1,b:1,t:1,pb:1},PH={pb:"","":"动作与环境描写",s:"场景标题，例如：内景 · 老屋 · 夜",c:"人物",d:"对白",b:"括号 · 表演提示",t:"转场"};
 var SCRIPT_FORMATS={
  "电影":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电影文学剧本：场景标题、动作描写、人物、对白、表演提示与转场。以可拍摄的行动和场景冲突推进。"},
- "短片":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"短片文学剧本：围绕单一核心事件压缩人物、场景与冲突，正文仍采用场景—行动—对白格式。"},
- "电视剧":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电视剧单集正文：场景标题、动作描写、人物、对白、表演提示与转场；注意本集任务、人物关系推进和集尾钩子。"},
- "网络剧":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
- "网络微短剧":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
- "动画":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
+ "短片":{unitKey:"q",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"短片文学剧本：围绕单一核心事件压缩人物、场景与冲突，正文仍采用场景—行动—对白格式。"},
+ "电视剧":{unitKey:"e",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电视剧单集正文：场景标题、动作描写、人物、对白、表演提示与转场；注意本集任务、人物关系推进和集尾钩子。"},
+ "网络剧":{unitKey:"n",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
+ "网络微短剧":{unitKey:"i",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
+ "动画":{unitKey:"g",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
  "纪录片":{unitKey:"r",segmentLabel:"段落",paged:false,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
  "综艺":{unitKey:"h",segmentLabel:"节目环节",paged:false,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
  "Vlog":{unitKey:"v",segmentLabel:"镜头段落",paged:false,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
@@ -1626,7 +1626,7 @@ document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.ta
 /* ---------- v4：场次编号 / 真分页 / 页面管理 ----------
    场次号与页码都由排版实时计算，不写入存储；只有“手动分页”是文档内容（类型 pb）。
    页面按 A4 比例排版，整块下推：场景标题/人物/括号不会孤悬在页底，且各设备页数一致（整页等比缩放）。 */
-var GEO={PH:976,PT:82,PB:76,G:30,step:1006,cw:818},KWN={s:1,r:1,h:1,v:1,m:1,a:1,o:1,u:1,z:1,c:1,b:1},rf=0;
+var GEO={PH:976,PT:82,PB:76,G:30,step:1006,cw:818},KWN={s:1,q:1,e:1,n:1,i:1,g:1,r:1,h:1,v:1,m:1,a:1,o:1,u:1,z:1,c:1,b:1},rf=0;
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fit(){var sc=$("sc"),mobile=matchMedia("(max-width:1000px)").matches,w=sc.clientWidth-(mobile?24:40),fs=mobile?Math.max(13,Math.min(16.5,w/25)):Math.max(7,Math.min(16.5,w/41.82));if(Math.abs(fs-(fit.v||0))>.005){fit.v=fs;sc.style.setProperty("--fs",fs.toFixed(3)+"px")}}
 function geo(){var cs=getComputedStyle(pa),fs=parseFloat(cs.fontSize),W=pa.getBoundingClientRect().width,PH=W*297/210,PT=parseFloat(cs.paddingTop),PB=parseFloat(cs.paddingBottom),G=fs*1.8;GEO={PH:PH,PT:PT,PB:PB,G:G,step:PH+G,cw:PH-PT-PB};return GEO}
@@ -1688,14 +1688,14 @@ function pagesPane(){if(ST.pane!="pgs")return;var pb=$("pb");if(ST.kind!="script
  var h='<div class="acts"><button class="btn pri" id="pgadd">＋ 末尾添加新页</button><button class="btn" id="pgbrk" title="⌘/Ctrl+Shift+Enter">在光标处分页</button></div><div class="mute" style="font-size:12px;margin:0 0 12px">页面按 A4 排版自动计算，按行业惯例 1 页 ≈ 1 分钟。需要强制换页时插入分页符。</div>';
  pg.forEach(function(o,k){var f=Math.round(Math.max(0,Math.min(1,o.f/g.cw))*100),sc=o.s.length?"场 "+o.s[0]+(o.s.length>1?"–"+o.s[o.s.length-1]:""):"续";h+='<button class="pgr'+(k==cur?" cur":"")+'" data-pg="'+k+'"><i>'+(k+1)+'</i><span><b>'+(esc(o.t.slice(0,26))||"空白页")+'</b><small>'+sc+' · 已用 '+f+'%</small></span><em style="--f:'+f+'%"></em></button>'});
  pb.innerHTML=h}
-function syncScenes(btn){var lb="从剧本正文同步场次";btn.disabled=true;btn.textContent="读取中…";
+function syncScenes(btn){var lb="从剧本正文同步"+SCRIPT_ACTIVE.segmentLabel;btn.disabled=true;btn.textContent="读取中…";
  flush().then(function(){return A().docs.get(ST.proj.id,"script")}).then(function(r){var m=null;try{m=r.content?sane("script",r.content):(r.html?legacy("script",r.html):null)}catch(x){}
   var sc=[],cur=null,unit=SCRIPT_ACTIVE.unitKey||"s";((m&&m.b)||[]).forEach(function(x){var t=x[0],tx=x[1].trim();if(t==unit){cur=tx?{h:tx,c:[]}:null;if(cur)sc.push(cur)}else if(t=="c"&&cur&&tx&&cur.c.indexOf(tx)<0)cur.c.push(tx)});
   var ls=pa.querySelector(".lst"),have={},add=0;
   [].slice.call(ls.children).forEach(function(it){if(!it.classList.contains("it")||it.hasAttribute("data-del"))return;var f=ced(it);if(!f.some(function(e){return e.textContent.trim()}))it.remove();else if(f[0]&&f[0].textContent.trim())have[f[0].textContent.trim()]=1});
   sc.forEach(function(s){if(have[s.h])return;ls.insertAdjacentHTML("beforeend",TP.scene());var it=ls.lastElementChild,f=ced(it);put(f[0],s.h);put(f[1],s.c.join("、"));have[s.h]=1;add++});
   btn.disabled=false;btn.textContent=lb;if(add){record(false);dirty()}
-  toast(sc.length?(add?"已同步 "+add+" 场":"分场表已是最新"):"剧本正文里还没有场景标题")})
+  toast(sc.length?(add?"已同步 "+add+" 个"+SCRIPT_ACTIVE.segmentLabel:SCRIPT_ACTIVE.segmentLabel+"列表已是最新"):"剧本正文里还没有"+SCRIPT_ACTIVE.segmentLabel)})
  .catch(function(x){btn.disabled=false;btn.textContent=lb;toast("同步失败："+x.message)})}
 $("addpg").onclick=addPageEnd;
 if(window.ResizeObserver)new ResizeObserver(function(){reflow()}).observe($("sc"));
