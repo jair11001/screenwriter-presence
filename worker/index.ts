@@ -661,10 +661,13 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
   try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans','google')}catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.googleError=String(error)}}
   let results=candidates.length?await verify(candidates):[]
   if(!results.length){
-    try{
-      candidates=await discover('https://www.bing.com/news/search?q='+q+'&format=rss','bing')
-      results=await verify(candidates)
-    }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.bingError=String(error)}}
+    const phrases=category.query.split(/\s+OR\s+/).slice(0,2)
+    for(let index=0;index<phrases.length&&!results.length;index++){
+      try{
+        candidates=await discover('https://www.bing.com/search?q='+encodeURIComponent(phrases[index])+'&format=rss','bing_'+index)
+        results=await verify(candidates)
+      }catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail['bingError_'+index]=String(error)}}
+    }
   }
   if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
   return results
