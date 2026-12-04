@@ -50,7 +50,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .err{min-height:20px;margin:12px 0 0;color:var(--bad);font-size:13px}.card .btn.pri{width:100%;padding:12px;margin-top:6px}.lk{font-size:12px;color:var(--mute);float:right;margin-top:-22px}.lk:hover{color:var(--gold)}
 .demo{margin-top:16px;font-size:12px;color:var(--mute);text-align:center;opacity:.8}.cred{font:300 12px var(--serif);letter-spacing:.4em;color:var(--mute);text-align:center;margin-top:28px}.formside{position:relative}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* HOME */
-#s-home{display:flex;background:radial-gradient(100% 70% at 50% -10%,#16291f,var(--ink) 65%)}
+#s-home{display:flex;background:radial-gradient(100% 70% at 50% -10%,#16291f,var(--ink) 65%)}.dashboard-brand{position:fixed;right:20px;bottom:14px;z-index:120;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:rgba(8,13,11,.88);font-size:11px;letter-spacing:.16em;text-align:right;backdrop-filter:blur(12px);pointer-events:none}
 .rail{width:76px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:22px 0;gap:6px;background:rgba(8,13,11,.6)}
 .rail .mk{font:500 13px var(--serif);writing-mode:vertical-rl;letter-spacing:.5em;color:var(--gold);margin-bottom:28px}
 .rail button{width:52px;padding:10px 0;font-size:12px;color:var(--mute);border-radius:4px;transition:.3s}.rail button.on,.rail button:hover{color:var(--gold2);background:rgba(207,174,114,.08)}.rail .sp{flex:1}
@@ -316,7 +316,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
  #s-home .project-card .pj .mute{font-size:10px}
  #s-home .project-card .pj::before{right:8px;top:-9px;font-size:76px}
  #s-home .project-delete{right:8px;top:8px;width:26px;height:26px}
- #s-home .cred{position:fixed;right:12px;bottom:10px;z-index:120;margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:rgba(8,13,11,.9);font-size:10px;letter-spacing:.12em;text-align:right;backdrop-filter:blur(12px)}
+ #s-home .dashboard-brand{right:12px;bottom:10px;padding:7px 10px;font-size:10px;letter-spacing:.12em}
  .resources-shell{padding:24px 14px 42px}.resources-top{grid-template-columns:1fr;gap:14px}.resources-top>div{grid-row:1}.resources-top>button{grid-row:2;justify-self:start}.resource-content{grid-template-columns:1fr}.shot-row{min-width:1080px}
  #s-edit .panel{max-height:65dvh;overflow:auto}
  #s-edit .panel .pb{overflow:auto;min-height:0}
@@ -328,7 +328,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
  #s-home .bar .btn{font-size:11px;padding:7px 9px}
  #s-home .archive-summary h2{font-size:19px}
  #s-home .project-card .pj{min-height:100px}
- #s-home .cred{font-size:9px;right:8px;bottom:8px}
+ #s-home .dashboard-brand{font-size:9px;right:8px;bottom:8px}
 }
 @media(max-width:420px){.project-group-grid{grid-template-columns:1fr}.archive-summary>b{font-size:25px}}
 </style></head><body>
@@ -358,6 +358,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
   <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="hr">刷新</button><button class="btn" id="rl">资料库</button><button class="btn pri" id="hn">新建项目</button></div>
   <div id="lastw"></div><div id="pg"></div>
  </div>
+ <div class="cred dashboard-brand">编剧在场 · 晋师在场出品</div>
 </section>
 
 <section id="s-resources" hidden>
