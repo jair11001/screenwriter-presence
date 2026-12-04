@@ -4,29 +4,21 @@ const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173'
 const browser = await chromium.launch({ headless: true })
 const failures = []
 
-async function verifyPrototype(viewport) {
+async function verifyProductionMotion(viewport) {
   const page = await browser.newPage({ viewport })
-  page.on('pageerror', error => failures.push(`[${viewport.name}-prototype] ${error.message}`))
-  const response = await page.goto(baseURL + '/prototype/', { waitUntil: 'networkidle' })
-  if (!response?.ok()) throw new Error(`[${viewport.name}] 原型页面 HTTP 状态异常：${response?.status()}`)
-  await page.getByRole('heading', { name: '故事，从这里写到终点。' }).waitFor()
-  await page.screenshot({ path: 'artifacts/prototype-login-' + viewport.name + '.png', fullPage: true })
-  await page.getByRole('button', { name: /进入创作空间/ }).click()
-  await page.locator('#desk.active').waitFor()
-  await page.screenshot({ path: 'artifacts/prototype-workspace-' + viewport.name + '.png', fullPage: true })
-  await page.getByRole('button', { name: /回到这一行/ }).click()
-  await page.locator('#write.active').waitFor()
-  await page.getByTitle('专注模式 F').click()
-  if (!(await page.locator('body').evaluate(node => node.classList.contains('focus-mode')))) throw new Error('专注模式没有生效')
-  await page.keyboard.press('f')
-  await page.getByRole('button', { name: /人物与伏笔/ }).click()
-  await page.locator('.write-layout.drawer-open').waitFor()
-  await page.keyboard.press('Control+k')
-  await page.locator('#commands.open').waitFor()
-  await page.screenshot({ path: 'artifacts/prototype-editor-' + viewport.name + '.png', fullPage: true })
-  await page.keyboard.press('Escape')
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
-  if (overflow) throw new Error(`[${viewport.name}] 原型出现横向溢出`)
+  page.on('pageerror', error => failures.push(`[${viewport.name}-motion] ${error.message}`))
+  const response = await page.goto(baseURL, { waitUntil: 'networkidle' })
+  if (!response?.ok()) throw new Error(`[${viewport.name}] 生产首页 HTTP 状态异常：${response?.status()}`)
+  await page.locator('.auth-brand-panel[data-m="stage"]').waitFor()
+  await page.locator('canvas[data-m-smoke]').waitFor()
+  await page.locator('.auth-brand-story h1[data-m="ink"]').waitFor()
+  await page.locator('.auth-submit[data-m="magnet"][data-m-press]').waitFor()
+  const loaded = await page.evaluate(() => [...document.styleSheets].some(sheet => sheet.href?.includes('motion-kit')))
+  if (!loaded) throw new Error(`[${viewport.name}] 正式页面没有加载 motion-kit.css`)
+  await page.screenshot({ path: `artifacts/production-auth-motion-${viewport.name}.png`, fullPage: true })
+  const reduced = await page.emulateMedia({ reducedMotion: 'reduce' })
+  const visible = await page.locator('.auth-brand-story h1').evaluate(el => getComputedStyle(el).opacity)
+  if (visible !== '1') throw new Error(`[${viewport.name}] 减少动态效果时标题不可见`)
   await page.close()
 }
 
@@ -225,14 +217,14 @@ async function verifyPlotThreadWorkflow(viewport) {
 
 try {
   for (const viewport of [{ width: 1440, height: 960, name: 'desktop' }, { width: 390, height: 844, name: 'mobile' }]) {
-    await verifyPrototype(viewport)
+    await verifyProductionMotion(viewport)
     await verifyAuthentication(viewport)
   }
   for (const viewport of [{ width: 1440, height: 960, name: 'desktop' }, { width: 390, height: 844, name: 'mobile' }]) {
     await verifyPlotThreadWorkflow(viewport)
   }
   if (failures.length) throw new Error(failures.join('\n'))
-  console.log('Browser checks passed: desktop/mobile authentication, registration constraints, material conflict recovery, responsive workflow navigation, plot thread creation, linked references, status persistence, reload recovery and overflow.')
+  console.log('Browser checks passed: desktop/mobile production motion integration, reduced-motion fallback, authentication, registration constraints, material conflict recovery, responsive workflow navigation, plot thread creation, linked references, status persistence, reload recovery and overflow.')
 } finally {
   await browser.close()
 }
