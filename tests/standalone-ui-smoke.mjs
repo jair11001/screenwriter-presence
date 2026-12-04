@@ -20,7 +20,7 @@ try{
   if(path==='/api/auth/register'&&method==='POST')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'user',project_limit:10,status:'active'},token:'standalone-qa-token'},201)
   if(path==='/api/auth/me')return json({user:{id:'qa-user',email:'writer@example.invalid',role:'user',project_limit:10,status:'active'}})
   if(path==='/api/projects'&&method==='GET')return json({projects:[{id:projectId,title:'移动端验收项目',project_type:'电影',status:'创作中',updated_at:updatedAt}]})
-  if(path===`/api/projects/${projectId}/materials')return json({materials:[
+  if(path===`/api/projects/${projectId}/materials`)return json({materials:[
    {id:pitchId,material_type:'选题策划',title:'选题策划',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'},
    {id:synopsisId,material_type:'故事梗概',title:'故事梗概',content_json:{},plain_text:'',updated_at:updatedAt,status:'创作中'}
   ]})
