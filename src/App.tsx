@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
-import { BookOpen, Check, Cloud, FilePlus2, FolderOpen, GitBranch, LayoutDashboard, LogOut, Plus, Search, Settings2, Users, Save, Download, Trash2, ArrowUp, ArrowDown } from 'lucide-react'
+import { BookOpen, Check, Clapperboard, Cloud, FilePlus2, FolderOpen, GitBranch, LayoutDashboard, LogOut, Plus, Search, Settings2, Users, Save, Download, Trash2, ArrowUp, ArrowDown } from 'lucide-react'
 import { deleteDraft, readDraftRecord, saveDraft } from './lib/local'
 import { ScreenplayNodes } from './editor/ScreenplayNodes'
 import SceneComposer from './editor/SceneComposer'
@@ -23,6 +23,8 @@ import './screenplay-workspace.css'
 
 
 type User = {id:string;email:string}
+type StoryboardShot = {id:string;shotNumber:string;duration:string;shotSize:string;angle:string;movement:string;content:string;lighting:string;sound:string;lens:string;notes:string}
+const emptyShot=(number:number):StoryboardShot=>({id:crypto.randomUUID(),shotNumber:String(number).padStart(3,'0'),duration:'',shotSize:'',angle:'',movement:'',content:'',lighting:'',sound:'',lens:'',notes:''})
 
 function defaultMaterialTargets(type:string):{min:number;max:number} {
   const targets:Record<string,{min:number;max:number}>={
@@ -52,7 +54,7 @@ export default function App() {
   const [activeId,setActiveId] = useState('')
   const [materials,setMaterials] = useState<ApiMaterial[]>([])
   const [materialId,setMaterialId] = useState('')
-  const [view,setView] = useState<'editor'|'projects'|'characters'|'episodes'|'threads'>('projects')
+  const [view,setView] = useState<'editor'|'projects'|'characters'|'episodes'|'threads'|'storyboard'>('projects')
   const [drawerOpen,setDrawerOpen] = useState(false)
   const [workspacePanel,setWorkspacePanel] = useState<'scenes'|'pages'|'assist'|'versions'>('scenes')
   const transitionView=(next:typeof view)=>{if(motionRef.current)motionRef.current.navigate(()=>setView(next));else setView(next)}
@@ -116,6 +118,7 @@ export default function App() {
   const [threadExpectedSceneId,setThreadExpectedSceneId] = useState('')
   const [threadActualSceneId,setThreadActualSceneId] = useState('')
   const [episodeDraft,setEpisodeDraft] = useState<Record<string,string>>({})
+  const [storyboardShots,setStoryboardShots] = useState<StoryboardShot[]>([])
   const finishDialog=(value:string|null)=>{
     dialogResolverRef.current?.(value)
     dialogResolverRef.current=null
@@ -251,11 +254,27 @@ export default function App() {
   },[user,activeId])
 
   useEffect(()=>{
+    if(view==='editor'&&activeMaterial?.material_type==='分镜头脚本')transitionView('storyboard')
     if(view==='editor'&&activeMaterial?.material_type==='文学剧本'){
       transitionView('episodes')
       setNotice('文学剧本正文统一在“分集与场次”中按场次编辑；原材料正文保留为历史内容，不会被自动覆盖。')
     }
   },[view,activeMaterial?.id,activeMaterial?.material_type])
+
+  useEffect(()=>{
+    if(activeMaterial?.material_type!=='分镜头脚本'){setStoryboardShots([]);return}
+    const stored=activeMaterial.content_json?.shots
+    if(Array.isArray(stored)){
+      const rows=stored as Array<Record<string,unknown>>
+      setStoryboardShots(rows.map((row,index)=>({
+        id:typeof row.id==='string'?row.id:crypto.randomUUID(),
+        shotNumber:String(row.shotNumber??String(index+1).padStart(3,'0')),
+        duration:String(row.duration??''),shotSize:String(row.shotSize??''),angle:String(row.angle??''),
+        movement:String(row.movement??''),content:String(row.content??''),lighting:String(row.lighting??''),
+        sound:String(row.sound??''),lens:String(row.lens??''),notes:String(row.notes??'')
+      })))
+    }else setStoryboardShots([emptyShot(1)])
+  },[activeMaterial?.id])
 
   useEffect(()=>{
     if(!editor || !materialId || !activeMaterial) return
@@ -718,6 +737,41 @@ export default function App() {
         setSuppressSave(false)
       }
     }
+  }
+  const updateStoryboardShot=(id:string,key:keyof Omit<StoryboardShot,'id'>,value:string)=>{
+    setStoryboardShots(items=>items.map(item=>item.id===id?{...item,[key]:value}:item))
+  }
+  const saveStoryboard=async()=>{
+    const targetMaterial=activeMaterial
+    const projectId=activeProjectIdRef.current
+    if(!targetMaterial||!projectId||targetMaterial.material_type!=='分镜头脚本')return
+    const rows=storyboardShots.map((shot,index)=>({...shot,shotNumber:shot.shotNumber.trim()||String(index+1).padStart(3,'0')}))
+    const plain=rows.map(shot=>[shot.shotNumber,shot.duration,shot.shotSize,shot.angle,shot.movement,shot.content,shot.lighting,shot.sound,shot.lens,shot.notes].join(' | ')).join('\n')
+    try{
+      setSaved('saving')
+      const expected=materialUpdatedAtByIdRef.current.get(targetMaterial.id)??targetMaterial.updated_at
+      const result=await api.updateMaterial(targetMaterial.id,{v:3,kind:'storyboard',shots:rows},plain,expected,targetMaterial.target_min_words??0,targetMaterial.target_max_words??0)
+      if(activeProjectIdRef.current!==projectId||materialId!==targetMaterial.id)return
+      materialUpdatedAtByIdRef.current.set(targetMaterial.id,result.material.updated_at)
+      setMaterials(items=>items.map(item=>item.id===targetMaterial.id?result.material:item))
+      setMaterialUpdatedAt(result.material.updated_at)
+      setSaved('saved')
+      setNotice('分镜头表已保存到云端')
+    }catch(error){
+      setSaved('error')
+      setNotice(error instanceof Error?error.message:'分镜头表保存失败；请保留当前页面并重试')
+    }
+  }
+  const exportStoryboardCsv=()=>{
+    const rows=storyboardShots.filter(shot=>Object.entries(shot).some(([key,value])=>key!=='id'&&String(value).trim()))
+    if(!rows.length){setNotice('请先填写至少一条镜头记录，再导出表格');return}
+    const headers=['镜号','时长（秒）','景别','拍摄角度','运动方式','画面内容 / 调度','光线 / 影调','声音设计','镜头 / 焦段','备注']
+    const values=rows.map(shot=>[shot.shotNumber,shot.duration,shot.shotSize,shot.angle,shot.movement,shot.content,shot.lighting,shot.sound,shot.lens,shot.notes])
+    const csv=[headers,...values].map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')
+    const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})
+    const url=URL.createObjectURL(blob),anchor=document.createElement('a')
+    anchor.href=url;anchor.download=(active?.title??'项目')+'-分镜头脚本.csv';anchor.click()
+    window.setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   const saveEpisode=async()=>{
     const episodeId=selectedEpisodeId
