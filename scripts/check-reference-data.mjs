@@ -45,6 +45,26 @@ assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.rep
 assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
 assert.ok(library.writers.every(w => w.introduction && w.method && w.timeline.length >= 2 && w.representativeWorks), "writer profiles include introduction, method, works and timeline");
 assert.ok(library.writers.some(w => w.name === "赵冬苓") && library.writers.some(w => w.name === "海岩"), "Chinese writer list includes Zhao Dongling and Hai Yan");
+assert.equal(library.policyDocs.length, 10, "ten official policy and filing resources exist");
+assert.ok(library.policyDocs.every(d => d.title && d.issuer && d.date && d.summary && d.keyPoints?.length && d.sourceUrl), "policy resources include source, summary and key points");
+assert.ok(library.policyDocs.some(d => d.title.includes("十四五") && d.issuer === "国家电影局"), "official 14th Five-Year China Film Plan is indexed");
+assert.ok(library.policyDocs.some(d => d.title.includes("十五五规划纲要")), "national 15th Five-Year Plan is indexed");
+assert.ok(library.policyDocs.some(d => d.title.includes("文化产业发展“十五五”规划")), "15th Five-Year cultural-industry plan is indexed");
+assert.ok(library.policyStatusNote.includes("暂未检索到国家电影局正式印发"), "film-specific 15th Five-Year plan status is not overstated");
+assert.ok(library.policyDocs.some(d => d.title.includes("申报用户操作手册") && d.date.includes("2025-09")), "latest filing platform manual is indexed");
+const importantStart = ui.indexOf("var submissionImportant=[");
+const importantEnd = ui.indexOf("function submissionIsOpen", importantStart);
+assert.ok(importantStart >= 0 && importantEnd > importantStart, "featured competitions data exists");
+const importantBlock = ui.slice(importantStart, importantEnd);
+assert.equal((importantBlock.match(/\{category:/g) || []).length, 10, "exactly ten featured programs are displayed");
+assert.ok(ui.includes('<title>编剧在场</title>'), "browser tab title is Screenwriter Presence");
+assert.ok(ui.includes('href="https://jszc2023.pages.dev/#hero"'), "Jinshi brand links to the requested homepage");
+assert.ok(ui.includes('id="admin-nav" data-view="s-admin"'), "admin navigation entry exists");
+assert.ok(ui.includes("function openAdminDashboard()"), "admin dashboard UI exists");
+assert.ok(ui.includes("function startPresenceHeartbeat()"), "online presence heartbeat is enabled");
+assert.ok(ui.includes("festival-edition-meta") && ui.includes("festival-film-grid"), "festival detail uses responsive edition and film cards");
+assert.ok(ui.includes("library-policy-grid") && ui.includes("library-overview-grid"), "library uses grouped policy and overview layouts");
+
 for (const id of ["cannes","berlin","venice"]) {
   const festival = festivals.festivals.find(f => f.id === id);
   const edition = festival && festival.awards.find(e => e.year === 2026);
