@@ -1,4 +1,4 @@
-import { AlignmentType, Document, Footer, PageNumber, Packer, Paragraph, TextRun, HeadingLevel } from 'docx'
+import { AlignmentType, Document, Footer, PageNumber, Packer, Paragraph, TextRun, HeadingLevel, PageBreak } from 'docx'
 
 function inlineRuns(element: Element): TextRun[] {
   const runs: TextRun[] = []
@@ -16,7 +16,7 @@ function inlineRuns(element: Element): TextRun[] {
   return runs.length ? runs : [new TextRun({text:'',font:'宋体',size:24})]
 }
 
-export async function exportScreenplayDocx(html: string, title: string, projectName: string) {
+export async function exportScreenplayDocx(html: string, title: string, projectName: string, synopsis?:string) {
   const parsed = new DOMParser().parseFromString(html,'text/html')
   const paragraphs: Paragraph[] = []
   parsed.body.querySelectorAll('h1,h2,h3,p,li').forEach(node => {
@@ -45,7 +45,17 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
     sections:[{
       properties:{page:{size:{width:11906,height:16838},margin:{top:1440,right:1440,bottom:1440,left:1700}}},
       footers:{default:new Footer({children:[new Paragraph({children:[new TextRun({text:'第 ',font:'宋体',size:18}),new TextRun({children:[PageNumber.CURRENT],font:'宋体',size:18}),new TextRun({text:' 页',font:'宋体',size:18})],alignment:AlignmentType.CENTER})]})},
-      children:[new Paragraph({children:[new TextRun({text:projectName,font:'宋体',size:24,color:'777777'})],alignment:AlignmentType.CENTER,spacing:{after:1200}}),new Paragraph({children:[new TextRun({text:title,font:'宋体',bold:true,size:36})],alignment:AlignmentType.CENTER,spacing:{after:900}}),...paragraphs]
+      children:[
+        new Paragraph({children:[new TextRun({text:projectName,font:'宋体',size:24,color:'777777'})],alignment:AlignmentType.CENTER,spacing:{before:4200,after:900}}),
+        new Paragraph({children:[new TextRun({text:title,font:'宋体',bold:true,size:36})],alignment:AlignmentType.CENTER,spacing:{after:900}}),
+        new Paragraph({children:[new PageBreak()]}),
+        ...(synopsis!==undefined?[
+          new Paragraph({children:[new TextRun({text:'内容梗概',font:'宋体',bold:true,size:28})],alignment:AlignmentType.CENTER,spacing:{after:360}}),
+          ...synopsis.split(/\\r?\\n/).filter(Boolean).map(line=>new Paragraph({children:[new TextRun({text:line,font:'宋体',size:24})],spacing:{after:120,line:360}})),
+          new Paragraph({children:[new PageBreak()]})
+        ]:[]),
+        ...paragraphs
+      ]
     }]
   })
   const blob=await Packer.toBlob(doc)
