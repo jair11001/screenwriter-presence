@@ -618,13 +618,13 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
       const finalUrl=new URL(page.url||candidate.link), host=finalUrl.hostname.replace(/^www\./,'')
       if(!page.ok||!officialHost(host))continue
       const html=await page.text()
-      const plain=cleanXml(html.replace(/<script[\\s\\S]*?<\\/script>|<style[\\s\\S]*?<\\/style>/gi,' '))
+      const plain=cleanXml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' '))
       const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
       let deadline=''
       for(const context of deadlineContexts){
-        const dates=context.match(/20\\d{2}[年./-]\\d{1,2}[月./-]\\d{1,2}日?/g)||[]
+        const dates=context.match(/20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}日?/g)||[]
         if(dates.length&&( /截止|至|—|–|~/ .test(context) || dates.length>1 )){
-          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\\//g,'-').replace(/--+/g,'-')
+          const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\//g,'-').replace(/--+/g,'-')
           const parsed=new Date(d)
           if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
         }
