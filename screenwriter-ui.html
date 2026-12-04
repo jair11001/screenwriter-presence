@@ -264,6 +264,13 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
  </div>
 </section>
 
+<section id="s-resources" hidden>
+ <div class="resources-shell">
+  <header class="resources-top"><button class="btn" id="resource-back">← 返回工作台</button><div><span>REFERENCE LIBRARY</span><h1>资料库</h1><p>围绕项目创作、田野采风、行业规范与可追溯史料建立工作资料。</p></div></header>
+  <main id="resource-content" class="resource-content"></main>
+ </div>
+</section>
+
 <section id="s-edit" hidden>
  <header class="top">
   <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
@@ -417,9 +424,23 @@ var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。�
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
 function openResources(){
- modal('<h3>编剧资料库</h3><p class="mute">以官方征集启事、法规原文和可追溯来源为主。投稿格式以当届征集公告为准，平台模板不替代组委会要求。</p><div class="resource-list"><section><b>征集与投稿规范</b><a href="https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html" target="_blank" rel="noopener">第二十一届夏衍杯优秀电影剧本征集活动启事（国家电影局）</a><a href="https://www.chinafilm.gov.cn/xxgk/gztz/202407/t20240716_855440.html" target="_blank" rel="noopener">第十九届夏衍杯征集启事（历史参考）</a></section><section><b>备案与法规</b><a href="https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/P020220929667244193450.pdf" target="_blank" rel="noopener">《电影剧本（梗概）备案、电影片管理规定》</a></section><section><b>创作资料工作表</b><p>采风记录：时间、地点、对象、现场细节、录音/照片授权与待核实信息。</p><p>参考影片：片名、导演、年份、具体段落、视听方法与可借鉴之处，避免只记片名。</p><p>事实核查：事实陈述、来源链接、核实日期、可信等级与责任人。</p><p>版权记录：素材来源、权利人、许可范围、期限、署名方式与授权凭证。</p></section><section><b>格式说明</b><p>夏衍杯 2026 年征集启事明确要求中文完整电影剧本、Word 文档、剧名页及 300—500 字梗概，剧本篇幅 2.5 万至 5 万字，并要求匿名提交。该届公告未统一规定正文字号、字体和行距；本平台提供的是可编辑的行业通用排版模板，不宣称是组委会唯一指定版式。</p></section></div>');
+ var root=$("resource-content");root.replaceChildren();
+ function section(title,items){var box=document.createElement("section"),head=document.createElement("h2");head.textContent=title;box.appendChild(head);items.forEach(function(item){var el;if(item.url){el=document.createElement("a");el.href=item.url;el.target="_blank";el.rel="noopener noreferrer";el.textContent=item.title}else{el=document.createElement("p");el.textContent=item.title}box.appendChild(el)});root.appendChild(box)}
+ section("征集与投稿规范",[
+  {title:"第二十一届夏衍杯优秀电影剧本征集活动启事（国家电影局）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202605/t20260526_991272.html"},
+  {title:"第十九届夏衍杯征集启事（历史参考）",url:"https://www.chinafilm.gov.cn/xxgk/gztz/202407/t20240716_855440.html"}
+ ]);
+ section("备案与法规",[{title:"《电影剧本（梗概）备案、电影片管理规定》",url:"https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/P020220929667244193450.pdf"}]);
+ section("创作资料工作表",[
+  {title:"采风记录：时间、地点、对象、现场细节、录音/照片授权与待核实信息。"},
+  {title:"参考影片：片名、导演、年份、具体段落、视听方法与可借鉴之处，避免只记片名。"},
+  {title:"事实核查：事实陈述、来源链接、核实日期、可信等级与责任人。"},
+  {title:"版权记录：素材来源、权利人、许可范围、期限、署名方式与授权凭证。"}
+ ]);
+ section("格式说明",[{title:"夏衍杯 2026 年征集启事明确要求中文完整电影剧本、Word 文档、剧名页及 300—500 字梗概，剧本篇幅 2.5 万至 5 万字，并要求匿名提交。该届公告未统一规定正文字号、字体和行距；本平台提供的是可编辑的行业通用排版模板，不宣称是组委会唯一指定版式。"}]);
+ go("s-resources");
 }
-$("resources").onclick=openResources;$("rl").onclick=openResources;
+$("resources").onclick=openResources;$("rl").onclick=openResources;$("resource-back").onclick=toHome;
 function openAdmin(){
  modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。项目数量按账户单独设置。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
  A().admin.users().then(function(users){
