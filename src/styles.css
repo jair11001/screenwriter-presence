@@ -327,6 +327,7 @@ a{color:inherit}
 .scene-prose p{margin:0 0 .9em}
 .scene-prose p.is-editor-empty:first-child:before{float:left;height:0;color:#aab5a9;content:attr(data-placeholder);pointer-events:none}
 .scene-prose h2{font:600 13px var(--mono);letter-spacing:.05em}
+.material-conflict-panel{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:14px 16px;padding:15px 16px;border:1px solid #e7c8bd;border-left:3px solid var(--bad);border-radius:7px;background:#fbf0eb;color:#82483c;box-shadow:var(--shadow-sm)}.material-conflict-panel p{margin:5px 0 0;color:#91675b;font-size:11px;line-height:1.8}.material-conflict-panel .outline-btn{flex:none;border-color:#dfbcae;background:#fffaf6;color:#7d493e}.scene-history-tools,.scene-node-tools{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
 .scene-conflict-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:13px 0;padding:14px;border:1px solid #e8c9bd;border-radius:7px;background:#fbf0eb;color:#82483c}
 .scene-conflict-panel p{margin:5px 0;font-size:11px;line-height:1.7}
 .scene-conflict-panel small{font-size:9px}
@@ -488,7 +489,7 @@ a{color:inherit}
  .scene-toolbar-main{gap:6px;flex-wrap:wrap}
  .scene-toolbar-meta{margin-left:0;padding:2px}
  .scene-format-tools button{min-height:32px}
- .scene-conflict-panel{align-items:stretch;flex-direction:column;gap:11px}
+ .scene-conflict-panel,.material-conflict-panel{align-items:stretch;flex-direction:column;gap:11px}.material-conflict-panel{margin:10px 9px;padding:12px}
  .scene-conflict-actions{width:100%}
  .scene-conflict-actions button{flex:1}
  .project-scene-workspace{margin:0 0 20px;padding:13px}
