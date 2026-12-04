@@ -67,7 +67,7 @@ export function splitSqlStatements(source) {
       quote = char
       statement += char
     } else if (char === '$') {
-      const match = source.slice(i).match(/^\\$[A-Za-z_][A-Za-z0-9_]*\\$|^\\$\\$/)
+      const match = source.slice(i).match(/^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/)
       if (match) {
         dollarTag = match[0]
         statement += dollarTag
