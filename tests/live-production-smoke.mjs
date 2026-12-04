@@ -77,8 +77,13 @@ async function verifyLivePage(viewport, createProject) {
         viewportHeight: window.innerHeight,
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: window.innerWidth,
+        overflowing: [...document.querySelectorAll('body *')].map(el => {
+          const r = el.getBoundingClientRect()
+          return { tag: el.tagName, id: el.id, className: String(el.className || '').slice(0,80), left: Math.round(r.left), right: Math.round(r.right), width: Math.round(r.width), display: getComputedStyle(el).display }
+        }).filter(x => x.display !== 'none' && (x.right > window.innerWidth + 1 || x.left < -1)).slice(0,12),
       }
     })
+    await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
     if (!visual.authVisible || !visual.formVisible || !visual.submitHandlerBound || !visual.apiAdapterLoaded || !visual.typewriterStarted) {
       throw new Error(`[${viewport.name}] production JavaScript did not initialize the visible login interface: ${JSON.stringify(visual)}; CSP=${response.headers()['content-security-policy'] || 'none'}; console=${errors.join(' | ')}`)
     }
@@ -86,7 +91,6 @@ async function verifyLivePage(viewport, createProject) {
       throw new Error(`[${viewport.name}] transition curtains still cover the page: ${JSON.stringify(visual)}`)
     }
     if (visual.documentWidth > visual.viewportWidth + 1) throw new Error(`[${viewport.name}] login page has horizontal overflow: ${JSON.stringify(visual)}`)
-    await page.screenshot({ path: `artifacts/live-production-login-${viewport.name}.png`, fullPage: true })
 
     // Create the temporary account through the actual registration UI on desktop.
     if (createProject) {
