@@ -174,5 +174,5 @@
       ]
     }
   ],
-  "bootstrap": "direct-runner-google-test"
+  "bootstrap": "runner-script-test"
 }
