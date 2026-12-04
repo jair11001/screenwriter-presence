@@ -8,6 +8,7 @@ export const projectTypes = [
   '短片',
   '动画',
   '其他视听项目',
+  '分镜头创作',
 ] as const
 
 export type ProjectType = (typeof projectTypes)[number]
