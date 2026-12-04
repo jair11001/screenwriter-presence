@@ -5,6 +5,10 @@ create table if not exists users (
   email text not null unique,
   password_hash text not null,
   password_salt text not null,
+  role varchar(16) not null default 'user' check (role in ('user','admin')),
+  status varchar(16) not null default 'active' check (status in ('active','disabled')),
+  token_version integer not null default 0,
+  project_limit integer not null default 20 check (project_limit between 1 and 500),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
