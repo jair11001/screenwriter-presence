@@ -810,10 +810,10 @@ document.addEventListener("selectionchange",function(){mark(curP())});
 function openP(p,preferredId){
  ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
-  ST.docs=ds;var h="",g="";
+  ST.docs=ds;var g="";
   var storyboardDoc=ds.find(function(d){return d.kind==="storyboard"||d.materialType==="分镜头创作"||d.name.indexOf("分镜头创作")>=0||d.name.indexOf("分镜头脚本")>=0});
+  var h='<div class="gp">镜头创作</div><button class="mt storyboard-nav" data-storyboard-nav="1" data-id="'+(storyboardDoc?esc(storyboardDoc.id):"")+'"><b>分镜头创作</b><small>'+(storyboardDoc?esc(storyboardDoc.hint):"镜号、时长、景别、运动、画面、光线与声音")+"</small></button>";
   ds.forEach(function(d){if(d===storyboardDoc)return;if(d.group!==g){g=d.group;h+='<div class="gp">'+esc(g)+'</div>'}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+'</b><small>'+esc(d.hint)+'</small></button>'});
-  h+='<div class="gp">镜头创作</div><button class="mt storyboard-nav" data-storyboard-nav="1" data-id="'+(storyboardDoc?esc(storyboardDoc.id):"")+'"><b>分镜头创作</b><small>'+(storyboardDoc?esc(storyboardDoc.hint):"镜号、时长、景别、运动、画面、光线与声音")+"</small></button>";
   $("mats").innerHTML='<i class="hl" id="hl"></i>'+h;
   go("s-edit",function(){if(ds.length)loadDoc((preferredId&&ds.some(function(d){return d.id===preferredId})?preferredId:ds[0].id),true);else{ST.cur=null;ST.kind="";pa.contentEditable="false";pa.className="paper board";pa.innerHTML="<h2>暂无创作材料</h2><p>该项目没有可编辑材料，请返回工作台删除项目或联系管理员恢复模板。</p>"}});tabP("scn")
  }).catch(function(e){toast("材料目录加载失败："+e.message)})
