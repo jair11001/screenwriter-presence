@@ -65,27 +65,33 @@ async function verifyLivePage(viewport) {
     }
 
     const apiEvents = []
+    const browserErrors = []
+    page.on('request', request => {
+      if (request.url().startsWith(apiURL)) apiEvents.push(`request ${request.method()} ${request.url()}`)
+    })
     page.on('requestfailed', request => {
       if (request.url().startsWith(apiURL)) apiEvents.push(`request failed ${request.method()} ${request.url()}: ${request.failure()?.errorText}`)
     })
     page.on('response', response => {
       if (response.url().startsWith(apiURL)) apiEvents.push(`response ${response.status()} ${response.url()}`)
     })
+    page.on('pageerror', error => browserErrors.push(error.message))
     await page.evaluate(token => localStorage.setItem('screenwriter-presence-token', token), liveToken)
-    const projectsResponsePromise = page.waitForResponse(r => r.url() === apiURL + '/api/projects' && r.request().method() === 'GET', { timeout: 20000 })
+    const storedTokenLength = await page.evaluate(() => (localStorage.getItem('screenwriter-presence-token') || '').length)
     await page.reload({ waitUntil: 'networkidle', timeout: 45000 })
-    await page.waitForTimeout(1500)
+    await page.waitForTimeout(3000)
     const boot = await page.evaluate(() => ({
       authHidden: document.querySelector('#s-auth').hidden,
       homeVisible: !document.querySelector('#s-home').hidden,
       authError: document.querySelector('#ae').textContent,
       projectCount: document.querySelector('#hc').textContent,
       projectList: document.querySelector('#pg').innerText,
+      storedTokenLength: (localStorage.getItem('screenwriter-presence-token') || '').length,
     }))
     await page.screenshot({ path: `artifacts/live-production-after-session-${viewport.name}.png`, fullPage: true })
-    if (!boot.homeVisible) throw new Error(`[${viewport.name}] valid session did not enter the workspace; boot state=${JSON.stringify(boot)}; API events=${apiEvents.join(' | ')}`)
-    const projectsResponse = await projectsResponsePromise
-    if (!projectsResponse.ok()) throw new Error(`[${viewport.name}] authenticated project list failed: HTTP ${projectsResponse.status()}`)
+    if (!boot.homeVisible) throw new Error(`[${viewport.name}] valid session did not enter the workspace; storedTokenLength=${storedTokenLength}; boot=${JSON.stringify(boot)}; API events=${apiEvents.join(' | ')}; JS errors=${browserErrors.join(' | ')}`)
+    const projectEvent = apiEvents.find(event => event.startsWith('response 200 ') && event.includes('/api/projects'))
+    if (!projectEvent) throw new Error(`[${viewport.name}] workspace opened but project list API did not return 200; API events=${apiEvents.join(' | ')}`)
     await page.locator('#np').waitFor({ state: 'visible', timeout: 15000 })
     const home = await page.evaluate(() => ({
       authHidden: document.querySelector('#s-auth').hidden,
