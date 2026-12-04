@@ -148,3 +148,6 @@
 
 #write.concept-write{display:block!important;position:relative;flex-direction:column;padding-left:0!important;background:radial-gradient(ellipse at 50% 0%,#1d2a22 0%,#0e1411 74%)}
 #write.concept-write .paper-stage{display:flex}
+
+@media(max-width:760px){.dashboard-shell .concept-desk .project-type-group .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.dashboard-shell .concept-desk .project-type-group .project-grid{grid-template-columns:minmax(0,1fr)}}
