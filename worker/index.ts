@@ -281,14 +281,20 @@ app.get('/api/projects/:id/episodes', async c => {
 })
 app.post('/api/projects/:id/episodes/batch', async c => {
   const b = await c.req.json<{count?:number;startNumber?:number}>()
-  const count=Math.floor(b.count??0)
-  if(count<1||count>300) return c.json({error:'批量创建集数须为 1–300 集'},400)
+  const count=Number(b.count)
+  if(!Number.isInteger(count)||count<1||count>300)return c.json({error:'批量创建集数须为 1–300 集'},400)
+  if(b.startNumber!==undefined&&(!Number.isInteger(b.startNumber)||b.startNumber<1||b.startNumber>1000000))return c.json({error:'起始集号须为 1–1000000 的整数'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
   const maxRows=await sqlFor(c.env)`select coalesce(max(episode_number),0) as max_number from episodes where project_id=${c.req.param('id')}`
-  const start=Math.max(1,Math.floor(b.startNumber??Number((maxRows[0] as {max_number:number}).max_number)+1))
+  const start=b.startNumber??Number((maxRows[0] as {max_number:number}).max_number)+1
+  const end=start+count-1
+  if(!Number.isSafeInteger(end)||end>1000000)return c.json({error:'批量创建的集号超出允许范围'},400)
+  const conflicts=await sqlFor(c.env)`select episode_number from episodes where project_id=${c.req.param('id')} and episode_number between ${start} and ${end} limit 1`
+  if(conflicts.length)return c.json({error:'目标集号已存在，请调整起始集号'},409)
   const values=Array.from({length:count},(_,i)=>({episode_number:start+i,title:`第${String(start+i).padStart(2,'0')}集`,sort_order:start+i}))
   const rows=await sqlFor(c.env)`insert into episodes(project_id,episode_number,title,sort_order) select ${c.req.param('id')},v.episode_number,v.title,v.sort_order from jsonb_to_recordset(${JSON.stringify(values)}::jsonb) as v(episode_number int,title text,sort_order int) on conflict(project_id,episode_number) do nothing returning id,episode_number,title,sort_order`
+  if(rows.length!==count)return c.json({error:'集号在创建过程中发生冲突，请刷新后重试'},409)
   return c.json({created:rows,count:rows.length},201)
 })
 app.patch('/api/episodes/:id', async c => {
@@ -355,7 +361,9 @@ app.post('/api/projects/:id/screenplay-scenes', async c => {
 
 app.post('/api/projects/:id/screenplay-scenes/reorder', async c => {
   const b=await c.req.json<{episodeId?:string|null;sceneIds:string[]}>()
-  if(!Array.isArray(b.sceneIds)||b.sceneIds.length>1000||new Set(b.sceneIds).size!==b.sceneIds.length||b.sceneIds.some(id=>typeof id!=='string'))return c.json({error:'场次排序数据无效'},400)
+  const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+  if(!Array.isArray(b.sceneIds)||b.sceneIds.length>1000||new Set(b.sceneIds).size!==b.sceneIds.length||b.sceneIds.some(id=>typeof id!=='string'||!uuidPattern.test(id)))return c.json({error:'场次排序数据无效'},400)
+  if(b.episodeId!==undefined&&b.episodeId!==null&&(typeof b.episodeId!=='string'||!uuidPattern.test(b.episodeId)))return c.json({error:'所属剧集编号无效'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
   const current=await sqlFor(c.env)`select id from scenes where project_id=${c.req.param('id')} and episode_id is not distinct from ${b.episodeId??null} order by sort_order,created_at,id`
