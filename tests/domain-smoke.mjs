@@ -46,6 +46,10 @@ const workflows = await loadTypeScriptModule('../src/domain/workflows.ts')
 const projectTypeModule = await loadTypeScriptModule('../src/domain/projectTypes.ts')
 const definitions = materials.materialTypeOptions
 assert.ok(definitions.length >= 25, 'the creative workspace must expose a broad set of writing templates')
+assert.deepEqual(materials.getDefaultMaterialTargets('一句话故事'),{min:30,max:100})
+assert.deepEqual(materials.getDefaultMaterialTargets('故事梗概'),{min:800,max:1500})
+assert.deepEqual(materials.getDefaultMaterialTargets('投稿梗概（300—500字）'),{min:300,max:500})
+assert.notDeepEqual(materials.getDefaultMaterialTargets('一句话故事'),materials.getDefaultMaterialTargets('故事梗概'),'logline and synopsis must have different character-count limits')
 assert.equal(new Set(definitions).size, definitions.length, 'material template types must be unique')
 for (const type of definitions) {
   const definition = materials.getMaterialDefinition(type)
