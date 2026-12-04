@@ -384,3 +384,4 @@ addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()})
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
 setTimeout(function(){$("l1").classList.add("o");$("l2").classList.add("o")},120);
 A().auth.me().then(function(u){if(u){$("s-auth").hidden=true;toHome()}}).catch(function(x){$("ae").textContent="暂时无法验证登录状态："+x.message+"。请检查网络后重试。"});
+}
