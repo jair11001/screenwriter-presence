@@ -41,6 +41,9 @@ assert.ok(html.includes('festival-archive-filter') && html.includes('archiveSele
 assert.ok(html.includes('检索节展、获奖影片与年份') && html.includes('archiveText'), 'festival search must include archived film titles, awards, credits and years');
 assert.ok(html.includes('暂无获奖届次数据') && html.includes('不设竞赛奖项的展映单元'), 'festival archive gaps must be described without assuming every festival has competitive awards');
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-feature awards such as OTT awards must be rendered separately from film awards');
+assert.ok(html.includes('f.archiveStatus') && html.includes('archive==="pending"') && html.includes('archive==="noncompetitive"'), 'festival filters and cards must distinguish verified, pending and non-competitive archives');
+assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('官方观众奖公告'), 'festival edition detail must separate official award, audience and programme archive sources');
+assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL') && html.includes('不设可归档的年度竞赛获奖名单'), 'non-competitive festival detail must explain its curation model rather than appear incomplete');
 assert.ok(!html.includes('A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}})'), 'legacy startup must not force every refresh to the home page')
 assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.materialId||null'), 'editor project and selected material must be restored together')
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
