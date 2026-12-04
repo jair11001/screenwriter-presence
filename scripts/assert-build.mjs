@@ -13,5 +13,13 @@ const source = bundles.join('\n')
 for (const marker of ['auth-screen-redesign','项目档案','创作材料','分集与场次']) {
   if (!source.includes(marker)) throw new Error('Production React bundle is missing core interface marker: '+marker)
 }
+const writerHtml = await readFile('dist/screenwriter-ui.html','utf8')
+const writerScript = await readFile('dist/screenwriter-ui.js','utf8')
+if (!writerHtml.includes('src="/screenwriter-ui.js"') || !writerScript.includes('window.ScreenwriterAPI')) {
+  throw new Error('The original screenwriter UI or its production API adapter is missing from the build.')
+}
+if (/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/i.test(writerHtml) || /\\son[a-z]+\\s*=/i.test(writerHtml)) {
+  throw new Error('The original screenwriter UI must use same-origin external scripts without inline event handlers.')
+}
 await access('dist/_headers')
-console.log('Build artifact check passed: React entry, application bundles, workspace navigation and security headers are present.')
+console.log('Build artifact check passed: React compatibility bundle, original writer UI, external UI script and security headers are present.')
