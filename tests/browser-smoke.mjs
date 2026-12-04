@@ -47,6 +47,8 @@ async function verifyPlotThreadWorkflow(viewport) {
     content_json: { html: '<p></p>' }, plain_text: '', target_min_words: null,
     target_max_words: 10000, status: '创作中', updated_at: '2026-12-04T00:00:00.000Z',
   }
+  let cloudMaterial = material
+  let materialConflictTriggered = false
 
   const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } })
   page.on('pageerror', error => failures.push(`[${viewport.name}-workflow] ${error.message}`))
@@ -63,7 +65,17 @@ async function verifyPlotThreadWorkflow(viewport) {
 
     if (path === '/api/auth/me') return json({ user: { id: 'user-1', email: 'qa@example.com' } })
     if (path === '/api/projects' && method === 'GET') return json({ projects: [project] })
-    if (path === `/api/projects/${projectId}/materials` && method === 'GET') return json({ materials: [material] })
+    if (path === `/api/projects/${projectId}/materials` && method === 'GET') return json({ materials: [cloudMaterial] })
+    if (path === '/api/materials/material-1' && method === 'PATCH') {
+      if (!materialConflictTriggered) {
+        materialConflictTriggered = true
+        cloudMaterial = { ...material, content_json: { html: '<p>云端最新稿</p>' }, plain_text: '云端最新稿', updated_at: '2026-12-04T00:05:00.000Z' }
+        return json({ error: '材料已在其他位置更新，请先处理版本冲突' }, 409)
+      }
+      const body = request.postDataJSON()
+      cloudMaterial = { ...cloudMaterial, content_json: body.contentJson, plain_text: body.plainText, updated_at: '2026-12-04T00:06:00.000Z' }
+      return json({ material: cloudMaterial })
+    }
     if (path === `/api/projects/${projectId}/materials` && method === 'POST') {
       const body = request.postDataJSON()
       const created = { ...material, id: 'material-' + body.materialType, material_type: body.materialType, title: body.title }
@@ -115,6 +127,16 @@ async function verifyPlotThreadWorkflow(viewport) {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.locator('.project-card').click()
+  await page.locator('.script-prose').waitFor({ state: 'visible' })
+  const conflictRequest = page.waitForResponse(response => response.url().includes('/api/materials/material-1') && response.request().method() === 'PATCH')
+  await page.locator('.script-prose').fill('本地冲突稿')
+  const conflictResponse = await conflictRequest
+  if (conflictResponse.status() !== 409) throw new Error('材料冲突场景未按预期返回 409')
+  await page.locator('.material-conflict-panel').waitFor()
+  await page.locator('.material-conflict-panel').getByRole('button', { name: '载入云端版本' }).click()
+  await page.locator('.app-dialog').getByRole('button', { name: '载入云端版本' }).click()
+  await page.waitForFunction(() => document.querySelector('.script-prose')?.textContent === '云端最新稿')
+  if (await page.locator('.material-conflict-panel').count()) throw new Error('载入云端版本后冲突提示未清除')
   await page.locator('.workflow-step').filter({ hasText: '全剧人物小传' }).waitFor()
   if (await page.locator('.workflow-step').filter({ hasText: '集数规划' }).count()) {
     throw new Error('电视剧项目错误显示了微短剧专属创作阶段')
