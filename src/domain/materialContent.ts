@@ -1,6 +1,6 @@
 import type { ApiMaterial } from '../lib/api'
 
-const EMPTY_DOCUMENT = '<p></p>'
+export const EMPTY_DOCUMENT = '<p></p>'
 
 export function normalizeMaterialHtml(value: string): string {
   const html = value.trim()
