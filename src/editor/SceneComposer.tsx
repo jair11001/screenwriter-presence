@@ -85,7 +85,7 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
     return()=>{live=false}
   },[editor,scene.id])
   useEffect(()=>{
-    if(!editor||!ready||suppress.current||revision===0||status==='conflict')return
+    if(!editor||!ready||suppress.current||revision===0||statusRef.current==='conflict')return
     const timer=window.setTimeout(()=>{
       const html=editor.getHTML()
       const plainText=editor.getText()
@@ -102,7 +102,7 @@ export default function SceneComposer({scene,onSave,onReload,onConfirm}:Props){
       })
     },850)
     return()=>window.clearTimeout(timer)
-  },[editor,revision,ready,scene.id,retryNonce,status])
+  },[editor,revision,ready,scene.id,retryNonce])
   useEffect(()=>{
     if(!editor)return
     return()=>{
