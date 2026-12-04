@@ -524,7 +524,7 @@ $("ex").onclick=function(){
    var html=blocks.map(function(item){var type=({s:"sceneHeading",c:"characterCue",d:"dialogue",b:"parenthetical",t:"transition"})[item[0]]||"";return "<p"+(type?' data-screenplay="'+type+'"':"")+">"+esc(item[1]||"")+"</p>"}).join("");
    if(count<25000||count>50000)toast("提示：当前正文 "+count+" 字，超出夏衍杯 25,000—50,000 字范围；仍将生成预览");
    if(synopsisCount<300||synopsisCount>500)toast("提示：投稿梗概为 "+synopsisCount+" 字，应为 300—500 字");
-   return window.ScreenwriterDocxExport(html,exportTitle,ST.proj.title,synopsis);
+   return window.ScreenwriterDocxExport(html,exportTitle,synopsis);
   }).then(function(){closeM();toast("Word 投稿准备版已生成")}).catch(function(error){$("xe").textContent="导出失败："+error.message;button.disabled=false;button.textContent="重试"});
  };
 };
