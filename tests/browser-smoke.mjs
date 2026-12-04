@@ -34,7 +34,7 @@ async function verifyAuthentication(viewport) {
   await page.locator('#auth-password').fill('test-password')
   await page.getByRole('tab', { name: '注册' }).click()
   await page.getByRole('heading', { name: /开启新的创作/ }).waitFor()
-  if (await page.getByLabel('密码').getAttribute('minlength') !== '10') {
+  if (await page.locator('#auth-password').getAttribute('minlength') !== '10') {
     throw new Error(`[${viewport.name}] 注册密码长度约束未生效`)
   }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
@@ -137,6 +137,16 @@ async function verifyPlotThreadWorkflow(viewport) {
   })
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
+  await page.locator('.dashboard-heading').waitFor({ state: 'visible' })
+  await page.locator('.continue-banner').waitFor({ state: 'visible' })
+  await page.locator('.dashboard-project-grid .project-cover').waitFor({ state: 'visible' })
+  const dashboardTheme = await page.locator('.dashboard-shell').evaluate(el => {
+    const style = getComputedStyle(el)
+    return style.backgroundColor === 'rgb(14, 20, 17)' && style.color !== ''
+  })
+  if (!dashboardTheme) throw new Error(`[${viewport.name}] 正式工作台夜场主题未应用`)
+  if (await page.locator('.dashboard-shell > .sidebar').isVisible()) throw new Error(`[${viewport.name}] 旧版侧边栏仍显示`)
+  await page.screenshot({ path: `artifacts/production-dashboard-${viewport.name}.png`, fullPage: true })
   await page.locator('.project-card').click()
   await page.locator('.script-prose').waitFor({ state: 'visible' })
   await page.waitForTimeout(200)
