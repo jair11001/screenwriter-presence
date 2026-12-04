@@ -181,7 +181,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 @media(max-width:600px){
 #s-auth .formside{padding:18px}#s-auth .card{padding:30px 22px}
 #s-edit .top{gap:4px}#s-edit .top .btn{padding:6px 7px;font-size:11px}
-#s-edit .top #et{max-width:22vw}#s-edit .top #im{display:none}#s-edit .top #ex{padding:6px 8px}
+#s-edit .top #et{max-width:22vw}#s-edit .top #im{display:inline-block;font-size:0}#s-edit .top #im::after{content:"导入";font-size:11px}#s-edit .top #ex{padding:6px 8px}
 #s-edit .tb{gap:2px}#s-edit .tb button{font-size:12px;padding:6px}
 #s-edit .paper.script{padding-left:12px;padding-right:12px}
 #s-home .grid{grid-template-columns:1fr}
@@ -341,7 +341,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
    if(t==="b")rpr+='<w:i/>';
    paragraphs+='<w:p><w:pPr>'+ppr+'</w:pPr><w:r><w:rPr>'+rpr+'</w:rPr><w:t xml:space="preserve">'+escx(v)+'</w:t></w:r></w:p>'
   });
-  var documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+paragraphs+'<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  var documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+paragraphs+'<w:sectPr><w:footerReference w:type="default" r:id="rId1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>';
   var footer='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
   return zipStore({
    "[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>',
