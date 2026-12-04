@@ -155,7 +155,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 #s-edit .sy{grid-template-columns:42px minmax(0,1fr);gap:10px}
 #s-edit .sy i{font-size:34px}
 #s-edit .lst.mas{column-count:1}
-#s-edit .x,#s-edit .mv2,#s-edit .scn .mv{opacity:1}
+#s-edit .x{opacity:1}
 #s-edit .addpg{width:100%}
 #s-edit .top .st{font-size:0;padding:0}
 #s-edit .top .st i{width:9px;height:9px}
@@ -211,13 +211,10 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .scn .sn{position:absolute;left:12px;top:8px;font:300 22px/1.2 var(--serif);color:var(--gold)}
 .scn .tt{display:block;font:500 14px var(--serif);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scn.cur .li{border-color:var(--gold);background:rgba(207,174,114,.08)}
-.scn .mv{position:absolute;right:6px;top:8px;display:flex;opacity:0;transition:.25s}.scn:hover .mv,.scn:focus-within .mv{opacity:1}
-.scn .mv button{width:20px;height:20px;color:var(--mute);font-size:12px;border-radius:3px}.scn .mv button:hover:not(:disabled){color:var(--gold2);background:rgba(255,255,255,.06)}.scn .mv button:disabled{opacity:.25;cursor:default}
 .pgr{position:relative;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px 15px;border:1px solid var(--line2);border-radius:4px;margin-bottom:8px;transition:.3s}
 .pgr:hover,.pgr.cur{border-color:var(--gold)}.pgr.cur{background:rgba(207,174,114,.08)}.pgr span{min-width:0}
 .pgr i{font:300 24px/1 var(--serif);color:var(--gold);font-style:normal;text-align:center}.pgr b{display:block;font:500 13px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgr small{color:var(--mute);font-size:11px}
 .pgr em{position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--line2)}.pgr em::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:var(--gold);opacity:.85}
-.mv2{position:absolute;right:30px;top:3px;display:flex;gap:2px;opacity:0;transition:.3s;z-index:2}.it:hover .mv2{opacity:1}.mv2 button{color:var(--mute);font-size:13px;padding:0 4px}.mv2 button:hover{color:var(--gold2)}
 .syncbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--mute)}.syncbar .btn{padding:6px 14px;font-size:12px}
 .paper.board [contenteditable]{user-select:text;-webkit-user-select:text;cursor:text}.project-card{position:relative;min-width:0}.project-card .pj{width:100%;min-height:154px}.project-delete{position:absolute;right:10px;top:10px;z-index:3;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;color:var(--mute);background:rgba(8,13,11,.8);opacity:0;transition:.2s}.project-card:hover .project-delete,.project-delete:focus-visible{opacity:1}.project-delete:hover{color:var(--bad);border-color:var(--bad)}.project-card .pj{border-top:2px solid var(--type,var(--gold));background:linear-gradient(145deg,color-mix(in srgb,var(--type,var(--gold)) 8%,var(--panel)),var(--panel) 60%)}.project-card[data-kind="电影"]{--type:#cfae72}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="分镜头创作"]{--type:#86aaa8}@media print{
  @page{size:A4;margin:25mm 25mm 22mm;@bottom-center{content:counter(page);font-family:"宋体",serif;font-size:10pt}}
@@ -943,10 +940,6 @@ function addPageEnd(){if(ST.kind!="script")return;var last=pa.lastElementChild,p
  fixDoc();record(false);dirty();focusP(n)}
 function goPage(k){var g=GEO,idx=-1;[].some.call(pa.children,function(p,i){if(p.dataset.t!="pb"&&Math.floor((p.offsetTop+2)/g.step)==k){idx=i;return true}});
  $("sc").scrollTo({top:pa.offsetTop+k*g.step-16,behavior:"smooth"});if(idx>=0)setCaret({i:idx,o:0})}
-function moveScene(k,d){var L=sceneList(),a=L[k],b=L[k+d];if(!a||!b)return;var ps=[].slice.call(pa.children);
- function rng(s){var i=ps.indexOf(s.p),j=i+1;while(j<ps.length&&!(ps[j].dataset.t=="s"&&ps[j].textContent.trim()))j++;return ps.slice(i,j)}
- var ra=rng(a),rb=rng(b);if(d<0){ra.forEach(function(e){pa.insertBefore(e,rb[0])})}else{rb.forEach(function(e){pa.insertBefore(e,ra[0])})}
- fixDoc();record(false);dirty();focusP(a.p);toast("场次已调整，编号已自动更新")}
 function pagesPane(){if(ST.pane!="pgs")return;var pb=$("pb");if(ST.kind!="script"){pb.innerHTML='<div class="mute">页面只在“剧本正文”中使用。</div>';return}
  var g=GEO,n=ST.pages||1,pg=[],cp=curP(),cur=cp?pageOf(cp)-1:-1,i;for(i=0;i<n;i++)pg.push({t:"",s:[],f:0});
  [].forEach.call(pa.children,function(p){if(p.dataset.t=="pb")return;var k=Math.min(n-1,Math.max(0,Math.floor((p.offsetTop+2)/g.step))),o=pg[k],tx=p.textContent.trim();if(!o.t&&tx)o.t=tx;if(p.dataset.n)o.s.push(+p.dataset.n);var b=p.offsetTop+p.offsetHeight-k*g.step-g.PT;if(b>o.f)o.f=b});
