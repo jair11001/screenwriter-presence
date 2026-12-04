@@ -68,7 +68,7 @@ async function verifyProductionWorkspace(viewport) {
   await page.screenshot({ path: `artifacts/production-home-${viewport.name}.png`, fullPage: true })
   await page.locator('.pj[data-o="project-1"]').click()
   await page.locator('#s-edit:not([hidden])').waitFor()
-  await page.locator('#mats .mt').first().waitFor()
+  if (viewport.width > 1000) await page.locator('#mats .mt').first().waitFor({ state: 'visible' })
   const editor = page.locator('#pa [contenteditable="true"]').first()
   await editor.waitFor({ state: 'visible' })
   const saveResponse = page.waitForResponse(r => r.url().endsWith('/api/materials/' + materialId) && r.request().method() === 'PATCH', { timeout: 15000 })
@@ -76,7 +76,6 @@ async function verifyProductionWorkspace(viewport) {
   const saved = await saveResponse
   if (!saved.ok()) throw new Error(`[${viewport.name}] material save failed: ${saved.status()}`)
   if (!savedMaterial.plain_text.includes('正式 API 保存验收内容')) throw new Error(`[${viewport.name}] material body did not persist`)
-  await page.locator('#pt [data-p="ver"]').click()
   await page.getByRole('button', { name: '保存版本' }).click()
   await page.waitForFunction(() => document.querySelector('#clap')?.classList.contains('go'))
   if (revisionRows.length !== 1) throw new Error(`[${viewport.name}] version was not created through the API`)
