@@ -9,7 +9,7 @@ const jsFiles = assets.filter(name => name.endsWith('.js'))
 const cssFiles = assets.filter(name => name.endsWith('.css'))
 if (!jsFiles.length || !cssFiles.length) throw new Error('Production React JavaScript/CSS bundles are missing.')
 const bundles = await Promise.all(jsFiles.map(name => readFile('dist/assets/'+name,'utf8')))
-const source = bundles.join('\\n')
+const source = bundles.join('\n')
 for (const marker of ['auth-screen-redesign','项目档案','创作材料','分集与场次']) {
   if (!source.includes(marker)) throw new Error('Production React bundle is missing core interface marker: '+marker)
 }
