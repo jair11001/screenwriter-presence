@@ -740,8 +740,8 @@ export default function App() {
     const episodeId=isEpisodicProject?selectedEpisodeId:null
     const r=await api.updateScene(id,{contentJson:{html},plainText},expectedUpdatedAt)
     if(activeProjectIdRef.current===projectId){
-      setScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
-      setProjectScenes(items=>items.map(scene=>scene.id===id?{...scene,...r.scene}:scene))
+      setScenes(items=>items.map(scene=>scene.id===id?{...scene,content_json:{html},plain_text:plainText,updated_at:r.scene.updated_at}:scene))
+      setProjectScenes(items=>items.map(scene=>scene.id===id?{...scene,content_json:{html},plain_text:plainText,updated_at:r.scene.updated_at}:scene))
       void api.structureSummary(projectId).then(summary=>{
         if(activeProjectIdRef.current===projectId&&(!episodeId||selectedEpisodeId===episodeId))setStructureSummary(summary)
       }).catch(()=>undefined)
@@ -826,7 +826,7 @@ export default function App() {
       const result=await api.updateMaterial(targetMaterial.id,{v:3,kind:'storyboard',shots:rows},plain,expected,targetMaterial.target_min_words??0,targetMaterial.target_max_words??0)
       if(activeProjectIdRef.current!==projectId||materialId!==targetMaterial.id)return
       materialUpdatedAtByIdRef.current.set(targetMaterial.id,result.material.updated_at)
-      setMaterials(items=>items.map(item=>item.id===targetMaterial.id?result.material:item))
+      setMaterials(items=>items.map(item=>item.id===targetMaterial.id?{...item,content_json:{v:3,kind:'storyboard',shots:rows},plain_text:plain,updated_at:result.material.updated_at}:item))
       setMaterialUpdatedAt(result.material.updated_at)
       if(storyboardRevisionRef.current===revision){
         storyboardDirtyRef.current=false
