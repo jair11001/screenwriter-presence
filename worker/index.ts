@@ -663,7 +663,7 @@ async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[n
 }
 app.get('/api/submissions/latest', async c => {
   const cache=(globalThis as any).caches?.default
-  const cacheKey=new Request(new URL('/api/submissions/latest',c.req.url).toString(),{method:'GET'})
+  const cacheKey=new Request(new URL(c.req.url).toString(),{method:'GET'})
   if(cache){const hit=await cache.match(cacheKey);if(hit)return hit}
   const groups=await Promise.all(SUBMISSION_CATEGORIES.map(async category=>{
     try{return {category:category.key,items:await searchSubmissionCategory(category),searchStatus:'ok'}}
