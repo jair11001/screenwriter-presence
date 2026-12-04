@@ -151,7 +151,7 @@ app.get('/api/projects', async c => {
 app.post('/api/projects', async c => {
   const b = await c.req.json<{title?:string;projectType?:string;targetWords?:number}>()
   const title = b.title?.trim()
-  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
+  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目','分镜头创作']
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
   const rows = await sqlFor(c.env)`insert into projects(owner_id,title,project_type,target_words) values(${c.get('userId')},${title},${b.projectType},${Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))}) returning id,title,project_type,status,target_words,created_at,updated_at`
   const project=rows[0] as {id:string}
@@ -160,10 +160,11 @@ app.post('/api/projects', async c => {
     '电视剧':['选题策划','一句话故事','故事梗概','全剧人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述'],
     '网络剧':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本'],
     '网络微短剧':['选题策划','项目梗概','核心人物设定','人物关系表','全剧故事大纲','集数规划','分集梗概','单集剧本','跨集情节线索'],
-    '纪录片':['选题策划','核心议题','拍摄对象','采访提纲','资料与史料','事实核查记录','叙事大纲','场景规划','解说词','拍摄脚本','剪辑结构'],
-    '短片':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本'],
-    '动画':['选题策划','项目创意','世界观设定','角色设定','人物关系表','故事大纲','分场大纲','文学剧本','视觉风格设定'],
-    '其他视听项目':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','文学剧本','创作阐述']
+    '纪录片':['选题策划','核心议题','拍摄对象','采访提纲','资料与史料','事实核查记录','叙事大纲','场景规划','解说词','拍摄脚本','分镜头脚本','剪辑结构'],
+    '短片':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','分镜头脚本'],
+    '动画':['选题策划','项目创意','世界观设定','角色设定','人物关系表','故事大纲','分场大纲','文学剧本','视觉风格设定','分镜头脚本'],
+    '其他视听项目':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','文学剧本','创作阐述'],
+    '分镜头创作':['分镜头脚本','视觉风格设定','拍摄计划']
   }
   const defaults=templates[b.projectType??'']??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']
   const materialRows=defaults.map((name,index)=>({material_type:name,title:name,sort_order:index}))
