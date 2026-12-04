@@ -40,6 +40,7 @@ assert.ok(html.includes('@media(max-width:760px){#admin-nav{display:none!importa
 assert.ok(html.includes('class="festival-archive-filter"') && html.includes('archiveSelect.addEventListener("change",renderCards)'), 'festival catalogue must filter entries by archive coverage');
 assert.ok(html.includes('检索节展、获奖影片与年份') && html.includes('archiveText'), 'festival search must include archived film titles, awards, credits and years');
 assert.ok(html.includes('暂无获奖届次数据') && html.includes('不设竞赛奖项的展映单元'), 'festival archive gaps must be described without assuming every festival has competitive awards');
+assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-feature awards such as OTT awards must be rendered separately from film awards');
 assert.ok(!html.includes('A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}})'), 'legacy startup must not force every refresh to the home page')
 assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.materialId||null'), 'editor project and selected material must be restored together')
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
