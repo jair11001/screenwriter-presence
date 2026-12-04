@@ -431,6 +431,12 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .submission-category>h3 span{font:400 10px sans-serif;color:var(--mute);letter-spacing:0}
 .submission-empty{padding:22px 16px;border:1px dashed var(--line2);color:var(--mute);font-size:12px;text-align:center;margin:0}
 @media(max-width:760px){.submission-card-grid{grid-template-columns:1fr}.submission-section-head{align-items:flex-start;flex-direction:column;gap:8px}.submission-updated{white-space:normal}}
+
+/* 提高投稿卡片样式优先级，覆盖工作台通用 article / p 规则 */
+.workspace-page #submission-content article.submission-card{min-height:0;padding:17px 18px 16px;margin:0;border:1px solid var(--line2);border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
+.workspace-page #submission-content article.submission-card:hover{border-color:rgba(207,174,114,.45);transform:translateY(-2px);background:rgba(207,174,114,.035)}
+.workspace-page #submission-content article.submission-card p.submission-description{margin:0;color:var(--mute);font-size:12px;line-height:1.75}
+.workspace-page #submission-content article.submission-card>a{display:inline-block;align-self:flex-start;margin-top:auto;color:var(--gold2);font-size:12px;text-decoration:none;border-bottom:1px solid rgba(207,174,114,.35);padding-bottom:2px}
 </style></head><body>
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 
@@ -801,10 +807,10 @@ function submissionCard(item,important){
 }
 function renderSubmissionPage(){
  var root=$("submission-content");root.replaceChildren();
- var important=document.createElement("section");important.className="submission-section";
+ var important=document.createElement("div");important.className="submission-section";
  var ih=document.createElement("div");ih.className="submission-section-head";ih.innerHTML="<div><span class='submission-kicker'>IMPORTANT ANNUAL PROGRAMS</span><h2>重点赛事</h2><p>持续关注的年度赛事与创投项目，保留往届信息并明确标注当前状态。</p></div>";important.appendChild(ih);
  var grid=document.createElement("div");grid.className="submission-card-grid";submissionImportant.forEach(function(item){grid.appendChild(submissionCard(item,true))});important.appendChild(grid);root.appendChild(important);
- var weekly=document.createElement("section");weekly.className="submission-section submission-weekly";
+ var weekly=document.createElement("div");weekly.className="submission-section submission-weekly";
  var wh=document.createElement("div");wh.className="submission-section-head";var update=submissionWeeklyData&&submissionWeeklyData.checkedAt?new Date(submissionWeeklyData.checkedAt).toLocaleDateString("zh-CN"):"等待本周首次更新";
  wh.innerHTML="<div><span class='submission-kicker'>WEEKLY OPEN CALLS</span><h2>本周征集</h2><p>每周一上午 08:00 自动检索更新；已截止项目自动移出本周列表。</p></div><span class='submission-updated'>更新于 "+update+"</span>";weekly.appendChild(wh);
  if(!submissionWeeklyData){var loading=document.createElement("p");loading.className="submission-empty";loading.textContent="正在读取本周征集清单…";weekly.appendChild(loading)}
