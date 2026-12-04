@@ -22,22 +22,23 @@ function extractItems(xml) {
     const body = match[1];
     const title = decode((body.match(/<title>([\s\S]*?)<\/title>/i) || [,""])[1].replace(/^<!\[CDATA\[|\]\]>$/g, "").trim());
     const link = decode((body.match(/<link>([\s\S]*?)<\/link>/i) || [,""])[1].trim());
+    const description = decode((body.match(/<description>([\s\S]*?)<\/description>/i) || [,""])[1].replace(/^<!\[CDATA\[|\]\]>$/g, "").trim());
     const pubDate = decode((body.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [,""])[1].trim());
-    if (title && link) items.push({ title, link, pubDate });
+    if (title && link) items.push({ title, link, description, pubDate });
   }
   return items;
 }
 async function discoverOnce(festival) {
   const officialHosts = [rootHost(festival.officialUrl), rootHost(festival.archiveUrl)].filter(Boolean);
   if (!officialHosts.length) return { checked: true, candidates: [] };
-  const query = encodeURIComponent('"' + festival.name + '" film festival awards winners results');
+  const query = encodeURIComponent('"' + festival.name + '" ' + now.getUTCFullYear() + ' film festival awards winners results');
   const url = "https://news.google.com/rss/search?q=" + query + "&hl=en-US&gl=US&ceid=US:en";
   const response = await fetch(url, { headers: { "user-agent": "ScreenwriterPresenceArchiveBot/1.0" }, signal: AbortSignal.timeout(18000) });
   if (!response.ok) throw new Error("RSS " + response.status);
   const items = extractItems(await response.text());
   const candidates = [];
   for (const item of items.slice(0, 8)) {
-    if (!keywords.test(item.title)) continue;
+    if (!keywords.test(item.title + " " + item.description)) continue;
     try {
       const page = await fetch(item.link, { redirect: "follow", headers: { "user-agent": "ScreenwriterPresenceArchiveBot/1.0" }, signal: AbortSignal.timeout(18000) });
       const finalUrl = page.url;
@@ -76,14 +77,18 @@ for (let i = 0; i < data.festivals.length; i += 6) {
   if (i + 6 < data.festivals.length) await new Promise(resolve => setTimeout(resolve, 400));
 }
 const successful = results.filter(x => x.status === "fulfilled").length;
-if (successful < Math.ceil(data.festivals.length * 0.25)) {
+if (successful < Math.ceil(data.festivals.length * 0.5)) {
   throw new Error("Official festival discovery feeds unavailable for more than half of the catalogue; existing archive preserved.");
 }
 const found = results.flatMap(x => x.status === "fulfilled" ? x.value.candidates : []);
 const old = Array.isArray(data.pendingUpdates) ? data.pendingUpdates : [];
-const byUrl = new Map();
-for (const item of [...old, ...found]) {
-  if (item.sourceUrl) byUrl.set(item.sourceUrl, item);
+const byUrl = new Map(old.filter(item => item.sourceUrl).map(item => [item.sourceUrl, item]));
+let newlyFound = 0;
+for (const item of found) {
+  if (item.sourceUrl && !byUrl.has(item.sourceUrl)) {
+    byUrl.set(item.sourceUrl, item);
+    newlyFound++;
+  }
 }
 data.pendingUpdates = [...byUrl.values()].sort((a, b) => String(b.discoveredAt).localeCompare(String(a.discoveredAt))).slice(0, 300);
 data.checkedAt = stamp;
@@ -92,7 +97,8 @@ data.discoverySummary = {
   festivalsChecked: successful,
   festivalsTotal: data.festivals.length,
   failedFeeds: data.festivals.length - successful,
-  newOfficialCandidates: found.length,
+  newOfficialCandidates: newlyFound,
+  candidateResults: found.length,
   policy: "Official-host candidates only; award data is not published until film-level facts and edition metadata are verified."
 };
 await writeFile(FILE, JSON.stringify(data, null, 2) + "\n", "utf8");
