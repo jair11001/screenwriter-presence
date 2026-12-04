@@ -607,6 +607,14 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 @media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}}
 
 /* Responsive workspace: touch-first navigation and stacked storyboard cards. */
+@media(min-width:761px) and (max-width:1000px){
+ .rail{width:112px;padding:18px 8px}
+ .rail .mk{margin:2px 4px 18px;font-size:12px;letter-spacing:.1em}
+ .rail button{padding:10px 7px;font-size:11px}
+ .rail button::before{margin-right:8px}
+ .rail .rail-brand{padding:10px 7px;font-size:10px;letter-spacing:.04em}
+ body.workspace-open #s-home,body.workspace-open #s-storyboard,body.workspace-open #s-resources,body.workspace-open #s-submissions,body.workspace-open #s-festivals,body.workspace-open #s-achievements,body.workspace-open #s-admin{margin-left:112px!important}
+}
 @media(max-width:760px){
  .rail{top:auto;right:0;bottom:0;left:0;width:100%;height:calc(66px + env(safe-area-inset-bottom));padding:5px 7px calc(5px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;gap:3px;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:1px solid var(--line);box-shadow:0 -10px 34px rgba(0,0,0,.3);scrollbar-width:none}
  .rail::-webkit-scrollbar{display:none}
