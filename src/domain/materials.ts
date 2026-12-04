@@ -56,3 +56,19 @@ export function getMaterialDefinition(type: string): MaterialDefinition {
 }
 
 export const materialTypeOptions = Object.keys(materialDefinitions)
+
+export function getDefaultMaterialTargets(type:string):{min:number;max:number} {
+  const targets:Record<string,{min:number;max:number}>={
+    '一句话故事':{min:30,max:100},
+    '故事梗概':{min:800,max:1500},
+    '项目梗概':{min:800,max:1500},
+    '投稿梗概（300—500字）':{min:300,max:500},
+    '分集梗概':{min:300,max:800},
+    '分集大纲':{min:600,max:1200},
+    '人物小传':{min:500,max:900},
+    '全剧人物小传':{min:500,max:1000},
+    '选题策划':{min:500,max:1200},
+    '创作阐述':{min:800,max:1500},
+  }
+  return targets[type]??{min:0,max:0}
+}
