@@ -51,7 +51,7 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
         new Paragraph({children:[new PageBreak()]}),
         ...(synopsis!==undefined?[
           new Paragraph({children:[new TextRun({text:'内容梗概',font:'宋体',bold:true,size:28})],alignment:AlignmentType.CENTER,spacing:{after:360}}),
-          ...synopsis.split(/\\r?\\n/).filter(Boolean).map(line=>new Paragraph({children:[new TextRun({text:line,font:'宋体',size:24})],spacing:{after:120,line:360}})),
+          ...synopsis.split(/\r?\n/).filter(Boolean).map(line=>new Paragraph({children:[new TextRun({text:line,font:'宋体',size:24})],spacing:{after:120,line:360}})),
           new Paragraph({children:[new PageBreak()]})
         ]:[]),
         ...paragraphs
