@@ -50,6 +50,9 @@ assert.ok(festivals.festivals.some(f => f.id === "hkiff" && f.awards.some(e => e
 assert.ok(festivals.festivals.some(f => f.id === "cairo" && f.awards.some(e => e.year === 2026 && e.officialArchiveUrl)), "Cairo 47th archive must distinguish official programme archive and award-list reporting")
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
 assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
+const iffi = festivals.festivals.find(f => f.id === "iffi");
+assert.ok(iffi && iffi.archiveStatus === "已有获奖档案" && iffi.awards.some(e => e.year === 2026), "57th IFFI 2026 official awards archive exists");
+assert.ok(iffi.awards.find(e => e.year === 2026).otherAwards?.some(a => a.title === "Made in India: A Titan Story"), "IFFI OTT award is stored separately from feature-film records");
 const oscar = festivals.festivals.find(f => f.id === "oscars");
 assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive entry exists");
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
