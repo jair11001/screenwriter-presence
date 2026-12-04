@@ -11,6 +11,7 @@ import { screenplayRepository } from './lib/screenplayRepository'
 import { api, ApiMaterial, ApiProject, ApiScene, getToken, setToken } from './lib/api'
 import { getMaterialDefinition, materialTypeOptions } from './domain/materials'
 import { getWorkflowStages, getWorkflowView } from './domain/workflows'
+import { nextSceneNumber } from './domain/screenplay'
 import AuthPage from './features/auth/AuthPage'
 
 const projectTypes = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目']
@@ -442,7 +443,7 @@ export default function App() {
     if(heading===null)return
     setSceneBusy(true)
     try{
-      const r=await api.createScene(selectedEpisodeId,{heading,sceneNumber:String(scenes.length+1),location:heading,contentJson:{html:'<p></p>'},plainText:''})
+      const r=await api.createScene(selectedEpisodeId,{heading,sceneNumber:nextSceneNumber(scenes,episodes.find(episode=>episode.id===selectedEpisodeId)?.episode_number),location:heading,contentJson:{html:'<p></p>'},plainText:''})
       setScenes(items=>[...items,r.scene])
       setNotice('场次已创建')
     }catch(e){setNotice(e instanceof Error?e.message:'创建场次失败')}
@@ -453,7 +454,7 @@ export default function App() {
     const heading=await promptValue('新增场次','填写场景标题，例如：日 外 老城区街道。','日 外 新场景','创建场次')
     if(heading===null)return
     try{
-      const r=await api.createProjectScene(activeId,{heading,sceneNumber:String(projectScenes.length+1),location:heading})
+      const r=await api.createProjectScene(activeId,{heading,sceneNumber:nextSceneNumber(projectScenes),location:heading})
       setProjectScenes(items=>[...items,r.scene])
       setNotice('场次已创建，可直接在场次编辑器中创作')
     }catch(e){setNotice(e instanceof Error?e.message:'场次创建失败')}
