@@ -65,6 +65,7 @@ assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成�
 assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'mobile API requests must have a bounded timeout');
 assert.ok(html.includes('archiveSelect.addEventListener("change",renderCards)') && html.includes('archive==="noncompetitive"'), 'festival catalogue must filter all three archive states');
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-film awards such as OTT prizes must render separately');
+assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
 assert.ok(html.includes('部分获奖记录已核验') && html.includes('archiveStatus==="获奖档案待补录"&&editions.length'), 'partially verified festival results must remain marked pending and visibly explain incomplete coverage');
 assert.ok(html.includes('f.archiveStatus==="已有获奖档案"'), 'complete archive counts must use explicit status rather than any non-empty partial awards array');
