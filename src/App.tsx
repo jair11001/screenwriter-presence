@@ -719,9 +719,10 @@ export default function App() {
     }catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'人物关系保存失败')}
   }
   const removeCharacterRelation=async(id:string)=>{
-    if(!(await confirmAction('删除人物关系','确定删除这条人物关系吗？','删除关系')))return
-    try{await api.deleteCharacterRelation(id);setRelations(items=>items.filter(x=>x.id!==id))}
-    catch(e){setNotice(e instanceof Error?e.message:'关系删除失败')}
+    const projectId=activeProjectIdRef.current
+    if(!(await confirmAction('删除人物关系','确定删除这条人物关系吗？','删除关系'))||activeProjectIdRef.current!==projectId)return
+    try{await api.deleteCharacterRelation(id);if(activeProjectIdRef.current===projectId)setRelations(items=>items.filter(x=>x.id!==id))}
+    catch(e){if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'关系删除失败')}
   }
   const createPlotThread=async()=>{
     const projectId=activeProjectIdRef.current
