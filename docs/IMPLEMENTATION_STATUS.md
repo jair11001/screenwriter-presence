@@ -22,7 +22,7 @@
 - PostgreSQL（Neon）保存账户、项目、创作材料、剧集、场次、人物、关系、伏笔和版本数据。
 - `db/schema.sql` 描述完整数据库结构；`db/migrations/` 保存增量迁移。
 - Worker API 与 Pages 前端是两个独立部署单元。
-- 前端 API 地址为 `https://screenwriter-presence-api.shanshifilm.workers.dev`。前端页面部署成功不代表 Worker 已部署或数据库健康；必须单独通过 Worker 工作流健康检查。当前 Wrangler 配置未声明 D1、KV 或 R2 绑定，业务数据库为 Neon Postgres。
+- 前端 API 地址为 `https://screenwriter-presence-api.shanshifilm.workers.dev`。前端页面部署成功不代表 Worker 已部署或数据库健康；必须单独通过 Worker 工作流健康检查。当前 Worker Wrangler 配置未声明 D1、KV 或 R2 绑定，业务数据库为 Neon Postgres。
 
 ## 自动化验证
 
@@ -44,7 +44,7 @@
 ### Cloudflare Worker
 
 - 工作流：`.github/workflows/deploy-worker.yml`。
-- 修改 Worker、数据库迁移、schema、迁移脚本或 `wrangler.toml` 的主干提交时自动触发；也可手动运行。管理员更新 `ADMIN_EMAILS` 等 GitHub Secret 后，应手动触发一次部署同步到 Cloudflare Worker。
+- 修改 Worker、数据库迁移、schema、迁移脚本或 `wrangler.worker.toml` 的主干提交时自动触发；也可手动运行。管理员更新 `ADMIN_EMAILS` 等 GitHub Secret 后，应手动触发一次部署同步到 Cloudflare Worker。
 - 运行 Worker 检查、数据库迁移、配置 Worker Secrets、发布 Worker，并验证线上 API 健康状态。
 - 不构建或发布 Pages。
 
