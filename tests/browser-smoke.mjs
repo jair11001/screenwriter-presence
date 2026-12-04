@@ -11,6 +11,8 @@ try{
   if(!response?.ok())throw new Error('Canonical root returned HTTP '+response?.status())
   for(const selector of ['#s-auth','#s-home','#s-edit','#af','#mobile-nav','#mats'])await page.locator(selector).waitFor({state:'attached'})
   await page.locator('#s-auth').waitFor({state:'visible'})
+  await page.waitForFunction(()=>document.querySelector('#l1')?.classList.contains('o')&&document.querySelector('#l2')?.classList.contains('o'))
+  await page.waitForTimeout(1700)
   const heading=await page.locator('#s-auth .word').innerText()
   if(!heading.includes('编剧在场'))throw new Error('Canonical login identity is missing')
   const size=await page.evaluate(()=>({document:document.documentElement.scrollWidth,viewport:innerWidth}))
