@@ -38,6 +38,10 @@ section{position:absolute;inset:0;padding-top:env(safe-area-inset-top,0px)}
 .beam{position:absolute;left:50%;top:-12%;width:140%;height:120%;transform:translateX(-50%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);background:linear-gradient(rgba(240,222,176,.2),rgba(240,222,176,.01) 75%);filter:blur(30px);animation:bm 9s ease-in-out infinite;pointer-events:none}@keyframes bm{50%{opacity:.6}}
 /* transitions */
 .lb{position:fixed;left:0;right:0;height:50vh;background:#000;z-index:300;pointer-events:none;transition:transform 1.3s .3s cubic-bezier(.7,0,.2,1)}.lb.t{top:0}.lb.b{bottom:0}.lb.t.o{transform:translateY(-100%)}.lb.b.o{transform:translateY(100%)}
+/* Fail-safe: never leave the page covered if the main app script is blocked or errors. */
+@keyframes lb-safe-top{to{transform:translateY(-101%)}}
+@keyframes lb-safe-bottom{to{transform:translateY(101%)}}
+.lb.t{animation:lb-safe-top .8s ease 1.8s forwards}.lb.b{animation:lb-safe-bottom .8s ease 1.8s forwards}
 #wipe{position:fixed;inset:0;background:var(--ink);z-index:250;transform:scaleY(0);transform-origin:top;pointer-events:none}
 #wipe.in{animation:wi .45s cubic-bezier(.7,0,.3,1) forwards}#wipe.out{transform-origin:bottom;animation:wo .5s cubic-bezier(.7,0,.3,1) forwards}
 @keyframes wi{to{transform:scaleY(1)}}@keyframes wo{from{transform:scaleY(1)}to{transform:scaleY(0)}}
