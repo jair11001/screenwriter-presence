@@ -173,5 +173,6 @@
         }
       ]
     }
-  ]
+  ],
+  "bootstrap": "initial verified seed; weekly automation will replace this snapshot after successful search"
 }
