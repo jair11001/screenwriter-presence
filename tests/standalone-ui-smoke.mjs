@@ -78,6 +78,7 @@ try{
  await page.locator('.side.mobile-open').waitFor({state:'visible'})
  await page.locator('.mt[data-id="'+synopsisId+'"]').click()
  await page.waitForFunction(()=>!document.querySelector('#s-edit .side').classList.contains('mobile-open'))
+ await page.locator('#pa .meter[data-min="800"]').waitFor()
  if(!(await page.locator('#pa').innerText()).includes('故事梗概'))throw new Error('Selecting a material did not change the editor')
  await page.locator('[data-mnav="menu"]').click()
  await page.locator('.mt[data-id="'+scriptId+'"]').click()
