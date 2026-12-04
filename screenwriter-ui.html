@@ -700,7 +700,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
   }
   if(ST.kind==="storyboard"&&opt.format==="csv"){
    var heads=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"],rows=model.l&&model.l[0]||[];
-   var csv=[heads].concat(rows).map(function(row){return row.map(function(v){return'"'+String(v||"").replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+   var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(cell).join(",")}).join(String.fromCharCode(13,10));
    download(title+"—分镜头表.csv","text/csv;charset=utf-8","\ufeff"+csv);return{downloaded:true}
   }
   var blocks=model.b||[];
