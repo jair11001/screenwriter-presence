@@ -92,6 +92,11 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .mt::before{content:"";position:absolute;left:8px;top:14px;width:6px;height:6px;border-radius:50%;border:1px solid var(--mute);transition:.3s}.mt[data-st="1"]::before{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);border-color:var(--ok)}.mt[data-st="2"]::before{background:var(--ok);border-color:var(--ok)}
 .mt b{display:block;font:500 15px var(--serif);letter-spacing:.05em}.mt small{color:var(--mute);font-size:11px}.mt:hover{background:rgba(255,255,255,.03)}.mt.on{background:rgba(207,174,114,.1);color:var(--gold2)}.mt.on::before{border-color:var(--gold2)}
 .stage{position:relative;overflow:clip;display:flex;flex-direction:column;background:radial-gradient(110% 60% at 50% -5%,#1b3328,var(--ink) 70%)}
+/* Keep the editor's grid/flex scroll chain shrinkable; long scripts must scroll inside #sc. */
+#s-edit{min-height:0;grid-template-rows:56px minmax(0,1fr) 30px}
+#s-edit>.stage,#s-edit>.side,#s-edit>.panel{min-height:0}
+.stage{min-height:0}
+.scroll{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .tb{display:flex;align-items:center;gap:4px;padding:8px 16px;background:rgba(8,13,11,.7);border-bottom:1px solid var(--line);z-index:3;flex-wrap:wrap}
 .tb button{padding:5px 12px;border-radius:3px;font-size:13px;color:var(--mute);transition:.25s}.tb button:hover{color:var(--tx);background:rgba(255,255,255,.05)}.tb button.on{background:var(--gold);color:#18130a}.tb .k{font-size:11px;opacity:.6;margin-left:4px}.tb .v{width:1px;height:18px;background:var(--line);margin:0 8px}
 .scroll{position:relative;flex:1;overflow:auto;padding:36px 20px 120px;scrollbar-width:thin}
