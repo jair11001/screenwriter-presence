@@ -449,11 +449,18 @@ export default function App() {
     }catch(e){setNotice(e instanceof Error?e.message:'项目创建失败')}
   }
   const createMaterial=async()=>{
-    if(!activeId)return
+    const projectId=activeProjectIdRef.current
+    if(!projectId)return
     try{
-      const r=await api.createMaterial(activeId,newMaterialType,newMaterialType)
-      setMaterials(items=>[...items,r.material]);currentMaterialIdRef.current=r.material.id;setMaterialId(r.material.id);setShowNewMaterial(false)
-    }catch(e){setNotice(e instanceof Error?e.message:'材料创建失败')}
+      const r=await api.createMaterial(projectId,newMaterialType,newMaterialType)
+      if(activeProjectIdRef.current!==projectId)return
+      setMaterials(items=>items.some(item=>item.id===r.material.id)?items:[...items,r.material])
+      currentMaterialIdRef.current=r.material.id
+      setMaterialId(r.material.id)
+      setShowNewMaterial(false)
+    }catch(e){
+      if(activeProjectIdRef.current===projectId)setNotice(e instanceof Error?e.message:'材料创建失败')
+    }
   }
   const openHistory=async()=>{
     if(!materialId)return
@@ -684,7 +691,8 @@ export default function App() {
     catch(e){setNotice(e instanceof Error?e.message:'伏笔删除失败')}
   }
   const openWorkflowStage=async(type:string)=>{
-    if(!activeId)return
+    const projectId=activeProjectIdRef.current
+    if(!projectId)return
     const existing=materials.find(item=>item.material_type===type)
     if(existing){
       currentMaterialIdRef.current=existing.id
@@ -693,13 +701,16 @@ export default function App() {
       return
     }
     try{
-      const result=await api.createMaterial(activeId,type,type)
-      setMaterials(items=>[...items,result.material])
+      const result=await api.createMaterial(projectId,type,type)
+      if(activeProjectIdRef.current!==projectId)return
+      setMaterials(items=>items.some(item=>item.id===result.material.id)?items:[...items,result.material])
       currentMaterialIdRef.current=result.material.id
       setMaterialId(result.material.id)
       transitionView(getWorkflowView(type))
       setNotice('已建立'+type+'材料，可以开始创作')
-    }catch(error){setNotice(error instanceof Error?error.message:'创建创作阶段失败')}
+    }catch(error){
+      if(activeProjectIdRef.current===projectId)setNotice(error instanceof Error?error.message:'创建创作阶段失败')
+    }
   }
   const createCharacter=async()=>{
     if(!activeId)return
