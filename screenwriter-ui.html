@@ -229,7 +229,23 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .pgr em{position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--line2)}.pgr em::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:var(--gold);opacity:.85}
 .mv2{position:absolute;right:30px;top:3px;display:flex;gap:2px;opacity:0;transition:.3s;z-index:2}.it:hover .mv2{opacity:1}.mv2 button{color:var(--mute);font-size:13px;padding:0 4px}.mv2 button:hover{color:var(--gold2)}
 .syncbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--mute)}.syncbar .btn{padding:6px 14px;font-size:12px}
-.scroll{min-height:0;overscroll-behavior:contain;touch-action:pan-y}.stage{min-height:0;overflow:hidden}.paper.board{min-height:calc(100% - 20px);outline:0;cursor:text}.paper.board [contenteditable]{user-select:text;-webkit-user-select:text;cursor:text}.project-card{position:relative;min-width:0}.project-card .pj{width:100%;min-height:154px}.project-delete{position:absolute;right:10px;top:10px;z-index:3;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;color:var(--mute);background:rgba(8,13,11,.8);opacity:0;transition:.2s}.project-card:hover .project-delete,.project-delete:focus-visible{opacity:1}.project-delete:hover{color:var(--bad);border-color:var(--bad)}.project-card .pj{border-top:2px solid var(--type,var(--gold));background:linear-gradient(145deg,color-mix(in srgb,var(--type,var(--gold)) 8%,var(--panel)),var(--panel) 60%)}.project-card[data-kind="电影"]{--type:#cfae72}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="分镜头创作"]{--type:#86aaa8}</style></head><body>
+.scroll{min-height:0;overscroll-behavior:contain;touch-action:pan-y}.stage{min-height:0;overflow:hidden}.paper.board{min-height:calc(100% - 20px);outline:0;cursor:text}.paper.board [contenteditable]{user-select:text;-webkit-user-select:text;cursor:text}.project-card{position:relative;min-width:0}.project-card .pj{width:100%;min-height:154px}.project-delete{position:absolute;right:10px;top:10px;z-index:3;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;color:var(--mute);background:rgba(8,13,11,.8);opacity:0;transition:.2s}.project-card:hover .project-delete,.project-delete:focus-visible{opacity:1}.project-delete:hover{color:var(--bad);border-color:var(--bad)}.project-card .pj{border-top:2px solid var(--type,var(--gold));background:linear-gradient(145deg,color-mix(in srgb,var(--type,var(--gold)) 8%,var(--panel)),var(--panel) 60%)}.project-card[data-kind="电影"]{--type:#cfae72}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="分镜头创作"]{--type:#86aaa8}@media print{
+ @page{size:A4;margin:25mm 25mm 22mm}
+ html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#000!important}
+ body>*:not(#s-edit){display:none!important}
+ #s-edit{display:block!important;position:static!important;inset:auto!important;background:#fff!important}
+ #s-edit .top,#s-edit .side,#s-edit .tb,#s-edit #asl,#s-edit .panel,#s-edit .foot,#s-edit #addpg,#s-edit #pgs{display:none!important}
+ #s-edit .stage,#s-edit .scroll{display:block!important;position:static!important;overflow:visible!important;padding:0!important;background:#fff!important}
+ #s-edit .paper.script{width:auto!important;max-width:none!important;min-height:0!important;padding:0!important;margin:0!important;color:#000!important;background:#fff!important;box-shadow:none!important;font-family:"宋体","SimSun",serif!important;font-size:12pt!important;line-height:1.5!important}
+ #s-edit .paper.script p{break-inside:avoid;color:#000!important}
+ #s-edit .paper.script p[data-t=s]{font-weight:bold!important;break-after:avoid}
+ #s-edit .paper.script p[data-t=c]{text-align:center!important}
+ #s-edit .paper.script p[data-t=d]{text-align:left!important;padding-left:2em!important;padding-right:2em!important}
+ #s-edit .paper.script p[data-t=pb]{break-before:page!important;border:0!important}
+ #s-edit .paper.script p[data-t=pb]::after{display:none!important}
+ #s-edit .paper.board{display:block!important;color:#000!important;background:#fff!important;box-shadow:none!important}
+ #s-edit .paper.board .it{break-inside:avoid;border:1px solid #aaa!important}
+}</style></head><body>
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 
 <section id="s-auth">
@@ -609,73 +625,12 @@ function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().ver
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.toggle("panel-open");else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)})};
 $("sv").onclick=function(){flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent="版本 v"+v.n;var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()})};
-$("ex").onclick=function(){modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of"><button class="on" data-f="pdf">PDF（打印排版）</button><button data-f="fdx">Final Draft（FDX）</button><button data-f="txt">纯文本（TXT）</button></div><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
- $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})};
- $("xg").onclick=function(){var f=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="排版中…";flush().then(function(){return A().export(ST.proj.id,{format:f})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}};
-/* ---------- 剧本导入：TXT / FDX / DOCX ---------- */
-async function unzipEntry(buffer,wanted){
- var v=new DataView(buffer),end=-1;
- for(var i=buffer.byteLength-22;i>=Math.max(0,buffer.byteLength-65558);i--){if(v.getUint32(i,true)===0x06054b50){end=i;break}}
- if(end<0)throw new Error("文件不是有效的 DOCX 压缩包");
- var count=v.getUint16(end+10,true),p=v.getUint32(end+16,true);
- for(var n=0;n<count;n++){
-  if(v.getUint32(p,true)!==0x02014b50)throw new Error("DOCX 文件目录损坏");
-  var method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),el=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),local=v.getUint32(p+42,true);
-  var name=new TextDecoder().decode(new Uint8Array(buffer,p+46,nl));
-  if(name===wanted){
-   var ln=v.getUint16(local+26,true),le=v.getUint16(local+28,true),data=new Uint8Array(buffer,local+30+ln+le,size);
-   if(method===0)return new TextDecoder().decode(data);
-   if(method===8){if(!window.DecompressionStream)throw new Error("当前浏览器不支持 DOCX 解压，请先另存为 TXT 或 FDX");return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text()}
-   throw new Error("DOCX 使用了暂不支持的压缩方式")
-  }
-  p+=46+nl+el+cl
- }
- throw new Error("DOCX 中没有找到正文内容")
-}
-function parsePlainScript(text){
- var lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="";
- lines.forEach(function(raw){
-  var line=raw.trim();if(!line){if(out.length&&out[out.length-1][1]!=="")out.push(["",""]);last="";return}
-  if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){out.push(["s",line]);last="s";return}
-  if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){out.push(["b",line.replace(/^[（(]|[）)]$/g,"")]);last="b";return}
-  if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){out.push(["t",line]);last="t";return}
-  if(line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)&&!/^第.{1,5}场/.test(line)){out.push(["c",line]);last="c";return}
-  out.push([last==="c"||last==="b"?"d":"",line]);last=out[out.length-1][0]
- });
- while(out.length&&out[out.length-1][1]==="")out.pop();
- return{v:2,k:"script",b:out.length?out:[["s",""],["",""]]}
-}
-async function parseScriptFile(file){
- var ext=file.name.split(".").pop().toLowerCase();
- if(ext==="txt")return parsePlainScript(await file.text());
- if(ext==="fdx"||ext==="xml"){
-  var x=new DOMParser().parseFromString(await file.text(),"application/xml");if(x.querySelector("parsererror"))throw new Error("FDX/XML 文件解析失败");
-  var map={"Scene Heading":"s",Character:"c",Dialogue:"d",Parenthetical:"b",Transition:"t",Action:""};
-  var rows=[].slice.call(x.querySelectorAll("Paragraph")).map(function(p){return[map[p.getAttribute("Type")]||"",[].slice.call(p.querySelectorAll("Text")).map(function(t){return t.textContent}).join("")]});
-  return{v:2,k:"script",b:rows.length?rows:[["s",""],["",""]]}
- }
- if(ext==="docx"){
-  var xml=await unzipEntry(await file.arrayBuffer(),"word/document.xml"),doc=new DOMParser().parseFromString(xml,"application/xml");
-  if(doc.querySelector("parsererror"))throw new Error("DOCX 正文 XML 无法解析");
-  var ns="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-  var paragraphs=[].slice.call(doc.getElementsByTagNameNS(ns,"p"));
-  var text=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")}).join("\n");
-  return parsePlainScript(text)
- }
- throw new Error("支持的导入格式：DOCX、FDX、TXT")
-}
-$("im").onclick=function(){$("script-file").click()};
-$("script-file").onchange=async function(){
- var file=this.files&&this.files[0];this.value="";if(!file||!ST.proj)return;
- try{
-  toast("正在解析剧本…");var model=await parseScriptFile(file),doc=ST.docs.find(function(x){return x.kind==="script"});
-  if(!doc){doc=await A().docs.create(ST.proj.id,{materialType:"文学剧本",title:"文学剧本"});ST.docs.push(doc);var b=document.createElement("button");b.className="mt";b.dataset.id=doc.id;b.dataset.st="0";b.innerHTML="<b>文学剧本</b><small>导入的剧本正文</small>";$("mats").appendChild(b)}
-  await A().docs.save(ST.proj.id,doc.id,{content:model,rev:0});
-  doc.status=1;toast("剧本已解析并保存为平台正文格式");
-  if(ST.cur!==doc.id)loadDoc(doc.id,true);else{buildDoc("script",model,doc);ST.kind="script";pa.className="paper script";pa.contentEditable="true";tb.hidden=false;fixDoc();reflow(true)}
- }catch(e){toast("导入失败："+e.message)}
+$("ex").onclick=function(){
+ var choices=ST.kind==="storyboard"?'<button class="on" data-f="csv">CSV 分镜头表（Excel）</button><button data-f="pdf">PDF 打印稿</button>':'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="fdx">Final Draft（FDX）</button><button data-f="txt">纯文本（TXT）</button>';
+ modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of">'+choices+'</div><p class="mute">电影文学剧本采用 A4、宋体正文、小四号、1.5 倍行距、场景标题加粗、页脚居中页码。投稿前请按当届征集启事核对要求。</p><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
+ $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b===e.target)})};
+ $("xg").onclick=function(){var format=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="正在生成…";flush().then(function(){return A().export(ST.proj.id,{format:format})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}
 };
-
 /* ---------- v3：分材料视图 / 格式辅助 / 质感交互 ---------- */
 function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?a.innerText.replace(/\s/g,"").length:0)+(b?b.innerText.replace(/\s/g,"").length:0)}
 function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-field data-ph="'+ph+'"></div></div>'}
@@ -694,7 +649,12 @@ outline:function(){var h='<div class="g3">';["第一幕 · 建置","第二幕 ·
 beats:function(){return'<div class="syncbar"><button class="btn" data-sync>从剧本正文同步场次</button><span>按场景标题生成分场表，已有同名场景不会重复。</span></div><div class="rh"><span></span><span>场景</span><span>人物</span><span>事件</span></div>'+LS("scene",3,"＋ 添加一场","rows")},
 script:function(){return"<p data-t='s' data-ph='场景标题，例如：内景 · 老屋 · 夜'></p><p data-ph='动作与环境描写'></p>"},
 revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return'<div class="g2">'+F("采风记录","时间、地点、访谈对象与现场细节","w")+F("参考影片","片名、导演、年份及可借鉴之处")+F("创作资料","史料、图片、链接来源与版权说明","w")+F("待核实事项","需要进一步查证的事实","w")+"</div>"+LS("note",2,"＋ 添加资料卡","mas")}};
-function meter(){if(ST.kind!="synopsis")return;var n=0;pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;m.style.setProperty("--w",Math.min(100,n/3)+"%")}}
+function meter(){
+ if(!["synopsis","logline","submission"].includes(ST.kind))return;
+ var n=0;if(ST.kind==="synopsis")pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
+ else pa.querySelectorAll(".fd [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
+ var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;var max=ST.kind==="logline"?120:ST.kind==="submission"?500:1500;m.style.setProperty("--w",Math.min(100,n/max*100)+"%")}
+}
 pa.addEventListener("click",function(e){
  var pbk=e.target.closest("p[data-t=pb]");if(pbk&&ST.kind=="script"){pbk.remove();afterInput(false);toast("已移除分页",{label:"撤销",fn:function(){hist(-1)}});return}
  var mvb=e.target.closest("[data-up],[data-dn]");if(mvb){var mit=mvb.closest(".it"),up=mvb.hasAttribute("data-up"),sib=mit&&(up?mit.previousElementSibling:mit.nextElementSibling);
