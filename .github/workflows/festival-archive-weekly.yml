@@ -48,6 +48,9 @@ jobs:
 
   deploy:
     needs: refresh
+    concurrency:
+      group: screenwriter-ui-production
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
