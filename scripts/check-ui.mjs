@@ -51,6 +51,11 @@ assert.ok(html.includes('root.onclick=function(e){var b=e.target.closest("[data-
 assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('festival-source-links'), 'festival editions must expose primary announcement, audience and programme archive sources')
 assert.ok(html.includes('festival-film-credits') && html.includes('festival-film-synopsis') && html.includes('festival-film-source'), 'festival film records must present credits, synopsis and source separately')
 assert.ok(html.includes('f.archiveStatus') && html.includes('non-competitive'), 'festival catalogue must distinguish pending archives from non-competitive festivals');
+assert.ok(html.includes('project-archive-shell') && html.includes('project-archive-controls') && html.includes('function renderArchive()'), 'project archive must use the redesigned contained dashboard and live renderer');
+assert.ok(html.includes('id="archive-search"') && html.includes('id="archive-type-filter"') && html.includes('archive-count'), 'project archive must support name search, type filtering and result counts');
+assert.ok(html.includes('archive-empty') && html.includes('@media(hover:none){.project-delete{opacity:1}}'), 'empty project archives and touch-device delete controls must remain usable');
+assert.ok(!html.includes('id="adm"') && !html.includes('var oldAdmin='), 'the sidebar admin entry must not be duplicated in the project toolbar');
+assert.ok(!html.includes('project-card[data-kind="电影"] .pj{min-height:180px}') && !html.includes('project-card[data-kind="动画"] .pj{min-height:196px}'), 'project cards must not retain legacy per-type height distortions');;
 assert.ok(html.includes('SW_STORAGE=(function') && html.includes('window.localStorage') && html.includes('window.sessionStorage'), 'mobile browsers with blocked persistent storage must fall back safely');
 assert.ok(html.includes('showAuthenticatedWorkspace();') && html.includes('await restoreWorkspaceRoute()'), 'successful login must enter the workspace before restoring a prior route');
 assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成功'), 'a failed route restore must not strand a logged-in user on the auth page');
