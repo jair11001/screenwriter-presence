@@ -46,8 +46,16 @@ async function verifyLivePage(viewport, createProject) {
   })
 
   try {
+    const appResponsePromise = page.waitForResponse(r => r.url() === new URL('/app.js', baseURL).href, { timeout: 15000 }).catch(() => null)
     const response = await page.goto(baseURL, { waitUntil: 'networkidle', timeout: 45000 })
     if (!response?.ok()) throw new Error(`[${viewport.name}] production page returned HTTP ${response?.status()}`)
+    const appResponse = await appResponsePromise
+    if (!appResponse) throw new Error(`[${viewport.name}] /app.js was not requested; CSP/asset routing may have blocked the application script`)
+    const appContentType = appResponse.headers()['content-type'] || ''
+    const appBody = await appResponse.text()
+    if (!appResponse.ok() || !/javascript|ecmascript/i.test(appContentType) || !appBody.includes('window.ScreenwriterAPI')) {
+      throw new Error(`[${viewport.name}] /app.js is not being served as the application JavaScript: status=${appResponse.status()} content-type=${appContentType} body-start=${appBody.slice(0,80)}`)
+    }
     await page.locator('#af').waitFor({ state: 'visible', timeout: 15000 })
     await page.waitForTimeout(2800)
 
