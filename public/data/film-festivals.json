@@ -190,6 +190,34 @@
     {
       "title": "2026届官方获奖资料：dok",
       "url": "https://www.dok-leipzig.de/en"
+    },
+    {
+      "title": "2026届官方获奖资料：torino",
+      "url": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+    },
+    {
+      "title": "2026届官方获奖资料：palm",
+      "url": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+    },
+    {
+      "title": "2026届官方获奖资料：palmShort",
+      "url": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+    },
+    {
+      "title": "2026届官方获奖资料：sydney",
+      "url": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+    },
+    {
+      "title": "2026届官方获奖资料：miff",
+      "url": "https://miff.com.au/miff-awards"
+    },
+    {
+      "title": "2026届官方获奖资料：miffShort",
+      "url": "https://miff.com.au/shorts-awards"
+    },
+    {
+      "title": "2026届官方获奖资料：vancouver",
+      "url": "https://viff.org/festival/awards/viff-2026/"
     }
   ],
   "festivals": [
@@ -4515,7 +4543,89 @@
       "intro": "澳大利亚重要电影节，展示本土与国际电影作品。",
       "officialUrl": "https://www.sff.org.au/",
       "archiveUrl": "https://www.sff.org.au/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第73届（2026）",
+          "jury": "官方竞赛评审团由Kleber Mendonça Filho担任主席，成员包括Ildikó Enyedi、Boo Junfeng、Sally Riley及Ari Wegner。",
+          "theme": "收录Sydney Film Prize、导演、澳大利亚及国际观众奖。",
+          "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/",
+          "films": [
+            {
+              "title": "Minotaur",
+              "awards": [
+                "Sydney Film Prize·最佳影片"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Andrey Zvyagintsev",
+              "writer": "Andrey Zvyagintsev",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+            },
+            {
+              "title": "Date 3",
+              "awards": [
+                "Rouben Mamoulian Award·最佳导演（Cristabel Sved）"
+              ],
+              "country": "澳大利亚",
+              "director": "Cristabel Sved",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+            },
+            {
+              "title": "The Fox",
+              "awards": [
+                "GIO Audience Award·最佳澳大利亚长片"
+              ],
+              "country": "澳大利亚",
+              "director": "Dario Russo",
+              "writer": "Dario Russo",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+            },
+            {
+              "title": "Rodeo Dreams",
+              "awards": [
+                "GIO Audience Award·最佳澳大利亚纪录片"
+              ],
+              "country": "澳大利亚",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+            },
+            {
+              "title": "La Bola Negra",
+              "awards": [
+                "GIO Audience Award·最佳国际长片"
+              ],
+              "country": "西班牙、法国",
+              "director": "Javier Calvo、Javier Ambrossi",
+              "writer": "Javier Calvo、Javier Ambrossi",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+            },
+            {
+              "title": "American Doctor",
+              "awards": [
+                "GIO Audience Award·最佳国际纪录片"
+              ],
+              "country": "美国、巴勒斯坦、马来西亚、卡塔尔",
+              "director": "Poh Si Teng",
+              "writer": "Poh Si Teng",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第73届（2026）",
+        "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
+        "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
+      }
     },
     {
       "id": "melbourne",
@@ -4527,7 +4637,100 @@
       "intro": "澳大利亚历史悠久的重要电影节，关注世界电影与澳洲本土创作。",
       "officialUrl": "https://miff.com.au/",
       "archiveUrl": "https://miff.com.au/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第74届（2026）",
+          "jury": "Bright Horizons奖及澳大利亚导演奖由Sophie Hyde担任主席的国际评审团评选；短片奖另设评审团。",
+          "theme": "收录Bright Horizons、澳大利亚导演、原住民创作者、观众、青年评审及短片奖。",
+          "sourceUrl": "https://miff.com.au/miff-awards",
+          "films": [
+            {
+              "title": "La Gradiva",
+              "awards": [
+                "Bright Horizons Award·最佳影片"
+              ],
+              "country": "法国",
+              "director": "Marine Atlan",
+              "writer": "Marine Atlan",
+              "synopsis": "影片以一群年轻学生与教师之间的关系为中心，借助多视点叙事与细腻表演呈现成长和社会位置。",
+              "sourceUrl": "https://miff.com.au/miff-awards"
+            },
+            {
+              "title": "The Fox",
+              "awards": [
+                "最佳澳大利亚导演奖（Dario Russo）"
+              ],
+              "country": "澳大利亚",
+              "director": "Dario Russo",
+              "writer": "Dario Russo",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://miff.com.au/miff-awards"
+            },
+            {
+              "title": "Protest on the Dancefloor",
+              "awards": [
+                "Uncle Jack Charles Award·原住民创作者奖"
+              ],
+              "country": "澳大利亚",
+              "director": "Talia Liddle",
+              "writer": "Talia Liddle",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://miff.com.au/miff-awards"
+            },
+            {
+              "title": "Hard as Puck",
+              "awards": [
+                "Intrepid Audience Award"
+              ],
+              "country": "澳大利亚",
+              "director": "Isaac Elliott",
+              "writer": "Isaac Elliott",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://miff.com.au/miff-awards"
+            },
+            {
+              "title": "Sad Girlz",
+              "awards": [
+                "MIFF Schools Youth Jury Award"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Fernanda Tovar",
+              "writer": "Fernanda Tovar",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://miff.com.au/miff-awards"
+            },
+            {
+              "title": "Daughters of the Late Colonel",
+              "awards": [
+                "MIFF Shorts·最佳动画短片"
+              ],
+              "country": "英国",
+              "director": "Elizabeth Hobbs",
+              "writer": "Elizabeth Hobbs",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://miff.com.au/shorts-awards"
+            },
+            {
+              "title": "Body, remember…",
+              "awards": [
+                "MIFF Shorts·最佳实验短片"
+              ],
+              "country": "澳大利亚",
+              "director": "Matthew Berka",
+              "writer": "Matthew Berka",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://miff.com.au/shorts-awards"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第74届（2026）",
+        "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
+        "sourceUrl": "https://miff.com.au/miff-awards"
+      }
     },
     {
       "id": "vancouver",
@@ -4539,7 +4742,155 @@
       "intro": "加拿大西海岸重要电影节，覆盖国际剧情片、纪录片与加拿大电影。",
       "officialUrl": "https://viff.org/",
       "archiveUrl": "https://viff.org/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第45届（2026）",
+          "jury": "VIFF 2026评审团分别评选Summit、Horizon、Tides、Arbutus、Short Forum及Vanguard奖。",
+          "theme": "收录加拿大与原住民叙事长片、纪录片、短片及国际先锋单元主要奖项。",
+          "sourceUrl": "https://viff.org/festival/awards/viff-2026/",
+          "films": [
+            {
+              "title": "Nina Roza",
+              "awards": [
+                "Summit Award·最佳加拿大/原住民剧情长片"
+              ],
+              "country": "加拿大",
+              "director": "Geneviève Dulude-De Celles",
+              "writer": "Geneviève Dulude-De Celles",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "In the Heart of the South",
+              "awards": [
+                "Horizon Award·最佳首部或第二部长片"
+              ],
+              "country": "加拿大",
+              "director": "Nyla Innuksuk",
+              "writer": "Nyla Innuksuk",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Ceremony",
+              "awards": [
+                "Tides Award·最佳纪录长片"
+              ],
+              "country": "加拿大",
+              "director": "Banchi Hanuse",
+              "writer": "Banchi Hanuse",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "How We Stand",
+              "awards": [
+                "Arbutus Award·最佳卑诗省长片"
+              ],
+              "country": "加拿大",
+              "director": "Marie Clements",
+              "writer": "Marie Clements",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Pre-Parenting",
+              "awards": [
+                "Short Forum Award"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Yu Yu",
+              "writer": "Yu Yu",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Hear the Yellow",
+              "awards": [
+                "Vanguard Award"
+              ],
+              "country": "土耳其",
+              "director": "Banu Sıvacı",
+              "writer": "Banu Sıvacı",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Strong Son",
+              "awards": [
+                "Summit Award·特别提及"
+              ],
+              "country": "加拿大",
+              "director": "Ian Bawa",
+              "writer": "Ian Bawa",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Clubfoot",
+              "awards": [
+                "Horizon Award·特别提及"
+              ],
+              "country": "加拿大",
+              "director": "Nathan Donovan",
+              "writer": "Nathan Donovan",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Still Night, Burning House",
+              "awards": [
+                "Tides Award·特别提及"
+              ],
+              "country": "加拿大",
+              "director": "Carol Nguyen",
+              "writer": "Carol Nguyen",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Send the Rain",
+              "awards": [
+                "Arbutus Award·特别提及"
+              ],
+              "country": "加拿大",
+              "director": "Hayley Gray、Kaayla Whachell",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "Going Home",
+              "awards": [
+                "Short Forum Award·特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Kamal Aljafari",
+              "writer": "Kamal Aljafari",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            },
+            {
+              "title": "That Shadow Fading",
+              "awards": [
+                "Vanguard Award·特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Samuel Urbina",
+              "writer": "Samuel Urbina",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第45届（2026）",
+        "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
+        "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
+      }
     },
     {
       "id": "seattle",
@@ -4711,7 +5062,199 @@
       "intro": "国际电影与奥斯卡国际影片奖季的重要展映平台。",
       "officialUrl": "https://www.psfilmfest.org/",
       "archiveUrl": "https://www.psfilmfest.org/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第37届（2026）",
+          "jury": "FIPRESCI国际评审团及纪录片、伊比利亚美洲、青年电影人、新声新视野等专项评审团。",
+          "theme": "收录国际剧情片、编剧、表演、纪录片、伊比利亚美洲及短片节主要奖项。",
+          "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026",
+          "films": [
+            {
+              "title": "Sirāt",
+              "awards": [
+                "FIPRESCI·最佳国际影片"
+              ],
+              "country": "西班牙",
+              "director": "Oliver Laxe",
+              "writer": "Oliver Laxe、Santiago Fillol",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Sentimental Value",
+              "awards": [
+                "FIPRESCI·最佳国际剧本"
+              ],
+              "country": "挪威",
+              "director": "Joachim Trier",
+              "writer": "Eskil Vogt、Joachim Trier",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Happy Birthday",
+              "awards": [
+                "FIPRESCI·最佳国际首部长片"
+              ],
+              "country": "埃及",
+              "director": "Sarah Goher",
+              "writer": "Sarah Goher",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Left-Handed Girl",
+              "awards": [
+                "FIPRESCI·最佳国际影片群体表演"
+              ],
+              "country": "中国台湾",
+              "director": "Shih-Ching Tsou",
+              "writer": "Shih-Ching Tsou、Sean Baker",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Father",
+              "awards": [
+                "FIPRESCI·最佳国际男演员（Milan Ondrík）"
+              ],
+              "country": "斯洛伐克",
+              "director": "Tereza Nvotová",
+              "writer": "Tereza Nvotová",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Remaining Native",
+              "awards": [
+                "Young Cineastes Award"
+              ],
+              "country": "美国",
+              "director": "Paige Bethmann",
+              "writer": "Paige Bethmann",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Beloved Tropic",
+              "awards": [
+                "Desert Views Award"
+              ],
+              "country": "巴拿马",
+              "director": "Ana Endara",
+              "writer": "Ana Endara",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "3670",
+              "awards": [
+                "New Voices New Visions Award"
+              ],
+              "country": "韩国",
+              "director": "Joonho Park",
+              "writer": "Joonho Park",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Natchez",
+              "awards": [
+                "最佳纪录片奖"
+              ],
+              "country": "美国",
+              "director": "Suzannah Herbert",
+              "writer": "Suzannah Herbert",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Runa Simi",
+              "awards": [
+                "Ibero-American Award"
+              ],
+              "country": "秘鲁",
+              "director": "Augusto Zegarra",
+              "writer": "Augusto Zegarra",
+              "synopsis": "影片围绕一位年轻原住民女孩与语言保存、身份表达及社群未来展开。",
+              "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+            },
+            {
+              "title": "Fruit",
+              "awards": [
+                "ShortFest·Best of the Festival"
+              ],
+              "country": "新加坡",
+              "director": "Jen Nee Lim",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+            },
+            {
+              "title": "Fačuk",
+              "awards": [
+                "ShortFest·最佳动画短片"
+              ],
+              "country": "克罗地亚、斯洛文尼亚",
+              "director": "Maida Srabović",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+            },
+            {
+              "title": "Water Cooler",
+              "awards": [
+                "ShortFest·最佳纪录短片"
+              ],
+              "country": "美国",
+              "director": "Emma V.F.",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+            },
+            {
+              "title": "Marga en el DF",
+              "awards": [
+                "ShortFest·最佳15分钟以上真人短片"
+              ],
+              "country": "墨西哥、美国、多米尼加共和国",
+              "director": "Gabriela Ortega",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+            },
+            {
+              "title": "We Were Here",
+              "awards": [
+                "ShortFest·最佳15分钟及以下真人短片"
+              ],
+              "country": "印度",
+              "director": "Pranav Bhasin",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+            },
+            {
+              "title": "Agapito",
+              "awards": [
+                "ShortFest·最佳国际短片"
+              ],
+              "country": "菲律宾、法国",
+              "director": "Arvin Belarmino、Kyla Romero",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.psfilmfest.org/about/history/shortfest-award-winners"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第37届（2026）",
+        "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
+        "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
+      }
     },
     {
       "id": "fajr",
@@ -4875,7 +5418,155 @@
       "intro": "意大利重要作者电影节，关注独立电影、新导演与电影语言探索。",
       "officialUrl": "https://www.torinofilmfest.org/",
       "archiveUrl": "https://www.torinofilmfest.org/",
-      "awards": []
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第44届（2026）",
+          "jury": "长片竞赛评审团由Francesca Archibugi担任主席；纪录片与短片另设评审团。",
+          "theme": "收录长片、纪录片、短片竞赛及FIPRESCI奖。",
+          "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/",
+          "films": [
+            {
+              "title": "L’Espèce Explosive",
+              "awards": [
+                "长片竞赛·最佳影片"
+              ],
+              "country": "法国",
+              "director": "Sarah Arnold",
+              "writer": "Sarah Arnold",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Girl in the Night",
+              "awards": [
+                "长片竞赛·评审团特别奖"
+              ],
+              "country": "克罗地亚",
+              "director": "Luka Marčetić",
+              "writer": "Luka Marčetić",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Butterfly",
+              "awards": [
+                "长片竞赛·最佳表演1（Renate Reinsve、Helene Bjørnebye）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "The Last Day",
+              "awards": [
+                "长片竞赛·最佳表演2（Alicia Vikander、Victoria Pedretti）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Paradise",
+              "awards": [
+                "长片竞赛·最佳剧本（Jérémy Comte、Will Niava）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Jérémy Comte",
+              "writer": "Jérémy Comte、Will Niava",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Truly Naked",
+              "awards": [
+                "长片竞赛·特别提及"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Muriel d’Ansembourg",
+              "writer": "Muriel d’Ansembourg",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Dream of Another Summer",
+              "awards": [
+                "纪录片竞赛·最佳影片"
+              ],
+              "country": "西班牙、黎巴嫩",
+              "director": "Irene Bartolomé",
+              "writer": "Irene Bartolomé",
+              "synopsis": "影片以诗意、政治与科学影像交织，描绘一座受创城市及其居民的日常与亲密经验。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Les Survivants du Che",
+              "awards": [
+                "纪录片竞赛·评审团特别奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Christophe Dimitri Réveille",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Qué tú hace?",
+              "awards": [
+                "短片竞赛·最佳影片（并列）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Carolina Meza Torres",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Monochrome",
+              "awards": [
+                "短片竞赛·最佳影片（并列）"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Justice Rutikara",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Madre Mía",
+              "awards": [
+                "短片竞赛·评审团特别奖"
+              ],
+              "country": "官方获奖公告未单列",
+              "director": "Mónica G. Carter",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            },
+            {
+              "title": "Les Clochettes de Kaboul",
+              "awards": [
+                "FIPRESCI国际影评人奖"
+              ],
+              "country": "法国",
+              "director": "Chabname Zariab",
+              "writer": "Chabname Zariab",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+            }
+          ]
+        }
+      ],
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第44届（2026）",
+        "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
+        "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
+      }
     },
     {
       "id": "fantastic-fest",
