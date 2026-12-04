@@ -416,7 +416,7 @@ var localDraft=null,localDraftKey=draftKey(ST.proj.id,id);
 try{localDraft=JSON.parse(localStorage.getItem(localDraftKey)||"null")}catch(x){localDraft=null}
 var restoredLocal=!!(localDraft&&localDraft.content&&Number(localDraft.savedAt)>Number(r.rev||0));
 if(restoredLocal)m=localDraft.content;else if(localDraft)localStorage.removeItem(localDraftKey);
-buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;$("import-script").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
+buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;$("import-script").hidden=!isS;$("ex").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
   $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0;if(restoredLocal){setS("local","已恢复未同步草稿");dirty();toast("已恢复刷新前的本地草稿，正在同步云端")}else{setS("synced","已同步")}};
  if(first){pa.classList.add("cut");A().docs.get(ST.proj.id,id).then(done)}else{pa.classList.add("cut");setTimeout(function(){A().docs.get(ST.proj.id,id).then(done)},300)}}
 function body(){return readModel(ST.kind,pa)}
@@ -500,9 +500,34 @@ $("tp").onclick=function(){$("s-edit").classList.toggle("noside")};
 
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)})};
 $("sv").onclick=function(){flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent="版本 v"+v.n;var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()})};
-$("ex").onclick=function(){modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of"><button class="on" data-f="pdf">PDF 排版稿</button><button data-f="docx">Word</button><button data-f="fdx">Final Draft</button><button data-f="txt">纯文本</button></div><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
- $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})};
- $("xg").onclick=function(){var f=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="排版中…";flush().then(function(){return A().export(ST.proj.id,{format:f})}).then(function(r){closeM();toast("导出完成："+f.toUpperCase()+"（接入真实下载地址 r.url）")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}};
+$("ex").onclick=function(){
+ if(ST.kind!=="script"){toast("请先打开“文学剧本”材料");return}
+ var blocks=readModel("script",pa).b||[],plainText=blocks.map(function(item){return item[1]||""}).join("\n"),count=plainText.replace(/\s/g,"").length;
+ var synopsisDoc=ST.docs.filter(function(item){return item.kind==="submissionSynopsis"})[0];
+ var title=ST.proj.title;
+ modal('<h3>夏衍杯投稿准备版 · Word</h3><p class="mute">平台排版预设：A4、宋体 12 磅、约 1.5 倍行距、场景标题 / 人物 / 对白分层排版、页码、剧名页与投稿梗概页。</p><div class="export-check"><b>剧本正文</b><span>'+count.toLocaleString("zh-CN")+' 字 · 要求范围 25,000—50,000 字</span><b>投稿梗概</b><span id="export-synopsis-status">正在检查 300—500 字梗概…</span><b>匿名要求</b><span>剧名页、扉页、尾页、页眉、页脚及正文不得出现可识别作者身份的信息。</span></div><label for="export-title">剧名</label><input class="in" id="export-title" maxlength="80" value="'+esc(title)+'"><label class="export-anon"><input type="checkbox" id="export-anon"> 我已检查并确认稿件不含作者身份信息</label><div class="err" id="xe"></div><div class="acts"><button class="btn" id="export-cancel">取消</button><button class="btn pri" id="xg">生成 DOCX</button></div>');
+ $("export-cancel").onclick=closeM;
+ var synopsisPromise=synopsisDoc?A().docs.get(ST.proj.id,synopsisDoc.id).then(function(result){return plain(result.content)}):Promise.resolve("");
+ synopsisPromise.then(function(text){
+  var synopsisCount=text.replace(/\s/g,"").length;
+  $("export-synopsis-status").textContent=synopsisCount+" 字 · 要求范围 300—500 字";
+  $("export-synopsis-status").dataset.value=text;
+  $("export-synopsis-status").dataset.count=String(synopsisCount);
+ }).catch(function(error){$("export-synopsis-status").textContent="读取梗概失败："+error.message});
+ $("xg").onclick=function(){
+  var button=this,synopsisStatus=$("export-synopsis-status"),synopsis=synopsisStatus.dataset.value||"",synopsisCount=Number(synopsisStatus.dataset.count||0),exportTitle=$("export-title").value.trim();
+  if(!exportTitle){$("xe").textContent="请填写剧名";return}
+  if(!$("export-anon").checked){$("xe").textContent="请先确认已检查匿名要求";return}
+  if(!window.ScreenwriterDocxExport){$("xe").textContent="Word 排版模块尚未加载，请刷新页面后重试";return}
+  button.disabled=true;button.textContent="正在生成…";
+  flush().then(function(){
+   var html=blocks.map(function(item){var type=({s:"sceneHeading",c:"characterCue",d:"dialogue",b:"parenthetical",t:"transition"})[item[0]]||"";return "<p"+(type?' data-screenplay="'+type+'"':"")+">"+esc(item[1]||"")+"</p>"}).join("");
+   if(count<25000||count>50000)toast("提示：当前正文 "+count+" 字，超出夏衍杯 25,000—50,000 字范围；仍将生成预览");
+   if(synopsisCount<300||synopsisCount>500)toast("提示：投稿梗概为 "+synopsisCount+" 字，应为 300—500 字");
+   return window.ScreenwriterDocxExport(html,exportTitle,ST.proj.title,synopsis);
+  }).then(function(){closeM();toast("Word 投稿准备版已生成")}).catch(function(error){$("xe").textContent="导出失败："+error.message;button.disabled=false;button.textContent="重试"});
+ };
+};
 /* ---------- v3：分材料视图 / 格式辅助 / 质感交互 ---------- */
 function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?a.innerText.replace(/\s/g,"").length:0)+(b?b.innerText.replace(/\s/g,"").length:0)}
 function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-ph="'+ph+'"></div></div>'}
