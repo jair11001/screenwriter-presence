@@ -19,6 +19,7 @@ import { nextSceneNumber } from './domain/screenplay'
 import AuthPage from './features/auth/AuthPage'
 import { initMotion } from './motion/motion-kit.js'
 import { titleCard } from './motion/title-card.js'
+import './screenplay-workspace.css'
 
 
 type User = {id:string;email:string}
