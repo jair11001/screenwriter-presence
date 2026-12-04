@@ -526,6 +526,10 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-pending p{color:var(--mute);font-size:12px;line-height:1.8}
 @media(max-width:700px){.library-writer-grid,.festival-card-grid{grid-template-columns:1fr}.festival-detail-hero{padding:18px}.festival-detail-hero h2{font-size:20px}}
 
+/* Recording-state navigation indicators override legacy gold bullets */
+.rail button::before{width:7px;height:7px;margin:0 11px 1px 0;border:1px solid rgba(180,190,184,.45);background:rgba(180,190,184,.12);box-shadow:inset 0 0 2px rgba(0,0,0,.8)}
+.rail button.on::before{border-color:#8f2525;background:#8f2525;box-shadow:0 0 5px rgba(143,37,37,.55),inset 0 0 2px rgba(255,220,210,.35);animation:recordingPulse 1.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.rail button.on::before{animation:none}}
 /* Resource library and festival archive: compact editorial layout */
 .library-overview-grid,.library-policy-grid,.admin-metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 24px}
 .library-overview-card,.library-policy-card,.library-book{border:1px solid var(--line2);border-radius:7px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));overflow:hidden}
