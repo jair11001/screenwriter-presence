@@ -55,6 +55,7 @@ export default function App() {
   const [targetMinWords,setTargetMinWords] = useState(0)
   const [saved,setSaved] = useState<'saved'|'saving'|'offline'|'conflict'|'error'>('saved')
   const [editorRevision,setEditorRevision] = useState(0)
+  const [materialSaveTrigger,setMaterialSaveTrigger] = useState(0)
   const [loadingMaterials,setLoadingMaterials] = useState(false)
   const [notice,setNotice] = useState('')
   const [materialUpdatedAt,setMaterialUpdatedAt] = useState('')
@@ -138,6 +139,7 @@ export default function App() {
       materialRevisionsRef.current.set(id,revision)
       setSaved('saving')
       setEditorRevision(n=>n+1)
+      setMaterialSaveTrigger(n=>n+1)
       void saveDraft(id,{html:editor.getHTML()}).catch(()=>{if(currentMaterialIdRef.current===id)setSaved('offline')})
     },
   })
@@ -313,7 +315,7 @@ export default function App() {
       materialSaveQueuesRef.current.set(materialId,nextQueue)
     },900)
     return()=>window.clearTimeout(timer)
-  },[editorRevision,materialId,suppressSave,targetMinWords,wordTarget])
+  },[editorRevision,materialSaveTrigger,materialId,suppressSave,targetMinWords,wordTarget])
 
   useEffect(()=>{
     if(!editor||!materialId||!activeMaterial||activeMaterial.material_type==='文学剧本')return
