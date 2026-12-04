@@ -781,21 +781,24 @@ function sbRender(){
  });
 }
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
-function sbQueueSave(){clearTimeout(SB.timer);SB.dirty=true;sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)}
+function sbDraftKey(){return "sw_storyboard_draft_"+SB.projectId+":"+SB.docId}
+function sbQueueSave(){clearTimeout(SB.timer);SB.dirty=true;try{localStorage.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)}
 function sbSave(){
  if(!SB.projectId||!SB.docId||!SB.dirty)return Promise.resolve(true);
  if(SB.saving)return SB.inflight||Promise.resolve(false);
  SB.saving=true;SB.dirty=false;sbStatus("正在同步…");
- var request=A().docs.save(SB.projectId,SB.docId,{content:sbModel(),rev:SB.rev});
- SB.inflight=request.then(function(r){SB.rev=r.rev;sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，修改仍留在当前页面");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
+ var current=sbModel(),request=A().docs.save(SB.projectId,SB.docId,{content:current,rev:SB.rev});
+ SB.inflight=request.then(function(r){SB.rev=r.rev;try{var draft=JSON.parse(localStorage.getItem(sbDraftKey())||"null");if(draft&&JSON.stringify(draft.content)===JSON.stringify(current))localStorage.removeItem(sbDraftKey())}catch(_){}sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，本地草稿已保留");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
  return SB.inflight;
 }
 function sbLoad(project,doc){
  SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;sbStatus("正在读取…");
  return A().docs.get(project.id,doc.id).then(function(r){
-  SB.rev=r.rev;var m=r.content?sane("storyboard",r.content):null;SB.shots=m&&m.l&&m.l[0]?m.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];
+  SB.rev=r.rev;var m=r.content?sane("storyboard",r.content):null;
+  try{var draft=JSON.parse(localStorage.getItem(sbDraftKey())||"null");if(draft&&draft.content&&draft.at>Date.parse(r.updatedAt||0)){m=sane("storyboard",draft.content);SB.dirty=true}}catch(_){}
+  SB.shots=m&&m.l&&m.l[0]?m.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];
   $("sb-title").value=doc.name;$("sb-doc-title").textContent=doc.name;$("sb-project-title").textContent=project.title;
-  $("sb-work").hidden=false;sbRender();sbStatus("已同步");
+  $("sb-work").hidden=false;sbRender();if(SB.dirty){sbStatus("已恢复本地草稿");sbQueueSave()}else sbStatus("已同步");
  }).catch(function(e){sbStatus("读取失败");toast("分镜头读取失败："+e.message)})
 }
 function openStoryboardHome(){
