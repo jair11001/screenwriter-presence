@@ -39,7 +39,6 @@ export async function exportScreenplayDocx(html: string, title: string, projectN
     }
   })
   const doc = new Document({
-    creator:'编剧在场创作平台·晋师在场出品',
     title,
     description:`项目：${projectName}`,
     sections:[{
