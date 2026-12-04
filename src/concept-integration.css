@@ -62,6 +62,30 @@
 .dashboard-shell .concept-desk .project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .dashboard-shell .concept-desk .project-card{position:relative;min-height:225px;padding:0;border:1px solid rgba(239,232,216,.1);background:#18221c;text-align:left;color:#efe8d8;overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .25s,box-shadow .35s}
 .dashboard-shell .concept-desk .project-card:hover{transform:translateY(-5px);border-color:rgba(232,196,138,.4);box-shadow:0 16px 36px #0005}
+.dashboard-shell .concept-desk .project-groups{display:flex;flex-direction:column;gap:22px}
+.dashboard-shell .concept-desk .project-type-group{padding:15px 16px 17px;border:1px solid rgba(239,232,216,.075);border-left:3px solid var(--group-accent,#e8c48a);background:rgba(239,232,216,.018)}
+.dashboard-shell .concept-desk .project-type-group>header{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px;color:#e8e4d8}
+.dashboard-shell .concept-desk .project-type-group>header b{font:500 14px Georgia,"Songti SC",serif}
+.dashboard-shell .concept-desk .project-type-group>header span{color:#84938a;font:10px ui-monospace,monospace}
+.dashboard-shell .concept-desk .project-type-group .project-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.dashboard-shell .concept-desk .project-type-group .project-card{min-height:205px}
+.dashboard-shell .concept-desk .cover.kind-film{background:linear-gradient(135deg,#665039,#30261d)}
+.dashboard-shell .concept-desk .cover.kind-series{background:linear-gradient(135deg,#385d4b,#1c2e25)}
+.dashboard-shell .concept-desk .cover.kind-web-series{background:linear-gradient(135deg,#3d536a,#1c2938)}
+.dashboard-shell .concept-desk .cover.kind-micro-series{background:linear-gradient(135deg,#75483d,#38231f)}
+.dashboard-shell .concept-desk .cover.kind-documentary{background:linear-gradient(135deg,#37615f,#1b302f)}
+.dashboard-shell .concept-desk .cover.kind-short-film{background:linear-gradient(135deg,#5d4c6b,#2b2437)}
+.dashboard-shell .concept-desk .cover.kind-animation{background:linear-gradient(135deg,#59647b,#282e43)}
+.dashboard-shell .concept-desk .cover.kind-other{background:linear-gradient(135deg,#545b55,#262e29)}
+.dashboard-shell .concept-desk .project-type-group[data-kind="film"]{--group-accent:#c9a56b}
+.dashboard-shell .concept-desk .project-type-group[data-kind="series"]{--group-accent:#83a98b}
+.dashboard-shell .concept-desk .project-type-group[data-kind="web-series"]{--group-accent:#86a7c7}
+.dashboard-shell .concept-desk .project-type-group[data-kind="micro-series"]{--group-accent:#d58b75}
+.dashboard-shell .concept-desk .project-type-group[data-kind="documentary"]{--group-accent:#79b1a9}
+.dashboard-shell .concept-desk .project-type-group[data-kind="short-film"]{--group-accent:#ad9ac8}
+.dashboard-shell .concept-desk .project-type-group[data-kind="animation"]{--group-accent:#a0acd2}
+.dashboard-shell .concept-desk .project-type-group[data-kind="other"]{--group-accent:#9da79e}
+
 .dashboard-shell .concept-desk .cover{height:118px;position:relative;overflow:hidden;padding:18px;background:linear-gradient(135deg,#344a38,#1c2b22)}
 .dashboard-shell .concept-desk .cover.c2{background:linear-gradient(135deg,#594333,#241d18)}
 .dashboard-shell .concept-desk .cover.c3{background:linear-gradient(135deg,#34434b,#1b252a)}
