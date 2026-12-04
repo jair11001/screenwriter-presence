@@ -26,6 +26,7 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
+      ADMIN_STORAGE_LIMIT_BYTES: ${{ vars.ADMIN_STORAGE_LIMIT_BYTES }}
       ALLOWED_ORIGIN: https://screenwriter-presence.pages.dev
 
     steps:
@@ -72,7 +73,12 @@ jobs:
           fi
 
       - name: Deploy Worker API
-        run: npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
+        run: |
+          if [ -n "$ADMIN_STORAGE_LIMIT_BYTES" ]; then
+            npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
+          else
+            npx wrangler deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
+          fi
 
       - name: Verify deployed API health
         env:
