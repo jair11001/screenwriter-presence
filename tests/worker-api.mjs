@@ -184,3 +184,37 @@ const allowedCors = await app.request('/api/health', {
 }, { ...envBase, ALLOWED_ORIGIN: 'https://screenwriter-presence.pages.dev', __testSql: plotSql })
 assert.equal(allowedCors.headers.get('access-control-allow-origin'), 'https://screenwriter-presence.pages.dev')
 console.log('Worker API tests passed: malformed auth, input validation, and strict CORS.');
+
+const adminSql = async (strings, ...values) => {
+  const query = strings.join('?')
+  if (query.includes('select role,status,token_version from users')) return [{role:'admin',status:'active',token_version:0}]
+  if (query.includes('select u.id,u.email,u.role,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',status:'active',project_limit:20,project_count:2,created_at:updatedAt}]
+  if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',status:'disabled',project_limit:20,token_version:1}]
+  throw new Error('Unexpected admin SQL: '+query)
+}
+const adminToken=await makeToken()
+const adminHeaders={authorization:'Bearer '+adminToken,'content-type':'application/json'}
+const adminUsersResponse=await app.request('/api/admin/users',{headers:adminHeaders},{...envBase,__testSql:adminSql})
+assert.equal(adminUsersResponse.status,200,'administrator can list accounts')
+assert.equal((await adminUsersResponse.json()).users[0].project_count,2)
+const banResponse=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({status:'disabled',revokeSessions:true})},{...envBase,__testSql:adminSql})
+assert.equal(banResponse.status,200,'administrator can ban an account and revoke its sessions')
+const nonAdminResponse=await app.request('/api/admin/users',{headers:authHeaders},{...envBase,__testSql:plotSql})
+assert.equal(nonAdminResponse.status,403,'ordinary accounts cannot access administrator endpoints')
+const quotaSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+  if(query.includes('select project_limit from users'))return [{project_limit:1}]
+  if(query.includes('select count(*)::int as count from projects'))return [{count:1}]
+  throw new Error('Unexpected quota SQL: '+query)
+}
+const quotaResponse=await app.request('/api/projects',{method:'POST',headers:authHeaders,body:JSON.stringify({title:'超额项目',projectType:'电影'})},{...envBase,__testSql:quotaSql})
+assert.equal(quotaResponse.status,403,'project creation must enforce the account project quota')
+assert.equal((await quotaResponse.json()).code,'PROJECT_LIMIT')
+const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders},{...envBase,__testSql:async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:1}]
+  throw new Error('Unexpected kicked-session SQL: '+query)
+}})
+assert.equal(kickedTokenResponse.status,401,'incrementing token_version must invalidate existing sessions immediately')
+console.log('Admin controls passed: role-gated user list, ban, session kick and per-account project quota.')
