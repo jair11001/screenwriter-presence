@@ -4,6 +4,32 @@ const baseURL = process.env.BASE_URL || 'http://127.0.0.1:4173'
 const browser = await chromium.launch({ headless: true })
 const failures = []
 
+async function verifyPrototype(viewport) {
+  const page = await browser.newPage({ viewport })
+  page.on('pageerror', error => failures.push(`[${viewport.name}-prototype] ${error.message}`))
+  const response = await page.goto(baseURL + '/prototype/', { waitUntil: 'networkidle' })
+  if (!response?.ok()) throw new Error(`[${viewport.name}] 原型页面 HTTP 状态异常：${response?.status()}`)
+  await page.getByRole('heading', { name: '故事，从这里写到终点。' }).waitFor()
+  await page.screenshot({ path: 'artifacts/prototype-login-' + viewport.name + '.png', fullPage: true })
+  await page.getByRole('button', { name: /进入创作空间/ }).click()
+  await page.locator('#desk.active').waitFor()
+  await page.screenshot({ path: 'artifacts/prototype-workspace-' + viewport.name + '.png', fullPage: true })
+  await page.getByRole('button', { name: /回到这一行/ }).click()
+  await page.locator('#write.active').waitFor()
+  await page.getByTitle('专注模式 F').click()
+  if (!(await page.locator('body').evaluate(node => node.classList.contains('focus-mode')))) throw new Error('专注模式没有生效')
+  await page.keyboard.press('f')
+  await page.getByRole('button', { name: /人物与伏笔/ }).click()
+  await page.locator('.write-layout.drawer-open').waitFor()
+  await page.keyboard.press('Control+k')
+  await page.locator('#commands.open').waitFor()
+  await page.screenshot({ path: 'artifacts/prototype-editor-' + viewport.name + '.png', fullPage: true })
+  await page.keyboard.press('Escape')
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
+  if (overflow) throw new Error(`[${viewport.name}] 原型出现横向溢出`)
+  await page.close()
+}
+
 async function verifyAuthentication(viewport) {
   const page = await browser.newPage({ viewport })
   page.on('pageerror', error => failures.push(`[${viewport.name}] ${error.message}`))
@@ -11,12 +37,12 @@ async function verifyAuthentication(viewport) {
   if (!response?.ok()) throw new Error(`[${viewport.name}] 页面 HTTP 状态异常：${response?.status()}`)
 
   await page.locator('#root > *').waitFor({ state: 'visible', timeout: 15000 })
-  await page.getByRole('heading', { name: /继续创作/ }).waitFor()
+  await page.getByRole('heading', { name: /继续你的创作/ }).waitFor()
   await page.getByLabel(/邮箱地址/).fill('qa@example.com')
-  await page.getByLabel(/登录密码/).fill('test-password')
+  await page.getByLabel('密码').fill('test-password')
   await page.getByRole('tab', { name: '注册' }).click()
-  await page.getByRole('heading', { name: /开始一段创作/ }).waitFor()
-  if (await page.getByLabel(/登录密码/).getAttribute('minlength') !== '10') {
+  await page.getByRole('heading', { name: /开启新的创作/ }).waitFor()
+  if (await page.getByLabel('密码').getAttribute('minlength') !== '10') {
     throw new Error(`[${viewport.name}] 注册密码长度约束未生效`)
   }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)
@@ -199,6 +225,7 @@ async function verifyPlotThreadWorkflow(viewport) {
 
 try {
   for (const viewport of [{ width: 1440, height: 960, name: 'desktop' }, { width: 390, height: 844, name: 'mobile' }]) {
+    await verifyPrototype(viewport)
     await verifyAuthentication(viewport)
   }
   for (const viewport of [{ width: 1440, height: 960, name: 'desktop' }, { width: 390, height: 844, name: 'mobile' }]) {
