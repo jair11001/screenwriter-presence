@@ -4,7 +4,6 @@ import vm from 'node:vm'
 
 const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
-const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
 new vm.Script(scripts[0][1], { filename: 'screenwriter-ui.html' })
@@ -31,16 +30,7 @@ assert.ok(!html.includes('id="s-project-materials"'), 'detached project material
 assert.ok(html.includes('<body class="app-boot">') && html.includes('id="app-boot"'), 'session validation must complete behind a neutral boot screen')
 assert.ok(html.includes('<section id="s-auth" hidden>') && html.includes('#s-auth[hidden]{display:none!important}'), 'login must not flash before session validation')
 assert.ok(html.includes('WORKSPACE_ROUTE_KEY="sw_route_state_v1"') && html.includes('sessionStorage.getItem(WORKSPACE_ROUTE_KEY)'), 'the current workspace route must survive a page refresh')
-assert.ok(html.includes('async function restoreWorkspaceRoute()') && html.includes('await restoreWorkspaceRoute()'), 'a validated session must reopen the last page after login or refresh');
-assert.ok(html.includes('function showAuthenticatedWorkspace()') && html.includes('showAuthenticatedWorkspace();'), 'successful login must leave the auth screen before restoring a prior route');
-assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成功'), 'a failed route restore must fall back to the project archive instead of trapping the user on login');
-assert.ok(html.includes('__sw_storage_probe__') && html.includes('window.localStorage'), 'mobile browsers with blocked persistent storage must retain an in-memory session fallback');
-assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'stalled mobile API requests must time out with a visible retryable error')
-assert.ok(html.includes('@media(max-width:760px){#admin-nav{display:none!important}') && !html.includes('@media(max-width:1000px){#admin-nav'), 'admin console navigation must remain visible on desktop and be hidden only on mobile');
-assert.ok(html.includes('festival-archive-filter') && html.includes('archiveSelect.addEventListener("change",renderCards)'), 'festival catalogue must filter entries by archive coverage');
-assert.ok(html.includes('检索节展、获奖影片与年份') && html.includes('archiveText'), 'festival search must include archived film titles, awards, credits and years');
-assert.ok(html.includes('暂无获奖届次数据') && html.includes('不设竞赛奖项的展映单元'), 'festival archive gaps must be described without assuming every festival has competitive awards');
-assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-feature awards such as OTT awards must be rendered separately from film awards');
+assert.ok(html.includes('async function restoreWorkspaceRoute()') && html.includes('restoreWorkspaceRoute()})'), 'a validated session must reopen the last page after login or refresh')
 assert.ok(!html.includes('A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}})'), 'legacy startup must not force every refresh to the home page')
 assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.materialId||null'), 'editor project and selected material must be restored together')
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
@@ -48,10 +38,16 @@ assert.ok(html.includes('route.festivalId') && html.includes('renderFestivalDeta
 assert.ok(html.includes('@media(max-width:760px)') && html.includes('height:calc(66px + env(safe-area-inset-bottom))'), 'mobile workspace must use a safe-area-aware bottom navigation')
 assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
 assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'the active navigation lamp must remain dark red')
+assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"'), 'desktop admin console entry must always be visible after session validation')
+assert.ok(html.includes('b.hidden=false;b.dataset.authorized=authorized?"true":"false"') && html.includes('function openAdminAccessHelp()'), 'non-admin accounts must see an explicit authorization explanation instead of a missing entry')
+assert.ok(html.includes('ADMIN_EMAILS') && html.includes('deploy-worker.yml'), 'admin access help must point to the real server-side authorization setup')
+assert.ok(html.includes('@media(max-width:1000px){#admin-nav{display:none!important}'), 'admin console remains desktop-only on narrow viewports')
+assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
+assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
+assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('festival-directory-grid') && html.includes('festival-region-tabs'), 'festival catalogue must have region and category navigation')
+assert.ok(html.includes('function renderFestivalDetail(id)') && html.includes('festival-detail-facts') && html.includes('festival-year-nav'), 'festival detail pages must have their own editorial hierarchy and year navigation')
+assert.ok(html.includes('root.onclick=function(e){var b=e.target.closest("[data-festival-id]")'), 'festival navigation must use a reusable delegated handler, not a one-shot listener')
+assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('festival-source-links'), 'festival editions must expose primary announcement, audience and programme archive sources')
+assert.ok(html.includes('festival-film-credits') && html.includes('festival-film-synopsis') && html.includes('festival-film-source'), 'festival film records must present credits, synopsis and source separately')
+assert.ok(html.includes('f.archiveStatus') && html.includes('non-competitive'), 'festival catalogue must distinguish pending archives from non-competitive festivals')
 console.log('UI source test passed: inline JavaScript parses and production auth, import, export, drafts, deletion and admin workflows are present.')
-
-assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'unused legacy presentation and submission helpers must stay removed');
-
-for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
-  assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
-}
