@@ -200,7 +200,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
    <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
    <div class="err" id="ae" role="alert"></div>
    <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
-  </form><div class="demo">演示环境：任意邮箱 + 任意密码即可进入（对接后删除此行）</div></div><div class="cred rise" style="--d:5">晋师在场出品</div></div>
+  </form><div class="demo">真实账户登录 · 创作内容保存至个人云端空间</div></div><div class="cred rise" style="--d:5">晋师在场出品</div></div>
 </section>
 
 <section id="s-home" hidden>
@@ -215,19 +215,19 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
  <header class="top">
   <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
   <div class="st" id="st" data-s="synced"><i></i><span>已同步</span></div>
-  <button class="btn" id="tp">面板</button><button class="btn" id="sv">保存版本</button><button class="btn pri" id="ex">导出与交付</button>
+  <button class="btn" id="tp">面板</button><button class="btn" id="sv">保存版本</button><button class="btn" id="im">导入剧本</button><button class="btn pri" id="ex">导出与交付</button>
  </header>
  <aside class="side" id="mats" aria-label="材料目录"></aside>
  <div class="stage"><div class="beam" style="opacity:.5"></div>
   <div class="tb" id="tb" role="toolbar" aria-label="剧本格式"></div><div id="asl" aria-live="polite"></div>
   <div class="scroll" id="sc"><div id="pgs" aria-hidden="true" hidden></div><article class="paper" id="pa" contenteditable="true" spellcheck="false" aria-label="编辑区"></article><button class="addpg" id="addpg" type="button" hidden>＋ 添加新页<small>在末尾追加一页空白页　·　⌘/Ctrl+Shift+Enter 在光标处分页</small></button></div>
  </div>
- <aside class="panel"><div class="ptabs" id="pt"><button class="on" data-p="scn">场景</button><button data-p="pgs">页面</button><button data-p="ast">辅助</button><button data-p="ver">版本</button></div>
+ <aside class="panel"><div class="ptabs" id="pt"><button class="on" data-p="scn">场景</button><button data-p="pgs">页面</button><button data-p="ast">资料</button><button data-p="ver">版本</button></div>
   <div class="pb" id="pb"></div></aside>
  <footer class="foot"><span id="fw">0 字</span><span id="fp"></span><span id="ft">动作</span><span class="sp"></span><span>Tab 切换格式 · Enter 接续 · ⌘/Ctrl+Enter 新场次 · ⌘/Ctrl+Shift+Enter 分页 · ⌘/Ctrl+S 同步</span></footer>
 </section>
 
-<div id="dev" data-dev><button data-j="s-auth">登录页</button><button data-j="s-home">工作台</button><button data-j="s-edit">编辑器</button></div>
+<input id="script-file" type="file" accept=".txt,.fdx,.xml,.docx" hidden>
 <div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
@@ -303,9 +303,9 @@ var mode="login",tabs=$("tabs"),ink=tabs.querySelector("i");
 function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("ae").textContent=""}
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
-$("fg").onclick=function(e){e.preventDefault();var m=$("em").value;if(!m){$("ae").textContent="请先填写邮箱地址";return}A().auth.forgot(m).then(function(){toast("如果该邮箱已注册，重置邮件已发送")})};
+$("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
 $("af").onsubmit=function(e){e.preventDefault();var b=$("ab"),er=$("ae");er.textContent="";b.disabled=true;b.textContent="请稍候…";
- A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(function(){toHome()}).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake");b.disabled=false;tabTo(tabs.querySelector(".on"))})};
+ A().auth[mode]({email:$("em").value.trim(),password:$("pw").value}).then(function(u){ST.user=u;toHome()}).catch(function(x){er.textContent=x.message;$("af").parentNode.classList.remove("shake");void $("af").offsetWidth;$("af").parentNode.classList.add("shake");b.disabled=false;tabTo(tabs.querySelector(".on"))})};
 var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
 (function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
  el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
@@ -318,7 +318,7 @@ function loadHome(){$("pg").innerHTML='<div class="sk"></div><div class="sk"></d
   $("pg").innerHTML=h+'<button class="pj new" id="np">＋　开启一个新故事</button>';$("np").onclick=newP;ST.ps=ps}).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" onclick="loadHome()">重试</button></div>'})}
 $("hr").onclick=loadHome;$("hn").onclick=newP;
 $("s-home").onclick=function(e){var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id==o.dataset.o})[0];openP(p)}var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)};
-$("lo").onclick=function(){A().auth.logout().then(function(){go("s-auth")})};
+$("lo").onclick=function(){A().auth.logout().then(function(){ST.user=null;go("s-auth")})};
 function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="40"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
  $("nc").onclick=function(){var t=$("nt").value.trim();if(!t){$("ne").textContent="请填写项目名称";return}var ty=$("ot").querySelector(".on").textContent;this.disabled=true;A().projects.create({title:t,type:ty}).then(function(p){closeM();openP(p)})}}
@@ -421,14 +421,14 @@ document.addEventListener("selectionchange",function(){mark(curP())});
 function openP(p){ST.proj=p;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside");
  A().docs.list(p.id).then(function(ds){ST.docs=ds;var h="",g="";ds.forEach(function(d){if(d.group!=g){g=d.group;h+='<div class="gp">'+esc(g)+"</div>"}h+='<button class="mt" data-st="'+d.status+'" data-id="'+esc(d.id)+'"><b>'+esc(d.name)+"</b><small>"+esc(d.hint)+"</small></button>"});$("mats").innerHTML='<i class="hl" id="hl"></i>'+h;go("s-edit",function(){loadDoc(ds[0].id,true)});tabP("scn")})}
 $("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)})}};
-function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];ST.cur=id;ST.kind=id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
- var done=function(r){var k=id;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable=k=="script"?"true":"false";tb.hidden=k!="script";
+function loadDoc(id,first){var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;ST.cur=id;ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
+ var done=function(r){var k=d.kind||id;ST.kind=k;ST.rev=r.rev;pa.className="paper"+(k=="script"?" script":" board");pa.contentEditable="true";tb.hidden=k!="script";
   var m=null;try{m=r.content?sane(k,r.content):(r.html?legacy(k,r.html):null)}catch(x){m=null}buildDoc(k,m,d);docGen++;fixDoc();pa.style.minHeight="";var isS=k=="script";$("pgs").hidden=!isS;$("addpg").hidden=!isS;if(isS)reflow(true);$("pgs").classList.remove("cut");
   $("sc").scrollTop=0;pa.querySelectorAll(".it,.fd,.sy").forEach(function(e,i){e.style.setProperty("--i",Math.min(i,14))});ST.ap=0;stats();scenes();asst(null);mark(null);var h=hs();h.cur=snap();h.g=0};
  if(first){pa.classList.add("cut");A().docs.get(ST.proj.id,id).then(done)}else{pa.classList.add("cut");setTimeout(function(){A().docs.get(ST.proj.id,id).then(done)},300)}}
 function body(){return readModel(ST.kind,pa)}
 var tl,ts;function setS(s,t){var e=$("st");e.dataset.s=s;e.lastChild.textContent=t;document.dispatchEvent(new CustomEvent("sw:sync",{detail:{state:s}}))}
-function dirty(){setS("local","本地已保存");stats();clearTimeout(ts);ts=setTimeout(flush,2200)}
+function dirty(){if(ST.proj&&ST.cur){try{localStorage.setItem("sw_draft_"+ST.proj.id+":"+ST.cur,JSON.stringify({content:body(),at:Date.now()}))}catch(_){}}setS("local","本地草稿已保存");stats();clearTimeout(ts);ts=setTimeout(flush,1200)}
 function flush(){clearTimeout(ts);if($("st").dataset.s!="local")return Promise.resolve();setS("syncing","同步中…");return A().docs.save(ST.proj.id,ST.cur,{content:body(),rev:ST.rev}).then(function(r){ST.rev=r.rev;setS("synced","已同步");var m=ST.docs.filter(function(x){return x.id==ST.cur})[0];m.status=1;$("mats").querySelector('[data-id="'+ST.cur+'"]').dataset.st=1}).catch(function(x){if(x.conflict)setS("conflict","存在冲突，点击处理");else setS("error","同步失败，点击重试")})}
 $("st").onclick=function(){var s=this.dataset.s;if(s=="error"){setS("local","本地已保存");flush()}if(s=="conflict")toast("请在此处接入冲突处理界面（两个版本并排对比）")};
 pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.ctrlKey,k=e.key;
@@ -467,12 +467,12 @@ $("pb").onclick=function(e){var t=e.target,m=t.closest("[data-mv]");
  if(t.id=="ga"){t.disabled=true;t.textContent="分析中…";A().assist.suggest(ST.proj.id,ST.cur,{text:pa.innerText}).then(function(ss){var h="";ss.forEach(function(s){h+='<div class="sg">'+esc(s.text)+'<div><button class="btn" data-a="accept" data-id="'+esc(s.id)+'">采纳</button><button class="btn" data-a="ignore" data-id="'+esc(s.id)+'">忽略</button></div></div>'});if($("sl"))$("sl").innerHTML=h;t.disabled=false;t.textContent="重新获取建议"})}}
 function assist(){$("pb").innerHTML='<div class="mute" style="margin-bottom:12px">建议需你逐条确认，不会擅自改写正文。</div><button class="btn pri" id="ga" style="width:100%">针对当前材料获取建议</button><div id="sl" style="margin-top:14px"></div>'}
 function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li">版本 v'+v.n+' · '+fmt(v.at)+'<small>'+esc(v.note||"无备注")+'</small><button class="btn" style="margin-top:8px;padding:3px 10px;font-size:12px" data-r="'+esc(v.id)+'">恢复</button></div>'}).join(""):'<div class="mute">还没有版本。点击顶部“保存版本”留下一个可回看的节点。</div>'})}
-$("tp").onclick=function(){$("s-edit").classList.toggle("noside")};
+$("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.toggle("panel-open");else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)})};
 $("sv").onclick=function(){flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent="版本 v"+v.n;var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()})};
-$("ex").onclick=function(){modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of"><button class="on" data-f="pdf">PDF 排版稿</button><button data-f="docx">Word</button><button data-f="fdx">Final Draft</button><button data-f="txt">纯文本</button></div><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
+$("ex").onclick=function(){modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of"><button class="on" data-f="pdf">PDF（打印排版）</button><button data-f="fdx">Final Draft（FDX）</button><button data-f="txt">纯文本（TXT）</button></div><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
  $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})};
- $("xg").onclick=function(){var f=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="排版中…";flush().then(function(){return A().export(ST.proj.id,{format:f})}).then(function(r){closeM();toast("导出完成："+f.toUpperCase()+"（接入真实下载地址 r.url）")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}};
+ $("xg").onclick=function(){var f=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="排版中…";flush().then(function(){return A().export(ST.proj.id,{format:f})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}};
 /* ---------- v3：分材料视图 / 格式辅助 / 质感交互 ---------- */
 function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?a.innerText.replace(/\s/g,"").length:0)+(b?b.innerText.replace(/\s/g,"").length:0)}
 function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-ph="'+ph+'"></div></div>'}
@@ -599,13 +599,10 @@ function syncScenes(btn){var lb="从剧本正文同步场次";btn.disabled=true;
 $("addpg").onclick=addPageEnd;
 if(window.ResizeObserver)new ResizeObserver(function(){reflow()}).observe($("sc"));
 if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener("loadingdone",function(){reflow()});
-/* 页面直达（仅演示/联调用，上线前删除 #dev 与此段） */
-$("dev").onclick=function(e){var j=e.target.dataset.j;if(!j)return;closeM();
- if(j=="s-auth"){go("s-auth")}
- else A().auth.login({email:"demo@x.com",password:"x"}).then(function(){if(j=="s-home")go("s-home",loadHome);else A().projects.list().then(function(ps){openP(ps[0])})})};
+/* 生产环境不提供绕过认证的页面入口。 */
 /* ---------- 启动 ---------- */
 addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()});
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
 setTimeout(function(){$("l1").classList.add("o");$("l2").classList.add("o")},120);
-A().auth.me().then(function(u){if(u){$("s-auth").hidden=true;toHome()}});
+A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}}).catch(function(e){$("ae").textContent=e.message;go("s-auth")});
 </script></body></html>
