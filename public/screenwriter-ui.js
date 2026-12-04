@@ -425,13 +425,13 @@ var editSeq=0;
 function draftKey(projectId,docId){return "screenwriter-presence-draft:"+projectId+":"+docId}
 function persistLocalDraft(){
  try{localStorage.setItem(draftKey(ST.proj.id,ST.cur),JSON.stringify({savedAt:Date.now(),content:body()}));return true}
- catch(e){setS("error","本地草稿写入失败；请尽快等待云端同步");return false}
+ catch(e){return false}
 }
-function dirty(){editSeq++;persistLocalDraft();setS("local","本地已保存");stats();clearTimeout(ts);ts=setTimeout(flush,2200)}
+function dirty(){editSeq++;var localOk=persistLocalDraft();setS(localOk?"local":"error",localOk?"本地已保存":"本地草稿写入失败；正在尝试云端同步");stats();clearTimeout(ts);ts=setTimeout(flush,2200)}
 
 
 function flush(){
- clearTimeout(ts);if($("st").dataset.s!=="local")return Promise.resolve();
+ clearTimeout(ts);if($("st").dataset.s!=="local"&&$("st").dataset.s!=="error")return Promise.resolve();
  var version=editSeq,content=body(),projectId=ST.proj.id,docId=ST.cur,key=draftKey(projectId,docId);
  setS("syncing","同步中…");
  return A().docs.save(projectId,docId,{content:content,rev:ST.rev}).then(function(r){
