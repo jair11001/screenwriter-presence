@@ -30,12 +30,14 @@ async function request<T>(path:string, init:RequestInit = {}):Promise<T>{
   return data as T
 }
 export const api = {
-  register:(email:string,password:string)=>request<{user:{id:string;email:string};token:string}>('/auth/register',{method:'POST',body:JSON.stringify({email,password})}),
-  login:(email:string,password:string)=>request<{user:{id:string;email:string};token:string}>('/auth/login',{method:'POST',body:JSON.stringify({email,password})}),
-  me:()=>request<{user:{id:string;email:string}}>('/auth/me'),
+  register:(email:string,password:string)=>request<{user:{id:string;email:string;role:string;project_limit:number;status:string};token:string}>('/auth/register',{method:'POST',body:JSON.stringify({email,password})}),
+  login:(email:string,password:string)=>request<{user:{id:string;email:string;role:string;project_limit:number;status:string};token:string}>('/auth/login',{method:'POST',body:JSON.stringify({email,password})}),
+  me:()=>request<{user:{id:string;email:string;role:string;project_limit:number;status:string}}>('/auth/me'),
   projects:()=>request<{projects:ApiProject[]}>('/projects'),
   createProject:(title:string,projectType:string,targetWords:number)=>request<{project:ApiProject}>('/projects',{method:'POST',body:JSON.stringify({title,projectType,targetWords})}),
   updateProject:(id:string,patch:Record<string,unknown>)=>request<{project:ApiProject}>(`/projects/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
+  adminUsers:()=>request<{users:Array<{id:string;email:string;role:string;status:string;project_limit:number;project_count:number;created_at:string}>}>('/admin/users'),
+  adminUpdateUser:(id:string,patch:Record<string,unknown>)=>request<{user:Record<string,unknown>}>(`/admin/users/${id}`,{method:'PATCH',body:JSON.stringify(patch)}),
   deleteProject:(id:string)=>request<{ok:boolean}>(`/projects/${id}`,{method:'DELETE'}),
   materials:(projectId:string)=>request<{materials:ApiMaterial[]}>(`/projects/${projectId}/materials`),
   createMaterial:(projectId:string,materialType:string,title:string)=>request<{material:ApiMaterial}>(`/projects/${projectId}/materials`,{method:'POST',body:JSON.stringify({materialType,title})}),
