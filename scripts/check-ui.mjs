@@ -69,4 +69,5 @@ assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes(
 for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
 }
+assert.ok(headers.includes('s-maxage=60, must-revalidate') && !headers.includes('stale-while-revalidate'), 'archive data must not remain stale for days after a production deployment');
 console.log('UI source test passed: inline JavaScript parses and production auth, import, export, drafts, deletion and admin workflows are present.')
