@@ -2,8 +2,8 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
-type Vars = { userId: string; email: string }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ADMIN_EMAILS?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
 app.use('*', async (c, next) => {
@@ -51,9 +51,9 @@ async function verify(token: string, secret: string) {
     const key=await crypto.subtle.importKey('raw',enc.encode(secret.trim()),{name:'HMAC',hash:'SHA-256'},false,['verify'])
     const valid=await crypto.subtle.verify('HMAC',key,unb64(s),enc.encode(h+'.'+p))
     if(!valid)return null
-    const payload=JSON.parse(new TextDecoder().decode(unb64(p))) as {sub?:unknown;exp?:unknown;email?:unknown}
+    const payload=JSON.parse(new TextDecoder().decode(unb64(p))) as {sub?:unknown;exp?:unknown;email?:unknown;ver?:unknown}
     if(typeof payload.sub!=='string'||!payload.sub||typeof payload.email!=='string'||!Number.isFinite(payload.exp))return null
-    return Number(payload.exp)>Math.floor(Date.now()/1000)?{sub:payload.sub,exp:Number(payload.exp),email:payload.email}:null
+    return Number(payload.exp)>Math.floor(Date.now()/1000)?{sub:payload.sub,exp:Number(payload.exp),email:payload.email,ver:Number(payload.ver??0)}:null
   } catch {
     return null
   }
@@ -64,14 +64,18 @@ app.use('/api/*', async (c,next) => {
   if (!token) return c.json({error:'需要登录'},401)
   const payload = await verify(token,c.env.JWT_SECRET)
   if (!payload) return c.json({error:'登录状态已失效，请重新登录'},401)
-  c.set('userId',payload.sub); c.set('email',payload.email)
+  const accountRows=await sqlFor(c.env)`select role,status,token_version from users where id=${payload.sub} and deleted_at is null limit 1`
+  const account=accountRows[0] as {role:string;status:string;token_version:number}|undefined
+  if(!account||account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
+  if(Number(account.token_version??0)!==Number(payload.ver??0))return c.json({error:'登录已在其他位置终止，请重新登录'},401)
+  c.set('userId',payload.sub); c.set('email',payload.email); c.set('role',account.role)
   await next()
 })
 app.get('/api/health', async c => {
   try {
     const sql = sqlFor(c.env)
     await sql`select 1 as database_ready`
-    await sql`select id,email,password_hash,password_salt from users limit 0`
+    await sql`select id,email,password_hash,password_salt,role,status,token_version,project_limit from users limit 0`
     const jwtSecret = c.env.JWT_SECRET?.trim() ?? ''
     const jwtSecretConfigured = jwtSecret.length >= 32
     const probeToken = jwtSecretConfigured
@@ -102,11 +106,13 @@ app.post('/api/auth/register', async c => {
     const pw = await passwordHash(password, salt)
     stage = 'password_hash_encode'
     stage = 'database_insert'
-    const rows = await sql`insert into users(email,password_hash,password_salt) values(${email},${pw.hash},${pw.salt}) returning id,email,created_at`
-    const user = rows[0] as {id:string;email:string}
+    const adminEmails=(c.env.ADMIN_EMAILS??'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean)
+    const role=adminEmails.includes(email)?'admin':'user'
+    const rows = await sql`insert into users(email,password_hash,password_salt,role) values(${email},${pw.hash},${pw.salt},${role}) returning id,email,role,status,project_limit,token_version,created_at`
+    const user = rows[0] as {id:string;email:string;role:string;status:string;project_limit:number;token_version:number}
     if (!user?.id) throw new Error('User insert returned no row')
     stage = 'token_sign'
-    const token = await sign({sub:user.id,email:user.email,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
+    const token = await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
     return c.json({user,token},201)
   } catch (error) {
     console.error('Registration failed at stage: '+stage, error)
@@ -132,18 +138,41 @@ app.post('/api/auth/login', async c => {
   const password=typeof body.password==='string'?body.password:''
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<1||password.length>200)
     return c.json({error:'邮箱或密码不正确'},400)
-  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt from users where email=${email} limit 1`
+  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=${email} and deleted_at is null limit 1`
   if(!rows.length){
     await passwordHash(password,new Uint8Array(16))
     return c.json({error:'邮箱或密码不正确'},401)
   }
-  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string}
+  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string;role:string;status:string;project_limit:number;token_version:number}
   const check=await passwordHash(password,unb64(user.password_salt))
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
-  const token=await sign({sub:user.id,email:user.email,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
-  return c.json({user:{id:user.id,email:user.email},token})
+  if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
+  const adminEmails=(c.env.ADMIN_EMAILS??'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean)
+  let role=user.role
+  if(adminEmails.includes(email)&&role!=='admin'){
+    await sqlFor(c.env)`update users set role='admin',updated_at=now() where id=${user.id}`
+    role='admin'
+  }
+  const token=await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
+  return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
 })
-app.get('/api/auth/me', c => c.json({user:{id:c.get('userId'),email:c.get('email')}}))
+app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??20,status:u?.status??'active'}}) })
+app.get('/api/admin/users', async c => {
+  if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
+  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
+  return c.json({users:rows})
+})
+app.patch('/api/admin/users/:id', async c => {
+  if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
+  const id=c.req.param('id'),body=await c.req.json<{status?:string;projectLimit?:number;revokeSessions?:boolean}>()
+  if(body.status!==undefined&&!['active','disabled'].includes(body.status))return c.json({error:'账户状态不正确'},400)
+  if(body.projectLimit!==undefined&&(!Number.isInteger(body.projectLimit)||body.projectLimit<1||body.projectLimit>500))return c.json({error:'项目配额须为 1–500 的整数'},400)
+  if(id===c.get('userId')&&body.status==='disabled')return c.json({error:'不能停用当前管理员账户'},400)
+  const rows=await sqlFor(c.env)`update users set status=coalesce(${body.status??null},status),project_limit=coalesce(${body.projectLimit??null},project_limit),token_version=token_version+case when ${Boolean(body.revokeSessions)||body.status==='disabled'} then 1 else 0 end,updated_at=now() where id=${id} and deleted_at is null returning id,email,role,status,project_limit,token_version`
+  if(!rows.length)return c.json({error:'用户不存在'},404)
+  return c.json({user:rows[0]})
+})
+
 app.get('/api/projects', async c => {
   const rows = await sqlFor(c.env)`select id,title,project_type,status,target_words,created_at,updated_at from projects where owner_id = ${c.get('userId')} and deleted_at is null order by updated_at desc`
   return c.json({projects:rows})
@@ -153,6 +182,12 @@ app.post('/api/projects', async c => {
   const title = b.title?.trim()
   const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','其他视听项目','分镜头创作']
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
+  if(c.get('role')!=='admin'){
+    const accountRows=await sqlFor(c.env)`select project_limit from users where id=${c.get('userId')} limit 1`
+    const limit=Number((accountRows[0] as {project_limit?:number}|undefined)?.project_limit??20)
+    const countRows=await sqlFor(c.env)`select count(*)::int as count from projects where owner_id=${c.get('userId')} and deleted_at is null`
+    if(Number((countRows[0] as {count?:number}|undefined)?.count??0)>=limit)return c.json({error:'已达到账户项目数量上限（'+limit+' 个），请联系平台管理员调整配额',code:'PROJECT_LIMIT'},403)
+  }
   const rows = await sqlFor(c.env)`insert into projects(owner_id,title,project_type,target_words) values(${c.get('userId')},${title},${b.projectType},${Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))}) returning id,title,project_type,status,target_words,created_at,updated_at`
   const project=rows[0] as {id:string}
   const templates:Record<string,string[]> = {
