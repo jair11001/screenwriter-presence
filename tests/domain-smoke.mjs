@@ -32,3 +32,31 @@ assert.equal(materialTargetsChanged({ min: 0, max: 10000 }, 0, 12000), true, 'ch
 assert.equal(isMaterialConflictError(new Error('版本冲突')), true, 'conflict errors are recognized')
 assert.equal(isMaterialConflictError(new Error('HTTP 409')), true, 'HTTP 409 is recognized')
 assert.equal(isMaterialConflictError(new Error('网络连接失败')), false, 'network errors are not conflicts')
+
+const legacyApp = await readFile(new URL('../public/app.js', import.meta.url), 'utf8')
+const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
+const defaultTemplateBlock = workerSource.match(/const templates:Record<string,string\\[\\]> = \\{([\\s\\S]*?)\\n  \\}/)
+assert.ok(defaultTemplateBlock, 'project creation defaults must be discoverable')
+const defaultMaterialTypes = [...defaultTemplateBlock[1].matchAll(/'[^']+':\\[(.*?)\\]/gs)]
+  .flatMap(match => [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1]))
+const materialMetaBlock = legacyApp.match(/var materialMeta=\\{([\\s\\S]*?)\\n\\};/)
+assert.ok(materialMetaBlock, 'production material metadata map must exist')
+const materialMap = [...materialMetaBlock[1].matchAll(/"([^"]+)":\\["([^"]+)"/g)]
+const mappedTypes = new Set(materialMap.map(match => match[1]))
+const missingMaterialTypes = [...new Set(defaultMaterialTypes)].filter(type => !mappedTypes.has(type))
+assert.deepEqual(missingMaterialTypes, [], 'every default material category must have its own label, group and guidance mapping')
+const baseKinds = legacyApp.match(/var KIND=\\{([\\s\\S]*?)\\nfunction meter/)
+assert.ok(baseKinds, 'production material template registry must exist')
+const availableKinds = new Set([
+  ...[...baseKinds[1].matchAll(/(?:^|[,{])([A-Za-z]+):function/g)].map(match => match[1]),
+  ...[...legacyApp.matchAll(/KIND\\.([A-Za-z]+)\\s*=/g)].map(match => match[1]),
+])
+const formBlock = legacyApp.match(/var FORM_TEMPLATES=\\{([\\s\\S]*?)\\n\\};/)
+assert.ok(formBlock, 'structured template definitions must exist')
+for (const match of formBlock[1].matchAll(/^([A-Za-z]+):\\[/gm)) availableKinds.add(match[1])
+const missingTemplates = materialMap.map(match => ({type:match[1],kind:match[2]}))
+  .filter(item => !availableKinds.has(item.kind))
+assert.deepEqual(missingTemplates, [], 'every mapped material category must resolve to a concrete editor template')
+assert.equal(materialMap.find(match => match[1] === '人物关系表')?.[2], 'relations', 'relationship table must use its dedicated relationship template')
+assert.match(legacyApp, /KIND\\.relations=function/, 'relationship template must be explicitly defined')
+console.log('Material template checks passed: all project defaults map to dedicated editor templates, including the relationship table.')
