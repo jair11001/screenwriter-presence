@@ -447,7 +447,7 @@ export default function App() {
     if(heading===null)return
     setSceneBusy(true)
     try{
-      const r=await api.createScene(selectedEpisodeId,{heading,sceneNumber:nextSceneNumber(scenes,episodes.find(episode=>episode.id===selectedEpisodeId)?.episode_number),location:heading,contentJson:{html:'<p></p>'},plainText:''})
+      const r=await api.createScene(selectedEpisodeId,{heading,sceneNumber:nextSceneNumber(scenes,Number(episodes.find(episode=>episode.id===selectedEpisodeId)?.episode_number??0)||null),location:heading,contentJson:{html:'<p></p>'},plainText:''})
       setScenes(items=>[...items,r.scene])
       setNotice('场次已创建')
     }catch(e){setNotice(e instanceof Error?e.message:'创建场次失败')}
