@@ -189,9 +189,12 @@ app.get('/api/admin/metrics', async c => {
     (select max(updated_at) from projects where deleted_at is null) as latest_project_update`
   const row=rows[0] as Record<string,unknown>
   const usedBytes=Number(row.database_bytes??0)
-  const configuredLimit=Number(c.env.ADMIN_STORAGE_LIMIT_BYTES??0)
-  const storageLimitBytes=Number.isFinite(configuredLimit)&&configuredLimit>0?Math.floor(configuredLimit):null
-  const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
+  const configuredLimitRaw=(c.env.ADMIN_STORAGE_LIMIT_BYTES??'').trim().toLowerCase()
+  const storageLimitMode=configuredLimitRaw==='unlimited'
+    ? 'unlimited'
+    : (/^\\d+$/.test(configuredLimitRaw)&&Number.isSafeInteger(Number(configuredLimitRaw))&&Number(configuredLimitRaw)>0 ? 'fixed' : 'unconfigured')
+  const storageLimitBytes=storageLimitMode==='fixed'?Number(configuredLimitRaw):null
+  const remainingBytes=storageLimitMode==='fixed'?Math.max(0,storageLimitBytes!-usedBytes):null
   const totalProjects=Number(row.total_projects??0)
   const totalProjectQuota=Number(row.total_project_quota??0)
   const activeAccountProjects=Number(row.active_account_projects??0)
@@ -200,12 +203,12 @@ app.get('/api/admin/metrics', async c => {
     totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
     totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
     totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
-    databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
+    databaseUsedBytes:usedBytes,storageLimitMode,storageLimitBytes,remainingBytes,
     estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/24),
     estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(24*30000)),
     storageBreakdown:{projectsTableBytes:Number(row.projects_table_bytes??0),materialsTableBytes:Number(row.materials_table_bytes??0),scenesTableBytes:Number(row.scenes_table_bytes??0),workbenchTableBytes:Number(row.workbench_table_bytes??0),workbenchRevisionsTableBytes:Number(row.workbench_revisions_table_bytes??0),materialContentBytes:Number(row.material_content_bytes??0),sceneContentBytes:Number(row.scene_content_bytes??0),workbenchPayloadBytes:Number(row.workbench_payload_bytes??0)},
     workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
-    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。数据库套餐上限只在配置 ADMIN_STORAGE_LIMIT_BYTES 后显示；未配置时不推测供应商套餐余量。',
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。数据库套餐容量策略通过 ADMIN_STORAGE_LIMIT_BYTES 配置：正整数表示固定容量字节数，unlimited 表示套餐无固定存储上限，未配置时不推测供应商套餐余量。',
     projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；每个账户配额由管理员单独设置，系统上限为6个。',
     latestProjectUpdate:row.latest_project_update
   })
