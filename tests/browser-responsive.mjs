@@ -187,6 +187,25 @@ try {
   assert.equal(await page.locator('#login-auth-panel .demo').isVisible(), true, 'login panel must retain its cloud-save note')
   assert.equal(await page.locator('#login-script-entry').count(), 0, 'the click-to-enter screenplay gate must be removed')
   assert.equal(await page.locator('#login-film-title').textContent().then(text => text.length > 0), true, 'the selected classic film title must be shown')
+  assert.equal(await page.locator('.login-brand-intro').count(), 0, 'the explanatory login paragraph must be removed');
+  assert.equal(await page.locator('.login-scene-meta span').count(), 1, 'login scene metadata must show only film title and year');
+  assert.equal(await page.locator('.login-scene-footer').count(), 0, 'login scene footer label must be removed');
+  assert.equal(await page.locator('#login-film-title').textContent().then(text => /场景选读|随机选读/.test(text)), false, 'login scene title must not include selection labels');
+  const folioStyle = await page.evaluate(() => {
+    const sheet = document.createElement('div');
+    sheet.className = 'sheet';
+    const folio = document.createElement('span');
+    folio.className = 'pn';
+    sheet.appendChild(folio);
+    document.body.appendChild(sheet);
+    const style = getComputedStyle(folio);
+    const result = { top: style.top, bottom: style.bottom, right: style.right };
+    sheet.remove();
+    return result;
+  });
+  assert.equal(folioStyle.top, 'auto', 'screenplay folio must not remain at the top of the page');
+  assert.notEqual(folioStyle.bottom, 'auto', 'screenplay folio must anchor to the page bottom');
+
   assert.equal(await page.locator('.login-forgot-row #fg').count(), 1, 'forgot password must be aligned below the password input')
   assert.equal(await page.locator('#phint').count(), 0, 'the login password hint must be removed')
   assert.equal(await page.locator('#at').textContent(), '继续您的创作', 'login heading must use the requested formal wording')
