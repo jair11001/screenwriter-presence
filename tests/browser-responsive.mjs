@@ -14,6 +14,7 @@ const qaState = {
   materialWrites: [],
   workbench: { production: {}, pitch: {} },
   workbenchWrites: [],
+  requests: [],
 }
 const server = spawn('npx', ['wrangler', 'pages', 'dev', 'dist', '--ip', '127.0.0.1', '--port', '8788'], {
   stdio: 'inherit',
@@ -42,11 +43,13 @@ try {
 
   // This identity exists only inside the isolated browser fixture. It is not a
   // production user and never touches the production database or email service.
-  await context.route('**/api/**', async route => {
+  await context.route('**/*', async route => {
     const request = route.request()
     const url = new URL(request.url())
     const path = url.pathname
+    if (!path.startsWith('/api/')) return route.continue()
     const method = request.method()
+    qaState.requests.push(method + ' ' + path)
     const body = request.postDataJSON?.() ?? {}
     const json = (payload, status = 200) => route.fulfill({
       status,
@@ -182,6 +185,7 @@ try {
   await page.locator('#pw').fill(QA_ACCOUNT.password)
   await page.locator('#ab').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
   await page.waitForSelector('#np', { state: 'visible' })
 
   // A newly opened project exposes virtual templates only. Merely opening and
