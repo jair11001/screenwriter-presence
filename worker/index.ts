@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_EMAILS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -21,6 +21,7 @@ const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
 // Cloudflare Workers WebCrypto rejects PBKDF2 iteration counts above 100,000.
 // Keep registration and login on the same runtime-supported work factor.
+const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
 const PASSWORD_HASH_ITERATIONS = 100000
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const unb64 = (s: string) => {
@@ -107,8 +108,7 @@ app.post('/api/auth/register', async c => {
     const pw = await passwordHash(password, salt)
     stage = 'password_hash_encode'
     stage = 'database_insert'
-    const adminEmails=(c.env.ADMIN_EMAILS??'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean)
-    const role=adminEmails.includes(email)?'admin':'user'
+    const role=email===PLATFORM_ADMIN_EMAIL?'admin':'user'
     const rows = await sql`insert into users(email,password_hash,password_salt,role) values(${email},${pw.hash},${pw.salt},${role}) returning id,email,role,status,project_limit,token_version,created_at`
     const user = rows[0] as {id:string;email:string;role:string;status:string;project_limit:number;token_version:number}
     if (!user?.id) throw new Error('User insert returned no row')
@@ -148,12 +148,8 @@ app.post('/api/auth/login', async c => {
   const check=await passwordHash(password,unb64(user.password_salt))
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
-  const adminEmails=(c.env.ADMIN_EMAILS??'').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean)
-  let role=user.role
-  if(adminEmails.includes(email)&&role!=='admin'){
-    await sqlFor(c.env)`update users set role='admin',updated_at=now() where id=${user.id}`
-    role='admin'
-  }
+  const role=email===PLATFORM_ADMIN_EMAIL?'admin':'user'
+  if(role!==user.role) await sqlFor(c.env)`update users set role=${role},updated_at=now() where id=${user.id}`
   // Every successful login advances the account session version. All previously issued
   // tokens (on desktop, mobile, tablet, or another browser) become invalid immediately.
   const sessionRows=await sqlFor(c.env)`update users set token_version=token_version+1,updated_at=now() where id=${user.id} and status='active' and deleted_at is null returning token_version`
@@ -215,6 +211,27 @@ app.get('/api/workbench-tools/:toolKey', async c => {
   if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
   const rows=await sqlFor(c.env)`select payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} limit 1`
   return c.json({payload:rows[0]?.payload??{},updatedAt:rows[0]?.updated_at??null})
+})
+app.get('/api/workbench-tools/:toolKey/history', async c => {
+  const toolKey=c.req.param('toolKey')
+  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  await sqlFor(c.env)`delete from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at<=now()`
+  const rows=await sqlFor(c.env)`select payload,to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as created_at,to_char(expires_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as expires_at from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at>now() limit 1`
+  return c.json({revision:rows[0]??null,historyLimit:1,retentionDays:30})
+})
+app.post('/api/workbench-tools/:toolKey/history', async c => {
+  const toolKey=c.req.param('toolKey')
+  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  const rows=await sqlFor(c.env)`insert into workbench_tool_revisions(user_id,tool_key,payload,created_at,expires_at) select user_id,tool_key,payload,now(),now()+interval '30 days' from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} on conflict(user_id,tool_key) do update set payload=excluded.payload,created_at=now(),expires_at=now()+interval '30 days' returning to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as created_at,to_char(expires_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as expires_at`
+  if(!rows.length)return c.json({error:'当前没有可保存的工作区内容'},404)
+  return c.json({revision:rows[0],historyLimit:1,retentionDays:30},201)
+})
+app.post('/api/workbench-tools/:toolKey/restore', async c => {
+  const toolKey=c.req.param('toolKey')
+  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  const rows=await sqlFor(c.env)`with current as materialized (select payload from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} for update), saved as materialized (select payload from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at>now() for update), history as (insert into workbench_tool_revisions(user_id,tool_key,payload,created_at,expires_at) select ${c.get('userId')},${toolKey},current.payload,now(),now()+interval '30 days' from current,saved on conflict(user_id,tool_key) do update set payload=excluded.payload,created_at=now(),expires_at=now()+interval '30 days' returning user_id), updated as (update workbench_tool_data set payload=(select payload from saved),updated_at=now() where user_id=${c.get('userId')} and tool_key=${toolKey} and exists(select 1 from history) returning payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at) select * from updated`
+  if(!rows.length)return c.json({error:'历史版本不存在或已超过30天'},404)
+  return c.json({payload:rows[0].payload,updatedAt:rows[0].updated_at,historyLimit:1,retentionDays:30})
 })
 app.put('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
@@ -328,9 +345,11 @@ app.patch('/api/materials/:id', async c => {
   return c.json({material:rows[0]})
 })
 app.delete('/api/materials/:id', async c => {
-  const rows=await sqlFor(c.env)`update creative_materials m set deleted_at=now(),updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null returning m.id`
+  // Clear only the document body; keep its material row and template metadata intact.
+  const rows=await sqlFor(c.env)`update creative_materials m set content_json='{}'::jsonb,plain_text='',updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null returning m.id`
   if(!rows.length)return c.json({error:'材料不存在'},404)
-  return c.json({ok:true})
+  await sqlFor(c.env)`delete from document_revisions where material_id=${rows[0].id}`
+  return c.json({ok:true,cleared:true,templatePreserved:true})
 })
 app.get('/api/materials/:id/revisions', async c => {
   await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
@@ -401,9 +420,14 @@ app.post('/api/revisions/:id/restore', async c => {
     const exists=await sqlFor(c.env)`select r.id from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' order by keep.created_at desc,keep.revision_number desc,keep.id desc limit 2) limit 1`
     return exists.length?c.json({error:'材料已在其他位置更新，请刷新后重新确认恢复'},409):c.json({error:'版本不存在或材料已删除'},404)
   }
-  const revision=await sqlFor(c.env)`select project_id,version_label from document_revisions where id=${c.req.param('id')} limit 1`
-  const revisionMeta=revision[0] as {project_id:string;version_label:string}
-  await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where project_id=${revisionMeta.project_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 2))`
+  const revision=await sqlFor(c.env)`select project_id,material_id,version_label from document_revisions where id=${c.req.param('id')} limit 1`
+  const revisionMeta=revision[0] as {project_id:string;version_label:string;material_id:string}
+  const revisionMaterial=await sqlFor(c.env)`select material_type from creative_materials where id=${revisionMeta.material_id} limit 1`
+  if((revisionMaterial[0] as {material_type:string}|undefined)?.material_type==='分镜头创作'){
+    await sqlFor(c.env)`delete from document_revisions where material_id=${revisionMeta.material_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where material_id=${revisionMeta.material_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 1))`
+  }else{
+    await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where project_id=${revisionMeta.project_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 2))`
+  }
   return c.json({material:restored[0],restoredFrom:revisionMeta.version_label,snapshotCreated:true,historyLimit:2})
 })
 
@@ -624,7 +648,8 @@ export { app }
 export default {
   fetch: app.fetch,
   async scheduled(_controller: ScheduledController, env: Env) {
-    const result = await sqlFor(env)`delete from document_revisions where created_at < now() - interval '30 days' or id in (select id from (select id,row_number() over (partition by project_id order by created_at desc,revision_number desc,id desc) as version_rank from document_revisions where created_at >= now() - interval '30 days') ranked where version_rank > 2) returning id`
-    console.log('Expired document revisions purged:', result.length)
+    const result = await sqlFor(env)`delete from document_revisions d where d.created_at < now() - interval '30 days' or d.id in (select id from (select d.id,row_number() over (partition by case when m.material_type='分镜头创作' then d.material_id::text else d.project_id::text end order by d.created_at desc,d.revision_number desc,d.id desc) as version_rank,case when m.material_type='分镜头创作' then 1 else 2 end as keep_limit from document_revisions d left join creative_materials m on m.id=d.material_id where d.created_at >= now() - interval '30 days') ranked where version_rank > keep_limit) returning id`
+    const toolHistory = await sqlFor(env)`delete from workbench_tool_revisions where expires_at<=now() returning user_id`
+    console.log('Expired / excess revisions purged:', result.length, 'workbench snapshots:', toolHistory.length)
   },
 }
