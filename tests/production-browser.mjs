@@ -76,7 +76,7 @@ try {
   await page.locator('[data-cell="item"]').first().fill('生产 API QA 测试费用')
   await page.waitForTimeout(1_000)
   const production = await page.evaluate(async () => {
-    const token = localStorage.getItem('sw_token')
+    const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
     return response.json()
   })
@@ -89,7 +89,7 @@ try {
   await page.locator('[data-pitch-title]').fill('生产环境通用创投 QA 材料')
   await page.waitForTimeout(1_000)
   const pitch = await page.evaluate(async () => {
-    const token = localStorage.getItem('sw_token')
+    const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/pitch', { headers: { Authorization: 'Bearer ' + token } })
     return response.json()
   })
@@ -109,7 +109,7 @@ try {
   await page.locator('[name="work"]').fill('《隔离测试作品》')
   await page.locator('#achievement-entry-form button[type="submit"]').click()
   await page.waitForFunction(async () => {
-    const token = localStorage.getItem('sw_token')
+    const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/achievements', { headers: { Authorization: 'Bearer ' + token } })
     const data = await response.json()
     return data.payload?.records?.['golden-rooster']?.work === '《隔离测试作品》'
