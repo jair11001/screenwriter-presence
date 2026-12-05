@@ -153,9 +153,7 @@ try {
   throw error
 } finally {
   if (browser) await browser.close().catch(() => {})
-  if (registered) {
-    const deleted = await sql`delete from users where email = ${email} returning id`
-    if (!deleted.length) throw new Error('Production QA cleanup did not remove the ephemeral test identity.')
-    console.log('Cleaned up ephemeral production QA identity and all cascading test data.')
-  }
+  const deleted = await sql`delete from users where email = ${email} returning id`
+  if (registered && !deleted.length) throw new Error('Production QA cleanup did not remove the ephemeral test identity.')
+  if (deleted.length) console.log('Cleaned up ephemeral production QA identity and all cascading test data.')
 }
