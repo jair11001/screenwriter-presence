@@ -60,3 +60,9 @@ assert.ok(uniqueAdminAndHistoryMigration.includes("tool_key IN ('production','pi
 assert.ok(uniqueAdminAndHistoryMigration.includes('PRIMARY KEY (user_id, tool_key)'))
 assert.ok(uniqueAdminAndHistoryMigration.includes("now() + interval '30 days'"))
 console.log('Migration checks passed: one fixed administrator identity and one 30-day workbench snapshot per user/tool.')
+
+const plotThreadIndexMigration = await readFile(new URL('../db/migrations/0013_plot_threads_project_index.sql', import.meta.url), 'utf8')
+assert.equal(splitSqlStatements(plotThreadIndexMigration).length, 1)
+assert.ok(plotThreadIndexMigration.includes('plot_threads_project_updated_idx'))
+assert.ok(plotThreadIndexMigration.includes('on plot_threads(project_id,updated_at desc)'))
+console.log('Migration checks passed: plot-thread lists have a project-scoped updated-time index.')
