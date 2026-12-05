@@ -1984,6 +1984,86 @@
       "archiveUrl": "https://www.bjiff.com/",
       "awards": [
         {
+          "year": 2013,
+          "edition": "第3届（2013）",
+          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "theme": "北京国际电影节天坛奖年度获奖记录。",
+          "sourceUrl": "https://www.bjiff.com/da/dsanj/",
+          "films": [
+            {
+              "title": "《一九四二》",
+              "awards": [
+                "天坛奖·最佳影片"
+              ],
+              "country": "中国",
+              "director": "冯小刚",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
+              "sourceUrl": "https://www.bjiff.com/da/dsanj/"
+            }
+          ]
+        },
+        {
+          "year": 2014,
+          "edition": "第4届（2014）",
+          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "theme": "北京国际电影节天坛奖年度获奖记录。",
+          "sourceUrl": "https://www.bjiff.com/da/dsj/kbms/bms/",
+          "films": [
+            {
+              "title": "《寻子记》",
+              "awards": [
+                "天坛奖·最佳影片"
+              ],
+              "country": "加拿大、印度",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
+              "sourceUrl": "https://www.bjiff.com/da/dsj/kbms/bms/"
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "edition": "第9届（2019）",
+          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "theme": "北京国际电影节天坛奖年度获奖记录。",
+          "sourceUrl": "https://www.bjiff.com/da/djjda/qita/mrzx/201909/t20190902_76559.html",
+          "films": [
+            {
+              "title": "《幸运儿彼尔》",
+              "awards": [
+                "天坛奖·最佳影片"
+              ],
+              "country": "丹麦",
+              "director": "比勒·奥古斯特",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
+              "sourceUrl": "https://www.bjiff.com/da/djjda/qita/mrzx/201909/t20190902_76559.html"
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "edition": "第11届（2021）",
+          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "theme": "北京国际电影节天坛奖年度获奖记录。",
+          "sourceUrl": "https://www.bjiff.com/da/dag_dsyjbjgjdyj/kbms/tbjmmyfj/202111/t20211105_118967.html",
+          "films": [
+            {
+              "title": "《云霄之上》",
+              "awards": [
+                "天坛奖·最佳影片"
+              ],
+              "country": "中国",
+              "director": "刘智海",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
+              "sourceUrl": "https://www.bjiff.com/da/dag_dsyjbjgjdyj/kbms/tbjmmyfj/202111/t20211105_118967.html"
+            }
+          ]
+        },
+        {
           "year": 2026,
           "edition": "第16届（2026）",
           "jury": "天坛奖评委会由朱丽叶·比诺什担任主席，官方公布十项天坛奖获奖结果。",
@@ -2072,7 +2152,15 @@
       "latestVerifiedAwardYear": 2026,
       "subcategory": "综合节展与创投",
       "section": "电影节展",
-      "sortOrder": 70
+      "sortOrder": 70,
+      "historicalArchiveNote": "已补录2013、2014、2019、2021年天坛奖最佳影片官方记录，与2026年第16届现有档案衔接；2015—2018、2020、2022—2025届继续逐年核验补录。",
+      "historyCoverage": {
+        "startYear": 2011,
+        "endYear": 2026,
+        "source": "北京国际电影节官方网站档案馆与天坛奖获奖名单",
+        "archiveUrl": "https://www.bjiff.com/da/",
+        "coverageNote": "当前结构化补录2013、2014、2019、2021、2026年；其余年份待逐届导入。"
+      }
     },
     {
       "id": "changchun",
@@ -8223,7 +8311,7 @@
             {
               "title": "Four in a Jeep",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Léopold Lindtberg",
@@ -8234,7 +8322,7 @@
             {
               "title": "Without Leaving an Address",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Jean-Paul Le Chanois",
@@ -8245,7 +8333,7 @@
             {
               "title": "In Beaver Valley",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "James Algar",
@@ -8256,7 +8344,7 @@
             {
               "title": "Justice Is Done",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "André Cayatte",
@@ -8267,7 +8355,7 @@
             {
               "title": "Cinderella",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Wilfred Jackson; Hamilton Luske; Clyde Geronimi",
@@ -8507,7 +8595,7 @@
             {
               "title": "Bushido, Samurai Saga",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Tadashi Imai",
@@ -8518,7 +8606,7 @@
             {
               "title": "To Bed or Not to Bed",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Gian Luigi Polidoro",
@@ -8806,7 +8894,7 @@
             {
               "title": "Ascensor",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Tomás Muñoz Torres",
@@ -8817,7 +8905,7 @@
             {
               "title": "Las truchas",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "José Luis García Sánchez",
@@ -8828,7 +8916,7 @@
             {
               "title": "What Max Said",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Emilio Martínez-Lázaro",
@@ -8868,7 +8956,7 @@
             {
               "title": "Heartland",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Richard Pearce",
@@ -8879,7 +8967,7 @@
             {
               "title": "Palermo or Wolfsburg",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Werner Schroeter",
@@ -8939,7 +9027,7 @@
             {
               "title": "Ascendancy",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Edward Bennett",
@@ -8950,7 +9038,7 @@
             {
               "title": "La colmena",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Mario Camus",
@@ -8990,7 +9078,7 @@
             {
               "title": "Wetherby",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "David Hare",
@@ -9001,7 +9089,7 @@
             {
               "title": "The Woman and the Stranger",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Rainer Simon",
@@ -9101,7 +9189,7 @@
             {
               "title": "Larks on a String",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Jiří Menzel",
@@ -9112,7 +9200,7 @@
             {
               "title": "Music Box",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Costa-Gavras",
@@ -9172,7 +9260,7 @@
             {
               "title": "The Wedding Banquet",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Ang Lee",
@@ -9183,7 +9271,7 @@
             {
               "title": "Woman Sesame Oil Maker",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Xie Fei",
@@ -9363,7 +9451,7 @@
             {
               "title": "Bloody Sunday",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Paul Greengrass",
@@ -9374,7 +9462,7 @@
             {
               "title": "Spirited Away",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Hayao Miyazaki",
@@ -9434,7 +9522,7 @@
             {
               "title": "In Good Company",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Paul Weitz",
@@ -9445,7 +9533,7 @@
             {
               "title": "U-Carmen eKhayelitsha",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "历史获奖档案未列",
               "director": "Mark Dornford-May",
@@ -9865,7 +9953,7 @@
             {
               "title": "Gelbe Briefe (Yellow Letters)",
               "awards": [
-                "国际评审团·金熊奖最佳影片"
+                "国际评审团·金熊奖（历史分类/并列获奖，具体类别待核验）"
               ],
               "country": "德国、法国、土耳其",
               "director": "İlker Çatak",
@@ -10179,7 +10267,7 @@
       "subcategory": "国际综合竞赛",
       "section": "电影节展",
       "sortOrder": 30,
-      "historicalArchiveNote": "已补录1951—2009年金熊奖历史，包含早期按不同影片类别颁发的多个金熊奖及并列获奖情况；1970年未颁发金熊奖。2010—2026年已录入主要获奖影片。银熊奖、其他单元与评审团名单仍需继续补录。",
+      "historicalArchiveNote": "已补录1951—2026年金熊奖获奖历史。对早期及同届多项金熊奖记录，已避免统一误标为最佳影片，改标为历史分类/并列获奖待核验；后续继续核对当届具体奖项类别。",
       "historyCoverage": {
         "startYear": 1951,
         "endYear": 2026,
