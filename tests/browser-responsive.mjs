@@ -793,7 +793,7 @@ try {
         const sheet = productionLayout[0]
         assert.ok(sheet.headingVisible && sheet.descriptionVisible,
           'production worksheet must retain its title and template explanation at ' + width + 'px')
-        assert.equal(sheet.metaCount, 3, 'production worksheet must retain all three project metadata fields')
+        assert.equal(sheet.metaCount, 4, 'production worksheet must retain project identity, project type, form date and preparer metadata')
         assert.ok(sheet.metaVisible && sheet.tableVisible && sheet.rowCount > 0,
           'production worksheet must retain readable metadata and table rows at ' + width + 'px')
         assert.ok(sheet.width > 0 && sheet.scrollWidth <= sheet.width + 1,
