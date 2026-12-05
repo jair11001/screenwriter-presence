@@ -2349,7 +2349,7 @@ $("s-home").onclick=function(e){
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
 $("lo").onclick=function(){stopPresenceHeartbeat();var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
-var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0};
+var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0,virtual:false,hasPersistedContent:false};
 var SB_FIELDS=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"];
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
 function sbStatus(t){$("sb-status").textContent=t}
@@ -2375,19 +2375,29 @@ function sbRender(){
 function sbRenumberShots(){SB.shots.forEach(function(shot,i){shot[0]=String(i+1).padStart(2,"0")})}
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
 function sbDraftKey(){return "sw_storyboard_draft_"+SB.projectId+":"+SB.docId}
-function sbQueueSave(){clearTimeout(SB.timer);SB.dirty=true;try{SW_STORAGE.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)}
+function sbHasContent(){return SB.shots.some(function(shot){return(shot||[]).slice(1).some(function(value){return String(value||"").trim().length>0})})}
+function sbQueueSave(){
+ clearTimeout(SB.timer);
+ if(!sbHasContent()&&!SB.hasPersistedContent){SB.dirty=false;SW_STORAGE.removeItem(sbDraftKey());sbStatus("尚无填写内容，不保存空白分镜头");return}
+ SB.dirty=true;try{SW_STORAGE.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,900)
+}
 function sbSave(){
  if(!SB.projectId||!SB.docId||!SB.dirty)return Promise.resolve(true);
+ if(!sbHasContent()&&!SB.hasPersistedContent){SB.dirty=false;SW_STORAGE.removeItem(sbDraftKey());sbStatus("尚无填写内容，不保存空白分镜头");return Promise.resolve(true)}
  if(SB.saving)return SB.inflight||Promise.resolve(false);
  SB.saving=true;SB.dirty=false;sbStatus("正在同步…");
- var current=sbModel(),request=A().docs.save(SB.projectId,SB.docId,{content:current,rev:SB.rev});
- SB.inflight=request.then(function(r){SB.rev=r.rev;SB.updatedAt=r.updatedAt||SB.updatedAt;try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&JSON.stringify(draft.content)===JSON.stringify(current))SW_STORAGE.removeItem(sbDraftKey())}catch(_){}sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，本地草稿已保留");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
+ var current=sbModel(),virtualId=SB.docId;
+ var request=SB.virtual?A().docs.create(SB.projectId,{materialType:"分镜头创作",title:"分镜头",content:current}).then(function(doc){
+  SB.docId=doc.id;SB.virtual=false;SB.hasPersistedContent=true;SB.updatedAt=doc.updatedAt;SB.rev=Date.parse(doc.updatedAt)||Date.now();SW_STORAGE.removeItem("sw_storyboard_draft_"+SB.projectId+":"+virtualId);saveWorkspaceRoute("s-storyboard");return{rev:SB.rev,updatedAt:SB.updatedAt}
+ }):A().docs.save(SB.projectId,SB.docId,{content:current,rev:SB.rev});
+ SB.inflight=request.then(function(r){SB.rev=r.rev||SB.rev;SB.updatedAt=r.updatedAt||SB.updatedAt;SB.hasPersistedContent=sbHasContent();try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&JSON.stringify(draft.content)===JSON.stringify(current))SW_STORAGE.removeItem(sbDraftKey())}catch(_){}sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，本地草稿已保留");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
  return SB.inflight;
 }
 function sbLoad(project,doc){
- SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
- return A().docs.get(project.id,doc.id).then(function(r){
-  SB.rev=r.rev;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;
+ SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;SB.virtual=!!doc.virtual;SB.hasPersistedContent=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
+ var load=doc.virtual?Promise.resolve({rev:0,updatedAt:null,content:null}):A().docs.get(project.id,doc.id);
+ return load.then(function(r){
+  SB.rev=r.rev||0;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;SB.hasPersistedContent=!!(!doc.virtual&&m&&m.l&&m.l[0]&&m.l[0].some(function(shot){return(shot||[]).slice(1).some(function(value){return String(value||"").trim()})}));
   try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&draft.content&&draft.at>Date.parse(r.updatedAt||0)){m=sane("storyboard",draft.content);SB.dirty=true}}catch(_){}
   SB.shots=m&&m.l&&m.l[0]?m.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];
   $("sb-doc-title").textContent=doc.name;$("sb-project-title").textContent=project.title;
@@ -2407,6 +2417,7 @@ function openStoryboardHome(restore,route){
   select.value=project.id;sbStatus("正在恢复上次的分镜头…");
   A().docs.list(project.id).then(function(docs){
    var doc=docs.find(function(d){return d.id===route.storyboardDocId});
+   if(!doc&&route.storyboardDocId==="virtual-storyboard")doc={id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};
    if(!doc)throw new Error("原分镜头资料已不存在");
    $("sb-work").hidden=false;return sbLoad(project,doc)
   }).catch(function(e){sbStatus("恢复失败："+e.message);toast("分镜头页面恢复失败："+e.message)})
@@ -2424,11 +2435,11 @@ $("sb-open").onclick=function(){
  prepare.then(function(p){project=p;return A().docs.list(project.id)}).then(function(ds){
   var existing=ds.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||b.createdAt||0)-Date.parse(a.updatedAt||a.createdAt||0)})[0];
   if(existing)return existing;
-  return A().docs.create(project.id,{materialType:"分镜头创作",title:"分镜头"});
+  return{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};
  }).then(function(doc){return sbLoad(project,doc)}).then(function(){b.disabled=false}).catch(function(e){b.disabled=false;sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
-$("sb-version").onclick=async function(){if(!SB.docId)return;var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("已有一个分镜头历史版本。新版本将替换旧版本，且只保留30天。继续吗？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("分镜头历史版本已保存")}catch(e){toast("创建分镜头版本失败："+e.message)}};
-$("sb-history").onclick=async function(){if(!SB.docId)return;try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("没有可恢复的分镜头历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");if(!confirm("恢复到 "+at+" 保存的分镜头版本？恢复前内容会替换为新的历史版本。"))return;var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=content&&content.l&&content.l[0]?content.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}};
+$("sb-version").onclick=async function(){if(!SB.docId||SB.virtual||!SB.hasPersistedContent){toast("尚无已保存的分镜头内容，不能创建历史版本");return}var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("已有一个分镜头历史版本。新版本将替换旧版本，且只保留30天。继续吗？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("分镜头历史版本已保存")}catch(e){toast("创建分镜头版本失败："+e.message)}};
+$("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前没有可恢复的分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("没有可恢复的分镜头历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");if(!confirm("恢复到 "+at+" 保存的分镜头版本？恢复前内容会替换为新的历史版本。"))return;var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=content&&content.l&&content.l[0]?content.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}};
 $("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","","",""]);sbRender();sbQueueSave()};
 $("sb-export").onclick=function(){
  var shots=SB.shots.map(function(shot){return(shot||[]).map(function(v){return String(v||"").trim()})}).filter(function(shot){return shot.slice(1).some(Boolean)});
