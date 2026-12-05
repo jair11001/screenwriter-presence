@@ -236,7 +236,7 @@ console.log('Worker auth round-trip passed: register, login, previous-session re
 authUser = null
 const adminRegistration = await app.request('/api/auth/register', {
   method:'POST', headers:{'content-type':'application/json'},
-  body:JSON.stringify({email:'2301659986@qq.com',password:'correct-horse-battery-staple'}),
+  body:JSON.stringify({email:'2301659986@qq.com',password:'correct-horse-battery-staple',professionalIdentity:'老师'}),
 }, authEnv)
 assert.equal(adminRegistration.status,201)
 assert.equal((await adminRegistration.json()).user.role,'admin','the single configured administrator email receives admin role on registration')
