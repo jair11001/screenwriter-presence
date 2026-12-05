@@ -565,7 +565,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-scope-note summary span,.festival-weekly-note summary span{color:var(--mute);font-size:10px}
 .festival-scope-note p,.festival-weekly-note p{margin:0;padding:0 14px 10px;color:var(--mute);font-size:10px;line-height:1.8}
 .festival-weekly-note>div{padding-top:8px}
-.festival-toolbar{display:flex;align-items:flex-end;gap:12px;margin:20px 0 12px}
+\n.festival-type-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px;padding:8px 0 10px;border-bottom:1px solid var(--line2)}\n.festival-type-tabs button{padding:7px 12px;border:1px solid var(--line2);border-radius:4px;color:var(--mute);font-size:11px;white-space:nowrap;transition:.2s}\n.festival-type-tabs button.on{border-color:rgba(207,174,114,.48);background:rgba(207,174,114,.1);color:var(--gold2)}\n.festival-toolbar .festival-filter-wrap{width:min(220px,30%)}\n.festival-card-meta span:first-child{color:var(--gold2);font-size:10px}\n@media(max-width:760px){.festival-toolbar{align-items:stretch;flex-direction:column;gap:8px}.festival-toolbar .festival-filter-wrap{width:100%}.festival-type-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.festival-type-tabs button{flex:none}.festival-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:520px){.festival-card-grid{grid-template-columns:minmax(0,1fr)}}\n.festival-toolbar{display:flex;align-items:flex-end;gap:12px;margin:20px 0 12px}
 .festival-search-wrap{flex:1}
 .festival-search{width:100%;margin:0}
 .festival-filter-wrap{width:min(260px,32%)}
@@ -1396,36 +1396,37 @@ function renderFestivalCatalogue(){
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展档案…";return}
  var festivals=data.festivals||[];
  var toolbar=document.createElement("div");toolbar.className="festival-toolbar";
- toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、获奖影片与年份</span><input class="in festival-search" type="search" placeholder="节展、影片、导演、奖项或年份" aria-label="检索电影节展与获奖档案"></label><label class="festival-filter-wrap"><span>节展类别</span><select class="in festival-category-filter" aria-label="按节展类别筛选"><option value="">全部类别</option></select></label><label class="festival-filter-wrap"><span>档案状态</span><select class="in festival-archive-filter" aria-label="按档案状态筛选"><option value="">全部档案</option><option value="has">已有获奖档案</option><option value="pending">待补录获奖名单</option><option value="noncompetitive">非竞赛型策展展映</option></select></label>';
+ toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、奖项、影片与年份</span><input class="in festival-search" type="search" placeholder="名称、影片、导演、奖项或年份" aria-label="检索电影节展与获奖档案"></label><label class="festival-filter-wrap"><span>档案状态</span><select class="in festival-archive-filter" aria-label="按档案状态筛选"><option value="">全部档案</option><option value="has">已有获奖档案</option><option value="pending">待补录获奖名单</option><option value="noncompetitive">非竞赛型策展展映</option></select></label>';
  root.appendChild(toolbar);
  var regions=["全部板块","中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"],regionBar=document.createElement("div");regionBar.className="festival-region-tabs";regions.forEach(function(region,i){var b=document.createElement("button");b.type="button";b.dataset.regionFilter=region;b.className=i===0?"on":"";b.textContent=region;regionBar.appendChild(b)});root.appendChild(regionBar);
- var categorySelect=root.querySelector(".festival-category-filter"),archiveSelect=root.querySelector(".festival-archive-filter"),categories=Array.from(new Set(festivals.map(function(f){return f.category}).filter(Boolean))).sort();categories.forEach(function(category){var o=document.createElement("option");o.value=category;o.textContent=category;categorySelect.appendChild(o)});
+ var sectionDefs=[{id:"",label:"全部类型"},{id:"电影奖项",label:"电影奖项"},{id:"影视综合奖项",label:"影视综合奖项"},{id:"电影节展",label:"电影节展"},{id:"电视奖项",label:"电视奖项"},{id:"文学奖项",label:"文学奖项"},{id:"综合文艺奖项",label:"综合文艺奖项"}],typeBar=document.createElement("div");typeBar.className="festival-type-tabs";sectionDefs.forEach(function(item,i){var b=document.createElement("button");b.type="button";b.dataset.sectionFilter=item.id;b.className=i===0?"on":"";b.textContent=item.label;typeBar.appendChild(b)});root.appendChild(typeBar);
+ var archiveSelect=root.querySelector(".festival-archive-filter");
  var count=document.createElement("div");count.className="festival-filter-count";root.appendChild(count);
  var grid=document.createElement("div");grid.className="festival-directory-grid";root.appendChild(grid);
- var activeRegion="全部板块",search=root.querySelector(".festival-search");
+ var activeRegion="全部板块",activeSection="",search=root.querySelector(".festival-search");
  function renderCards(){
-  var q=search.value.trim().toLowerCase(),category=categorySelect.value,archive=archiveSelect.value;
-  var filtered=festivals.filter(function(f){var editions=f.awards||[],status=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录"),archiveText=editions.map(function(e){return[e.year,e.edition,e.jury,e.theme,(e.films||[]).map(function(x){return[x.title,(x.awards||[]).join(" "),x.director,x.writer].join(" ")}).join(" ")].join(" ")}).join(" "),text=[f.name,f.id,f.region,f.category,f.tier,f.intro,f.startYear,status,archiveText].join(" ").toLowerCase(),archiveMatch=!archive||(archive==="has"?status==="已有获奖档案":archive==="pending"?status==="获奖档案待补录":archive==="noncompetitive"?status==="非竞赛型节展":true);return(activeRegion==="全部板块"||f.region===activeRegion)&&(!category||f.category===category)&&archiveMatch&&(!q||text.indexOf(q)>=0)});
-  count.textContent="显示 "+filtered.length+" / "+festivals.length+" 项节展";
+  var q=search.value.trim().toLowerCase(),archive=archiveSelect.value;
+  var filtered=festivals.filter(function(f){var editions=f.awards||[],status=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录"),archiveText=editions.map(function(e){return[e.year,e.edition,e.jury,e.theme,(e.films||[]).map(function(x){return[x.title,(x.awards||[]).join(" "),x.director,x.writer].join(" ")}).join(" ")].join(" ")}).join(" "),text=[f.name,f.id,f.region,f.section,f.subcategory,f.category,f.tier,f.intro,f.startYear,status,archiveText].join(" ").toLowerCase(),archiveMatch=!archive||(archive==="has"?status==="已有获奖档案":archive==="pending"?status==="获奖档案待补录":archive==="noncompetitive"?status==="非竞赛型节展":true);return(activeRegion==="全部板块"||f.region===activeRegion)&&(!activeSection||f.section===activeSection)&&archiveMatch&&(!q||text.indexOf(q)>=0)});
+  count.textContent="显示 "+filtered.length+" / "+festivals.length+" 项资料";
   grid.replaceChildren();
   if(!filtered.length){var empty=document.createElement("p");empty.className="festival-empty";empty.textContent="没有找到符合条件的节展，请调整筛选条件。";grid.appendChild(empty);return}
   var orderedRegions=regions.slice(1);
   orderedRegions.forEach(function(region){
-   var items=filtered.filter(function(f){return f.region===region});if(!items.length)return;
+   var items=filtered.filter(function(f){return f.region===region}).sort(function(a,b){return(a.sortOrder??500)-(b.sortOrder??500)||a.name.localeCompare(b.name,"zh")});if(!items.length)return;
    var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(region)+'</span><small>'+items.length+' 项</small>';section.appendChild(head);
    var cards=document.createElement("div");cards.className="festival-card-grid";
    items.forEach(function(f){
     var editions=f.awards||[],filmCount=editions.reduce(function(n,e){return n+(e.films||[]).length},0),latest=editions.slice().sort(function(a,b){return b.year-a.year})[0],latestInfo=f.latestEdition||null;
     var archiveLabel=editions.length?(latest?latest.year+" 最新获奖档案":"已有获奖档案"):(latestInfo?latestInfo.year+" 届次资料":"获奖档案待补");
     var status=f.archiveStatus|| (editions.length?"已有获奖档案":latestInfo?"获奖档案待核验":"待补充");
-    var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.category+" "+f.tier+" "+f.intro+" "+status).toLowerCase();
-    card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.category||"电影节展")+'</span><span>'+esc(f.tier||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro||"")+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"年份待核验")+'</span><b class="'+(editions.length?"has-archive":status==="非竞赛型节展"?"non-competitive":"needs-archive")+'">'+esc(status)+'</b></div><small>'+esc(archiveLabel)+' · '+editions.length+' 届获奖档案 · '+filmCount+' 条影片记录</small>';
+    var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.section+" "+f.subcategory+" "+f.category+" "+f.tier+" "+f.intro+" "+status).toLowerCase();
+    card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro||"")+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"年份待核验")+'</span><b class="'+(editions.length?"has-archive":status==="非竞赛型节展"?"non-competitive":"needs-archive")+'">'+esc(status)+'</b></div><small>'+esc(archiveLabel)+' · '+editions.length+' 届获奖档案 · '+filmCount+' 条影片记录</small>';
     cards.appendChild(card);
    });section.appendChild(cards);grid.appendChild(section);
   });
  }
  regionBar.addEventListener("click",function(e){var b=e.target.closest("[data-region-filter]");if(!b)return;activeRegion=b.dataset.regionFilter;regionBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});
- search.addEventListener("input",renderCards);categorySelect.addEventListener("change",renderCards);archiveSelect.addEventListener("change",renderCards);
+ typeBar.addEventListener("click",function(e){var b=e.target.closest("[data-section-filter]");if(!b)return;activeSection=b.dataset.sectionFilter;typeBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});\n search.addEventListener("input",renderCards);archiveSelect.addEventListener("change",renderCards);
  root.onclick=function(e){var b=e.target.closest("[data-festival-id]");if(b)renderFestivalDetail(b.dataset.festivalId)};
  renderCards();
 }
@@ -1435,7 +1436,7 @@ function renderFestivalDetail(id){
  var back=document.createElement("button");back.className="btn festival-back";back.type="button";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
  var editions=(f.awards||[]).slice().sort(function(a,b){return b.year-a.year}),filmCount=editions.reduce(function(n,e){return n+(e.films||[]).length},0),latest=editions[0],latestInfo=f.latestEdition||null;
  var archiveStatus=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录");var hero=document.createElement("section");hero.className="festival-detail-hero";
- hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.category)+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(f.intro||"")+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"待核验")+'</b></div><div><small>档案状态</small><b>'+esc(archiveStatus)+'</b></div><div><small>最新获奖年份</small><b>'+esc(f.latestVerifiedAwardYear||"待核验")+'</b></div><div><small>已录入届次</small><b>'+editions.length+'</b></div><div><small>影片记录</small><b>'+filmCount+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方历史档案 ↗</a></div>';
+ hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(f.intro||"")+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"待核验")+'</b></div><div><small>档案状态</small><b>'+esc(archiveStatus)+'</b></div><div><small>最新获奖年份</small><b>'+esc(f.latestVerifiedAwardYear||"待核验")+'</b></div><div><small>已录入届次</small><b>'+editions.length+'</b></div><div><small>影片记录</small><b>'+filmCount+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方历史档案 ↗</a></div>';
  root.appendChild(hero);
  if(archiveStatus==="获奖档案待补录"&&editions.length){var partial=document.createElement("div");partial.className="festival-partial-note";partial.innerHTML='<b>部分获奖记录已核验</b><span>当前展示已确认的获奖结果；其他奖项或完整获奖名单仍在核对中。请以本届官方公告和后续补录为准。</span>';root.appendChild(partial)}
  if(latestInfo){
