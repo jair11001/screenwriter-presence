@@ -68,6 +68,9 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=moderate
+
       - name: Verify Worker source and API
         run: npm run check:worker
 
@@ -122,6 +125,7 @@ jobs:
       - name: Install production browser QA runner
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1
+          npm audit --audit-level=moderate
           google-chrome --version
 
       - name: Run real production browser QA with an ephemeral isolated account
