@@ -991,10 +991,93 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .pitch-material-card footer b.under{color:var(--warn)}
 @media(max-width:760px){.festival-work-grid{grid-template-columns:1fr}}
 
+
+/* ---------- 双皮肤与中文排版基线 ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+p,li,dd,dt,small,.mute,.desc,.intro,.note,.resource-note,.festival-field-note,.festival-detail-intro,.pitch-material-card p,.production-sheet p{
+ line-break:strict;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty
+}
+h1,h2,h3,h4,.sec,.sb-head h1,.festival-detail-hero h2,.resources-top h1{
+ text-wrap:balance;overflow-wrap:anywhere
+}
+article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.production-sheet-card{min-width:0}
+#skin-switch{
+ position:fixed;top:12px;right:16px;z-index:240;display:inline-flex;align-items:center;gap:7px;
+ padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+ background:rgba(17,27,23,.9);color:var(--gold2);font:500 11px/1.2 var(--sans);
+ letter-spacing:.05em;box-shadow:0 5px 18px rgba(0,0,0,.18);backdrop-filter:blur(14px);
+ transition:background .2s,color .2s,border-color .2s,transform .2s
+}
+#skin-switch:hover{border-color:var(--gold);transform:translateY(-1px)}
+#skin-switch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.app-boot #skin-switch{display:none}
+#s-edit .top{padding-right:104px}
+:root[data-skin="paper"]{
+ color-scheme:light;
+ --ink:#f2efe6;--bg2:#e8e4d9;--panel:#fbf9f2;--panel2:#f1ede3;
+ --line:rgba(105,82,47,.2);--line2:rgba(55,60,49,.13);
+ --tx:#292d27;--mute:#70776d;--gold:#9a7544;--gold2:#76582f;
+ --bad:#a64d43;--ok:#4e795b;--screen:#f2efe6;--sc:#292d27
+}
+:root[data-skin="paper"] body{background:var(--ink);color:var(--tx)}
+:root[data-skin="paper"] body::after{opacity:.025}
+:root[data-skin="paper"] #app-boot{background:radial-gradient(100% 80% at 50% 0%,#e2dfd4,var(--ink) 68%)}
+:root[data-skin="paper"] #app-boot .boot-mark{color:var(--gold2)}
+:root[data-skin="paper"] #s-auth{background:radial-gradient(110% 90% at 20% 0%,#e4e0d5,var(--ink) 65%)}
+:root[data-skin="paper"] .slate{background:rgba(255,255,255,.62);color:var(--tx);box-shadow:0 8px 28px rgba(70,60,40,.06)}
+:root[data-skin="paper"] .card{background:rgba(255,253,247,.94);border-color:var(--line);box-shadow:0 28px 70px rgba(65,57,41,.12)}
+:root[data-skin="paper"] .in{background:rgba(255,255,255,.78);color:var(--tx);border-color:var(--line)}
+:root[data-skin="paper"] .in::placeholder{color:#92958a}
+:root[data-skin="paper"] .btn{color:var(--tx);background:rgba(255,255,255,.38)}
+:root[data-skin="paper"] .btn.pri{color:#fffdf7;background:linear-gradient(#9a7544,#806039)}
+:root[data-skin="paper"] .rail{background:rgba(247,245,238,.97);box-shadow:8px 0 28px rgba(60,55,43,.08)}
+:root[data-skin="paper"] .rail .mk{color:var(--gold2)}
+:root[data-skin="paper"] .rail button::before{border-color:rgba(78,82,70,.42);background:rgba(78,82,70,.08)}
+:root[data-skin="paper"] .rail button.on,
+:root[data-skin="paper"] .rail button:hover{background:rgba(154,117,68,.1);color:#5e482a}
+:root[data-skin="paper"] .rail .rail-brand{border-color:var(--line2)}
+:root[data-skin="paper"] #s-home{background:radial-gradient(100% 70% at 50% -10%,#e5e2d7,var(--ink) 65%)}
+:root[data-skin="paper"] .last{background:linear-gradient(120deg,#e6e9df,#f8f5ed);border-color:var(--line)}
+:root[data-skin="paper"] .last .beam{opacity:.12}
+:root[data-skin="paper"] .pj{background:var(--panel);border-color:var(--line2);box-shadow:0 8px 24px rgba(60,55,43,.035)}
+:root[data-skin="paper"] .pj::before{color:rgba(120,91,52,.07)}
+:root[data-skin="paper"] .sk{background:linear-gradient(100deg,#e7e4da 30%,#f5f2e9 50%,#e7e4da 70%);background-size:300% 100%}
+:root[data-skin="paper"] .workspace-page{background:radial-gradient(100% 70% at 80% 0%,rgba(129,145,119,.12),transparent 60%),var(--ink)}
+:root[data-skin="paper"] #s-storyboard{background:radial-gradient(100% 70% at 50% -10%,#e5e2d7,var(--ink) 65%)}
+:root[data-skin="paper"] #s-edit{background:var(--ink)}
+:root[data-skin="paper"] #s-edit .top{background:rgba(248,246,239,.96)}
+:root[data-skin="paper"] #s-edit .side,
+:root[data-skin="paper"] #s-edit .panel{background:var(--bg2)}
+:root[data-skin="paper"] #s-edit .stage{background:radial-gradient(110% 60% at 50% -5%,#e5e8df,var(--ink) 70%)}
+:root[data-skin="paper"] #s-edit .tb{background:rgba(235,232,222,.94)}
+:root[data-skin="paper"] #s-edit .paper{background:linear-gradient(180deg,#f7f5ec,#efede4);color:#292d27;box-shadow:0 0 55px rgba(120,103,70,.08),0 24px 60px rgba(60,55,43,.12)}
+:root[data-skin="paper"] .sb-head,
+:root[data-skin="paper"] .sb-work{border-color:var(--line)}
+:root[data-skin="paper"] .sb-shot,
+:root[data-skin="paper"] .sb-field,
+:root[data-skin="paper"] .festival-work,
+:root[data-skin="paper"] .festival-pending,
+:root[data-skin="paper"] .library-book-reading,
+:root[data-skin="paper"] .library-policy-grid article,
+:root[data-skin="paper"] .library-writer-grid article,
+:root[data-skin="paper"] .production-sheet-card,
+:root[data-skin="paper"] .pitch-material-card,
+:root[data-skin="paper"] .admin-storage-panel,
+:root[data-skin="paper"] .admin-metric-card{
+ background:var(--panel);border-color:var(--line2);color:var(--tx)
+}
+:root[data-skin="paper"] .achievement-slot{background:linear-gradient(145deg,#fbf9f2,#f0ede4);border-color:var(--line2)}
+:root[data-skin="paper"] .festival-work-top{border-color:var(--line2)}
+:root[data-skin="paper"] .festival-work>p span{color:var(--tx)}
+:root[data-skin="paper"] #skin-switch{background:rgba(251,249,242,.96);color:var(--gold2);border-color:var(--line);box-shadow:0 5px 18px rgba(60,55,43,.1)}
+@media(max-width:600px){#skin-switch{top:calc(7px + env(safe-area-inset-top,0px));right:8px;padding:6px 9px;font-size:10px}#s-edit .top{padding-right:92px}}
+@media(prefers-reduced-motion:reduce){#skin-switch{transition:none}#skin-switch:hover{transform:none}}
+
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
 
+<button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button>
 <section id="s-auth" hidden>
  <div class="hero"><div class="beam"></div>
   <div class="word rise" style="--d:0">编剧在场</div>
@@ -2884,6 +2967,21 @@ function bootWorkspace(){
  }
  retry.onclick=connect;connect();
 }
+
+/* ---------- 全站皮肤状态：单一持久化入口 ---------- */
+(function initSkinSwitcher(){
+ var root=document.documentElement,key="sw_skin_preference_v1",button=document.getElementById("skin-switch"),label=document.getElementById("skin-switch-label");
+ function applySkin(value,persist){
+  var skin=value==="paper"?"paper":"dark";
+  root.setAttribute("data-skin",skin);
+  if(label)label.textContent=skin==="paper"?"深色":"纸本";
+  if(button){button.setAttribute("aria-label",skin==="paper"?"切换到深色皮肤":"切换到纸本皮肤");button.setAttribute("aria-pressed",skin==="paper"?"true":"false");button.title=skin==="paper"?"切换到深色皮肤":"切换到纸本皮肤"}
+  if(persist)SW_STORAGE.setItem(key,skin);
+ }
+ applySkin(SW_STORAGE.getItem(key)||"dark",false);
+ if(button)button.addEventListener("click",function(){applySkin(root.getAttribute("data-skin")==="paper"?"dark":"paper",true)});
+})();
+
 /* ---------- 启动 ---------- */
 addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()});
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
