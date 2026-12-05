@@ -1,4 +1,4 @@
-import { PROJECT_MATERIAL_TEMPLATES, PROJECT_TYPES } from '../shared/project-material-templates'
+import { PROJECT_MATERIAL_TEMPLATES, PROJECT_TYPES } from '../shared/project-material-templates.ts'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
