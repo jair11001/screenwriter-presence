@@ -119,10 +119,10 @@ for (const [template, kind] of Object.entries(requiredSpecializedKinds)) {
 }
 const awardStart = appScript.indexOf('var ACHIEVEMENT_AWARDS=[')
 const awardEnd = appScript.indexOf('];', awardStart)
-const achievementAwards = vm.runInNewContext(appScript.slice(awardStart, awardEnd + 2) + '\\nACHIEVEMENT_AWARDS')
+const achievementAwards = vm.runInNewContext(appScript.slice(awardStart, awardEnd + 2) + '\nACHIEVEMENT_AWARDS')
 const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol){')
 const trophyEnd = appScript.indexOf('function openAchievementEditor(', trophyStart)
-const trophySvg = vm.runInNewContext(appScript.slice(trophyStart, trophyEnd) + '\\nachievementTrophySvg')
+const trophySvg = vm.runInNewContext(appScript.slice(trophyStart, trophyEnd) + '\nachievementTrophySvg')
 const awardKinds = achievementAwards.map(award => award.kind)
 assert.equal(new Set(awardKinds).size, awardKinds.length, 'each award must have its own trophy design key')
 const trophySilhouettes = achievementAwards.map(award => {
