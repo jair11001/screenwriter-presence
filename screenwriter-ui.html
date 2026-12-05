@@ -2922,18 +2922,49 @@ async function unzipEntry(buffer,wanted){
  }
  throw new Error("DOCX 中没有找到正文内容")
 }
-function parsePlainScript(text){
- var lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="";
+function parsePlainScript(text,formatType){
+ var cfg=SCRIPT_FORMATS[formatType]||SCRIPT_FORMATS["电影"],unit=cfg.unitKey||"s",type=String(formatType||"电影"),lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="",unmapped=0;
+ var screenplay=["电影","短片","电视剧","网络剧","网络微短剧","动画"].indexOf(type)>=0;
+ var stage=["话剧","戏曲剧本","音乐剧"].indexOf(type)>=0;
+ function add(key,value){if(value&&value.trim()){out.push([key,value.trim()]);last=key}}
+ function classify(line){
+  var m=line.match(/^(动作|现场画面|画面\/行动|画面\/动作|流程\/调度|舞台行动|程式行动|声音事件)\s*[：:]\s*(.*)$/);if(m)return["",m[2]];
+  m=line.match(/^(场景|段落|段落\/单元|节目环节|镜头段落|幕\/场|折\/场|场景\/声音段落)\s*[：:]\s*(.*)$/);if(m)return[unit,m[2]];
+  m=line.match(/^(人物|角色|采访对象|主持\/嘉宾|出镜人物|人物\/主体|行当人物|角色声部|人物声部)\s*[：:]\s*(.*)$/);if(m)return["c",m[2]];
+  m=line.match(/^(对白|同期声\/采访|同期声|采访|现场台词\/指令|口播\/同期声|对白\/口播|唱词\/念白|旁白\/内心声)\s*[：:]\s*(.*)$/);if(m)return["d",m[2]];
+  m=line.match(/^(解说\/旁白|解说|旁白|字幕\/屏显|字幕\/屏幕包装|字幕\/品牌信息|歌曲\/唱段|科介\/锣鼓|舞台提示|表演提示)\s*[：:]\s*(.*)$/);if(m)return["b",m[2]];
+  m=line.match(/^(资料\/声音提示|音乐\/转场|转场\/音乐|转场\/音乐|声音\/转场|音效\/音乐转场|上下场\/过门|音乐\/转场|转场)\s*[：:]\s*(.*)$/);if(m)return["t",m[2]];
+  return null;
+ }
  lines.forEach(function(raw){
-  var line=raw.trim();if(!line){if(out.length&&out[out.length-1][1]!=="")out.push(["",""]);last="";return}
-  if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^第[一二三四五六七八九十百0-9]+场/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){out.push(["s",line]);last="s";return}
-  if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){out.push(["b",line.replace(/^[（(]|[）)]$/g,"")]);last="b";return}
-  if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){out.push(["t",line]);last="t";return}
-  if(line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)&&!/^第.{1,5}场/.test(line)){out.push(["c",line]);last="c";return}
-  out.push([last==="c"||last==="b"?"d":"",line]);last=out[out.length-1][0]
+  var line=raw.trim();if(!line){last="";return}
+  var explicit=classify(line);if(explicit){add(explicit[0],explicit[1]);return}
+  if(screenplay){
+   if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^第[一二三四五六七八九十百0-9]+场/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){add(unit,line);return}
+   if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){add("b",line.replace(/^[（(]|[）)]$/g,""));return}
+   if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){add("t",line);return}
+   var speaker=line.match(/^([\u4e00-\u9fa5A-Z][\u4e00-\u9fa5A-Za-z0-9·]{0,11})(?:（(?:画外音|内心|OS|VO)）|\((?:OS|VO)\))?$/);
+   if(speaker&&line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)){add("c",line);return}
+   if(last==="c"||last==="b")add("d",line);else add("",line);
+   return;
+  }
+  if(stage){
+   if(/^第[一二三四五六七八九十百0-9]+[幕场折]/.test(line)||/^(第一幕|第二幕|第三幕|序幕|尾声|幕间|第.{1,6}场)$/.test(line)){add(unit,line);return}
+   if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){add("b",line);return}
+   if(/^(上场|下场|同上|众人|合唱|[一二三四五六七八九十]+人上)$/.test(line)){add("c",line);return}
+   var speaker=line.match(/^([\u4e00-\u9fa5A-Z][\u4e00-\u9fa5A-Za-z0-9·]{0,11})[：:]$/);
+   if(speaker){add("c",speaker[1]);return}
+   if(last==="c"||last==="b")add("d",line);else unmapped++;
+   return;
+  }
+  /* Documentary, variety, Vlog and commercial scripts are deliberately label-led:
+     an unclassified paragraph is not silently dumped into the first field. */
+  unmapped++;
  });
  while(out.length&&out[out.length-1][1]==="")out.pop();
- return{v:2,k:"script",b:out.length?out:[["s",""],["",""]]}
+ var model={v:2,k:"script",b:out.length?out:[[unit,""]]};
+ model.unmappedLines=unmapped;
+ return model
 }
 function docxHasNonTextParts(buffer){
  var view=new DataView(buffer),end=-1;for(var i=buffer.byteLength-22;i>=Math.max(0,buffer.byteLength-65558);i--){if(view.getUint32(i,true)===0x06054b50){end=i;break}}
@@ -2944,7 +2975,7 @@ function docxHasNonTextParts(buffer){
 }
 async function parseScriptFile(file){
  var ext=String(file.name||"").split(".").pop().toLowerCase();
- if(ext==="txt"){var plainText=await file.text();if(plainText.indexOf("\u0000")>=0)throw new Error("TXT 文件包含二进制内容，不是纯文本");return parsePlainScript(plainText)}
+ if(ext==="txt"){var plainText=await file.text();if(plainText.indexOf("\u0000")>=0)throw new Error("TXT 文件包含二进制内容，不是纯文本");return parsePlainScript(plainText,ST.proj&&ST.proj.type)}
  if(ext!=="docx")throw new Error("仅支持 Word（DOCX）和纯文本（TXT）文件");
  var buffer=await file.arrayBuffer();if(docxHasNonTextParts(buffer))throw new Error("DOCX 含图片、绘图、嵌入对象或其他非文本资源，请移除后重新导入");
  var xml=await unzipEntry(buffer,"word/document.xml"),doc=new DOMParser().parseFromString(xml,"application/xml");
@@ -2954,7 +2985,7 @@ async function parseScriptFile(file){
  var paragraphs=[].slice.call(doc.getElementsByTagNameNS(ns,"p"));
  var texts=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")});
  if(texts[1]==="电影文学剧本"){var marker=texts.findIndex(function(t,i){return i>1&&t.trim()==="电影剧本"});if(marker>=0)texts=texts.slice(marker+1)}
- return parsePlainScript(texts.join("\n"))
+ return parsePlainScript(texts.join("\n"),ST.proj&&ST.proj.type)
 }
 $("im").onclick=function(){$("script-file").click()};
 $("script-file").onchange=async function(){
