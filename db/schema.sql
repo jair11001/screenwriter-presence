@@ -183,3 +183,13 @@ create table if not exists user_presence (
   last_seen_at timestamptz not null default now()
 );
 create index if not exists user_presence_last_seen_idx on user_presence(last_seen_at desc);
+
+
+create table if not exists workbench_tool_data (
+  user_id uuid not null references users(id) on delete cascade,
+  tool_key varchar(32) not null check (tool_key in ('production','pitch')),
+  payload jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id,tool_key)
+);
+create index if not exists workbench_tool_data_updated_idx on workbench_tool_data(updated_at desc);
