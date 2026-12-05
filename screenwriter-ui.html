@@ -113,8 +113,7 @@ var SW_STORAGE=(function(){
  const BASE=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:8787":location.origin,KEY="sw_session_token";
  let token=SW_STORAGE.getItem(KEY)||"";
  const times=new Map();
- const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"stageOutline","分场大纲":"beats","分幕大纲":"stageOutline","分折大纲":"operaStructure","场次大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"script","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"hostGuest","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"programEpisode","环节设计与游戏规则":"gameDesign","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"vlogTheme","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"captureList","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"brandInfo","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"adScene","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"brandPlacement","声音与音乐设计":"sounddesign","制作执行与交付要求":"deliveryPlan"};
- function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
+  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers={};if(opts.headers){if(typeof Headers!=="undefined"&&opts.headers instanceof Headers)opts.headers.forEach(function(v,k){headers[k]=v});else Object.keys(opts.headers).forEach(function(k){headers[k]=opts.headers[k]})}headers["Content-Type"]="application/json";
   var publicAuth=path==="/api/auth/login"||path==="/api/auth/register",hadSession=!!token&&!publicAuth;if(token&&!publicAuth)headers.Authorization="Bearer "+token;
@@ -134,122 +133,7 @@ var SW_STORAGE=(function(){
  }
  function session(data){token=data.token||"";if(token)SW_STORAGE.setItem(KEY,token);return data.user}
  function project(p){return{id:p.id,title:p.title,type:p.project_type,status:p.status,updatedAt:p.updated_at,createdAt:p.created_at,targetWords:p.target_words}}
- function materialHint(title,type){
-  var hints={
-   "选题策划":"题材与类型 · 核心议题 · 核心冲突 · 目标观众 · 独特卖点",
-   "项目创意":"创意来源 · 核心表达 · 形式特色 · 实现路径",
-   "一句话故事":"主人公 · 行动目标 · 关键阻碍 · 类型看点",
-   "故事梗概":"起 · 承 · 转 · 合",
-   "内容主题与叙事视角":"本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点",
-   "项目梗概":"核心设定 · 主要人物 · 核心矛盾 · 故事走向",
-   "投稿梗概（300—500字）":"完整故事 · 人物行动 · 冲突发展 · 关键转折 · 结局",
-   "核心人物设定":"身份处境 · 核心欲望 · 内在需求 · 秘密经历 · 行动策略 · 主要阻力 · 人物弧光",
-   "人物小传":"姓名身份 · 成长经历 · 性格成因 · 现实处境 · 人物欲望 · 关键阻力 · 人物弧光",
-   "全剧人物小传":"姓名身份 · 成长经历 · 性格行为 · 现实处境 · 人物目标 · 关键阻力 · 人物弧光",
-   "角色设定":"角色身份 · 外形特征 · 性格动机 · 能力限制 · 动作习惯 · 视觉识别 · 角色变化",
-   "人物行当与角色小传":"人物姓名与身份 · 行当 · 性格与声口 · 身段与程式 · 人物弧光",
-   "人物关系表":"人物 A/B · 关系性质 · 核心矛盾 · 关系变化",
-   "故事大纲":"第一幕建置 · 第二幕对抗 · 第三幕解决",
-   "全剧故事大纲":"全剧主线 · 副线 · 阶段高潮 · 人物成长 · 终局",
-   "全剧结构":"幕次布局 · 核心转折 · 高潮安排 · 全剧收束",
-   "剪辑结构":"叙事视角 · 段落顺序 · 段落功能 · 节奏 · 声音结构",
-   "叙事大纲":"叙事主线 · 开篇进入 · 主要段落 · 关键变化 · 结尾方向",
-   "分场大纲":"场景时空 · 出场人物 · 场景任务 · 人物行动 · 戏剧变化",
-   "分幕大纲":"各幕目标 · 主要冲突 · 转折点 · 幕尾悬念",
-   "分折大纲":"折次结构 · 人物出入 · 关目安排 · 情绪递进",
-   "分集梗概":"集数 · 本集标题 · 分集梗概 · 核心冲突 · 结尾钩子",
-   "分集大纲":"全季主线 · 分集事件 · 人物变化 · 集尾钩子",
-   "集数规划":"总集数 · 单集结构 · 全季主线 · 阶段划分 · 人物变化",
-   "分集/分场大纲":"集数/场次 · 声音叙事主线 · 声音事件 · 悬念 · 段落结尾",
-   "场次大纲":"场次 · 戏剧情境 · 人物行动 · 歌曲位置 · 场次转折",
-   "跨集情节线索":"线索名称 · 首次出现 · 后续发展 · 关联人物 · 回收位置",
-   "核心议题":"核心追问 · 现实语境 · 不同立场 · 创作边界",
-   "拍摄对象":"对象身份 · 入选理由 · 可拍摄行动 · 接触授权 · 潜在风险",
-   "采访提纲":"采访对象 · 核心问题 · 追问方向 · 所需信息 · 现场备注",
-   "资料与史料":"资料名称 · 作者/机构 · 出处链接 · 时间版本 · 可信度与授权",
-   "事实核查记录":"待核实表述 · 当前证据 · 交叉验证 · 核查结论 · 处理记录",
-   "场景规划":"场景地点 · 叙事功能 · 人物行动 · 现场条件 · 拍摄限制",
-   "拍摄计划":"拍摄阶段 · 日期地点 · 拍摄对象 · 拍摄目标 · 人员资源 · 风险预案",
-   "拍摄脚本":"段落任务 · 画面内容 · 采访/解说 · 现场声 · 执行要点",
-   "视觉风格设定":"影像基调 · 画幅构图 · 摄影机运动 · 光线色彩 · 视觉参照",
-   "世界观设定":"时代时间 · 地理空间 · 社会结构 · 文化日常 · 特殊规则",
-   "剧种与声腔":"剧种流派 · 声腔体系 · 板式 · 音乐语言 · 使用原则",
-   "题材来源与史料":"原始出处 · 历史语境 · 版本差异 · 改编依据",
-   "唱词与念白":"人物行当 · 场次情境 · 板式韵律 · 唱词念白 · 表演提示",
-   "舞台提示与身段":"人物上下场 · 身段程式 · 舞台调度 · 锣鼓道具 · 转换提示",
-   "音乐唱腔设计":"唱段位置 · 板式声腔 · 情绪走向 · 伴奏锣鼓 · 音乐动机",
-   "核心概念与主题":"核心概念 · 主题命题 · 音乐化理由 · 风格参照 · 观众体验",
-   "歌曲清单与戏剧情境":"歌曲编号 · 演唱者 · 戏剧情境 · 戏剧任务 · 音乐风格 · 进入退出",
-   "歌词与唱段":"歌曲名称 · 演唱人物 · 戏剧情境 · 歌曲任务 · 歌词正文 · 音乐提示",
-   "舞台调度与场面设计":"舞台空间 · 人物走位 · 群戏组织 · 场面转换 · 技术需求",
-   "舞台调度":"空间与布景 · 人物走位 · 群戏组织 · 场面转换 · 技术需求",
-   "声音世界设定":"主要声场 · 声音视角 · 声音母题 · 静默设计 · 空间距离",
-   "对白与旁白":"说话者 · 声音位置 · 对白旁白正文 · 表演节奏 · 衔接提示",
-   "音效与音乐设计":"声音元素 · 出现位置 · 声音层次 · 进入退出 · 叙事功能",
-   "录音提示":"录音对象 · 收音重点 · 设备方式 · 现场干扰 · 文件备份",
-   "文学剧本":"场景标题 · 动作描写 · 人物 · 对白 · 转场",
-   "单集剧本":"本集目标 · 场景 · 动作 · 对白 · 集尾钩子",
-   "解说词":"解说段落 · 叙述信息 · 画面关系 · 语气节奏 · 事实依据",
-   "分镜头脚本":"镜号 · 时长 · 景别 · 运动方式 · 画面内容 · 光线 · 声音 · 备注",
-   "分镜头创作":"镜号 · 时长 · 景别 · 运动方式 · 画面内容 · 光线 · 声音 · 备注",
-   "话剧剧本":"幕场 · 人物出入 · 舞台行动 · 对白 · 舞台提示",
-   "戏曲剧本":"场次 · 人物行当 · 唱念做打 · 唱词念白 · 锣鼓提示",
-   "音乐剧剧本":"场次 · 对白 · 歌曲进入点 · 唱段行动 · 音乐转场",
-   "广播剧剧本":"人物对白 · 旁白 · 音效 · 音乐 · 声音转场",
-   "创作阐述":"创作缘起 · 主题表达 · 人物叙事选择 · 形式选择 · 现实意义",
-   "节目定位与受众":"节目类型 · 目标观众 · 播出场景 · 核心看点 · 差异化定位",
-   "常驻/飞行嘉宾关系":"常驻嘉宾 · 飞行嘉宾 · 关系基础 · 互动功能 · 出场安排",
-   "节目创意与核心机制":"核心创意 · 节目机制 · 参与方式 · 情绪体验 · 可持续性",
-   "节目规则与流程":"环节顺序 · 时长 · 规则 · 任务 · 淘汰/计分 · 衔接",
-   "主持人与嘉宾设定":"主持功能 · 嘉宾特质 · 人物关系 · 参与任务 · 现场反应",
-   "单期主题与内容策划":"单期主题 · 核心事件 · 环节安排 · 主要看点 · 情绪曲线",
-   "环节设计与游戏规则":"环节目标 · 参与者 · 规则 · 道具 · 判定方式 · 风险预案",
-   "现场执行台本":"时间码 · 主持串词 · 嘉宾任务 · 导播提示 · 机位/屏幕 · 现场调度",
-   "主持串词与嘉宾任务":"主持词 · 嘉宾行动 · 提问/回应 · 转场句 · 现场提示",
-   "舞美与视听包装":"舞台空间动线 · 视觉主题 · 灯光方案 · 屏幕图文 · 音乐音效 · 转场技术",
-   "拍摄及后期方案":"机位规划 · 拍摄流程 · 素材管理 · 剪辑结构 · 包装交付 · 执行风险",
-   "账号/栏目定位":"账号主题 · 目标受众 · 内容边界 · 个人视角 · 视听风格 · 更新节奏",
-   "内容主题与叙事视角":"本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点",
-   "人物与出镜设定":"出镜身份背景 · 出镜目标 · 人物关系 · 表达方式 · 可呈现经历 · 授权隐私 · 出镜风险",
-   "拍摄地点与行动路线":"地点 · 行动路线 · 时间安排 · 可拍事件 · 现场限制",
-   "素材采集清单":"必拍画面 · 现场声 · 采访/口播 · 补拍素材 · 授权与备份",
-   "段落结构与节奏":"开场 · 进入主题 · 行动过程 · 变化/发现 · 收束",
-   "Vlog正文脚本":"镜头段落 · 画面 · 口播/同期声 · 字幕 · 声音/剪辑提示",
-   "口播与旁白":"叙述视角 · 口语节奏 · 信息量 · 画面关系 · 情绪变化",
-   "镜头及现场声提示":"镜号 · 时长 · 景别 · 运动方式 · 画面内容 · 光线 · 现场/同期声 · 补拍备注",
-   "剪辑与字幕设计":"素材顺序 · 节奏 · 字幕信息 · 音乐 · 转场 · 片尾",
-   "发布文案与封面方向":"标题 · 发布文案 · 封面主体 · 核心信息 · 平台适配",
-   "品牌与产品资料":"品牌定位 · 产品功能 · 核心卖点 · 事实依据 · 禁用表述",
-   "传播目标与受众":"传播目标 · 目标人群 · 使用场景 · 行为期待 · 衡量指标",
-   "核心创意与传播主张":"创意概念 · 核心主张 · 情绪价值 · 记忆点 · 传播语",
-   "创意阐述":"洞察 · 创意策略 · 叙事形式 · 视听表达 · 品牌关联",
-   "人物/场景设定":"人物功能 · 场景价值 · 产品关系 · 拍摄可行性",
-   "分段/分镜脚本":"镜头编号 · 时长 · 景别与运动 · 画面动作 · 产品露出 · 光线色彩 · 声音音乐 · 字幕备注",
-   "画面与动作设计":"构图 · 动作 · 产品细节 · 色彩 · 光线 · 视觉记忆点",
-   "对白/旁白/字幕":"对白 · 口播 · 旁白 · 屏幕文字 · 品牌信息",
-   "品牌露出与产品信息":"露出时点 · 产品信息 · 视觉识别 · 法务审核 · 露出时长",
-   "声音与音乐设计":"音乐方向 · 声音标识 · 音效 · 旁白 · 混音要求",
-   "制作执行与交付要求":"时长规格 · 画幅 · 平台版本 · 素材清单 · 版权授权 · 交付节点"
-  };
-  if(title==="项目创意")return "创意来源 · 核心表达 · 形式特色 · 实现路径";
-  if(title==="节目定位与受众")return "节目类型与定位 · 目标观众与观看场景 · 核心机制与单期结构 · 主持嘉宾关系与核心看点 · 制作可行性与差异化定位";
-  if(title==="节目创意与核心机制")return "核心创意 · 节目机制 · 参与方式 · 情绪体验 · 可持续性";
-  if(title==="账号/栏目定位")return "账号/栏目主题 · 目标受众 · 内容边界 · 个人视角 · 更新节奏";
-  if(title==="传播目标与受众")return "传播目标 · 目标人群 · 使用场景 · 行为期待 · 衡量指标";
-  if(title==="核心创意与传播主张")return "创意概念 · 核心主张 · 情绪价值 · 记忆点 · 传播语";
-  if(title==="选题策划"&&ST.proj&&ST.proj.type==="Vlog")return "本期选题 · 栏目关联 · 创作者视角 · 拍摄行动与叙事路径 · 视听呈现 · 发布策略";
-  if(title==="选题策划"&&ST.proj){
-   if(ST.proj.type==="纪录片")return "现实议题 · 观察视角 · 拍摄对象 · 现场事件 · 资料核实 · 伦理边界";
-   if(ST.proj.type==="动画")return "核心概念 · 世界规则 · 角色视觉 · 类型体验 · 影像形式 · 制作可行性";
-   if(["话剧","戏曲剧本","音乐剧"].includes(ST.proj.type))return "戏剧命题 · 戏剧情境 · 核心冲突 · 舞台呈现 · 观众体验 · 演出条件";
-   if(ST.proj.type==="广播剧")return "声音创意 · 听觉视角 · 人物声音 · 声音事件 · 目标听众 · 制作可行性";
-   if(ST.proj.type==="网络微短剧")return "核心设定 · 主角目标 · 持续冲突 · 单集钩子 · 人物反转 · 集数节奏";
-   if(ST.proj.type==="综艺")return "节目定位 · 目标观众 · 核心机制 · 环节设计 · 嘉宾关系 · 可持续看点";
-   if(ST.proj.type==="Vlog")return "栏目定位 · 个人视角 · 本期主题 · 可拍行动 · 真实细节 · 发布平台";
-   if(ST.proj.type==="广告短片")return "品牌洞察 · 传播目标 · 核心主张 · 创意概念 · 产品露出 · 交付规格";
-  }
-  return hints[title]||hints[type]||"核心内容 · 关键细节 · 依据来源 · 待解决问题";
- }
+ function materialTemplate(name,templates){return(templates||[]).find(function(item){return item&&item.name===name})||null}
  function group(n){if(/选题|一句话|梗概|项目创意|核心议题|核心概念/.test(n))return"前期策划";if(/人物|角色|关系|行当/.test(n))return"人物与关系";if(/大纲|结构|分集|集数|场景规划|情节线索/.test(n))return"结构设计";if(/剧本|解说词|唱词|歌词|对白/.test(n))return"正文创作";if(/拍摄|分镜|剪辑|视觉|声音|录音|舞台调度|身段|声腔|音乐/.test(n))return"视听与制作设计";if(/史料|资料|核查|采访|对象/.test(n))return"采风与资料核查";return"创作资料"}
  function plain(c){if(!c)return"";if(c.k==="script")return(c.b||[]).map(function(x){return x[1]||""}).join("\n");var a=(c.f||[]).filter(Boolean);(c.l||[]).forEach(function(x){x.forEach(function(y){a=a.concat(y)})});return a.join("\n")}
  function download(name,mime,data){var u=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)}
@@ -363,9 +247,7 @@ var SW_STORAGE=(function(){
   error("不支持该导出格式，未生成伪格式文件")
  }
  window.ScreenwriterAPI={
-  materialHint:materialHint,
   materialGroup:group,
-  materialKind:function(name){return kinds[name]||"notes"},
   auth:{
    me:async function(){if(!token)return null;try{return(await req("/api/auth/me")).user}catch(e){if(e.status===401)return null;throw e}},
    login:async function(v){return session(await req("/api/auth/login",{method:"POST",body:JSON.stringify(v)}))},
@@ -386,9 +268,9 @@ var SW_STORAGE=(function(){
    restoreHistory:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/restore",{method:"POST",body:"{}"})}
   },
   docs:{
-   list:async function(id){var response=await req("/api/projects/"+encodeURIComponent(id)+"/materials"),rows=response.materials||[];times.clear();var docs=rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",templateId:m.material_type||m.title,status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}});docs.availableTemplates=Array.isArray(response.templates)?response.templates:[];return docs},
+   list:async function(id){var response=await req("/api/projects/"+encodeURIComponent(id)+"/materials"),rows=response.materials||[],templates=Array.isArray(response.templates)?response.templates:[];times.clear();var docs=rows.map(function(m){times.set(m.id,m.updated_at);var meta=materialTemplate(m.material_type||m.title,templates);return{id:m.id,name:m.title,hint:meta&&meta.hint||"核心内容 · 关键细节 · 依据来源 · 待解决问题",group:group(m.title),kind:meta&&meta.renderer||"notes",renderer:meta&&meta.renderer||"notes",templateId:m.material_type||m.title,status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}});docs.availableTemplates=templates;return docs},
    get:async function(projectId,id){var m=(await req("/api/materials/"+encodeURIComponent(id))).material;times.set(id,m.updated_at);return{content:m.content_json&&Object.keys(m.content_json).length?m.content_json:null,rev:Date.parse(m.updated_at)||0,updatedAt:m.updated_at}},
-   create:async function(projectId,v){var payload={materialType:v.materialType,title:v.title};if(v.content){payload.contentJson=v.content;payload.plainText=plain(v.content)}var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify(payload)})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",templateId:m.material_type||m.title,materialType:m.material_type,updatedAt:m.updated_at,status:m.plain_text?1:0}},
+   create:async function(projectId,v){var payload={materialType:v.materialType,title:v.title};if(v.content){payload.contentJson=v.content;payload.plainText=plain(v.content)}var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify(payload)})).material;times.set(m.id,m.updated_at);var meta=materialTemplate(m.material_type||m.title,ST.docs&&ST.docs.availableTemplates);return{id:m.id,name:m.title,hint:meta&&meta.hint||"核心内容 · 关键细节 · 依据来源 · 待解决问题",group:group(m.title),kind:meta&&meta.renderer||"notes",renderer:meta&&meta.renderer||"notes",templateId:m.material_type||m.title,materialType:m.material_type,updatedAt:m.updated_at,status:m.plain_text?1:0}},
    save:async function(projectId,id,v){var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null})})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}},
    delete:async function(id){return req("/api/materials/"+encodeURIComponent(id),{method:"DELETE"})}
   },
@@ -1567,34 +1449,7 @@ function sane(k,c){if(!c||typeof c!="object")return null;
 function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text/html");return sane(k,readModel(k,d.body))}
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
-var MATERIAL_TEMPLATE_RENDERERS={
- "内容主题与叙事视角":"vlogTheme",
- "项目创意":"projectIdea",
- "节目定位与受众":"programPosition",
- "节目创意与核心机制":"programConcept",
- "账号/栏目定位":"vlogAccount",
- "传播目标与受众":"adAudience",
- "核心创意与传播主张":"adConcept",
- "项目梗概":"projectSynopsis",
- "全剧故事大纲":"seriesOutline",
- "分场大纲":"sceneOutline",
- "场次大纲":"musicalSceneOutline",
- "人物小传":"characterBio",
- "全剧人物小传":"characterBio",
- "核心人物设定":"coreCharacter",
- "角色设定":"characterDesign",
- "人物行当与角色小传":"operaRole"
-};
-var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT={
- "Vlog":{"选题策划":"vlogTopic","人物与出镜设定":"vlogAppearance","拍摄地点与行动路线":"vlogRoute","段落结构与节奏":"vlogStructure","发布文案与封面方向":"vlogPublishing"},
- "综艺":{"常驻/飞行嘉宾关系":"varietyGuestRelation","舞美与视听包装":"varietyStageVisual","拍摄及后期方案":"varietyProductionPlan"},
- "广告短片":{"创意阐述":"adStatement","分段/分镜脚本":"adStoryboard","画面与动作设计":"adVisual","声音与音乐设计":"adSound"}
-};
-function materialRenderer(d,k){
- var title=d&&d.templateId||d&&d.name||"";
- var projectType=ST.proj&&ST.proj.type||"";
- return (MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT[projectType]&&MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT[projectType][title])||MATERIAL_TEMPLATE_RENDERERS[title]||k;
-}
+function materialRenderer(d,k){return d&&d.renderer||k||"notes"}
 function buildDoc(k,m,d){pa.textContent="";
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[[SCRIPT_ACTIVE.unitKey||"s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
@@ -1682,7 +1537,7 @@ function isStoryboardDoc(d){return d.kind==="storyboard"||d.materialType==="分�
 function openP(p,preferredId){
  ST.proj=p;ST.cur=null;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
-  var persisted=ds.slice(),templates=(ds.availableTemplates||[]),virtual=templates.filter(function(name){return!persisted.some(function(d){return d.materialType===name||d.name===name})}).map(function(name){return{id:"template:"+encodeURIComponent(name),name:name,hint:A().materialHint(name,name),group:A().materialGroup(name),kind:A().materialKind(name),templateId:name,status:0,materialType:name,virtual:true}});
+  var persisted=ds.slice(),templates=(ds.availableTemplates||[]),virtual=templates.filter(function(template){return!persisted.some(function(d){return d.materialType===template.name||d.name===template.name})}).map(function(template){return{id:"template:"+encodeURIComponent(template.name),name:template.name,hint:template.hint,group:A().materialGroup(template.name),kind:template.renderer,renderer:template.renderer,templateId:template.name,status:0,materialType:template.name,virtual:true}});
   ST.docs=persisted.concat(virtual);
   var visible=p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)}),g="",h="";
   if(!visible.length)h='<div class="mute" style="padding:18px 10px">暂无其他创作材料</div>';
