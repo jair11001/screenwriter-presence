@@ -11,6 +11,9 @@ const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.me
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
+assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
+assert.ok(html.includes(':root[data-skin="paper"]') && html.includes('切换到纸本皮肤'), 'the alternate paper skin must define a complete theme token set')
+assert.ok(html.includes('text-wrap:pretty') && html.includes('line-break:strict'), 'Chinese typography must use widow-aware wrapping and strict line breaking')
 new vm.Script(scripts[0][1], { filename: 'screenwriter-ui.html' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
