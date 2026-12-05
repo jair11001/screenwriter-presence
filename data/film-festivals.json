@@ -10435,40 +10435,277 @@
         {
           "year": 2013,
           "edition": "第7届（2013）",
-          "jury": "官方历史页面未列完整评审名单。",
+          "jury": "青年竞赛评委会完整名单待核验；获奖名单依据第七届影展历史记录补录。",
           "theme": "FIRST青年电影展主竞赛最佳剧情片历史获奖记录。",
-          "sourceUrl": "https://www.firstfilm.org.cn/about/history/",
+          "sourceUrl": "https://www.bangzhongbang.net/article/425679.html",
           "films": [
             {
               "title": "美姐",
               "awards": [
-                "主竞赛·最佳剧情片"
+                "青年竞赛·最佳剧情片",
+                "青年竞赛·最佳导演（郝杰）",
+                "青年竞赛·最佳演员（冯四）",
+                "青年竞赛·最佳编剧（郝杰、葛夏）",
+                "青年竞赛·最佳美术（栗存旺）"
               ],
-              "country": "中国",
+              "country": "官方历史获奖名单未列",
               "director": "郝杰",
-              "writer": "官方历史页面未列编剧",
-              "synopsis": "官方历史页面未提供剧情简介；本条仅记录最佳剧情片获奖结果。",
-              "sourceUrl": "https://www.firstfilm.org.cn/about/history/"
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "华丽缘",
+              "awards": [
+                "青年竞赛·最佳短片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "施君涵",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "甜蜜十八岁",
+              "awards": [
+                "青年竞赛·最佳摄影（徐伟）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "官方历史获奖名单未列",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "目击者",
+              "awards": [
+                "青年竞赛·最佳剪辑（高则豪）",
+                "青年竞赛·评委会特别奖"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "高则豪",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "我们永远在这里",
+              "awards": [
+                "青年竞赛·最佳配乐（藤原尚纪）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "官方历史获奖名单未列",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "蓝绿对话实验室",
+              "awards": [
+                "青年竞赛·最佳纪录片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "傅榆",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "周日早上",
+              "awards": [
+                "大学生竞赛·最佳剧情片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "Brian O’Toole",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "沉渔",
+              "awards": [
+                "大学生竞赛·最佳纪录片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "阮建恒",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "约瑟芬与蟑螂",
+              "awards": [
+                "大学生竞赛·最佳动画片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "Jonathan Langager",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "它的故事",
+              "awards": [
+                "大学生竞赛·最佳实验片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "樊梦悦",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "BATTLE",
+              "awards": [
+                "大学生竞赛·评委会特别奖"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "文牧野",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
             }
           ]
         },
         {
           "year": 2014,
           "edition": "第8届（2014）",
-          "jury": "官方历史页面未列完整评审名单。",
+          "jury": "青年竞赛评委会完整名单待核验；获奖名单依据第八届影展历史记录补录。",
           "theme": "FIRST青年电影展主竞赛最佳剧情片历史获奖记录。",
-          "sourceUrl": "https://www.firstfilm.org.cn/about/history/",
+          "sourceUrl": "https://www.bangzhongbang.net/article/425679.html",
           "films": [
             {
               "title": "心迷宫",
               "awards": [
-                "主竞赛·最佳剧情片"
+                "青年竞赛·最佳剧情长片",
+                "青年竞赛·最佳导演（忻钰坤）"
               ],
-              "country": "中国",
+              "country": "官方历史获奖名单未列",
               "director": "忻钰坤",
-              "writer": "官方历史页面未列编剧",
-              "synopsis": "官方历史页面未提供剧情简介；本条仅记录最佳剧情片获奖结果。",
-              "sourceUrl": "https://www.firstfilm.org.cn/about/history/"
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "原来你还在",
+              "awards": [
+                "青年竞赛·最佳演员（黄河）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "官方历史获奖名单未列",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "云的模样",
+              "awards": [
+                "青年竞赛·最佳演员（黄璐）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "官方历史获奖名单未列",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "白相",
+              "awards": [
+                "青年竞赛·最佳艺术贡献（摄影，宋晓飞）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "官方历史获奖名单未列",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "子非鱼",
+              "awards": [
+                "青年竞赛·最佳纪录长片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "黄肇邦",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "关于上海的三个短片",
+              "awards": [
+                "青年竞赛·最佳短片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "程亮",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "Supernova",
+              "awards": [
+                "青年竞赛·评委会大奖（长片）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "Tamar van den Dop",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "La Fugue",
+              "awards": [
+                "青年竞赛·评委会大奖（短片）"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "Jean-Bernard Marlin",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "小学鸡大电影",
+              "awards": [
+                "学生竞赛·最佳剧情片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "甘剑宇",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "医院里的中国",
+              "awards": [
+                "学生竞赛·最佳纪录片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "陈一线",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "阴极射线管的神秘仪式",
+              "awards": [
+                "学生竞赛·最佳实验片"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "张徐展",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
+            },
+            {
+              "title": "The Karman Line",
+              "awards": [
+                "学生竞赛·评委会大奖"
+              ],
+              "country": "官方历史获奖名单未列",
+              "director": "Oscar Sharp",
+              "writer": "官方历史获奖名单未列",
+              "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。",
+              "sourceUrl": "https://www.bangzhongbang.net/article/425679.html"
             }
           ]
         },
@@ -11082,7 +11319,7 @@
       "subcategory": "青年电影专项",
       "section": "电影节展",
       "sortOrder": 100,
-      "historicalArchiveNote": "已补录2012年第6届至2026年第20届可核验获奖记录；2012年含青年电影推选、大学生影展短片竞赛与瞩目无限单元。2013—2025主竞赛及部分平行单元已有结构化数据，2006—2011影展早期奖项制度仍需核验。",
+      "historicalArchiveNote": "已补录2012—2026年第6—20届主要获奖记录；2013、2014届扩展到青年竞赛、学生竞赛及短片/纪录片奖项。2015—2025届已录入主竞赛可核验项目，仍需补充部分年份的学生竞赛、纪录片、短片和评审团资料。",
       "historyCoverage": {
         "startYear": 2006,
         "endYear": 2026,
