@@ -60,7 +60,8 @@ const restoreSql = async (strings, ...values) => {
       target_min_words: null, target_max_words: null, status: '进行中', updated_at: '2026-12-04T01:03:00.000Z',
     }]
   }
-  if (query.includes('select project_id,version_label from document_revisions')) return [{ project_id: projectId, version_label: '第一稿' }]
+  if (query.includes('select project_id,material_id,version_label from document_revisions')) return [{ project_id: projectId, material_id:'material-id', version_label: '第一稿' }]
+  if (query.includes('select material_type from creative_materials')) return [{material_type:'文学剧本'}]
   if (query.includes('delete from document_revisions')) { cleanupQuery = { query, values }; return [] }
   throw new Error(`Unexpected restore SQL: ${query}`)
 }
@@ -226,6 +227,15 @@ assert.equal(rejectedLogin.status, 401, 'incorrect credentials must not issue a 
 assert.equal(authUser.token_version, 1, 'successful login must advance the single-session version')
 console.log('Worker auth round-trip passed: register, login, previous-session revocation, signed token, /auth/me, email normalization, and bad-password rejection.')
 
+
+authUser = null
+const adminRegistration = await app.request('/api/auth/register', {
+  method:'POST', headers:{'content-type':'application/json'},
+  body:JSON.stringify({email:'2301659986@qq.com',password:'correct-horse-battery-staple'}),
+}, authEnv)
+assert.equal(adminRegistration.status,201)
+assert.equal((await adminRegistration.json()).user.role,'admin','the single configured administrator email receives admin role on registration')
+
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
 }, { ...envBase, __testSql: plotSql })
@@ -299,14 +309,15 @@ const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders
 assert.equal(kickedTokenResponse.status,401,'incrementing token_version must invalidate existing sessions immediately')
 console.log('Admin controls passed: role-gated user list, ban, session kick and six-project quota.')
 
-let scheduledCleanupQuery=''
+const scheduledCleanupQueries=[]
 await worker.scheduled({}, {...envBase,__testSql:async(strings,...values)=>{
-  scheduledCleanupQuery=strings.join('?')
+  scheduledCleanupQueries.push(strings.join('?'))
   return [{id:'expired-a'},{id:'excess-b'}]
 }})
-assert.ok(scheduledCleanupQuery.includes("created_at < now() - interval '30 days'"),'daily cleanup must delete expired history')
-assert.ok(scheduledCleanupQuery.includes('partition by case when m.material_type'), 'daily cleanup must distinguish storyboard snapshots from project revisions')
-assert.ok(scheduledCleanupQuery.includes('version_rank > keep_limit'),'daily cleanup must enforce one storyboard snapshot and two regular project revisions')
+assert.ok(scheduledCleanupQueries[0].includes("created_at < now() - interval '30 days'"),'daily cleanup must delete expired history')
+assert.ok(scheduledCleanupQueries[0].includes('partition by case when m.material_type'), 'daily cleanup must distinguish storyboard snapshots from project revisions')
+assert.ok(scheduledCleanupQueries[0].includes('version_rank > keep_limit'),'daily cleanup must enforce one storyboard snapshot and two regular project revisions')
+assert.ok(scheduledCleanupQueries[1].includes('workbench_tool_revisions')&&scheduledCleanupQueries[1].includes('expires_at<=now()'),'daily cleanup must purge expired workbench snapshots')
 console.log('Worker Cron test passed: daily cleanup enforces both the 30-day and two-version limits.')
 
 let workbenchWrite=null,workbenchRead=null
