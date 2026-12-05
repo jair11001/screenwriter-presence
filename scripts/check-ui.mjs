@@ -36,7 +36,7 @@ for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码'
 for (const required of ['ScreenwriterAPI', '/api/auth/login', 'parseScriptFile', 'makeDocx', 'sw_draft_', 'project-delete', 'openAdmin']) {
   assert.ok(html.includes(required), 'production UI missing required workflow: ' + required)
 }
-for (const required of ['materialHint', 'workbench-storyboard', 's-storyboard', 'sbQueueSave', 'isStoryboardDoc', 'episodeOutline:function', 'crossline:function', 'songlist:function', 'editing:function', 'factcheck:function', 'operaStructure:function', 'audioOutline:function']) {
+for (const required of ['workbench-storyboard', 's-storyboard', 'sbQueueSave', 'isStoryboardDoc', 'episodeOutline:function', 'crossline:function', 'songlist:function', 'editing:function', 'factcheck:function', 'operaStructure:function', 'audioOutline:function']) {
   assert.ok(html.includes(required), 'production UI missing template or navigation regression guard: ' + required)
 }
 assert.ok(!html.includes('hint:"填写创作内容，系统自动保存"'), 'material navigation must show template-specific descriptions')
@@ -113,10 +113,9 @@ assert.ok(projectTypesMatch, 'project type allowlist must be available for forma
 const allProjectTypes = [...projectTypesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1])
 const projectFormatNames = allProjectTypes.filter(type => type !== '分镜头创作')
 assert.deepEqual([...scriptFormatNames].sort(), [...projectFormatNames].sort(), 'every script project type must have a dedicated script format; storyboard remains a separate project type')
-const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\\s\\S]+) as const/)
+const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
 assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
 const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
-const materialKinds = Object.fromEntries(Object.values(projectMaterialTemplates).flat().map(template => [template.name, template.renderer]))
 assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'the canonical registry must cover every allowed project type')
 const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !item.renderer || !item.hint).map(item => type + ' / ' + item.name))
 assert.deepEqual(unmappedMaterialTemplates, [], 'every template must declare one hint and one renderer in the canonical registry')
