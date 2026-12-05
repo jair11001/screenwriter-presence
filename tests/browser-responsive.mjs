@@ -206,12 +206,13 @@ try {
   // Let the login-time route restoration finish before starting a second navigation.
   await page.waitForTimeout(700)
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
+  await page.evaluate(() => { window.__qaNavigationCalls = []; const originalGo = window.go; window.go = function(id, cb) { window.__qaNavigationCalls.push(id); return originalGo.apply(this, arguments) } })
   await page.locator('#np').click()
   await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
   await page.locator('#nc').click()
   await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(() => {
-    console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors }))
+    console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
     throw new Error('Project creation did not enter the editor; inspect isolated API and browser diagnostics.')
   })
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
