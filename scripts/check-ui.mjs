@@ -58,6 +58,24 @@ assert.ok(html.includes('.rail #admin-nav:not([hidden]){display:block!important'
 assert.ok(html.includes('2301659986@qq.com') && worker.includes('PLATFORM_ADMIN_EMAIL') && !html.includes('ADMIN_EMAILS'), 'admin access help must explain the single fixed server-side administrator identity')
 assert.ok(html.includes('@media(max-width:1000px){.rail #admin-nav{display:none!important}}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
+
+const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
+const productionTemplates = vm.runInNewContext(productionTemplateSource + ';WB_PRODUCTION_TEMPLATES')
+assert.equal(Object.keys(productionTemplates).length, 10, 'production workspace must provide ten distinct project types')
+for (const category of ['电影','纪录片','电视剧','网络剧/微短剧','动画','综艺','短视频/Vlog','戏曲','话剧/舞台剧','电影节展']) {
+  assert.ok(Array.isArray(productionTemplates[category]) && productionTemplates[category].length >= 4, 'each production type must have at least four tailored sheets: ' + category)
+}
+assert.ok(html.includes('function wbDefaultRows(template)') && html.includes('doc-budget') && html.includes('animation-budget') && html.includes('stage-budget'), 'production sheets must have category-specific starting rows and budgets')
+assert.ok(html.includes('t.cols.indexOf(c)===0?"填写"+esc(c[1]):""'), 'production table placeholders must appear only in the first column')
+const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('var PITCH_ORGS='))
+const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
+assert.equal(pitchTracks.length, 10, 'pitch workspace must provide ten distinct official program categories')
+assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optional.includes('documentaryStatement')), 'documentary lab must use a tailored development brief without invented mandatory limits')
+assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional), '2027 BJIFF details must be marked provisional until the official application page confirms them')
+assert.ok(pitchTracks.some(x => x.value === 'SIFF制作中项目' && x.required.includes('teaser')), 'SIFF work-in-progress applications must require the project excerpt')
+assert.ok(html.includes('pitch-toolbar-fields') && html.includes('pitch-toolbar-actions') && html.includes('pitch-source-strip{display:flex'), 'pitch fields and actions must use separate aligned rows and official links a single horizontal strip')
+assert.ok(html.indexOf('data-view="s-resources"') > html.indexOf('data-view="s-festivals"') && html.indexOf('data-view="s-resources"') < html.indexOf('data-view="s-achievements"'), 'resource library must sit immediately above achievements in the workspace navigation')
+
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
 assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('festival-directory-grid') && html.includes('festival-region-tabs') && !html.includes('按奖项与节展类型分类；同一地区内按行业影响力'), 'festival catalogue must retain useful filters without redundant taxonomy explanation')
 assert.ok(html.includes('function renderFestivalDetail(id)') && html.includes('festival-detail-facts') && html.includes('festival-year-nav'), 'festival detail pages must have their own editorial hierarchy and year navigation')
