@@ -320,16 +320,24 @@ function go(id,cb){
  var previous=document.querySelector("body > section:not([hidden])");
  if(previous&&previous.id!==id){var previousScroller=workspaceScrollNode(previous.id);if(previousScroller){if(workspaceHasMeaningfulContent(previous.id))WORKSPACE_SCROLL_POSITIONS[previous.id]=previousScroller.scrollTop;else delete WORKSPACE_SCROLL_POSITIONS[previous.id]}}
  var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-admin"].indexOf(id)>=0;
- w.className="in";
- setTimeout(function(){
+ function applyView(){
   if(sequence!==NAVIGATION_SEQUENCE)return;
   document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!==id});
   document.body.classList.toggle("workspace-open",workspace);
   var rail=$("workspace-rail");if(rail)rail.hidden=!workspace;
   if(rail)[].forEach.call(rail.querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view===id)});
   var targetScroller=workspaceScrollNode(id);if(targetScroller){if(workspaceHasMeaningfulContent(id)&&Object.prototype.hasOwnProperty.call(WORKSPACE_SCROLL_POSITIONS,id))targetScroller.scrollTop=WORKSPACE_SCROLL_POSITIONS[id];else targetScroller.scrollTop=0}
-  cb&&cb();w.className="out";
- },450)
+  return cb&&cb();
+ }
+ var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(typeof document.startViewTransition==="function"&&!reduceMotion){
+  w.className="";
+  var transition=document.startViewTransition(applyView);
+  transition.finished.then(function(){if(sequence===NAVIGATION_SEQUENCE)w.className=""},function(){if(sequence===NAVIGATION_SEQUENCE)w.className=""});
+ }else{
+  w.className="in";
+  setTimeout(function(){applyView();if(sequence===NAVIGATION_SEQUENCE)w.className="out"},450);
+ }
 }
 function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function closeM(){$("md").classList.remove("on")}$("md").onclick=function(e){if(e.target==this)closeM()};
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
