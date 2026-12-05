@@ -116,7 +116,9 @@ jobs:
             grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
             grep -q 'contenteditable' /tmp/screenwriter-ui.html
             grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
-            grep -q '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.html
+            grep -q '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html
+            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/css/app.css?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.css
+            grep -q '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.css
             grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
             grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
             grep -q 'controller.abort()' /tmp/screenwriter-ui.html
