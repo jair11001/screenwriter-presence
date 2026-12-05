@@ -1113,7 +1113,7 @@ var SW_STORAGE=(function(){
    }
    document.title=title+"—"+ST.proj.type+"正文";
    var sd=ST.docs.find(function(x){return x.kind==="submission"})||ST.docs.find(function(x){return x.kind==="synopsis"}),summary="";
-   if(sd){try{var sm=(await req("/api/materials/"+encodeURIComponent(sd.id))).material;summary=plain(sm.content_json)}catch(e){}}
+   if(sd){try{var sm=(await req("/api/materials/"+encodeURIComponent(sd.id))).material;summary=plain(sm.content_json).trim()}catch(e){}}
    var front=document.createElement("div");front.className="print-front";
    var cover=document.createElement("div");cover.className="print-cover";var coverTitle=document.createElement("h1");coverTitle.textContent=title;var coverSub=document.createElement("p");coverSub.textContent=ST.proj.type+"正文";cover.append(coverTitle,coverSub);
    front.appendChild(cover);if(summary&&summary.trim()){var synopsis=document.createElement("div");synopsis.className="print-summary";var sh=document.createElement("h2");sh.textContent="故事梗概";var sp=document.createElement("p");sp.textContent=summary.trim();synopsis.append(sh,sp);front.appendChild(synopsis)}
