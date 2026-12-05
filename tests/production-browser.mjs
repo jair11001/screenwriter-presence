@@ -89,7 +89,8 @@ try {
   await page.waitForSelector('#wb-history-restore', { timeout: 10_000 })
   page.once('dialog', dialog => dialog.accept())
   await page.locator('#wb-history-restore').click()
-  await page.waitForSelector('#wb-history-restore', { state: 'detached', timeout: 10_000 })
+  await page.waitForSelector('#md:not(.on)', { timeout: 10_000 })
+  await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('已恢复历史版本'), { timeout: 20_000 })
   const production = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
