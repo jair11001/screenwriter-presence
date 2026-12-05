@@ -97,6 +97,11 @@ try {
 
   await page.locator('[data-view="s-storyboard"]').click()
   await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 20_000 })
+  const storyboardProject = await page.locator('#sb-project option').filter({ hasText: '生产环境隔离 QA 项目' }).getAttribute('value')
+  assert.ok(storyboardProject, 'the newly created QA project must appear in the storyboard project selector')
+  await page.locator('#sb-project').selectOption(storyboardProject)
+  await page.locator('#sb-open').click()
+  await page.waitForSelector('#sb-work:not([hidden])', { timeout: 20_000 })
   await page.locator('#sb-add').click()
   await page.locator('#sb-rows [aria-label="时长"]').fill('1.5')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 20_000 })
