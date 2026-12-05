@@ -212,8 +212,8 @@ try {
     sheet.remove();
     return result;
   });
-  assert.equal(folioStyle.top, 'auto', 'screenplay folio must not remain at the top of the page');
   assert.notEqual(folioStyle.bottom, 'auto', 'screenplay folio must anchor to the page bottom');
+  assert.notEqual(folioStyle.right, 'auto', 'screenplay folio must anchor to the page right edge');
 
   assert.equal(await page.locator('.login-forgot-row #fg').count(), 1, 'forgot password must be aligned below the password input')
   assert.equal(await page.locator('#phint').count(), 0, 'the login password hint must be removed')
