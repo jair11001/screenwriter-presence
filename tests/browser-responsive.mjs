@@ -2,16 +2,11 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { readFile } from 'node:fs/promises'
-import { runInNewContext } from 'node:vm'
+import { PROJECT_MATERIAL_TEMPLATES } from '../shared/project-material-templates.ts'
 import { chromium } from 'playwright'
 
-const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
-const templateStart = workerSource.indexOf('const PROJECT_MATERIAL_TEMPLATES')
-const templateOpen = workerSource.indexOf('{', templateStart)
-const templateEnd = workerSource.indexOf("\n}", templateOpen)
-assert.ok(templateStart >= 0 && templateOpen >= 0 && templateEnd > templateOpen,
-  'worker project material template catalogue must be readable for browser coverage')
-const projectMaterialTemplates = runInNewContext('({' + workerSource.slice(templateOpen + 1, templateEnd) + '})')
+const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES.projectTypes
+assert.equal(PROJECT_MATERIAL_TEMPLATES.version, 1, 'browser coverage must consume the canonical template registry')
 const projectTemplateCases = Object.entries(projectMaterialTemplates).flatMap(([projectType, titles]) =>
   titles.map(title => ({ projectType, title })))
 assert.ok(projectTemplateCases.length >= 100, 'browser QA must cover the complete project template catalogue')
@@ -111,8 +106,8 @@ try {
     }
     if (path === '/api/projects/qa-project/materials' && method === 'GET') {
       const projectType = qaState.projects[0]?.project_type
-      const vlogTemplates = ['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向']
-      return json({ materials: [], templates: projectType === 'Vlog' ? vlogTemplates : ['选题策划', '一句话故事', '故事梗概', '文学剧本'] })
+      const templates = projectMaterialTemplates[projectType] || projectMaterialTemplates['电影']
+      return json({ materials: [], templates })
     }
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
