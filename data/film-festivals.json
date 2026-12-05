@@ -6461,57 +6461,63 @@
         {
           "year": 2010,
           "edition": "第13届（2010）",
-          "jury": "完整评委会名单待补录；官方获奖公告已确认金爵奖主要获奖结果。",
+          "jury": "评委会名单待补录。",
           "theme": "金爵奖主竞赛获奖名单。",
           "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909",
           "films": [
             {
-              "title": "再吻我一次（Kiss Me Again）",
+              "title": "Kiss Me Again",
               "awards": [
-                "金爵奖·最佳影片",
-                "金爵奖·最佳编剧（加布里尔·穆奇诺）",
-                "金爵奖·最佳女演员（维多利亚·普契尼）"
+                "金爵奖·最佳影片"
               ],
               "country": "意大利",
-              "director": "加布里尔·穆奇诺",
-              "writer": "加布里尔·穆奇诺",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "director": "加布里埃尔·穆奇诺",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             },
             {
-              "title": "碧罗雪山",
+              "title": "Mr. Tree",
               "awards": [
-                "金爵奖·评委会大奖",
-                "金爵奖·最佳导演（刘杰）",
-                "金爵奖·最佳音乐（林强）",
-                "评委会特别嘉奖"
+                "金爵奖·评委会大奖|金爵奖·最佳导演（韩杰）"
               ],
               "country": "中国",
-              "director": "刘杰",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "director": "韩杰",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             },
             {
-              "title": "小镇异国情",
+              "title": "The Young Man Sings Folk Song in the Opposite Door",
               "awards": [
-                "金爵奖·最佳男演员（克里斯蒂安·乌尔蒙）"
+                "金爵奖·最佳编剧（章明）|金爵奖·最佳女演员（吕星辰）|金爵奖·最佳音乐（文子）"
               ],
-              "country": "德国、意大利",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "country": "中国",
+              "director": "章明",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             },
             {
-              "title": "水中仙",
+              "title": "Hayde Bre",
               "awards": [
-                "金爵奖·最佳摄影（杜可风）"
+                "金爵奖·最佳男演员（赛武凯特·埃穆拉）"
               ],
-              "country": "爱尔兰",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "country": "土耳其",
+              "director": "奥尔罕·奥古兹",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
+            },
+            {
+              "title": "Friday Killer",
+              "awards": [
+                "金爵奖·最佳摄影（提瓦·马泰松）|金爵奖·评委会奖"
+              ],
+              "country": "泰国",
+              "director": "由拉特·史帕克",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             }
           ]
@@ -6519,19 +6525,52 @@
         {
           "year": 2011,
           "edition": "第14届（2011）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主席：巴瑞·莱文森；评委：克里斯托弗·汉普顿、崔洋一、陈英雄、帕兹·维嘉、王全安、张静初。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-111",
           "films": [
             {
-              "title": "《伤不起的女人》",
+              "title": "Hayde Bre",
               "awards": [
-                "金爵奖·最佳影片"
+                "金爵奖·最佳影片|金爵奖·最佳男演员（赛武凯特·埃穆拉）"
               ],
               "country": "土耳其",
-              "director": "官方获奖名单未单列导演，未作推测。",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "director": "奥尔罕·奥古兹",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
+            },
+            {
+              "title": "Hello! Mr. Tree",
+              "awards": [
+                "金爵奖·评委会大奖|金爵奖·最佳导演（韩杰）"
+              ],
+              "country": "中国",
+              "director": "韩杰",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
+            },
+            {
+              "title": "The Young Man Sings Folk Song in the Opposite Door",
+              "awards": [
+                "金爵奖·最佳女演员（吕星辰）|金爵奖·最佳编剧（章明）|金爵奖·最佳音乐（文子）"
+              ],
+              "country": "中国",
+              "director": "章明",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
+            },
+            {
+              "title": "Friday Killer",
+              "awards": [
+                "金爵奖·最佳摄影（提瓦·马泰松）|金爵奖·评委会特别奖"
+              ],
+              "country": "泰国",
+              "director": "由拉特·史帕克",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
             }
           ]
@@ -6539,19 +6578,96 @@
         {
           "year": 2012,
           "edition": "第15届（2012）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主席：让·雅克·阿诺；评委：洛珊·班尼蒂玛、张家振、海瑟·格拉汉姆、李冰冰、乔治·巴勒菲、张杨。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-124",
           "films": [
             {
-              "title": "《熊》",
+              "title": "The Bear",
               "awards": [
                 "金爵奖·最佳影片"
               ],
               "country": "伊朗",
-              "director": "官方获奖名单未单列导演，未作推测。",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "director": "科斯罗·马苏米",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "Never Give Up on Love",
+              "awards": [
+                "金爵奖·评委会大奖"
+              ],
+              "country": "加拿大",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "Hunter Zhang",
+              "awards": [
+                "金爵奖·最佳导演（高群书）"
+              ],
+              "country": "中国",
+              "director": "高群书",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "A Sad Dream",
+              "awards": [
+                "金爵奖·最佳女演员（乌苏拉·普鲁内达）"
+              ],
+              "country": "墨西哥",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "The Conductor",
+              "awards": [
+                "金爵奖·最佳男演员（弗拉德斯·巴格多纳斯）"
+              ],
+              "country": "俄罗斯",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "Key of Life",
+              "awards": [
+                "金爵奖·最佳编剧（内田贤治）"
+              ],
+              "country": "日本",
+              "director": "内田贤治",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "Xiaohong",
+              "awards": [
+                "金爵奖·最佳摄影（石栾）"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
+            },
+            {
+              "title": "Chrysalis",
+              "awards": [
+                "金爵奖·最佳音乐（阿夫沙洛姆·卡斯皮）"
+              ],
+              "country": "西班牙",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-124"
             }
           ]
@@ -6559,20 +6675,41 @@
         {
           "year": 2013,
           "edition": "第16届（2013）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主席：汤姆·霍伯；评委：米歇尔·西蒙、克里斯·克劳斯、克斯罗·马素米、伊利·曼佐、宁浩、余男。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-125",
           "films": [
             {
-              "title": "《警界黑幕》",
+              "title": "The Major",
               "awards": [
-                "金爵奖·最佳影片",
-                "金爵奖·最佳导演（尤里·贝科夫）"
+                "金爵奖·最佳影片|金爵奖·最佳导演（尤里·贝科夫）|金爵奖·艺术成就奖（原创音乐）"
               ],
               "country": "俄罗斯",
               "director": "尤里·贝科夫",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-125"
+            },
+            {
+              "title": "Trust",
+              "awards": [
+                "金爵奖·评委会大奖|金爵奖·最佳编剧（安格斯·麦克拉克伦）|金爵奖·最佳摄影（瓦臣·夏尔马、保罗·布洛姆格伦·多万）"
+              ],
+              "country": "瑞典",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-125"
+            },
+            {
+              "title": "Unbeatable",
+              "awards": [
+                "金爵奖·最佳女演员（李馨巧）|金爵奖·最佳男演员（张家辉）"
+              ],
+              "country": "中国",
+              "director": "林超贤",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-125"
             }
           ]
@@ -6580,20 +6717,74 @@
         {
           "year": 2014,
           "edition": "第17届（2014）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主席：巩俐；评委：林常树、岩井俊二、刘杰、佩曼·莫阿迪、莎莉·波特、罗勒·莎菲。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-126",
           "films": [
             {
-              "title": "《小英格兰》",
+              "title": "Little England",
               "awards": [
-                "金爵奖·最佳影片",
-                "金爵奖·最佳导演（潘多利·佛加瑞）"
+                "金爵奖·最佳影片|金爵奖·最佳导演（潘多利·佛加瑞）|金爵奖·最佳女演员（佩内洛普·忒西丽卡）"
               ],
               "country": "希腊",
               "director": "潘多利·佛加瑞",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-126"
+            },
+            {
+              "title": "Victory",
+              "awards": [
+                "金爵奖·评委会大奖"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-126"
+            },
+            {
+              "title": "The Last Executioner",
+              "awards": [
+                "金爵奖·最佳男演员（维他亚·潘斯林加姆）"
+              ],
+              "country": "泰国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-126"
+            },
+            {
+              "title": "The Diplomat's Wife",
+              "awards": [
+                "金爵奖·最佳编剧（西里·贾里、沃尔克·施隆多夫）"
+              ],
+              "country": "法国、德国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-126"
+            },
+            {
+              "title": "Five Colored Arrows",
+              "awards": [
+                "金爵奖·最佳摄影（罗攀）"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-126"
+            },
+            {
+              "title": "Begin Again",
+              "awards": [
+                "金爵奖·艺术贡献奖（音乐，格雷格·亚历山大）"
+              ],
+              "country": "英国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-126"
             }
           ]
@@ -6601,19 +6792,96 @@
         {
           "year": 2015,
           "edition": "第18届（2015）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主竞赛主席：安德烈·萨金塞夫；评委：蔡尚君、郝蕾、金希才、费利普·弥勒、施南生、罗恩·耶克萨；纪录片及动画单元另设评审团。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-127",
           "films": [
             {
-              "title": "《守夜》",
+              "title": "The Night Watchman",
               "awards": [
                 "金爵奖·最佳影片"
               ],
               "country": "法国、比利时",
               "director": "皮埃尔·茹勒",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "The Secret of My Girlfriend",
+              "awards": [
+                "金爵奖·评委会大奖"
+              ],
+              "country": "波兰",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "The Dead End",
+              "awards": [
+                "金爵奖·最佳导演（曹保平）|金爵奖·最佳男演员（邓超、段奕宏、郭涛）"
+              ],
+              "country": "中国",
+              "director": "曹保平",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "The Midwife",
+              "awards": [
+                "金爵奖·最佳女演员（克里斯塔·科索恩）"
+              ],
+              "country": "芬兰、立陶宛",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "The Cake",
+              "awards": [
+                "金爵奖·最佳编剧（帕特里克·托比）"
+              ],
+              "country": "美国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "Sunstroke",
+              "awards": [
+                "金爵奖·最佳摄影（弗拉季斯拉夫·奥别里洋茨）"
+              ],
+              "country": "俄罗斯",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "The Shameless",
+              "awards": [
+                "金爵奖·艺术贡献奖"
+              ],
+              "country": "韩国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
+            },
+            {
+              "title": "My Poetry",
+              "awards": [
+                "金爵奖·最佳纪录片"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-127"
             }
           ]
@@ -6621,19 +6889,118 @@
         {
           "year": 2016,
           "edition": "第19届（2016）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主竞赛主席：埃米尔·库斯图里卡；评委：阿托姆·伊戈扬、林嘉欣、丹尼埃尔·卢凯蒂、万玛才旦、阿伯德拉马纳·希萨柯、严歌苓；纪录片与动画单元另设评审团。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-128",
           "films": [
             {
-              "title": "《德兰》",
+              "title": "De Lan",
               "awards": [
                 "金爵奖·最佳影片"
               ],
               "country": "中国",
               "director": "刘杰",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "Texas See",
+              "awards": [
+                "金爵奖·评委会大奖"
+              ],
+              "country": "意大利",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "The Flower of Evil",
+              "awards": [
+                "金爵奖·最佳导演（安提·乔金恩）"
+              ],
+              "country": "芬兰",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "The Dorm",
+              "awards": [
+                "金爵奖·最佳女演员（藤山直美）"
+              ],
+              "country": "日本",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "Who Killed Cock Robin",
+              "awards": [
+                "金爵奖·最佳男演员（刘烨）"
+              ],
+              "country": "中国",
+              "director": "程伟豪",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "Hanna's Sleeping Dogs",
+              "awards": [
+                "金爵奖·最佳编剧（安德瑞拉斯·格鲁伯）"
+              ],
+              "country": "德国、奥地利",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "Soul on a String",
+              "awards": [
+                "金爵奖·最佳摄影（郭达明）"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "Haze",
+              "awards": [
+                "金爵奖·艺术贡献奖"
+              ],
+              "country": "菲律宾",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "When Two Worlds Collide",
+              "awards": [
+                "金爵奖·最佳纪录片"
+              ],
+              "country": "秘鲁",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
+            },
+            {
+              "title": "Molly Monster",
+              "awards": [
+                "金爵奖·最佳动画片"
+              ],
+              "country": "德国、瑞典、瑞士",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-128"
             }
           ]
@@ -6641,19 +7008,96 @@
         {
           "year": 2017,
           "edition": "第20届（2017）",
-          "jury": "完整评审团名单待按官方届次档案补录。",
+          "jury": "主竞赛主席：克里斯蒂安·蒙吉；评委：曹保平、李樯、米尔科·曼彻夫斯基、萨布、加里·迈克尔·沃尔特斯、许晴；纪录片、动画及国际短片单元另设评审团。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981",
           "films": [
             {
-              "title": "《三轮浮生》",
+              "title": "Three Wheels",
               "awards": [
                 "金爵奖·最佳影片"
               ],
               "country": "菲律宾",
-              "director": "保罗·维拉拉纳（Paolo Villaluna）",
-              "writer": "官方档案未列编剧",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+              "director": "保罗·维拉拉纳",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "Fundraising Affair",
+              "awards": [
+                "金爵奖·评委会大奖|金爵奖·最佳女演员（萨蕾·巴亚特）"
+              ],
+              "country": "伊朗",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "I Am a Murderer",
+              "awards": [
+                "金爵奖·最佳导演（马赛·皮耶普莱兹卡）"
+              ],
+              "country": "波兰",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "Beneath the Ice",
+              "awards": [
+                "金爵奖·最佳男演员（黄渤）"
+              ],
+              "country": "中国",
+              "director": "蔡尚君",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "Kharms",
+              "awards": [
+                "金爵奖·最佳编剧（伊万·布洛茨尼科夫）|金爵奖·最佳摄影（山陀尔·贝尔克什）"
+              ],
+              "country": "俄罗斯、立陶宛、马其顿",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "Fault Condition",
+              "awards": [
+                "金爵奖·艺术贡献奖"
+              ],
+              "country": "罗马尼亚",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "When Paul Crosses the Sea",
+              "awards": [
+                "金爵奖·最佳纪录片"
+              ],
+              "country": "德国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
+            },
+            {
+              "title": "Loving Vincent",
+              "awards": [
+                "金爵奖·最佳动画片"
+              ],
+              "country": "英国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-1981"
             }
           ]
@@ -6661,19 +7105,118 @@
         {
           "year": 2018,
           "edition": "第21届（2018）",
-          "jury": "完整评审团名单待逐届补录。",
+          "jury": "评审团完整名单待按官方当届档案补录。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100",
           "films": [
             {
-              "title": "《再别天堂》",
+              "title": "Out of Paradise",
               "awards": [
                 "金爵奖·最佳影片"
               ],
               "country": "瑞士、蒙古",
               "director": "巴特巴雅尔·绰格索姆",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "Ala Changso",
+              "awards": [
+                "金爵奖·评委会大奖|金爵奖·最佳编剧（扎西达娃、松太加）"
+              ],
+              "country": "中国",
+              "director": "松太加",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "The Translator",
+              "awards": [
+                "金爵奖·最佳导演（罗德里戈·巴里索、塞巴斯蒂安·巴里索）"
+              ],
+              "country": "古巴、加拿大",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "Friday's Child",
+              "awards": [
+                "金爵奖·最佳男演员（泰伊·谢里丹）|金爵奖·最佳摄影（杰夫·比尔曼）"
+              ],
+              "country": "美国",
+              "director": "A.J. 爱德华兹",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "Tadoussac",
+              "awards": [
+                "金爵奖·最佳女演员（伊莎贝拉·布莱斯）"
+              ],
+              "country": "加拿大",
+              "director": "马丁·拉罗什",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "Carnivores",
+              "awards": [
+                "金爵奖·艺术贡献奖"
+              ],
+              "country": "法国、比利时",
+              "director": "杰瑞米·雷乃、亚尼克·雷乃",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "朝花夕誓——于离别之朝束起约定之花",
+              "awards": [
+                "金爵奖·最佳动画片"
+              ],
+              "country": "日本",
+              "director": "冈田麿里",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "漫长的季节",
+              "awards": [
+                "金爵奖·最佳纪录片"
+              ],
+              "country": "荷兰",
+              "director": "伦纳德·雷特尔·埃尔姆里奇",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "载羊",
+              "awards": [
+                "金爵奖·最佳真人短片"
+              ],
+              "country": "中国",
+              "director": "徐敏、谭迪文",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
+            },
+            {
+              "title": "鸣叫，鸣叫",
+              "awards": [
+                "金爵奖·最佳动画短片"
+              ],
+              "country": "俄罗斯",
+              "director": "珍妮·内卡曼贝托娃",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-3100"
             }
           ]
@@ -6681,20 +7224,118 @@
         {
           "year": 2019,
           "edition": "第22届（2019）",
-          "jury": "完整评审团名单待逐届补录。",
+          "jury": "评审团完整名单待按官方当届档案补录。",
           "theme": "官方未公布统一年度主题。",
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756",
           "films": [
             {
-              "title": "《梦之城堡》",
+              "title": "Castle of Dreams",
               "awards": [
-                "金爵奖·最佳影片",
-                "金爵奖·最佳导演（雷萨·米尔卡里米）"
+                "金爵奖·最佳影片|金爵奖·最佳导演（雷萨·米尔卡里米）|金爵奖·最佳男演员（哈迈德·萨贝里·贝达德）"
               ],
               "country": "伊朗",
               "director": "雷萨·米尔卡里米",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "Between Breaths",
+              "awards": [
+                "金爵奖·评委会大奖|金爵奖·最佳女演员（莎乐美·戴缪莉亚）"
+              ],
+              "country": "格鲁吉亚、俄罗斯、瑞典",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "拂乡心",
+              "awards": [
+                "金爵奖·最佳男演员（常枫）"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "Brotherhood",
+              "awards": [
+                "金爵奖·最佳编剧（亚历山大·龙金、帕维尔·龙金）"
+              ],
+              "country": "俄罗斯",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "Spring Tide",
+              "awards": [
+                "金爵奖·最佳摄影（杰克·波洛克）"
+              ],
+              "country": "中国",
+              "director": "杨荔钠",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "Trees Under the Sun",
+              "awards": [
+                "金爵奖·艺术贡献奖"
+              ],
+              "country": "印度",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "Ride Your Wave",
+              "awards": [
+                "金爵奖·最佳动画片"
+              ],
+              "country": "日本",
+              "director": "汤浅政明",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "Time's Bridge",
+              "awards": [
+                "金爵奖·最佳纪录片"
+              ],
+              "country": "拉脱维亚、立陶宛、爱沙尼亚",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "No Place to Be",
+              "awards": [
+                "金爵奖·最佳真人短片"
+              ],
+              "country": "中国",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
+              "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
+            },
+            {
+              "title": "恐怖摩天轮",
+              "awards": [
+                "金爵奖·最佳动画短片"
+              ],
+              "country": "西班牙",
+              "director": "官方档案未单列",
+              "writer": "官方档案未单列",
+              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-3756"
             }
           ]
@@ -6875,14 +7516,12 @@
       "subcategory": "国际综合竞赛",
       "section": "电影节展",
       "sortOrder": 60,
-      "historicalArchiveNote": "已补录第1—28届可核验历史档案：第13届（2010）金爵奖获奖结果已补入；第23届（2020）因疫情取消评选，只保留入选影片档案说明、不虚构获奖名单。其余已录入届次继续扩展各单项奖、评委与影片资料。",
+      "historicalArchiveNote": "2010—2019年第13—22届已逐届补入金爵奖主竞赛主要单项奖、评委会大奖、动画/纪录片/短片荣誉及可查评委名单；后续继续补亚洲新人奖、创投和其他平行单元，并核对影片中文译名及主创署名。",
       "historyCoverage": {
         "startYear": 1993,
         "endYear": 2026,
-        "source": "上海国际电影节官方网站档案馆逐届金爵奖页面",
-        "archiveUrl": "https://www.siff.com/list?cid=import-44",
-        "verifiedEditions": 28,
-        "coverageNote": "已录入1993—2026年有资料届次；2020届明确无奖项评选。"
+        "coverage": "1993—2026历届金爵奖届次已建立；2010—2019主要奖项逐项补录，1993—2009早期单项奖及2018—2026其他单元继续扩展。",
+        "archiveUrl": "https://www.siff.com/list?cid=import-44"
       }
     },
     {
