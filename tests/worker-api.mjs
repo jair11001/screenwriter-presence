@@ -109,8 +109,8 @@ assert.equal(revisionListBody.retentionDays, 30)
 assert.equal(revisionListBody.historyLimit, 2)
 assert.equal(revisionListBody.revisions.length, 1)
 assert.ok(revisionListQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'history list must exclude expired versions')
-assert.ok(revisionListQuery.query.includes('limit 2'), 'history list must cap results at two')
-assert.ok(revisionListQuery.query.includes('keep.project_id=r.project_id'), 'history list must rank revisions across all materials in the project')
+assert.ok(revisionListQuery.query.includes('limit case when m.material_type'), 'storyboard history must have a one-version cap while other project materials keep their existing cap')
+assert.ok(revisionListQuery.query.includes('keep.project_id=r.project_id'), 'history list must remain scoped to the owning project')
 assert.ok(revisionListQuery.query.includes("keep.created_at >= now() - interval '30 days'"), 'project-wide rank must consider only unexpired revisions')
 assert.ok(revisionExpiryCleanup.query.includes("interval '30 days'"), 'history listing must opportunistically purge expired versions')
 console.log('Worker API test passed: revision history exposes only the newest two versions within 30 days.')
@@ -119,7 +119,7 @@ let revisionCreateQueries=[]
 const revisionCreateSql=async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
-  if(query.includes('select m.id,m.project_id,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,content_json:{type:'doc',content:[]},plain_text:'新内容'}]
+  if(query.includes('select m.id,m.project_id,m.material_type,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,material_type:'电影剧本',content_json:{type:'doc',content:[]},plain_text:'新内容'}]
   if(query.includes('select coalesce(max(revision_number),0)+1'))return [{next:3}]
   if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:'新稿',revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
   if(query.includes('delete from document_revisions')){revisionCreateQueries.push({query,values});return []}
@@ -305,8 +305,8 @@ await worker.scheduled({}, {...envBase,__testSql:async(strings,...values)=>{
   return [{id:'expired-a'},{id:'excess-b'}]
 }})
 assert.ok(scheduledCleanupQuery.includes("created_at < now() - interval '30 days'"),'daily cleanup must delete expired history')
-assert.ok(scheduledCleanupQuery.includes('partition by project_id'),'daily cleanup must rank history per project')
-assert.ok(scheduledCleanupQuery.includes('version_rank > 2'),'daily cleanup must enforce the two-version ceiling')
+assert.ok(scheduledCleanupQuery.includes('partition by case when m.material_type'), 'daily cleanup must distinguish storyboard snapshots from project revisions')
+assert.ok(scheduledCleanupQuery.includes('version_rank > keep_limit'),'daily cleanup must enforce one storyboard snapshot and two regular project revisions')
 console.log('Worker Cron test passed: daily cleanup enforces both the 30-day and two-version limits.')
 
 let workbenchWrite=null,workbenchRead=null
@@ -314,6 +314,10 @@ const workbenchSql=async(strings,...values)=>{
  const query=strings.join('?')
  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
  if(query.includes('select payload,to_char(updated_at')){workbenchRead={query,values};return [{payload:{sheets:[{id:'sheet-1',title:'电影预算表'}]},updated_at:updatedAt}]}
+ if(query.includes('delete from workbench_tool_revisions'))return []
+ if(query.includes('select payload,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('insert into workbench_tool_revisions'))return [{created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('with current as materialized'))return [{payload:{sheets:[{id:'sheet-restored'}]},updated_at:updatedAt}]
  if(query.includes('insert into workbench_tool_data')){workbenchWrite={query,values};return [{payload:JSON.parse(values[2]),updated_at:updatedAt}]}
  throw new Error('Unexpected workbench SQL: '+query)
 }
@@ -331,5 +335,42 @@ assert.equal(wbBad.status,404,'unsupported workbench modules must be rejected')
 const wbInvalid=await app.request('/api/workbench-tools/pitch',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:[]})},{...envBase,__testSql:workbenchSql})
 assert.equal(wbInvalid.status,400,'workbench payload must be a JSON object')
 console.log('Workbench tools passed: authenticated user-scoped read/write, upsert and payload validation.')
+
+const clearQueries=[]
+const clearSql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+ if(query.includes('update creative_materials m set content_json=')){clearQueries.push({query,values});return [{id:'material-id'}]}
+ if(query.includes('delete from document_revisions where material_id=')){clearQueries.push({query,values});return []}
+ throw new Error('Unexpected clear-material SQL: '+query)
+}
+const clearResponse=await app.request('/api/materials/material-id',{method:'DELETE',headers:authHeaders},{...envBase,__testSql:clearSql})
+assert.equal(clearResponse.status,200)
+assert.deepEqual(await clearResponse.json(),{ok:true,cleared:true,templatePreserved:true})
+assert.ok(clearQueries[0].query.includes("content_json='{}'::jsonb"))
+assert.ok(clearQueries[0].query.includes("plain_text=''"))
+assert.ok(!clearQueries[0].query.includes('deleted_at=now()'),'clearing a material must not soft-delete its template row')
+console.log('Material clear test passed: content is emptied while template identity remains intact.')
+
+const workbenchHistorySql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+ if(query.includes('delete from workbench_tool_revisions'))return []
+ if(query.includes('select payload,to_char(created_at'))return [{payload:{projectTitle:'历史稿'},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('insert into workbench_tool_revisions'))return [{created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
+ throw new Error('Unexpected workbench history SQL: '+query)
+}
+const wbHistory=await app.request('/api/workbench-tools/pitch/history',{headers:authHeaders},{...envBase,__testSql:workbenchHistorySql})
+assert.equal(wbHistory.status,200)
+assert.equal((await wbHistory.json()).historyLimit,1)
+const wbCreateHistory=await app.request('/api/workbench-tools/pitch/history',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
+assert.equal(wbCreateHistory.status,201)
+const wbRestoreHistory=await app.request('/api/workbench-tools/pitch/restore',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
+assert.equal(wbRestoreHistory.status,200)
+assert.equal((await wbRestoreHistory.json()).payload.projectTitle,'已恢复')
+console.log('Workbench history tests passed: one user-scoped snapshot, 30-day expiry and reversible restore.')
+
+
 
 
