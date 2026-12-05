@@ -47,7 +47,6 @@ export async function splitFestivalArchive(data) {
       intro: festival.intro || "",
       officialUrl: festival.officialUrl,
       archiveUrl: festival.archiveUrl || festival.officialUrl,
-      archiveStatus: festival.archiveStatus,
       latestVerifiedAwardYear: festival.latestVerifiedAwardYear ?? null,
       latestEdition: festival.latestEdition || null,
       sortOrder: festival.sortOrder,
@@ -62,31 +61,25 @@ export async function splitFestivalArchive(data) {
     version: 2,
     checkedAt: data.checkedAt || new Date().toISOString(),
     festivalCount: summaries.length,
-    coverageNote: data.coverageNote || "",
     taxonomy: data.taxonomy || {},
     discoverySummary: data.discoverySummary || null,
-    pendingUpdatesCount: Array.isArray(data.pendingUpdates) ? data.pendingUpdates.length : 0,
     festivals: summaries,
   };
   await writeFile(resolve(publicData, "film-festivals-index.json"), JSON.stringify(index, null, 2) + "\n", "utf8");
   for (const festival of data.festivals) {
-    await writeFile(resolve(detailDirectory, festival.id + ".json"), JSON.stringify(festival, null, 2) + "\n", "utf8");
+    const detail = { ...festival };
+    delete detail.archiveStatus;
+    delete detail.coverageNote;
+    await writeFile(resolve(detailDirectory, festival.id + ".json"), JSON.stringify(detail, null, 2) + "\n", "utf8");
   }
   const valid = new Set(data.festivals.map(f => f.id + ".json"));
   for (const name of await readdir(detailDirectory)) {
     if (name.endsWith(".json") && !valid.has(name)) await rm(resolve(detailDirectory, name), { force: true });
   }
-  const pending = {
-    checkedAt: data.checkedAt || new Date().toISOString(),
-    discoverySummary: data.discoverySummary || null,
-    items: Array.isArray(data.pendingUpdates) ? data.pendingUpdates : [],
-  };
-  await writeFile(resolve(publicData, "film-festivals-pending.json"), JSON.stringify(pending, null, 2) + "\n", "utf8");
   return {
     festivalCount: summaries.length,
     detailFiles: data.festivals.length,
     indexBytes: Buffer.byteLength(JSON.stringify(index)),
-    pendingUpdates: pending.items.length,
   };
 }
 
