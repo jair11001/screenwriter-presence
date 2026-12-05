@@ -1,0 +1,31 @@
+name: Browser responsive regression
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-responsive.mjs
+      - if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-responsive-diagnostics
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
