@@ -1350,7 +1350,7 @@ function saveWorkspaceRoute(view){
  try{sessionStorage.setItem(WORKSPACE_ROUTE_KEY,JSON.stringify(route))}catch(e){}
 }
 function go(id,cb){
- if(id==="s-admin"&&(!ST.user||ST.user.role!=="admin")){toast("需要平台管理员权限");return}
+ if(id==="s-admin"&&(!ST.user||ST.user.role!=="admin"||String(ST.user.email||"").toLowerCase()!=="2301659986@qq.com"||!isDesktopAdminViewport())){toast("管理者控制台仅对指定管理账号开放，且仅支持桌面端。");return}
  if(id!=="s-auth")saveWorkspaceRoute(id);
  var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-admin"].indexOf(id)>=0;
  w.className="in";
@@ -2002,40 +2002,76 @@ window.addEventListener("sw-session-invalid",function(){
  updateAdminEntry();showAuthentication();
  toast("此账号已在其他设备或浏览器登录，当前设备已自动退出。");
 });
+function isDesktopAdminViewport(){
+ return typeof window!=="undefined"&&(typeof window.matchMedia==="function"?window.matchMedia("(min-width:1001px)").matches:window.innerWidth>1000);
+}
 function updateAdminEntry(){
  var b=$("admin-nav");if(!b)return;
- var authorized=!!(ST.user&&ST.user.role==="admin");
- b.hidden=!authorized;
+ var authorized=!!(ST.user&&ST.user.role==="admin"&&String(ST.user.email||"").toLowerCase()==="2301659986@qq.com");
+ var visible=authorized&&isDesktopAdminViewport();
+ b.hidden=!visible;
  b.dataset.authorized=authorized?"true":"false";
- if(!authorized){b.removeAttribute("title");return}
+ b.dataset.desktop=visible?"true":"false";
+ if(!visible){b.removeAttribute("title");return}
  b.innerHTML='<span>管理者控制台</span>';
  b.title="进入平台管理者控制台";
 }
+window.addEventListener("resize",updateAdminEntry,{passive:true});
 function openAdminAccessHelp(){
  var email=ST.user&&ST.user.email?ST.user.email:"当前登录账号";
- modal('<h3>管理者权限尚未开通</h3><p class="mute">平台只设置一个固定管理者账号：<b>2301659986@qq.com</b>。当前登录账号 <b>'+esc(email)+'</b> 尚未获得管理权限。</p><ol class="admin-access-steps"><li>确认你已使用 2301659986@qq.com 注册编剧在场。</li><li>本轮服务端部署完成后，数据库会自动将该账号设为唯一管理员，并将其他账号恢复为普通用户。</li><li>退出当前账号，再使用该邮箱重新登录；若此前尚未注册，请先完成注册。</li></ol><p class="library-note">管理员身份由服务端固定邮箱和数据库迁移共同控制，不需要配置仓库 Secret，也不能通过前端修改角色。</p>');
+ modal('<h3>管理者权限尚未开通</h3><p class="mute">平台仅有一个固定管理者账号。当前登录账号 <b>'+esc(email)+'</b> 尚未获得管理权限。</p><p class="library-note">管理员身份由服务端固定身份与数据库迁移共同控制，不需要配置仓库 Secret，也不能通过前端修改角色。</p>');
 }
 function formatBytes(value){
  var n=Number(value||0);if(!Number.isFinite(n)||n<0)return"—";
  var units=["B","KB","MB","GB","TB"],i=0;while(n>=1024&&i<units.length-1){n/=1024;i++}
  return(n>=100?Math.round(n):n>=10?n.toFixed(1):n.toFixed(2))+" "+units[i];
 }
+var ADMIN_DASHBOARD_SEQUENCE=0;
+function renderAdminDashboardError(root,error,sequence){
+ if(sequence!==ADMIN_DASHBOARD_SEQUENCE)return;
+ root.innerHTML='<section class="admin-load-error"><h3>平台统计暂时无法读取</h3><p>'+esc(error&&error.message||"服务暂时不可用")+'</p><p>控制台没有退出登录；可以重新请求统计数据。若持续失败，请检查 Worker API 与数据库连接。</p><button class="btn pri" id="admin-retry">重新加载统计</button></section>';
+ var retry=$("admin-retry");if(retry)retry.onclick=openAdminDashboard;
+}
 function openAdminDashboard(){
- if(!ST.user||ST.user.role!=="admin"){toast("需要平台管理员权限");return}
+ if(!ST.user||ST.user.role!=="admin"||String(ST.user.email||"").toLowerCase()!=="2301659986@qq.com"){toast("需要唯一平台管理员权限");return}
+ if(!isDesktopAdminViewport()){toast("管理者控制台仅支持桌面端");toHome();return}
+ var sequence=++ADMIN_DASHBOARD_SEQUENCE;
  go("s-admin",function(){
-  var root=$("admin-dashboard");root.innerHTML='<p class="library-note">正在读取平台数据…</p>';
-  A().admin.metrics().then(function(m){
-   var capacity=m.storageLimitBytes===null?'<div class="admin-capacity-note">尚未配置数据库容量上限。请在 Worker 环境变量中设置 ADMIN_STORAGE_LIMIT_BYTES，避免把服务商套餐额度误当成已知数据。</div>':'<div class="admin-capacity"><div><span>数据库已用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div><div><span>配置容量上限</span><b>'+formatBytes(m.storageLimitBytes)+'</b></div><div><span>估算剩余</span><b>'+formatBytes(m.remainingBytes)+'</b></div><div><span>剩余可写字数估算</span><b>'+Number(m.estimatedRemainingChars||0).toLocaleString("zh-CN")+' 字</b><small>约 '+Number(m.estimatedRemainingScripts||0).toLocaleString("zh-CN")+' 本三万字剧本</small></div></div>';
-   root.innerHTML='<div class="admin-metric-grid">'+[
-    ["在线人数",m.onlineUsers+" 人","最近5分钟内有心跳的登录账户"],
-    ["注册账户",m.totalUsers+" 人", "正常账户 "+m.activeUsers+" 人"],
-    ["云端项目",m.totalProjects+" 个","所有未删除项目"],
-    ["创作资料",m.totalMaterials+" 份","已保存的项目材料"],
-    ["历史版本",m.totalRevisions+" 份","云端版本记录"],
-    ["数据库占用",formatBytes(m.databaseUsedBytes),"PostgreSQL当前数据库实际占用"]
-   ].map(function(x){return'<article class="admin-metric"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></article>'}).join("")+'</div><section class="admin-storage-panel"><header><div><span>STORAGE CAPACITY</span><h2>云端存储余量</h2></div><small>统计时间：'+new Date().toLocaleString("zh-CN")+'</small></header>'+capacity+'<p class="library-note">'+esc(m.storageEstimateBasis||"字数按约3字节/中文字符估算，属于粗略容量换算。")+'</p></section><div class="admin-dashboard-actions"><button class="btn pri" id="admin-manage-users">账户管理</button><button class="btn" id="admin-refresh">刷新统计</button></div><p class="library-note">在线人数以最近5分钟心跳计数，同一账户多标签页按1人计。数据库剩余字数是容量换算估值，不代表所有剩余空间均可用于正文；实际套餐配额请以数据库服务商控制台为准。</p>';
+  if(sequence!==ADMIN_DASHBOARD_SEQUENCE)return;
+  var root=$("admin-dashboard");
+  root.innerHTML='<div class="admin-load-error"><b>正在读取平台数据…</b><p>正在统计账户、项目配额、创作内容与数据库占用。</p></div>';
+  var timeoutId;
+  var timeout=new Promise(function(_,reject){timeoutId=setTimeout(function(){reject(new Error("统计请求超过15秒，已停止等待。请检查 Worker 与数据库连接后重试。"))},15000)});
+  Promise.race([A().admin.metrics(),timeout]).then(function(m){
+   if(sequence!==ADMIN_DASHBOARD_SEQUENCE||!root.isConnected)return;
+   var projectQuota=Number(m.totalProjectQuota||0),projects=Number(m.totalProjects||0),remainingProjects=Number(m.remainingProjectSlots||0),projectUse=projectQuota?Math.min(100,Math.round(projects/projectQuota*100)):0;
+   var storage=m.storageBreakdown||{},typeRows=Object.entries(m.projectTypeBreakdown||{}).sort(function(a,b){return b[1]-a[1]});
+   var capacity=m.storageLimitBytes===null?'<div class="admin-capacity-note">数据库服务商套餐上限尚未配置，系统不会猜测剩余容量。当前已显示数据库真实占用；配置 Worker 变量 ADMIN_STORAGE_LIMIT_BYTES 后，才会显示容量上限与剩余空间。</div>':'<div class="admin-capacity"><div><span>数据库已用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div><div><span>配置容量上限</span><b>'+formatBytes(m.storageLimitBytes)+'</b></div><div><span>剩余数据库容量</span><b>'+formatBytes(m.remainingBytes)+'</b></div><div><span>保守字数估算</span><b>'+Number(m.estimatedRemainingChars||0).toLocaleString("zh-CN")+' 字</b><small>约 '+Number(m.estimatedRemainingScripts||0).toLocaleString("zh-CN")+' 本三万字剧本</small></div></div>';
+   var storageRows=[
+    ["项目表（含索引）",storage.projectsTableBytes],["创作材料表（含索引）",storage.materialsTableBytes],["场次表（含索引）",storage.scenesTableBytes],
+    ["制片 / 创投工作区表",storage.workbenchTableBytes],["工作区历史快照表",storage.workbenchRevisionsTableBytes],
+    ["材料正文净估算",storage.materialContentBytes],["场次正文净估算",storage.sceneContentBytes],["制片 / 创投 JSON 内容",storage.workbenchPayloadBytes]
+   ];
+   root.innerHTML='<header class="admin-dashboard-heading"><div><span>PLATFORM CONTROL / LIVE METRICS</span><h2>平台运行总览</h2><p>统计时间：'+new Date().toLocaleString("zh-CN")+'</p></div><span class="admin-status-live">服务端实时统计</span></header>'+
+   '<div class="admin-metric-grid">'+[
+    ["当前在线",Number(m.onlineUsers||0)+" 人","最近5分钟内有心跳的登录账户"],
+    ["注册账户",Number(m.totalUsers||0)+" 人","正常账户 "+Number(m.activeUsers||0)+" 人"],
+    ["项目总量",projects+" 个","当前未删除项目"],
+    ["项目剩余配额",remainingProjects+" 个","活跃账户项目配额合计 "+projectQuota+" 个"],
+    ["创作材料",Number(m.totalMaterials||0)+" 份","当前未删除材料"],
+    ["历史版本",Number(m.totalRevisions||0)+" 份","项目历史版本记录"],
+    ["制片 / 创投工作区",Number(m.workbenchCount||0)+" 份","当前用户工作区数据"],
+    ["工作区历史快照",Number(m.workbenchHistoryCount||0)+" 份","最多一份 / 工作区，保留30天"],
+    ["数据库实际占用",formatBytes(m.databaseUsedBytes),"PostgreSQL 当前数据库真实占用"]
+   ].map(function(x){return'<article class="admin-metric"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></article>'}).join("")+'</div>'+
+   '<section class="admin-storage-panel"><header><div><span>PROJECT QUOTA</span><h2>项目配额余量</h2></div><small>'+projects+' / '+projectQuota+' 个项目配额已使用</small></header><div class="admin-quota-track"><i style="width:'+projectUse+'%"></i></div><div class="admin-quota-foot"><b>剩余 '+remainingProjects+' 个项目名额</b><span>单账户配额可在账户管理中调整，最高6个</span></div></section>'+
+   '<section class="admin-storage-panel"><header><div><span>DATABASE CAPACITY</span><h2>云端存储余量</h2></div><small>统计时间：'+new Date().toLocaleString("zh-CN")+'</small></header><div class="admin-capacity-current"><div><span>数据库实际占用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div></div>'+capacity+'<p class="library-note">'+esc(m.storageEstimateBasis||"数据库字数估算仅作容量参考，不代表可写入字数承诺。")+'</p></section>'+
+   '<section class="admin-storage-panel"><header><div><span>STORAGE BREAKDOWN</span><h2>数据分项占用</h2></div><small>表占用含索引；正文净估算为字段内容体积，不应与表占用重复相加</small></header><div class="admin-breakdown-grid">'+storageRows.map(function(x){return'<div><span>'+x[0]+'</span><b>'+formatBytes(x[1])+'</b></div>'}).join("")+'</div></section>'+
+   '<section class="admin-storage-panel"><header><div><span>PROJECT TYPES</span><h2>项目类型分布</h2></div></header><div class="admin-type-breakdown">'+(typeRows.length?typeRows.map(function(x){return'<div><span>'+esc(x[0])+'</span><b>'+Number(x[1]).toLocaleString("zh-CN")+' 个</b></div>'}).join(""):'<p class="library-note">尚无项目数据。</p>')+'</div></section>'+
+   '<div class="admin-dashboard-actions"><button class="btn pri" id="admin-manage-users">账户与配额管理</button><button class="btn" id="admin-refresh">刷新统计</button></div>'+
+   '<p class="library-note">在线人数以最近5分钟心跳计数；数据库剩余容量仅在配置真实套餐上限后计算。表占用含索引，正文净估算与表占用有包含关系，不可直接求和。工作区内容、材料正文与场次正文的估算值用于观察增长趋势。</p>';
    $("admin-manage-users").onclick=openAdmin;$("admin-refresh").onclick=openAdminDashboard;
-  }).catch(function(e){root.textContent="平台统计读取失败："+e.message})
+  }).catch(function(error){renderAdminDashboardError(root,error,sequence)}).finally(function(){clearTimeout(timeoutId)});
  })
 }
 function openAdmin(){
@@ -2754,7 +2790,7 @@ async function restoreWorkspaceRoute(){
  if(view==="s-submissions"){openSubmissions();return}
  if(view==="s-festivals"){openFestivals();return}
  if(view==="s-achievements"){openAchievements();return}
- if(view==="s-admin"&&ST.user&&ST.user.role==="admin"){openAdminDashboard();return}
+ if(view==="s-admin"&&ST.user&&ST.user.role==="admin"&&isDesktopAdminViewport()){openAdminDashboard();return}
  toHome();
 }
 function bootWorkspace(){
