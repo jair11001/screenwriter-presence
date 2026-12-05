@@ -64,6 +64,11 @@ assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.inc
 const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
 const productionTemplates = vm.runInNewContext(productionTemplateSource + ';WB_PRODUCTION_TEMPLATES')
 assert.equal(Object.keys(productionTemplates).length, 10, 'production workspace must provide ten distinct project types')
+assert.equal(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0), 52, 'production workspace must expose 52 purpose-built sheets after workflow audit')
+assert.ok(productionTemplates['电视剧'].some(x => x.id === 'tv-daily'), 'television production must include a daily completion and cost variance report')
+assert.ok(productionTemplates['网络剧/微短剧'].some(x => x.id === 'web-regulatory'), 'microdrama production must include applicable filing, content review and distribution permit tracking')
+assert.ok(productionTemplates['综艺'].some(x => x.id === 'variety-release'), 'variety production must include guest, participant and performance release tracking')
+assert.ok(productionTemplates['电影节展'].some(x => x.id === 'festival-rights') && productionTemplates['电影节展'].some(x => x.id === 'festival-guests'), 'festival production must separate screening rights/technical acceptance from guest accreditation and reception')
 for (const category of ['电影','纪录片','电视剧','网络剧/微短剧','动画','综艺','短视频/Vlog','戏曲','话剧/舞台剧','电影节展']) {
   assert.ok(Array.isArray(productionTemplates[category]) && productionTemplates[category].length >= 4, 'each production type must have at least four tailored sheets: ' + category)
 }
