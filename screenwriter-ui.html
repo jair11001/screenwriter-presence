@@ -1514,7 +1514,7 @@ function pitchPrint(){
  var state=wbData.pitch,filled=PITCH_FIELDS.filter(function(f){return String(state.fields[f.id]||"").trim()});if(!filled.length)return toast("请先填写至少一项创投材料");
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML='<section class="wb-print-page"><h1>'+esc(state.projectTitle||"创投项目材料")+'</h1><p>目标体系：'+esc(state.target)+'　项目阶段：'+esc(state.stage)+'</p>'+filled.map(function(f){return'<h2>'+esc(f.name)+'</h2><p>'+esc(state.fields[f.id]).replace(/\n/g,"<br>")+'</p>'}).join("")+'</section>';document.body.appendChild(box);window.print();box.remove()
 }
-async function openProduction(){go("s-production");$("production-content").textContent="正在读取个人制片工作表…";try{await wbLoad("production");renderProduction()}catch(e){$("production-content").textContent="云端工作表读取失败："+e.message}}
+async async function openProduction(){go("s-production");$("production-content").textContent="正在读取个人制片工作表…";try{await wbLoad("production");renderProduction()}catch(e){$("production-content").textContent="云端工作表读取失败："+e.message}}
 async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
 
 // 投稿征集维护规则（长期规则）：
