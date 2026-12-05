@@ -600,7 +600,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电影奖项",
       "section": "电影奖项",
-      "sortOrder": 20
+      "sortOrder": 20,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "hundred-flowers",
@@ -616,7 +617,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电影奖项",
       "section": "电影奖项",
-      "sortOrder": 30
+      "sortOrder": 30,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "golden-horse",
@@ -1585,7 +1587,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "综合文艺奖项",
       "section": "综合文艺奖项",
-      "sortOrder": 500
+      "sortOrder": 500,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "luxun",
@@ -1601,7 +1604,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "文学奖项",
       "section": "文学奖项",
-      "sortOrder": 500
+      "sortOrder": 500,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "maodun",
@@ -1617,7 +1621,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "文学奖项",
       "section": "文学奖项",
-      "sortOrder": 500
+      "sortOrder": 500,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "white-magnolia",
@@ -1633,7 +1638,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电视奖项",
       "section": "电视奖项",
-      "sortOrder": 500
+      "sortOrder": 500,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "golden-eagle",
@@ -1649,7 +1655,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电视奖项",
       "section": "电视奖项",
-      "sortOrder": 500
+      "sortOrder": 500,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "feitian",
@@ -1665,7 +1672,8 @@
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电视奖项",
       "section": "电视奖项",
-      "sortOrder": 500
+      "sortOrder": 500,
+      "latestVerifiedAwardYear": null
     },
     {
       "id": "cannes",
@@ -8842,7 +8850,7 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "截至2026年12月5日，目录共收录56项国际电影节展与重要电影奖项；其中49项已录入2026届获奖档案（含待补录档案中已核验的部分结果，完整度以各条档案状态为准；官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含580条影片获奖记录。所有56项均已登记最新届次与档案状态：非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
+  "coverageNote": "截至2026年12月5日，目录共收录65项国际电影节展与重要电影、电视、文学及综合文艺奖项；其中49项已录入2026届获奖档案（含待补录档案中已核验的部分结果，完整度以各条档案状态为准；官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含580条影片获奖记录。所有65项均已登记档案状态与排序；非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
   "pendingUpdates": [],
   "checkedAt": "2026-12-04T15:53:34.139Z",
   "discoverySummary": {
