@@ -4,6 +4,7 @@ import vm from 'node:vm'
 
 const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
+const apiProxy = await readFile(new URL('../functions/api/[[path]].js', import.meta.url), 'utf8')
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 const pagesConfig = await readFile(new URL('../wrangler.toml', import.meta.url), 'utf8')
 const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.meta.url), 'utf8')
@@ -71,7 +72,12 @@ assert.ok(html.includes('typeof AbortController==="function"?new AbortController
 assert.ok(worker.includes('ALLOWED_ORIGINS?: string') && worker.includes('configuredOrigins(context.env).has(origin)'), 'Worker CORS must support an exact allowlist of all attached Pages domains');
 assert.ok(html.includes('showAuthenticatedWorkspace();') && html.includes('await restoreWorkspaceRoute()'), 'successful login must enter the workspace before restoring a prior route');
 assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成功'), 'a failed route restore must not strand a logged-in user on the auth page');
-assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'mobile API requests must have a bounded timeout');
+assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'mobile API requests must have a bounded timeout')
+assert.ok(html.includes('const BASE=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:8787":location.origin'), 'production API calls must use the same Pages origin and local development must use the local Worker')
+assert.ok(!html.includes('https://screenwriter-presence-api.shanshifilm.workers.dev'), 'the browser must not connect directly to the workers.dev API hostname')
+assert.ok(apiProxy.includes('https://screenwriter-presence-api.shanshifilm.workers.dev') && apiProxy.includes('new URL(incoming.pathname + incoming.search, API_ORIGIN)'), 'Pages Function must safely proxy the full API path and query to the Worker')
+assert.ok(apiProxy.includes('X-Screenwriter-API-Route') && apiProxy.includes('Cache-Control'), 'same-origin API proxy must expose route diagnostics and disable API caching')
+;
 assert.ok(html.includes('archiveSelect.addEventListener("change",renderCards)') && html.includes('archive==="noncompetitive"'), 'festival catalogue must filter all three archive states');
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-film awards such as OTT prizes must render separately');
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');

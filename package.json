@@ -9,7 +9,7 @@
     "dev:api": "wrangler --config wrangler.worker.toml dev worker/index.ts",
     "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
     "check:worker": "npm run typecheck:worker && node --check scripts/submissions-weekly.mjs && node --check scripts/festival-archive-weekly.mjs && node --check scripts/migrate.mjs && node --check scripts/sql-splitter.mjs && node --check tests/worker-api.mjs && node --check tests/migration-smoke.mjs && node tests/migration-smoke.mjs && npm run test:worker",
-    "check:pages": "node --check scripts/check-ui.mjs && node scripts/check-ui.mjs && node --check scripts/check-reference-data.mjs && node scripts/check-reference-data.mjs && node --check scripts/build-static.mjs && npm run build",
+    "check:pages": "node --check scripts/check-ui.mjs && node --check \"functions/api/[[path]].js\" && node scripts/check-ui.mjs && node --check scripts/check-reference-data.mjs && node scripts/check-reference-data.mjs && node --check scripts/build-static.mjs && npm run build",
     "check": "npm run check:worker && npm run check:pages",
     "build": "node scripts/build-static.mjs",
     "db:migrate": "node scripts/migrate.mjs",
