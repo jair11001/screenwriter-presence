@@ -433,7 +433,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-table-head{padding:0 10px 10px;color:var(--gold);font-size:12px;letter-spacing:.08em}
 .sb-shot{position:relative;padding:9px 10px;border-top:1px solid var(--line2);border-radius:4px;transition:background .22s,border-color .22s,box-shadow .22s;animation:sbRowIn .32s var(--ease) both}
 @keyframes sbRowIn{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
-.sb-shot input,.sb-shot textarea{width:100%;min-width:0;background:rgba(0,0,0,.22);border:1px solid var(--line2);border-radius:3px;padding:8px;font-size:13px;outline:0}
+.sb-shot .sb-cell{display:flex;min-width:0;flex-direction:column;gap:5px;color:var(--mute);font-size:10px;line-height:1.35}.sb-shot .sb-cell>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb-shot input,.sb-shot textarea{width:100%;min-width:0;background:rgba(0,0,0,.22);border:1px solid var(--line2);border-radius:4px;padding:9px 10px;font-size:13px;outline:0;color:var(--tx)}
 .sb-shot textarea{height:38px;min-height:38px;resize:vertical;line-height:1.5}
 .sb-shot input:focus,.sb-shot textarea:focus{border-color:var(--gold)}
 .sb-drag-handle{display:grid;place-items:center;width:28px;height:34px;border:1px solid rgba(207,174,114,.28);border-radius:4px;color:var(--gold2);background:rgba(207,174,114,.07);font-size:17px;line-height:1;cursor:grab;touch-action:none;user-select:none;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
@@ -763,11 +763,14 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  #s-storyboard .sb-work-actions .btn{flex:1 1 130px;min-width:0}
  #s-storyboard .sb-table-wrap{overflow:visible}
  #s-storyboard .sb-table-head{display:none}
- #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;padding:12px 8px}
- #s-storyboard .sb-shot .sb-drag-handle{grid-column:1}
- #s-storyboard .sb-shot .sb-actions{grid-column:1/-1;justify-self:end}
- #s-storyboard .sb-shot>:nth-child(6),#s-storyboard .sb-shot>:nth-child(9){grid-column:1/-1}
- #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:14px}
+ #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;padding:15px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel)}
+ #s-storyboard .sb-shot .sb-drag-handle{grid-column:1;grid-row:1;width:34px;height:34px}
+ #s-storyboard .sb-shot .sb-actions{grid-column:2;grid-row:1;justify-self:end}
+ #s-storyboard .sb-shot .sb-cell{min-width:0}
+ #s-storyboard .sb-shot .sb-cell:nth-of-type(6),#s-storyboard .sb-shot .sb-cell:nth-of-type(9){grid-column:1/-1}
+ #s-storyboard .sb-shot .sb-cell>span{font-size:11px;color:var(--gold)}
+ #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:14px;padding:10px}
+ #s-storyboard .sb-shot textarea{min-height:76px;height:auto}
  #s-edit .scroll{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
  .workspace-page{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  .workspace-page .resources-shell{padding:24px 14px 32px}
@@ -2436,11 +2439,13 @@ function sbRender(){
   var row=document.createElement("div");row.className="sb-shot";row.dataset.index=i;vals=vals||[];
   var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="☰";handle.title="按住拖动调整顺序";handle.setAttribute("aria-label","按住拖动调整镜头顺序");row.appendChild(handle);
   SB_FIELDS.forEach(function(label,j){
+   var cell=document.createElement("label");cell.className="sb-cell";
+   var caption=document.createElement("span");caption.textContent=label;cell.appendChild(caption);
    var el=(j===4||j===7)?document.createElement("textarea"):document.createElement("input");
    el.setAttribute("aria-label",label);el.placeholder=label;el.value=vals[j]||"";
    if(j===1){el.type="number";el.min="0";el.step="0.5"}
    if(j===2)el.setAttribute("list","sb-sizes");if(j===3)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");
-   row.appendChild(el);
+   cell.appendChild(el);row.appendChild(cell);
   });
   var actions=document.createElement("div");actions.className="sb-actions";
   var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="×";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
