@@ -30,6 +30,13 @@ for (const type of expectedTypes) {
 }
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
 assert.ok(festivals.festivals.every(f => f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl), "all festival entries must expose a sourced latest-edition record")
+assert.equal(library.books.length, 30, "screenwriting library must contain exactly 30 curated books");
+assert.equal(library.books.filter(book => book.group === "中国").length, 10, "screenwriting library must contain 10 China titles");
+assert.equal(library.books.filter(book => book.group === "世界").length, 20, "screenwriting library must contain 20 world titles");
+assert.ok(library.selectionNote && library.books.every(book => book.title && book.author && book.coreConcept && book.method && book.use && book.caution && /^https:\\/\\//.test(book.sourceUrl)), "every book must include a selection rationale, practical description, reading boundary, and source");
+assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
+assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
+
 assert.ok(festivals.festivals.every(f => ["已有获奖档案","获奖档案待补录","非竞赛型节展"].includes(f.archiveStatus)), "all festival entries must have an explicit archive status")
 assert.ok(festivals.festivals.every(f => Number.isInteger(f.latestVerifiedAwardYear) || f.latestVerifiedAwardYear === null), "latest verified award year must be explicit")
 const award2026Count = festivals.festivals.filter(f => (f.awards || []).some(e => e.year === 2026)).length
