@@ -2199,7 +2199,12 @@ function openAdminDashboard(){
    if(sequence!==ADMIN_DASHBOARD_SEQUENCE||!root.isConnected)return;
    var projectQuota=Number(m.totalProjectQuota||0),projects=Number(m.totalProjects||0),quotaProjects=Number(m.activeAccountProjects??m.totalProjects??0),remainingProjects=Number(m.remainingProjectSlots||0),projectUse=projectQuota?Math.min(100,Math.round(quotaProjects/projectQuota*100)):0;
    var storage=m.storageBreakdown||{},typeRows=Object.entries(m.projectTypeBreakdown||{}).sort(function(a,b){return b[1]-a[1]});
-   var capacity=m.storageLimitBytes===null?'<div class="admin-capacity-note">数据库服务商套餐上限尚未配置，系统不会猜测剩余容量。当前已显示数据库真实占用；配置 Worker 变量 ADMIN_STORAGE_LIMIT_BYTES 后，才会显示容量上限与剩余空间。</div>':'<div class="admin-capacity"><div><span>数据库已用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div><div><span>配置容量上限</span><b>'+formatBytes(m.storageLimitBytes)+'</b></div><div><span>剩余数据库容量</span><b>'+formatBytes(m.remainingBytes)+'</b></div><div><span>保守字数估算</span><b>'+Number(m.estimatedRemainingChars||0).toLocaleString("zh-CN")+' 字</b><small>约 '+Number(m.estimatedRemainingScripts||0).toLocaleString("zh-CN")+' 本三万字剧本</small></div></div>';
+   var storageLimitMode=m.storageLimitMode||(m.storageLimitBytes>0?'fixed':'unconfigured');
+   var capacity=storageLimitMode==='unlimited'
+    ?'<div class="admin-capacity"><div><span>数据库实际占用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div><div><span>套餐存储策略</span><b>无固定容量上限</b><small>按实际使用量计费，并非无限免费</small></div><div><span>剩余容量</span><b>不设固定上限</b><small>请持续关注存储用量与账单</small></div></div>'
+    :storageLimitMode==='fixed'
+     ?'<div class="admin-capacity"><div><span>数据库已用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div><div><span>配置容量上限</span><b>'+formatBytes(m.storageLimitBytes)+'</b></div><div><span>剩余数据库容量</span><b>'+formatBytes(m.remainingBytes)+'</b></div><div><span>保守字数估算</span><b>'+Number(m.estimatedRemainingChars||0).toLocaleString("zh-CN")+' 字</b><small>约 '+Number(m.estimatedRemainingScripts||0).toLocaleString("zh-CN")+' 本三万字剧本</small></div></div>'
+     :'<div class="admin-capacity-note">数据库实际占用已正常读取，但套餐容量策略尚未配置。请根据 Neon 套餐，将 Worker 变量 ADMIN_STORAGE_LIMIT_BYTES 设置为固定容量字节数，或设置为 unlimited（适用于无固定存储上限的付费套餐）。系统不会自行猜测套餐额度。</div>';
    var storageRows=[
     ["项目表（含索引）",storage.projectsTableBytes],["创作材料表（含索引）",storage.materialsTableBytes],["场次表（含索引）",storage.scenesTableBytes],
     ["制片 / 创投工作区表",storage.workbenchTableBytes],["工作区历史快照表",storage.workbenchRevisionsTableBytes],
