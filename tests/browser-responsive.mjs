@@ -392,7 +392,7 @@ try {
     'every server-catalogued project template must render editable fields under its own title: '+JSON.stringify(emptyTemplateRenderings))
   assert.equal(new Set(completeTemplateAudit.map(item=>item.projectType+' / '+item.title)).size,
     projectTemplateCases.length, 'every project template must be exercised exactly once')
-  const legacyMigration = await page.evaluate(() => {
+  const legacyMigration = await page.evaluate(templateCases => {
     const cases = [
       ['Vlog','账号/栏目定位','vlogAccount'],
       ['Vlog','选题策划','vlogTopic'],
@@ -402,19 +402,21 @@ try {
       ['广告短片','传播目标与受众','adAudience'],
       ['广告短片','核心创意与传播主张','adConcept'],
     ]
-    return cases.map(([projectType,title,renderer]) => {
+    return cases.map(([projectType,title]) => {
       ST.proj.type = projectType
       const old = ['legacy-field-0','legacy-field-1','legacy-field-2','legacy-field-3','legacy-field-4','legacy-field-5']
-      const kind = ScreenwriterAPI.materialKind(title)
-      buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
+      if (!meta) throw new Error('Legacy template missing from canonical registry: ' + projectType + ' / ' + title)
+      const kind = meta.renderer
+      buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       const visible = Array.from(pa.querySelectorAll('[data-field], [contenteditable="true"]'))
         .filter(node => !node.closest('.it')).map(node => node.innerText || node.value || '')
         .join('\\n')
       return {title,missing:old.filter(value => !visible.includes(value))}
     })
-  })
+  }, projectTemplateCases)
   for (const item of legacyMigration) assert.deepEqual(item.missing,[],item.title+' must retain every legacy field value after template migration')
-  const legacyListMigration = await page.evaluate(() => {
+  const legacyListMigration = await page.evaluate(templateCases => {
     const old7 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6']
     const old5 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4']
     const old3 = ['old-list-0','old-list-1','old-list-2']
@@ -433,11 +435,13 @@ try {
     ]
     return cases.map(([projectType,title,kind,rows]) => {
       ST.proj.type = projectType
-      buildDoc(ScreenwriterAPI.materialKind(title),{v:2,k:kind,f:[],l:rows},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
+      if (!meta) throw new Error('Legacy list template missing from canonical registry: ' + projectType + ' / ' + title)
+      buildDoc(meta.renderer,{v:2,k:kind,f:[],l:rows},{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       const visible = pa.innerText
       return {title,missing:rows.flat(2).filter(value => !visible.includes(value))}
     })
-  })
+  }, projectTemplateCases)
   for (const item of legacyListMigration) assert.deepEqual(item.missing,[],item.title+' must retain all existing list-row values after changing renderer')
   await page.evaluate(() => { ST.proj.type = 'Vlog' })
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
