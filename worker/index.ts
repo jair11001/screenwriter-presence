@@ -223,7 +223,7 @@ app.get('/api/admin/metrics', async c => {
     storageBreakdown:{projectsTableBytes:Number(row.projects_table_bytes??0),materialsTableBytes:Number(row.materials_table_bytes??0),scenesTableBytes:Number(row.scenes_table_bytes??0),workbenchTableBytes:Number(row.workbench_table_bytes??0),workbenchRevisionsTableBytes:Number(row.workbench_revisions_table_bytes??0),materialContentBytes:Number(row.material_content_bytes??0),sceneContentBytes:Number(row.scene_content_bytes??0),workbenchPayloadBytes:Number(row.workbench_payload_bytes??0)},
     workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
     storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。ADMIN_STORAGE_LIMIT_BYTES 可用正整数覆盖套餐容量，unlimited 表示无固定存储上限；未配置时按 Neon Free 当前 1 GB / 项目的免费额度估算。',
-    registrationCapacityBasis:'预计注册容量按 Neon 数据库存储额度计算：统计用户及其项目、材料、场次、人物、历史版本、工作区等账户数据表（含索引）占用，除以当前注册人数得到人均占用，再增加 50% 安全余量且每人最低预留 64 KiB。该数字是基于当前使用习惯的保守存储估算，不是供应商承诺的并发人数，也不代表注册接口会自动关闭。Cloudflare Workers 免费版另有每日请求额度，需结合实际访问量观察。'
+    registrationCapacityBasis:'预计注册容量按 Neon 数据库存储额度计算：统计用户及其项目、材料、场次、人物、历史版本、工作区等账户数据表（含索引）占用，除以当前注册人数得到人均占用，再增加 50% 安全余量且每人最低预留 64 KiB。该数字是基于当前使用习惯的保守存储估算，不是供应商承诺的并发人数，也不代表注册接口会自动关闭。Cloudflare Workers 免费版另有每日请求额度，需结合实际访问量观察。',
     projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；每个账户配额由管理员单独设置，系统上限为6个。',
     latestProjectUpdate:row.latest_project_update
   })
