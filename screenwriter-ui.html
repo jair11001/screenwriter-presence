@@ -641,8 +641,9 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-archive-heading h3{margin:5px 0;color:var(--gold2);font:500 20px var(--serif)}
 .festival-archive-heading p{margin:0;color:var(--mute);font-size:10px}
 .festival-archive-heading>b{flex:none;color:var(--mute);font-size:10px;font-weight:400}
-.festival-year-nav{margin:0 0 10px}
-.festival-year-nav button{color:var(--gold2)}
+.festival-year-nav{display:flex;gap:5px;overflow-x:auto;padding:3px 0 9px;margin:0 0 10px;scrollbar-width:none}
+.festival-year-nav button{flex:none;padding:8px 12px;border:1px solid var(--line2);border-radius:4px;color:var(--gold2);font-size:10px;white-space:nowrap}
+.festival-year-nav button:hover{border-color:rgba(207,174,114,.38);background:rgba(207,174,114,.08)}
 .festival-edition{scroll-margin-top:24px;margin:14px 0 18px;padding:17px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
 .festival-edition-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
 .festival-edition-head>div>span{color:var(--gold);font-size:9px;letter-spacing:.12em}
@@ -1052,6 +1053,8 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 #skin-switch{position:relative;inset:auto;z-index:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:10px 8px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.025);color:var(--gold2);font:500 11px/1.2 var(--sans);letter-spacing:.04em;box-shadow:none;backdrop-filter:none;transition:background .2s,color .2s,border-color .2s}
 #skin-switch:hover{border-color:var(--gold);background:rgba(207,174,114,.06)}
 #skin-switch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#professional-identity-field{margin-top:8px}
+#professional-identity-field[hidden]{display:none!important}
 .global-credit{position:fixed;right:22px;bottom:14px;z-index:125;color:var(--mute);font:300 11px var(--serif);letter-spacing:.16em;text-decoration:none;opacity:.72;transition:opacity .2s,color .2s}
 .global-credit:hover{opacity:1;color:var(--gold2)}
 #mobile-entry{position:fixed;inset:0;z-index:260;background:radial-gradient(90% 70% at 50% 0%,#20392d,#0a100d 72%);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
