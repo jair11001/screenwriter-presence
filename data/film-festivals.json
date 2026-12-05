@@ -8502,19 +8502,22 @@
           "edition": "第15届（2025）",
           "jury": "天坛奖国际评委会完整名单待按届次补录。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.bjiff.com/Information/202505/t20250507_188087_ext.html",
+          "sourceUrl": "https://www.bjiff.com/Information/202511/t20251119_188459.html",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
               "title": "Loveable",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳导演（Lilja Ingolfsdottir）",
+                "天坛奖·最佳女演员（Helga Guren）",
+                "天坛奖·最佳编剧（Lilja Ingolfsdottir）"
               ],
               "country": "挪威",
               "director": "Lilja Ingolfsdottir",
               "writer": "官方获奖名单未列",
               "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.bjiff.com/Information/202505/t20250507_188087_ext.html"
+              "sourceUrl": "https://www.bjiff.com/Information/202511/t20251119_188459.html"
             }
           ]
         },
@@ -8608,7 +8611,7 @@
       "subcategory": "综合节展与创投",
       "section": "电影节展",
       "sortOrder": 70,
-      "historicalArchiveNote": "已将2013—2024年第3—14届天坛奖主要竞赛奖项扩展到最佳影片、导演、表演、编剧、摄影、音乐、视觉效果/艺术贡献等类别，并补入历届评委会主席及成员。2020年第10届未评奖；2025—2026年沿用现有记录，后续继续补齐近年完整获奖者及其他单元。",
+      "historicalArchiveNote": "2013—2024年第3—14届主要天坛奖竞赛类别已录入；2025年第15届《Loveable》补齐最佳影片、导演、女演员、编剧四项获奖。2026年第16届保留现有主要获奖名单。",
       "historyCoverage": {
         "startYear": 2011,
         "endYear": 2026,
