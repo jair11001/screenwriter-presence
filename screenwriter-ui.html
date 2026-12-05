@@ -2202,7 +2202,41 @@ function openFestivals(){
  $("festival-content").textContent="正在读取电影节展目录…";
  fetch("./data/film-festivals-index.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展目录读取失败");return r.json()}).then(function(data){festivalArchiveData=data;render()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
 }
-function openAchievements(){var root=$("achievement-content");root.replaceChildren();["国家级奖项","电影节展获奖","剧本征集与扶持","作品入选与展映","专业评审与学术成果","戏剧及其他创作"].forEach(function(name,i){var card=document.createElement("article");card.className="achievement-slot";var seal=document.createElement("div");seal.className="seal";seal.textContent=["奖","影","本","映","评","戏"][i];var title=document.createElement("b");title.textContent=name;var note=document.createElement("small");note.textContent="尚未录入本人获奖记录";card.append(seal,title,note);root.appendChild(card)});go("s-achievements")}
+var ACHIEVEMENT_AWARDS=[
+ {id:"golden-rooster",name:"中国电影金鸡奖",level:"国家级 · 电影",symbol:"鸡"},
+ {id:"huabiao",name:"中国电影华表奖",level:"国家级 · 电影",symbol:"表"},
+ {id:"hundred-flowers",name:"大众电影百花奖",level:"国家级 · 电影",symbol:"花"},
+ {id:"golden-goblet",name:"上海国际电影节金爵奖",level:"国际A类电影节",symbol:"爵"},
+ {id:"tiantan",name:"北京国际电影节天坛奖",level:"电影节展 · 电影",symbol:"坛"},
+ {id:"golden-deer",name:"中国长春电影节金鹿奖",level:"电影节展 · 电影",symbol:"鹿"},
+ {id:"golden-panda",name:"金熊猫奖",level:"省级以上 · 影视",symbol:"熊"},
+ {id:"golden-eagle",name:"中国电视金鹰奖",level:"国家级 · 电视",symbol:"鹰"},
+ {id:"feitian",name:"中国电视剧飞天奖",level:"国家级 · 电视",symbol:"天"},
+ {id:"magnolia",name:"上海电视节白玉兰奖",level:"电视节展 · 电视",symbol:"玉"},
+ {id:"lu-xun",name:"鲁迅文学奖",level:"国家级 · 文学",symbol:"文"},
+ {id:"mao-dun",name:"茅盾文学奖",level:"国家级 · 文学",symbol:"茅"},
+ {id:"five-one",name:"精神文明建设“五个一工程”奖",level:"国家级 · 综合文艺",symbol:"一"},
+ {id:"plum-blossom",name:"中国戏剧梅花奖",level:"国家级 · 戏剧",symbol:"梅"}
+];
+function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+String(ST.user&&ST.user.id||"anonymous")}
+function loadAchievementRecords(){try{return JSON.parse(SW_STORAGE.getItem(achievementStorageKey())||"{}")||{}}catch(e){return{}}}
+function saveAchievementRecords(records){SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(records))}
+function achievementTrophySvg(symbol){return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/><path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/><circle class="trophy-emblem" cx="60" cy="55" r="13"/><text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text><path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'}
+function openAchievementEditor(award,records){
+ var current=records[award.id]||{};
+ modal('<form id="achievement-entry-form" class="achievement-entry-form"><div class="achievement-entry-kicker">PERSONAL AWARD RECORD</div><h3>'+esc(award.name)+'</h3><p class="mute">录入获奖届次、奖项名称、作品及主创信息。保存后，该奖杯将在成就柜中持续点亮。</p><label>届次 / 年份<input class="in" name="edition" required maxlength="60" placeholder="例如：第三十九届 / 2026年" value="'+esc(current.edition||"")+'"></label><label>具体奖项<input class="in" name="category" required maxlength="100" placeholder="例如：最佳导演、最佳故事片" value="'+esc(current.category||"")+'"></label><label>获奖作品<input class="in" name="work" required maxlength="160" placeholder="例如：《作品名称》" value="'+esc(current.work||"")+'"></label><label>主创 / 作者<input class="in" name="creator" maxlength="120" placeholder="例如：导演—影片名 / 作者姓名" value="'+esc(current.creator||"")+'"></label><div class="achievement-entry-actions"><button class="btn" type="button" data-ach-close>取消</button>'+(current.edition?'<button class="btn" type="button" data-ach-extinguish>熄灭奖杯</button>':"")+'<button class="btn pri" type="submit">保存并点亮</button></div></form>');
+ var form=$("achievement-entry-form");form.querySelector("[data-ach-close]").onclick=closeM;
+ var extinguish=form.querySelector("[data-ach-extinguish]");if(extinguish)extinguish.onclick=function(){delete records[award.id];saveAchievementRecords(records);closeM();renderAchievementCabinet()};
+ form.onsubmit=function(e){e.preventDefault();var data=new FormData(form),entry={edition:String(data.get("edition")||"").trim(),category:String(data.get("category")||"").trim(),work:String(data.get("work")||"").trim(),creator:String(data.get("creator")||"").trim()};if(!entry.edition||!entry.category||!entry.work)return;records[award.id]=entry;saveAchievementRecords(records);closeM();renderAchievementCabinet()};
+}
+function renderAchievementCabinet(){
+ var root=$("achievement-content"),records=loadAchievementRecords();root.replaceChildren();
+ var intro=document.createElement("div");intro.className="achievement-cabinet-intro";intro.innerHTML='<p>把每一次抵达，留在这里。</p><small>选择奖杯，录入对应届次、奖项与作品。已获得的奖项将持续点亮。</small>';root.appendChild(intro);
+ var groups=[{title:"电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-goblet","tiantan","golden-deer","golden-panda"]},{title:"电视与视听",ids:["golden-eagle","feitian","magnolia"]},{title:"文学与综合文艺",ids:["lu-xun","mao-dun","five-one","plum-blossom"]}];
+ groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
+ var lit=Object.keys(records).filter(function(id){return!!records[id]}).length;var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已点亮 "+lit+" / "+ACHIEVEMENT_AWARDS.length+" 座奖杯";root.appendChild(foot);
+}
+function openAchievements(){renderAchievementCabinet();go("s-achievements")}
 var presenceTimer=null;
 function startPresenceHeartbeat(){
  stopPresenceHeartbeat();
