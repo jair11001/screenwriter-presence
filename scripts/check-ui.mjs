@@ -40,6 +40,7 @@ assert.ok(html.includes('id="skin-switch"') && html.includes('id="workspace-rail
 assert.ok(html.includes('class="global-credit" href="https://jszc2023.pages.dev/#hero"'), '晋师在场 credit must be anchored to the lower-right page corner')
 assert.ok(html.includes('id="professional-identity"') && html.includes('在职编剧') && html.includes('老师') && html.includes('学生'), 'registration must collect one of the three professional identities')
 assert.ok(worker.includes('professional_identity') && worker.includes('professionalIdentity'), 'registration identity must persist and return from the API')
+assert.ok(html.includes('admin-account-identity') && html.includes('admin-account-meta') && html.includes('账户类型：'), 'administrator editor must expose identity, role and account history metadata')
 assert.ok(html.includes('id="mobile-entry"') && html.includes('setTimeout(function(){if(entry.hidden)return;entry.classList.add("ready");login.hidden=false},2000)'), 'mobile authentication must show the two-second screenplay intro before login')
 assert.ok(html.includes('festival-toolbar-compact') && !html.includes('var regions=["全部板块","中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"]'), 'festival catalogue must use compact, single-row filters')
 assert.ok(html.includes('String(grid.children.length+1)') && html.includes('String(bookIndex)'), 'child-level resource numbering must use single digits beneath two-digit group numbering')
