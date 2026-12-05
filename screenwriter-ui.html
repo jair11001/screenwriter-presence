@@ -2281,7 +2281,7 @@ $("s-home").onclick=function(e){
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
-$("lo").onclick=function(){stopPresenceHeartbeat();A().auth.logout().then(function(){ST.user=null;updateAdminEntry();showAuthentication()})};
+$("lo").onclick=function(){stopPresenceHeartbeat();var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0};
 var SB_FIELDS=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"];
@@ -2918,6 +2918,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* 生产环境不提供绕过认证的页面入口。 */
 /* ---------- 页面与会话恢复 ---------- */
 function showAuthentication(message){
+ NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
  stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-auth"});
  $("s-auth").hidden=false;$("workspace-rail").hidden=true;$("ae").textContent=message||"";
