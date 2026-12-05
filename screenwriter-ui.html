@@ -849,7 +849,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
    <button class="btn pri" id="sb-open">开始创作</button>
   </div>
   <main class="sb-work" id="sb-work" hidden>
-   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
+   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-version">创建历史版本</button><button class="btn" id="sb-history">恢复历史版本</button><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
    <div class="sb-sort-hint"><span class="sb-sort-icon">☰</span> 按住每条镜头左侧的三道杠，上下拖动即可调整顺序</div>
    <div class="sb-table-wrap"><div class="sb-table-head"><span>排序</span><span>镜号</span><span>时长</span><span>景别</span><span>运动方式</span><span>画面内容</span><span>光线</span><span>声音</span><span>备注</span><span></span></div><div id="sb-rows"></div></div>
   </main>
@@ -1164,7 +1164,10 @@ var SW_STORAGE=(function(){
   },
   workbench:{
    get:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key))},
-   save:async function(key,payload){return req("/api/workbench-tools/"+encodeURIComponent(key),{method:"PUT",body:JSON.stringify({payload:payload})})}
+   save:async function(key,payload){return req("/api/workbench-tools/"+encodeURIComponent(key),{method:"PUT",body:JSON.stringify({payload:payload})})},
+   history:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/history")},
+   createHistory:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/history",{method:"POST",body:"{}"})},
+   restoreHistory:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/restore",{method:"POST",body:"{}"})}
   },
   docs:{
    list:async function(id){var rows=(await req("/api/projects/"+encodeURIComponent(id)+"/materials")).materials;times.clear();return rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}})},
@@ -1176,7 +1179,10 @@ var SW_STORAGE=(function(){
   versions:{
    list:async function(){return(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions")).revisions.map(function(v){return{id:v.id,n:v.revision_number,note:v.change_note||v.version_label,label:v.version_label,plainText:v.plain_text||"",at:v.created_at,expiresAt:v.expires_at}})},
    create:async function(id,v){var x=(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions",{method:"POST",body:JSON.stringify({label:v.note||"手动版本",changeNote:v.note||""})})).revision;return{id:x.id,n:x.revision_number,note:x.change_note,at:x.created_at}},
-   restore:async function(id,revision){var r=await req("/api/revisions/"+encodeURIComponent(revision)+"/restore",{method:"POST",body:JSON.stringify({expectedUpdatedAt:times.get(ST.cur)})});times.set(ST.cur,r.material.updated_at);return r}
+   restore:async function(id,revision){var r=await req("/api/revisions/"+encodeURIComponent(revision)+"/restore",{method:"POST",body:JSON.stringify({expectedUpdatedAt:times.get(ST.cur)})});times.set(ST.cur,r.material.updated_at);return r},
+   listForMaterial:async function(id){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions")).revisions},
+   createForMaterial:async function(id,note){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions",{method:"POST",body:JSON.stringify({label:note||"分镜头历史版本",changeNote:note||"分镜头历史版本"})})).revision},
+   restoreForMaterial:async function(revision,updatedAt){return req("/api/revisions/"+encodeURIComponent(revision)+"/restore",{method:"POST",body:JSON.stringify({expectedUpdatedAt:updatedAt})})}
   },
   export:exportDoc,
   presence:{heartbeat:async function(){return req("/api/presence/heartbeat",{method:"POST",body:"{}"})}},
@@ -1374,6 +1380,8 @@ async function wbLoad(key){
  else wbData.pitch=Object.assign({target:"综合对照",stage:"剧本开发",track:"普通剧情长片 / 类型片",projectTitle:"",fields:{}},data,{fields:data.fields||{}});
  wbLoaded[key]=true;return wbData[key]
 }
+async function wbCreateHistory(key){try{await wbSave(key);var existing=await A().workbench.history(key);if(existing.revision&&!confirm("当前已有一个历史版本。创建新版本将替换它，且历史版本只保留30天。继续吗？"))return;await A().workbench.createHistory(key);toast("历史版本已保存（最多1个，保留30天）")}catch(e){toast("创建历史版本失败："+e.message)}}
+async function wbRestoreHistory(key){try{var history=await A().workbench.history(key);if(!history.revision){toast("没有可恢复的历史版本");return}var at=new Date(history.revision.created_at).toLocaleString("zh-CN");if(!confirm("将当前工作区恢复为 "+at+" 保存的历史版本？恢复后，当前内容会替换为新的唯一历史版本。"))return;var restored=await A().workbench.restoreHistory(key);wbData[key]=restored.payload;if(key==="production")renderProduction();else renderPitch();toast("已恢复历史版本；恢复前内容已保留为历史版本")}catch(e){toast("恢复历史版本失败："+e.message)}}
 function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 function wbCsvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
@@ -1407,7 +1415,7 @@ function wbPrintTable(sheet){
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.replaceChildren();
  var top=document.createElement("div");top.className="wb-toolbar";
- top.innerHTML='<div class="wb-toolbar-left"><label>项目类型<select class="in" data-wb-category>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select></label><label>表格模板<select class="in" data-wb-template></select></label><label>表格名称<input class="in" data-wb-name placeholder="可自定义表格名称"></label><button class="btn pri" data-wb-action="create">新建工作表</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span>';
+ top.innerHTML='<div class="wb-toolbar-left"><label>项目类型<select class="in" data-wb-category>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select></label><label>表格模板<select class="in" data-wb-template></select></label><label>表格名称<input class="in" data-wb-name placeholder="可自定义表格名称"></label><button class="btn pri" data-wb-action="create">新建工作表</button><button class="btn" data-wb-action="version">创建历史版本</button><button class="btn" data-wb-action="history">恢复历史版本</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span>';
  root.appendChild(top);
  var sources=document.createElement("div");sources.className="pitch-source-strip production-source-strip";sources.innerHTML='<a href="https://www.cnsa.cn/art/2022/4/26/art_1955_43759.html" target="_blank" rel="noopener noreferrer"><b>摄制组生产运行规范（试行）</b><small>中国网络视听节目服务协会等 · 拍摄计划、部门职责、财务与成本控制 ↗</small></a><a href="https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5f68ee31b2b2bda7c523d115" target="_blank" rel="noopener noreferrer"><b>《电影制片管理》</b><small>夏卫国、张旭著 · 高等教育出版社（2023）· 项目、预算、统筹、现场与资金管理 ↗</small></a><a href="https://www.cucp.com.cn/Book/Details/2279" target="_blank" rel="noopener noreferrer"><b>《影视制片管理基础》</b><small>中国传媒大学出版社 · 剧本研发预算表格、制片流程与管理 ↗</small></a></div><p class="wb-source-note">电影、综艺类模板参考公开行业规范与制片管理教材；戏曲、电影节展模板结合演出制作、活动统筹与放映运营流程设计。除公开规范明确要求外，以下均为可编辑工作底表，不宣称是全国统一制式表格；正式使用前请按制片公司、剧场/主办方制度和项目合同复核。</p>'
  root.appendChild(sources);
@@ -1424,6 +1432,7 @@ function renderProduction(){
  if(sheet){state.activeId=sheet.id;active.value=sheet.id;renderProductionSheet(root,sheet)}
  else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML='<b>从一张专业工作表开始</b><p>选择项目类型和表格模板，创建后即可录入并保存到个人云端工作区。</p>';root.appendChild(empty)}
  top.querySelector('[data-wb-action="create"]').onclick=function(){var t=wbTemplate(category.value,templateSelect.value);if(!t)return;var sh={id:wbId(),category:category.value,templateId:t.id,name:top.querySelector("[data-wb-name]").value.trim()||t.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(t)};state.sheets.push(sh);state.activeId=sh.id;wbScheduleSave("production");renderProduction()};
+ top.querySelector('[data-wb-action="version"]').onclick=function(){wbCreateHistory("production")};top.querySelector('[data-wb-action="history"]').onclick=function(){wbRestoreHistory("production")};
  active.onchange=function(){state.activeId=this.value;renderProduction()};
  chooser.onclick=function(e){var b=e.target.closest("[data-wb-action]");if(!b)return;var action=b.dataset.wbAction,sh=state.sheets.find(function(x){return x.id===state.activeId});if(action==="add-row"&&sh){sh.rows.push({});wbScheduleSave("production");renderProductionSheet(root,sh)}if(action==="save")wbSave("production");if(action==="xlsx"&&sh)wbDownloadXlsx(sh);if(action==="csv"&&sh)wbDownloadCsv(sh);if(action==="print"&&sh)wbPrintTable(sh);if(action==="delete"&&sh&&confirm("确定删除这张工作表？删除后将同步移除云端记录。")){state.sheets=state.sheets.filter(function(x){return x.id!==sh.id});state.activeId=state.sheets[0]&&state.sheets[0].id||"";wbScheduleSave("production");renderProduction()}}
 }
@@ -1477,7 +1486,7 @@ function pitchMeasureUnit(field){return field.id==="pastWorks"||field.id==="comp
 function renderPitch(){
  var root=$("pitch-content"),state=wbData.pitch;root.replaceChildren();
  var top=document.createElement("div");top.className="wb-toolbar pitch-toolbar";
- top.innerHTML='<div class="wb-toolbar-left"><label>项目名称<input class="in" data-pitch-title value="'+esc(state.projectTitle)+'" placeholder="填写创投项目名称"></label><label>目标申报体系<select class="in" data-pitch-target><option value="综合对照">三方综合对照</option><option value="FIRST">FIRST创投会</option><option value="BJIFF">北京国际电影节</option><option value="SIFF">上海国际电影节</option></select></label><label>项目阶段<select class="in" data-pitch-stage><option>剧本开发</option><option>前期筹备</option><option>制作中</option><option>后期制作</option></select></label><label>申报单元<select class="in" data-pitch-track><option>普通剧情长片 / 类型片</option><option>青年导演首部长片</option><option>国际合作项目</option><option>动画项目</option><option>体育项目子单元</option><option>制作中项目</option></select></label><button class="btn pri" data-pitch-action="save">保存全部材料</button><button class="btn" data-pitch-action="docx">导出 Word 材料包</button><button class="btn" data-pitch-action="print">打印 / PDF</button></div><span class="wb-save-status" data-wb-status="pitch">已加载云端资料</span>';
+ top.innerHTML='<div class="wb-toolbar-left"><label>项目名称<input class="in" data-pitch-title value="'+esc(state.projectTitle)+'" placeholder="填写创投项目名称"></label><label>目标申报体系<select class="in" data-pitch-target><option value="综合对照">三方综合对照</option><option value="FIRST">FIRST创投会</option><option value="BJIFF">北京国际电影节</option><option value="SIFF">上海国际电影节</option></select></label><label>项目阶段<select class="in" data-pitch-stage><option>剧本开发</option><option>前期筹备</option><option>制作中</option><option>后期制作</option></select></label><label>申报单元<select class="in" data-pitch-track><option>普通剧情长片 / 类型片</option><option>青年导演首部长片</option><option>国际合作项目</option><option>动画项目</option><option>体育项目子单元</option><option>制作中项目</option></select></label><button class="btn pri" data-pitch-action="save">保存全部材料</button><button class="btn" data-pitch-action="version">创建历史版本</button><button class="btn" data-pitch-action="history">恢复历史版本</button><button class="btn" data-pitch-action="docx">导出 Word 材料包</button><button class="btn" data-pitch-action="print">打印 / PDF</button></div><span class="wb-save-status" data-wb-status="pitch">已加载云端资料</span>';
  root.appendChild(top);top.querySelector("[data-pitch-target]").value=state.target;top.querySelector("[data-pitch-stage]").value=state.stage;top.querySelector("[data-pitch-track]").value=state.track||"普通剧情长片 / 类型片";
  var org=document.createElement("div");org.className="pitch-source-strip";org.innerHTML=Object.keys(PITCH_ORGS).map(function(k){var o=PITCH_ORGS[k];return'<a href="'+o.url+'" target="_blank" rel="noopener noreferrer"><b>'+o.name+'</b><small>'+o.detail+' ↗</small></a>'}).join("");root.appendChild(org);
  var note=document.createElement("p");note.className="wb-source-note";note.textContent="本专区为三家公开申报材料的交叉整理与创作工作台，不代表主办方官方报名系统。FIRST第二十届（2026）要求项目为85分钟及以上长片、处于开发阶段，且为导演/编剧未上映的前三部计划；首次申报时完整剧本、项目计划书和详细预算表属于选交，进入下一轮后须按章程补交。北影节第十七届已开放征集，详细材料口径须以当届报名页面及后续章程为准，制作中项目参考已公布规则。SIFF按不同项目单元和制作阶段分别要求材料。提交前须核对官方报名表、附件格式、链接有效期、资格及截止时间。";root.appendChild(note);
@@ -1494,7 +1503,7 @@ function renderPitch(){
  top.querySelector("[data-pitch-stage]").onchange=function(){state.stage=this.value;wbScheduleSave("pitch");renderPitch()};
  top.querySelector("[data-pitch-track]").onchange=function(){state.track=this.value;wbScheduleSave("pitch");renderPitch()};
  list.addEventListener("input",function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),limit=field&&field.limits&&field.limits[state.target],count=pitchMeasure(field,e.target.value),node=list.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" "+pitchMeasureUnit(field)+(limit?" / "+pitchLimit(field,state.target):"");node.classList.toggle("over",!!limit&&count>limit)}wbScheduleSave("pitch")});
- top.onclick=function(e){var b=e.target.closest("[data-pitch-action]");if(!b)return;var action=b.dataset.pitchAction;if(action==="save")wbSave("pitch");if(action==="docx")pitchExportDocx();if(action==="print")pitchPrint()};
+ top.onclick=function(e){var b=e.target.closest("[data-pitch-action]");if(!b)return;var action=b.dataset.pitchAction;if(action==="save")wbSave("pitch");if(action==="version")wbCreateHistory("pitch");if(action==="history")wbRestoreHistory("pitch");if(action==="docx")pitchExportDocx();if(action==="print")pitchPrint()};
 }
 function wbDocxZip(files){
  var enc=new TextEncoder(),locals=[],centrals=[],offset=0;
@@ -1774,10 +1783,10 @@ $("s-home").onclick=function(e){
  var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p)openP(p)}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
-$("dm").onclick=function(){if(!ST.proj||!ST.cur)return;if(ST.docs.length<=1){toast("项目至少保留一份创作材料；如需彻底移除，请返回工作台删除项目");return}var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("删除当前材料“"+(d?d.name:"")+"”？此操作无法撤销。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料已删除");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
+$("dm").onclick=function(){if(!ST.proj||!ST.cur)return;if(ST.docs.length<=1){toast("项目至少保留一份创作材料；如需彻底移除，请返回工作台删除项目");return}var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
 $("lo").onclick=function(){stopPresenceHeartbeat();A().auth.logout().then(function(){ST.user=null;updateAdminEntry();showAuthentication()})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
-var SB={projectId:"",docId:"",rev:0,shots:[],saving:false,dirty:false,inflight:null,timer:0};
+var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0};
 var SB_FIELDS=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"];
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
 function sbStatus(t){$("sb-status").textContent=t}
@@ -1809,13 +1818,13 @@ function sbSave(){
  if(SB.saving)return SB.inflight||Promise.resolve(false);
  SB.saving=true;SB.dirty=false;sbStatus("正在同步…");
  var current=sbModel(),request=A().docs.save(SB.projectId,SB.docId,{content:current,rev:SB.rev});
- SB.inflight=request.then(function(r){SB.rev=r.rev;try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&JSON.stringify(draft.content)===JSON.stringify(current))SW_STORAGE.removeItem(sbDraftKey())}catch(_){}sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，本地草稿已保留");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
+ SB.inflight=request.then(function(r){SB.rev=r.rev;SB.updatedAt=r.updatedAt||SB.updatedAt;try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&JSON.stringify(draft.content)===JSON.stringify(current))SW_STORAGE.removeItem(sbDraftKey())}catch(_){}sbStatus("已同步");return true}).catch(function(e){SB.dirty=true;sbStatus("同步失败，本地草稿已保留");toast("分镜头同步失败："+e.message);return false}).then(function(ok){SB.saving=false;SB.inflight=null;if(ok&&SB.dirty)return sbSave();return ok});
  return SB.inflight;
 }
 function sbLoad(project,doc){
  SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
  return A().docs.get(project.id,doc.id).then(function(r){
-  SB.rev=r.rev;var m=r.content?sane("storyboard",r.content):null;
+  SB.rev=r.rev;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;
   try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&draft.content&&draft.at>Date.parse(r.updatedAt||0)){m=sane("storyboard",draft.content);SB.dirty=true}}catch(_){}
   SB.shots=m&&m.l&&m.l[0]?m.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];
   $("sb-doc-title").textContent=doc.name;$("sb-project-title").textContent=project.title;
@@ -1824,7 +1833,7 @@ function sbLoad(project,doc){
 }
 function openStoryboardHome(restore,route){
  clearTimeout(SB.timer);
- if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.shots=[];SB.saving=false;SB.dirty=false;SB.inflight=null}
+ if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.updatedAt=null;SB.shots=[];SB.saving=false;SB.dirty=false;SB.inflight=null}
  var select=$("sb-project");select.innerHTML='<option value="">选择已有项目，或新建自命名项目</option><option value="__custom__">＋ 自命名项目</option>';
  (ST.ps||[]).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.title+" · "+p.type;select.insertBefore(o,select.querySelector('option[value="__custom__"]'))});
  $("sb-custom-name").value="";$("sb-custom-field").hidden=true;$("sb-work").hidden=true;sbStatus("选择项目后开始创作，或输入一个新项目名称");
@@ -1855,6 +1864,8 @@ $("sb-open").onclick=function(){
   return A().docs.create(project.id,{materialType:"分镜头创作",title:"分镜头"});
  }).then(function(doc){return sbLoad(project,doc)}).then(function(){b.disabled=false}).catch(function(e){b.disabled=false;sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
+$("sb-version").onclick=async function(){if(!SB.docId)return;var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("已有一个分镜头历史版本。新版本将替换旧版本，且只保留30天。继续吗？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("分镜头历史版本已保存")}catch(e){toast("创建分镜头版本失败："+e.message)}};
+$("sb-history").onclick=async function(){if(!SB.docId)return;try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("没有可恢复的分镜头历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");if(!confirm("恢复到 "+at+" 保存的分镜头版本？恢复前内容会替换为新的历史版本。"))return;var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=content&&content.l&&content.l[0]?content.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}};
 $("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","","",""]);sbRender();sbQueueSave()};
 $("sb-export").onclick=function(){
  var shots=SB.shots.map(function(shot){return(shot||[]).map(function(v){return String(v||"").trim()})}).filter(function(shot){return shot.slice(1).some(Boolean)});
