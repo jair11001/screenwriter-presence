@@ -43,6 +43,8 @@ for (const summary of festivalIndex.festivals) {
   assert.equal(detail.id, summary.id, "detail file ID matches index for " + summary.id);
   assert.equal(summary.archiveEditionCount, (detail.awards || []).length, "edition count matches on-demand detail for " + summary.id);
   assert.equal(summary.filmRecordCount, (detail.awards || []).reduce((n, e) => n + (e.films || []).length, 0), "film count matches on-demand detail for " + summary.id);
+  assert.equal(summary.workRecordCount, (detail.awards || []).reduce((n, e) => n + (e.works || []).length, 0), "literary and non-film work count matches on-demand detail for " + summary.id);
+  assert.equal(summary.recordCount, summary.filmRecordCount + summary.workRecordCount, "combined award record count matches for " + summary.id);
   assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
 }
 
@@ -59,6 +61,11 @@ assert.ok(festivals.festivals.every(f => Number.isInteger(f.latestVerifiedAwardY
 const award2026Count = festivals.festivals.filter(f => (f.awards || []).some(e => e.year === 2026)).length
 assert.ok(award2026Count >= 40, "2026 official award layers must cover at least forty festivals")
 const allAwardFilmCount = festivals.festivals.reduce((n, f) => n + (f.awards || []).reduce((m, e) => m + (e.films || []).length, 0), 0)
+const allAwardWorkCount = festivals.festivals.reduce((n, f) => n + (f.awards || []).reduce((m, e) => m + (e.works || []).length, 0), 0)
+assert.ok(allAwardWorkCount >= 43, "literary award archive must include the 35th Lu Xun and 5th Mao Dun award lists plus verified Five-One works")
+assert.equal(festivals.festivals.find(f => f.id === "luxun")?.awards.find(e => e.year === 2026)?.works.length, 35, "9th Lu Xun Literature Prize must include 35 verified award works")
+assert.equal(festivals.festivals.find(f => f.id === "maodun")?.awards.find(e => e.year === 2023)?.works.length, 5, "11th Mao Dun Literature Prize must include five official winning novels")
+assert.equal(festivals.festivals.find(f => f.id === "five-one-project")?.awards.find(e => e.year === 2026)?.works.length, 3, "17th Five-One Project must include its verified network-literature works")
 assert.ok(allAwardFilmCount >= 450, "festival archive must contain at least 450 film-award records")
 for (const festival of festivals.festivals) {
   for (const edition of festival.awards || []) {
