@@ -57,7 +57,7 @@ jobs:
           pages=$(curl -fsS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -H "Content-Type: application/json")
-          allowed_origins=$(echo "$pages" | jq -er '([.result.subdomain + ".pages.dev"] + [.result.domains[]? | (if type == "string" then . else .name end) | select(type == "string" and length > 0)]) | unique | map("https://" + .) | join(",")')
+          allowed_origins=$(echo "$pages" | jq -er '([.result.subdomain] + [.result.domains[]? | (if type == "string" then . else .name end) | select(type == "string" and length > 0)]) | unique | map(if startswith("http://") or startswith("https://") then . else "https://" + . end) | join(",")')
           test -n "$allowed_origins" || (echo "Unable to resolve Cloudflare Pages production domains." && exit 1)
           echo "api_url=https://screenwriter-presence-api.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
           echo "allowed_origins=$allowed_origins" >> "$GITHUB_OUTPUT"

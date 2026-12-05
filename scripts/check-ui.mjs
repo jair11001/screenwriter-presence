@@ -87,6 +87,7 @@ assert.ok(pagesConfig.includes('name = "screenwriter-presence"') && pagesConfig.
 assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerConfig.includes('main = "worker/index.ts"'), 'Worker must use a separate Wrangler config and entry point');
 assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config');
+assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
 for (const workflow of workflowFiles) {
   assert.ok(workflow.includes('actions/checkout@v5') && workflow.includes('actions/setup-node@v5'), 'GitHub workflows must use the supported Node 24 action versions');
   assert.ok(!workflow.includes('actions/checkout@v4') && !workflow.includes('actions/setup-node@v4'), 'legacy Node 20 action versions must not be reintroduced');
