@@ -7,14 +7,12 @@
   "startYear": 1993,
   "intro": "北美重要纪录片节展与市场，连接创作者、发行机构和国际观众。",
   "officialUrl": "https://hotdocs.ca/",
-  "archiveUrl": "https://hotdocs.ca/",
   "awards": [
     {
       "year": 2026,
       "edition": "2026届",
       "jury": "官方获奖公告公布12项竞赛及行业荣誉，部分观众奖在后续公告中发布。",
       "theme": "收录加拿大及国际长片、短片、社会影响纪录片和新锐创作者奖。",
-      "sourceUrl": "https://hotdocs.ca/news/hd26-awards",
       "films": [
         {
           "title": "My Body Goes to Work",
@@ -24,8 +22,7 @@
           "country": "加拿大",
           "director": "Fernanda Molina",
           "writer": "Fernanda Molina",
-          "synopsis": "一名白天从事助产工作、夜晚在脱衣舞俱乐部跳舞的女性，在两种截然不同的劳动环境中重新理解身体与身份。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "一名白天从事助产工作、夜晚在脱衣舞俱乐部跳舞的女性，在两种截然不同的劳动环境中重新理解身体与身份。"
         },
         {
           "title": "Replikka",
@@ -35,8 +32,7 @@
           "country": "巴西、美国、英国",
           "director": "Pirata Waurá、Heloisa Passos",
           "writer": "官方获奖公告未单列",
-          "synopsis": "影片将技术与原住民知识相结合，围绕记忆、身份、失落与再生展开。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "影片将技术与原住民知识相结合，围绕记忆、身份、失落与再生展开。"
         },
         {
           "title": "Code of Misconduct",
@@ -46,8 +42,7 @@
           "country": "加拿大",
           "director": "Sébastien Trahan",
           "writer": "Sébastien Trahan",
-          "synopsis": "一名调查记者追踪五名加拿大职业冰球运动员涉嫌性侵的审判，审视体育机构与权力责任。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "一名调查记者追踪五名加拿大职业冰球运动员涉嫌性侵的审判，审视体育机构与权力责任。"
         },
         {
           "title": "The Seoul Guardians",
@@ -57,8 +52,7 @@
           "country": "韩国",
           "director": "Chul Young Cho、Shin Wan Kim、Jong Woo Kim",
           "writer": "官方获奖公告未单列",
-          "synopsis": "影片以现场报道式影像记录首尔市民在戒严宣布后走上街头、守护民主的经历。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "影片以现场报道式影像记录首尔市民在戒严宣布后走上街头、守护民主的经历。"
         },
         {
           "title": "Paikar",
@@ -68,8 +62,7 @@
           "country": "荷兰",
           "director": "Dawood Hilmandi",
           "writer": "Dawood Hilmandi",
-          "synopsis": "导演从流亡阿姆斯特丹的生活出发，回望家庭昵称、父权关系与跨代创伤，并在旅途中重新理解流离经验。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "导演从流亡阿姆斯特丹的生活出发，回望家庭昵称、父权关系与跨代创伤，并在旅途中重新理解流离经验。"
         },
         {
           "title": "Ceremony",
@@ -79,8 +72,7 @@
           "country": "加拿大",
           "director": "Banchi Hanuse",
           "writer": "Banchi Hanuse",
-          "synopsis": "影片从努克萨尔克社区电台对一种消失鱼类的追寻切入，揭示原住民历史遭抹除的过程及社区韧性。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "影片从努克萨尔克社区电台对一种消失鱼类的追寻切入，揭示原住民历史遭抹除的过程及社区韧性。"
         },
         {
           "title": "The 49th Year",
@@ -90,8 +82,7 @@
           "country": "奥地利、德国、日本",
           "director": "Heidrun Holzfeind",
           "writer": "Heidrun Holzfeind",
-          "synopsis": "影片通过狱中书信与当代日本景观，回望一位长期服刑者的激进政治经历、衰老与时间。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "影片通过狱中书信与当代日本景观，回望一位长期服刑者的激进政治经历、衰老与时间。"
         },
         {
           "title": "Saigon Story: Two Shootings in the Forest Kingdom",
@@ -101,8 +92,7 @@
           "country": "加拿大",
           "director": "Kim Nguyen",
           "writer": "Kim Nguyen",
-          "synopsis": "影片追索两户家庭与摄影记者Eddie Adams著名照片之间的联系，重新审视越战记忆与家庭秘密。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "影片追索两户家庭与摄影记者Eddie Adams著名照片之间的联系，重新审视越战记忆与家庭秘密。"
         },
         {
           "title": "House of Hope",
@@ -112,8 +102,7 @@
           "country": "荷兰、巴勒斯坦",
           "director": "Marjolein Busstra",
           "writer": "官方获奖公告未单列",
-          "synopsis": "影片记录约旦河西岸一所由夫妇经营的小学，呈现教育者在不确定环境中坚持非暴力与人性尊严的日常。",
-          "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+          "synopsis": "影片记录约旦河西岸一所由夫妇经营的小学，呈现教育者在不确定环境中坚持非暴力与人性尊严的日常。"
         }
       ]
     }
@@ -121,10 +110,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "2026届",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
-    "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "纪录片专项",
   "section": "电影节展",

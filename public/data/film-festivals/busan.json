@@ -7,14 +7,12 @@
   "startYear": 1996,
   "intro": "亚洲重要电影节与产业平台，重视亚洲电影之窗和新导演发现。",
   "officialUrl": "https://www.biff.kr/",
-  "archiveUrl": "https://www.biff.kr/",
   "awards": [
     {
       "year": 2026,
       "edition": "第31届（2026）",
       "jury": "官方获奖名单列出Busan Awards、New Currents及其他单元奖项。",
       "theme": "收录釜山奖最佳影片、评审团特别奖、最佳导演、表演与New Currents奖。",
-      "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04",
       "films": [
         {
           "title": "Midday Meal",
@@ -24,8 +22,7 @@
           "country": "伊朗",
           "director": "Majid Majidi",
           "writer": "Majid Majidi",
-          "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖最佳影片。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+          "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖最佳影片。"
         },
         {
           "title": "IBUKU",
@@ -35,8 +32,7 @@
           "country": "印度尼西亚、日本",
           "director": "Eddie Cahyono",
           "writer": "Eddie Cahyono",
-          "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖评审团特别奖。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+          "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖评审团特别奖。"
         },
         {
           "title": "To Be Ordinary",
@@ -46,8 +42,7 @@
           "country": "中国台湾",
           "director": "Lee Yun Chan",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖名单未提供剧情简介。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+          "synopsis": "官方获奖名单未提供剧情简介。"
         },
         {
           "title": "Satoko Always",
@@ -57,8 +52,7 @@
           "country": "日本",
           "director": "Shuichi Okita",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖名单未提供剧情简介。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+          "synopsis": "官方获奖名单未提供剧情简介。"
         },
         {
           "title": "Birds in the Dark",
@@ -68,8 +62,7 @@
           "country": "官方获奖公告未单列",
           "director": "Shashank Walia",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖名单未提供剧情简介。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+          "synopsis": "官方获奖名单未提供剧情简介。"
         },
         {
           "title": "Beach Fictions",
@@ -79,8 +72,7 @@
           "country": "韩国",
           "director": "Lim Hayeon",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖名单未提供剧情简介。",
-          "sourceUrl": "https://www.biff.kr/eng/addon/10000001/page.asp?page_num=11121"
+          "synopsis": "官方获奖名单未提供剧情简介。"
         },
         {
           "title": "The First Taste of Loneliness",
@@ -91,8 +83,7 @@
           "country": "中国",
           "director": "顾游",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         }
       ]
     }
@@ -100,10 +91,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第31届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-    "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04"
+    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

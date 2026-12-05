@@ -7,14 +7,12 @@
   "startYear": 1985,
   "intro": "中东欧重要国际电影节，关注新导演、世界电影与地区电影生态。",
   "officialUrl": "https://wff.pl/",
-  "archiveUrl": "https://wff.pl/",
   "awards": [
     {
       "year": 2026,
       "edition": "第42届（2026）",
       "jury": "官方获奖公告汇总四个竞赛单元及独立评审团奖项。",
       "theme": "收录华沙大奖、导演、表演及波兰电影学院奖。",
-      "sourceUrl": "https://wff.pl/en/news/42-winners",
       "films": [
         {
           "title": "What Belongs to Others",
@@ -24,8 +22,7 @@
           "country": "波兰",
           "director": "Grzegorz Dębowski",
           "writer": "Grzegorz Dębowski",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://wff.pl/en/news/42-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Suzhou Quartet",
@@ -35,8 +32,7 @@
           "country": "中国",
           "director": "Cai Chengjie",
           "writer": "Cai Chengjie",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://wff.pl/en/news/42-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Through the Wall",
@@ -46,8 +42,7 @@
           "country": "官方获奖公告未单列",
           "director": "Maria Dębska",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://wff.pl/en/news/42-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Josephine",
@@ -57,8 +52,7 @@
           "country": "美国",
           "director": "Beth de Araújo",
           "writer": "Beth de Araújo",
-          "synopsis": "八岁的约瑟芬在旧金山金门公园意外目击犯罪，此后试图通过行动重新获得安全感。",
-          "sourceUrl": "https://wff.pl/en/news/42-winners"
+          "synopsis": "八岁的约瑟芬在旧金山金门公园意外目击犯罪，此后试图通过行动重新获得安全感。"
         }
       ]
     }
@@ -66,10 +60,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第42届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
-    "sourceUrl": "https://wff.pl/en/news/42-winners"
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

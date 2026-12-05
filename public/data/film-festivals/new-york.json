@@ -7,15 +7,12 @@
   "startYear": 1963,
   "intro": "林肯中心主办的重要非竞赛电影节，重视电影艺术价值与年度代表作品。",
   "officialUrl": "https://www.filmlinc.org/nyff/",
-  "archiveUrl": "https://www.filmlinc.org/nyff/",
   "awards": [],
   "latestEdition": {
     "year": 2026,
     "edition": "第64届（2026）",
-    "note": "本节展为非竞赛型策展展映活动，不设传统年度主竞赛奖项；档案以官方片单、策展专题及年度放映资料为主。",
-    "sourceUrl": "https://www.filmlinc.org/nyff/"
+    "note": "本节展为非竞赛型策展展映活动，不设传统年度主竞赛奖项；档案以官方片单、策展专题及年度放映资料为主。"
   },
-  "archiveStatus": "非竞赛型节展",
   "latestVerifiedAwardYear": null,
   "subcategory": "国际重要展映",
   "section": "电影节展",

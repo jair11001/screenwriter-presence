@@ -7,15 +7,12 @@
   "startYear": 1996,
   "intro": "印度重要公共电影文化节展，关注世界电影、亚洲电影和独立作者。",
   "officialUrl": "https://www.iffk.in/",
-  "archiveUrl": "https://www.iffk.in/",
   "awards": [
     {
       "year": 2025,
       "edition": "第30届（2025）",
       "jury": "国际竞赛评审团主席Mohammad Rasoulof；完整评审名单见官方档案。",
       "theme": "收录Suvarna Chakoram、Rajatha Chakoram、首作导演、观众奖、FIPRESCI、NETPAC及评审团特别奖。",
-      "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D",
-      "officialArchiveUrl": "https://www.iffk.in/archives",
       "films": [
         {
           "title": "Two Seasons, Two Strangers",
@@ -25,8 +22,7 @@
           "country": "日本",
           "director": "Sho Miyake",
           "writer": "Sho Miyake",
-          "synopsis": "一名编剧在不同季节与生活关系中试图理解情绪、孤独与人生方向。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "一名编剧在不同季节与生活关系中试图理解情绪、孤独与人生方向。"
         },
         {
           "title": "Before the Body",
@@ -36,8 +32,7 @@
           "country": "阿根廷",
           "director": "Karina Piazza、Lucía Bracelis",
           "writer": "官方公告未单列",
-          "synopsis": "影片围绕一位母亲在社会压力下保护孩子的努力展开。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "影片围绕一位母亲在社会压力下保护孩子的努力展开。"
         },
         {
           "title": "Baksho Bondi",
@@ -47,8 +42,7 @@
           "country": "印度",
           "director": "Tanushree Das、Saumyananda Sahi",
           "writer": "Tanushree Das、Saumyananda Sahi",
-          "synopsis": "影片围绕一位女性在家庭责任与自我生活之间的困境展开。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "影片围绕一位女性在家庭责任与自我生活之间的困境展开。"
         },
         {
           "title": "തന്തപ്പേര് (Thantapper)",
@@ -58,8 +52,7 @@
           "country": "印度",
           "director": "Unnikrishnan Avala",
           "writer": "Unnikrishnan Avala",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Khidki Gaav",
@@ -69,8 +62,7 @@
           "country": "印度",
           "director": "Sanju Surendran",
           "writer": "Sanju Surendran",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Cinema Jazireh",
@@ -80,8 +72,7 @@
           "country": "官方公告未单列",
           "director": "Gözde Kural",
           "writer": "Gözde Kural",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Black Rabbit, White Rabbit",
@@ -91,8 +82,7 @@
           "country": "伊朗",
           "director": "Shahram Mokri",
           "writer": "Shahram Mokri",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.iffk.in/articledetview/MTczMzU3MzIuOTI%3D"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         }
       ]
     }
@@ -100,10 +90,8 @@
   "latestEdition": {
     "year": 2025,
     "edition": "第30届（2025）",
-    "note": "已录入第30届官方获奖档案；第31届（2026）定于12月举行，截至2026年12月5日尚未形成可核验的本届获奖名单。",
-    "sourceUrl": "https://www.iffk.in/archives"
+    "note": "已录入第30届官方获奖档案；第31届（2026）定于12月举行，截至2026年12月5日尚未形成可核验的本届获奖名单。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2025,
   "subcategory": "地区综合节展",
   "section": "电影节展",

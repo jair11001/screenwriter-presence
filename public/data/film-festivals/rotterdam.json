@@ -7,14 +7,12 @@
   "startYear": 1972,
   "intro": "以创新电影、实验影像和新锐作者为特色，老虎奖是重要竞赛荣誉。",
   "officialUrl": "https://iffr.com/",
-  "archiveUrl": "https://iffr.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "第55届（2026）",
       "jury": "官方获奖公告公布Tiger Competition、Big Screen Competition及评审团特别奖。",
       "theme": "收录Tiger大奖、Tiger评审团特别奖、Big Screen大奖及观众奖。",
-      "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners",
       "films": [
         {
           "title": "Variations on a Theme",
@@ -24,8 +22,7 @@
           "country": "南非、荷兰、卡塔尔",
           "director": "Jason Jacobs、Devon Delmar",
           "writer": "Jason Jacobs、Devon Delmar",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Master",
@@ -35,8 +32,7 @@
           "country": "孟加拉国",
           "director": "Rezwan Shahriar Sumit",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "La belle année",
@@ -46,8 +42,7 @@
           "country": "瑞典、挪威",
           "director": "Angelica Ruffier",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Supporting Role",
@@ -57,8 +52,7 @@
           "country": "格鲁吉亚、爱沙尼亚、土耳其、瑞士、美国",
           "director": "Ana Urushadze",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "I Swear",
@@ -68,8 +62,7 @@
           "country": "英国",
           "director": "Kirk Jones",
           "writer": "Kirk Jones",
-          "synopsis": "影片根据真实人物经历改编，讲述一名患有妥瑞症的苏格兰青年如何成长为倡导者。",
-          "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+          "synopsis": "影片根据真实人物经历改编，讲述一名患有妥瑞症的苏格兰青年如何成长为倡导者。"
         }
       ]
     }
@@ -77,10 +70,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第55届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-    "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
+    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

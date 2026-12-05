@@ -7,14 +7,12 @@
   "startYear": 1952,
   "intro": "澳大利亚历史悠久的重要电影节，关注世界电影与澳洲本土创作。",
   "officialUrl": "https://miff.com.au/",
-  "archiveUrl": "https://miff.com.au/",
   "awards": [
     {
       "year": 2026,
       "edition": "第74届（2026）",
       "jury": "Bright Horizons奖及澳大利亚导演奖由Sophie Hyde担任主席的国际评审团评选；短片奖另设评审团。",
       "theme": "收录Bright Horizons、澳大利亚导演、原住民创作者、观众、青年评审及短片奖。",
-      "sourceUrl": "https://miff.com.au/miff-awards",
       "films": [
         {
           "title": "La Gradiva",
@@ -24,8 +22,7 @@
           "country": "法国",
           "director": "Marine Atlan",
           "writer": "Marine Atlan",
-          "synopsis": "影片以一群年轻学生与教师之间的关系为中心，借助多视点叙事与细腻表演呈现成长和社会位置。",
-          "sourceUrl": "https://miff.com.au/miff-awards"
+          "synopsis": "影片以一群年轻学生与教师之间的关系为中心，借助多视点叙事与细腻表演呈现成长和社会位置。"
         },
         {
           "title": "The Fox",
@@ -35,8 +32,7 @@
           "country": "澳大利亚",
           "director": "Dario Russo",
           "writer": "Dario Russo",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://miff.com.au/miff-awards"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Protest on the Dancefloor",
@@ -46,8 +42,7 @@
           "country": "澳大利亚",
           "director": "Talia Liddle",
           "writer": "Talia Liddle",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://miff.com.au/miff-awards"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Hard as Puck",
@@ -57,8 +52,7 @@
           "country": "澳大利亚",
           "director": "Isaac Elliott",
           "writer": "Isaac Elliott",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://miff.com.au/miff-awards"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Sad Girlz",
@@ -68,8 +62,7 @@
           "country": "官方获奖公告未单列",
           "director": "Fernanda Tovar",
           "writer": "Fernanda Tovar",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://miff.com.au/miff-awards"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Daughters of the Late Colonel",
@@ -79,8 +72,7 @@
           "country": "英国",
           "director": "Elizabeth Hobbs",
           "writer": "Elizabeth Hobbs",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://miff.com.au/shorts-awards"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Body, remember…",
@@ -90,8 +82,7 @@
           "country": "澳大利亚",
           "director": "Matthew Berka",
           "writer": "Matthew Berka",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://miff.com.au/shorts-awards"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         }
       ]
     }
@@ -99,10 +90,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第74届（2026）",
-    "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。",
-    "sourceUrl": "https://miff.com.au/miff-awards"
+    "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "地区综合节展",
   "section": "电影节展",

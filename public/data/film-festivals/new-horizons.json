@@ -7,14 +7,12 @@
   "startYear": 2001,
   "intro": "波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。",
   "officialUrl": "https://www.nowehoryzonty.pl/",
-  "archiveUrl": "https://www.nowehoryzonty.pl/",
   "awards": [
     {
       "year": 2026,
       "edition": "第26届（2026）",
       "jury": "国际竞赛评审团由Ashley Clark、Jessica Kiang、Caroline von Kühn、Beatrice Loayza、Maciej Nowicki组成。",
       "theme": "收录New Horizons International Competition Grand Prix、评审团特别提及及观众奖。",
-      "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en",
       "films": [
         {
           "title": "Dry Leaf",
@@ -24,8 +22,7 @@
           "country": "德国、格鲁吉亚",
           "director": "Aleksandre Koberidze",
           "writer": "Aleksandre Koberidze",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Once Upon a Time in Harlem",
@@ -35,8 +32,7 @@
           "country": "美国",
           "director": "William Greaves、David Greaves",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "La Gradiva",
@@ -46,8 +42,7 @@
           "country": "法国",
           "director": "Marine Atlan",
           "writer": "Marine Atlan",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         }
       ]
     }
@@ -55,10 +50,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第26届（2026）",
-    "note": "已录入官方国际竞赛Grand Prix、特别提及及观众奖。",
-    "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
+    "note": "已录入官方国际竞赛Grand Prix、特别提及及观众奖。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "作者电影专项",
   "section": "电影节展",

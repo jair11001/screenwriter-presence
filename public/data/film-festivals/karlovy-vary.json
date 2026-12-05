@@ -7,14 +7,12 @@
   "startYear": 1946,
   "intro": "中东欧重要国际电影节，以水晶地球仪奖和中欧电影文化交流见长。",
   "officialUrl": "https://www.kviff.com/",
-  "archiveUrl": "https://www.kviff.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "第60届（2026）",
       "jury": "官方届次档案列出主竞赛评审团成员Justin Chang、Amanda Nell Eu、Pavel Rejholec、Nadia Turincev及Eskil Vogt。",
       "theme": "收录水晶地球仪大奖、评审团特别奖、导演、表演与观众奖。",
-      "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026",
       "films": [
         {
           "title": "Fruit Gathering (Thit-thee Khu)",
@@ -24,8 +22,7 @@
           "country": "缅甸、捷克、法国",
           "director": "Aung Phyoe",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方届次档案未提供剧情简介。",
-          "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+          "synopsis": "官方届次档案未提供剧情简介。"
         },
         {
           "title": "The Guest (Gæsten)",
@@ -36,8 +33,7 @@
           "country": "官方获奖公告未单列",
           "director": "Mads Mengel",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方届次档案未提供剧情简介。",
-          "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+          "synopsis": "官方届次档案未提供剧情简介。"
         },
         {
           "title": "A Happy Family",
@@ -47,8 +43,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方届次档案未提供剧情简介。",
-          "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+          "synopsis": "官方届次档案未提供剧情简介。"
         },
         {
           "title": "Pipes",
@@ -58,8 +53,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方届次档案未提供剧情简介。",
-          "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+          "synopsis": "官方届次档案未提供剧情简介。"
         },
         {
           "title": "Bára - Diary of a Rockstar",
@@ -69,8 +63,7 @@
           "country": "捷克",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方届次档案未提供剧情简介。",
-          "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+          "synopsis": "官方届次档案未提供剧情简介。"
         }
       ]
     }
@@ -78,10 +71,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第60届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-    "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
+    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

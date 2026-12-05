@@ -7,14 +7,12 @@
   "startYear": 1960,
   "intro": "全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。",
   "officialUrl": "https://www.annecyfestival.com/",
-  "archiveUrl": "https://www.annecyfestival.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "2026届",
       "jury": "官方页面公布动画长片、短片、电视与委托制作、毕业作品、沉浸式作品及特别奖。",
       "theme": "本条优先记录官方主奖类别；动画作品的导演、国家等未在奖项汇总页列出的字段明确标注待核验。",
-      "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards",
       "films": [
         {
           "title": "A Long Goodbye",
@@ -25,8 +23,7 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介。"
         },
         {
           "title": "A New Dawn",
@@ -36,8 +33,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Ball Face",
@@ -47,8 +43,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Because Today Is Saturday",
@@ -58,8 +53,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/perspectives/because-today-saturday"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Blaise",
@@ -69,8 +63,7 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介。"
         },
         {
           "title": "Brave Cat",
@@ -80,8 +73,7 @@
           "country": "智利",
           "director": "Gabriel Osorio",
           "writer": "Gabriel Osorio",
-          "synopsis": "森林猫Kona踏上寻找失踪母亲的旅程，并与小狗和离群的熊结伴，在危险中学习信任。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/feature-films/2026-annecy-presents/brave-cat"
+          "synopsis": "森林猫Kona踏上寻找失踪母亲的旅程，并与小狗和离群的熊结伴，在危险中学习信任。"
         },
         {
           "title": "CORE DUMP",
@@ -91,8 +83,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Creation",
@@ -102,8 +93,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/short-films-official/creation"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Decorado",
@@ -113,8 +103,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Dying Embers",
@@ -124,8 +113,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Eclosión",
@@ -135,8 +123,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/midnight-shorts/eclosion"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Eco Beat",
@@ -146,8 +133,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Gently",
@@ -157,8 +143,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "God Is Shy",
@@ -170,8 +155,7 @@
           "country": "法国",
           "director": "Jocelyn Charles",
           "writer": "Jocelyn Charles",
-          "synopsis": "官方获奖页面未提供剧情简介。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介。"
         },
         {
           "title": "Hold It Together",
@@ -181,8 +165,7 @@
           "country": "冰岛、法国、比利时",
           "director": "Fan Sissoko",
           "writer": "Fan Sissoko",
-          "synopsis": "移民冰岛的年轻女性Neema每周去游泳池时，总觉得自己格格不入；她在努力保持自我时发现，孤独与悲伤并非只属于她一人。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/perspectives/hold-it-together"
+          "synopsis": "移民冰岛的年轻女性Neema每周去游泳池时，总觉得自己格格不入；她在努力保持自我时发现，孤独与悲伤并非只属于她一人。"
         },
         {
           "title": "I Have a",
@@ -192,8 +175,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/i-have"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Into the Forest",
@@ -203,8 +185,7 @@
           "country": "瑞士",
           "director": "Antonin Niclass",
           "writer": "Cécile Vargaftig、Antonin Niclass",
-          "synopsis": "一只小猴子在静止的工作室里醒来，看到屏幕中的丛林后，与伙伴们用想象力创造自己的森林。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/young-audiences/the-forest"
+          "synopsis": "一只小猴子在静止的工作室里醒来，看到屏幕中的丛林后，与伙伴们用想象力创造自己的森林。"
         },
         {
           "title": "Iron Boy",
@@ -216,8 +197,7 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介。"
         },
         {
           "title": "My Bellyaching Skin",
@@ -227,8 +207,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Paper Trail",
@@ -238,8 +217,7 @@
           "country": "美国",
           "director": "Don Hertzfeldt",
           "writer": "Don Hertzfeldt",
-          "synopsis": "官方获奖页面未提供剧情简介。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介。"
         },
         {
           "title": "Piccolo Piccolo",
@@ -249,8 +227,7 @@
           "country": "法国、瑞士",
           "director": "Marta Gennari",
           "writer": "Marta Gennari",
-          "synopsis": "一只小老鼠想暂时摆脱烦恼，于是决定攀登一座很高的山。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/young-audiences/piccolo-piccolo"
+          "synopsis": "一只小老鼠想暂时摆脱烦恼，于是决定攀登一座很高的山。"
         },
         {
           "title": "Please",
@@ -260,8 +237,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Song of the Storms",
@@ -271,8 +247,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Takopi’s Original Sin",
@@ -282,8 +257,7 @@
           "country": "日本",
           "director": "Shingo Natsume",
           "writer": "Shingo Natsume",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "The 12 Inch Pianist",
@@ -293,8 +267,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/graduation-films/the-12-inch-pianist"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "The Broos",
@@ -304,8 +277,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "The Violinist",
@@ -316,8 +288,7 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介。"
         },
         {
           "title": "Uka-uka",
@@ -327,8 +298,7 @@
           "country": "爱沙尼亚",
           "director": "Henri Veermäe",
           "writer": "Henri Veermäe",
-          "synopsis": "一个男孩在无聊中钻进汽车后备箱，出来时却已不再是原来的自己。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/short-films-official/uka-uka"
+          "synopsis": "一个男孩在无聊中钻进汽车后备箱，出来时却已不再是原来的自己。"
         },
         {
           "title": "Unloved",
@@ -338,8 +308,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "Voooooo---Peeeeee---",
@@ -349,8 +318,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/2026-immersive-works/voooooo-peeeeee"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "You Are Not Part of the Cake",
@@ -360,8 +328,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/official-selection/short-films/wtf/you-are-not-part-the-cake"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         },
         {
           "title": "The Great Dreamscape",
@@ -371,8 +338,7 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
-          "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
         }
       ]
     }
@@ -380,10 +346,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "2026届",
-    "note": "已录入长片、短片、TV与委托制作、毕业作品、沉浸式及特别奖项；获奖信息以官方年度奖项页为准，部分影片主创字段以官方影片页补充。",
-    "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
+    "note": "已录入长片、短片、TV与委托制作、毕业作品、沉浸式及特别奖项；获奖信息以官方年度奖项页为准，部分影片主创字段以官方影片页补充。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "动画专项",
   "section": "电影节展",

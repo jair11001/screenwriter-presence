@@ -7,14 +7,12 @@
   "startYear": 1995,
   "intro": "东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。",
   "officialUrl": "https://www.sff.ba/",
-  "archiveUrl": "https://www.sff.ba/",
   "awards": [
     {
       "year": 2026,
       "edition": "第32届（2026）",
       "jury": "剧情长片竞赛评审团由Emily Watson担任主席；其他单元另设评审团。",
       "theme": "收录Heart of Sarajevo剧情长片、纪录片、短片、学生片及青年视角奖项。",
-      "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival",
       "films": [
         {
           "title": "Everytime",
@@ -24,8 +22,7 @@
           "country": "奥地利、德国",
           "director": "Sandra Wollner",
           "writer": "Sandra Wollner",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Supporting Role",
@@ -35,8 +32,7 @@
           "country": "格鲁吉亚、爱沙尼亚、土耳其",
           "director": "Ana Urushadze",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "17",
@@ -46,8 +42,7 @@
           "country": "北马其顿、塞尔维亚、斯洛文尼亚",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "You Don’t Belong Here",
@@ -57,8 +52,7 @@
           "country": "罗马尼亚",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "To Hold a Mountain",
@@ -68,8 +62,7 @@
           "country": "塞尔维亚、法国",
           "director": "Biljana Tutorov、Petar Glomazić",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Holy Defiance",
@@ -79,8 +72,7 @@
           "country": "克罗地亚",
           "director": "Karla Jelić",
           "writer": "Karla Jelić",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Ferry Flows",
@@ -90,8 +82,7 @@
           "country": "官方获奖公告未单列",
           "director": "Zhora Papoian",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Nobody Said Anything",
@@ -101,8 +92,7 @@
           "country": "官方获奖公告未单列",
           "director": "Tamara Todorović",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Porkatal",
@@ -112,8 +102,7 @@
           "country": "官方获奖公告未单列",
           "director": "Sis Gurdal",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Unwellness",
@@ -123,8 +112,7 @@
           "country": "官方获奖公告未单列",
           "director": "Reka Pinczes",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Skateboarding Is Not for Girls",
@@ -134,8 +122,7 @@
           "country": "北马其顿、比利时、斯洛文尼亚、克罗地亚",
           "director": "Dina Duma",
           "writer": "Dina Duma",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Don’t Ask Me If I Killed",
@@ -145,8 +132,7 @@
           "country": "罗马尼亚、荷兰、德国、乌克兰",
           "director": "Helena Maksyom",
           "writer": "Helena Maksyom",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ]
     }
@@ -154,10 +140,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第32届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
-    "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "地区综合节展",
   "section": "电影节展",

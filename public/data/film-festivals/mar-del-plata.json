@@ -7,14 +7,12 @@
   "startYear": 1954,
   "intro": "拉丁美洲重要国际电影节，关注世界电影与地区电影创作。",
   "officialUrl": "https://www.mardelplatafilmfest.com/",
-  "archiveUrl": "https://www.mardelplatafilmfest.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "第41届（2026）",
       "jury": "官方Palmarés公布国际、拉美、阿根廷及短片竞赛奖项。",
       "theme": "收录阿斯托尔·皮亚佐拉奖主要影片奖项与官方评审结果。",
-      "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata",
       "films": [
         {
           "title": "The Night Arezou Disappeared",
@@ -24,8 +22,7 @@
           "country": "伊朗",
           "director": "Arian Vazirdaftari",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "A Professora de Francês",
@@ -36,8 +33,7 @@
           "country": "巴西",
           "director": "Ricardo Alves Jr.",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Truly Naked",
@@ -47,8 +43,7 @@
           "country": "官方获奖公告未单列",
           "director": "Muriel d’Ansembourg",
           "writer": "Muriel d’Ansembourg",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "El Pez que Fuma",
@@ -58,8 +53,7 @@
           "country": "阿根廷",
           "director": "Luis Fernández",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Cebar, Frenar, Llorar",
@@ -69,8 +63,7 @@
           "country": "阿根廷",
           "director": "Gerardo Tassan",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Chejov en Rosario",
@@ -80,8 +73,7 @@
           "country": "阿根廷",
           "director": "Gustavo Postiglione",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Dernier Printemps",
@@ -91,8 +83,7 @@
           "country": "法国",
           "director": "Mathilde Bédouet",
           "writer": "Mathilde Bédouet",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ]
     }
@@ -100,10 +91,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第41届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
-    "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

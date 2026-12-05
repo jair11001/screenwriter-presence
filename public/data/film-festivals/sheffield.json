@@ -7,14 +7,12 @@
   "startYear": 1994,
   "intro": "英国重要纪录片节展与行业市场，聚焦纪录片创作、发行和新形式。",
   "officialUrl": "https://www.sheffdocfest.com/",
-  "archiveUrl": "https://www.sheffdocfest.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "第33届（2026）",
       "jury": "官方公告公布International、International First Feature、International Short Film等竞赛单元获奖结果。",
       "theme": "收录国际竞赛、首部长片、短片及观众奖。",
-      "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners",
       "films": [
         {
           "title": "Filthy (Sucia – Per què no vas fer res?)",
@@ -24,8 +22,7 @@
           "country": "西班牙",
           "director": "Bàrbara Mestanza、Marc Pujolar",
           "writer": "Bàrbara Mestanza、Marc Pujolar",
-          "synopsis": "影片从个人创伤出发，追问暴力、羞耻、权力及旁观者的责任。",
-          "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
+          "synopsis": "影片从个人创伤出发，追问暴力、羞耻、权力及旁观者的责任。"
         },
         {
           "title": "Magma",
@@ -35,8 +32,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Maybe Tomorrow",
@@ -46,8 +42,7 @@
           "country": "官方获奖公告未单列",
           "director": "Waad Al-Kateab、Wafa Mustafa",
           "writer": "Waad Al-Kateab、Wafa Mustafa",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Ultimate Thunder",
@@ -57,8 +52,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "影片跟随一支由有学习障碍及唐氏综合征成员组成的朋克乐队，记录他们面对经费削减、健康问题与现实阻碍时的巡演努力。",
-          "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
+          "synopsis": "影片跟随一支由有学习障碍及唐氏综合征成员组成的朋克乐队，记录他们面对经费削减、健康问题与现实阻碍时的巡演努力。"
         },
         {
           "title": "The Long Cuban Night",
@@ -68,8 +62,7 @@
           "country": "官方获奖公告未单列",
           "director": "Sergio Fernandez Borras",
           "writer": "Sergio Fernandez Borras",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ]
     }
@@ -77,10 +70,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第33届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
-    "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "纪录片专项",
   "section": "电影节展",

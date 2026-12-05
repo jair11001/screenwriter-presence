@@ -7,14 +7,12 @@
   "startYear": 1968,
   "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。",
   "officialUrl": "https://sitgesfilmfestival.com/",
-  "archiveUrl": "https://sitgesfilmfestival.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "第59届（2026）",
       "jury": "官方竞赛、Noves Visions、Òrbita、Anima’t、Brigadoon及影评人等单元分别设奖。",
       "theme": "收录Fantàstic主竞赛及重要单元奖、Méliès、FIPRESCI和观众奖。",
-      "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners",
       "films": [
         {
           "title": "Sanguine",
@@ -24,8 +22,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Drag",
@@ -35,8 +32,7 @@
           "country": "官方获奖公告未单列",
           "director": "Greg Yagolnitzer、Raviv Ullman",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Ghost in the Cell",
@@ -46,8 +42,7 @@
           "country": "印度尼西亚",
           "director": "Joko Anwar",
           "writer": "Joko Anwar",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Spiral",
@@ -57,8 +52,7 @@
           "country": "意大利、法国、比利时",
           "director": "Paolo Strippoli",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Birthday Party (Historias de la noche)",
@@ -68,8 +62,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Buddy",
@@ -79,8 +72,7 @@
           "country": "官方获奖公告未单列",
           "director": "Casper Kelly、Jamie King",
           "writer": "Casper Kelly、Jamie King",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Mondo Boys",
@@ -90,8 +82,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Colony",
@@ -101,8 +92,7 @@
           "country": "韩国",
           "director": "Hong Jeong-ho",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Man Eating Pussy",
@@ -112,8 +102,7 @@
           "country": "官方获奖公告未单列",
           "director": "Emily Lawson",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Leviticus",
@@ -123,8 +112,7 @@
           "country": "官方获奖公告未单列",
           "director": "Adrian Chiarella",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Hen",
@@ -134,8 +122,7 @@
           "country": "官方获奖公告未单列",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Flesh Dress",
@@ -145,8 +132,7 @@
           "country": "官方获奖公告未单列",
           "director": "Joachim Hérissé",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "We Are Aliens",
@@ -156,8 +142,7 @@
           "country": "官方获奖公告未单列",
           "director": "Kohei Kadowaki",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Last Snow",
@@ -167,8 +152,7 @@
           "country": "官方获奖公告未单列",
           "director": "Rodolphe Bouquet-Populus",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Incomer",
@@ -178,8 +162,7 @@
           "country": "英国、爱尔兰",
           "director": "Louis Paxton",
           "writer": "Louis Paxton",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Wildwood",
@@ -189,8 +172,7 @@
           "country": "美国",
           "director": "Travis Knight",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ]
     }
@@ -198,10 +180,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第59届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
-    "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "类型电影专项",
   "section": "电影节展",

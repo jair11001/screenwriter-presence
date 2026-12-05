@@ -7,14 +7,12 @@
   "startYear": 1946,
   "intro": "重视电影语言探索、独立制作与新锐作者，金豹奖具有重要影响。",
   "officialUrl": "https://www.locarnofestival.ch/",
-  "archiveUrl": "https://www.locarnofestival.ch/",
   "awards": [
     {
       "year": 2025,
       "edition": "第78届（2025）",
       "jury": "国际竞赛评审团主席Rithy Panh；评审成员Joslyn Barnes、Ursina Lardi、Carlos Reygadas、Renée Soutendijk。",
       "theme": "收录Concorso Internazionale主竞赛Pardo d’Oro、评审团特别奖、导演奖、表演奖及特别提及。",
-      "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf",
       "films": [
         {
           "title": "Two Seasons, Two Strangers",
@@ -24,8 +22,7 @@
           "country": "日本",
           "director": "Sho Miyake",
           "writer": "Sho Miyake",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "White Snail",
@@ -36,8 +33,7 @@
           "country": "奥地利、德国",
           "director": "Elsa Kremser、Levin Peter",
           "writer": "Elsa Kremser、Levin Peter",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Tales of the Wounded Land",
@@ -47,8 +43,7 @@
           "country": "黎巴嫩",
           "director": "Abbas Fahdel",
           "writer": "Abbas Fahdel",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "God Will Not Help",
@@ -58,8 +53,7 @@
           "country": "克罗地亚、意大利、罗马尼亚、希腊、法国、斯洛文尼亚",
           "director": "Hana Jušić",
           "writer": "Hana Jušić",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         },
         {
           "title": "Dry Leaf",
@@ -69,8 +63,7 @@
           "country": "德国、格鲁吉亚",
           "director": "Aleksandre Koberidze",
           "writer": "Aleksandre Koberidze",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
-          "sourceUrl": "https://www.locarnofestival.ch/dam/jcr%3Ad851f915-c6cd-4cf3-9d96-69787db18934/Locarno78_Official%20Palmar%C3%A8s_ENGLISH.pdf"
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
         }
       ]
     }
@@ -78,10 +71,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第79届（2026）",
-    "note": "2026届为最新届次；可通过官方网站查看当届活动与历届获奖资料。",
-    "sourceUrl": "https://www.locarnofestival.ch/"
+    "note": "2026届为最新届次；可通过官方网站查看当届活动与历届获奖资料。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2025,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

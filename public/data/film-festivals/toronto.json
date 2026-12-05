@@ -7,15 +7,12 @@
   "startYear": 1976,
   "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
   "officialUrl": "https://www.tiff.net/",
-  "archiveUrl": "https://www.tiff.net/",
   "awards": [
     {
       "year": 2026,
       "edition": "第51届（2026年9月10日至20日）",
       "jury": "人民选择奖由观众投票决定；Platform Prize由评审团评选。当前可核验的官方资料未列出完整评审团成员名单。",
       "theme": "官方未公布统一年度主题。本届主要奖项包括人民选择奖、Platform Prize，以及纪录片、午夜疯狂、短片等专项类别。",
-      "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637",
-      "officialSourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI",
       "films": [
         {
           "title": "La Bola Negra",
@@ -25,8 +22,7 @@
           "country": "西班牙",
           "director": "Javier Calvo、Javier Ambrossi",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Elsinore",
@@ -36,8 +32,7 @@
           "country": "官方公告未单列",
           "director": "Simon Stone",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Darlene Love: I Know Where I’ve Been",
@@ -47,8 +42,7 @@
           "country": "美国",
           "director": "Barry Avrich",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Ladies and Gentlemen, Brian Mulroney",
@@ -58,8 +52,7 @@
           "country": "加拿大",
           "director": "Matthew Rankin",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Angh",
@@ -69,8 +62,7 @@
           "country": "官方公告未单列",
           "director": "Theja Rio",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ]
     }
@@ -78,10 +70,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第51届（2026）",
-    "note": "官方闭幕视频与加拿大新闻社报道可确认人民选择奖及Platform Prize的获奖信息，相关获奖记录均保留对应来源。",
-    "sourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI"
+    "note": "官方闭幕视频与加拿大新闻社报道可确认人民选择奖及Platform Prize的获奖信息，相关获奖记录均保留对应来源。"
   },
-  "archiveStatus": "获奖档案待补录",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合展映",
   "section": "电影节展",

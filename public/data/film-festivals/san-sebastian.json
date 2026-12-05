@@ -7,14 +7,12 @@
   "startYear": 1953,
   "intro": "西班牙语电影与欧洲作者电影的重要平台，最高奖为金贝壳奖。",
   "officialUrl": "https://www.sansebastianfestival.com/",
-  "archiveUrl": "https://www.sansebastianfestival.com/",
   "awards": [
     {
       "year": 2026,
       "edition": "第74届（2026）",
       "jury": "官方竞赛评审团名单及奖项见本届官方Awards and Jury Members页面。",
       "theme": "收录官方FIAPF奖项及部分官方单元奖；不把非官方合作奖项与主竞赛奖项混并。",
-      "sourceUrl": "https://www.sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in",
       "films": [
         {
           "title": "Tender Loving Care",
@@ -26,8 +24,7 @@
           "country": "英国",
           "director": "Mike Leigh",
           "writer": "Mike Leigh",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。"
         },
         {
           "title": "Bian jing (Border)",
@@ -37,8 +34,7 @@
           "country": "中国香港、美国、韩国",
           "director": "Ah Biao",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。"
         },
         {
           "title": "Garrat du váimmu (Brace Your Heart)",
@@ -48,8 +44,7 @@
           "country": "瑞典、挪威、丹麦、冰岛、保加利亚",
           "director": "Amanda Kernell",
           "writer": "Amanda Kernell",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。"
         },
         {
           "title": "Markens grøde (Growth of the Soil)",
@@ -59,8 +54,7 @@
           "country": "挪威、丹麦、德国",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。"
         },
         {
           "title": "5 minutos más (5 More Minutes)",
@@ -70,8 +64,7 @@
           "country": "西班牙",
           "director": "官方获奖公告未单列",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。"
         },
         {
           "title": "Body of Glass",
@@ -81,8 +74,7 @@
           "country": "德国、法国",
           "director": "Naëmi Ada",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方新导演单元获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方新导演单元获奖信息。"
         },
         {
           "title": "The Illusion of an Everlasting Summer",
@@ -92,8 +84,7 @@
           "country": "阿根廷、美国",
           "director": "Alessandra Sanguinetti",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方单元获奖信息。",
-          "sourceUrl": "https://sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方单元获奖信息。"
         }
       ]
     }
@@ -101,10 +92,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第74届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
-    "sourceUrl": "https://www.sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
+    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",

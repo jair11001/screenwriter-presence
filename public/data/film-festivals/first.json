@@ -7,14 +7,826 @@
   "startYear": 2006,
   "intro": "中国青年电影创作的重要发现与扶持平台，关注青年导演和电影产业成长。",
   "officialUrl": "https://www.firstfilm.org.cn/",
-  "archiveUrl": "https://www.firstfilm.org.cn/",
   "awards": [
+    {
+      "year": 2012,
+      "edition": "第6届（2012）",
+      "jury": "评委会主席：徐枫；评委：曹保平、周黎明、芦苇、唐季礼、闫妮。",
+      "theme": "“一戟即中”青年电影推选、“大学生影展”短片竞赛及“瞩目无限”华语电影优选单元获奖记录。",
+      "films": [
+        {
+          "title": "到阜阳六百里",
+          "awards": [
+            "青年电影推选·最佳故事片",
+            "青年电影推选·最佳编剧（杨南倩、秦海璐、邓勇星、葛文喆、席然）",
+            "青年电影推选·最佳演员（秦海璐）"
+          ],
+          "country": "中国",
+          "director": "邓勇星",
+          "writer": "杨南倩、秦海璐、邓勇星、葛文喆、席然",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "光棍儿",
+          "awards": [
+            "青年电影推选·最佳导演（郝杰）"
+          ],
+          "country": "中国",
+          "director": "郝杰",
+          "writer": "郝杰",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "归途列车",
+          "awards": [
+            "青年电影推选·最佳纪录片"
+          ],
+          "country": "中国、加拿大",
+          "director": "范立欣",
+          "writer": "范立欣",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "顶缸",
+          "awards": [
+            "青年电影推选·最佳剪辑（孟超、孙一凡）"
+          ],
+          "country": "中国",
+          "director": "",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "这里，那里",
+          "awards": [
+            "青年电影推选·最佳摄影（卢晟）",
+            "青年电影推选·最佳音乐（Yongmin Moon）"
+          ],
+          "country": "中国、韩国",
+          "director": "",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "小老头与电影院",
+          "awards": [
+            "青年电影推选·最佳美术（李桃）"
+          ],
+          "country": "中国",
+          "director": "",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "京生",
+          "awards": [
+            "青年电影推选·评委会特别奖"
+          ],
+          "country": "中国",
+          "director": "马莉",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "9Nine",
+          "awards": [
+            "大学生影展·最佳实验片"
+          ],
+          "country": "中国",
+          "director": "刘方白",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "刘立武",
+          "awards": [
+            "大学生影展·最佳纪录片"
+          ],
+          "country": "中国",
+          "director": "屈诗航",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "代驾",
+          "awards": [
+            "大学生影展·最佳剧情片"
+          ],
+          "country": "中国",
+          "director": "潘智欣",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "Eso te pasa por borroco",
+          "awards": [
+            "大学生影展·最佳动画片"
+          ],
+          "country": "西班牙",
+          "director": "Pablo Serrano",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "西厢",
+          "awards": [
+            "大学生影展·评委会特别奖"
+          ],
+          "country": "中国",
+          "director": "张子龙",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "The Hirosaki Players",
+          "awards": [
+            "大学生影展·评委会特别奖"
+          ],
+          "country": "美国",
+          "director": "Jeff Sousa",
+          "writer": "",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        },
+        {
+          "title": "那些年，我们一起追的女孩",
+          "awards": [
+            "瞩目无限·最受青年瞩目华语影片"
+          ],
+          "country": "中国台湾",
+          "director": "九把刀",
+          "writer": "九把刀",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2013,
+      "edition": "第7届（2013）",
+      "jury": "青年竞赛评委会完整名单待核验；获奖名单依据第七届影展历史记录补录。",
+      "theme": "FIRST青年电影展主竞赛最佳剧情片历史获奖记录。",
+      "films": [
+        {
+          "title": "美姐",
+          "awards": [
+            "青年竞赛·最佳剧情片",
+            "青年竞赛·最佳导演（郝杰）",
+            "青年竞赛·最佳演员（冯四）",
+            "青年竞赛·最佳编剧（郝杰、葛夏）",
+            "青年竞赛·最佳美术（栗存旺）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "郝杰",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "华丽缘",
+          "awards": [
+            "青年竞赛·最佳短片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "施君涵",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "甜蜜十八岁",
+          "awards": [
+            "青年竞赛·最佳摄影（徐伟）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "官方历史获奖名单未列",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "目击者",
+          "awards": [
+            "青年竞赛·最佳剪辑（高则豪）",
+            "青年竞赛·评委会特别奖"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "高则豪",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "我们永远在这里",
+          "awards": [
+            "青年竞赛·最佳配乐（藤原尚纪）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "官方历史获奖名单未列",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "蓝绿对话实验室",
+          "awards": [
+            "青年竞赛·最佳纪录片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "傅榆",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "周日早上",
+          "awards": [
+            "大学生竞赛·最佳剧情片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "Brian O’Toole",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "沉渔",
+          "awards": [
+            "大学生竞赛·最佳纪录片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "阮建恒",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "约瑟芬与蟑螂",
+          "awards": [
+            "大学生竞赛·最佳动画片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "Jonathan Langager",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "它的故事",
+          "awards": [
+            "大学生竞赛·最佳实验片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "樊梦悦",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "BATTLE",
+          "awards": [
+            "大学生竞赛·评委会特别奖"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "文牧野",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2014,
+      "edition": "第8届（2014）",
+      "jury": "青年竞赛评委会完整名单待核验；获奖名单依据第八届影展历史记录补录。",
+      "theme": "FIRST青年电影展主竞赛最佳剧情片历史获奖记录。",
+      "films": [
+        {
+          "title": "心迷宫",
+          "awards": [
+            "青年竞赛·最佳剧情长片",
+            "青年竞赛·最佳导演（忻钰坤）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "忻钰坤",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "原来你还在",
+          "awards": [
+            "青年竞赛·最佳演员（黄河）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "官方历史获奖名单未列",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "云的模样",
+          "awards": [
+            "青年竞赛·最佳演员（黄璐）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "官方历史获奖名单未列",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "白相",
+          "awards": [
+            "青年竞赛·最佳艺术贡献（摄影，宋晓飞）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "官方历史获奖名单未列",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "子非鱼",
+          "awards": [
+            "青年竞赛·最佳纪录长片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "黄肇邦",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "关于上海的三个短片",
+          "awards": [
+            "青年竞赛·最佳短片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "程亮",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "Supernova",
+          "awards": [
+            "青年竞赛·评委会大奖（长片）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "Tamar van den Dop",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "La Fugue",
+          "awards": [
+            "青年竞赛·评委会大奖（短片）"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "Jean-Bernard Marlin",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "小学鸡大电影",
+          "awards": [
+            "学生竞赛·最佳剧情片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "甘剑宇",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "医院里的中国",
+          "awards": [
+            "学生竞赛·最佳纪录片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "陈一线",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "阴极射线管的神秘仪式",
+          "awards": [
+            "学生竞赛·最佳实验片"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "张徐展",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "The Karman Line",
+          "awards": [
+            "学生竞赛·评委会大奖"
+          ],
+          "country": "官方历史获奖名单未列",
+          "director": "Oscar Sharp",
+          "writer": "官方历史获奖名单未列",
+          "synopsis": "官方历史获奖名单未提供剧情简介；本条仅记录FIRST获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "edition": "第9届（2015）",
+      "jury": "主席：姜文；评委：戴锦华、张震、鲍德熹、严歌苓、霍廷霄、杜媛。",
+      "theme": "FIRST青年电影展青年竞赛及学生竞赛获奖名单。",
+      "films": [
+        {
+          "title": "告别",
+          "awards": [
+            "青年竞赛·最佳剧情长片"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "德格娜",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "黑处有什么",
+          "awards": [
+            "青年竞赛·最佳导演（王一淳）"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "王一淳",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "种植人生",
+          "awards": [
+            "青年竞赛·最佳纪录片"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "顾晓刚",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "命运速递",
+          "awards": [
+            "青年竞赛·最佳演员（赵炳锐）"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "李非",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "还俗",
+          "awards": [
+            "青年竞赛·最佳艺术贡献"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "翟义祥",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "见光",
+          "awards": [
+            "青年竞赛·最佳短片"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "周钜宏",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "塞巴斯蒂安",
+          "awards": [
+            "青年竞赛·评委会大奖（短片）"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "Vlad Marsavin",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "处女之誓",
+          "awards": [
+            "青年竞赛·评委会大奖（长片）"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "Laura Bispuri",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "活着",
+          "awards": [
+            "学生竞赛·最佳纪录片"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "马倩雯",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "原谅",
+          "awards": [
+            "学生竞赛·最佳剧情片"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "范文翰",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "鱼",
+          "awards": [
+            "学生竞赛·最佳动画/实验片"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "张林",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        },
+        {
+          "title": "完整的你",
+          "awards": [
+            "学生竞赛·评委会大奖"
+          ],
+          "country": "官方获奖报道未列",
+          "director": "Laura Spini",
+          "writer": "官方获奖报道未列",
+          "synopsis": "官方获奖报道未提供剧情简介；本条仅记录FIRST获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "edition": "第10届（2016）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "FIRST青年电影展主竞赛及平行单元官方获奖记录。",
+      "films": [
+        {
+          "title": "喜丧",
+          "awards": [
+            "主竞赛·最佳剧情长片",
+            "主竞赛·最佳导演"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "张涛",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "edition": "第11届（2017）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "FIRST青年电影展主竞赛及平行单元官方获奖记录。",
+      "films": [
+        {
+          "title": "北方一片苍茫",
+          "awards": [
+            "主竞赛·最佳剧情长片",
+            "主竞赛·最佳导演"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "蔡成杰",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "edition": "第12届（2018）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "FIRST青年电影展主竞赛及平行单元官方获奖记录。",
+      "films": [
+        {
+          "title": "郊区的鸟",
+          "awards": [
+            "主竞赛·最佳剧情长片"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "仇晟",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "四个春天",
+          "awards": [
+            "主竞赛·最佳纪录长片"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "陆庆屹",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "edition": "第13届（2019）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "FIRST青年电影展主竞赛及平行单元官方获奖记录。",
+      "films": [
+        {
+          "title": "春江水暖",
+          "awards": [
+            "主竞赛·最佳剧情长片"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "顾晓刚",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "edition": "第14届（2020）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "情诗",
+          "awards": [
+            "主竞赛·最佳剧情长片"
+          ],
+          "country": "中国",
+          "director": "王晓振",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "edition": "第15届（2021）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "最后的告别",
+          "awards": [
+            "主竞赛·最佳剧情长片"
+          ],
+          "country": "中国",
+          "director": "张中臣",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "edition": "第16届（2022）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "一个和四个",
+          "awards": [
+            "主竞赛·最佳剧情长片",
+            "主竞赛·最佳导演"
+          ],
+          "country": "中国",
+          "director": "久美成列",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "edition": "第17届（2023）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "但愿人长久",
+          "awards": [
+            "主竞赛·最佳剧情长片"
+          ],
+          "country": "中国",
+          "director": "秦天",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        },
+        {
+          "title": "漫漫长日",
+          "awards": [
+            "主竞赛·最佳导演"
+          ],
+          "country": "中国",
+          "director": "王子川",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "edition": "第18届（2024）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "锔瓷",
+          "awards": [
+            "主竞赛·最佳导演"
+          ],
+          "country": "中国",
+          "director": "蒋与之",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        },
+        {
+          "title": "最佳剧情长片空缺",
+          "awards": [
+            "主竞赛·最佳剧情长片（空缺）"
+          ],
+          "country": "",
+          "director": "",
+          "writer": "官方档案未列",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "edition": "第19届（2025）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "FIRST青年电影展主竞赛及平行单元官方获奖记录。",
+      "films": [
+        {
+          "title": "老蔡的奥德赛",
+          "awards": [
+            "主竞赛·最佳剧情长片"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "刘金宇",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "一匹白马的热梦",
+          "awards": [
+            "主竞赛·最佳导演"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "姜晓萱",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "长夜将尽",
+          "awards": [
+            "主竞赛·最佳演员"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "饶晓志",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "燃比娃",
+          "awards": [
+            "主竞赛·评委会荣誉"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "李文愉",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "无尽之旅",
+          "awards": [
+            "主竞赛·最佳艺术探索"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "王晴",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "呼朋引伴",
+          "awards": [
+            "主竞赛·一种立场"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "杨正骐",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "空空",
+          "awards": [
+            "主竞赛·最佳短片"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "龚博辰",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        },
+        {
+          "title": "华丽岛",
+          "awards": [
+            "主竞赛·最佳动画短片"
+          ],
+          "country": "官方获奖页面未列",
+          "director": "西风",
+          "writer": "官方获奖页面未列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录可核验的获奖结果。"
+        }
+      ]
+    },
     {
       "year": 2026,
       "edition": "第20届（2026）",
       "jury": "主竞赛及FIRST FRAME她的一帧等平行单元分别设立评审与荣誉。",
       "theme": "收录主竞赛长片、短片、纪录长片、动画短片、FIRST FRAME及观众选择荣誉；获奖名单来源为新浪电影认证账号发布的盛典荣誉信息，单元设置以官方章程核验。",
-      "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html",
       "films": [
         {
           "title": "七分熟",
@@ -25,8 +837,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "倒转来去",
@@ -37,8 +848,7 @@
           "country": "中国",
           "director": "李炜、李炯达",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "地下美人",
@@ -49,8 +859,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "鸵鸟",
@@ -60,8 +869,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "当瓶子转动时",
@@ -71,8 +879,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "山中来客",
@@ -82,8 +889,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "爱人",
@@ -93,8 +899,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "从来",
@@ -104,8 +909,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "铸剑",
@@ -115,8 +919,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "一颗痣的自白",
@@ -126,8 +929,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "隔壁女人 The Girl Next Door",
@@ -137,8 +939,7 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         },
         {
           "title": "河以为家",
@@ -148,22 +949,26 @@
           "country": "中国",
           "director": "获奖公告未单列",
           "writer": "获奖公告未单列",
-          "synopsis": "获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+          "synopsis": "获奖公告未提供完整剧情简介。"
         }
-      ],
-      "officialArchiveUrl": "https://www.firstfilm.org.cn/wp-content/uploads/2025/12/The-20th-FIRST-International-Film-Festival-General-Guidelines-for-Competition-Submission-and-Participation.pdf"
+      ]
     }
   ],
   "latestEdition": {
     "year": 2026,
     "edition": "第20届（2026）",
-    "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。",
-    "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+    "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "青年电影专项",
   "section": "电影节展",
-  "sortOrder": 100
+  "sortOrder": 100,
+  "historicalArchiveNote": "已补录2012—2026年第6—20届主要获奖记录；2013、2014届扩展到青年竞赛、学生竞赛及短片/纪录片奖项。2015—2025届已录入主竞赛可核验项目，仍需补充部分年份的学生竞赛、纪录片、短片和评审团资料。",
+  "historyCoverage": {
+    "startYear": 2006,
+    "endYear": 2026,
+    "recordedEditions": 15,
+    "coverage": "2012—2026主要竞赛获奖记录；2012含青年与大学生竞赛单元",
+    "source": "FIRST青年电影展官方网站历史沿革及同期获奖报道"
+  }
 }

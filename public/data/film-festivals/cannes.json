@@ -7,14 +7,1678 @@
   "startYear": 1946,
   "intro": "作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。",
   "officialUrl": "https://www.festival-cannes.com/",
-  "archiveUrl": "https://www.festival-cannes.com/en/",
   "awards": [
+    {
+      "year": 1946,
+      "edition": "第1届（1946）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Die Letzte Chance",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Léopold Lindtberg",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Hets",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Alf Sjöberg",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Muzi Bez Kidel",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Frantisek Cap",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Open City",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Roberto Rossellini",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Velikiy Perelom",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Friedrich Ermler",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "The Lost Weekend",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Billy Wilder",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Brief Encounter",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "David Lean",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "De Røde Enge",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Bodil Ipsen; Lau Lauritzen",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Neecha Nagar",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Chetan Anand",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "La Symphonie Pastorale",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Jean Delannoy",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Maria Candelaria",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Emilio Fernandez",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "La Bataille du Rail",
+          "awards": [
+            "国际评审团奖（International Jury Prize）"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "René Clément",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1947,
+      "edition": "第2届（1947）",
+      "jury": "官方历史档案记录当年按影片类型分别颁发Grand Prix；完整评审团名单待补。",
+      "theme": "当届大奖按音乐剧、动画、纪录片、冒险/侦探、心理/爱情、社会题材等类别颁发，不应合并视作单一金棕榈。",
+      "films": [
+        {
+          "title": "Ziegfeld Follies",
+          "awards": [
+            "Grand Prix·音乐剧类"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "Vincente Minnelli",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        },
+        {
+          "title": "Dumbo",
+          "awards": [
+            "Grand Prix·动画片类"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "Ben Sharpsteen",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        },
+        {
+          "title": "Inondations en Pologne",
+          "awards": [
+            "Grand Prix·纪录片类"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "Jerzy Bossak、Wacław Kaźmierczak",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        },
+        {
+          "title": "Les Maudits",
+          "awards": [
+            "Grand Prix·冒险与侦探片类"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "René Clément",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        },
+        {
+          "title": "Antoine et Antoinette",
+          "awards": [
+            "Grand Prix·心理与爱情片类"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "Jacques Becker",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        },
+        {
+          "title": "Crossfire",
+          "awards": [
+            "Grand Prix·社会题材片类"
+          ],
+          "country": "官方历史档案未列制片地区",
+          "director": "Edward Dmytryk",
+          "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1948,
+      "edition": "1948年（未举办）",
+      "jury": "当年未举办常规竞赛。",
+      "theme": "因经费问题未举办电影节。",
+      "films": []
+    },
+    {
+      "year": 1949,
+      "edition": "第3届（1949）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Third Man",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Carol Reed",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1950,
+      "edition": "1950年（未举办）",
+      "jury": "当年未举办常规竞赛。",
+      "theme": "因经费及法国电影业环境问题未举办电影节。",
+      "films": []
+    },
+    {
+      "year": 1951,
+      "edition": "第4届（1951）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Miracolo a Milano",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Vittorio de Sica",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Fröken Julie",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Alf Sjöberg",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1952,
+      "edition": "第5届（1952）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Tragedy of Othello: The Moor of Venice",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Orson Welles",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Due Soldi di Speranza",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Renato Castellani",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1953,
+      "edition": "第6届（1953）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Le Salaire de la Peur",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Henri-Georges Clouzot",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1954,
+      "edition": "第7届（1954）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Jigoku-Mon",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Teinosuke Kinugasa",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1955,
+      "edition": "第8届（1955）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Marty",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Delbert Mann",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1956,
+      "edition": "第9届（1956）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Silent World",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Louis Malle; Jacques-Yves Cousteau",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1957,
+      "edition": "第10届（1957）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Friendly Persuasion",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "William Wyler",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1958,
+      "edition": "第11届（1958）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Letjat Zuravli",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Mikhaïl Kalatozov",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1959,
+      "edition": "第12届（1959）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Black Orpheus",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Marcel Camus",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1960,
+      "edition": "第13届（1960）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "La Dolce Vita",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Federico Fellini",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1961,
+      "edition": "第14届（1961）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Viridiana",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Luis Buñuel",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Une Aussi Longue Absence",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Henri Colpi",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1962,
+      "edition": "第15届（1962）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Keeper of Promises (O Pagador de Promessas)",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Anselmo Duarte",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1963,
+      "edition": "第16届（1963）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Leopard",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Luchino Visconti",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1964,
+      "edition": "第17届（1964）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Umbrellas of Cherbourg",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Jacques Demy",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1965,
+      "edition": "第18届（1965）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Knack… and How to Get It",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Richard Lester",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1966,
+      "edition": "第19届（1966）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Signore E Signori",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Pietro Germi",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "A Man and a Woman",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Claude Lelouch",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1967,
+      "edition": "第20届（1967）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Blow-Up",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Michelangelo Antonioni",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1968,
+      "edition": "第21届（1968）",
+      "jury": "1968年电影节因五月事件提前中止，未颁发奖项。",
+      "theme": "电影节中止；无获奖名单。",
+      "films": []
+    },
+    {
+      "year": 1969,
+      "edition": "第22届（1969）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "If",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Lindsay Anderson",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1970,
+      "edition": "第23届（1970）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "M*A*S*H",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Robert Altman",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1971,
+      "edition": "第24届（1971）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Go-Between",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Joseph Losey",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1972,
+      "edition": "第25届（1972）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "La Classe Operaia Va in Paradiso",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Elio Petri",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Il Caso Mattei",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Francesco Rosi",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1973,
+      "edition": "第26届（1973）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Scarecrow",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Jerry Schatzberg",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "The Hireling",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Alan Bridges",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1974,
+      "edition": "第27届（1974）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Conversation",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Francis Ford Coppola",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1975,
+      "edition": "第28届（1975）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Chronique des Années de Braise",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Mohamed Lakhdar Hamina",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1976,
+      "edition": "第29届（1976）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Taxi Driver",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Martin Scorsese",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1977,
+      "edition": "第30届（1977）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Padre Padrone",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Paolo Taviani; Vittorio Taviani",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1978,
+      "edition": "第31届（1978）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "L’Albero Degli Zoccoli",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Ermanno Olmi",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1979,
+      "edition": "第32届（1979）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Tin Drum",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Volker Schlöndorff",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Apocalypse Now (A Work in Progress)",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Francis Ford Coppola",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1980,
+      "edition": "第33届（1980）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "All That Jazz",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Bob Fosse",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Kagemusha (The Shadow Warrior)",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Akira Kurosawa",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1981,
+      "edition": "第34届（1981）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Man of Iron",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Andrzej Wajda",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1982,
+      "edition": "第35届（1982）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Missing",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Costa-Gavras",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Yol",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Yılmaz Güney; Şerif Gören",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1983,
+      "edition": "第36届（1983）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Narayama-Bushi-Ko",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Shōhei Imamura",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1984,
+      "edition": "第37届（1984）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Paris, Texas",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Wim Wenders",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1985,
+      "edition": "第38届（1985）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "When Father Was Away on Business",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Emir Kusturica",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1986,
+      "edition": "第39届（1986）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Mission",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Roland Joffé",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1987,
+      "edition": "第40届（1987）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Sous le Soleil de Satan",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Maurice Pialat",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1988,
+      "edition": "第41届（1988）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Pelle the Conqueror",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Bille August",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1989,
+      "edition": "第42届（1989）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Sex, Lies & Videotape",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Steven Soderbergh",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1990,
+      "edition": "第43届（1990）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Wild at Heart",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "David Lynch",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1991,
+      "edition": "第44届（1991）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Barton Fink",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Joel Coen; Ethan Coen",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1992,
+      "edition": "第45届（1992）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Den Goda Viljan",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Bille August",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1993,
+      "edition": "第46届（1993）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Piano",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Jane Campion",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Farewell My Concubine",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Chen Kaige",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1994,
+      "edition": "第47届（1994）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Pulp Fiction",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Quentin Tarantino",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1995,
+      "edition": "第48届（1995）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Underground",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Emir Kusturica",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1996,
+      "edition": "第49届（1996）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Secrets & Lies",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Mike Leigh",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1997,
+      "edition": "第50届（1997）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Unagi",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Shōhei Imamura",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        },
+        {
+          "title": "Ta’M E Guilass (Taste of Cherry)",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Abbas Kiarostami",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1998,
+      "edition": "第51届（1998）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Mia Eoniotita Ke Mia Mera",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Theo Angelopoulos",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 1999,
+      "edition": "第52届（1999）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Rosetta",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Jean-Pierre Dardenne; Luc Dardenne",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2000,
+      "edition": "第53届（2000）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Dancer in the Dark",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Lars von Trier",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2001,
+      "edition": "第54届（2001）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "La Stanza del Figlio",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Nanni Moretti",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2002,
+      "edition": "第55届（2002）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Pianist",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Roman Polanski",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2003,
+      "edition": "第56届（2003）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Elephant",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Gus Van Sant",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2004,
+      "edition": "第57届（2004）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Fahrenheit 9/11",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Michael Moore",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2005,
+      "edition": "第58届（2005）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "L’Enfant",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Jean-Pierre Dardenne; Luc Dardenne",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2006,
+      "edition": "第59届（2006）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Wind That Shakes the Barley",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Ken Loach",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2007,
+      "edition": "第60届（2007）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "4 Luni, 3 Saptamini Si 2 Zile",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Cristian Mungiu",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2008,
+      "edition": "第61届（2008）",
+      "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Class",
+          "awards": [
+            "主竞赛·最高奖（Grand Prix）"
+          ],
+          "country": "历史获奖档案未列",
+          "director": "Laurent Cantet",
+          "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2009,
+      "edition": "第62届（2009）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The White Ribbon",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Michael Haneke",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2010,
+      "edition": "第63届（2010）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Uncle Boonmee Who Can Recall His Past Lives",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Apichatpong Weerasethakul",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2011,
+      "edition": "第64届（2011）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Tree of Life",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Terrence Malick",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2012,
+      "edition": "第65届（2012）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Amour",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Michael Haneke",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2013,
+      "edition": "第66届（2013）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Blue Is the Warmest Colour",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Abdellatif Kechiche",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2014,
+      "edition": "第67届（2014）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Winter Sleep",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Nuri Bilge Ceylan",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "edition": "第68届（2015）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Dheepan",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Jacques Audiard",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "edition": "第69届（2016）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "I, Daniel Blake",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Ken Loach",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "edition": "第70届（2017）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "The Square",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Ruben Östlund",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "edition": "第71届（2018）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Shoplifters",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Hirokazu Kore-eda",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "edition": "第72届（2019）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Parasite",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Bong Joon-ho",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "edition": "第73届原定举办年（2020，取消）",
+      "jury": "当年未举办常规竞赛。",
+      "theme": "受新冠疫情影响，2020年戛纳电影节未按常规形式举办，未颁发主竞赛金棕榈奖。",
+      "films": []
+    },
+    {
+      "year": 2021,
+      "edition": "第74届（2021）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Titane",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Julia Ducournau",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "edition": "第75届（2022）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Triangle of Sadness",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Ruben Östlund",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "edition": "第76届（2023）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Anatomy of a Fall",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Justine Triet",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "edition": "第77届（2024）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "Anora",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Sean Baker",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "edition": "第78届（2025）",
+      "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
+      "films": [
+        {
+          "title": "It Was Just an Accident",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "官方历史页未逐项列出",
+          "director": "Jafar Panahi",
+          "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+        }
+      ]
+    },
     {
       "year": 2026,
       "edition": "第79届（2026年5月12日至23日）",
       "jury": "主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。",
       "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）、金摄影机奖及技术委员会公布的影片相关奖项；影评人周、导演双周、独立评审团和沉浸式作品奖另行统计。",
-      "sourceUrl": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
       "films": [
         {
           "title": "FJORD",
@@ -24,8 +1688,7 @@
           "country": "罗马尼亚、法国、挪威、瑞典、丹麦",
           "director": "Cristian Mungiu",
           "writer": "Cristian Mungiu",
-          "synopsis": "一对虔诚的罗马尼亚裔挪威夫妇迁居峡湾村庄，与邻居家庭逐渐熟络。两个家庭的孩子建立友谊，但当少女埃利亚身上出现伤痕，社区开始追问家庭教育与传统观念是否造成伤害。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/fjord/"
+          "synopsis": "一对虔诚的罗马尼亚裔挪威夫妇迁居峡湾村庄，与邻居家庭逐渐熟络。两个家庭的孩子建立友谊，但当少女埃利亚身上出现伤痕，社区开始追问家庭教育与传统观念是否造成伤害。"
         },
         {
           "title": "MINOTAURE (MINOTAUR)",
@@ -35,8 +1698,7 @@
           "country": "法国、拉脱维亚、德国",
           "director": "Andreï Zviaguintsev",
           "writer": "Andreï Zviaguintsev",
-          "synopsis": "企业家格列布与妻子、儿子生活在一座地方城市，却不断遭遇职业危机。在日益不稳定的世界里，他精心构筑的生活秩序逐渐崩塌，并迅速滑向暴力。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/minotaur/"
+          "synopsis": "企业家格列布与妻子、儿子生活在一座地方城市，却不断遭遇职业危机。在日益不稳定的世界里，他精心构筑的生活秩序逐渐崩塌，并迅速滑向暴力。"
         },
         {
           "title": "LA BOLA NEGRA",
@@ -46,8 +1708,7 @@
           "country": "西班牙、法国",
           "director": "Javier Calvo、Javier Ambrossi",
           "writer": "Javier Calvo、Javier Ambrossi、Alberto Conejero",
-          "synopsis": "影片交织1932年、1937年与2017年三个时代中三名男子的生命轨迹，以欲望、痛苦、继承与沉默为线索，连接西班牙社会的历史创伤和私人记忆。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/la-bola-negra/"
+          "synopsis": "影片交织1932年、1937年与2017年三个时代中三名男子的生命轨迹，以欲望、痛苦、继承与沉默为线索，连接西班牙社会的历史创伤和私人记忆。"
         },
         {
           "title": "FATHERLAND",
@@ -57,8 +1718,7 @@
           "country": "波兰、德国、意大利、法国",
           "director": "Pawel Pawlikowski",
           "writer": "Pawel Pawlikowski、Henk Handloegten",
-          "synopsis": "1949年冷战高峰期，诺贝尔文学奖得主托马斯·曼与女儿埃丽卡踏上一段穿越战后德国的公路旅程。父女在分裂的故土与家庭裂痕之间，重新面对身份、爱与愧疚。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/fatherland/"
+          "synopsis": "1949年冷战高峰期，诺贝尔文学奖得主托马斯·曼与女儿埃丽卡踏上一段穿越战后德国的公路旅程。父女在分裂的故土与家庭裂痕之间，重新面对身份、爱与愧疚。"
         },
         {
           "title": "NOTRE SALUT (A Man of His Time)",
@@ -69,8 +1729,7 @@
           "country": "比利时、法国",
           "director": "Emmanuel Marre",
           "writer": "Emmanuel Marre",
-          "synopsis": "1940年9月，亨利·马雷独自来到维希，试图进入新政权的行政体系。他带着自费出版的政治宣言，以效率和爱国为名寻找自己的位置，却也可能是在逃离个人生活的崩塌。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/notre-salut/"
+          "synopsis": "1940年9月，亨利·马雷独自来到维希，试图进入新政权的行政体系。他带着自费出版的政治宣言，以效率和爱国为名寻找自己的位置，却也可能是在逃离个人生活的崩塌。"
         },
         {
           "title": "DAS GETRÄUMTE ABENTEUER (The Dreamed Adventure)",
@@ -80,8 +1739,7 @@
           "country": "德国、法国、保加利亚、奥地利",
           "director": "Valeska Grisebach",
           "writer": "Valeska Grisebach、Lisa Bierwirth",
-          "synopsis": "保加利亚边境小镇上，考古工作者韦斯卡遇见一位汽车被盗的旧相识萨伊德。她带他前往考古现场，也逐渐被卷入他身后暧昧而危险的犯罪关系，最终不得不面对小镇与自身过去的真相。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/das-getraumte-abenteuer/"
+          "synopsis": "保加利亚边境小镇上，考古工作者韦斯卡遇见一位汽车被盗的旧相识萨伊德。她带他前往考古现场，也逐渐被卷入他身后暧昧而危险的犯罪关系，最终不得不面对小镇与自身过去的真相。"
         },
         {
           "title": "SOUDAIN (All of a Sudden)",
@@ -91,8 +1749,7 @@
           "country": "法国、日本、德国、比利时",
           "director": "滨口龙介（Ryusuke Hamaguchi）",
           "writer": "滨口龙介、Léa Le Dimna",
-          "synopsis": "养老机构负责人玛丽-卢努力推行以倾听和尊重老人尊严为核心的照护理念。她与一位罹患癌症的日本戏剧导演玛丽相遇，两人建立起深厚友谊，并共同推动一场看似不可能的改变。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/soudain/"
+          "synopsis": "养老机构负责人玛丽-卢努力推行以倾听和尊重老人尊严为核心的照护理念。她与一位罹患癌症的日本戏剧导演玛丽相遇，两人建立起深厚友谊，并共同推动一场看似不可能的改变。"
         },
         {
           "title": "COWARD",
@@ -102,8 +1759,7 @@
           "country": "比利时、法国、荷兰",
           "director": "Lukas Dhont",
           "writer": "Lukas Dhont、Angelo Tijssens",
-          "synopsis": "第一次世界大战期间，新兵皮埃尔来到前线，渴望证明自己。后方的弗朗西斯组织戏剧演出鼓舞士气，两人在战火持续之际，努力寻找短暂逃离残酷现实的方式。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/coward/"
+          "synopsis": "第一次世界大战期间，新兵皮埃尔来到前线，渴望证明自己。后方的弗朗西斯组织戏剧演出鼓舞士气，两人在战火持续之际，努力寻找短暂逃离残酷现实的方式。"
         },
         {
           "title": "PARA LOS CONTRINCANTES (For the Opponents)",
@@ -113,8 +1769,7 @@
           "country": "智利、墨西哥、法国",
           "director": "Federico Luis",
           "writer": "Federico Luis",
-          "synopsis": "在墨西哥城特皮托区，一个男孩追逐着墨西哥梦，渴望成为拳击冠军。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/para-los-contrincantes/"
+          "synopsis": "在墨西哥城特皮托区，一个男孩追逐着墨西哥梦，渴望成为拳击冠军。"
         },
         {
           "title": "EVERYTIME",
@@ -124,8 +1779,7 @@
           "country": "奥地利、德国",
           "director": "Sandra Wollner",
           "writer": "Sandra Wollner",
-          "synopsis": "一场悲剧让母亲、女儿和一名少年走到一起。三人带着对责任、宽恕与失落的不同理解，踏上一趟原本不曾实现的特内里费家庭旅行，过去与现在在阳光下悄然重叠。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/everytime/"
+          "synopsis": "一场悲剧让母亲、女儿和一名少年走到一起。三人带着对责任、宽恕与失落的不同理解，踏上一趟原本不曾实现的特内里费家庭旅行，过去与现在在阳光下悄然重叠。"
         },
         {
           "title": "ELEPHANTS IN THE FOG",
@@ -135,8 +1789,7 @@
           "country": "尼泊尔、法国、德国、巴西、挪威",
           "director": "Abinash Bikram Shah",
           "writer": "Abinash Bikram Shah",
-          "synopsis": "尼泊尔森林中的一个村庄生活着Kinnar社群。族群领袖皮拉蒂渴望离开村庄，与爱人共同生活；当女儿失踪，她必须在个人自由与对社群的责任之间作出选择。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/elephants-in-the-fog/"
+          "synopsis": "尼泊尔森林中的一个村庄生活着Kinnar社群。族群领袖皮拉蒂渴望离开村庄，与爱人共同生活；当女儿失踪，她必须在个人自由与对社群的责任之间作出选择。"
         },
         {
           "title": "LE CORSET (Iron Boy)",
@@ -146,8 +1799,7 @@
           "country": "法国、比利时",
           "director": "Louis Clichy",
           "writer": "Louis Clichy、Franck Salomé",
-          "synopsis": "在法国乡村，十岁的克里斯托夫努力满足严厉而疏远的父亲，却突然出现身体无法直立的症状。穿上铁制矫形背心后，他不得不离开熟悉的农场生活，并在音乐与新友谊中寻找另一种成长方式。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/le-corset/"
+          "synopsis": "在法国乡村，十岁的克里斯托夫努力满足严厉而疏远的父亲，却突然出现身体无法直立的症状。穿上铁制矫形背心后，他不得不离开熟悉的农场生活，并在音乐与新友谊中寻找另一种成长方式。"
         },
         {
           "title": "CONGO BOY",
@@ -157,8 +1809,7 @@
           "country": "中非共和国、法国、刚果民主共和国、意大利",
           "director": "Rafiki Fariala",
           "writer": "Rafiki Fariala、Tommy Baron、Boris Lojkine",
-          "synopsis": "中非共和国班吉，17岁的罗伯特梦想成为音乐人，却因内战失去父母的照料，被迫独自抚养四个弟妹。他在打零工、备考与音乐梦想之间奔忙，试图为家庭找到出路。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/congo-boy/"
+          "synopsis": "中非共和国班吉，17岁的罗伯特梦想成为音乐人，却因内战失去父母的照料，被迫独自抚养四个弟妹。他在打零工、备考与音乐梦想之间奔忙，试图为家庭找到出路。"
         },
         {
           "title": "SIEMPRE SOY TU ANIMAL MATERNO (Forever Your Maternal Animal)",
@@ -168,8 +1819,7 @@
           "country": "比利时、法国、墨西哥",
           "director": "Valentina Maurel",
           "writer": "Valentina Maurel",
-          "synopsis": "在欧洲求学多年后，埃尔莎回到哥斯达黎加与家人团聚，却发现妹妹日渐封闭，父母也各自沉浸于自己的生活。她的归来迫使母女三人重新面对彼此之间仍然存在的牵连。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/siempre-soy-tu-animal-materno/"
+          "synopsis": "在欧洲求学多年后，埃尔莎回到哥斯达黎加与家人团聚，却发现妹妹日渐封闭，父母也各自沉浸于自己的生活。她的归来迫使母女三人重新面对彼此之间仍然存在的牵连。"
         },
         {
           "title": "BEN’IMANA",
@@ -179,8 +1829,7 @@
           "country": "卢旺达、加蓬、法国、挪威、科特迪瓦",
           "director": "Marie-Clémentine Dusabejambo",
           "writer": "Marie-Clémentine Dusabejambo",
-          "synopsis": "2012年卢旺达，图西族大屠杀后的社区审判仍在继续。幸存者维纳兰达促成受害者与加害者家属之间的对话，帮助人们重建生活；女儿意外怀孕的消息，却迫使她重新审视自己信奉的原则。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/ben-imana/"
+          "synopsis": "2012年卢旺达，图西族大屠杀后的社区审判仍在继续。幸存者维纳兰达促成受害者与加害者家属之间的对话，帮助人们重建生活；女儿意外怀孕的消息，却迫使她重新审视自己信奉的原则。"
         },
         {
           "title": "LASER-GATO (LASER-CAT)",
@@ -190,8 +1839,7 @@
           "country": "美国、巴西、英国",
           "director": "Lucas Acher",
           "writer": "Lucas Acher",
-          "synopsis": "一次激光笔恶作剧酿成意外后，一名社交焦虑的少年在圣保罗度过混乱的一夜，试图救回暗恋对象受伤严重的猫。愧疚与偏执逐渐将他推向崩溃边缘。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/laser-gato/"
+          "synopsis": "一次激光笔恶作剧酿成意外后，一名社交焦虑的少年在圣保罗度过混乱的一夜，试图救回暗恋对象受伤严重的猫。愧疚与偏执逐渐将他推向崩溃边缘。"
         },
         {
           "title": "SILENT VOICES",
@@ -201,8 +1849,7 @@
           "country": "美国、韩国",
           "director": "Nadine Misong Jin",
           "writer": "Nadine Misong Jin",
-          "synopsis": "在纽约，一个韩国移民四口之家各自生活，分别面对日常挫败与生存压力。成员们努力维持生活，却把自己的伤口藏在彼此面前。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/silent-voices/"
+          "synopsis": "在纽约，一个韩国移民四口之家各自生活，分别面对日常挫败与生存压力。成员们努力维持生活，却把自己的伤口藏在彼此面前。"
         },
         {
           "title": "ALDRIG NOK (NEVER ENOUGH)",
@@ -212,8 +1859,7 @@
           "country": "法国",
           "director": "Julius Lagoutte Larsen",
           "writer": "Julius Lagoutte Larsen",
-          "synopsis": "阿涅丝与塞尔玛是分享一切的好友。当塞尔玛离开哥本哈根的合租公寓，阿涅丝陷入空虚与漂泊。她越想抓紧这段关系，两人之间的联系越是松动。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/aldrig-nok/"
+          "synopsis": "阿涅丝与塞尔玛是分享一切的好友。当塞尔玛离开哥本哈根的合租公寓，阿涅丝陷入空虚与漂泊。她越想抓紧这段关系，两人之间的联系越是松动。"
         },
         {
           "title": "GROWING STONES, FLYING PAPERS",
@@ -223,8 +1869,7 @@
           "country": "德国",
           "director": "Roozbeh Gezerseh、Soraya Shamsi",
           "writer": "Roozbeh Gezerseh、Soraya Shamsi",
-          "synopsis": "独裁统治逐渐抬头，一名隐居公寓的作家秘密记录真相。邻居则在夜晚走上街头反抗。当她遭到威胁，他成为唯一的目击者，必须在沉默与行动之间作出选择。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/growing-stones-flying-papers/"
+          "synopsis": "独裁统治逐渐抬头，一名隐居公寓的作家秘密记录真相。邻居则在夜晚走上街头反抗。当她遭到威胁，他成为唯一的目击者，必须在沉默与行动之间作出选择。"
         },
         {
           "title": "HISTOIRES DE LA NUIT (THE BIRTHDAY PARTY)",
@@ -234,8 +1879,7 @@
           "country": "法国",
           "director": "Léa Mysius",
           "writer": "Léa Mysius",
-          "synopsis": "托马斯、诺拉和他们十几岁的女儿艾达住在偏远的沼泽地，唯一的邻居是一位意大利画家。两家人正筹划为诺拉举办惊喜生日派对，周围却开始出现诡异动静，原本平静的湿地逐渐被不安笼罩。",
-          "sourceUrl": "https://www.festival-cannes.com/en/f/histoires-de-la-nuit/"
+          "synopsis": "托马斯、诺拉和他们十几岁的女儿艾达住在偏远的沼泽地，唯一的邻居是一位意大利画家。两家人正筹划为诺拉举办惊喜生日派对，周围却开始出现诡异动静，原本平静的湿地逐渐被不安笼罩。"
         }
       ]
     }
@@ -243,12 +1887,18 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第79届（2026）",
-    "note": "已录入官方主竞赛、导演双周、影评人周等获奖档案；影片奖项按官方公布单元分别归档。",
-    "sourceUrl": "https://www.festival-cannes.com/"
+    "note": "已录入官方主竞赛、导演双周、影评人周等获奖档案；影片奖项按官方公布单元分别归档。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",
-  "sortOrder": 10
+  "sortOrder": 10,
+  "historicalArchiveNote": "已补入1947年按类型颁发的六项Grand Prix，并补录1946年国际评审团奖；1948、1950年未举办，1968年中止，2020年取消均单独标记。1946—1954年按当届历史奖项名称记录，1955—1963年金棕榈及1964—1974年Grand Prix与1975年后金棕榈分别区分。",
+  "historyCoverage": {
+    "startYear": 1946,
+    "endYear": 2026,
+    "recordedYears": 81,
+    "source": "Festival de Cannes official retrospective and Palme d'Or archive",
+    "officialHistory": "https://www.festival-cannes.com/en/the-festival/the-palme-d-or/"
+  }
 }

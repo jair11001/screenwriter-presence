@@ -7,14 +7,12 @@
   "startYear": 1969,
   "intro": "世界重要短片电影节之一，关注短片创作、青年作者与影像实验。",
   "officialUrl": "https://tamperefilmfestival.fi/",
-  "archiveUrl": "https://tamperefilmfestival.fi/",
   "awards": [
     {
       "year": 2026,
       "edition": "2026届",
       "jury": "国际竞赛、国家竞赛及Generation XYZ单元分别设立评审团与奖项。",
       "theme": "收录国际竞赛大奖、动画、剧情、纪录片、观众奖与部分国家竞赛荣誉。",
-      "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/",
       "films": [
         {
           "title": "Inherited Silence",
@@ -24,8 +22,7 @@
           "country": "格鲁吉亚",
           "director": "Mariam Khatchvani",
           "writer": "Mariam Khatchvani",
-          "synopsis": "短片以简洁叙事呈现家庭暴力如何被日常化，以及传统与宗教结构中的沉默。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "短片以简洁叙事呈现家庭暴力如何被日常化，以及传统与宗教结构中的沉默。"
         },
         {
           "title": "SON",
@@ -35,8 +32,7 @@
           "country": "瑞典",
           "director": "Leona Cauklija",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Unanimated Strangers",
@@ -46,8 +42,7 @@
           "country": "爱尔兰",
           "director": "Róisín Kelly",
           "writer": "Róisín Kelly",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Uragshaa Harsan Tsonh",
@@ -57,8 +52,7 @@
           "country": "法国、蒙古",
           "director": "Lkhagvadulam Purev-Ochir",
           "writer": "Lkhagvadulam Purev-Ochir",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "It Lives Under the Snow",
@@ -68,8 +62,7 @@
           "country": "阿塞拜疆、新加坡",
           "director": "Igor Smola",
           "writer": "Igor Smola",
-          "synopsis": "影片以地方都市传说为起点，通过摄影与悬念构建短片叙事。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "影片以地方都市传说为起点，通过摄影与悬念构建短片叙事。"
         },
         {
           "title": "Living Despite Them",
@@ -79,8 +72,7 @@
           "country": "巴勒斯坦",
           "director": "Antonia Colodro、Alaa Hathleen",
           "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Too Blue a Sky",
@@ -90,8 +82,7 @@
           "country": "芬兰",
           "director": "Risto-Pekka Blom",
           "writer": "Risto-Pekka Blom",
-          "synopsis": "影片从淡水珍珠贻贝的视角讲述一段跨越150年的历史。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "影片从淡水珍珠贻贝的视角讲述一段跨越150年的历史。"
         },
         {
           "title": "Dieu est timide",
@@ -101,8 +92,7 @@
           "country": "法国",
           "director": "Jocelyn Charles",
           "writer": "Jocelyn Charles",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ]
     }
@@ -110,10 +100,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "2026届",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
-    "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "短片专项",
   "section": "电影节展",

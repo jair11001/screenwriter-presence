@@ -7,15 +7,12 @@
   "startYear": 1952,
   "intro": "印度国家级国际电影节，集中展示印度电影与世界电影。",
   "officialUrl": "https://iffigoa.org/",
-  "archiveUrl": "https://iffigoa.org/",
   "awards": [
     {
       "year": 2026,
       "edition": "第57届（2026年11月20日至28日）",
       "jury": "国际评审团主席：Aanand L. Rai；OTT评审团主席：Jamnadas Majethia；ICFT-UNESCO Gandhi Medal评审团主席：Manouj Kadaamh。官方闭幕公告未列出各评审团完整成员名单。",
       "theme": "Stories Without Borders（无国界的故事）。本届设主竞赛、印度全景、世界电影、最佳网络剧（OTT）等板块。",
-      "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1",
-      "officialSourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1",
       "films": [
         {
           "title": "Aquí",
@@ -25,8 +22,7 @@
           "country": "葡萄牙、法国",
           "director": "Tiago Guedes",
           "writer": "官方公告未单列",
-          "synopsis": "在一个人们重新开始生活、没有过去记忆的世界里，Simón照顾遇见的男孩David，并为他寻找一位母亲。Simón找到Inés后，三人逐渐组成非传统家庭，并在孩子的好奇心与社会规范之间重新理解亲职关系。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "在一个人们重新开始生活、没有过去记忆的世界里，Simón照顾遇见的男孩David，并为他寻找一位母亲。Simón找到Inés后，三人逐渐组成非传统家庭，并在孩子的好奇心与社会规范之间重新理解亲职关系。"
         },
         {
           "title": "Visitation",
@@ -36,8 +32,7 @@
           "country": "官方公告未单列",
           "director": "Volker Schlöndorff",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Kantara: A Legend - Chapter 1",
@@ -48,8 +43,7 @@
           "country": "印度",
           "director": "官方公告未单列",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The Meltdown",
@@ -59,8 +53,7 @@
           "country": "官方公告未单列",
           "director": "官方公告未单列",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "The River Train",
@@ -70,8 +63,7 @@
           "country": "阿根廷",
           "director": "Lorenzo Ferro、Lucas A. Vignale",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供完整剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供完整剧情简介。"
         },
         {
           "title": "The Golden Age",
@@ -81,8 +73,7 @@
           "country": "官方公告未单列",
           "director": "Bérenger Thouin",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Hanuman Ansh",
@@ -92,8 +83,7 @@
           "country": "印度",
           "director": "Vishal Chaturvedi",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         },
         {
           "title": "Rahma",
@@ -103,8 +93,7 @@
           "country": "土耳其",
           "director": "Faysal Soysal",
           "writer": "官方公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "synopsis": "官方获奖公告未提供剧情简介。"
         }
       ],
       "otherAwards": [
@@ -112,8 +101,7 @@
           "title": "Made in India: A Titan Story",
           "award": "最佳网络剧（OTT）奖",
           "director": "Robbie Grewal",
-          "creator": "Prabhleen Sandhu",
-          "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+          "creator": "Prabhleen Sandhu"
         }
       ]
     }
@@ -121,10 +109,8 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第57届（2026）",
-    "note": "2026年11月20日至28日举行，主题为“Stories Without Borders”。已录入主竞赛、印度全景与ICFT-UNESCO Gandhi Medal获奖作品；网络剧（OTT）奖另列于其他视听奖项。部分影片的编剧、制片国家与剧情简介未在官方获奖公告中列出，已明确标注。",
-    "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
+    "note": "2026年11月20日至28日举行，主题为“Stories Without Borders”。已录入主竞赛、印度全景与ICFT-UNESCO Gandhi Medal获奖作品；网络剧（OTT）奖另列于其他视听奖项。部分影片的编剧、制片国家与剧情简介未在官方获奖公告中列出，已明确标注。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",
