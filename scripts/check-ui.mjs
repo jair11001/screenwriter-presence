@@ -260,11 +260,24 @@ const rendererObjectStart = appScript.indexOf('var KIND=')
 const rendererObjectEnd = appScript.indexOf('function meter()',rendererObjectStart)
 const rendererNames = new Set([...appScript.slice(rendererObjectStart,rendererObjectEnd).matchAll(/(?:\{|,)\s*([A-Za-z_$][\w$]*):function/g)].map(match=>match[1]))
 const rendererGeneralStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS=')
-const rendererGeneralEnd = appScript.indexOf(';\nvar MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT',rendererGeneralStart)
-const rendererGeneralMap = vm.runInNewContext(appScript.slice(rendererGeneralStart,rendererGeneralEnd+1)+';MATERIAL_TEMPLATE_RENDERERS')
-const rendererProjectStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT=')
-const rendererProjectEnd = appScript.indexOf(';\nfunction materialRenderer',rendererProjectStart)
-const rendererProjectMap = vm.runInNewContext(appScript.slice(rendererProjectStart,rendererProjectEnd+1)+';MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT')
+const rendererGeneralOpen = appScript.indexOf('{',rendererGeneralStart)
+let rendererDepth = 0, rendererQuote = '', rendererEscape = false, rendererGeneralEnd = -1
+for (let i = rendererGeneralOpen; i < appScript.length; i += 1) {
+  const char = appScript[i]
+  if (rendererQuote) {
+    if (rendererEscape) rendererEscape = false
+    else if (char === '\\\\') rendererEscape = true
+    else if (char === rendererQuote) rendererQuote = ''
+    continue
+  }
+  if (char === '"' || char === "'") { rendererQuote = char; continue }
+  if (char === '{') rendererDepth += 1
+  else if (char === '}' && --rendererDepth === 0) { rendererGeneralEnd = i; break }
+}
+assert.ok(rendererGeneralStart >= 0 && rendererGeneralEnd > rendererGeneralOpen, 'single renderer registry must be parseable')
+const rendererRegistry = vm.runInNewContext('(' + appScript.slice(rendererGeneralOpen,rendererGeneralEnd+1) + ')')
+const rendererGeneralMap = rendererRegistry['*'] || {}
+const rendererProjectMap = rendererRegistry
 const missingMaterialRenderers = Object.entries(projectMaterialTemplates).flatMap(([projectType,names]) => names.flatMap(title => {
   const key = rendererProjectMap[projectType]?.[title] || rendererGeneralMap[title] || materialKinds[title] || 'notes'
   return rendererNames.has(key) ? [] : [{projectType,title,key}]
