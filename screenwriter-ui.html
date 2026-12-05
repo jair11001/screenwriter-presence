@@ -83,8 +83,8 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-cabinet-intro{padding:18px 22px;border-left:2px solid var(--gold);background:linear-gradient(100deg,rgba(207,174,114,.08),transparent 75%);margin-bottom:4px}
 .achievement-cabinet-intro p{margin:0 0 6px;color:var(--gold2);font:500 19px var(--serif);letter-spacing:.08em}
 .achievement-cabinet-intro small,.achievement-cabinet-foot{color:var(--mute);font-size:12px}
-.achievement-sources{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.achievement-sources h3{margin:0 0 7px;color:var(--gold2);font:500 15px var(--serif)}.achievement-sources p{margin:0 0 12px;color:var(--mute);font-size:11px;line-height:1.7}.achievement-sources a{display:inline-flex;margin:4px 14px 4px 0;color:var(--tx2);font-size:11px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.achievement-sources a:hover{color:var(--gold2)}
-@media(max-width:700px){.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:238px;padding:13px 9px}.achievement-trophy-art{width:106px;height:120px}.achievement-sources{padding:13px}}
+
+@media(max-width:700px){.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:238px;padding:13px 9px}.achievement-trophy-art{width:106px;height:120px}}
 .achievement-group>header{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .achievement-group h2{margin:0;color:var(--gold2);font:500 18px var(--serif);letter-spacing:.08em}
 .achievement-trophy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -93,7 +93,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-trophy-art{display:grid;place-items:center;width:126px;height:142px;margin:0 auto 10px;filter:grayscale(1);opacity:.38;transition:filter .5s,opacity .5s,transform .5s}
 .achievement-trophy-svg{width:100%;height:100%;overflow:visible}
 .trophy-rays{fill:rgba(207,174,114,.07);stroke:rgba(207,174,114,.3);stroke-width:1.5}
-.trophy-cup,.trophy-base{fill:rgba(207,174,114,.1);stroke:rgba(207,174,114,.55);stroke-width:2.2;stroke-linejoin:round}
+.trophy-cup,.trophy-base{fill:url(#trophy-gold);stroke:rgba(207,174,114,.78);stroke-width:2.2;stroke-linejoin:round}
 .trophy-emblem{fill:rgba(207,174,114,.18);stroke:rgba(207,174,114,.7);stroke-width:1.4}
 .trophy-symbol{fill:var(--gold2);font:600 13px var(--serif)}.trophy-motif{fill:rgba(207,174,114,.18);stroke:rgba(207,174,114,.85);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.trophy-motif circle,.trophy-motif ellipse{fill:rgba(207,174,114,.2);stroke:rgba(207,174,114,.8);stroke-width:1.6}
 .achievement-trophy>b{font:500 14px/1.55 var(--serif);min-height:44px}
@@ -759,14 +759,27 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  #s-storyboard .sb-work-actions .btn{flex:1 1 130px;min-width:0}
  #s-storyboard .sb-table-wrap{overflow:visible}
  #s-storyboard .sb-table-head{display:none}
- #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0;padding:15px 12px;margin:0 0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--panel)}
- #s-storyboard .sb-shot .sb-drag-handle{grid-column:1;grid-row:1;width:34px;height:34px}
- #s-storyboard .sb-shot .sb-actions{grid-column:2;grid-row:1;justify-self:end}
- #s-storyboard .sb-shot .sb-cell{min-width:0}
+ #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;padding:9px 8px;margin:0 0 7px;border:1px solid var(--line2);border-radius:5px;background:var(--panel)}
+ #s-storyboard .sb-shot .sb-drag-handle{grid-column:1;grid-row:1;width:30px;height:30px}
+ #s-storyboard .sb-shot .sb-actions{grid-column:3;grid-row:1;justify-self:end}
+ #s-storyboard .sb-shot .sb-cell{min-width:0;gap:3px}
  #s-storyboard .sb-shot .sb-cell:nth-child(6),#s-storyboard .sb-shot .sb-cell:nth-child(9){grid-column:1/-1}
- #s-storyboard .sb-shot .sb-cell>span{font-size:11px;color:var(--gold)}
- #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:14px;padding:10px}
- #s-storyboard .sb-shot textarea{min-height:76px;height:auto}
+ #s-storyboard .sb-shot .sb-cell>span{font-size:10px;color:var(--gold)}
+ #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:13px;padding:7px 8px}
+ #s-storyboard .sb-shot textarea{min-height:48px;height:auto}
+ #s-production .production-toolbar,#s-pitch .pitch-toolbar{padding:10px;gap:8px;border-radius:5px}
+ #s-production .production-toolbar-fields,#s-pitch .pitch-toolbar-fields{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:8px;padding-bottom:5px}
+ #s-production .production-toolbar-fields>label,#s-pitch .pitch-toolbar-fields>label{flex:0 0 158px}
+ #s-production .production-toolbar-actions,#s-pitch .pitch-toolbar-actions{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;gap:7px;padding:8px 0 4px}
+ #s-production .production-toolbar-actions>* ,#s-pitch .pitch-toolbar-actions>*{flex:0 0 auto}
+ #s-production .production-source-strip,#s-pitch .pitch-source-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;gap:7px;padding:2px 0 7px}
+ #s-production .production-source-strip a,#s-pitch .pitch-source-strip a{flex:0 0 auto;min-width:185px;scroll-snap-align:start;padding:8px 10px}
+ #s-production .production-sheet-switch{grid-template-columns:minmax(0,1fr);gap:8px;padding:9px;margin-bottom:9px}
+ #s-production .production-sheet-actions{display:flex;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:6px}
+ #s-production .production-sheet-actions>*{flex:0 0 auto}
+ #s-production .wb-sheet-editor{padding:12px}
+ #s-pitch .pitch-material-card{padding:12px;border-radius:5px}
+ #s-pitch .pitch-material-card textarea{min-height:calc(var(--pitch-rows,4)*1.55em + 18px);margin:8px 0;padding:9px 10px;font-size:13px}
  #s-edit .scroll{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
  .workspace-page{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
  .workspace-page .resources-shell{padding:24px 14px 32px}
@@ -818,8 +831,18 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .archive-empty>span{color:var(--gold);font-size:9px;letter-spacing:.2em}
 .archive-empty h3{margin:10px 0 7px;color:var(--tx);font:500 20px var(--serif)}
 .archive-empty p{margin:0;color:var(--mute);font-size:12px;line-height:1.8}
-@media(max-width:760px){#s-home .hm{padding:20px 12px 40px}.project-archive-shell{margin-top:22px;padding:13px;border-radius:8px}.project-group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.project-card,.project-card .pj{height:132px;min-height:132px}.project-card .pj{padding:13px}.project-card .pj b{font-size:15px}.project-delete{opacity:1;right:7px;top:7px;width:26px;height:26px}}
-@media(max-width:480px){.project-group-grid{grid-template-columns:1fr}.project-card,.project-card .pj{height:124px;min-height:124px}}
+@media(max-width:760px){
+ #s-home .hm{padding:20px 12px 40px}
+ .project-archive-shell{margin-top:22px;padding:13px;border-radius:8px}
+ .project-group-grid{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 1px 9px}
+ .project-group-grid::-webkit-scrollbar{display:none}
+ .project-card,.project-card .pj{flex:0 0 min(76vw,270px);width:min(76vw,270px);height:88px;min-height:88px}
+ .project-card .pj{padding:10px 40px 10px 13px;justify-content:center;gap:3px;border-radius:5px}
+ .project-card .pj b{font-size:14px;line-height:1.4}
+ .project-card .pj .tag,.project-card .pj .mute{font-size:9px}
+ .project-delete{opacity:1;right:7px;top:7px;width:25px;height:25px}
+}
+@media(max-width:480px){.project-card,.project-card .pj{flex-basis:78vw;width:78vw;height:82px;min-height:82px}}
 @media(hover:none){.project-delete{opacity:1}}
 
 .festival-partial-note{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:13px 16px;border:1px solid rgba(207,174,114,.28);border-left:3px solid var(--gold);border-radius:6px;background:rgba(207,174,114,.05)}
@@ -836,8 +859,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .production-toolbar-fields .in,.pitch-toolbar-fields .in{width:100%;min-width:0}
 .production-toolbar-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--line2)}
 .production-toolbar-actions>.btn{min-height:38px;padding:8px 17px;white-space:nowrap}
-.production-history-control,.production-export-control{display:flex;align-items:center;gap:8px;min-width:0;color:var(--mute);font-size:11px}
-.production-history-control .in,.production-export-control .in{width:auto;min-width:150px;min-height:36px;margin:0}
+.production-export-control{display:flex;align-items:center;gap:8px;min-width:0;color:var(--mute);font-size:11px}
+.production-export-control .in{width:auto;min-width:150px;min-height:36px;margin:0}
 .production-toolbar-actions .wb-save-status{margin-left:auto}
 .production-source-strip{display:flex;align-items:center;gap:14px;margin:14px 0 16px;padding:10px 13px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.018)}
 .production-source-strip a{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--gold2);font-size:11px;text-decoration:none}
@@ -963,8 +986,6 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .production-toolbar-fields{grid-template-columns:1fr}
  .production-toolbar-actions{display:grid;grid-template-columns:1fr 1fr;align-items:center}
  .production-toolbar-actions>.btn{width:100%}
- .production-history-control{grid-column:1/-1;justify-content:space-between}
- .production-history-control .in{flex:1}
  .production-sheet-switch{padding:12px}
  .production-sheet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  .production-sheet-actions>.btn{width:100%;min-width:0}
@@ -1000,7 +1021,6 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 }
 @media(max-width:420px){
  .production-toolbar-actions{grid-template-columns:1fr}
- .production-history-control{grid-column:auto}
  .production-sheet-actions{grid-template-columns:1fr 1fr}
  .admin-metric-grid,.admin-capacity{grid-template-columns:1fr 1fr}
 }
@@ -1176,7 +1196,7 @@ body.app-boot #skin-switch{display:none}
    <button class="btn pri" id="sb-open">开始创作</button>
   </div>
   <main class="sb-work" id="sb-work" hidden>
-   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-version">创建历史版本</button><button class="btn" id="sb-history">恢复历史版本</button><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
+   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-version">保存</button><button class="btn" id="sb-history">历史版本</button><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
    <div class="sb-sort-hint"><span class="sb-sort-icon">☰</span> 按住每条镜头左侧的三道杠，上下拖动即可调整顺序</div>
    <div class="sb-table-wrap"><div class="sb-table-head"><span>排序</span><span>镜号</span><span>时长</span><span>景别</span><span>运动方式</span><span>画面内容</span><span>光线</span><span>声音</span><span>备注</span><span></span></div><div id="sb-rows"></div></div>
   </main>
@@ -1212,7 +1232,7 @@ body.app-boot #skin-switch{display:none}
  <footer class="foot"><span id="fw">0 字</span><span id="fp"></span><span id="ft">动作</span><span class="sp"></span><span>Tab 切换当前类型格式 · Enter 接续 · ⌘/Ctrl+Enter 新建单元 · ⌘/Ctrl+S 同步</span></footer>
 </section>
 
-<input id="script-file" type="file" accept=".txt,.fdx,.xml,.docx" hidden>
+<input id="script-file" type="file" accept=".txt,.docx" hidden>
 <div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><a class="rail-brand" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a><button id="lo">退出</button></nav>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
@@ -1236,7 +1256,7 @@ var SW_STORAGE=(function(){
  const BASE=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:8787":location.origin,KEY="sw_session_token";
  let token=SW_STORAGE.getItem(KEY)||"";
  const times=new Map();
- const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"outline","分场大纲":"beats","分幕大纲":"outline","分折大纲":"operaStructure","场次大纲":"beats","分集/分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"shootplan","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"chars","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"episodes","环节设计与游戏规则":"beats","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"synopsis","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"shootplan","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"sources","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"sceneplan","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"pitch","声音与音乐设计":"sounddesign","制作执行与交付要求":"shootplan"};
+ const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"stageOutline","分场大纲":"beats","分幕大纲":"stageOutline","分折大纲":"operaStructure","场次大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"script","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"hostGuest","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"programEpisode","环节设计与游戏规则":"gameDesign","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"synopsis","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"captureList","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"brandInfo","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"adScene","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"brandPlacement","声音与音乐设计":"sounddesign","制作执行与交付要求":"deliveryPlan"};
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers={};if(opts.headers){if(typeof Headers!=="undefined"&&opts.headers instanceof Headers)opts.headers.forEach(function(v,k){headers[k]=v});else Object.keys(opts.headers).forEach(function(k){headers[k]=opts.headers[k]})}headers["Content-Type"]="application/json";
@@ -1537,9 +1557,20 @@ function saveWorkspaceRoute(view){
  if(view==="s-festivals")route.festivalId=activeFestivalId||"";
  try{sessionStorage.setItem(WORKSPACE_ROUTE_KEY,JSON.stringify(route))}catch(e){}
 }
+var WORKSPACE_SCROLL_POSITIONS=Object.create(null);
+function workspaceScrollNode(id){var section=$(id);if(!section)return null;if(id==="s-edit")return section.querySelector(".scroll")||section;return section}
+function workspaceHasMeaningfulContent(id){
+ if(id==="s-storyboard")return typeof SB!=="undefined"&&Array.isArray(SB.shots)&&SB.shots.some(function(shot){return Array.isArray(shot)&&shot.slice(1).some(function(value){return String(value||"").trim()})});
+ if(id==="s-production")return typeof wbHasContent==="function"&&typeof wbData!=="undefined"&&!!wbData.production&&wbHasContent("production");
+ if(id==="s-pitch")return typeof wbHasContent==="function"&&typeof wbData!=="undefined"&&!!wbData.pitch&&wbHasContent("pitch");
+ if(id==="s-edit")return Array.isArray(ST.docs)&&ST.docs.some(function(doc){return !!doc.status});
+ return false
+}
 function go(id,cb){
  if(id==="s-admin"&&(!ST.user||ST.user.role!=="admin"||String(ST.user.email||"").toLowerCase()!=="2301659986@qq.com"||!isDesktopAdminViewport())){toast("管理者控制台仅对指定管理账号开放，且仅支持桌面端。");return}
  if(id!=="s-auth")saveWorkspaceRoute(id);
+ var previous=document.querySelector("body > section:not([hidden])");
+ if(previous&&previous.id!==id){var previousScroller=workspaceScrollNode(previous.id);if(previousScroller){if(workspaceHasMeaningfulContent(previous.id))WORKSPACE_SCROLL_POSITIONS[previous.id]=previousScroller.scrollTop;else delete WORKSPACE_SCROLL_POSITIONS[previous.id]}}
  var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-admin"].indexOf(id)>=0;
  w.className="in";
  setTimeout(function(){
@@ -1548,6 +1579,7 @@ function go(id,cb){
   document.body.classList.toggle("workspace-open",workspace);
   var rail=$("workspace-rail");if(rail)rail.hidden=!workspace;
   if(rail)[].forEach.call(rail.querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view===id)});
+  var targetScroller=workspaceScrollNode(id);if(targetScroller){if(workspaceHasMeaningfulContent(id)&&Object.prototype.hasOwnProperty.call(WORKSPACE_SCROLL_POSITIONS,id))targetScroller.scrollTop=WORKSPACE_SCROLL_POSITIONS[id];else targetScroller.scrollTop=0}
   cb&&cb();w.className="out";
  },450)
 }
@@ -1799,13 +1831,13 @@ function wbHasContent(key){
  var pitch=wbData.pitch;
  return !!(String(pitch.projectTitle||"").trim()||Object.keys(pitch.fields||{}).some(function(id){return String(pitch.fields[id]||"").trim()}))
 }
-function wbSave(key){
+function wbSave(key,createRevision){
  clearTimeout(wbSaveTimers[key]);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var cat=document.querySelector("[data-wb-category]"),tpl=document.querySelector("[data-wb-template]");if(cat)wbData.production.composerCategory=cat.value;if(tpl)wbData.production.composerTemplateId=tpl.value}
  if(!wbHasContent(key)&&!wbPersisted[key]){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
-  try{await A().workbench.save(key,wbData[key]);wbPersisted[key]=wbHasContent(key);if(status)status.textContent=wbPersisted[key]?"已同步至云端":"内容已清空，空白工作区不再计入使用量"}
+  try{if(createRevision){var previous=await A().workbench.history(key);if(previous.revision&&!confirm("保存将覆盖上一历史版本内容，是否继续？")){if(status)status.textContent="已取消保存";return}}await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并生成历史版本":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
   catch(e){if(status)status.textContent="同步失败："+e.message;toast("保存失败："+e.message)}
   finally{wbSaving[key]=false}
  });return wbSaveChains[key]
@@ -1825,11 +1857,21 @@ async function wbLoad(key){
  else{wbData.pitch=Object.assign({target:"",stage:"剧本开发",track:"",projectTitle:"",fields:{}},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
  wbLoaded[key]=true;wbPersisted[key]=wbHasContent(key);return wbData[key]
 }
-async function wbCreateHistory(key){try{if(!wbHasContent(key)&&!wbPersisted[key]){toast("尚无填写内容，不能创建空白历史版本");return}await wbSave(key);var existing=await A().workbench.history(key);if(existing.revision&&!confirm("当前已有一个历史版本。创建新版本将替换它，且历史版本只保留30天。继续吗？"))return;await A().workbench.createHistory(key);toast("历史版本已保存（最多1个，保留30天）")}catch(e){toast("创建历史版本失败："+e.message)}}
+async function wbOpenHistory(key){try{var history=await A().workbench.history(key);if(!history.revision){toast("暂无历史版本");return}var at=new Date(history.revision.created_at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">WORKSPACE HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="wb-history-close">关闭</button><button class="btn pri" id="wb-history-restore">恢复此版本</button></div>');$("wb-history-close").onclick=closeM;$("wb-history-restore").onclick=function(){closeM();wbRestoreHistory(key)}}catch(e){toast("读取历史版本失败："+e.message)}}
 async function wbRestoreHistory(key){try{var history=await A().workbench.history(key);if(!history.revision){toast("没有可恢复的历史版本");return}var at=new Date(history.revision.created_at).toLocaleString("zh-CN");if(!confirm("将当前工作区恢复为 "+at+" 保存的历史版本？恢复后，当前内容会替换为新的唯一历史版本。"))return;var restored=await A().workbench.restoreHistory(key);wbData[key]=restored.payload;if(key==="production")renderProduction();else renderPitch();toast("已恢复历史版本；恢复前内容已保留为历史版本")}catch(e){toast("恢复历史版本失败："+e.message)}}
 function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 function wbCsvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
+function wbDownloadImage(sheet){
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var columns=template.cols||[],rows=[columns.map(function(col){return col[1]})].concat((sheet.rows||[]).map(function(row){return columns.map(function(col){return String(row[col[0]]==null?"":row[col[0]])})}));
+ var cellWidth=190,pad=20,wrapSize=12;
+ var wrapped=rows.map(function(row){return row.map(function(value){var chars=Array.from(String(value)),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
+ var heights=wrapped.map(function(row){return Math.max(44,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+64+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="34" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="54" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc(sheet.projectName||"工作表")+'</text>';
+ var y=pad+64;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,fill=ri===0?"#26352c":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+20+li*16)+'" fill="'+(ri===0?"#e3c88f":"#e4e8e1")+'" font-size="12" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
+ svg+='</svg>';wbDownloadFile((sheet.name||"工作表")+".svg","image/svg+xml;charset=utf-8",svg)
+}
 function wbDownloadXlsx(sheet){
  var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
  var rows=sheet.rows.filter(function(row){return t.cols.some(function(c){return c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)>0:String(row[c[0]]||"").trim()})});
@@ -1860,7 +1902,7 @@ function wbPrintTable(sheet){
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.classList.add("production-workspace");root.replaceChildren();
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="production-toolbar-fields"><label>项目类型<select class="in" data-wb-category><option value="">不指定 / 通用</option>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join("")+'</select></label><label>工作表模板<select class="in" data-wb-template><option value="">请选择工作表模板</option></select></label><label>工作表名称<input class="in" data-wb-name placeholder="可自定义工作表名称"></label></div><div class="production-toolbar-actions"><button class="btn pri" data-wb-action="create">新建工作表</button><label class="production-history-control"><span>版本管理</span><select class="in" data-wb-history><option value="">选择操作</option><option value="create">创建历史版本</option><option value="restore">恢复历史版本</option></select></label><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
+ top.innerHTML='<div class="production-toolbar-fields"><label>项目类型<select class="in" data-wb-category><option value="">不指定 / 通用</option>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option value="'+esc(c)+'">'+esc(c)+'</option>'}).join("")+'</select></label><label>工作表模板<select class="in" data-wb-template><option value="">请选择工作表模板</option></select></label><label>工作表名称<input class="in" data-wb-name placeholder="可自定义工作表名称"></label></div><div class="production-toolbar-actions"><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
  root.appendChild(top);
  var sources=document.createElement("div");sources.className="production-source-strip";sources.innerHTML='<a href="https://www.cnsa.cn/art/2022/4/26/art_1955_43759.html" target="_blank" rel="noopener noreferrer">摄制组生产运行规范（试行）↗</a><a href="https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5f68ee31b2b2bda7c523d115" target="_blank" rel="noopener noreferrer">《电影制片管理》↗</a><a href="https://www.cucp.com.cn/Book/Details/2279" target="_blank" rel="noopener noreferrer">《影视制片管理基础》↗</a></div>'
  root.appendChild(sources);
@@ -1868,21 +1910,21 @@ function renderProduction(){
  var category=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]");
  category.value=state.composerCategory||((state.sheets.find(function(sh){return sh.id===state.activeId})||{}).category)||"";
  function fillTemplates(preferred){var list=category.value?(WB_PRODUCTION_TEMPLATES[category.value]||[]):[],chosen=preferred||state.composerTemplateId||"";templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+list.map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("");if(!list.some(function(t){return t.id===chosen}))chosen="";templateSelect.value=chosen;state.composerCategory=category.value;state.composerTemplateId=chosen}
- fillTemplates(state.composerTemplateId);category.onchange=function(){state.composerCategory=this.value;state.composerTemplateId="";fillTemplates("");wbScheduleSave("production")};templateSelect.onchange=function(){state.composerTemplateId=this.value;wbScheduleSave("production")};
+ fillTemplates(state.composerTemplateId);category.onchange=function(){state.composerCategory=this.value;state.composerTemplateId="";fillTemplates("");wbScheduleSave("production")};templateSelect.onchange=function(){state.composerTemplateId=this.value;var selected=wbTemplate(category.value,this.value);if(!selected)return;var existing=state.sheets.find(function(sheet){return sheet.category===category.value&&sheet.templateId===selected.id});if(existing){state.activeId=existing.id;renderProduction();return}var sheet={id:wbId(),category:category.value,templateId:selected.id,name:selected.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(selected)};state.sheets.push(sheet);state.activeId=sheet.id;renderProduction()};
  var chooser=document.createElement("div");chooser.className="wb-sheet-switch production-sheet-switch";
- chooser.innerHTML='<label class="production-active-sheet">当前工作表<select class="in" data-wb-active></select></label><div class="production-sheet-actions"><button class="btn" data-wb-action="add-row">新增一行</button><button class="btn pri" data-wb-action="save">保存</button><label class="production-export-control"><span>导出</span><select class="in" data-wb-export><option value="">选择格式</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select></label><button class="btn danger" data-wb-action="delete">删除工作表</button></div>';
+ chooser.innerHTML='<label class="production-active-sheet">当前工作表<select class="in" data-wb-active></select></label><div class="production-sheet-actions"><button class="btn pri" data-wb-action="create">新建工作表</button><button class="btn" data-wb-action="history">历史版本</button><button class="btn" data-wb-action="add-row">新增一行</button><button class="btn pri" data-wb-action="save">保存</button><label class="production-export-control"><span>导出</span><select class="in" data-wb-export><option value="">选择格式</option><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select></label><button class="btn danger" data-wb-action="delete">删除工作表</button></div>';
  root.appendChild(chooser);
  var active=chooser.querySelector("[data-wb-active]");
  active.innerHTML=state.sheets.map(function(sh,i){return'<option value="'+esc(sh.id)+'" '+(sh.id===state.activeId?'selected':'')+'>'+esc(sh.name||"未命名工作表 "+(i+1))+'</option>'}).join("");
- if(!state.sheets.length)chooser.hidden=true;
+ 
  var sheet=state.sheets.find(function(sh){return sh.id===state.activeId})||state.sheets[0];
  if(sheet){state.activeId=sheet.id;active.value=sheet.id;renderProductionSheet(root,sheet)}
  else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML='<b>从一张专业工作表开始</b><p>选择项目类型和表格模板，创建后即可录入并保存到个人云端工作区。</p>';root.appendChild(empty)}
- top.querySelector('[data-wb-action="create"]').onclick=function(){var selectedCategory=category.value,selectedTemplate=templateSelect.value,t=wbTemplate(selectedCategory,selectedTemplate);if(!t){toast("请先选择项目类型和工作表模板");return}state.composerCategory=selectedCategory;state.composerTemplateId=selectedTemplate;var sh={id:wbId(),category:selectedCategory,templateId:t.id,name:top.querySelector("[data-wb-name]").value.trim()||t.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(t)};state.sheets.push(sh);state.activeId=sh.id;renderProduction()};
- top.querySelector("[data-wb-history]").onchange=function(){var action=this.value;this.value="";if(action==="create")wbCreateHistory("production");if(action==="restore")wbRestoreHistory("production")};
+ 
+ 
  active.onchange=function(){state.activeId=this.value;wbSave("production").then(function(){renderProduction()})};
- chooser.querySelector("[data-wb-export]").onchange=function(){var format=this.value,sh=state.sheets.find(function(x){return x.id===state.activeId});this.value="";if(!sh||!format)return;if(format==="xlsx")wbDownloadXlsx(sh);if(format==="csv")wbDownloadCsv(sh);if(format==="print")wbPrintTable(sh)};
- chooser.onclick=function(e){var b=e.target.closest("[data-wb-action]");if(!b)return;var action=b.dataset.wbAction,sh=state.sheets.find(function(x){return x.id===state.activeId});if(action==="add-row"&&sh){sh.rows.push({});wbScheduleSave("production");renderProductionSheet(root,sh)}if(action==="save")wbSave("production");if(action==="delete"&&sh&&confirm("确定删除这张工作表？删除后将同步移除云端记录。")){state.sheets=state.sheets.filter(function(x){return x.id!==sh.id});state.activeId=state.sheets[0]&&state.sheets[0].id||"";wbScheduleSave("production");renderProduction()}}
+ chooser.querySelector("[data-wb-export]").onchange=function(){var format=this.value,sh=state.sheets.find(function(x){return x.id===state.activeId});this.value="";if(!sh||!format)return;if(format==="image")wbDownloadImage(sh);if(format==="xlsx")wbDownloadXlsx(sh);if(format==="csv")wbDownloadCsv(sh);if(format==="print")wbPrintTable(sh)};
+ chooser.onclick=function(e){var b=e.target.closest("[data-wb-action]");if(!b)return;var action=b.dataset.wbAction,sh=state.sheets.find(function(x){return x.id===state.activeId});if(action==="create"){var selectedCategory=category.value,selectedTemplate=templateSelect.value,t=wbTemplate(selectedCategory,selectedTemplate);if(!t){toast("请先选择项目类型和工作表模板");return}state.composerCategory=selectedCategory;state.composerTemplateId=selectedTemplate;var created={id:wbId(),category:selectedCategory,templateId:t.id,name:top.querySelector("[data-wb-name]").value.trim()||t.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(t)};state.sheets.push(created);state.activeId=created.id;renderProduction()}if(action==="history")wbOpenHistory("production");if(action==="add-row"&&sh){sh.rows.push({});wbScheduleSave("production");renderProductionSheet(root,sh)}if(action==="save")wbSave("production",true);if(action==="delete"&&sh&&confirm("确定删除这张工作表？删除后将同步移除云端记录。")){state.sheets=state.sheets.filter(function(x){return x.id!==sh.id});state.activeId=state.sheets[0]&&state.sheets[0].id||"";wbScheduleSave("production");renderProduction()}}
 }
 function renderProductionSheet(root,sheet){
  var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
@@ -2004,7 +2046,7 @@ function pitchMeasureUnit(field){return field&&field.measure==="lines"?"项":"�
 function renderPitch(){
  var root=$("pitch-content"),state=wbData.pitch;root.classList.add("pitch-workspace");root.replaceChildren();
  var top=document.createElement("div");top.className="wb-toolbar pitch-toolbar";
- top.innerHTML='<div class="pitch-toolbar-fields"><label>项目名称<input class="in" data-pitch-title value="'+esc(state.projectTitle)+'" placeholder="填写项目名称"></label><label>申报品牌<select class="in" data-pitch-target><option value="">不指定 / 通用</option>'+Object.keys(PITCH_ORGS).map(function(k){return'<option value="'+k+'">'+esc(PITCH_ORGS[k].name)+'</option>'}).join("")+'</select></label><label>项目阶段<select class="in" data-pitch-stage><option>剧本开发</option><option>前期筹备</option><option>制作中</option><option>后期制作</option></select></label><label>申报类别<select class="in" data-pitch-track></select></label></div><div class="pitch-toolbar-actions"><div class="wb-actions"><button class="btn pri" data-pitch-action="save">保存材料</button><button class="btn" data-pitch-action="docx">导出 Word 材料包</button><button class="btn" data-pitch-action="print">打印 / PDF</button></div><label class="production-history-control"><span>版本管理</span><select class="in" data-pitch-history><option value="">选择操作</option><option value="create">创建历史版本</option><option value="restore">恢复历史版本</option></select></label><span class="wb-save-status" data-wb-status="pitch">已加载云端资料</span></div>';
+ top.innerHTML='<div class="pitch-toolbar-fields"><label>项目名称<input class="in" data-pitch-title value="'+esc(state.projectTitle)+'" placeholder="填写项目名称"></label><label>申报品牌<select class="in" data-pitch-target><option value="">不指定 / 通用</option>'+Object.keys(PITCH_ORGS).map(function(k){return'<option value="'+k+'">'+esc(PITCH_ORGS[k].name)+'</option>'}).join("")+'</select></label><label>项目阶段<select class="in" data-pitch-stage><option>剧本开发</option><option>前期筹备</option><option>制作中</option><option>后期制作</option></select></label><label>申报类别<select class="in" data-pitch-track></select></label></div><div class="pitch-toolbar-actions"><div class="wb-actions"><button class="btn pri" data-pitch-action="save">保存材料</button><button class="btn" data-pitch-action="docx">导出 Word 材料包</button><button class="btn" data-pitch-action="print">打印 / PDF</button></div><button class="btn" type="button" data-pitch-history>历史版本</button><span class="wb-save-status" data-wb-status="pitch">已加载云端资料</span></div>';
  root.appendChild(top);
  var targetSelect=top.querySelector("[data-pitch-target]"),stageSelect=top.querySelector("[data-pitch-stage]"),trackSelect=top.querySelector("[data-pitch-track]");
  if(!PITCH_ORGS[state.target])state.target="";
@@ -2048,8 +2090,8 @@ function renderPitch(){
  stageSelect.onchange=function(){state.stage=this.value;wbScheduleSave("pitch")};
  trackSelect.onchange=function(){state.track=this.value;wbScheduleSave("pitch");renderPitch()};
  root.addEventListener("input",function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),count=pitchMeasure(e.target.value,field),node=root.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" "+pitchMeasureUnit(field);var limit=field&&field.limits&&field.limits[selectedTrack.target],range=field&&field.ranges&&field.ranges[selectedTrack.target];node.classList.toggle("over",!!limit&&count>limit||!!range&&count>range.max);node.classList.toggle("under",!!range&&count<range.min)}wbScheduleSave("pitch")});
- top.querySelector("[data-pitch-history]").onchange=function(){var action=this.value;this.value="";if(action==="create")wbCreateHistory("pitch");if(action==="restore")wbRestoreHistory("pitch")};
- top.querySelector(".pitch-toolbar-actions").onclick=function(e){var button=e.target.closest("[data-pitch-action]");if(!button)return;var action=button.dataset.pitchAction;if(action==="save")wbSave("pitch");if(action==="docx")pitchExportDocx();if(action==="print")pitchPrint()};
+ top.querySelector("[data-pitch-history]").onclick=function(){wbOpenHistory("pitch")};
+ top.querySelector(".pitch-toolbar-actions").onclick=function(e){var button=e.target.closest("[data-pitch-action]");if(!button)return;var action=button.dataset.pitchAction;if(action==="save")wbSave("pitch",true);if(action==="docx")pitchExportDocx();if(action==="print")pitchPrint()};
 }
 function wbDocxZip(files){
  var enc=new TextEncoder(),locals=[],centrals=[],offset=0;
@@ -2245,25 +2287,30 @@ function openFestivals(){
  fetch("./data/film-festivals-index.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展目录读取失败");return r.json()}).then(function(data){festivalArchiveData=data;render()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
 }
 var ACHIEVEMENT_AWARDS=[
- {id:"golden-rooster",name:"中国电影金鸡奖",level:"国家级 · 电影",symbol:"鸡",kind:"rooster"},
- {id:"huabiao",name:"中国电影华表奖",level:"全国性电影政府奖项",symbol:"表",kind:"huabiao"},
- {id:"hundred-flowers",name:"大众电影百花奖",level:"全国性电影观众评选奖项",symbol:"花",kind:"flower"},
- {id:"golden-goblet",name:"上海国际电影节金爵奖",level:"国际A类电影节",symbol:"爵",kind:"goblet"},
- {id:"tiantan",name:"北京国际电影节天坛奖",level:"中国重要电影节展",symbol:"坛",kind:"tiantan"},
- {id:"golden-deer",name:"中国长春电影节金鹿奖",level:"中国重要电影节展",symbol:"鹿",kind:"deer"},
- {id:"pingyao",name:"平遥国际电影展荣誉",level:"中国重要作者电影节展",symbol:"平",kind:"pingyao"},
- {id:"first",name:"FIRST青年电影展荣誉",level:"中国重要青年电影节展",symbol:"F",kind:"first"},
- {id:"zhejiang-phoenix",name:"浙江电影凤凰奖",level:"省级 · 浙江",symbol:"凤",kind:"phoenix",sourceUrl:"https://zjnews.zjol.com.cn/zjnews/202506/t20250627_31079195.shtml?v=1.0"},
- {id:"hubei-golden-crane",name:"湖北电影金鹤奖",level:"省级 · 湖北",symbol:"鹤",kind:"crane",sourceUrl:"https://www.hbwy.org.cn/c/2021/06/07/44829.shtml"},
- {id:"jiangsu-arts-film",name:"江苏省文艺大奖·电影类",level:"省级 · 江苏",symbol:"苏",kind:"jiangsu",sourceUrl:"https://www.jswyw.com/gg/202611/t20261110_1371231.shtml"},
- {id:"golden-panda",name:"金熊猫奖",level:"国际影视综合奖项",symbol:"熊",kind:"panda"},
- {id:"golden-horse",name:"台北金马影展",level:"华语电影重要奖项",symbol:"马",kind:"horse"},
- {id:"magnolia",name:"上海电视节白玉兰奖",level:"国际性电视专业奖项",symbol:"玉",kind:"magnolia"},
- {id:"golden-eagle",name:"中国电视金鹰奖",level:"全国性电视艺术奖项",symbol:"鹰",kind:"eagle"},
- {id:"feitian",name:"中国电视剧飞天奖",level:"全国性电视剧专业奖项",symbol:"天",kind:"feitian"},
- {id:"lu-xun",name:"鲁迅文学奖",level:"全国性文学重要奖项",symbol:"文",kind:"book"},
- {id:"mao-dun",name:"茅盾文学奖",level:"全国性长篇小说重要奖项",symbol:"茅",kind:"book"},
- {id:"five-one",name:"精神文明建设“五个一工程”奖",level:"全国性综合文艺评奖",symbol:"一",kind:"star"}
+ {id:"cannes",name:"戛纳国际电影节金棕榈奖",symbol:"棕",kind:"cannes"},
+ {id:"venice",name:"威尼斯国际电影节金狮奖",symbol:"狮",kind:"venice"},
+ {id:"berlin",name:"柏林国际电影节金熊奖",symbol:"熊",kind:"berlin"},
+ {id:"oscars",name:"奥斯卡金像奖",symbol:"奥",kind:"oscar"},
+ {id:"golden-rooster",name:"中国电影金鸡奖",symbol:"鸡",kind:"rooster"},
+ {id:"huabiao",name:"中国电影华表奖",symbol:"表",kind:"huabiao"},
+ {id:"hundred-flowers",name:"大众电影百花奖",symbol:"花",kind:"flower"},
+ {id:"golden-goblet",name:"上海国际电影节金爵奖",symbol:"爵",kind:"goblet"},
+ {id:"tiantan",name:"北京国际电影节天坛奖",symbol:"坛",kind:"tiantan"},
+ {id:"golden-deer",name:"中国长春电影节金鹿奖",symbol:"鹿",kind:"deer"},
+ {id:"pingyao",name:"平遥国际电影展荣誉",symbol:"平",kind:"pingyao"},
+ {id:"first",name:"FIRST青年电影展荣誉",symbol:"F",kind:"first"},
+ {id:"pingtan",name:"平潭IM两岸青年影展",symbol:"平",kind:"pingtan"},
+ {id:"zhejiang-phoenix",name:"浙江电影凤凰奖",symbol:"凤",kind:"phoenix",sourceUrl:"https://zjnews.zjol.com.cn/zjnews/202506/t20250627_31079195.shtml?v=1.0"},
+ {id:"hubei-golden-crane",name:"湖北电影金鹤奖",symbol:"鹤",kind:"crane",sourceUrl:"https://www.hbwy.org.cn/c/2021/06/07/44829.shtml"},
+ {id:"jiangsu-arts-film",name:"江苏省文艺大奖·电影类",symbol:"苏",kind:"jiangsu",sourceUrl:"https://www.jswyw.com/gg/202611/t20261110_1371231.shtml"},
+ {id:"golden-panda",name:"金熊猫奖",symbol:"熊",kind:"panda"},
+ {id:"golden-horse",name:"台北金马影展",symbol:"马",kind:"horse"},
+ {id:"magnolia",name:"上海电视节白玉兰奖",symbol:"玉",kind:"magnolia"},
+ {id:"golden-eagle",name:"中国电视金鹰奖",symbol:"鹰",kind:"eagle"},
+ {id:"feitian",name:"中国电视剧飞天奖",symbol:"天",kind:"feitian"},
+ {id:"lu-xun",name:"鲁迅文学奖",symbol:"文",kind:"lu-xun"},
+ {id:"mao-dun",name:"茅盾文学奖",symbol:"茅",kind:"mao-dun"},
+ {id:"five-one",name:"精神文明建设“五个一工程”奖",symbol:"一",kind:"star"}
 ];
 var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null;
 function achievementStorageOwner(){return String(ST.user&&ST.user.id||"anonymous")}
@@ -2288,25 +2335,59 @@ function achievementTrophySvg(kind,symbol){
   magnolia:'<path d="M60 35 C48 29 43 42 55 50 C42 51 44 65 59 62 C56 77 69 80 67 64 C81 68 87 55 73 51 C85 41 73 30 64 43 Z"/>',
   eagle:'<path d="M60 38 C48 30 39 35 31 47 C44 43 49 51 60 61 C71 51 76 43 89 47 C81 35 72 30 60 38 Z M60 61 L54 73 L66 73 Z"/>',
   feitian:'<path d="M38 63 C52 59 45 45 59 39 C73 33 75 48 62 54 C52 59 59 70 77 65 M42 72 C57 69 62 78 78 72"/>',
-  book:'<path d="M39 36 Q49 32 60 40 Q71 32 81 36 V70 Q70 66 60 74 Q50 66 39 70 Z M60 40 V74"/>',
-  star:'<path d="M60 28 L67 47 L87 48 L71 60 L77 80 L60 68 L43 80 L49 60 L33 48 L53 47 Z"/>'
+  'lu-xun':'<path d="M60 28 L60 72 M50 40 L60 30 L70 40 M49 52 L60 42 L71 52 M48 65 H72 M43 77 H77"/>',
+  'mao-dun':'<path d="M39 36 Q49 32 60 40 Q71 32 81 36 V70 Q70 66 60 74 Q50 66 39 70 Z M60 40 V74 M47 50 H55 M65 50 H73 M47 59 H55 M65 59 H73"/>',
+  star:'<path d="M60 28 L67 47 L87 48 L71 60 L77 80 L60 68 L43 80 L49 60 L33 48 L53 47 Z"/>',
+  cannes:'<path d="M60 78 C49 65 45 53 48 40 C52 46 56 48 60 49 C64 43 69 34 76 27 C76 43 82 53 76 65 C72 73 66 77 60 78 Z M58 48 C50 40 43 35 34 32 C39 44 45 52 56 59 M64 46 C73 39 82 36 91 37 C83 48 75 55 66 60 M60 29 L56 17 L63 22 L69 14 L67 31"/>',
+  venice:'<path d="M43 39 C50 28 70 28 77 39 L73 58 C69 69 51 69 47 58 Z M43 42 L30 31 L34 51 L46 55 M77 42 L90 31 L86 51 L74 55 M52 46 L60 52 L68 46 M56 62 V78 H64 V62"/>',
+  berlin:'<circle cx="60" cy="47" r="20"/><circle cx="47" cy="29" r="8"/><circle cx="73" cy="29" r="8"/><ellipse cx="60" cy="54" rx="13" ry="11"/><circle cx="55" cy="50" r="2"/><circle cx="65" cy="50" r="2"/><path d="M57 58 Q60 62 63 58 M52 68 L47 82 M68 68 L73 82"/>',
+  oscar:'<circle cx="60" cy="29" r="9"/><path d="M55 38 H65 L70 79 H50 Z M49 81 H71 V88 H49 Z M43 91 H77 V99 H43 Z"/>',
+  pingtan:'<path d="M35 42 L60 24 L85 42 V70 H35 Z M43 48 H77 V64 H43 Z M51 54 H69 M60 48 V64 M28 76 H92"/>'
+
  };
- return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/><path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/><g class="trophy-motif trophy-motif-'+kind+'">'+(motifs[kind]||'')+'</g><text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text><path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'
+ var shells={
+  cannes:'<path class="trophy-cup" d="M60 100 C43 84 34 67 39 45 C46 57 54 62 60 65 C68 52 76 37 87 24 C86 49 96 66 84 84 C78 94 68 99 60 100 Z M55 62 C42 47 29 40 17 38 C26 57 38 70 53 78 M67 58 C81 45 96 41 108 44 C96 62 82 74 68 80 M60 31 L55 13 L64 22 L72 9 L68 36"/>',
+  venice:'<path class="trophy-cup" d="M34 45 L22 25 L42 34 L52 20 L60 33 L70 20 L80 34 L99 25 L87 45 L84 66 C78 84 42 84 36 66 Z M35 48 L13 41 L28 61 L42 63 M85 48 L107 41 L92 61 L78 63 M51 50 L60 57 L69 50 M55 80 V100 H65 V80"/>',
+  berlin:'<path class="trophy-cup" d="M44 39 L36 23 L51 30 Q60 25 69 30 L84 23 L76 40 Q87 52 78 70 Q72 83 60 83 Q48 83 42 70 Q33 52 44 39 Z M50 53 H54 M66 53 H70 M55 65 Q60 70 65 65 M50 80 L45 101 H75 L70 80"/>',
+  oscar:'<path class="trophy-cup" d="M60 21 C50 21 46 33 52 41 L48 55 L54 61 L49 91 H71 L66 61 L72 55 L68 41 C74 33 70 21 60 21 Z M54 49 L42 57 L52 66 M66 49 L78 57 L68 66 M48 94 H72 V101 H48 Z"/>',
+  pingtan:'<path class="trophy-cup" d="M25 44 L60 22 L95 44 V79 H25 Z M37 52 H83 V70 H37 Z M45 59 H75 M60 52 V70 M17 85 H103 V93 H17 Z"/>',
+  rooster:'<path class="trophy-cup" d="M49 81 C38 72 39 57 50 49 L45 34 L57 40 L67 28 L69 46 C82 53 81 69 68 76 L74 94 H49 Z M68 36 L82 31 L76 45 M47 55 L33 49 L41 64 M49 94 H75 V103 H49 Z"/>',
+  huabiao:'<path class="trophy-cup" d="M52 20 H68 V31 H76 V42 H70 V84 H50 V42 H44 V31 H52 Z M44 48 H76 M44 60 H76 M44 72 H76 M47 84 L60 96 L73 84 M42 100 H78 V106 H42 Z"/>',
+  flower:'<path class="trophy-cup" d="M60 22 C48 12 39 25 49 40 C32 34 25 51 43 59 C29 72 43 86 56 72 C55 91 69 94 68 73 C84 87 98 71 79 58 C96 49 85 33 70 41 C79 25 69 14 60 22 Z M47 77 H73 V91 H47 Z"/>',
+  goblet:'<path class="trophy-cup" d="M39 22 H81 V42 C81 61 72 72 60 72 C48 72 39 61 39 42 Z M39 31 H23 V43 C23 59 33 66 47 65 M81 31 H97 V43 C97 59 87 66 73 65 M55 72 V94 H65 V72 M43 96 H77 V104 H43 Z"/>',
+  tiantan:'<path class="trophy-cup" d="M60 17 L87 34 H33 Z M38 39 H82 V47 H38 Z M43 51 H77 V61 H43 Z M48 65 H72 V76 H48 Z M35 80 H85 V88 H35 Z M55 88 V100 H65 V88 Z"/>',
+  deer:'<path class="trophy-cup" d="M60 53 C45 48 42 60 48 74 L43 92 H77 L72 74 C78 60 75 48 60 53 Z M50 55 L40 34 L44 52 L29 42 L42 61 M70 55 L80 34 L76 52 L91 42 L78 61 M52 91 L48 103 M68 91 L72 103"/>',
+  pingyao:'<path class="trophy-cup" d="M31 39 L60 20 L89 39 V89 H31 Z M39 46 H81 V54 H39 Z M43 58 H77 V80 H43 Z M52 61 V78 M68 61 V78 M25 91 H95 V101 H25 Z"/>',
+  first:'<path class="trophy-cup" d="M34 20 H86 V34 H49 V48 H78 V62 H49 V83 H34 Z M61 20 H86 V34 H61 Z M48 87 H72 V101 H48 Z"/>',
+  phoenix:'<path class="trophy-cup" d="M60 86 C43 75 35 61 39 43 C49 53 55 55 60 58 C67 42 78 29 91 20 C87 43 99 57 87 74 C80 84 70 89 60 86 Z M53 61 C39 51 25 49 13 54 C29 64 39 76 54 91 M67 59 C82 48 97 46 109 50 C95 64 82 78 66 92 M60 25 L53 10 L63 17 L72 7 L68 29"/>',
+  crane:'<path class="trophy-cup" d="M52 88 C40 76 42 62 54 55 C63 50 73 56 74 67 C75 79 67 86 59 85 M58 56 C58 38 66 24 83 21 L97 27 L82 33 L74 30 M53 59 L41 43 L45 63 M51 87 L44 103 M64 86 L72 103 M42 43 L32 34"/>',
+  jiangsu:'<path class="trophy-cup" d="M60 18 L89 39 H31 Z M39 43 H81 V79 H39 Z M48 51 H72 V70 H48 Z M60 51 L69 60 L60 70 L51 60 Z M30 84 H90 V93 H30 Z M42 97 H78 V105 H42 Z"/>',
+  panda:'<path class="trophy-cup" d="M60 28 C44 28 34 41 34 58 C34 76 45 87 60 87 C75 87 86 76 86 58 C86 41 76 28 60 28 Z M43 39 C32 28 25 39 32 52 L44 54 M77 39 C88 28 95 39 88 52 L76 54 M48 56 C54 49 57 57 54 64 C51 69 45 65 48 56 Z M72 56 C66 49 63 57 66 64 C69 69 75 65 72 56 Z M56 72 Q60 77 64 72 M48 88 H72 V101 H48 Z"/>',
+  horse:'<path class="trophy-cup" d="M42 91 C38 70 43 49 58 38 L77 20 L87 31 L80 50 L91 65 L80 74 L72 60 L61 64 L58 93 Z M57 42 L44 27 L55 31 M77 21 L88 13 L86 32 M58 92 L51 105 M74 76 L78 105"/>',
+  magnolia:'<path class="trophy-cup" d="M60 26 C45 13 35 27 49 44 C29 39 25 57 47 63 C34 80 49 91 60 72 C71 91 86 80 73 63 C95 57 91 39 71 44 C85 27 75 13 60 26 Z M55 75 V97 H65 V75 M44 99 H76 V106 H44 Z"/>',
+  eagle:'<path class="trophy-cup" d="M60 38 C43 20 26 24 12 43 C31 40 42 53 60 72 C78 53 89 40 108 43 C94 24 77 20 60 38 Z M60 72 L48 94 L60 88 L72 94 Z M43 91 H77 V102 H43 Z"/>',
+  feitian:'<path class="trophy-cup" d="M28 76 C48 70 40 49 59 39 C77 29 87 45 70 56 C54 67 59 82 91 71 C78 92 56 95 42 84 C36 80 31 78 28 76 Z M42 39 C32 27 37 17 49 14 C46 26 52 31 59 34 M67 58 C81 49 93 48 106 53 C91 59 84 69 72 79 M45 96 H75 V104 H45 Z"/>',
+  star:'<path class="trophy-cup" d="M60 14 L72 43 L104 45 L79 65 L88 98 L60 79 L32 98 L41 65 L16 45 L48 43 Z M51 83 V103 H69 V83 Z"/>',
+  'lu-xun':'<path class="trophy-cup" d="M59 18 C48 28 47 39 54 49 L48 87 H72 L66 49 C73 39 72 28 61 18 L60 9 Z M43 91 H77 V101 H43 Z"/>',
+  'mao-dun':'<path class="trophy-cup" d="M25 29 Q43 20 60 34 Q77 20 95 29 V83 Q76 77 60 91 Q44 77 25 83 Z M60 34 V91 M34 42 H51 M69 42 H86 M34 56 H51 M69 56 H86 M42 94 H78 V104 H42 Z"/>'
+};
+ var defaultCup='<path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/>';
+ var mark=["cannes","venice","berlin","oscar","pingtan"].indexOf(kind)>=0?"":'<text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text>';
+ return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><defs><linearGradient id="trophy-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".28" stop-color="#d5aa56"/><stop offset=".58" stop-color="#fff0bd"/><stop offset="1" stop-color="#8d6128"/></linearGradient></defs><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/>'+(shells[kind]||defaultCup)+'<g class="trophy-motif trophy-motif-'+kind+'">'+(motifs[kind]||'')+'</g>'+mark+'<path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'
 }
 function openAchievementEditor(award,records){
- var current=records[award.id]||{};
- modal('<form id="achievement-entry-form" class="achievement-entry-form"><div class="achievement-entry-kicker">PERSONAL AWARD RECORD</div><h3>'+esc(award.name)+'</h3><p class="mute">录入获奖届次、奖项名称、作品及主创信息。保存后，该奖杯将在成就柜中持续点亮。</p><label>届次 / 年份<input class="in" name="edition" required maxlength="60" placeholder="例如：第三十九届 / 2026年" value="'+esc(current.edition||"")+'"></label><label>具体奖项<input class="in" name="category" required maxlength="100" placeholder="例如：最佳导演、最佳故事片" value="'+esc(current.category||"")+'"></label><label>获奖作品<input class="in" name="work" required maxlength="160" placeholder="例如：《作品名称》" value="'+esc(current.work||"")+'"></label><label>主创 / 作者<input class="in" name="creator" maxlength="120" placeholder="例如：导演—影片名 / 作者姓名" value="'+esc(current.creator||"")+'"></label><div class="achievement-entry-actions"><button class="btn" type="button" data-ach-close>取消</button>'+(current.edition?'<button class="btn" type="button" data-ach-extinguish>熄灭奖杯</button>':"")+'<button class="btn pri" type="submit">保存并点亮</button></div></form>');
+ var current=records[award.id],entries=Array.isArray(current)?current:(current?[current]:[]);
+ modal('<form id="achievement-entry-form" class="achievement-entry-form"><div class="achievement-entry-kicker">PERSONAL AWARD RECORD</div><h3>'+esc(award.name)+'</h3><p class="mute">该奖项可累计记录多次获奖；每次保存都会新增一条记录。</p><label>届次 / 年份<input class="in" name="edition" required maxlength="60" placeholder="例如：第三十九届 / 2026年"></label><label>具体奖项<input class="in" name="category" required maxlength="100" placeholder="例如：最佳导演、最佳故事片"></label><label>获奖作品<input class="in" name="work" required maxlength="160" placeholder="例如：《作品名称》"></label><label>主创 / 作者<input class="in" name="creator" maxlength="120" placeholder="例如：导演—影片名 / 作者姓名"></label><p class="mute">已记录 '+entries.length+' 次获奖</p><div class="achievement-entry-actions"><button class="btn" type="button" data-ach-close>取消</button>'+(entries.length?'<button class="btn" type="button" data-ach-extinguish>清空该奖项记录</button>':"")+'<button class="btn pri" type="submit">新增获奖记录</button></div></form>');
  var form=$("achievement-entry-form");form.querySelector("[data-ach-close]").onclick=closeM;
- var extinguish=form.querySelector("[data-ach-extinguish]");if(extinguish)extinguish.onclick=function(){delete records[award.id];saveAchievementRecords(records).then(function(){toast("奖杯已熄灭并同步云端")}).catch(function(){toast("已在本机熄灭，云端同步失败，请重试")});closeM();renderAchievementCabinet()};
- form.onsubmit=function(e){e.preventDefault();var data=new FormData(form),entry={edition:String(data.get("edition")||"").trim(),category:String(data.get("category")||"").trim(),work:String(data.get("work")||"").trim(),creator:String(data.get("creator")||"").trim()};if(!entry.edition||!entry.category||!entry.work)return;records[award.id]=entry;var submit=form.querySelector('[type="submit"]');submit.disabled=true;saveAchievementRecords(records).then(function(){closeM();renderAchievementCabinet();toast("获奖记录已保存至云端")}).catch(function(error){closeM();renderAchievementCabinet();toast("已保存在本机，云端同步失败："+error.message)})};
+ var extinguish=form.querySelector("[data-ach-extinguish]");if(extinguish)extinguish.onclick=function(){delete records[award.id];saveAchievementRecords(records).then(function(){toast("该奖项记录已清空")}).catch(function(){toast("本机已清空，云端同步失败，请重试")});closeM();renderAchievementCabinet()};
+ form.onsubmit=function(e){e.preventDefault();var data=new FormData(form),entry={edition:String(data.get("edition")||"").trim(),category:String(data.get("category")||"").trim(),work:String(data.get("work")||"").trim(),creator:String(data.get("creator")||"").trim()};if(!entry.edition||!entry.category||!entry.work)return;var list=Array.isArray(records[award.id])?records[award.id]:(records[award.id]?[records[award.id]]:[]);list.push(entry);records[award.id]=list;var submit=form.querySelector('[type="submit"]');submit.disabled=true;saveAchievementRecords(records).then(function(){closeM();renderAchievementCabinet();toast("获奖记录已保存至云端")}).catch(function(error){closeM();renderAchievementCabinet();toast("已保存在本机，云端同步失败："+error.message)})};
 }
 function renderAchievementCabinet(){
  var root=$("achievement-content"),records=loadAchievementRecords();root.replaceChildren();
  var intro=document.createElement("div");intro.className="achievement-cabinet-intro";intro.innerHTML='<p>把每一次抵达，留在这里。</p><small>选择奖杯，录入对应届次、奖项与作品。已获得的奖项将持续点亮。</small>';root.appendChild(intro);
- var groups=[{title:"国家级与重要华语电影节展奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-horse","golden-goblet","tiantan","golden-deer","pingyao","first","golden-panda"]},{title:"省级电影奖项",ids:["zhejiang-phoenix","hubei-golden-crane","jiangsu-arts-film"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]}];
- groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
- var sources=document.createElement("section");sources.className="achievement-sources";sources.innerHTML='<h3>省级奖项核验来源</h3><p>以下奖项的设立单位、级别及评奖信息已依据公开资料核对；具体届次和获奖名单仍以各届正式公告为准。</p>'+ACHIEVEMENT_AWARDS.filter(function(x){return x.sourceUrl}).map(function(x){return'<a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+' · '+esc(x.level)+' ↗</a>'}).join("");root.appendChild(sources);
- var lit=Object.keys(records).filter(function(id){return!!records[id]}).length;var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已点亮 "+lit+" / "+ACHIEVEMENT_AWARDS.length+" 座奖杯";root.appendChild(foot);
+ var groups=[{title:"国际电影奖项",ids:["cannes","venice","berlin","oscars"]},{title:"华语电影节展与电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-horse","golden-goblet","tiantan","golden-deer","pingyao","first","pingtan","golden-panda"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]},{title:"省级电影奖项",ids:["zhejiang-phoenix","hubei-golden-crane","jiangsu-arts-film"]}];
+ groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),raw=records[id],entries=Array.isArray(raw)?raw:(raw?[raw]:[]);function makeTrophy(entry,index){var button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;if(entry)button.dataset.awardRecord=String(index);button.setAttribute("aria-label",award.name+(entry?"，"+entry.edition+"，"+entry.category:"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)}if(entries.length)entries.forEach(makeTrophy);else makeTrophy(null,0)});section.appendChild(grid);root.appendChild(section)});
+ var lit=ACHIEVEMENT_AWARDS.reduce(function(total,award){var raw=records[award.id];return total+(Array.isArray(raw)?raw.length:(raw?1:0))},0);var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已记录 "+lit+" 项获奖成果";root.appendChild(foot);
 }
 function openAchievements(){var owner=achievementStorageOwner();renderAchievementCabinet();go("s-achievements");A().workbench.get("achievements").then(function(response){if(owner!==achievementStorageOwner())return;var remote=response&&response.payload&&response.payload.records;if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}}).catch(function(error){if(owner!==achievementStorageOwner())return;console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")})}
 var presenceTimer=null;
@@ -2552,8 +2633,8 @@ $("sb-open").onclick=function(){
   return{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};
  }).then(function(doc){return sbLoad(project,doc)}).then(function(){b.disabled=false}).catch(function(e){b.disabled=false;sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
-$("sb-version").onclick=async function(){if(!SB.docId||SB.virtual||!SB.hasPersistedContent){toast("尚无已保存的分镜头内容，不能创建历史版本");return}var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("已有一个分镜头历史版本。新版本将替换旧版本，且只保留30天。继续吗？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("分镜头历史版本已保存")}catch(e){toast("创建分镜头版本失败："+e.message)}};
-$("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前没有可恢复的分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("没有可恢复的分镜头历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");if(!confirm("恢复到 "+at+" 保存的分镜头版本？恢复前内容会替换为新的历史版本。"))return;var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=content&&content.l&&content.l[0]?content.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}};
+$("sb-version").onclick=async function(){if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("保存将覆盖上一历史版本内容，是否继续？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("已保存并生成历史版本")}catch(e){toast("保存分镜头历史版本失败："+e.message)}};
+$("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前暂无分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂无历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-restore">恢复此版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-restore").onclick=async function(){closeM();try{var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=content&&content.l&&content.l[0]?content.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}}}catch(e){toast("读取历史版本失败："+e.message)}};
 $("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","","",""]);sbRender();sbQueueSave()};
 $("sb-export").onclick=function(){
  var shots=SB.shots.map(function(shot){return(shot||[]).map(function(v){return String(v||"").trim()})}).filter(function(shot){return shot.slice(1).some(Boolean)});
@@ -2846,39 +2927,70 @@ async function unzipEntry(buffer,wanted){
  }
  throw new Error("DOCX 中没有找到正文内容")
 }
-function parsePlainScript(text){
- var lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="";
+function parsePlainScript(text,formatType){
+ var cfg=SCRIPT_FORMATS[formatType]||SCRIPT_FORMATS["电影"],unit=cfg.unitKey||"s",type=String(formatType||"电影"),lines=String(text||"").replace(/\r/g,"").split("\n"),out=[],last="",unmapped=0;
+ var screenplay=["电影","短片","电视剧","网络剧","网络微短剧","动画"].indexOf(type)>=0;
+ var stage=["话剧","戏曲剧本","音乐剧"].indexOf(type)>=0;
+ function add(key,value){if(value&&value.trim()){out.push([key,value.trim()]);last=key}}
+ function classify(line){
+  var m=line.match(/^(动作|现场画面|画面\/行动|画面\/动作|流程\/调度|舞台行动|程式行动|声音事件)\s*[：:]\s*(.*)$/);if(m)return["",m[2]];
+  m=line.match(/^(场景|段落|段落\/单元|节目环节|镜头段落|幕\/场|折\/场|场景\/声音段落)\s*[：:]\s*(.*)$/);if(m)return[unit,m[2]];
+  m=line.match(/^(人物|角色|采访对象|主持\/嘉宾|出镜人物|人物\/主体|行当人物|角色声部|人物声部)\s*[：:]\s*(.*)$/);if(m)return["c",m[2]];
+  m=line.match(/^(对白|同期声\/采访|同期声|采访|现场台词\/指令|口播\/同期声|对白\/口播|唱词\/念白)\s*[：:]\s*(.*)$/);if(m)return["d",m[2]];
+  m=line.match(/^(解说\/旁白|解说|旁白|旁白\/内心声|字幕\/屏显|字幕\/屏幕包装|字幕\/品牌信息|歌曲\/唱段|科介\/锣鼓|舞台提示|表演提示)\s*[：:]\s*(.*)$/);if(m)return["b",m[2]];
+  m=line.match(/^(资料\/声音提示|音乐\/转场|转场\/音乐|转场\/音乐|声音\/转场|音效\/音乐转场|上下场\/过门|音乐\/转场|转场)\s*[：:]\s*(.*)$/);if(m)return["t",m[2]];
+  return null;
+ }
  lines.forEach(function(raw){
-  var line=raw.trim();if(!line){if(out.length&&out[out.length-1][1]!=="")out.push(["",""]);last="";return}
-  if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^第[一二三四五六七八九十百0-9]+场/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){out.push(["s",line]);last="s";return}
-  if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){out.push(["b",line.replace(/^[（(]|[）)]$/g,"")]);last="b";return}
-  if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){out.push(["t",line]);last="t";return}
-  if(line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)&&!/^第.{1,5}场/.test(line)){out.push(["c",line]);last="c";return}
-  out.push([last==="c"||last==="b"?"d":"",line]);last=out[out.length-1][0]
+  var line=raw.trim();if(!line){last="";return}
+  var explicit=classify(line);if(explicit){add(explicit[0],explicit[1]);return}
+  if(screenplay){
+   if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^第[一二三四五六七八九十百0-9]+场/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){add(unit,line);return}
+   if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){add("b",line.replace(/^[（(]|[）)]$/g,""));return}
+   if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){add("t",line);return}
+   var speaker=line.match(/^([\u4e00-\u9fa5A-Z][\u4e00-\u9fa5A-Za-z0-9·]{0,11})(?:（(?:画外音|内心|OS|VO)）|\((?:OS|VO)\))?$/),actionLike=/(走|跑|看|转身|推开|拿起|放下|坐下|站起|沉默|突然|此时|镜头|画面|随后|然后|正在|开始|继续|来到|离开|进入|走进|回头|抬头|低头|点头|摇头|微笑|哭|笑|说|问|答|喊|叫)/.test(line);
+   if(speaker&&!actionLike&&line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)){add("c",line);return}
+   if(last==="c"||last==="b")add("d",line);else add("",line);
+   return;
+  }
+  if(stage){
+   if(/^第[一二三四五六七八九十百0-9]+[幕场折]/.test(line)||/^(第一幕|第二幕|第三幕|序幕|尾声|幕间|第.{1,6}场)$/.test(line)){add(unit,line);return}
+   if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){add("b",line);return}
+   if(/^(上场|下场|同上|众人|合唱|[一二三四五六七八九十]+人上)$/.test(line)){add("c",line);return}
+   var speaker=line.match(/^([\u4e00-\u9fa5A-Z][\u4e00-\u9fa5A-Za-z0-9·]{0,11})[：:]$/);
+   if(speaker){add("c",speaker[1]);return}
+   if(last==="c"||last==="b")add("d",line);else unmapped++;
+   return;
+  }
+  /* Documentary, variety, Vlog and commercial scripts are deliberately label-led:
+     an unclassified paragraph is not silently dumped into the first field. */
+  unmapped++;
  });
  while(out.length&&out[out.length-1][1]==="")out.pop();
- return{v:2,k:"script",b:out.length?out:[["s",""],["",""]]}
+ var model={v:2,k:"script",b:out.length?out:[[unit,""]]};
+ model.unmappedLines=unmapped;
+ return model
+}
+function docxHasNonTextParts(buffer){
+ var view=new DataView(buffer),end=-1;for(var i=buffer.byteLength-22;i>=Math.max(0,buffer.byteLength-65558);i--){if(view.getUint32(i,true)===0x06054b50){end=i;break}}
+ if(end<0)throw new Error("文件不是有效的 DOCX 压缩包");
+ var count=view.getUint16(end+10,true),offset=view.getUint32(end+16,true),blocked=/^(word\/(media|embeddings|drawings|charts|diagrams|activeX|oleObjects)\/|customXml\/)/i;
+ for(var n=0;n<count;n++){if(offset+46>buffer.byteLength||view.getUint32(offset,true)!==0x02014b50)throw new Error("DOCX 文件目录损坏");var nameLength=view.getUint16(offset+28,true),extraLength=view.getUint16(offset+30,true),commentLength=view.getUint16(offset+32,true),name=new TextDecoder().decode(new Uint8Array(buffer,offset+46,nameLength));if(blocked.test(name))return true;offset+=46+nameLength+extraLength+commentLength}
+ return false
 }
 async function parseScriptFile(file){
- var ext=file.name.split(".").pop().toLowerCase();
- if(ext==="txt")return parsePlainScript(await file.text());
- if(ext==="fdx"||ext==="xml"){
-  var x=new DOMParser().parseFromString(await file.text(),"application/xml");if(x.querySelector("parsererror"))throw new Error("FDX/XML 文件解析失败");
-  var map={"Scene Heading":"s",Character:"c",Dialogue:"d",Parenthetical:"b",Transition:"t","Page Break":"pb",Action:""};
-  var rows=[].slice.call(x.querySelectorAll("Paragraph")).map(function(p){return[map[p.getAttribute("Type")]||"",[].slice.call(p.querySelectorAll("Text")).map(function(t){return t.textContent}).join("")]});
-  return{v:2,k:"script",b:rows.length?rows:[["s",""],["",""]]}
- }
- if(ext==="docx"){
-  var xml=await unzipEntry(await file.arrayBuffer(),"word/document.xml"),doc=new DOMParser().parseFromString(xml,"application/xml");
-  if(doc.querySelector("parsererror"))throw new Error("DOCX 正文 XML 无法解析");
-  var ns="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-  var paragraphs=[].slice.call(doc.getElementsByTagNameNS(ns,"p"));
-  var texts=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")});
-  if(texts[1]==="电影文学剧本"){var marker=texts.findIndex(function(t,i){return i>1&&t.trim()==="电影剧本"});if(marker>=0)texts=texts.slice(marker+1)}
-  var text=texts.join("\n");
-  return parsePlainScript(text)
- }
- throw new Error("支持的导入格式：DOCX、FDX、TXT")
+ var ext=String(file.name||"").split(".").pop().toLowerCase();
+ if(ext==="txt"){var plainText=await file.text();if(plainText.indexOf("\u0000")>=0)throw new Error("TXT 文件包含二进制内容，不是纯文本");return parsePlainScript(plainText,ST.proj&&ST.proj.type)}
+ if(ext!=="docx")throw new Error("仅支持 Word（DOCX）和纯文本（TXT）文件");
+ var buffer=await file.arrayBuffer();if(docxHasNonTextParts(buffer))throw new Error("DOCX 含图片、绘图、嵌入对象或其他非文本资源，请移除后重新导入");
+ var xml=await unzipEntry(buffer,"word/document.xml"),doc=new DOMParser().parseFromString(xml,"application/xml");
+ if(doc.querySelector("parsererror"))throw new Error("DOCX 正文 XML 无法解析");
+ var ns="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+ for(var forbidden of ["drawing","pict","object","altChunk"]){if(doc.getElementsByTagNameNS(ns,forbidden).length)throw new Error("DOCX 正文含图片或嵌入对象，不支持导入，请先转换为纯文字")}
+ var paragraphs=[].slice.call(doc.getElementsByTagNameNS(ns,"p"));
+ var texts=paragraphs.map(function(p){return[].slice.call(p.getElementsByTagNameNS(ns,"t")).map(function(t){return t.textContent}).join("")});
+ if(texts[1]==="电影文学剧本"){var marker=texts.findIndex(function(t,i){return i>1&&t.trim()==="电影剧本"});if(marker>=0)texts=texts.slice(marker+1)}
+ return parsePlainScript(texts.join("\n"),ST.proj&&ST.proj.type)
 }
 $("im").onclick=function(){$("script-file").click()};
 $("script-file").onchange=async function(){
@@ -2887,7 +2999,7 @@ $("script-file").onchange=async function(){
   toast("正在解析剧本…");var model=await parseScriptFile(file),doc=ST.docs.find(function(x){return x.kind==="script"});
   if(!doc){doc=await A().docs.create(ST.proj.id,{materialType:"文学剧本",title:"文学剧本",content:model});ST.docs.push(doc);var b=document.createElement("button");b.className="mt";b.dataset.id=doc.id;b.dataset.st="1";b.innerHTML="<b>文学剧本</b><small>导入的剧本正文</small>";$("mats").appendChild(b)}
   else await A().docs.save(ST.proj.id,doc.id,{content:model,rev:0});
-  doc.status=1;doc.virtual=false;toast("剧本已解析并保存为平台正文格式");
+  doc.status=1;doc.virtual=false;toast(model.unmappedLines?"已导入可识别内容；另有 "+model.unmappedLines+" 行无法可靠归类，已留空，请人工核对":"剧本已解析并保存为平台正文格式");
   if(ST.cur!==doc.id)loadDoc(doc.id,true);else{buildDoc("script",model,doc);ST.kind="script";pa.className="paper script";pa.contentEditable="true";tb.hidden=false;fixDoc();reflow(true)}
  }catch(e){toast("导入失败："+e.message)}
 };
@@ -2953,7 +3065,15 @@ episodeOutline:function(){return '<div class="fd"><label>全季主线与阶段�
 crossline:function(){return '<div class="fd"><label>全剧线索管理原则</label>'+E("说明伏笔投放、观众认知管理及线索回收原则","w")+"</div>"+LS("thread",3,"＋ 添加跨集线索","cg")},
 docOutline:function(){return '<div class="g2">'+F("叙事主线","以人物、行动或问题组织全片","w")+F("开篇进入方式","从何种现场、人物或事件切入")+F("主要段落","按人物行动、事件发展或议题层次组织","w")+F("关键变化","事实、人物处境或观众认知发生何种变化")+F("结尾方向","问题如何落点，保留何种开放性")+F("待补充现场","仍需拍摄、采访或核实的内容","w")+"</div>"+LS("beat",3,"＋ 添加叙事段落")},
 audioOutline:function(){return '<div class="g2">'+F("集数 / 场次范围","本段覆盖的集数或场次")+F("声音叙事主线","听众通过什么信息理解故事","w")+F("主要声音事件","对白、旁白、音效、音乐及声音转场","w")+F("悬念与信息释放","何时揭示、隐藏或反转关键信息")+F("段落结尾","本段收束方式及下一段承接")+"</div>"+LS("beat",3,"＋ 添加声音叙事段落")},
-revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return'<div class="g2">'+F("采风记录","时间、地点、访谈对象与现场细节","w")+F("参考影片","片名、导演、年份及可借鉴之处")+F("创作资料","史料、图片、链接来源与版权说明","w")+F("待核实事项","需要进一步查证的事实","w")+"</div>"+LS("note",2,"＋ 添加资料卡","mas")}};
+stageOutline:function(){return '<div class="g2">'+F("结构单位与划分原则","按序幕、幕、折、场、尾声等实际结构组织，不预设三幕制","w")+F("开端与建置","人物、关系、情境及主要矛盾如何进入","w")+F("各结构单元推进","逐幕 / 折记录事件、人物目标与行动变化","w")+F("关键转折与幕尾","每个结构单元如何改变人物处境") + F("高潮与收束","冲突集中点、结局及余韵","w")+F("人物与主题回响","结构如何承载人物变化与主题表达","w")+'</div>'+LS("beat",3,"＋ 添加结构节点")},
+captureList:function(){return '<div class="g2">'+F("采集主题与目标","本次采集要获得的事实、人物经验或叙事信息","w")+F("必拍画面","不可缺少的现场、行动、细节与环境变化","w")+F("现场声 / 同期声","环境声、人物原话、动作声及必要静默")+F("采访 / 口播","对象、问题、口播信息与追问方向")+F("补拍与备选","无法拍摄时的替代素材或后续补拍计划")+F("授权与备份","肖像 / 场地 / 素材授权及文件备份位置","w")+'</div>'+LS("note",2,"＋ 添加采集事项")},
+gameDesign:function(){return '<div class="g2">'+F("环节目标","本环节要产生的内容、信息或情绪结果","w")+F("参与者与分组","主持人、嘉宾、选手及分组方式")+F("任务与规则","任务说明、步骤、限制条件及例外情况","w")+F("道具与场地","所需道具、空间、机位及执行条件")+F("判定与反馈","计分、胜负、淘汰或其他结果判定")+F("风险与备选","安全、冷场、超时及规则争议的处理方案","w")+'</div>'+LS("beat",2,"＋ 添加环节节点")},
+programEpisode:function(){return '<div class="g2">'+F("单期主题","本期议题、人物或事件及其切入角度","w")+F("内容目标","本期希望观众获得的信息、体验或情绪")+F("主持人与嘉宾","参与者构成、功能分工及互动关系")+F("环节顺序与时长","环节安排、时间分配及衔接方式","w")+F("主要看点","本期最具辨识度的行动、冲突或现场反应")+F("情绪曲线与收束","开场抓力、过程变化及结尾落点","w")+'</div>'},
+hostGuest:function(){return '<div class="g2">'+F("角色定位","主持 / 常驻嘉宾 / 飞行嘉宾及节目功能")+F("表达与专业特征","语言风格、知识经验、行动能力及辨识度","w")+F("参与任务","在节目中的职责、任务与边界")+F("互动关系","与主持人、其他嘉宾及参与者的关系","w")+F("现场反应与应变","面对意外、分歧、冷场或突发事件的反应")+F("合作与授权边界","档期、内容边界、肖像及宣传授权")+'</div>'},
+adScene:function(){return '<div class="g2">'+F("人物 / 产品主体","出镜人物、产品或品牌主体及其功能")+F("场景与使用情境","产品出现的空间、时间与真实使用场景","w")+F("人物行动与产品关系","动作、使用方式及产品如何进入故事")+F("视觉重点","构图、材质、色彩、细节及记忆点","w")+F("品牌识别与露出","标识、包装、露出时点及画面占比")+F("拍摄条件与限制","场地、演员、产品版本、合规及授权")+'</div>'},
+brandInfo:function(){return '<div class="g2">'+F("品牌名称与定位","品牌全称、定位、核心价值及目标人群")+F("产品名称与版本","产品 / 型号 / 规格，确认本次拍摄版本")+F("功能与卖点","经核实的功能、优势及使用方法","w")+F("使用场景与用户需求","真实场景、用户痛点及适用边界")+F("事实依据与禁用表述","检测报告、官方资料、不可使用的绝对化表述","w")+F("素材与权利来源","商标、包装、图片、音乐及授权文件")+'</div>'},
+brandPlacement:function(){return '<div class="g2">'+F("露出位置与时点","出现于哪一段 / 镜头，持续多长时间")+F("产品信息","必须准确呈现的型号、功能与关键事实","w")+F("视觉识别","商标、包装、产品外观及清晰度要求")+F("人物使用动作","产品如何被使用，避免不真实或误导性展示")+F("字幕与法务信息","必要说明、限制条件、免责声明及审核要求","w")+F("露出边界","不得出现的场景、表述及竞品信息")+'</div>'},
+deliveryPlan:function(){return '<div class="g2">'+F("交付版本与平台","主版、短版、竖版及各平台规格","w")+F("片长与画面规格","时长、画幅、分辨率、帧率及编码")+F("声音与字幕","音轨、响度、字幕语言及文件格式")+F("品牌与版权审核","品牌审核、音乐 / 字体 / 素材及肖像授权","w")+F("交付文件清单","母版、工程文件、字幕、海报及宣传素材")+F("验收节点与责任人","提交时间、验收标准、反馈轮次及负责人","w")+'</div>'+LS("note",2,"＋ 添加交付事项")},revlog:function(){return LS("log",1,"＋ 记录一次改稿","tl")},notes:function(){return'<div class="g2">'+F("采风记录","时间、地点、访谈对象与现场细节","w")+F("参考影片","片名、导演、年份及可借鉴之处")+F("创作资料","史料、图片、链接来源与版权说明","w")+F("待核实事项","需要进一步查证的事实","w")+"</div>"+LS("note",2,"＋ 添加资料卡","mas")}};
 function meter(){
  if(!["synopsis","logline","submission"].includes(ST.kind))return;
  var n=0;if(ST.kind==="synopsis")pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
