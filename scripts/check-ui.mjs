@@ -183,12 +183,19 @@ const productionCatalog = vm.runInNewContext(productionTemplateSource + ';({type
 const productionTemplates = productionCatalog.types
 const commonProductionTemplates = productionCatalog.common
 assert.equal(Object.keys(productionTemplates).length, 15, 'production workspace must cover every project type plus an uncategorized legacy fallback')
-assert.equal(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0), 69, 'production workspace must expose 69 purpose-built category sheets')
-assert.equal(commonProductionTemplates.length, 21, 'production workspace must expose 21 reusable cross-project production forms')
+assert.equal(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0), 100, 'production workspace must expose 100 purpose-built category sheets')
+assert.equal(commonProductionTemplates.length, 32, 'production workspace must expose 32 reusable cross-project production forms')
 assert.ok(productionTemplates['电视剧'].some(x => x.id === 'tv-daily'), 'television production must include a daily completion and cost variance report')
 assert.ok(productionTemplates['网络剧/微短剧'].some(x => x.id === 'web-regulatory'), 'microdrama production must include applicable filing, content review and distribution permit tracking')
 assert.ok(productionTemplates['综艺'].some(x => x.id === 'variety-release'), 'variety production must include guest, participant and performance release tracking')
 assert.ok(productionTemplates['电影节展'].some(x => x.id === 'festival-rights') && productionTemplates['电影节展'].some(x => x.id === 'festival-guests'), 'festival production must separate screening rights/technical acceptance from guest accreditation and reception')
+assert.ok(['film-shotlist','film-continuity','film-edit-usage','film-visual-board'].every(id => productionTemplates['电影'].some(x => x.id === id)), 'film production must include shot planning, continuity, edit usage and visual-reference tracking')
+assert.ok(['doc-interview-consent','doc-source-log'].every(id => productionTemplates['纪录片'].some(x => x.id === id)), 'documentary production must track participant consent and source verification')
+assert.ok(['animation-storyboard','animation-render-log'].every(id => productionTemplates['动画'].some(x => x.id === id)), 'animation production must track storyboards, animatics and render tasks')
+assert.ok(['stage-rehearsal-report','stage-show-report','stage-preset-shift','stage-props-costume'].every(id => productionTemplates['话剧/舞台剧'].some(x => x.id === id)), 'stage production must include rehearsal, show, preset/shift and costume/props reports')
+assert.ok(['festival-runofshow','festival-screening-qc','festival-attendance','festival-volunteers'].every(id => productionTemplates['电影节展'].some(x => x.id === id)), 'festival operations must include run of show, screening QC, audience and volunteer tracking')
+assert.ok(['radio-episode-brief','radio-guest-release','radio-transcript','radio-release-qc'].every(id => productionTemplates['广播剧'].some(x => x.id === id)), 'audio production must include episode briefs, guest releases, transcripts and publication QC')
+assert.ok(['common-daily-report','common-call-sheet','common-event-run','common-event-safety','common-closeout','common-revision'].every(id => commonProductionTemplates.some(x => x.id === id)), 'shared forms must cover daily execution, call sheets, event operations, safety, closeout and version control')
 for (const category of ['电影','纪录片','电视剧','网络剧/微短剧','动画','综艺','短视频/Vlog','戏曲','话剧/舞台剧','电影节展','短片','广告短片','音乐剧','广播剧']) {
   assert.ok(Array.isArray(productionTemplates[category]) && productionTemplates[category].length >= 4, 'each production type must have at least four tailored sheets: ' + category)
 }
