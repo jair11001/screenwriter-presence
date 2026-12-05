@@ -24,7 +24,7 @@ const authHeaders = { authorization: `Bearer ${token}`, 'content-type': 'applica
 const plotQueries = []
 const plotSql = async (strings, ...values) => {
   const query = strings.join('?')
-  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
+  if (query.includes('select email,role,status,token_version from users')) return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   plotQueries.push({ query, values })
   if (query.includes('select id from projects')) return [{ id: projectId }]
   if (query.includes('select (select count(*) from characters')) return [{ characters: 1, scenes: 3 }]
@@ -51,7 +51,7 @@ console.log('Worker API test passed: plot-thread creation binds project, owner, 
 let restoreQuery, cleanupQuery
 const restoreSql = async (strings, ...values) => {
   const query = strings.join('?')
-  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
+  if (query.includes('select email,role,status,token_version from users')) return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if (query.includes('with target_revision as')) {
     restoreQuery = { query, values }
     return [{
@@ -93,7 +93,7 @@ console.log('Worker API test passed: restore rejects requests without a current-
 let revisionListQuery, revisionExpiryCleanup
 const revisionListSql = async (strings, ...values) => {
   const query = strings.join('?')
-  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
+  if (query.includes('select email,role,status,token_version from users')) return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if (query.includes('delete from document_revisions')) { revisionExpiryCleanup = { query, values }; return [] }
   if (query.includes('select r.id,r.version_label,r.revision_number')) {
     revisionListQuery = { query, values }
@@ -119,7 +119,7 @@ console.log('Worker API test passed: revision history exposes only the newest tw
 let revisionCreateQueries=[]
 const revisionCreateSql=async(strings,...values)=>{
   const query=strings.join('?')
-  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if(query.includes('select m.id,m.project_id,m.material_type,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,material_type:'电影剧本',content_json:{type:'doc',content:[]},plain_text:'新内容'}]
   if(query.includes('select coalesce(max(revision_number),0)+1'))return [{next:3}]
   if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:'新稿',revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
@@ -179,7 +179,7 @@ const authSql = async (strings, ...values) => {
   if (query.includes('select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=')) {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
-  if (query.includes('select role,status,token_version from users where id=')) return authUser?[{role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
+  if (query.includes('select email,role,status,token_version from users where id=')) return authUser?[{role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
   if (query.includes('update users set token_version=token_version+1')) {
     if (!authUser) return []
     authUser.token_version += 1
@@ -264,10 +264,10 @@ console.log('Worker API tests passed: malformed auth, input validation, and exac
 
 const adminSql = async (strings, ...values) => {
   const query = strings.join('?')
-  if (query.includes('select role,status,token_version from users')) return [{role:'admin',status:'active',token_version:0}]
-  if (query.includes('select u.id,u.email,u.role,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',status:'active',project_limit:20,project_count:2,created_at:updatedAt}]
+  if (query.includes('select email,role,status,token_version from users')) return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
+  if (query.includes('select u.id,u.email,u.role,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',status:'active',project_limit:6,project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
   if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',status:'disabled',project_limit:20,token_version:1}]
-  if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',latest_project_update:updatedAt}]
+  if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_project_quota:30,total_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',projects_table_bytes:'2048',materials_table_bytes:'4096',scenes_table_bytes:'8192',workbench_table_bytes:'1024',workbench_revisions_table_bytes:'512',material_content_bytes:'3000',scene_content_bytes:'4000',workbench_payload_bytes:'700',workbench_count:12,workbench_history_count:9,project_type_breakdown:{'电影':12,'纪录片':3},latest_project_update:updatedAt}]
   if (query.includes('insert into user_presence')) return [{user_id:userId,last_seen_at:updatedAt}]
   throw new Error('Unexpected admin SQL: '+query)
 }
@@ -275,11 +275,20 @@ const adminToken=await makeToken()
 const adminHeaders={authorization:'Bearer '+adminToken,'content-type':'application/json'}
 const adminUsersResponse=await app.request('/api/admin/users',{headers:adminHeaders},{...envBase,__testSql:adminSql})
 assert.equal(adminUsersResponse.status,200,'administrator can list accounts')
-assert.equal((await adminUsersResponse.json()).users[0].project_count,2)
+const adminUsersBody=await adminUsersResponse.json()
+assert.equal(adminUsersBody.users[0].project_count,2)
+assert.equal(adminUsersBody.users[0].remaining_project_slots,4)
+assert.equal(Number(adminUsersBody.users[0].workbench_bytes),2048)
 const metricsResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,ADMIN_STORAGE_LIMIT_BYTES:'1073741824',__testSql:adminSql})
 assert.equal(metricsResponse.status,200,'administrator can read platform metrics')
 const metricsBody=await metricsResponse.json()
 assert.equal(metricsBody.onlineUsers,3)
+assert.equal(metricsBody.totalProjectQuota,30)
+assert.equal(metricsBody.remainingProjectSlots,5)
+assert.equal(metricsBody.workbenchCount,12)
+assert.equal(metricsBody.workbenchHistoryCount,9)
+assert.equal(metricsBody.storageBreakdown.workbenchPayloadBytes,700)
+assert.deepEqual(metricsBody.projectTypeBreakdown,{电影:12,纪录片:3})
 assert.equal(metricsBody.databaseUsedBytes,104857600)
 assert.equal(metricsBody.remainingBytes,968884224)
 assert.equal(metricsBody.estimatedRemainingChars,Math.floor(968884224/24))
@@ -292,9 +301,12 @@ const banResponse=await app.request('/api/admin/users/'+projectId,{method:'PATCH
 assert.equal(banResponse.status,200,'administrator can ban an account and revoke its sessions')
 const nonAdminResponse=await app.request('/api/admin/users',{headers:authHeaders},{...envBase,__testSql:plotSql})
 assert.equal(nonAdminResponse.status,403,'ordinary accounts cannot access administrator endpoints')
+const misassignedAdminSql=async(strings,...values)=>{const query=strings.join('?');if(query.includes('select email,role,status,token_version from users'))return[{email:'intruder@example.com',role:'admin',status:'active',token_version:0}];throw new Error('Unexpected misassigned-admin SQL: '+query)}
+const misassignedAdminResponse=await app.request('/api/admin/users',{headers:adminHeaders},{...envBase,__testSql:misassignedAdminSql})
+assert.equal(misassignedAdminResponse.status,403,'a database admin role on any email other than the fixed account must not grant admin access')
 const quotaSql=async(strings,...values)=>{
   const query=strings.join('?')
-  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if(query.includes('with locked_user as'))return []
   throw new Error('Unexpected quota SQL: '+query)
 }
@@ -303,7 +315,7 @@ assert.equal(quotaResponse.status,403,'project creation must enforce the account
 assert.equal((await quotaResponse.json()).code,'PROJECT_LIMIT')
 const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders},{...envBase,__testSql:async(strings,...values)=>{
   const query=strings.join('?')
-  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:1}]
+  if(query.includes('select email,role,status,token_version from users'))return [{role:'user',status:'active',token_version:1}]
   throw new Error('Unexpected kicked-session SQL: '+query)
 }})
 assert.equal(kickedTokenResponse.status,401,'incrementing token_version must invalidate existing sessions immediately')
@@ -323,7 +335,7 @@ console.log('Worker Cron test passed: daily cleanup enforces both the 30-day and
 let workbenchWrite=null,workbenchRead=null
 const workbenchSql=async(strings,...values)=>{
  const query=strings.join('?')
- if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('select payload,to_char(updated_at')){workbenchRead={query,values};return [{payload:{sheets:[{id:'sheet-1',title:'电影预算表'}]},updated_at:updatedAt}]}
  if(query.includes('delete from workbench_tool_revisions'))return []
  if(query.includes('select payload,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
@@ -350,7 +362,7 @@ console.log('Workbench tools passed: authenticated user-scoped read/write, upser
 const clearQueries=[]
 const clearSql=async(strings,...values)=>{
  const query=strings.join('?')
- if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('update creative_materials m set content_json=')){clearQueries.push({query,values});return [{id:'material-id'}]}
  if(query.includes('delete from document_revisions where material_id=')){clearQueries.push({query,values});return []}
  throw new Error('Unexpected clear-material SQL: '+query)
@@ -365,7 +377,7 @@ console.log('Material clear test passed: content is emptied while template ident
 
 const workbenchHistorySql=async(strings,...values)=>{
  const query=strings.join('?')
- if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('delete from workbench_tool_revisions'))return []
  if(query.includes('select payload,to_char(created_at'))return [{payload:{projectTitle:'历史稿'},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
