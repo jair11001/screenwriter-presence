@@ -17,6 +17,7 @@ on:
       - db/migrations/**
       - db/schema.sql
       - scripts/migrate.mjs
+      - tests/production-browser.mjs
       - wrangler.worker.toml
       - .github/workflows/deploy-worker.yml
       - .github/workflows/deploy-screenwriter-ui.yml
