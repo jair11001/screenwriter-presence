@@ -10267,6 +10267,172 @@
       "archiveUrl": "https://www.firstfilm.org.cn/",
       "awards": [
         {
+          "year": 2012,
+          "edition": "第6届（2012）",
+          "jury": "评委会主席：徐枫；评委：曹保平、周黎明、芦苇、唐季礼、闫妮。",
+          "theme": "“一戟即中”青年电影推选、“大学生影展”短片竞赛及“瞩目无限”华语电影优选单元获奖记录。",
+          "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml",
+          "films": [
+            {
+              "title": "到阜阳六百里",
+              "awards": [
+                "青年电影推选·最佳故事片",
+                "青年电影推选·最佳编剧（杨南倩、秦海璐、邓勇星、葛文喆、席然）",
+                "青年电影推选·最佳演员（秦海璐）"
+              ],
+              "country": "中国",
+              "director": "邓勇星",
+              "writer": "杨南倩、秦海璐、邓勇星、葛文喆、席然",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "光棍儿",
+              "awards": [
+                "青年电影推选·最佳导演（郝杰）"
+              ],
+              "country": "中国",
+              "director": "郝杰",
+              "writer": "郝杰",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "归途列车",
+              "awards": [
+                "青年电影推选·最佳纪录片"
+              ],
+              "country": "中国、加拿大",
+              "director": "范立欣",
+              "writer": "范立欣",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "顶缸",
+              "awards": [
+                "青年电影推选·最佳剪辑（孟超、孙一凡）"
+              ],
+              "country": "中国",
+              "director": "",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "这里，那里",
+              "awards": [
+                "青年电影推选·最佳摄影（卢晟）",
+                "青年电影推选·最佳音乐（Yongmin Moon）"
+              ],
+              "country": "中国、韩国",
+              "director": "",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "小老头与电影院",
+              "awards": [
+                "青年电影推选·最佳美术（李桃）"
+              ],
+              "country": "中国",
+              "director": "",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "京生",
+              "awards": [
+                "青年电影推选·评委会特别奖"
+              ],
+              "country": "中国",
+              "director": "马莉",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "9Nine",
+              "awards": [
+                "大学生影展·最佳实验片"
+              ],
+              "country": "中国",
+              "director": "刘方白",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "刘立武",
+              "awards": [
+                "大学生影展·最佳纪录片"
+              ],
+              "country": "中国",
+              "director": "屈诗航",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "代驾",
+              "awards": [
+                "大学生影展·最佳剧情片"
+              ],
+              "country": "中国",
+              "director": "潘智欣",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "Eso te pasa por borroco",
+              "awards": [
+                "大学生影展·最佳动画片"
+              ],
+              "country": "西班牙",
+              "director": "Pablo Serrano",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "西厢",
+              "awards": [
+                "大学生影展·评委会特别奖"
+              ],
+              "country": "中国",
+              "director": "张子龙",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "The Hirosaki Players",
+              "awards": [
+                "大学生影展·评委会特别奖"
+              ],
+              "country": "美国",
+              "director": "Jeff Sousa",
+              "writer": "",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            },
+            {
+              "title": "那些年，我们一起追的女孩",
+              "awards": [
+                "瞩目无限·最受青年瞩目华语影片"
+              ],
+              "country": "中国台湾",
+              "director": "九把刀",
+              "writer": "九把刀",
+              "synopsis": "官方获奖报道未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-08-01/16263700520.shtml"
+            }
+          ]
+        },
+        {
           "year": 2013,
           "edition": "第7届（2013）",
           "jury": "官方历史页面未列完整评审名单。",
@@ -10916,14 +11082,14 @@
       "subcategory": "青年电影专项",
       "section": "电影节展",
       "sortOrder": 100,
-      "historicalArchiveNote": "已补录2013—2025年第7—19届主竞赛及学生竞赛可核验获奖记录，包含2015年第9届青年竞赛与学生竞赛完整主要奖项；2026年第20届保留现有档案。仍需补充未定位年份、各届评委名单与获奖影片资料。",
+      "historicalArchiveNote": "已补录2012年第6届至2026年第20届可核验获奖记录；2012年含青年电影推选、大学生影展短片竞赛与瞩目无限单元。2013—2025主竞赛及部分平行单元已有结构化数据，2006—2011影展早期奖项制度仍需核验。",
       "historyCoverage": {
         "startYear": 2006,
         "endYear": 2026,
-        "recordedEditions": 14,
-        "coverage": "2013—2026主要竞赛获奖记录，2015含青年竞赛和学生竞赛",
-        "source": "FIRST影展官方网站与同期媒体获奖报道",
-        "officialArchive": "https://www.firstfilm.org.cn/annual/main/competition/award/award-2025/"
+        "recordedEditions": 15,
+        "coverage": "2012—2026主要竞赛获奖记录；2012含青年与大学生竞赛单元",
+        "source": "FIRST青年电影展官方网站历史沿革及同期获奖报道",
+        "archiveUrl": "https://www.firstfilm.org.cn/about/history/"
       }
     },
     {
