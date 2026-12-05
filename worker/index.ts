@@ -212,7 +212,7 @@ app.get('/api/admin/metrics', async c => {
   const estimatedBytesPerUser=Math.max(MIN_ESTIMATED_BYTES_PER_USER,Math.ceil(observedBytesPerUser*USER_CAPACITY_OVERHEAD_FACTOR))
   const estimatedRemainingUsers=remainingBytes===null?null:Math.floor(remainingBytes/estimatedBytesPerUser)
   const estimatedMaxUsers=estimatedRemainingUsers===null?null:Number(row.total_users??0)+estimatedRemainingUsers
-  const registrationUsePercent=estimatedMaxUsers===null||estimatedMaxUsers===0?null:Math.min(100,Math.round(Number(row.total_users??0)/estimatedMaxUsers*100))
+  const registrationUsePercent=estimatedMaxUsers===null||estimatedMaxUsers===0?null:Math.min(100,Math.max(Number(row.total_users??0)>0?1:0,Math.round(Number(row.total_users??0)/estimatedMaxUsers*100)))
   return c.json({
     totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),estimatedMaxUsers,estimatedRemainingUsers,estimatedBytesPerUser,accountDataBytes,registrationUsePercent,
     totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
