@@ -386,7 +386,7 @@ try {
   assert.equal(await page.locator('#sb-rows [aria-label="镜号"]').getAttribute('placeholder'), '镜号', 'only the first strip row may show field hints')
   await page.locator('#sb-add').click()
   assert.equal(await page.locator('#sb-rows .sb-shot').nth(1).locator('input,textarea').evaluateAll(nodes => nodes.filter(node => node.getAttribute('placeholder')).length), 0, 'later storyboard rows must not show field hints')
-  await page.locator('#sb-rows [aria-label="画面内容"]').fill('镜头内容 QA')
+  await page.locator('#sb-rows [aria-label="画面内容"]').first().fill('镜头内容 QA')
   await page.setViewportSize({ width: 390, height: 844 })
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must also omit repeated captions')
   const mobileColumns = await page.locator('#sb-rows .sb-strip-fields').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
