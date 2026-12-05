@@ -1,9 +1,9 @@
 import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
+const [ui, sharedTemplates, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
-  readFile(new URL("worker/index.ts", root), "utf8"),
+  readFile(new URL("shared/project-material-templates.ts", root), "utf8"),
   readFile(new URL("data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/film-festivals-index.json", root), "utf8").then(JSON.parse),
   readdir(new URL("public/data/film-festivals/", root)),
@@ -33,7 +33,7 @@ const unitKeys = expectedTypes.map(type => {
 });
 assert.equal(new Set(unitKeys).size, expectedTypes.length, "each project type has its own body-unit identity");
 for (const type of expectedTypes) {
-  assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
+  assert.ok(sharedTemplates.includes("'"+type+"':["), "shared material template exists for " + type);
 }
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
