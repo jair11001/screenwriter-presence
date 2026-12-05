@@ -135,6 +135,18 @@ try {
       qaState.materialWrites.push(body)
       return json({ material: { id: 'qa-material-script', updated_at: new Date().toISOString() } })
     }
+    if (/^\\/api\\/materials\\/[^/]+\\/revisions$/.test(path)) {
+      if (method === 'POST') return json({ revision: {
+        id: 'qa-revision-' + qaState.materialCreates.length,
+        revision_number: 1,
+        version_label: body.label || 'QA 历史版本',
+        change_note: body.changeNote || '',
+        created_at: new Date().toISOString(),
+        expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
+        plain_text: qaState.materialCreates.at(-1)?.body?.plainText || '',
+      } }, 201)
+      if (method === 'GET') return json({ revisions: [], historyLimit: 2, retentionDays: 30 })
+    }
     if (/^\/api\/workbench-tools\/(production|pitch)\/history$/.test(path)) {
       const key = path.split('/')[3]
       if (method === 'GET') return json({ revision: qaState.workbenchHistory[key] || null, historyLimit: 1, retentionDays: 30 })
