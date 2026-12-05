@@ -163,8 +163,17 @@ try {
   await mobileEntryPage.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), true,
     'mobile login form must be visible immediately beside the screenplay panel')
-  assert.equal(await mobileEntryPage.locator('.login-brand-intro').isVisible(), true,
-    'mobile login must show the product name and introduction')
+  assert.equal(await mobileEntryPage.locator('.login-brand-intro').count(), 0,
+    'mobile login must omit the removed explanatory introduction')
+  const mobileLoginLayout = await mobileEntryPage.evaluate(() => {
+    const brand = document.querySelector('.login-brand').getBoundingClientRect()
+    const auth = document.querySelector('#login-auth-panel').getBoundingClientRect()
+    const scene = document.querySelector('.login-scene-panel').getBoundingClientRect()
+    return { brandBottom: brand.bottom, sceneBottom: scene.bottom, authTop: auth.top }
+  })
+  assert.ok(mobileLoginLayout.sceneBottom <= mobileLoginLayout.authTop + 1 &&
+    mobileLoginLayout.brandBottom <= mobileLoginLayout.authTop + 1,
+    'mobile screenplay text and login form must occupy separate non-overlapping rows')
   assert.equal(await mobileEntryPage.locator('#typ > p').count(), 2,
     'mobile login must render a typed screenplay scene heading and excerpt')
   assert.equal(await mobileEntryPage.locator('#em').isVisible(), true, 'mobile login email field must be immediately available')
