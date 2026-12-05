@@ -276,7 +276,7 @@ assert.ok(!html.includes('archiveSelect.addEventListener("change",renderCards)')
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-film awards such as OTT prizes must render separately');
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
-assert.ok(!html.includes('未公开、官方未单列或尚待核验') && html.includes('作品资料来源'), 'festival editions must omit missing-field status labels and retain grouped source links');
+assert.ok(!html.includes('未公开、官方未单列或尚待核验') && !html.includes('作品资料来源') && !html.includes('sourceLinks.length'), 'festival editions must omit missing-field status labels and all grouped source links');
 assert.ok(!html.includes('f.archiveStatus') && html.includes('nonCompetitive='), 'festival detail must not display archive status while retaining non-competitive handling');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
 assert.ok(html.includes('./data/film-festivals-index.json') && html.includes('encodeURIComponent(id)+".json"'), 'festival directory must load the summary index and fetch a single detail archive on demand')
