@@ -293,7 +293,7 @@ app.get('/api/projects', async c => {
 app.post('/api/projects', async c => {
   const b = await c.req.json<{title?:string;projectType?:string;targetWords?:number}>()
   const title = b.title?.trim()
-  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','分镜头创作']
+  const allowed = Object.keys(projectMaterialTemplates)
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
   const targetWords=Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))
   const rows = await sqlFor(c.env)`with locked_user as (
