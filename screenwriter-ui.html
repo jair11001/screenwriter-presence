@@ -777,42 +777,48 @@ function wbDateBounds(){var today=new Date(),max=new Date(today.getTime()),year=
 function wbChooseExport(sheet){modal('<h3>导出工作表</h3><label for="wb-export-kind">导出类别</label><select class="in" id="wb-export-kind"><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select><div class="revision-preview-actions"><button class="btn" id="wb-export-cancel">取消</button><button class="btn" id="wb-export-confirm">导出</button></div>');$("wb-export-cancel").onclick=closeM;$("wb-export-confirm").onclick=function(){var kind=$("wb-export-kind").value;closeM();if(kind==="image")wbDownloadImage(sheet);if(kind==="xlsx")wbDownloadXlsx(sheet);if(kind==="csv")wbDownloadCsv(sheet);if(kind==="print")wbPrintTable(sheet)}}
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.classList.add("production-workspace");root.replaceChildren();
+ var migrated=false;
+ (state.sheets||[]).forEach(function(sheet){
+  if(sheet.projectId)return;
+  var match=(ST.ps||[]).find(function(project){return project.title===sheet.projectName});
+  if(match){var category=wbProjectCategory(match);if(wbTemplate(category,sheet.templateId)){sheet.projectId=match.id;sheet.projectType=match.type;sheet.category=category;migrated=true}}
+ });
  var activeSheet=state.sheets.find(function(sheet){return sheet.id===state.activeId})||{};
  if(!state.projectId&&activeSheet.projectId)state.projectId=activeSheet.projectId;
- if(!state.projectId&&activeSheet.projectName){
-  var legacyProject=(ST.ps||[]).find(function(project){return project.title===activeSheet.projectName});
-  if(legacyProject){state.projectId=legacyProject.id;activeSheet.projectId=legacyProject.id;activeSheet.projectType=legacyProject.type}
- }
  var project=(ST.ps||[]).find(function(item){return item.id===state.projectId})||null;
- if(project){
-  var derivedCategory=wbProjectCategory(project);
-  if(derivedCategory){state.composerCategory=derivedCategory;if(activeSheet.projectId===project.id){activeSheet.projectType=project.type;activeSheet.projectName=project.title;activeSheet.category=derivedCategory}}
- }
+ if(project){var derivedCategory=wbProjectCategory(project);state.composerCategory=derivedCategory;if(activeSheet.projectId===project.id){activeSheet.projectType=project.type;activeSheet.projectName=project.title;activeSheet.category=derivedCategory}}
+ var orphanSheets=(state.sheets||[]).filter(function(sheet){return !sheet.projectId});
+ var legacyActive=!!(activeSheet.id&&!activeSheet.projectId&&orphanSheets.some(function(sheet){return sheet.id===activeSheet.id}));
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="production-toolbar-fields"><label>第一步 · 选择项目<select class="in" data-wb-project><option value="">请选择已有项目</option>'+(ST.ps||[]).slice().sort(function(x,y){return String(x.title||"").localeCompare(String(y.title||""),"zh-CN")}).map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+'</select></label><label>项目类型<select class="in" data-wb-category disabled><option value="">选择项目后自动识别</option></select></label><label>第二步 · 选择工作表<select class="in" data-wb-template disabled><option value="">先选择项目</option></select></label></div>';
+ top.innerHTML='<div class="production-toolbar-fields"><label>第一步 · 选择项目<select class="in" data-wb-project><option value="">请选择已有项目</option>'+(ST.ps||[]).slice().sort(function(x,y){return String(x.title||"").localeCompare(String(y.title||""),"zh-CN")}).map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+(orphanSheets.length?'<option value="__legacy__">未关联的历史工作表</option>':"")+'</select></label><label>项目类型<select class="in" data-wb-category disabled><option value="">选择项目后自动识别</option></select></label><label>第二步 · 选择工作表<select class="in" data-wb-template disabled><option value="">先选择项目</option></select></label>'+(orphanSheets.length?'<label>历史工作表<select class="in" data-wb-legacy><option value="">选择需要恢复的旧表</option>'+orphanSheets.map(function(sheet){return'<option value="'+esc(sheet.id)+'">'+esc(sheet.name||sheet.templateId)+' · '+esc(sheet.projectName||"原项目未匹配")+'</option>'}).join("")+'</select></label>':"")+'</div>';
  root.appendChild(top);
- var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]");
- projectSelect.value=state.projectId||"";
- function selectedProject(){return(ST.ps||[]).find(function(item){return item.id===projectSelect.value})||null}
+ var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]"),legacySelect=top.querySelector("[data-wb-legacy]");
+ projectSelect.value=state.projectId|| (legacyActive?"__legacy__":"");
+ if(legacySelect&&legacyActive)legacySelect.value=activeSheet.id;
+ function isLegacyMode(){return projectSelect.value==="__legacy__"}
+ function selectedProject(){return isLegacyMode()?null:(ST.ps||[]).find(function(item){return item.id===projectSelect.value})||null}
  function fillTemplates(preferred){
-  var current=selectedProject(),category=current?wbProjectCategory(current):"",local=category?WB_PRODUCTION_TEMPLATES[category]||[]:[];
-  var chosen=preferred||state.composerTemplateId||(activeSheet.projectId===state.projectId?activeSheet.templateId:"");
+  var current=selectedProject(),legacy=isLegacyMode(),legacySheet=legacy&&state.sheets.find(function(sheet){return sheet.id===state.activeId}),category=current?wbProjectCategory(current):legacySheet?legacySheet.category:"",local=category?WB_PRODUCTION_TEMPLATES[category]||[]:[];
+  var chosen=preferred||state.composerTemplateId||(legacySheet?legacySheet.templateId:activeSheet.projectId===state.projectId?activeSheet.templateId:"");
   categorySelect.innerHTML=category?'<option value="'+esc(category)+'">'+esc(category)+'</option>':'<option value="">选择项目后自动识别</option>';
-  categorySelect.value=category;templateSelect.disabled=!current||!category;
+  categorySelect.value=category;templateSelect.disabled=(!current&&!legacy)||!category||legacy;
   templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+(local.length?'<optgroup label="项目专属表单">'+local.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>':'')+'<optgroup label="跨项目通用表单">'+WB_COMMON_TEMPLATES.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>';
   if(!local.concat(WB_COMMON_TEMPLATES).some(function(template){return template.id===chosen}))chosen="";
   templateSelect.value=chosen;state.composerCategory=category;state.composerTemplateId=chosen;
  }
- fillTemplates(state.composerTemplateId);
+ fillTemplates(legacyActive?activeSheet.templateId:state.composerTemplateId);
+ if(legacySelect)legacySelect.onchange=function(){var old=state.sheets.find(function(sheet){return sheet.id===this.value});if(!old)return;state.activeId=old.id;activeSheet=old;state.composerCategory=old.category;state.composerTemplateId=old.templateId;fillTemplates(old.templateId);renderProduction()};
  projectSelect.onchange=function(){
+  if(isLegacyMode()){
+   state.projectId="";var old=legacySelect&&state.sheets.find(function(sheet){return sheet.id===legacySelect.value})||orphanSheets[0];state.activeId=old?old.id:"";activeSheet=old||{};state.composerCategory=old?old.category:"";state.composerTemplateId=old?old.templateId:"";if(legacySelect&&old)legacySelect.value=old.id;fillTemplates(old&&old.templateId||"");renderProduction();return
+  }
   var chosen=selectedProject();state.projectId=chosen?chosen.id:"";state.composerCategory=chosen?wbProjectCategory(chosen):"";state.composerTemplateId="";
-  var existing=chosen&&state.sheets.find(function(sheet){return sheet.projectId===chosen.id||(!sheet.projectId&&sheet.projectName===chosen.title)});
-  state.activeId=existing?existing.id:"";activeSheet=existing||{};if(existing){existing.projectId=chosen.id;existing.projectType=chosen.type;existing.projectName=chosen.title}
+  var existing=chosen&&state.sheets.find(function(sheet){return sheet.projectId===chosen.id});
+  state.activeId=existing?existing.id:"";activeSheet=existing||{};
   fillTemplates(existing&&existing.templateId||"");wbScheduleSave("production");renderProduction()
  };
  templateSelect.onchange=function(){
-  var chosen=selectedProject(),selected=wbTemplate(state.composerCategory,this.value);
-  state.composerTemplateId=this.value;
+  var chosen=selectedProject(),selected=wbTemplate(state.composerCategory,this.value);state.composerTemplateId=this.value;
   if(!chosen||!selected){state.activeId="";renderProduction();return}
   var existing=state.sheets.find(function(sheet){return sheet.projectId===chosen.id&&sheet.templateId===selected.id});
   if(!existing)existing=state.sheets.find(function(sheet){return !sheet.projectId&&sheet.projectName===chosen.title&&sheet.category===state.composerCategory&&sheet.templateId===selected.id});
@@ -824,13 +830,12 @@ function renderProduction(){
  var chooser=document.createElement("section");chooser.className="production-sheet-switch";
  chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row" '+(state.activeId?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(state.activeId?"":"disabled")+'>导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(state.activeId?"":"disabled")+'>清空</button><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
  root.appendChild(chooser);
- var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.projectId===state.projectId&&item.templateId===templateSelect.value});
- if(sheet){
-  var currentProject=selectedProject();if(currentProject){sheet.projectName=currentProject.title;sheet.projectType=currentProject.type;sheet.category=wbProjectCategory(currentProject)||sheet.category}
-  renderProductionSheet(root,sheet)
- }else{
+ var legacyMode=isLegacyMode();
+ var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.templateId===templateSelect.value&&(legacyMode?!item.projectId:item.projectId===state.projectId)});
+ if(sheet){var currentProject=selectedProject();if(currentProject){sheet.projectName=currentProject.title;sheet.projectType=currentProject.type;sheet.category=wbProjectCategory(currentProject)||sheet.category}renderProductionSheet(root,sheet)}
+ else{
   var empty=document.createElement("div");empty.className="wb-empty";
-  empty.innerHTML=selectedProject()?'<b>选择一份工作表模板</b><p>已关联项目：'+esc(selectedProject().title)+'。选择项目专属表单或跨项目通用表单，系统会载入对应字段、单位和填写提示。</p>':'<b>先选择一个具体项目</b><p>制片工作表必须归属于项目档案。选择项目后，系统会自动识别项目类型，再呈现适用的专属表单与通用表单。</p>';
+  empty.innerHTML=legacyMode?'<b>选择需要恢复的历史工作表</b><p>旧工作表保留原始内容，可继续编辑、保存和导出；关联新项目后再使用项目专属表单。历史数据不会被自动删除。</p>':selectedProject()?'<b>选择一份工作表模板</b><p>已关联项目：'+esc(selectedProject().title)+'。选择项目专属表单或跨项目通用表单，系统会载入对应字段、单位和填写提示。</p>':'<b>先选择一个具体项目</b><p>制片工作表必须归属于项目档案。选择项目后，系统会自动识别项目类型，再呈现适用的专属表单与通用表单。</p>';
   root.appendChild(empty)
  }
  chooser.onclick=function(event){
