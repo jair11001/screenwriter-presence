@@ -886,7 +886,7 @@ var SW_STORAGE=(function(){
  add(function(){return window.localStorage});
  add(function(){return window.sessionStorage});
  function getItem(k){for(var i=0;i<stores.length;i++){try{var v=stores[i].getItem(k);if(v!==null)return v}catch(e){stores.splice(i--,1)}}return Object.prototype.hasOwnProperty.call(memory,k)?memory[k]:null}
- function setItem(k,v){v=String(v);memory[k]=v;for(var i=0;i<stores.length;i++){try{stores[i].setItem(k,v);return true}catch(e){stores.splice(i--,1)}}return false}
+ function setItem(k,v){v=String(v);memory[k]=v;var saved=false;for(var i=0;i<stores.length;i++){try{stores[i].setItem(k,v);saved=true}catch(e){stores.splice(i--,1)}}return saved}
  function removeItem(k){for(var i=0;i<stores.length;i++){try{stores[i].removeItem(k)}catch(e){stores.splice(i--,1)}}delete memory[k]}
  return{getItem:getItem,setItem:setItem,removeItem:removeItem,hasPersistentStorage:function(){return stores.length>0}};
 })();
