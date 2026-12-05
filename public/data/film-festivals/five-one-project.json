@@ -8,10 +8,53 @@
   "intro": "全国性综合文艺评奖，覆盖电影、电视剧（片）、戏剧、歌曲和文艺类图书等作品门类。",
   "officialUrl": "https://www.cflac.org.cn/",
   "archiveUrl": "https://www.cflac.org.cn/",
-  "awards": [],
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第十七届（2026）",
+      "jury": "评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。",
+      "theme": "官方未单列统一年度主题；按获奖类别和作品分别归档。",
+      "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html",
+      "officialSourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html",
+      "films": [],
+      "works": [
+        {
+          "title": "陶三圆的春夏秋冬",
+          "category": "网络文学",
+          "author": "官方报道未单列",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html"
+        },
+        {
+          "title": "滨江警事（第1部）",
+          "category": "网络文学",
+          "author": "官方报道未单列",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html"
+        },
+        {
+          "title": "我们生活在南京",
+          "category": "网络文学",
+          "author": "官方报道未单列",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html"
+        }
+      ]
+    }
+  ],
   "archiveStatus": "获奖档案待补录",
   "subcategory": "综合文艺奖项",
   "section": "综合文艺奖项",
   "sortOrder": 500,
-  "latestVerifiedAwardYear": null
+  "latestVerifiedAwardYear": 2026,
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第十七届（2026）",
+    "note": "中国作协主管主办的文艺报2026年12月2日报道确认第十七届精神文明建设“五个一工程”奖，并明确列出3部获奖网络文学作品。当前仅录入该报道明确提及的网络文学类别，其他门类完整获奖名单仍待权威公告逐项核验。",
+    "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html",
+    "officialArchiveUrl": "https://www.cflac.org.cn/"
+  }
 }

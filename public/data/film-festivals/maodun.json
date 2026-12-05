@@ -8,10 +8,69 @@
   "intro": "由中国作家协会主办，奖励优秀长篇小说创作，每四年评选一次。",
   "officialUrl": "https://wyb.chinawriter.com.cn/content/202303/15/content69180.html",
   "archiveUrl": "https://www.chinawriter.com.cn/",
-  "awards": [],
+  "awards": [
+    {
+      "year": 2023,
+      "edition": "第十一届（2023）",
+      "jury": "评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。",
+      "theme": "官方未单列统一年度主题；按获奖类别和作品分别归档。",
+      "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html",
+      "officialSourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html",
+      "films": [],
+      "works": [
+        {
+          "title": "雪山大地",
+          "category": "长篇小说",
+          "author": "杨志军",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+        },
+        {
+          "title": "宝水",
+          "category": "长篇小说",
+          "author": "乔叶",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+        },
+        {
+          "title": "本巴",
+          "category": "长篇小说",
+          "author": "刘亮程",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+        },
+        {
+          "title": "千里江山图",
+          "category": "长篇小说",
+          "author": "孙甘露",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+        },
+        {
+          "title": "回响",
+          "category": "长篇小说",
+          "author": "东西",
+          "publisher": "官方获奖名单未单列",
+          "summary": "官方获奖公告未提供作品简介。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+        }
+      ]
+    }
+  ],
   "archiveStatus": "获奖档案待补录",
   "subcategory": "文学奖项",
   "section": "文学奖项",
   "sortOrder": 500,
-  "latestVerifiedAwardYear": null
+  "latestVerifiedAwardYear": 2023,
+  "latestEdition": {
+    "year": 2023,
+    "edition": "第十一届（2023）",
+    "note": "中国作家网及文艺报公布第十一届茅盾文学奖5部获奖长篇小说，作者与作品名单已录入；授奖辞、出版信息及作品简介待补充。",
+    "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html",
+    "officialArchiveUrl": "https://www.chinawriter.com.cn/"
+  }
 }
