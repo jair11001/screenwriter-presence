@@ -171,7 +171,9 @@ try {
   assert.equal(await page.locator('#mobile-entry').isVisible(), false, 'mobile-only intro must not appear on desktop')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForSelector('#typ .slate-source', { timeout: 5_000 })
-  assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 10, 'login typewriter must randomly select from ten classic-film scene recreations')
+  assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 4, 'login must randomly select from four sourced classic screenplay scenes')
+  assert.match(await page.locator('#typ .slate-source').textContent(), /^《.+》 · 第\\d+场$/, 'login scene heading must show the film title and scene number')
+  assert.equal(await page.locator('#typ .slate-reference').count(), 1, 'login scene must link to its screenplay source')
   assert.equal(await page.locator(".global-credit").count(), 1, "production credit must be a single global footer link")
 
   assert.equal(await page.locator('#em').count(), 1, 'login email field must exist')
