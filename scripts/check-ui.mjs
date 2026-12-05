@@ -170,6 +170,7 @@ assert.ok(html.includes('.rail #admin-nav:not([hidden]){display:block!important'
 assert.ok(html.includes('2301659986@qq.com') && worker.includes('PLATFORM_ADMIN_EMAIL') && worker.includes('account.email===PLATFORM_ADMIN_EMAIL') && !html.includes('ADMIN_EMAILS'), 'admin access must enforce the single fixed server-side administrator identity')
 assert.ok(html.includes('@media(max-width:1000px){#admin-nav{display:none!important}}') && html.includes('#admin-nav[hidden]{display:none!important}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
 assert.ok(html.includes('function openAdminDashboard()') && html.includes('ADMIN_DASHBOARD_SEQUENCE') && html.includes('重新加载统计'), 'admin dashboard must have a timed loading state and recoverable retry path')
+assert.ok(!html.includes("项目配额余量") && !html.includes("项目剩余配额"), "admin dashboard must not show confusing project quota remainder metrics or panel");
 assert.ok(worker.includes('total_project_quota') && worker.includes('workbench_payload_bytes') && worker.includes('remaining_project_slots'), 'admin API must expose project quota remainder and storage breakdown')
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
 
@@ -199,7 +200,7 @@ assert.ok(browserTest.includes('qa@screenwriter-presence.test') && browserTest.i
 assert.ok(browserTest.includes('empty template must not create a database material') && browserTest.includes('paper skin must provide a clean white writing surface') && browserTest.includes('mobile template title and hint'), 'browser QA must verify lazy saving, paper skin and mobile template spacing')
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
-assert.ok(html.includes('t.cols.indexOf(c)===0?"填写"+esc(c[1]):""'), 'production table placeholders must appear only in the first column')
+assert.ok(html.includes("wb-guidance-row") && html.includes('"自动计算":"填写"+esc(c[1])') && !html.includes('t.cols.indexOf(c)===0?"填写"+esc(c[1]):""'), "production field guidance must appear once in the first table row, not in first-column placeholders")
 const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('function pitchTrack()', html.indexOf('var PITCH_TRACKS=')))
 const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
 assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
