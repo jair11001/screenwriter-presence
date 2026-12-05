@@ -55,8 +55,10 @@ assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-colum
 assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'the active navigation lamp must remain dark red')
 assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"') && html.includes('b.hidden=!visible;') && html.includes('isDesktopAdminViewport()'), 'admin console entry must only be exposed to authorized administrators')
 assert.ok(html.includes('.rail #admin-nav:not([hidden]){display:block!important') && !html.includes('.rail #admin-nav{display:block!important'), 'admin navigation CSS must respect the hidden attribute for non-admin accounts')
-assert.ok(html.includes('2301659986@qq.com') && worker.includes('PLATFORM_ADMIN_EMAIL') && !html.includes('ADMIN_EMAILS'), 'admin access help must explain the single fixed server-side administrator identity')
+assert.ok(html.includes('2301659986@qq.com') && worker.includes('PLATFORM_ADMIN_EMAIL') && worker.includes('account.email===PLATFORM_ADMIN_EMAIL') && !html.includes('ADMIN_EMAILS'), 'admin access must enforce the single fixed server-side administrator identity')
 assert.ok(html.includes('@media(max-width:1000px){#admin-nav{display:none!important}}') && html.includes('#admin-nav[hidden]{display:none!important}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
+assert.ok(html.includes('function openAdminDashboard()') && html.includes('ADMIN_DASHBOARD_SEQUENCE') && html.includes('重新加载统计'), 'admin dashboard must have a timed loading state and recoverable retry path')
+assert.ok(worker.includes('total_project_quota') && worker.includes('workbench_payload_bytes') && worker.includes('remaining_project_slots'), 'admin API must expose project quota remainder and storage breakdown')
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
 
 const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
