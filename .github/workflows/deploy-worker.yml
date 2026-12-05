@@ -2,15 +2,10 @@ name: Deploy Worker API
 
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ["Deploy screenwriter-ui"]
+    types: [completed]
     branches: [main]
-    paths:
-      - 'worker/**'
-      - 'db/migrations/**'
-      - 'db/schema.sql'
-      - 'scripts/migrate.mjs'
-      - 'wrangler.worker.toml'
-      - '.github/workflows/deploy-worker.yml'
 
 concurrency:
   group: worker-api-production
@@ -18,6 +13,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-24.04
     environment: production
     env:
@@ -32,6 +28,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Setup Node
         uses: actions/setup-node@v5
