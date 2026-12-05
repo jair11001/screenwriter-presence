@@ -473,7 +473,7 @@ var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:fal
 var WB_PRODUCTION_TEMPLATES={
  "电影":[
   {id:"film-budget",name:"电影制作预算表",desc:"按开发、筹备、拍摄、后期、交付与宣发拆分成本中心；金额按数量×单价核算。",cols:[["category","预算科目"],["item","项目/明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["note","备注"]]},
-  {id:"film-stripboard",name:"电影顺场与拍摄计划表",desc:"从剧本场次出发统筹日夜、内外景、页数、演员及拍摄条件；不替代正式通告单。",cols:[["scene","场次号"],["day","日/夜"],["intExt","内/外景"],["location","场景/地点"],["pages","页数/长度"],["cast","主要演员"],["extras","群演/特约"],["props","道具/服化/置景"],["special","特殊拍摄条件"],["shootDay","计划拍摄日"],["note","备注"]]},
+  {id:"film-stripboard",name:"电影顺场与拍摄计划表",desc:"从剧本场次出发统筹日夜、内外景、页数、演员及拍摄条件；不替代正式通告单。",cols:[["scene","场次号"],["day","日/夜"],["intExt","内/外景"],["location","场景/地点"],["pages","页数（按1/8页计）"],["cast","主要演员"],["extras","群演/特约"],["props","道具/服化/置景"],["special","特殊拍摄条件"],["shootDay","计划拍摄日"],["note","备注"]]},
   {id:"film-call",name:"电影拍摄通告单",desc:"按拍摄日向剧组传达集合、场次、演员到场、交通、部门联络与现场安全信息。",cols:[["time","时间"],["scene","场次"],["location","拍摄地点/集合点"],["cast","演员/到场人员"],["action","拍摄内容/工作事项"],["transport","交通/车辆"],["costume","服装化妆"],["props","道具/器材"],["contact","现场联系人"],["note","安全/天气/备注"]]},
   {id:"film-breakdown",name:"电影场景拆分与部门需求表",desc:"逐场拆分演员、群众演员、道具、服装、化妆、特效、车辆及特殊设备，供各部门确认。",cols:[["scene","场次号"],["location","场景"],["cast","演员"],["extras","群众演员"],["props","道具"],["wardrobe","服装"],["makeup","化妆"],["effects","特效/特殊设备"],["vehicle","车辆/动物"],["department","责任部门"],["note","备注"]]}
  ],
@@ -499,20 +499,20 @@ var WB_PRODUCTION_TEMPLATES={
  ],
  "网络剧/微短剧":[
   {id:"web-budget",name:"网络剧/微短剧项目预算表",desc:"适配多集、短周期、集中拍摄的项目，区分单集可变成本、整季固定成本、平台交付及宣发费用。",cols:[["category","成本中心"],["episode","集数/批次"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["platform","平台/渠道"],["note","备注"]]},
-  {id:"web-episode",name:"微短剧分集节奏与制作矩阵",desc:"将集数、时长、钩子、场景复用、人物出场和拍摄批次放在同一张矩阵中，服务竖屏/横屏连续叙事。",cols:[["episode","集数"],["duration","目标时长"],["hook","开场钩子/结尾钩子"],["plot","本集关键事件"],["location","场景/复用组"],["cast","出场人物"],["batch","拍摄批次"],["status","剧本/拍摄/剪辑状态"],["note","备注"]]},
-  {id:"web-batch",name:"网络剧集中拍摄批次计划",desc:"按场景复用和演员档期组织拍摄批次，同时记录跨集连续性、服化道状态与转场成本。",cols:[["batch","批次"],["date","日期"],["episodeScene","集数/场次范围"],["location","场景组"],["cast","演员/档期"],["set","置景/道具"],["wardrobe","服装连续性"],["crew","执行部门"],["duration","预计工时"],["risk","风险/预案"]]},
+  {id:"web-episode",name:"微短剧分集节奏与制作矩阵",desc:"将集数、时长、钩子、场景复用、人物出场和拍摄批次放在同一张矩阵中，服务竖屏/横屏连续叙事。",cols:[["episode","集数"],["duration","目标时长（分钟）"],["hook","开场钩子/结尾钩子"],["plot","本集关键事件"],["location","场景/复用组"],["cast","出场人物"],["batch","拍摄批次"],["status","剧本/拍摄/剪辑状态"],["note","备注"]]},
+  {id:"web-batch",name:"网络剧集中拍摄批次计划",desc:"按场景复用和演员档期组织拍摄批次，同时记录跨集连续性、服化道状态与转场成本。",cols:[["batch","批次"],["date","日期"],["episodeScene","集数/场次范围"],["location","场景组"],["cast","演员/档期"],["set","置景/道具"],["wardrobe","服装连续性"],["crew","执行部门"],["duration","预计工时（小时）"],["risk","风险/预案"]]},
   {id:"web-delivery",name:"平台成片交付与审核问题表",desc:"逐集管理画幅、分辨率、帧率、字幕、音轨、片头片尾、敏感内容修改及平台反馈。",cols:[["episode","集数/版本"],["aspect","画幅/分辨率"],["frame","帧率/编码"],["subtitle","字幕/语言"],["audio","音轨/响度"],["opening","片头片尾/包装"],["review","平台审核意见"],["revision","修改内容/责任人"],["delivery","提交时间/结果"]]},
   {id:"web-regulatory",name:"微短剧备案公示与发行许可台账",desc:"按2026年《微短剧发展管理办法》管理一类微短剧备案公示、制作机构资质、内容审核和发行许可；其他类别按适用规定及属地细则记录，不把一类流程套用于所有项目。",cols:[["title","剧名/项目编号"],["class","微短剧类别/适用管理类型"],["producer","制作机构/许可证号"],["filing","备案公示主管部门"],["application","申请日期/受理编号"],["synopsis","备案梗概/版本"],["change","人物定位/故事走向变更"],["publicity","备案公示状态/日期"],["review","内容审核状态/意见"],["license","发行许可证编号/日期"],["platform","播出平台/小程序"],["rights","版权/发行授权"],["owner","申报责任人"],["note","备注/属地细则"]]}
  ],
  "动画":[
   {id:"animation-budget",name:"动画项目制作预算表",desc:"区分剧本开发、前期美术、资产制作、动画制作、渲染合成、声音后期及版本交付，适用于二维、三维与定格流程。",cols:[["category","制作环节"],["item","费用项目/资产"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["pipeline","制作方式/外包方"],["note","备注"]]},
   {id:"animation-assets",name:"动画资产制作与验收表",desc:"追踪角色、场景、道具、特效等资产从设计、建模/绘制、绑定到验收的版本与责任人。",cols:[["assetId","资产编号"],["type","角色/场景/道具/特效"],["name","资产名称"],["design","设定稿状态"],["model","建模/绘制状态"],["rig","绑定/材质状态"],["review","审核意见"],["version","版本号"],["owner","负责人"],["file","文件路径/交付物"]]},
-  {id:"animation-schedule",name:"动画镜头制作进度表",desc:"以镜头为最小制作单元，跟踪Layout、Blocking、动画、灯光、渲染、合成与返修，不用真人剧组通告替代动画流水线。",cols:[["sequence","段落/场次"],["shot","镜头号"],["duration","镜头时长"],["layout","Layout"],["animation","动画状态"],["lighting","灯光/材质"],["render","渲染状态"],["composite","合成状态"],["review","审片意见"],["owner","责任人"]]},
+  {id:"animation-schedule",name:"动画镜头制作进度表",desc:"以镜头为最小制作单元，跟踪Layout、Blocking、动画、灯光、渲染、合成与返修，不用真人剧组通告替代动画流水线。",cols:[["sequence","段落/场次"],["shot","镜头号"],["duration","镜头时长（秒）"],["layout","Layout"],["animation","动画状态"],["lighting","灯光/材质"],["render","渲染状态"],["composite","合成状态"],["review","审片意见"],["owner","责任人"]]},
   {id:"animation-qc",name:"动画镜头版本与技术质检表",desc:"记录镜头版本、帧范围、渲染参数、缺帧/穿帮/色彩问题、审片轮次及最终锁定状态。",cols:[["shot","镜头号"],["version","版本"],["frames","帧范围"],["resolution","分辨率/帧率"],["render","渲染参数/机器"],["issue","问题类型"],["description","问题描述"],["reviewer","检查人"],["status","返修/通过/锁定"],["date","检查日期"]]}
  ],
  "综艺":[
   {id:"variety-budget",name:"综艺单期制作预算表",desc:"按节目环节、嘉宾、场地、设备、演职人员、后期与宣发拆分。",cols:[["category","成本中心"],["item","费用项目/环节"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["department","负责部门"],["note","备注"]]},
-  {id:"variety-running",name:"综艺录制流程单",desc:"按时间轴编排节目环节、主持嘉宾任务、舞台提示及转场。",cols:[["time","时间码/时段"],["duration","时长"],["segment","环节名称"],["content","内容与规则"],["host","主持/嘉宾"],["stage","舞美/道具/走位"],["camera","机位/视听提示"],["director","导演/执行提示"],["note","备注"]]},
+  {id:"variety-running",name:"综艺录制流程单",desc:"按时间轴编排节目环节、主持嘉宾任务、舞台提示及转场。",cols:[["time","时间码/时段"],["duration","时长（分钟）"],["segment","环节名称"],["content","内容与规则"],["host","主持/嘉宾"],["stage","舞美/道具/走位"],["camera","机位/视听提示"],["director","导演/执行提示"],["note","备注"]]},
   {id:"variety-call",name:"综艺录制通告单",desc:"供嘉宾、主持人、艺人统筹及各制作部门确认录制日程。",cols:[["time","时间"],["person","嘉宾/主持/部门"],["place","集合/录制地点"],["task","工作内容"],["makeup","妆发/服装"],["transport","交通/接送"],["contact","统筹/联系人"],["note","备注"]]},
   {id:"variety-cue",name:"综艺现场执行提示表",desc:"记录录制流程中的导播口令、灯光音响、视频包装及安全提示。",cols:[["cue","提示编号"],["trigger","触发条件/时间"],["content","提示内容"],["video","视频/大屏"],["audio","音频/音乐"],["light","灯光"],["camera","机位/导播"],["operator","执行岗位"],["note","备注"]]},
   {id:"variety-release",name:"综艺嘉宾/选手肖像与内容授权台账",desc:"适用于嘉宾、选手、观众、表演者及未成年人参与的录制项目；分别核验肖像、声音、表演、个人信息及节目宣传使用范围。",cols:[["person","嘉宾/选手/出镜人"],["identity","身份/经纪或监护关系"],["appearance","肖像/声音/表演授权"],["content","录制内容/剪辑使用范围"],["platform","播出平台/宣传渠道"],["territory","使用地域"],["term","授权期限"],["promotion","节目宣传/二次剪辑范围"],["fee","劳务/权益约定"],["minor","未成年人监护人同意"],["proof","授权文件/存档"],["restriction","特殊限制/备注"]]}
@@ -520,7 +520,7 @@ var WB_PRODUCTION_TEMPLATES={
  "短视频/Vlog":[
   {id:"short-budget",name:"短视频/Vlog系列预算表",desc:"适合轻量团队按条/按期核算，覆盖选题、出镜、拍摄、剪辑、音乐素材、交通与平台运营。",cols:[["category","成本环节"],["episode","视频/期数"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["owner","执行人"],["note","备注"]]},
   {id:"short-calendar",name:"选题排期与发布日历",desc:"将选题审核、脚本、拍摄、剪辑、审校、发布时间与平台账号关联，便于连续内容生产。",cols:[["topicId","选题编号"],["topic","选题/标题"],["platform","发布平台/账号"],["format","时长/横竖屏"],["script","脚本状态"],["shoot","拍摄日期"],["edit","剪辑/审校"],["publish","计划发布时间"],["owner","负责人"],["status","发布状态"]]},
-  {id:"short-shotlist",name:"短视频拍摄脚本与镜头清单",desc:"以镜头、口播段落和素材插入点组织轻量拍摄，不强制套用电影场次拆分。",cols:[["segment","段落/口播"],["shot","镜头号"],["visual","画面/动作"],["dialogue","口播/同期声"],["duration","预计时长"],["location","地点"],["prop","道具/服装"],["asset","补充素材/B-roll"],["subtitle","字幕/屏幕文字"],["note","备注"]]},
+  {id:"short-shotlist",name:"短视频拍摄脚本与镜头清单",desc:"以镜头、口播段落和素材插入点组织轻量拍摄，不强制套用电影场次拆分。",cols:[["segment","段落/口播"],["shot","镜头号"],["visual","画面/动作"],["dialogue","口播/同期声"],["duration","预计时长（分钟）"],["location","地点"],["prop","道具/服装"],["asset","补充素材/B-roll"],["subtitle","字幕/屏幕文字"],["note","备注"]]},
   {id:"short-review",name:"短视频发布复盘与素材授权表",desc:"同时记录发布表现、评论反馈、二次剪辑许可、音乐/图片来源及内容风险，避免只看播放量。",cols:[["video","视频编号/链接"],["publish","发布时间"],["views","播放量"],["completion","完播率"],["interaction","互动数据"],["feedback","有效反馈/问题"],["music","音乐/素材来源"],["release","出镜授权"],["reuse","二次使用范围"],["next","下一步调整"]]}
  ],
  "戏曲":[
@@ -539,7 +539,7 @@ var WB_PRODUCTION_TEMPLATES={
   {id:"festival-budget",name:"电影节展项目预算表",desc:"覆盖场地、放映版权、技术设备、嘉宾差旅、评审、活动、传播与志愿者等费用。",cols:[["category","预算板块"],["item","费用项目"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["supplier","供应商/承办方"],["note","备注"]]},
   {id:"festival-running",name:"电影节展活动运行顺场表",desc:"适用于开闭幕式、论坛、映后交流、市场活动及颁奖典礼。",cols:[["date","日期"],["time","时间"],["venue","场地"],["event","活动/单元"],["film","影片/嘉宾"],["host","主持/对谈人"],["duration","时长"],["tech","放映/灯光/音响"],["owner","现场负责人"],["note","备注"]]},
   {id:"festival-call",name:"电影节展工作人员通告表",desc:"用于岗位排班、嘉宾接待、媒体、放映及场地执行。",cols:[["date","日期"],["time","集合/值守时间"],["venue","场地/岗位"],["staff","工作人员"],["task","职责/任务"],["guest","对接嘉宾/团队"],["contact","联系方式"],["backup","替岗/应急联系人"],["note","备注"]]},
-  {id:"festival-screening",name:"电影节展放映排片表",desc:"用于影片排片、影厅容量、拷贝/字幕、映后交流与场务衔接。",cols:[["date","日期"],["start","开始时间"],["end","结束时间"],["venue","影厅/地点"],["film","影片名称"],["duration","片长"],["format","版本/字幕/放映格式"],["guest","主创/映后嘉宾"],["host","主持人"],["note","技术/版权/场务备注"]]},
+  {id:"festival-screening",name:"电影节展放映排片表",desc:"用于影片排片、影厅容量、拷贝/字幕、映后交流与场务衔接。",cols:[["date","日期"],["start","开始时间"],["end","结束时间"],["venue","影厅/地点"],["film","影片名称"],["duration","片长（分钟）"],["format","版本/字幕/放映格式"],["guest","主创/映后嘉宾"],["host","主持人"],["note","技术/版权/场务备注"]]},
   {id:"festival-rights",name:"电影节展影片放映授权与技术验收表",desc:"逐片核验放映权、授权地域/场次、DCP或文件版本、字幕、声道、帧率、加密KDM、测试放映与故障责任，避免将排片表当作完整版权及技术验收记录。",cols:[["film","影片/版本编号"],["rightHolder","授权方/权利人"],["rightType","放映权/宣传素材授权"],["territory","授权地域/影院范围"],["screenings","授权场次/放映日期"],["term","授权期限"],["format","DCP/文件格式/帧率"],["picture","画幅/分辨率/色彩"],["audio","声道/音轨/响度"],["subtitle","字幕语言/格式/校对"],["kdm","加密/KDM有效期"],["test","测试放映/验收结果"],["contact","技术联系人/故障预案"],["proof","授权合同/验收记录"]]},
   {id:"festival-guests",name:"电影节展嘉宾与媒体证件接待表",desc:"用于主创、评委、嘉宾、媒体与产业代表的邀请、证件、交通、住宿、采访、活动出席及紧急联络管理。",cols:[["name","姓名/机构"],["role","嘉宾类型/职务"],["invite","邀请状态/邀请函"],["credential","证件类别/证件编号"],["arrival","抵离时间/交通"],["hotel","住宿/接待人"],["schedule","活动/采访/放映安排"],["access","证件权限/场馆区域"],["contact","本人/随行联系人"],["emergency","紧急联络/特殊需求"],["consent","肖像/采访/宣传授权"],["status","确认/变更/完成状态"]]}
  ],
@@ -569,6 +569,7 @@ var WB_PRODUCTION_TEMPLATES={
   {id:"radio-cue",name:"广播剧声音提示与音乐Cue表",desc:"按时间码管理对白、旁白、环境声、拟音、音乐进入/退出、声像和混音备注。",cols:[["cue","提示编号"],["tcIn","入点时间码"],["tcOut","出点时间码"],["scene","声音场景"],["source","对白/旁白/环境声/拟音"],["asset","声音文件/曲目"],["level","音量/声像要求"],["transition","淡入淡出/转场"],["rights","版权/授权状态"],["note","混音备注"]]}
  ]
 };
+WB_PRODUCTION_TEMPLATES["其他项目"]=[];
 var WB_COMMON_TEMPLATES=[
  {id:"common-charter",name:"项目制片总览与执行简报",desc:"建立项目目标、范围、交付物、关键岗位、资源边界、审批链和主要风险，作为各部门共享的项目基准。",cols:[["objective","项目目标/成果"],["scope","工作范围/不包含事项"],["deliverables","核心交付物"],["audience","服务对象/受众"],["owner","项目负责人"],["departments","参与部门/合作方"],["budget","批准预算（元）","number"],["startDate","计划启动日","date"],["endDate","计划完成日","date"],["approval","审批人/版本"],["risk","关键约束/风险"]]},
  {id:"common-milestones",name:"全周期里程碑与关键路径表",desc:"从立项/签约、开发、筹备、执行、后期、验收到发行归档追踪任务依赖和责任人。",cols:[["phase","阶段"],["task","任务/里程碑"],["deliverable","验收成果"],["owner","责任人/部门"],["startDate","计划开始日","date"],["endDate","计划完成日","date"],["actual","实际完成日","date"],["dependency","前置依赖"],["status","状态"],["progress","完成度（%）","number"],["risk","延期风险/处理"]]},
@@ -579,9 +580,9 @@ var WB_COMMON_TEMPLATES=[
  {id:"common-equipment",name:"设备器材资产登记与借还表",desc:"适用于摄影录音器材、灯光设备、电脑、舞台设备、乐器及活动物资，追踪领用、归还、损坏和保管责任。",cols:[["assetId","资产编号"],["type","设备类别"],["name","名称/型号"],["serial","序列号"],["quantity","数量","number"],["conditionOut","领用状态"],["borrower","领用人/部门"],["checkout","领用日期","date"],["dueDate","预计归还日","date"],["returnDate","实际归还日","date"],["conditionIn","归还状态/损坏"],["storage","存放位置"]]},
  {id:"common-procurement",name:"采购申请与供应商比价表",desc:"记录采购需求、规格数量、报价、税费、交期、付款条件和审批结果，保留比价依据。",cols:[["requestId","申请编号"],["item","采购物品/服务"],["spec","规格/技术要求"],["quantity","数量","number"],["unit","单位"],["vendor","供应商"],["quote","报价（元）","number"],["tax","税费口径"],["delivery","交付日期","date"],["payment","付款条件"],["approval","审批状态/审批人"],["note","比价与选用理由"]]},
  {id:"common-expense",name:"费用报销与支出核销单",desc:"逐笔登记经办人、费用归属、发生日期、金额、票据、预算科目及审批状态，支持项目结算对账。",cols:[["date","发生日期","date"],["claimant","报销人"],["department","部门/岗位"],["category","预算科目"],["description","支出事由"],["amount","报销金额（元）","number"],["invoice","发票/票据编号"],["payment","支付方式"],["project","关联项目/任务"],["approver","审批人"],["status","核销状态"],["proof","票据存档位置"]]},
- {id:"common-petty-cash",name:"备用金与零用现金流水表",desc:"登记备用金领用、逐笔支出、票据编号、补充款和结余，做到期初余额与期末余额可核对。",cols:[["date","日期","date"],["voucher","凭证/票据号"],["description","用途/事项"],["recipient","经办人/收款方"],["income","收入/补充（元）","number"],["expense","支出（元）","number"],["balance","余额（元）","number"],["category","预算科目"],["approver","审核人"],["proof","票据/附件位置"]]},
+ {id:"common-petty-cash",name:"备用金与零用现金流水表",desc:"登记备用金领用、逐笔支出、票据编号、补充款和结余，做到期初余额与期末余额可核对。",cols:[["date","日期","date"],["voucher","凭证/票据号"],["description","用途/事项"],["recipient","经办人/收款方"],["opening","期初余额（元）","number"],["income","收入/补充（元）","number"],["expense","支出（元）","number"],["balance","余额（元）","calc","opening+income-expense"],["category","预算科目"],["approver","审核人"],["proof","票据/附件位置"]]},
  {id:"common-cashflow",name:"项目现金流预测与到账跟踪表",desc:"按月份或制作阶段预测资金流入、付款节点、应付金额和滚动余额，识别资金缺口与付款风险。",cols:[["period","期间/阶段"],["opening","期初余额（元）","number"],["inflow","预计/实际流入（元）","number"],["outflow","预计/实际流出（元）","number"],["closing","期末余额（元）","calc","opening+inflow-outflow"],["source","资金来源/付款对象"],["dueDate","到账/付款日期","date"],["status","预测/实际/已支付"],["owner","财务责任人"],["note","备注"]]},
- {id:"common-timesheet",name:"工作人员工时与劳务结算表",desc:"按日或班次记录实际工时、休息、加班、夜班和计酬标准；具体工时规则以合同及适用劳动规定为准。",cols:[["date","工作日期","date"],["person","姓名/工号"],["department","部门/工种"],["role","岗位"],["startTime","开始时间","time"],["endTime","结束时间","time"],["breakHours","休息时长（小时）","number"],["hours","实际工时（小时）","number"],["overtime","加班时长（小时）","number"],["rate","计酬标准（元/小时或日）","number"],["payable","应付劳务费（元）","number"],["approval","本人确认/审批"]]},
+ {id:"common-timesheet",name:"工作人员工时与劳务结算表",desc:"按日或班次记录实际工时、休息、加班、夜班和计酬标准；具体工时规则以合同及适用劳动规定为准。",cols:[["date","工作日期","date"],["person","姓名/工号"],["department","部门/工种"],["role","岗位"],["startTime","开始时间","time"],["endTime","结束时间","time"],["breakHours","休息时长（小时）","number"],["hours","实际工时（小时）","number"],["overtime","加班时长（小时）","number"],["rate","基础时薪（元/小时）","number"],["overtimeRate","加班时薪（元/小时）","number"],["payable","应付劳务费（元）","calc","hours*rate+overtime*overtimeRate"],["approval","本人确认/审批"]]},
  {id:"common-rights",name:"合同、版权与授权状态台账",desc:"统一索引演员/嘉宾、创作者、场地、设备、音乐、图片、档案、字体及第三方素材的合同和授权边界；不替代法律合同。",cols:[["contractId","合同/授权编号"],["type","合同/权利类型"],["party","签约主体/权利人"],["subject","授权对象/作品/素材"],["scope","权利范围/使用方式"],["territory","授权地域"],["termStart","生效日期","date"],["termEnd","到期日期","date"],["fee","合同金额/授权费（元）","number"],["payment","付款节点"],["file","合同/授权文件位置"],["status","签署/履约/到期状态"]]},
  {id:"common-incident",name:"事故、伤害与保险理赔记录表",desc:"记录人员伤害、设备损坏、第三方财产损失和突发事件，关联现场处置、证据、保险报案及后续整改。",cols:[["incidentId","事件编号"],["date","发生日期","date"],["time","发生时间","time"],["location","发生地点"],["type","事故/损失类型"],["people","涉及人员/单位"],["description","事件经过与现场情况"],["injury","伤害/损失情况"],["action","现场处置/送医"],["witness","证人/联系方式"],["insurance","保险单号/报案号"],["followup","整改/理赔进度"]]},
  {id:"common-change",name:"项目变更申请与版本决策记录",desc:"对预算、范围、排期、交付规格、主创、供应商或内容变更进行影响评估、审批和版本追踪。",cols:[["changeId","变更编号"],["date","申请日期","date"],["requester","申请人/部门"],["item","变更事项"],["before","原方案/版本"],["after","拟变更内容"],["reason","变更原因"],["budgetImpact","预算影响（元）","number"],["scheduleImpact","工期影响（天）","number"],["risk","质量/版权/安全影响"],["approver","审批人"],["status","批准/驳回/实施状态"]]},
@@ -593,8 +594,8 @@ var WB_COMMON_TEMPLATES=[
  {id:"common-release",name:"宣传、发行与渠道执行日历",desc:"管理预告、海报、新闻稿、社交内容、节展投递、平台上线、媒体活动和数据复盘节点。",cols:[["task","传播/发行任务"],["asset","素材/内容版本"],["channel","平台/渠道/地区"],["audience","目标受众"],["owner","负责人/合作方"],["publishDate","计划发布时间","date"],["actualDate","实际上线日期","date"],["budget","预算（元）","number"],["result","触达/销售/报名结果"],["rights","素材授权状态"],["status","计划/执行/完成"],["note","复盘/备注"]]}
 ];
 function wbId(){return"wb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
-var WB_PROJECT_CATEGORY={"电影":"电影","短片":"短片","电视剧":"电视剧","网络剧":"网络剧/微短剧","网络微短剧":"网络剧/微短剧","纪录片":"纪录片","动画":"动画","综艺":"综艺","Vlog":"短视频/Vlog","广告短片":"广告短片","话剧":"话剧/舞台剧","戏曲剧本":"戏曲","音乐剧":"音乐剧","广播剧":"广播剧","历史项目":""};
-function wbProjectCategory(project){return project&&WB_PROJECT_CATEGORY[project.type]||""}
+var WB_PROJECT_CATEGORY={"电影":"电影","短片":"短片","电视剧":"电视剧","网络剧":"网络剧/微短剧","网络微短剧":"网络剧/微短剧","纪录片":"纪录片","动画":"动画","综艺":"综艺","Vlog":"短视频/Vlog","广告短片":"广告短片","话剧":"话剧/舞台剧","戏曲剧本":"戏曲","音乐剧":"音乐剧","广播剧":"广播剧","历史项目":"其他项目"};
+function wbProjectCategory(project){return project?(WB_PROJECT_CATEGORY[project.type]||"其他项目"):""}
 function wbDefaultRows(template){
  var budgets={
   "film-budget":["前期开发与剧本","前期筹备","导演及主创劳务","演员及演职人员","摄影灯光录音器材","美术置景道具服装化妆","场地及拍摄许可","交通与住宿","现场餐饮及后勤","保险与安全保障","后期剪辑声音调色","音乐版权与素材","宣传发行","不可预见费"],
@@ -609,7 +610,7 @@ function wbDefaultRows(template){
   "festival-budget":["场地租赁与搭建","影片放映版权","放映设备与技术","嘉宾交通住宿","评审劳务与接待","开闭幕式及论坛活动","映后交流与主持","宣传物料与媒体传播","翻译字幕与同传","工作人员与志愿者","安保医疗与保险","不可预见费"]
  };
  var list=budgets[template.id];
- if(list)return list.map(function(category){return{category:category,unit:"项",quantity:1}});
+ if(list)return list.map(function(category){var unit=/演员|劳务|工资|工作人员|嘉宾|主创/.test(category)?"人·天":/设备|器材/.test(category)?"台·天":/车辆/.test(category)?"辆·天":/住宿|酒店/.test(category)?"间·晚":/餐饮|餐/.test(category)?"人·餐":/场地|排练|租赁/.test(category)?"天":/交通/.test(category)?"趟":/集数|期数/.test(category)?"集":/镜头/.test(category)?"镜头":"项";return{category:category,unit:unit,quantity:1}});
  return Array.from({length:5},function(){return{}});
 }
 function wbTemplate(category,id){return(WB_PRODUCTION_TEMPLATES[category]||[]).concat(WB_COMMON_TEMPLATES).find(function(t){return t.id===id})}
@@ -671,6 +672,8 @@ function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=S
 function wbCalcValue(row,column){
  var formula=column&&column[3];
  if(formula==="actual-budget")return Number(row.actual||0)-Number(row.budget||0);
+ if(formula==="hours*rate+overtime*overtimeRate")return Number(row.hours||0)*Number(row.rate||0)+Number(row.overtime||0)*Number(row.overtimeRate||0);
+ if(formula==="opening+income-expense")return Number(row.opening||0)+Number(row.income||0)-Number(row.expense||0);
  if(formula==="opening+inflow-outflow")return Number(row.opening||0)+Number(row.inflow||0)-Number(row.outflow||0);
  return Number(row.quantity||0)*Number(row.unitPrice||0)
 }
@@ -743,6 +746,8 @@ function wbDownloadXlsx(sheet){
   if(ri>=matrix.dataStart&&ri<matrix.dataStart+matrix.dataCount&&column&&column[2]==="calc"){
    var formula=column[3],formulaText;
    if(formula==="actual-budget")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="actual"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="budget"}))+(ri+1);
+   else if(formula==="hours*rate+overtime*overtimeRate")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="hours"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="rate"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="overtime"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="overtimeRate"}))+(ri+1);
+   else if(formula==="opening+income-expense")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="opening"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="income"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="expense"}))+(ri+1);
    else if(formula==="opening+inflow-outflow")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="opening"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="inflow"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="outflow"}))+(ri+1);
    else formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="quantity"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="unitPrice"}))+(ri+1);
    return'<c r="'+ref+'"><f>'+formulaText+'</f><v>'+Number(value||0)+'</v></c>'
