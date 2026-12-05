@@ -2929,25 +2929,29 @@ function sane(k,c){if(!c||typeof c!="object")return null;
 function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text/html");return sane(k,readModel(k,d.body))}
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
+/* One renderer registry is authoritative for material presentation.
+ * Project-specific mappings override shared material mappings; unknown legacy
+ * materials fall back to their stored kind, then to the neutral notes renderer.
+ */
 var MATERIAL_TEMPLATE_RENDERERS={
- "内容主题与叙事视角":"vlogTheme",
- "项目创意":"projectIdea",
- "节目定位与受众":"programPosition",
- "节目创意与核心机制":"programConcept",
- "账号/栏目定位":"vlogAccount",
- "传播目标与受众":"adAudience",
- "核心创意与传播主张":"adConcept",
- "项目梗概":"projectSynopsis",
- "全剧故事大纲":"seriesOutline",
- "分场大纲":"sceneOutline",
- "场次大纲":"musicalSceneOutline",
- "人物小传":"characterBio",
- "全剧人物小传":"characterBio",
- "核心人物设定":"coreCharacter",
- "角色设定":"characterDesign",
- "人物行当与角色小传":"operaRole"
-};
-var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT={
+ "*":{
+  "内容主题与叙事视角":"vlogTheme",
+  "项目创意":"projectIdea",
+  "节目定位与受众":"programPosition",
+  "节目创意与核心机制":"programConcept",
+  "账号/栏目定位":"vlogAccount",
+  "传播目标与受众":"adAudience",
+  "核心创意与传播主张":"adConcept",
+  "项目梗概":"projectSynopsis",
+  "全剧故事大纲":"seriesOutline",
+  "分场大纲":"sceneOutline",
+  "场次大纲":"musicalSceneOutline",
+  "人物小传":"characterBio",
+  "全剧人物小传":"characterBio",
+  "核心人物设定":"coreCharacter",
+  "角色设定":"characterDesign",
+  "人物行当与角色小传":"operaRole"
+ },
  "Vlog":{"选题策划":"vlogTopic","人物与出镜设定":"vlogAppearance","拍摄地点与行动路线":"vlogRoute","段落结构与节奏":"vlogStructure","发布文案与封面方向":"vlogPublishing"},
  "综艺":{"常驻/飞行嘉宾关系":"varietyGuestRelation","舞美与视听包装":"varietyStageVisual","拍摄及后期方案":"varietyProductionPlan"},
  "广告短片":{"创意阐述":"adStatement","分段/分镜脚本":"adStoryboard","画面与动作设计":"adVisual","声音与音乐设计":"adSound"}
@@ -2955,7 +2959,9 @@ var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT={
 function materialRenderer(d,k){
  var title=d&&d.templateId||d&&d.name||"";
  var projectType=ST.proj&&ST.proj.type||"";
- return (MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT[projectType]&&MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT[projectType][title])||MATERIAL_TEMPLATE_RENDERERS[title]||k;
+ var projectRegistry=MATERIAL_TEMPLATE_RENDERERS[projectType]||{};
+ var sharedRegistry=MATERIAL_TEMPLATE_RENDERERS["*"]||{};
+ return projectRegistry[title]||sharedRegistry[title]||k||"notes";
 }
 function buildDoc(k,m,d){pa.textContent="";
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[[SCRIPT_ACTIVE.unitKey||"s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
