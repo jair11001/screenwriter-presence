@@ -1354,7 +1354,7 @@ var WB_PRODUCTION_TEMPLATES={
  ]
 };
 function wbId(){return"wb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
-function wbDefaultRows(template){return Array.from({length:5},function(){return{}})}
+function wbDefaultRows(template){var budgets={"film-budget":["前期开发与剧本","前期筹备","导演及主创劳务","演员及演职人员","摄影灯光录音器材","美术置景道具服装化妆","场地及拍摄许可","交通与住宿","现场餐饮及后勤","保险与安全保障","后期剪辑声音调色","音乐版权与素材","宣传发行","不可预见费"],"opera-budget":["剧目开发与改编","导演及主创劳务","演员劳务","乐队及音乐制作","排练场地与排练成本","舞美灯光音响","服装与砌末道具","演出场租及设备","交通住宿与巡演","宣传票务","保险与安全保障","不可预见费"],"variety-budget":["前期策划与编导","主持人与嘉宾劳务","演职人员劳务","录制场地与舞美","摄影灯光录音设备","道具服装化妆","交通住宿与餐饮","现场执行与安保","后期剪辑包装调色","音乐及版权","宣发与平台交付","不可预见费"],"festival-budget":["场地租赁与搭建","影片放映版权","放映设备与技术","嘉宾交通住宿","评审劳务与接待","开闭幕式及论坛活动","映后交流与主持","宣传物料与媒体传播","翻译字幕与同传","工作人员与志愿者","安保医疗与保险","不可预见费"]};var list=budgets[template.id];if(list)return list.map(function(category){return{category:category,unit:"项",quantity:1}});return Array.from({length:5},function(){return{}})}
 function wbTemplate(category,id){return(WB_PRODUCTION_TEMPLATES[category]||[]).find(function(t){return t.id===id})}
 function wbSave(key){
  clearTimeout(wbSaveTimers[key]);
@@ -1442,7 +1442,7 @@ var PITCH_FIELDS=[
  {id:"synopsis",name:"故事梗概",about:"交代故事起点、主要人物、关键转折与结局走向；避免只写主题阐释。",limits:{FIRST:300,BJIFF:5000,SIFF:500},required:["FIRST","BJIFF","SIFF"]},
  {id:"outline",name:"故事大纲 / 剧本大纲",about:"按完整因果链呈现主要情节、人物行动、冲突升级与结局。",limits:{FIRST:4000,SIFF:2000},required:["FIRST","SIFF"],recommended:["BJIFF"]},
  {id:"scenes",name:"连续十五场戏",about:"提交剧本中任意连续十五场戏；建议保留场次号、时空、人物和完整场景文本。",limits:{FIRST:null},required:["FIRST"]},
- {id:"screenplay",name:"完整剧本",about:"提交可拍摄的完整剧本。北影节剧本项目与制作中项目均要求完整剧本；FIRST、SIFF可按单元和阶段补充。",limits:{BJIFF:null},required:["BJIFF"],optional:["FIRST","SIFF"]},
+ {id:"screenplay",name:"完整剧本",about:"提交可拍摄的完整剧本。北影节剧本项目与制作中项目均要求；FIRST首次申报为选交，项目通过项目评审后须补交；SIFF按单元和阶段准备。limits:{BJIFF:null},required:["BJIFF"],optional:["FIRST","SIFF"]},
  {id:"creative",name:"创作阐述",about:"说明创作缘起、主题表达、叙事策略及项目独特性。",limits:{FIRST:1000},required:["FIRST"],optional:["BJIFF","SIFF"]},
  {id:"directorStatement",name:"导演阐述 / 导演项目阐述",about:"说明导演视角、影像方法、人物关系与创作动机；SIFF章程按具体单元及项目情况注明“如有”。",limits:{SIFF:200,BJIFF:200},required:[],optional:["SIFF","BJIFF","FIRST"]},
  {id:"producerStatement",name:"制片人项目阐述",about:"说明项目开发、制作可行性、资源配置与市场路径。",limits:{SIFF:200},required:[],optional:["SIFF"]},
@@ -1455,8 +1455,8 @@ var PITCH_FIELDS=[
  {id:"comps",name:"对标影片",about:"从视听方向、主题方向、类型方向选择1—3部，并写明对标维度。",limits:{FIRST:3},required:["FIRST"],optional:["BJIFF","SIFF"]},
  {id:"audience",name:"目标观众",about:"明确核心观众、观影场景与项目触达路径。",limits:{FIRST:100},required:["FIRST"]},
  {id:"funding",name:"已筹资 / 整体预算",about:"以万元人民币填写项目整体预算、已筹资金额、资金缺口及主要资金来源。第二十届FIRST章程将“已筹资 / 整体预算”列为必交信息。",limits:{},required:["FIRST"],optional:["SIFF","BJIFF"]},
- {id:"budget",name:"详细制作预算表",about:"按开发、筹备、拍摄、后期、宣发等成本中心列明预算。FIRST当届章程列为选交；SIFF项目策划书需包含详细制作预算；北影节制作中项目需完整制作预算。",limits:{},required:["SIFF"],optional:["FIRST","BJIFF"]},
- {id:"projectPlan",name:"项目策划书",about:"整合项目定位、主创配置、开发计划、制作预算、拍摄时间表及市场计划。",limits:{},required:["SIFF"],optional:["FIRST","BJIFF"]},
+ {id:"budget",name:"详细制作预算表",about:"按开发、筹备、拍摄、后期、宣发等成本中心列明预算。FIRST首次申报选交、进入下一轮后须补交电子预算表；SIFF项目策划书需包含详细制作预算；北影节制作中项目需完整制作预算。limits:{},required:["SIFF"],optional:["FIRST","BJIFF"]},
+ {id:"projectPlan",name:"项目策划书",about:"整合项目定位、主创配置、开发计划、制作预算、拍摄时间表及市场计划。FIRST首次申报选交，项目通过项目评审后须补交；SIFF为必备材料。limits:{},required:["SIFF"],optional:["FIRST","BJIFF"]},
  {id:"shootPlan",name:"拍摄计划 / 时间表",about:"按筹备、拍摄、后期、送审及发行阶段列明周期、任务与负责人；SIFF要求项目策划书包含时间表，北影节制作中项目需提供拍摄计划。",limits:{},required:[],optional:["SIFF","BJIFF"]},
  {id:"teaser",name:"概念片花 / 电影片段链接",about:"FIRST可选概念片花；北影节制作中项目通常要求约10分钟片花；SIFF制作中项目要求不少于20分钟片段，具体以当届章程为准。",limits:{},required:[],optional:["FIRST","BJIFF","SIFF"]},
  {id:"progress",name:"项目进展概述",about:"说明当前开发/拍摄/后期进度、已完成事项及待解决问题。",limits:{BJIFF:200,SIFF:300},required:[],optional:["BJIFF","SIFF"]},
