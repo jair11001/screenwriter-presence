@@ -6466,30 +6466,31 @@
           "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909",
           "films": [
             {
-              "title": "Kiss Me Again",
+              "title": "HAYDE BRE",
               "awards": [
-                "金爵奖·最佳影片"
+                "金爵奖·最佳影片",
+                "金爵奖·最佳男演员（赛武凯特·埃穆拉）"
               ],
-              "country": "意大利",
-              "director": "加布里埃尔·穆奇诺",
-              "writer": "官方档案未单列",
+              "country": "土耳其",
+              "director": "奥尔罕·奥古兹",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             },
             {
-              "title": "Mr. Tree",
+              "title": "MR. TREE",
               "awards": [
                 "金爵奖·评委会大奖",
                 "金爵奖·最佳导演（韩杰）"
               ],
               "country": "中国",
               "director": "韩杰",
-              "writer": "官方档案未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             },
             {
-              "title": "The Young Man Sings Folk Song in the Opposite Door",
+              "title": "THE YOUNG MAN SINGS FOLK SONG IN THE OPPOSITE DOOR",
               "awards": [
                 "金爵奖·最佳编剧（章明）",
                 "金爵奖·最佳女演员（吕星辰）",
@@ -6497,30 +6498,19 @@
               ],
               "country": "中国",
               "director": "章明",
-              "writer": "官方档案未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             },
             {
-              "title": "Hayde Bre",
-              "awards": [
-                "金爵奖·最佳男演员（赛武凯特·埃穆拉）"
-              ],
-              "country": "土耳其",
-              "director": "奥尔罕·奥古兹",
-              "writer": "官方档案未单列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
-              "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
-            },
-            {
-              "title": "Friday Killer",
+              "title": "FRIDAY KILLER",
               "awards": [
                 "金爵奖·最佳摄影（提瓦·马泰松）",
                 "金爵奖·评委会奖"
               ],
               "country": "泰国",
               "director": "由拉特·史帕克",
-              "writer": "官方档案未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
             }
@@ -6534,31 +6524,31 @@
           "sourceUrl": "https://www.siff.com/content?aid=import-cms-111",
           "films": [
             {
-              "title": "Hayde Bre",
+              "title": "伤不起的女人",
               "awards": [
                 "金爵奖·最佳影片",
                 "金爵奖·最佳男演员（赛武凯特·埃穆拉）"
               ],
               "country": "土耳其",
-              "director": "奥尔罕·奥古兹",
-              "writer": "官方档案未单列",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
             },
             {
-              "title": "Hello! Mr. Tree",
+              "title": "HELLO！树先生",
               "awards": [
                 "金爵奖·评委会大奖",
                 "金爵奖·最佳导演（韩杰）"
               ],
               "country": "中国",
               "director": "韩杰",
-              "writer": "官方档案未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
             },
             {
-              "title": "The Young Man Sings Folk Song in the Opposite Door",
+              "title": "郎在对门唱山歌",
               "awards": [
                 "金爵奖·最佳女演员（吕星辰）",
                 "金爵奖·最佳编剧（章明）",
@@ -6566,19 +6556,18 @@
               ],
               "country": "中国",
               "director": "章明",
-              "writer": "官方档案未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
             },
             {
-              "title": "Friday Killer",
+              "title": "星期五杀手",
               "awards": [
-                "金爵奖·最佳摄影（提瓦·马泰松）",
-                "金爵奖·评委会特别奖"
+                "金爵奖·最佳摄影（提瓦·马泰松）"
               ],
               "country": "泰国",
               "director": "由拉特·史帕克",
-              "writer": "官方档案未单列",
+              "writer": "官方获奖名单未单列",
               "synopsis": "官方获奖档案未提供剧情简介；本条仅记录金爵奖获奖结果。",
               "sourceUrl": "https://www.siff.com/content?aid=import-cms-111"
             }
