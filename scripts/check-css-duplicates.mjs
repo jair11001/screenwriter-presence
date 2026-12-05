@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 
 const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
-const match = html.match(/<style\\b[^>]*>([\\s\\S]*?)<\\/style>/i)
+const match = html.match(/<style\b[^>]*>([\s\S]*?)<\/style>/i)
 if (!match) throw new Error('The canonical inline stylesheet is missing.')
 
 const css = match[1]
@@ -17,7 +17,7 @@ for (let i = 0; i < css.length; i += 1) {
     continue
   }
   if (quote) {
-    if (css[i] === '\\\\') i += 1
+    if (css[i] === '\\') i += 1
     else if (css[i] === quote) quote = ''
     continue
   }
@@ -25,19 +25,18 @@ for (let i = 0; i < css.length; i += 1) {
   if (css[i] === '"' || css[i] === "'") { quote = css[i]; continue }
   if (css[i] === '{') {
     const head = css.slice(boundary, i).trim()
-    stack.push({ head, atRule: head.startsWith('@'), open: i })
+    stack.push({ head, atRule: head.startsWith('@') })
     boundary = i + 1
     continue
   }
   if (css[i] === '}') {
     const node = stack.pop()
     if (node && !node.atRule) {
-      const context = stack.filter((item) => item.atRule).map((item) => item.head.replace(/\\s+/g, ' ').trim()).join(' | ')
+      const context = stack.filter((item) => item.atRule).map((item) => item.head.replace(/\s+/g, ' ').trim()).join(' | ')
       if (!context.includes('@keyframes')) {
-        const selector = node.head.replace(/\\s+/g, ' ').trim()
+        const selector = node.head.replace(/\s+/g, ' ').trim()
         const key = context + ' :: ' + selector
-        const previous = seen.get(key)
-        if (previous) throw new Error('Duplicate CSS selector in the same cascade scope: ' + key)
+        if (seen.has(key)) throw new Error('Duplicate CSS selector in the same cascade scope: ' + key)
         seen.set(key, true)
       }
     }
