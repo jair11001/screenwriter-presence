@@ -379,20 +379,23 @@ try {
     return results
   })
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
-  const completeTemplateAudit = await page.evaluate(cases => cases.map(({projectType,title}) => {
-    ST.proj.type = projectType
-    const kind = ScreenwriterAPI.materialKind(title)
-    buildDoc(kind, null, {name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
-    const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
-      .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
-    return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
-  }), projectTemplateCases)
+  const completeTemplateAudit = await page.evaluate(cases => {
+    const results = cases.map(({projectType,title}) => {
+      ST.proj.type = projectType
+      const kind = ScreenwriterAPI.materialKind(title)
+      buildDoc(kind, null, {name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
+        .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
+      return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
+    })
+    ST.proj.type = 'Vlog'
+    return results
+  }, projectTemplateCases)
   const emptyTemplateRenderings = completeTemplateAudit.filter(item => item.fieldCount===0 || !item.hasTemplateHeading)
   assert.deepEqual(emptyTemplateRenderings, [],
     'every server-catalogued project template must render editable fields under its own title: '+JSON.stringify(emptyTemplateRenderings))
   assert.equal(new Set(completeTemplateAudit.map(item=>item.projectType+' / '+item.title)).size,
     projectTemplateCases.length, 'every project template must be exercised exactly once')
-  ST.proj.type = 'Vlog'
   const legacyMigration = await page.evaluate(() => {
     const cases = [
       ['Vlog','账号/栏目定位','vlogAccount'],
