@@ -2771,9 +2771,9 @@ $("script-file").onchange=async function(){
  var file=this.files&&this.files[0];this.value="";if(!file||!ST.proj)return;
  try{
   toast("正在解析剧本…");var model=await parseScriptFile(file),doc=ST.docs.find(function(x){return x.kind==="script"});
-  if(!doc){doc=await A().docs.create(ST.proj.id,{materialType:"文学剧本",title:"文学剧本"});ST.docs.push(doc);var b=document.createElement("button");b.className="mt";b.dataset.id=doc.id;b.dataset.st="0";b.innerHTML="<b>文学剧本</b><small>导入的剧本正文</small>";$("mats").appendChild(b)}
-  await A().docs.save(ST.proj.id,doc.id,{content:model,rev:0});
-  doc.status=1;toast("剧本已解析并保存为平台正文格式");
+  if(!doc){doc=await A().docs.create(ST.proj.id,{materialType:"文学剧本",title:"文学剧本",content:model});ST.docs.push(doc);var b=document.createElement("button");b.className="mt";b.dataset.id=doc.id;b.dataset.st="1";b.innerHTML="<b>文学剧本</b><small>导入的剧本正文</small>";$("mats").appendChild(b)}
+  else await A().docs.save(ST.proj.id,doc.id,{content:model,rev:0});
+  doc.status=1;doc.virtual=false;toast("剧本已解析并保存为平台正文格式");
   if(ST.cur!==doc.id)loadDoc(doc.id,true);else{buildDoc("script",model,doc);ST.kind="script";pa.className="paper script";pa.contentEditable="true";tb.hidden=false;fixDoc();reflow(true)}
  }catch(e){toast("导入失败："+e.message)}
 };
