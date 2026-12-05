@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
-const baseURL = 'http://127.0.0.1:8788'
+const baseURL = 'http://127.0.0.1:8787'
 const QA_ACCOUNT = Object.freeze({
   email: 'qa@screenwriter-presence.test',
   password: 'qa-only-fixture-password',
@@ -16,7 +16,7 @@ const qaState = {
   workbenchWrites: [],
   requests: [],
 }
-const server = spawn('npx', ['wrangler', 'pages', 'dev', 'dist', '--ip', '127.0.0.1', '--port', '8788'], {
+const server = spawn('npx', ['wrangler', 'pages', 'dev', 'dist', '--ip', '127.0.0.1', '--port', '8787'], {
   stdio: 'inherit',
   env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
 })
