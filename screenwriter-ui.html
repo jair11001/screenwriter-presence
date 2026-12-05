@@ -1639,9 +1639,9 @@ var CLASSIC_SCENES=[
 ];
 var LOGIN_SCENE_TIMER=null;
 function startLoginScene(){
- if(!Array.isArray(CLASSIC_SCENES)||!$(\"typ\"))return;
+ if(!Array.isArray(CLASSIC_SCENES)||!$("typ"))return;
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
- var box=$(\"typ\"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
+ var box=$("typ"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
  box.replaceChildren();
  var source=document.createElement("div");source.className="slate-source";source.textContent=scene.title+" · 第"+scene.number+"场";box.appendChild(source);
  var heading=document.createElement("div");heading.className="sh";heading.textContent=scene.heading;box.appendChild(heading);
