@@ -55,7 +55,7 @@ assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-colum
 assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'the active navigation lamp must remain dark red')
 assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"'), 'desktop admin console entry must always be visible after session validation')
 assert.ok(html.includes('b.hidden=false;b.dataset.authorized=authorized?"true":"false"') && html.includes('function openAdminAccessHelp()'), 'non-admin accounts must see an explicit authorization explanation instead of a missing entry')
-assert.ok(html.includes('ADMIN_EMAILS') && html.includes('deploy-worker.yml'), 'admin access help must point to the real server-side authorization setup')
+assert.ok(html.includes('2301659986@qq.com') && worker.includes('PLATFORM_ADMIN_EMAIL') && !html.includes('ADMIN_EMAILS'), 'admin access help must explain the single fixed server-side administrator identity')
 assert.ok(html.includes('@media(max-width:1000px){.rail #admin-nav{display:none!important}}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
