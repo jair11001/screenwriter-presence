@@ -368,7 +368,7 @@ try {
     const results = cases.map(([projectType,title,expected]) => {
       ST.proj.type = projectType
       const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
-      assert.ok(meta, 'specialized template must exist in the canonical registry: ' + projectType + ' / ' + title)
+      if (!meta) throw new Error('Specialized template missing from canonical registry: ' + projectType + ' / ' + title)
       buildDoc(meta.renderer,null,{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim()).slice(0,expected.length)}
     })
