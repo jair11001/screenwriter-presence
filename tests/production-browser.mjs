@@ -42,6 +42,9 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 20_000 })
+  await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
+  await page.locator('#login-script-entry').click()
+  await page.waitForSelector('#login-auth-panel:not([hidden])', { timeout: 5_000 })
   await page.locator('#em').fill(email)
   await page.locator('#pw').fill(password)
   await page.locator('#ab').click()
