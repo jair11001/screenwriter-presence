@@ -33,7 +33,7 @@ for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 
 const requiredCacheRules = [
   '/data/film-festivals-index.json',
-  '/data/film-festivals/',
+  '/data/film-festivals/*',
   '/data/film-festivals-pending.json',
   '/data/screenwriting-library.json',
   '/data/submissions-weekly.json',
