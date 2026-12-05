@@ -8843,6 +8843,46 @@
       "archiveUrl": "https://www.firstfilm.org.cn/",
       "awards": [
         {
+          "year": 2013,
+          "edition": "第7届（2013）",
+          "jury": "官方历史页面未列完整评审名单。",
+          "theme": "FIRST青年电影展主竞赛最佳剧情片历史获奖记录。",
+          "sourceUrl": "https://www.firstfilm.org.cn/about/history/",
+          "films": [
+            {
+              "title": "美姐",
+              "awards": [
+                "主竞赛·最佳剧情片"
+              ],
+              "country": "中国",
+              "director": "郝杰",
+              "writer": "官方历史页面未列编剧",
+              "synopsis": "官方历史页面未提供剧情简介；本条仅记录最佳剧情片获奖结果。",
+              "sourceUrl": "https://www.firstfilm.org.cn/about/history/"
+            }
+          ]
+        },
+        {
+          "year": 2014,
+          "edition": "第8届（2014）",
+          "jury": "官方历史页面未列完整评审名单。",
+          "theme": "FIRST青年电影展主竞赛最佳剧情片历史获奖记录。",
+          "sourceUrl": "https://www.firstfilm.org.cn/about/history/",
+          "films": [
+            {
+              "title": "心迷宫",
+              "awards": [
+                "主竞赛·最佳剧情片"
+              ],
+              "country": "中国",
+              "director": "忻钰坤",
+              "writer": "官方历史页面未列编剧",
+              "synopsis": "官方历史页面未提供剧情简介；本条仅记录最佳剧情片获奖结果。",
+              "sourceUrl": "https://www.firstfilm.org.cn/about/history/"
+            }
+          ]
+        },
+        {
           "year": 2020,
           "edition": "第14届（2020）",
           "jury": "完整评审团名单待逐届补录。",
@@ -9121,13 +9161,14 @@
       "subcategory": "青年电影专项",
       "section": "电影节展",
       "sortOrder": 100,
-      "historicalArchiveNote": "已补录2020—2024年第14—18届主竞赛可核验的最佳剧情长片、最佳导演结果；第18届最佳剧情长片官方决定空缺。其他奖项、2012—2019及2025—2026年完整获奖档案继续补齐。",
+      "historicalArchiveNote": "已补录2013—2014年第7—8届、2020—2024年第14—18届最佳剧情片/最佳导演部分记录，并保留2026现有档案。2015—2019、2025年等届次继续逐届补全。",
       "historyCoverage": {
         "startYear": 2006,
         "endYear": 2026,
-        "source": "FIRST影展官方网站历届获奖影片",
-        "archiveUrl": "https://www.firstfilm.org.cn/annual/main/competition/award/award-2025/",
-        "coverageNote": "当前结构化补录2020—2024及2026；其他年份继续逐届导入。"
+        "recordedEditions": 8,
+        "source": "FIRST影展官方网站历史沿革及历届获奖页面",
+        "archiveUrl": "https://www.firstfilm.org.cn/about/history/",
+        "winnersArchive": "https://www.firstfilm.org.cn/annual/main/competition/award/award-2025/"
       }
     },
     {
