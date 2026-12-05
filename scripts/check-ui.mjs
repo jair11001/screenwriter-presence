@@ -319,8 +319,9 @@ assert.ok(html.includes("phoenix:'<path") && html.includes("crane:'<path") && ht
 assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
 assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('var lines=[scene.heading,scene.excerpt].filter(Boolean)'), 'login must randomly type only the screenplay scene heading and excerpt');
 const classicSceneBlock = html.slice(html.indexOf('var CLASSIC_SCENES=['), html.indexOf('var LOGIN_SCENE_TIMER=null;'));
-assert.equal((classicSceneBlock.match(/sourceUrl:/g)||[]).length, 4, 'login classic-scene pool must contain exactly four sourced screenplay scenes');
-for (const title of ['《城南旧事》','《霸王别姬》','《饮食男女》','《阳光灿烂的日子》']) assert.ok(html.includes('title:"'+title+'"'), 'verified classic-scene pool must include '+title);
+assert.equal((classicSceneBlock.match(/heading:/g)||[]).length, 4, 'login screenplay pool must contain four classic scene headings');
+assert.equal((classicSceneBlock.match(/excerpt:/g)||[]).length, 4, 'login screenplay pool must contain four classic screenplay excerpts');
+assert.ok(!/sourceUrl:|sourceLabel:|summary:|original:|title:/.test(classicSceneBlock), 'login scene data must not retain unused metadata or non-screenplay summaries');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
 assert.ok(worker.includes('estimatedMaxUsers') && worker.includes('estimatedRemainingUsers') && worker.includes('registrationUsePercent') && worker.includes('account_data_bytes'), 'admin metrics must expose storage-based registration capacity and remaining estimated users');
