@@ -1821,7 +1821,7 @@ function startLoginScene(){
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
  var scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
  title.textContent=scene.title+" · "+scene.year;
- var paragraphs=scene.excerpt.split(/\\n\\s*\\n/).filter(Boolean);
+ var paragraphs=scene.excerpt.split(/\n\s*\n/).filter(Boolean);
  var total=scene.excerpt.length;
  box.dataset.length=total>650?"long":total>300?"medium":"short";
  box.replaceChildren();
