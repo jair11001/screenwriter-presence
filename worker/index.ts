@@ -235,7 +235,7 @@ app.patch('/api/admin/users/:id', async c => {
 
 app.get('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
-  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  if(!['production','pitch','achievements'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
   const rows=await sqlFor(c.env)`select payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} limit 1`
   return c.json({payload:rows[0]?.payload??{},updatedAt:rows[0]?.updated_at??null})
 })
@@ -262,7 +262,7 @@ app.post('/api/workbench-tools/:toolKey/restore', async c => {
 })
 app.put('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
-  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  if(!['production','pitch','achievements'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
   const body=await c.req.json<{payload?:unknown}>()
   if(!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))return c.json({error:'保存内容必须是对象'},400)
   const encoded=JSON.stringify(body.payload)
