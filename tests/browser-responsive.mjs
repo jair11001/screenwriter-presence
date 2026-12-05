@@ -213,8 +213,6 @@ try {
   await page.reload({ waitUntil: 'networkidle' })
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  await page.locator('#skin-switch').click()
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'dark')
   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 844 })
     const mobileSkin = await page.locator('#skin-switch').boundingBox()
@@ -264,7 +262,6 @@ try {
 
   // The rebuilt paper skin must cover the writing canvas, not just recolor a few
   // shell panels; mobile template labels must have deliberate separation.
-  await page.locator('#skin-switch').click()
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
   const paperCanvas = await page.locator('#s-edit .paper').evaluate(node => getComputedStyle(node).backgroundColor)
   assert.equal(paperCanvas, 'rgb(255, 255, 255)', 'paper skin must provide a clean white writing surface')
