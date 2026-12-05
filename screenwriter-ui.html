@@ -2257,10 +2257,11 @@ var ACHIEVEMENT_AWARDS=[
  {id:"mao-dun",name:"茅盾文学奖",level:"全国性长篇小说重要奖项",symbol:"茅",kind:"book"},
  {id:"five-one",name:"精神文明建设“五个一工程”奖",level:"全国性综合文艺评奖",symbol:"一",kind:"star"}
 ];
-var ACHIEVEMENT_RECORDS_CACHE=null;
-function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+String(ST.user&&ST.user.id||"anonymous")}
-function loadAchievementRecords(){if(ACHIEVEMENT_RECORDS_CACHE)return ACHIEVEMENT_RECORDS_CACHE;try{ACHIEVEMENT_RECORDS_CACHE=JSON.parse(SW_STORAGE.getItem(achievementStorageKey())||"{}")||{}}catch(e){ACHIEVEMENT_RECORDS_CACHE={}}return ACHIEVEMENT_RECORDS_CACHE}
-function saveAchievementRecords(records){ACHIEVEMENT_RECORDS_CACHE=records;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(records));return A().workbench.save("achievements",{records:records})}
+var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null;
+function achievementStorageOwner(){return String(ST.user&&ST.user.id||"anonymous")}
+function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+achievementStorageOwner()}
+function loadAchievementRecords(){var owner=achievementStorageOwner();if(ACHIEVEMENT_RECORDS_CACHE&&ACHIEVEMENT_RECORDS_CACHE_USER===owner)return ACHIEVEMENT_RECORDS_CACHE;ACHIEVEMENT_RECORDS_CACHE_USER=owner;try{ACHIEVEMENT_RECORDS_CACHE=JSON.parse(SW_STORAGE.getItem(achievementStorageKey())||"{}")||{}}catch(e){ACHIEVEMENT_RECORDS_CACHE={}}return ACHIEVEMENT_RECORDS_CACHE}
+function saveAchievementRecords(records){ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=achievementStorageOwner();SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(records));return A().workbench.save("achievements",{records:records})}
 function achievementTrophySvg(kind,symbol){
  var motifs={
   rooster:'<path d="M53 62 C42 54 43 43 51 37 L47 27 L58 32 L66 25 L68 39 C80 45 76 56 67 62 L72 69 L55 69 Z M66 34 L76 30 L72 40 Z M49 43 L39 39 L44 49 Z"/>',
@@ -2294,7 +2295,7 @@ function renderAchievementCabinet(){
  groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
  var lit=Object.keys(records).filter(function(id){return!!records[id]}).length;var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已点亮 "+lit+" / "+ACHIEVEMENT_AWARDS.length+" 座奖杯";root.appendChild(foot);
 }
-function openAchievements(){renderAchievementCabinet();go("s-achievements");A().workbench.get("achievements").then(function(response){var remote=response&&response.payload&&response.payload.records;if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}}).catch(function(error){console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")})}
+function openAchievements(){renderAchievementCabinet();go("s-achievements");A().workbench.get("achievements").then(function(response){var remote=response&&response.payload&&response.payload.records;if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=achievementStorageOwner();SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}}).catch(function(error){console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")})}
 var presenceTimer=null;
 function startPresenceHeartbeat(){
  stopPresenceHeartbeat();
