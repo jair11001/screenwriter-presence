@@ -346,7 +346,7 @@ try {
   await page.locator('[data-pitch-stage]').selectOption('剧本开发')
   await page.locator('[data-pitch-track]').selectOption({ label: 'FIRST电影长片创投会' })
   assert.ok(await page.locator('.pitch-material-card').count() > 0, 'choosing brand, stage and category must reveal matching materials')
-  await page.locator('[data-pitch-field="oneLine"]').fill('QA 创投材料底稿')
+  await page.locator('[data-pitch-field="storyIntro"]').fill('QA 创投材料底稿')
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'), 'selected pitch material must persist to the workbench')
   await page.locator('[data-pitch-action="save"]').click()
