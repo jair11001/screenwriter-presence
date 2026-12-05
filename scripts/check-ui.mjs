@@ -306,8 +306,8 @@ assert.ok(html.includes('.workspace-page .resource-content{display:block;width:1
 assert.ok(html.includes('.resource-content>section{') && !html.includes('.resource-content section{'), 'generic resource card styling must not leak into nested region and edition sections');
 assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') && html.includes('form.setAttribute("aria-busy","true")') && html.includes('服务端未返回有效账户信息'), 'mobile login must use an explicit, observable submit lifecycle and validate the returned session');
 
-assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("production-standards-note"), "production workspace must use its own operational layout");
-assert.ok(html.includes('data-wb-action="history"') && html.includes('data-wb-action="image"') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(action==="image"&&selected){wbDownloadImage(selected);return}'), 'production worksheet actions must expose history and direct image export in the refactored two-row toolbar');
+assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("function wbDateBounds()"), "production workspace must use its own operational layout and bounded date pickers");
+assert.ok(html.includes('data-wb-action="history"') && html.includes('data-wb-action="export"') && html.includes('function wbChooseExport(sheet)') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(action==="export"&&selected){wbChooseExport(selected);return}'), 'production worksheet actions must expose history and a single export chooser in one toolbar row');
 assert.ok(html.includes('var selected=wbTemplate(category.value,this.value)') && html.includes('state.activeId=existing.id;renderProduction()'), 'selecting a worksheet template must immediately display its matching sheet');
 const wbTemplateStart = html.indexOf('var WB_PRODUCTION_TEMPLATES={');
 const wbTemplateEnd = html.indexOf('};', wbTemplateStart);
