@@ -47,8 +47,10 @@ assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), '
 assert.ok(!worker.includes('ADMIN_EMAILS'), 'administrator identity must not be a multi-email environment list')
 assert.ok(worker.includes('templatePreserved:true') && worker.includes("content_json='{}'::jsonb"), 'deleting material must clear content while preserving the template')
 assert.ok(worker.includes('workbench_tool_revisions') && worker.includes("interval '30 days'"), 'production and pitch history must expire after 30 days')
-assert.ok(html.includes('创建历史版本') && html.includes('恢复历史版本'), 'production and pitch must expose a single restorable history snapshot')
+assert.ok(html.includes('data-wb-action="history">历史版本</button>') && html.includes('data-pitch-history>历史版本</button>') && html.includes('保存将覆盖上一历史版本内容，是否继续？') && html.includes('function wbOpenHistory(key)') && html.includes('if(createRevision)await A().workbench.createHistory(key)'), 'explicit save must create/replace the single history snapshot and history controls must only view/restore it')
 assert.ok(html.includes('id="sb-version"') && html.includes('id="sb-history"'), 'storyboard must expose one history snapshot and restore controls')
+assert.ok(html.includes('function workspaceHasMeaningfulContent(id)') && html.includes('WORKSPACE_SCROLL_POSITIONS') && html.includes('targetScroller.scrollTop=0'), 'workspace navigation must restore scroll only when meaningful user work exists and reset empty sections');
+assert.ok(html.includes('accept=".txt,.docx"') && html.includes('function docxHasNonTextParts(buffer)') && html.includes('仅支持 Word（DOCX）和纯文本（TXT）文件') && !html.includes('FDX/XML 文件解析失败'), 'script import must accept only plain TXT and text-only DOCX and reject embedded media');
 assert.ok(worker.includes("order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end"), 'storyboard history must be limited to one snapshot and regular project revisions to two')
 assert.ok(!worker.includes('/api/submissions/latest'), 'legacy request-time submission search must be removed')
 assert.ok(!html.includes('id="s-project-materials"'), 'detached project materials page must remain absent')
@@ -61,7 +63,8 @@ assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
 assert.ok(html.includes('route.festivalId') && html.includes('renderFestivalDetail(route.festivalId)'), 'festival detail pages must be restorable')
 assert.ok(html.includes('@media(max-width:760px)') && html.includes('height:calc(66px + env(safe-area-inset-bottom))'), 'mobile workspace must use a safe-area-aware bottom navigation')
-assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
+assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
+assert.ok(html.includes('.project-group-grid{display:flex;flex-wrap:nowrap;') && html.includes('#s-production .production-sheet-actions{display:flex;flex-wrap:nowrap;overflow-x:auto') && html.includes('#s-pitch .pitch-material-card{padding:12px'), 'mobile project and workbench controls must use compact horizontal strips rather than oversized stacked cards');
 assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'the active navigation lamp must remain dark red')
 assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"') && html.includes('b.hidden=!visible;') && html.includes('isDesktopAdminViewport()'), 'admin console entry must only be exposed to authorized administrators')
 assert.ok(html.includes('.rail #admin-nav:not([hidden]){display:block!important') && !html.includes('.rail #admin-nav{display:block!important'), 'admin navigation CSS must respect the hidden attribute for non-admin accounts')
@@ -191,11 +194,21 @@ assert.ok(html.includes('.resource-content>section{') && !html.includes('.resour
 assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') && html.includes('form.setAttribute("aria-busy","true")') && html.includes('服务端未返回有效账户信息'), 'mobile login must use an explicit, observable submit lifecycle and validate the returned session');
 
 assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("production-standards-note"), "production workspace must use its own operational layout");
+assert.ok(html.includes('data-wb-action="history"') && html.includes('option value="image">图片（SVG）') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(format==="image")wbDownloadImage(sh)'), 'production worksheet actions must include a single-row history/save/export-image/delete workflow');
+assert.ok(html.includes('var selected=wbTemplate(category.value,this.value)') && html.includes('state.activeId=existing.id;renderProduction()'), 'selecting a worksheet template must immediately display its matching sheet');
+const wbTemplateStart = html.indexOf('var WB_PRODUCTION_TEMPLATES={');
+const wbTemplateEnd = html.indexOf('};', wbTemplateStart);
+const wbTemplateBlock = html.slice(wbTemplateStart, wbTemplateEnd + 2);
+const wbTemplateIds = [...wbTemplateBlock.matchAll(/\{id:"([^"]+)",name:"([^"]+)",desc:"([^"]+)",cols:\[/g)].map(match => match[1]);
+const wbTemplateCategories = [...wbTemplateBlock.matchAll(/^\s*"([^"]+)":\[/gm)].map(match => match[1]);
+assert.ok(wbTemplateCategories.length === 10 && wbTemplateIds.length >= 50 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must remain category-specific with unique IDs across all ten production categories');
+assert.ok(!html.includes('创建历史版本'), 'the UI must not expose a separate create-history action');
 assert.ok(html.includes("pitch-workspace") && html.includes("pitch-eligibility-note") && html.includes("pitch-material-grid"), "pitch workspace must use its own application-material layout");
 assert.ok(html.includes("@media(max-width:1100px)") && html.includes("@media(max-width:760px)") && html.includes(".production-workspace .wb-data-table tr{display:grid"), "production workspace must reflow its editable table for touch screens");
 assert.ok(html.includes('function F(l,ph,c)') && html.includes('label contenteditable="false" spellcheck="false"'), 'template field labels must be immutable inside the contenteditable writing canvas');
 assert.ok(html.includes('ACHIEVEMENT_AWARDS') && html.includes('achievement-trophy-grid') && html.includes('data-ach-extinguish') && html.includes('is-lit'), 'achievements must be an interactive trophy cabinet with editable award records and persistent lighting state')
-assert.ok(html.includes('zhejiang-phoenix') && html.includes('hubei-golden-crane') && html.includes('jiangsu-arts-film') && html.includes('achievement-sources'), 'achievement cabinet must include verified provincial film awards and traceable source links')
+assert.ok(html.includes('zhejiang-phoenix') && html.includes('hubei-golden-crane') && html.includes('jiangsu-arts-film') && html.includes('戛纳国际电影节金棕榈奖') && html.includes('威尼斯国际电影节金狮奖') && html.includes('柏林国际电影节金熊奖') && html.includes('平潭IM两岸青年影展'), 'achievement cabinet must include international, Pingtan and provincial awards');
+assert.ok(html.includes('entries.forEach(makeTrophy)') && html.includes('list.push(entry)') && html.includes('Array.isArray(raw)') && html.includes('button.dataset.awardRecord=String(index)') && !html.includes("'<small>'+award.level"), 'achievement awards must retain multiple wins per trophy and avoid level labels');
 assert.ok(html.includes("phoenix:'<path") && html.includes("crane:'<path") && html.includes("jiangsu:'<path"), 'each newly added provincial award must have its own trophy motif')
 assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
 assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('场景改写') && html.includes('jszc2023.pages.dev/'), 'login must randomize one of ten recreated classic-film scenes and link the production credit');

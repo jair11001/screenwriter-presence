@@ -112,7 +112,7 @@ try {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/achievements', { headers: { Authorization: 'Bearer ' + token } })
     const data = await response.json()
-    return data.payload?.records?.['golden-rooster']?.work === '《隔离测试作品》'
+    return data.payload?.records?.['golden-rooster']?.[0]?.work === '《隔离测试作品》'
   }, { timeout: 20_000 })
   await page.evaluate(() => {
     const key = 'sw_achievement_cabinet_v1:' + window.ST.user.id
