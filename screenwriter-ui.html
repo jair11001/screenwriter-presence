@@ -1133,6 +1133,15 @@ function festivalWorksHtml(edition){
   return'<article class="festival-work"><div class="festival-work-top"><span>'+esc(work.category||"获奖作品")+'</span><b>'+esc(work.title)+'</b></div>'+(author?'<p><span>作者 / 译者</span>'+esc(author)+'</p>':"")+(publisher?'<p><span>出版信息</span>'+esc(publisher)+'</p>':"")+(summary?'<p class="festival-work-summary">'+esc(summary)+'</p>':"")+'</article>';
  }).join("")+'</div>';
 }
+function festivalDefinition(item){
+ var raw=String(item&&item.intro||"").replace(/\s+/g," ").trim();
+ if(!raw)return"";
+ var markers=["可结合奖项设置","可从竞赛单元","可关注电视剧","应区分文学","历届资料用于了解","参评前请以官网","具体要求可能随届次变化","正式报名时仍应","该类项目涉及多种视听形态"];
+ var cut=raw.length;
+ markers.forEach(function(marker){var index=raw.indexOf(marker);if(index>=0&&index<cut)cut=index});
+ raw=raw.slice(0,cut).replace(/[；，。\s]+$/,"").trim();
+ return raw
+}
 function renderFestivalCatalogue(){
  festivalDetailRequest++;activeFestivalId="";saveWorkspaceRoute("s-festivals");
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展目录…";return}
@@ -1149,7 +1158,7 @@ function renderFestivalCatalogue(){
    var items=filtered.filter(function(f){return f.region===regionName}).sort(function(x,y){return(x.sortOrder??500)-(y.sortOrder??500)||x.name.localeCompare(y.name,"zh")});if(!items.length)return;
    var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(regionName)+'</span><small>'+items.length+' 项</small>';section.appendChild(head);
    var cards=document.createElement("div");cards.className="festival-card-grid";
-   items.forEach(function(f){var latest=f.latestEdition||null,label=latest?latest.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.section+" "+f.subcategory+" "+f.category+" "+f.tier).toLowerCase();card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro||"")+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"—")+'</span><span>'+esc(label)+'</span></div>';cards.appendChild(card)});
+   items.forEach(function(f){var latest=f.latestEdition||null,label=latest?latest.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.section+" "+f.subcategory+" "+f.category+" "+f.tier).toLowerCase();card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(festivalDefinition(f))+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"—")+'</span><span>'+esc(label)+'</span></div>';cards.appendChild(card)});
    section.appendChild(cards);grid.appendChild(section);
   });
  }
@@ -1170,7 +1179,7 @@ function renderFestivalDetailContent(f){
  var back=document.createElement("button");back.className="btn festival-back";back.type="button";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
  var editions=(f.awards||[]).slice().sort(function(a,b){return b.year-a.year}),latest=editions[0],latestInfo=f.latestEdition||null;var nonCompetitive=(f.subcategory||f.category||"").indexOf("非竞赛")>=0;
  var hero=document.createElement("section");hero.className="festival-detail-hero";
- hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(f.intro||"")+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
+ hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(festivalDefinition(f))+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
  root.appendChild(hero);
  if(latestInfo){
   var latestCard=document.createElement("section");latestCard.className="festival-latest-edition";
@@ -1585,10 +1594,10 @@ var SCRIPT_FORMATS={
  "网络剧":{unitKey:"n",fieldKeys:["","n","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
  "网络微短剧":{unitKey:"i",fieldKeys:["","i","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
  "动画":{unitKey:"g",fieldKeys:["","g","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
- "纪录片":{unitKey:"r",fieldKeys:["","r","c","d","b","t"],segmentLabel:"段落",paged:false,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
- "综艺":{unitKey:"h",fieldKeys:["","h","c","d","b","t"],segmentLabel:"节目环节",paged:false,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
- "Vlog":{unitKey:"v",fieldKeys:["","v","c","d","b","t"],segmentLabel:"镜头段落",paged:false,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
- "广告短片":{unitKey:"m",fieldKeys:["","m","c","d","b","t"],segmentLabel:"镜头段落",paged:false,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
+ "纪录片":{unitKey:"r",fieldKeys:["","r","c","d","b","t"],segmentLabel:"段落",paged:true,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
+ "综艺":{unitKey:"h",fieldKeys:["","h","c","d","b","t"],segmentLabel:"节目环节",paged:true,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
+ "Vlog":{unitKey:"v",fieldKeys:["","v","c","d","b","t"],segmentLabel:"镜头段落",paged:true,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
+ "广告短片":{unitKey:"m",fieldKeys:["","m","c","d","b","t"],segmentLabel:"镜头段落",paged:true,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
  "话剧":{unitKey:"a",fieldKeys:["","a","c","d","b","t"],segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","人物","对白","舞台提示","转场/音乐"],hints:["人物行动、舞台调度与可见变化","幕/场标题及时间地点","人物姓名与出入场","舞台对白","灯光、音响、布景、道具及表演提示","幕间、音乐、场景转换与节奏提示"],note:"话剧正文：以幕、场和舞台行动组织；舞台提示需可执行，明确人物出入场、空间调度、灯光音响与对白，不使用影视内外景格式。"},
  "戏曲剧本":{unitKey:"o",fieldKeys:["","o","c","d","b","t"],segmentLabel:"折场",paged:true,labels:["程式行动","折/场","行当人物","唱词/念白","科介/锣鼓","上下场/过门"],hints:["身段、程式动作和舞台行动","折次、场次、地点与时辰","角色姓名及行当","唱词、念白与韵律","科介、身段、锣鼓点、曲牌和表演提示","上下场、换场、锣鼓/音乐过门"],note:"戏曲剧本正文：按折、场和传统舞台程式组织，区分唱、念、做、打；唱词念白、行当、科介、锣鼓与上下场提示须对应剧种规范。"},
  "音乐剧":{unitKey:"u",fieldKeys:["","u","c","d","b","t"],segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","角色","对白","歌曲/唱段","音乐/转场"],hints:["人物行动、舞台调度与情境变化","幕/场标题","角色姓名","戏剧对白","歌曲名称、演唱者、唱段正文与戏剧任务","音乐动机、伴奏、转场和舞台变化"],note:"音乐剧正文：明确对白与歌曲/唱段的进入关系；每首歌须承担人物行动或戏剧情境变化，并标注演唱者、音乐风格和舞台调度。"},
