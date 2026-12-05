@@ -74,6 +74,8 @@ assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optio
 assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional), '2027 BJIFF details must be marked provisional until the official application page confirms them')
 assert.ok(pitchTracks.some(x => x.value === 'SIFF制作中项目' && x.required.includes('teaser')), 'SIFF work-in-progress applications must require the project excerpt')
 assert.ok(html.includes('pitch-toolbar-fields') && html.includes('pitch-toolbar-actions') && html.includes('pitch-source-strip{display:flex'), 'pitch fields and actions must use separate aligned rows and official links a single horizontal strip')
+assert.ok(html.includes('production-toolbar-fields') && html.includes('production-toolbar-actions'), 'production form fields and actions must occupy separate aligned rows')
+assert.ok(!html.includes('.production-toolbar .wb-toolbar-left') && !html.includes('.pitch-toolbar .wb-toolbar-left'), 'superseded workspace toolbar CSS must be removed rather than layered over')
 assert.ok(html.indexOf('data-view="s-resources"') > html.indexOf('data-view="s-festivals"') && html.indexOf('data-view="s-resources"') < html.indexOf('data-view="s-achievements"'), 'resource library must sit immediately above achievements in the workspace navigation')
 
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
