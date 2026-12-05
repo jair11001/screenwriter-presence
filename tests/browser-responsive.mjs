@@ -388,6 +388,25 @@ try {
     })
   })
   for (const item of legacyMigration) assert.deepEqual(item.missing,[],item.title+' must retain every legacy field value after template migration')
+  const legacyListMigration = await page.evaluate(() => {
+    const cases = [
+      ['电影','人物小传','chars',[['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6']]],
+      ['Vlog','人物与出镜设定','chars',[['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6']]],
+      ['电影','分场大纲','beats',[['old-list-0','old-list-1','old-list-2']]],
+      ['音乐剧','场次大纲','beats',[['old-list-0','old-list-1','old-list-2']]],
+      ['综艺','常驻/飞行嘉宾关系','relations',[['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4']]],
+      ['Vlog','段落结构与节奏','outline',[['old-list-0']]],
+      ['广告短片','分段/分镜脚本','storyboard',[['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6','old-list-7']]],
+      ['综艺','拍摄及后期方案','shootplan',[['old-list-0','old-list-1']]]
+    ]
+    return cases.map(([projectType,title,kind,rows]) => {
+      ST.proj.type = projectType
+      buildDoc(ScreenwriterAPI.materialKind(title),{v:2,k:kind,f:[],l:rows},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const visible = pa.innerText
+      return {title,missing:rows.flat().filter(value => !visible.includes(value))}
+    })
+  })
+  for (const item of legacyListMigration) assert.deepEqual(item.missing,[],item.title+' must retain all existing list-row values after changing renderer')
   await page.evaluate(() => { ST.proj.type = 'Vlog' })
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForTimeout(1_500)
