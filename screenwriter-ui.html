@@ -2750,7 +2750,7 @@ $("lo").onclick=function(){stopPresenceHeartbeat();var pending=A().auth.logout()
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0,virtual:false,hasPersistedContent:false};
 var SB_FIELDS=["镜号","景别","运动方式","角度","画面内容","光线","声音","备注"];
-function sbNormalizeShots(rows){return(rows||[]).map(function(row){row=row||[];if(row.length>=8)return[String(row[0]||""),String(row[2]||""),String(row[3]||""),"",String(row[4]||""),String(row[5]||""),String(row[6]||""),String(row[7]||"")];var soundNote=String(row[6]||""),parts=soundNote.split(/\s+\/\s+/);return[String(row[0]||""),String(row[1]||""),String(row[2]||""),String(row[3]||""),String(row[4]||""),String(row[5]||""),parts[0]||"",parts.slice(1).join(" / ")||""]})}
+function sbNormalizeShots(rows,version){return(rows||[]).map(function(row){row=row||[];if(version>=3)return SB_FIELDS.map(function(_,i){return String(row[i]||"")});if(row.length>=8)return[String(row[0]||""),String(row[2]||""),String(row[3]||""),"",String(row[4]||""),String(row[5]||""),String(row[6]||""),String(row[7]||"")];var soundNote=String(row[6]||""),parts=soundNote.split(/\s+\/\s+/);return[String(row[0]||""),String(row[1]||""),String(row[2]||""),String(row[3]||""),String(row[4]||""),String(row[5]||""),parts[0]||"",parts.slice(1).join(" / ")||""]})}
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
 function sbStatus(t){$("sb-status").textContent=t}
 function sbRender(){
@@ -2767,7 +2767,7 @@ function sbRender(){
  function sbField(j,value,showHint){var cell=document.createElement("label");cell.className="sb-cell sb-cell-"+j;var el=(j===4||j===7)?document.createElement("textarea"):document.createElement("input");el.setAttribute("aria-label",SB_FIELDS[j]);el.placeholder=showHint?SB_FIELDS[j]:"";el.value=value||"";if(j===1)el.setAttribute("list","sb-sizes");if(j===2)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");cell.appendChild(el);return cell}
 }
 function sbRenumberShots(){SB.shots.forEach(function(shot,i){shot[0]=String(i+1).padStart(2,"0")})}
-function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
+function sbModel(){return{v:3,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
 function sbDraftKey(){return "sw_storyboard_draft_"+SB.projectId+":"+SB.docId}
 function sbHasContent(){return SB.shots.some(function(shot){return(shot||[]).slice(1).some(function(value){return String(value||"").trim().length>0})})}
 function sbQueueSave(){
@@ -2793,7 +2793,7 @@ function sbLoad(project,doc){
  return load.then(function(r){
   SB.rev=r.rev||0;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;SB.hasPersistedContent=!!(!doc.virtual&&m&&m.l&&m.l[0]&&m.l[0].some(function(shot){return(shot||[]).slice(1).some(function(value){return String(value||"").trim()})}));
   try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&draft.content&&draft.at>Date.parse(r.updatedAt||0)){m=sane("storyboard",draft.content);SB.dirty=true}}catch(_){}
-  SB.shots=sbNormalizeShots(m&&m.l&&m.l[0]?m.l[0]:[]);
+  SB.shots=sbNormalizeShots(m&&m.l&&m.l[0]?m.l[0]:[],m&&m.v||0);
   $("sb-doc-title").textContent=doc.name;$("sb-project-title").textContent=project.title;
   $("sb-work").hidden=false;sbRender();if(SB.dirty){sbStatus("已恢复本地草稿");sbQueueSave()}else sbStatus("已同步");
  }).catch(function(e){sbStatus("读取失败");toast("分镜头读取失败："+e.message)})
