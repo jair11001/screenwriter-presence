@@ -2069,7 +2069,7 @@ function renderFestivalCatalogue(){
    items.forEach(function(f){
     var latestInfo=f.latestEdition||null,archiveLabel=latestInfo?latestInfo.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";
     var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.section+" "+f.subcategory+" "+f.category+" "+f.tier).toLowerCase();
-    card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro||"")+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"年份待核验")+'</span><span>'+esc(archiveLabel)+'</span></div><small>'+Number(f.archiveEditionCount||0)+' 届独立归档 · '+Number(f.recordCount||f.filmRecordCount||0)+' 条作品记录 · '+esc(f.archiveStatus||"状态待核验")+'</small>';
+    card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro||"")+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"年份待核验")+'</span><span>'+esc(archiveLabel)+'</span></div><small>'+Number(f.archiveEditionCount||0)+' 届独立归档 · '+Number(f.recordCount||f.filmRecordCount||0)+' 条作品记录</small>';
     cards.appendChild(card);
    });section.appendChild(cards);grid.appendChild(section);
   });
