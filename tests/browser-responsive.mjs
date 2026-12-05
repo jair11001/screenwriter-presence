@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { runInNewContext } from 'node:vm'
 import { chromium } from 'playwright'
+
+const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
+const templateStart = workerSource.indexOf('const PROJECT_MATERIAL_TEMPLATES')
+const templateOpen = workerSource.indexOf('{', templateStart)
+const templateEnd = workerSource.indexOf("\n}", templateOpen)
+assert.ok(templateStart >= 0 && templateOpen >= 0 && templateEnd > templateOpen,
+  'worker project material template catalogue must be readable for browser coverage')
+const projectMaterialTemplates = runInNewContext('({' + workerSource.slice(templateOpen + 1, templateEnd) + '})')
+const projectTemplateCases = Object.entries(projectMaterialTemplates).flatMap(([projectType, titles]) =>
+  titles.map(title => ({ projectType, title })))
+assert.ok(projectTemplateCases.length >= 100, 'browser QA must cover the complete project template catalogue')
 
 const baseURL = 'http://127.0.0.1:8787'
 const QA_ACCOUNT = Object.freeze({
@@ -97,10 +110,9 @@ try {
       return json({ project }, 201)
     }
     if (path === '/api/projects/qa-project/materials' && method === 'GET') {
-      return json({
-        materials: [],
-        templates: ['选题策划', '一句话故事', '故事梗概', '文学剧本'],
-      })
+      const projectType = qaState.projects[0]?.project_type
+      const vlogTemplates = ['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向']
+      return json({ materials: [], templates: projectType === 'Vlog' ? vlogTemplates : ['选题策划', '一句话故事', '故事梗概', '文学剧本'] })
     }
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
@@ -314,6 +326,7 @@ try {
   await page.locator('#hn').click()
   await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
+  await page.locator('#ot button').filter({ hasText: 'Vlog' }).click()
   await page.locator('#nc').click()
   await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(async () => {
     console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
@@ -321,22 +334,130 @@ try {
   })
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
   await page.locator('#mats .mt').filter({ hasText: '选题策划' }).click()
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '核心议题'))
-  const protectedLabels = await page.locator('#pa label').evaluateAll(nodes => nodes.filter(node => ['核心议题', '主人公与目标'].includes(node.textContent.trim())).map(node => ({ text: node.textContent.trim(), editable: node.getAttribute('contenteditable') })))
-  assert.deepEqual(protectedLabels, [{ text: '核心议题', editable: 'false' }, { text: '主人公与目标', editable: 'false' }], 'template labels must remain fixed while their answer areas stay optional')
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '本期选题与具体内容'))
+  const protectedLabels = await page.locator('#pa label').evaluateAll(nodes => nodes.filter(node => ['本期选题与具体内容', '选题与栏目关联'].includes(node.textContent.trim())).map(node => ({ text: node.textContent.trim(), editable: node.getAttribute('contenteditable') })))
+  assert.deepEqual(protectedLabels, [{ text: '本期选题与具体内容', editable: 'false' }, { text: '选题与栏目关联', editable: 'false' }], 'Vlog topic labels must match the dedicated six-field topic renderer')
+  await page.locator('#mats .mt').filter({ hasText: '账号/栏目定位' }).click()
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '内容边界与长期选题范围'))
+  assert.deepEqual(await page.locator('#pa label').allTextContents(), ['账号 / 栏目主题','目标受众','内容边界与长期选题范围','个人视角与辨识度','内容形态与视听风格','更新节奏与发布策略'], 'Vlog account positioning must not reuse one-episode planning fields')
+  await page.locator('#mats .mt').filter({ hasText: '内容主题与叙事视角' }).click()
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '结尾落点'))
+  assert.deepEqual(await page.locator('#pa label').allTextContents(), ['本期主题','进入方式','观察视角','情绪线','结尾落点'], 'Vlog theme material must display its five dedicated fields')
+  const specializedFields = await page.evaluate(() => {
+    const cases = [
+      ['短片','项目创意',['创意来源','核心表达','形式特色','实现路径']],
+      ['综艺','节目定位与受众',['节目类型与定位','目标观众与观看场景','核心机制与单期结构','主持嘉宾关系与核心看点','制作可行性与差异化定位']],
+      ['综艺','节目创意与核心机制',['核心创意','节目机制','参与方式','情绪体验','可持续性']],
+      ['广告短片','传播目标与受众',['传播目标','目标人群','使用场景','行为期待','衡量指标']],
+      ['广告短片','核心创意与传播主张',['创意概念','核心主张','情绪价值','记忆点','传播语']],
+      ['电影','项目梗概',['核心设定','主要人物','核心矛盾','故事走向']],
+      ['电视剧','全剧故事大纲',['全剧主线','副线与关系线','阶段划分','人物成长','终局与主题回响']],
+      ['电影','分场大纲',['场景时空','出场人物','场景任务','人物行动','戏剧变化']],
+      ['音乐剧','场次大纲',['场次与戏剧情境','人物行动','歌曲位置','音乐与戏剧任务','场次转折']],
+      ['电影','人物小传',['姓名 / 身份','成长经历','性格成因与行为习惯','现实处境','人物欲望与行动目标','关键秘密与主要阻力','人物弧光与命运变化']],
+      ['网络微短剧','核心人物设定',['身份与现实处境','核心欲望与外在目标','内在需求','秘密与关键经历','行动策略','主要阻力','人物弧光']],
+      ['动画','角色设定',['角色身份与外形','性格与行为动机','能力与限制','行为习惯与动作特征','视觉识别','关系与戏剧功能','角色变化']],
+      ['戏曲剧本','人物行当与角色小传',['人物姓名与身份','行当','性格与声口','身段与程式','人物弧光']],
+      ['Vlog','人物与出镜设定',['出镜身份与背景','出镜目标与行动','人物关系','表达方式与行为习惯','经历与可呈现细节','拍摄授权与隐私边界','出镜风险与变化']],
+      ['Vlog','拍摄地点与行动路线',['地点与空间','行动路线','时间安排','沿途可拍事件','现场限制与备选']],
+      ['Vlog','段落结构与节奏',['段落名称 / 时长','段落任务','画面与行动','声音与信息','节奏与衔接']],
+      ['Vlog','发布文案与封面方向',['标题方向','发布文案','封面主体','核心信息','平台适配']],
+      ['综艺','常驻/飞行嘉宾关系',['嘉宾类型与身份','关系基础','互动功能','出场安排','合作与授权边界']],
+      ['综艺','舞美与视听包装',['舞台空间与动线','视觉主题与包装','灯光方案','屏幕与图文系统','音乐与音效','转场与技术需求']],
+      ['综艺','拍摄及后期方案',['机位规划','拍摄流程','素材管理','剪辑结构','包装与交付','执行与风险预案']],
+      ['广告短片','创意阐述',['受众洞察','创意策略','叙事形式','视听表达','品牌关联']],
+      ['广告短片','分段/分镜脚本',['镜头编号','时长','景别与运动','画面内容与动作','产品露出','光线与色彩','声音与音乐','字幕与执行备注']],
+      ['广告短片','画面与动作设计',['构图与景别','人物 / 产品动作','产品细节','色彩关系','光线设计','视觉记忆点']],
+      ['广告短片','声音与音乐设计',['音乐方向','声音标识','音效设计','对白与旁白','混音与交付']],
+    ]
+    const results = cases.map(([projectType,title,expected]) => {
+      ST.proj.type = projectType
+      buildDoc(ScreenwriterAPI.materialKind(title),null,{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim()).slice(0,expected.length)}
+    })
+    ST.proj.type = 'Vlog'
+    return results
+  })
+  for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
+  const completeTemplateAudit = await page.evaluate(cases => {
+    const results = cases.map(({projectType,title}) => {
+      ST.proj.type = projectType
+      const kind = ScreenwriterAPI.materialKind(title)
+      buildDoc(kind, null, {name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
+        .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
+      return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
+    })
+    ST.proj.type = 'Vlog'
+    return results
+  }, projectTemplateCases)
+  const emptyTemplateRenderings = completeTemplateAudit.filter(item => item.fieldCount===0 || !item.hasTemplateHeading)
+  assert.deepEqual(emptyTemplateRenderings, [],
+    'every server-catalogued project template must render editable fields under its own title: '+JSON.stringify(emptyTemplateRenderings))
+  assert.equal(new Set(completeTemplateAudit.map(item=>item.projectType+' / '+item.title)).size,
+    projectTemplateCases.length, 'every project template must be exercised exactly once')
+  const legacyMigration = await page.evaluate(() => {
+    const cases = [
+      ['Vlog','账号/栏目定位','vlogAccount'],
+      ['Vlog','选题策划','vlogTopic'],
+      ['短片','项目创意','projectIdea'],
+      ['综艺','节目定位与受众','programPosition'],
+      ['综艺','节目创意与核心机制','programConcept'],
+      ['广告短片','传播目标与受众','adAudience'],
+      ['广告短片','核心创意与传播主张','adConcept'],
+    ]
+    return cases.map(([projectType,title,renderer]) => {
+      ST.proj.type = projectType
+      const old = ['legacy-field-0','legacy-field-1','legacy-field-2','legacy-field-3','legacy-field-4','legacy-field-5']
+      const kind = ScreenwriterAPI.materialKind(title)
+      buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const visible = Array.from(pa.querySelectorAll('[data-field], [contenteditable="true"]'))
+        .filter(node => !node.closest('.it')).map(node => node.innerText || node.value || '')
+        .join('\\n')
+      return {title,missing:old.filter(value => !visible.includes(value))}
+    })
+  })
+  for (const item of legacyMigration) assert.deepEqual(item.missing,[],item.title+' must retain every legacy field value after template migration')
+  const legacyListMigration = await page.evaluate(() => {
+    const old7 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6']
+    const old5 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4']
+    const old3 = ['old-list-0','old-list-1','old-list-2']
+    const old1 = ['old-list-0']
+    const old8 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6','old-list-7']
+    const old2 = ['old-list-0','old-list-1']
+    const cases = [
+      ['电影','人物小传','chars',[[old7]]],
+      ['Vlog','人物与出镜设定','chars',[[old7]]],
+      ['电影','分场大纲','beats',[[old3]]],
+      ['音乐剧','场次大纲','beats',[[old3]]],
+      ['综艺','常驻/飞行嘉宾关系','relations',[[old5]]],
+      ['Vlog','段落结构与节奏','outline',[[old1]]],
+      ['广告短片','分段/分镜脚本','storyboard',[[old8]]],
+      ['综艺','拍摄及后期方案','shootplan',[[old2]]]
+    ]
+    return cases.map(([projectType,title,kind,rows]) => {
+      ST.proj.type = projectType
+      buildDoc(ScreenwriterAPI.materialKind(title),{v:2,k:kind,f:[],l:rows},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const visible = pa.innerText
+      return {title,missing:rows.flat(2).filter(value => !visible.includes(value))}
+    })
+  })
+  for (const item of legacyListMigration) assert.deepEqual(item.missing,[],item.title+' must retain all existing list-row values after changing renderer')
+  await page.evaluate(() => { ST.proj.type = 'Vlog' })
+  await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForTimeout(1_500)
   assert.equal(qaState.materialCreates.length, 0, 'opening an empty template must not create a database material')
   assert.equal(qaState.materialWrites.length, 0, 'opening an empty template must not send an empty document update')
   assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
     'an untouched template must not allocate a local draft')
 
-  await page.locator('#mats .mt').filter({ hasText: '文学剧本' }).click()
+  await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
   await page.waitForTimeout(800)
-  await page.locator('#pa p[data-ph="动作与环境描写"]').fill('自动化 QA 写入的剧本正文')
+  await page.locator('#pa p[data-ph="画面内容、人物行动、环境与镜头观察"]').fill('自动化 QA 写入的 Vlog 正文')
   await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 1, 'first meaningful edit must create exactly one material')
-  assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的剧本正文'),
+  assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的 Vlog 正文'),
     'the first material insert must include the actual content atomically')
   let manuscriptSavePrompt = ''
   page.once('dialog', async dialog => { manuscriptSavePrompt = dialog.message(); await dialog.accept() })
@@ -517,7 +638,6 @@ try {
   assert.equal(await page.locator('.festival-region-tab[data-region="欧洲"]').getAttribute('aria-pressed'), 'true')
   await page.locator('.festival-region-tab[data-region=""]').click()
   assert.ok(await page.locator('#festival-content .festival-region').count() > 1, 'the all tab must restore the full festival directory')
-
   await page.locator('[data-view="s-achievements"]').click()
   for (const id of ['zhejiang-phoenix', 'hubei-golden-crane', 'jiangsu-arts-film']) {
     assert.equal(await page.locator('.achievement-trophy[data-award="' + id + '"]').count(), 1, 'provincial film award trophy must be visible: ' + id)
@@ -553,6 +673,10 @@ try {
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
+    if (view === 's-festivals') {
+      await page.locator('.festival-name[data-festival-id="golden-rooster"]').click()
+      await page.waitForSelector('#festival-content .festival-film-grid .festival-film', { timeout: 15_000 })
+    }
     for (const width of [390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.waitForTimeout(100)
@@ -574,6 +698,32 @@ try {
         view + ' panel is clipped at ' + width + 'px: ' + JSON.stringify(metrics))
       assert.ok(metrics.scrollWidth <= metrics.clientWidth + 2,
         view + ' content overflows its panel at ' + width + 'px: ' + JSON.stringify(metrics))
+      if (view === 's-festivals') {
+        const filmLayout = await page.evaluate(() => {
+          const grid = document.querySelector('#festival-content .festival-film-grid')
+          const card = grid?.querySelector('.festival-film')
+          if (!grid || !card) return null
+          const gridRect = grid.getBoundingClientRect()
+          const cardRect = card.getBoundingClientRect()
+          const credits = card.querySelector('.festival-film-credits')
+          return {
+            ratio: cardRect.width / gridRect.width,
+            awardTags: card.querySelectorAll('.festival-award-tags span').length,
+            creditsColumns: credits ? getComputedStyle(credits).gridTemplateColumns.split(' ').length : 0,
+            synopsis: !!card.querySelector('.festival-film-synopsis'),
+            cardScroll: card.scrollWidth,
+            cardClient: card.clientWidth,
+          }
+        })
+        assert.ok(filmLayout, 'festival archive must render long-strip film records')
+        const expectedRatio = width <= 420 ? 1 : width <= 760 ? 0.82 : 2/3
+        assert.ok(Math.abs(filmLayout.ratio - expectedRatio) < 0.035,
+          'festival film strip width must match its responsive density at ' + width + 'px: ' + JSON.stringify(filmLayout))
+        assert.ok(filmLayout.awardTags > 0, 'festival film strip must show its award information')
+        assert.ok(filmLayout.cardScroll <= filmLayout.cardClient + 1, 'festival film strip content must not overflow')
+        if (width > 420) assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use available horizontal space')
+        if (width <= 420) assert.equal(filmLayout.creditsColumns, 1, 'festival film credits must stack cleanly on narrow phones')
+      }
     }
     await page.screenshot({ path: 'artifacts/' + view + '-responsive.png', fullPage: true })
   }
