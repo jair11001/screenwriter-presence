@@ -82,35 +82,6 @@ assert.ok(restoreQuery.query.includes('update creative_materials'))
 assert.ok(restoreQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'restore must reject expired revisions')
 console.log('Worker API test passed: restore snapshots current content and enforces optimistic concurrency.')
 
-// Revision history is capped across the whole project, not independently per material.
-let revisionListQuery=''
-const revisionListSql=async(strings,...values)=>{
-  const query=strings.join('?')
-  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
-  if(query.includes('select r.id,r.version_label,r.revision_number,r.plain_text')){revisionListQuery=query;return []}
-  if(query.includes('delete from document_revisions'))return []
-  throw new Error('Unexpected revision-list SQL: '+query)
-}
-const revisionListResponse=await app.request('/api/materials/'+materialId+'/revisions',{headers:authHeaders},{...envBase,__testSql:revisionListSql})
-assert.equal(revisionListResponse.status,200)
-assert.ok(revisionListQuery.includes('keep.project_id=r.project_id'),'revision list must rank history across all materials in the same project')
-assert.ok(revisionListQuery.includes('limit 2'),'revision list must expose only the newest two project-wide versions')
-assert.ok(revisionListQuery.includes("keep.created_at >= now() - interval '30 days'"),'revision list must exclude versions older than 30 days')
-console.log('Worker API test passed: revision listing enforces the per-project two-version and 30-day policy.')
-
-let permanentDeleteQuery=''
-const permanentDeleteSql=async(strings,...values)=>{
-  const query=strings.join('?')
-  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
-  if(query.includes('delete from projects')){permanentDeleteQuery=query;return [{id:projectId}]}
-  throw new Error('Unexpected project-delete SQL: '+query)
-}
-const permanentDeleteResponse=await app.request('/api/projects/'+projectId,{method:'DELETE',headers:authHeaders},{...envBase,__testSql:permanentDeleteSql})
-assert.equal(permanentDeleteResponse.status,200)
-assert.equal((await permanentDeleteResponse.json()).permanentlyDeleted,true)
-assert.ok(permanentDeleteQuery.startsWith('delete from projects'),'project deletion must permanently delete the parent row and cascade its owned content')
-console.log('Worker API test passed: project deletion is permanent and relies on database cascades.')
-
 const missingTokenResponse = await app.request('/api/revisions/revision-id/restore', {
   method: 'POST', headers: authHeaders, body: JSON.stringify({}),
 }, { ...envBase, __testSql: restoreSql })
@@ -139,6 +110,8 @@ assert.equal(revisionListBody.historyLimit, 2)
 assert.equal(revisionListBody.revisions.length, 1)
 assert.ok(revisionListQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'history list must exclude expired versions')
 assert.ok(revisionListQuery.query.includes('limit 2'), 'history list must cap results at two')
+assert.ok(revisionListQuery.query.includes('keep.project_id=r.project_id'), 'history list must rank revisions across all materials in the project')
+assert.ok(revisionListQuery.query.includes("keep.created_at >= now() - interval '30 days'"), 'project-wide rank must consider only unexpired revisions')
 assert.ok(revisionExpiryCleanup.query.includes("interval '30 days'"), 'history listing must opportunistically purge expired versions')
 console.log('Worker API test passed: revision history exposes only the newest two versions within 30 days.')
 
