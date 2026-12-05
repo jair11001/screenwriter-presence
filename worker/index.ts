@@ -290,7 +290,7 @@ app.post('/api/projects', async c => {
   ) select * from inserted`
   if(!rows.length)return c.json({error:'每个账户最多创建6个项目，删除已有项目后可继续创建',code:'PROJECT_LIMIT'},403)
   const project=rows[0] as {id:string}
-  const templates:Record<string,string[]> = {
+const PROJECT_MATERIAL_TEMPLATES:Record<string,string[]> = {
     '电影':['选题策划','一句话故事','故事梗概','投稿梗概（300—500字）','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','创作阐述'],
     '电视剧':['选题策划','一句话故事','故事梗概','全剧人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本','创作阐述'],
     '网络剧':['选题策划','一句话故事','故事梗概','人物小传','人物关系表','全剧故事大纲','分集梗概','分集大纲','分场大纲','文学剧本'],
@@ -307,9 +307,7 @@ app.post('/api/projects', async c => {
     '广告短片':['品牌与产品资料','传播目标与受众','核心创意与传播主张','创意阐述','人物/场景设定','故事梗概','分段/分镜脚本','画面与动作设计','对白/旁白/字幕','品牌露出与产品信息','声音与音乐设计','制作执行与交付要求'],
     '分镜头创作':['分镜头创作'],
   }
-  const defaults=templates[b.projectType??'']??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']
-  const materialRows=defaults.map((name,index)=>({material_type:name,title:name,sort_order:index}))
-  await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title,sort_order) select ${project.id},v.material_type,v.title,v.sort_order from jsonb_to_recordset(${JSON.stringify(materialRows)}::jsonb) as v(material_type text,title text,sort_order int)`
+
   return c.json({project},201)
 })
 app.get('/api/projects/:id', async c => {
@@ -335,8 +333,11 @@ app.delete('/api/projects/:id', async c => {
 })
 
 app.get('/api/projects/:id/materials', async c => {
+  const projectRows=await sqlFor(c.env)`select project_type from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
+  if(!projectRows.length)return c.json({error:'项目不存在'},404)
+  const projectType=String((projectRows[0] as {project_type:string}).project_type||'')
   const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,'{}'::jsonb as content_json,left(m.plain_text,120) as plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
-  return c.json({materials:rows})
+  return c.json({materials:rows,templates:PROJECT_MATERIAL_TEMPLATES[projectType]??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']})
 })
 app.post('/api/projects/:id/materials', async c => {
   const b = await c.req.json<{materialType?:string;title?:string}>()
