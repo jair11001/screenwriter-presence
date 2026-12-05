@@ -14,6 +14,8 @@ assert.equal(scripts.length, 1, 'the product must have exactly one inline applic
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
 assert.ok(html.includes(':root[data-skin="paper"]') && html.includes('切换到纸本皮肤'), 'the alternate paper skin must define a complete theme token set')
 assert.ok(html.includes('text-wrap:pretty') && html.includes('line-break:strict'), 'Chinese typography must use widow-aware wrapping and strict line breaking')
+assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";'), 'leaving the workspace must cancel pending route transitions')
+assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 new vm.Script(scripts[0][1], { filename: 'screenwriter-ui.html' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
