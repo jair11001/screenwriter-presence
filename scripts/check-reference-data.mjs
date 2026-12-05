@@ -1,9 +1,10 @@
 import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
+const [ui, worker, templateRegistrySource, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
+  readFile(new URL("shared/project-material-templates.ts", root), "utf8"),
   readFile(new URL("data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/film-festivals-index.json", root), "utf8").then(JSON.parse),
   readdir(new URL("public/data/film-festivals/", root)),
@@ -16,6 +17,9 @@ function hasPublicSourceFields(value) {
   return Object.entries(value).some(([key, child]) => ["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key) || hasPublicSourceFields(child))
 }
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
+const templateRegistryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\\s\\S]+) as const/)
+assert.ok(templateRegistryMatch, "canonical project material template registry exists")
+const projectTemplates = JSON.parse(templateRegistryMatch[1]).projectTypes
 const createStart = ui.indexOf("function newP()");
 const createEnd = ui.indexOf("/* ---------- 编辑器", createStart);
 assert.ok(createStart >= 0 && createEnd > createStart, "new project selector exists");
@@ -33,7 +37,7 @@ const unitKeys = expectedTypes.map(type => {
 });
 assert.equal(new Set(unitKeys).size, expectedTypes.length, "each project type has its own body-unit identity");
 for (const type of expectedTypes) {
-  assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
+  assert.ok(Array.isArray(projectTemplates[type]) && projectTemplates[type].length > 0, "canonical material template exists for " + type);
 }
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
