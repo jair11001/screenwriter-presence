@@ -248,6 +248,10 @@ try {
   assert.equal(templateSpacing.gap, '5px', 'mobile template title and hint must have deliberate spacing')
   assert.equal(templateSpacing.hintMargin, '0px', 'mobile template hint must not crowd the title')
 
+  // Return from the editor to the workspace shell before using its navigation.
+  await page.locator('#bk').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+
   // Verify neutral defaults and empty-workspace behavior in both production
   // and pitch workspaces before writing any data.
   await page.locator('[data-view="s-production"]').click()
@@ -289,6 +293,8 @@ try {
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
   assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
+  await page.locator('#sb-back').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
   for (const [view, selector] of [
     ['s-submissions', '#s-submissions'],
