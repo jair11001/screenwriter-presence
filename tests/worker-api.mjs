@@ -371,6 +371,12 @@ const wbPut=await app.request('/api/workbench-tools/production',{method:'PUT',he
 assert.equal(wbPut.status,200)
 assert.deepEqual(JSON.parse(workbenchWrite.values[2]),wbPayload)
 assert.ok(workbenchWrite.query.includes('on conflict(user_id,tool_key) do update'),'workbench saves must upsert per-user module state')
+const achievementRead=await app.request('/api/workbench-tools/achievements',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
+assert.equal(achievementRead.status,200)
+const achievementPayload={records:{'golden-rooster':{edition:'第三十九届',category:'最佳导演',work:'《测试作品》',creator:'导演—影片名'}}}
+const achievementWrite=await app.request('/api/workbench-tools/achievements',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:achievementPayload})},{...envBase,__testSql:workbenchSql})
+assert.equal(achievementWrite.status,200)
+assert.deepEqual(JSON.parse(workbenchWrite.values[2]),achievementPayload)
 const wbBad=await app.request('/api/workbench-tools/unknown',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
 assert.equal(wbBad.status,404,'unsupported workbench modules must be rejected')
 const wbInvalid=await app.request('/api/workbench-tools/pitch',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:[]})},{...envBase,__testSql:workbenchSql})
