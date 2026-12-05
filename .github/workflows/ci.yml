@@ -26,6 +26,7 @@ jobs:
             git push origin "HEAD:${GITHUB_HEAD_REF}"
           fi
       - run: npm ci --no-audit --no-fund
+      - run: npx wrangler --version
       - name: Enforce dependency security audit
         run: npm audit --audit-level=moderate
       - run: npm run check
