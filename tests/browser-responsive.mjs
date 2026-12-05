@@ -203,6 +203,9 @@ try {
 
   // A newly opened project exposes virtual templates only. Merely opening and
   // leaving an empty template must not create a database row or local draft.
+  // Let the login-time route restoration finish before starting a second navigation.
+  await page.waitForTimeout(700)
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
   await page.locator('#np').click()
   await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
