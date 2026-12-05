@@ -270,7 +270,7 @@ console.log('Worker API tests passed: malformed auth, input validation, and exac
 const adminSql = async (strings, ...values) => {
   const query = strings.join('?')
   if (query.includes('select email,role,status,token_version from users')) return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
-  if (query.includes('select u.id,u.email,u.role,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',status:'active',project_limit:6,project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
+  if (query.includes('select u.id,u.email,u.role,u.professional_identity,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',professional_identity:'老师',status:'active',project_limit:6,project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
   if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',status:'disabled',project_limit:20,token_version:1}]
   if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_project_quota:30,total_projects:25,active_account_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',account_data_bytes:'1200000',projects_table_bytes:'2048',materials_table_bytes:'4096',scenes_table_bytes:'8192',workbench_table_bytes:'1024',workbench_revisions_table_bytes:'512',material_content_bytes:'3000',scene_content_bytes:'4000',workbench_payload_bytes:'700',workbench_count:12,workbench_history_count:9,project_type_breakdown:{'电影':12,'纪录片':3},latest_project_update:updatedAt}]
   if (query.includes('insert into user_presence')) return [{user_id:userId,last_seen_at:updatedAt}]
@@ -282,6 +282,7 @@ const adminUsersResponse=await app.request('/api/admin/users',{headers:adminHead
 assert.equal(adminUsersResponse.status,200,'administrator can list accounts')
 const adminUsersBody=await adminUsersResponse.json()
 assert.equal(adminUsersBody.users[0].project_count,2)
+assert.equal(adminUsersBody.users[0].professional_identity,'老师','administrator account list must expose the registered professional identity')
 assert.equal(adminUsersBody.users[0].remaining_project_slots,4)
 assert.equal(Number(adminUsersBody.users[0].workbench_bytes),2048)
 const metricsResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,ADMIN_STORAGE_LIMIT_BYTES:'1000000000',__testSql:adminSql})
