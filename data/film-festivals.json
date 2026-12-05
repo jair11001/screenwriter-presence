@@ -6459,6 +6459,64 @@
           ]
         },
         {
+          "year": 2010,
+          "edition": "第13届（2010）",
+          "jury": "完整评委会名单待补录；官方获奖公告已确认金爵奖主要获奖结果。",
+          "theme": "金爵奖主竞赛获奖名单。",
+          "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909",
+          "films": [
+            {
+              "title": "再吻我一次（Kiss Me Again）",
+              "awards": [
+                "金爵奖·最佳影片",
+                "金爵奖·最佳编剧（加布里尔·穆奇诺）",
+                "金爵奖·最佳女演员（维多利亚·普契尼）"
+              ],
+              "country": "意大利",
+              "director": "加布里尔·穆奇诺",
+              "writer": "加布里尔·穆奇诺",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
+            },
+            {
+              "title": "碧罗雪山",
+              "awards": [
+                "金爵奖·评委会大奖",
+                "金爵奖·最佳导演（刘杰）",
+                "金爵奖·最佳音乐（林强）",
+                "评委会特别嘉奖"
+              ],
+              "country": "中国",
+              "director": "刘杰",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
+            },
+            {
+              "title": "小镇异国情",
+              "awards": [
+                "金爵奖·最佳男演员（克里斯蒂安·乌尔蒙）"
+              ],
+              "country": "德国、意大利",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
+            },
+            {
+              "title": "水中仙",
+              "awards": [
+                "金爵奖·最佳摄影（杜可风）"
+              ],
+              "country": "爱尔兰",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录获奖结果。",
+              "sourceUrl": "https://www.siff.com/english/content?aid=import-cms-909"
+            }
+          ]
+        },
+        {
           "year": 2011,
           "edition": "第14届（2011）",
           "jury": "完整评审团名单待按官方届次档案补录。",
@@ -6642,6 +6700,14 @@
           ]
         },
         {
+          "year": 2020,
+          "edition": "第23届（2020）",
+          "jury": "因新冠疫情，官方取消金爵奖评选及颁奖典礼。",
+          "theme": "当届只公布官方入选影片名单，不产生金爵奖获奖名单。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2020_cn.html",
+          "films": []
+        },
+        {
           "year": 2021,
           "edition": "第24届（2021）",
           "jury": "完整评审团名单待按官方届次档案补录。",
@@ -6809,13 +6875,14 @@
       "subcategory": "国际综合竞赛",
       "section": "电影节展",
       "sortOrder": 60,
-      "historicalArchiveNote": "已补录并核正第2—12届（1995—2009）金爵奖主要获奖名单与评委会资料；第1届（1993）及第14届起已有记录。2010年第13届是否举办及相关资料仍需核验，2003年无届次记录不据此补造。",
+      "historicalArchiveNote": "已补录第1—28届可核验历史档案：第13届（2010）金爵奖获奖结果已补入；第23届（2020）因疫情取消评选，只保留入选影片档案说明、不虚构获奖名单。其余已录入届次继续扩展各单项奖、评委与影片资料。",
       "historyCoverage": {
         "startYear": 1993,
         "endYear": 2026,
         "source": "上海国际电影节官方网站档案馆逐届金爵奖页面",
         "archiveUrl": "https://www.siff.com/list?cid=import-44",
-        "verifiedEditions": 26
+        "verifiedEditions": 28,
+        "coverageNote": "已录入1993—2026年有资料届次；2020届明确无奖项评选。"
       }
     },
     {
@@ -12669,7 +12736,7 @@
         },
         {
           "year": 1949,
-          "edition": "第4届（1949）",
+          "edition": "历史档案（1949）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12689,7 +12756,7 @@
         },
         {
           "year": 1950,
-          "edition": "第5届（1950）",
+          "edition": "历史档案（1950）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12709,7 +12776,7 @@
         },
         {
           "year": 1951,
-          "edition": "第6届（1951）",
+          "edition": "历史档案（1951）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12729,7 +12796,7 @@
         },
         {
           "year": 1952,
-          "edition": "第7届（1952）",
+          "edition": "历史档案（1952）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12749,7 +12816,7 @@
         },
         {
           "year": 1953,
-          "edition": "历史届次（1953）",
+          "edition": "历史档案（1953）",
           "jury": "官方历史页明确记载当年未颁发圣马可金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12757,7 +12824,7 @@
         },
         {
           "year": 1954,
-          "edition": "第9届（1954）",
+          "edition": "历史档案（1954）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12777,7 +12844,7 @@
         },
         {
           "year": 1955,
-          "edition": "第10届（1955）",
+          "edition": "历史档案（1955）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12797,7 +12864,7 @@
         },
         {
           "year": 1956,
-          "edition": "历史届次（1956）",
+          "edition": "历史档案（1956）",
           "jury": "官方历史页明确记载当年未颁发圣马可金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12805,7 +12872,7 @@
         },
         {
           "year": 1957,
-          "edition": "第12届（1957）",
+          "edition": "历史档案（1957）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12825,7 +12892,7 @@
         },
         {
           "year": 1958,
-          "edition": "第13届（1958）",
+          "edition": "历史档案（1958）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12845,7 +12912,7 @@
         },
         {
           "year": 1959,
-          "edition": "第14届（1959）",
+          "edition": "历史档案（1959）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12876,7 +12943,7 @@
         },
         {
           "year": 1960,
-          "edition": "第15届（1960）",
+          "edition": "历史档案（1960）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12896,7 +12963,7 @@
         },
         {
           "year": 1961,
-          "edition": "第16届（1961）",
+          "edition": "历史档案（1961）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12916,7 +12983,7 @@
         },
         {
           "year": 1962,
-          "edition": "第17届（1962）",
+          "edition": "历史档案（1962）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12947,7 +13014,7 @@
         },
         {
           "year": 1963,
-          "edition": "第18届（1963）",
+          "edition": "历史档案（1963）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12967,7 +13034,7 @@
         },
         {
           "year": 1964,
-          "edition": "第19届（1964）",
+          "edition": "历史档案（1964）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -12987,7 +13054,7 @@
         },
         {
           "year": 1965,
-          "edition": "第20届（1965）",
+          "edition": "历史档案（1965）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13007,7 +13074,7 @@
         },
         {
           "year": 1966,
-          "edition": "第21届（1966）",
+          "edition": "历史档案（1966）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13027,7 +13094,7 @@
         },
         {
           "year": 1967,
-          "edition": "第22届（1967）",
+          "edition": "历史档案（1967）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13047,7 +13114,7 @@
         },
         {
           "year": 1968,
-          "edition": "第23届（1968）",
+          "edition": "历史档案（1968）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13067,7 +13134,7 @@
         },
         {
           "year": 1969,
-          "edition": "历史届次（1969）",
+          "edition": "历史档案（1969）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13075,7 +13142,7 @@
         },
         {
           "year": 1970,
-          "edition": "历史届次（1970）",
+          "edition": "历史档案（1970）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13083,7 +13150,7 @@
         },
         {
           "year": 1971,
-          "edition": "历史届次（1971）",
+          "edition": "历史档案（1971）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13091,7 +13158,7 @@
         },
         {
           "year": 1972,
-          "edition": "历史届次（1972）",
+          "edition": "历史档案（1972）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13099,7 +13166,7 @@
         },
         {
           "year": 1973,
-          "edition": "历史届次（1973）",
+          "edition": "历史档案（1973）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13107,7 +13174,7 @@
         },
         {
           "year": 1974,
-          "edition": "历史届次（1974）",
+          "edition": "历史档案（1974）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13115,7 +13182,7 @@
         },
         {
           "year": 1975,
-          "edition": "历史届次（1975）",
+          "edition": "历史档案（1975）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13123,7 +13190,7 @@
         },
         {
           "year": 1976,
-          "edition": "历史届次（1976）",
+          "edition": "历史档案（1976）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13131,7 +13198,7 @@
         },
         {
           "year": 1977,
-          "edition": "历史届次（1977）",
+          "edition": "历史档案（1977）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13139,7 +13206,7 @@
         },
         {
           "year": 1978,
-          "edition": "历史届次（1978）",
+          "edition": "历史档案（1978）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13147,7 +13214,7 @@
         },
         {
           "year": 1979,
-          "edition": "历史届次（1979）",
+          "edition": "历史档案（1979）",
           "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
           "theme": "未颁发金狮奖。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13155,7 +13222,7 @@
         },
         {
           "year": 1980,
-          "edition": "第35届（1980）",
+          "edition": "历史档案（1980）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13186,7 +13253,7 @@
         },
         {
           "year": 1981,
-          "edition": "第36届（1981）",
+          "edition": "历史档案（1981）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13206,7 +13273,7 @@
         },
         {
           "year": 1982,
-          "edition": "第37届（1982）",
+          "edition": "历史档案（1982）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13226,7 +13293,7 @@
         },
         {
           "year": 1983,
-          "edition": "第38届（1983）",
+          "edition": "历史档案（1983）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13246,7 +13313,7 @@
         },
         {
           "year": 1984,
-          "edition": "第39届（1984）",
+          "edition": "历史档案（1984）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13266,7 +13333,7 @@
         },
         {
           "year": 1985,
-          "edition": "第40届（1985）",
+          "edition": "历史档案（1985）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13286,7 +13353,7 @@
         },
         {
           "year": 1986,
-          "edition": "第41届（1986）",
+          "edition": "历史档案（1986）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13306,7 +13373,7 @@
         },
         {
           "year": 1987,
-          "edition": "第42届（1987）",
+          "edition": "历史档案（1987）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13326,7 +13393,7 @@
         },
         {
           "year": 1988,
-          "edition": "第43届（1988）",
+          "edition": "历史档案（1988）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13346,7 +13413,7 @@
         },
         {
           "year": 1989,
-          "edition": "第44届（1989）",
+          "edition": "历史档案（1989）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13366,7 +13433,7 @@
         },
         {
           "year": 1990,
-          "edition": "第45届（1990）",
+          "edition": "历史档案（1990）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13386,7 +13453,7 @@
         },
         {
           "year": 1991,
-          "edition": "第46届（1991）",
+          "edition": "历史档案（1991）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13406,7 +13473,7 @@
         },
         {
           "year": 1992,
-          "edition": "第47届（1992）",
+          "edition": "历史档案（1992）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13426,7 +13493,7 @@
         },
         {
           "year": 1993,
-          "edition": "第48届（1993）",
+          "edition": "历史档案（1993）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13457,7 +13524,7 @@
         },
         {
           "year": 1994,
-          "edition": "第49届（1994）",
+          "edition": "历史档案（1994）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13488,7 +13555,7 @@
         },
         {
           "year": 1995,
-          "edition": "第50届（1995）",
+          "edition": "历史档案（1995）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13508,7 +13575,7 @@
         },
         {
           "year": 1996,
-          "edition": "第51届（1996）",
+          "edition": "历史档案（1996）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13528,7 +13595,7 @@
         },
         {
           "year": 1997,
-          "edition": "第52届（1997）",
+          "edition": "历史档案（1997）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13548,7 +13615,7 @@
         },
         {
           "year": 1998,
-          "edition": "第53届（1998）",
+          "edition": "历史档案（1998）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13568,7 +13635,7 @@
         },
         {
           "year": 1999,
-          "edition": "第54届（1999）",
+          "edition": "历史档案（1999）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13588,7 +13655,7 @@
         },
         {
           "year": 2000,
-          "edition": "第55届（2000）",
+          "edition": "历史档案（2000）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13608,7 +13675,7 @@
         },
         {
           "year": 2001,
-          "edition": "第56届（2001）",
+          "edition": "历史档案（2001）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13628,7 +13695,7 @@
         },
         {
           "year": 2002,
-          "edition": "第57届（2002）",
+          "edition": "历史档案（2002）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13648,7 +13715,7 @@
         },
         {
           "year": 2003,
-          "edition": "第58届（2003）",
+          "edition": "历史档案（2003）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13668,7 +13735,7 @@
         },
         {
           "year": 2004,
-          "edition": "第59届（2004）",
+          "edition": "历史档案（2004）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13688,7 +13755,7 @@
         },
         {
           "year": 2005,
-          "edition": "第60届（2005）",
+          "edition": "历史档案（2005）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13708,7 +13775,7 @@
         },
         {
           "year": 2006,
-          "edition": "第61届（2006）",
+          "edition": "历史档案（2006）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13728,7 +13795,7 @@
         },
         {
           "year": 2007,
-          "edition": "第62届（2007）",
+          "edition": "历史档案（2007）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13748,7 +13815,7 @@
         },
         {
           "year": 2008,
-          "edition": "第63届（2008）",
+          "edition": "历史档案（2008）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13768,7 +13835,7 @@
         },
         {
           "year": 2009,
-          "edition": "第64届（2009）",
+          "edition": "历史档案（2009）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -13788,7 +13855,7 @@
         },
         {
           "year": 2010,
-          "edition": "第65届（2010）",
+          "edition": "历史档案（2010）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
           "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
           "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
@@ -14614,7 +14681,7 @@
       "subcategory": "国际综合竞赛",
       "section": "电影节展",
       "sortOrder": 20,
-      "historicalArchiveNote": "已依据威尼斯双年展官方历史页补录1932—2010年金狮奖及其历史前身奖项；1932年为观众投票结果，1934—1942年记录Coppa Mussolini等历史奖项，1946—1948年为威尼斯国际大奖，1949年起按圣马可金狮奖/金狮奖记录。官方明确记载1953、1956年未颁发金狮奖，1969—1979年未颁发金狮奖。2011—2026年已录入原有主竞赛与Coppa Volpi演员奖资料。",
+      "historicalArchiveNote": "已补录1932—2010年威尼斯双年展官方历史页可查的金狮奖及其历史前身奖项；1932年观众投票、1934—1942年Coppa Mussolini、1946—1948年威尼斯国际大奖、1949年后主要奖项分别保留历史性质。对官方历史页未提供明确届次编号的1949—2010年条目不再推算届次号。",
       "historyCoverage": {
         "startYear": 1932,
         "endYear": 2026,
