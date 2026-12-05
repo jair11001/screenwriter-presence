@@ -66,11 +66,11 @@ app.use('/api/*', async (c,next) => {
   if (!token) return c.json({error:'需要登录'},401)
   const payload = await verify(token,c.env.JWT_SECRET)
   if (!payload) return c.json({error:'登录状态已失效，请重新登录'},401)
-  const accountRows=await sqlFor(c.env)`select role,status,token_version from users where id=${payload.sub} and deleted_at is null limit 1`
-  const account=accountRows[0] as {role:string;status:string;token_version:number}|undefined
+  const accountRows=await sqlFor(c.env)`select email,role,status,token_version from users where id=${payload.sub} and deleted_at is null limit 1`
+  const account=accountRows[0] as {email:string;role:string;status:string;token_version:number}|undefined
   if(!account||account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   if(Number(account.token_version??0)!==Number(payload.ver??0))return c.json({error:'登录已在其他位置终止，请重新登录'},401)
-  c.set('userId',payload.sub); c.set('email',payload.email); c.set('role',account.role)
+  c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role==='admin'&&account.email===PLATFORM_ADMIN_EMAIL?'admin':'user')
   await next()
 })
 app.get('/api/health', async c => {
@@ -168,31 +168,51 @@ app.get('/api/admin/metrics', async c => {
   const rows=await sqlFor(c.env)`select
     (select count(*)::int from users where deleted_at is null) as total_users,
     (select count(*)::int from users where deleted_at is null and status='active') as active_users,
+    (select coalesce(sum(project_limit),0)::int from users where deleted_at is null and status='active') as total_project_quota,
     (select count(*)::int from projects where deleted_at is null) as total_projects,
+    (select count(*)::int from projects p join users u on u.id=p.owner_id where p.deleted_at is null and u.deleted_at is null and u.status='active') as active_account_projects,
     (select count(*)::int from creative_materials where deleted_at is null) as total_materials,
     (select count(*)::int from document_revisions) as total_revisions,
     (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
     pg_database_size(current_database())::text as database_bytes,
+    pg_total_relation_size('projects')::text as projects_table_bytes,
+    pg_total_relation_size('creative_materials')::text as materials_table_bytes,
+    pg_total_relation_size('scenes')::text as scenes_table_bytes,
+    pg_total_relation_size('workbench_tool_data')::text as workbench_table_bytes,
+    pg_total_relation_size('workbench_tool_revisions')::text as workbench_revisions_table_bytes,
+    (select coalesce(sum(pg_column_size(content_json)+pg_column_size(plain_text)),0)::text from creative_materials where deleted_at is null) as material_content_bytes,
+    (select coalesce(sum(pg_column_size(content_json)+pg_column_size(plain_text)),0)::text from scenes) as scene_content_bytes,
+    (select coalesce(sum(pg_column_size(payload)),0)::text from workbench_tool_data) as workbench_payload_bytes,
+    (select count(*)::int from workbench_tool_data) as workbench_count,
+    (select count(*)::int from workbench_tool_revisions where expires_at>now()) as workbench_history_count,
+    (select coalesce(jsonb_object_agg(project_type,project_count),'{}'::jsonb) from (select project_type,count(*)::int as project_count from projects where deleted_at is null group by project_type) type_counts) as project_type_breakdown,
     (select max(updated_at) from projects where deleted_at is null) as latest_project_update`
   const row=rows[0] as Record<string,unknown>
   const usedBytes=Number(row.database_bytes??0)
   const configuredLimit=Number(c.env.ADMIN_STORAGE_LIMIT_BYTES??0)
   const storageLimitBytes=Number.isFinite(configuredLimit)&&configuredLimit>0?Math.floor(configuredLimit):null
   const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
+  const totalProjects=Number(row.total_projects??0)
+  const totalProjectQuota=Number(row.total_project_quota??0)
+  const activeAccountProjects=Number(row.active_account_projects??0)
+  const remainingProjectSlots=Math.max(0,totalProjectQuota-activeAccountProjects)
   return c.json({
     totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
-    totalProjects:Number(row.total_projects??0),totalMaterials:Number(row.total_materials??0),
-    totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
+    totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
+    totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
     estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/24),
     estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(24*30000)),
-    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。',
+    storageBreakdown:{projectsTableBytes:Number(row.projects_table_bytes??0),materialsTableBytes:Number(row.materials_table_bytes??0),scenesTableBytes:Number(row.scenes_table_bytes??0),workbenchTableBytes:Number(row.workbench_table_bytes??0),workbenchRevisionsTableBytes:Number(row.workbench_revisions_table_bytes??0),materialContentBytes:Number(row.material_content_bytes??0),sceneContentBytes:Number(row.scene_content_bytes??0),workbenchPayloadBytes:Number(row.workbench_payload_bytes??0)},
+    workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。数据库套餐上限只在配置 ADMIN_STORAGE_LIMIT_BYTES 后显示；未配置时不推测供应商套餐余量。',
+    projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；每个账户配额由管理员单独设置，系统上限为6个。',
     latestProjectUpdate:row.latest_project_update
   })
 })
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
-  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
+  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
   return c.json({users:rows})
 })
 app.patch('/api/admin/users/:id', async c => {

@@ -596,12 +596,212 @@
       "intro": "中国电影重要政府奖项，表彰优秀电影作品及创作、制作领域的电影工作者。",
       "officialUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
       "archiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2025,
+          "edition": "第二十届（2025）",
+          "jury": "由国家电影局组织评选。",
+          "theme": "第二十届中国电影华表奖，评选范围为2022年7月至2024年6月上映的国产优秀影片。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
+          "officialSourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
+          "films": [
+            {
+              "title": "第二十条",
+              "awards": "优秀故事片",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "我本是高山",
+              "awards": "优秀农村题材影片",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "雪豹",
+              "awards": "优秀少数民族题材影片",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "小马鞭",
+              "awards": "优秀少儿题材影片",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "独行月球",
+              "awards": "优秀青年电影创作",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "流浪地球2",
+              "awards": [
+                "优",
+                "秀",
+                "导",
+                "演",
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "年会不能停！",
+              "awards": [
+                "优",
+                "秀",
+                "编",
+                "剧",
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "三大队",
+              "awards": [
+                "优",
+                "秀",
+                "男",
+                "演",
+                "员",
+                "优秀故事片",
+                "优秀电影音乐"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "我爱你！",
+              "awards": [
+                "优",
+                "秀",
+                "女",
+                "演",
+                "员",
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "无名",
+              "awards": "优秀电影摄影",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "哪吒之魔童闹海",
+              "awards": "特别贡献影片",
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "封神第一部：朝歌风云",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "志愿军：雄兵出击",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "万里归途",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "觅渡",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "长安三万里",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            }
+          ],
+          "otherAwards": []
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电影奖项",
       "section": "电影奖项",
       "sortOrder": 20,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2025,
+      "latestEdition": {
+        "year": 2025,
+        "edition": "第二十届（2025）",
+        "note": "国家电影局官方公布获奖名单；已录入10部优秀故事片、农村/少数民族/少儿/青年题材影片、导演/编剧/男女演员/电影音乐/摄影单项奖及《哪吒之魔童闹海》特别贡献荣誉。",
+        "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
+        "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
+      }
     },
     {
       "id": "hundred-flowers",
@@ -613,12 +813,119 @@
       "intro": "由观众投票评选的中国电影重要奖项，关注年度优秀影片及电影工作者。",
       "officialUrl": "https://www.cgrhfff.com/",
       "archiveUrl": "https://www.cgrhfff.com/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第38届（2026）",
+          "jury": "由观众投票评选；本届评选机制与投票细则以主办方公告为准。",
+          "theme": "官方未单列年度主题；按最佳影片、优秀影片及个人奖项归档。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+          "officialSourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+          "films": [
+            {
+              "title": "哪吒之魔童闹海",
+              "awards": [
+                "最佳影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "惊蛰无声",
+              "awards": [
+                "优秀影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "南京照相馆",
+              "awards": [
+                "最佳编剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "长安的荔枝",
+              "awards": [
+                "最佳导演"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "小小的我",
+              "awards": [
+                "最佳男主角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "破·地狱",
+              "awards": [
+                "最佳女主角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "抓娃娃",
+              "awards": [
+                "最佳女配角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            },
+            {
+              "title": "镖人：风起大漠",
+              "awards": [
+                "最佳新人"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+            }
+          ],
+          "otherAwards": []
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电影奖项",
       "section": "电影奖项",
       "sortOrder": 30,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026,
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第38届（2026）",
+        "note": "国家电影局公布第38届完整获奖名单，已录入最佳影片、优秀影片及个人主要奖项；后续补充作品主创、影片简介和完整奖项分项。",
+        "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+        "officialArchiveUrl": "https://www.cgrhfff.com/"
+      }
     },
     {
       "id": "golden-horse",
@@ -1583,12 +1890,55 @@
       "intro": "全国性综合文艺评奖，覆盖电影、电视剧（片）、戏剧、歌曲和文艺类图书等作品门类。",
       "officialUrl": "https://www.cflac.org.cn/",
       "archiveUrl": "https://www.cflac.org.cn/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第十七届（2026）",
+          "jury": "评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。",
+          "theme": "官方未单列统一年度主题；按获奖类别和作品分别归档。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html",
+          "officialSourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html",
+          "films": [],
+          "works": [
+            {
+              "title": "陶三圆的春夏秋冬",
+              "category": "网络文学",
+              "author": "官方报道未单列",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html"
+            },
+            {
+              "title": "滨江警事（第1部）",
+              "category": "网络文学",
+              "author": "官方报道未单列",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html"
+            },
+            {
+              "title": "我们生活在南京",
+              "category": "网络文学",
+              "author": "官方报道未单列",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html"
+            }
+          ]
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "综合文艺奖项",
       "section": "综合文艺奖项",
       "sortOrder": 500,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026,
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第十七届（2026）",
+        "note": "中国作协主管主办的文艺报2026年12月2日报道确认第十七届精神文明建设“五个一工程”奖，并明确列出3部获奖网络文学作品。当前仅录入该报道明确提及的网络文学类别，其他门类完整获奖名单仍待权威公告逐项核验。",
+        "sourceUrl": "https://wyb.chinawriter.com.cn/content/202612/02/content86179.html",
+        "officialArchiveUrl": "https://www.cflac.org.cn/"
+      }
     },
     {
       "id": "luxun",
@@ -1600,12 +1950,311 @@
       "intro": "由中国作家协会主办，涵盖中篇小说、短篇小说、报告文学、诗歌、散文杂文、文学理论评论及文学翻译等门类，每四年评选一次。",
       "officialUrl": "https://wyb.chinawriter.com.cn/content/202603/02/content82880.html",
       "archiveUrl": "https://www.chinawriter.com.cn/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第九届（2026）",
+          "jury": "评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。",
+          "theme": "官方未单列统一年度主题；按获奖类别和作品分别归档。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html",
+          "officialSourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html",
+          "films": [],
+          "works": [
+            {
+              "title": "秘密",
+              "category": "中篇小说",
+              "author": "全勇先",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "父亲和雕像",
+              "category": "中篇小说",
+              "author": "肖克凡",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "阳关三叠",
+              "category": "中篇小说",
+              "author": "林那北",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "屋檐",
+              "category": "中篇小说",
+              "author": "罗伟章",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "猛犸象",
+              "category": "中篇小说",
+              "author": "胡性能",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "漫长的季节",
+              "category": "短篇小说",
+              "author": "班宇",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "彼此",
+              "category": "短篇小说",
+              "author": "哲贵",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "她和她的麦子",
+              "category": "短篇小说",
+              "author": "何玉茹",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "不知",
+              "category": "短篇小说",
+              "author": "储福金",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "序曲",
+              "category": "短篇小说",
+              "author": "艾玛",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "穿越人间的象群",
+              "category": "报告文学",
+              "author": "陈启文",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "遵义三日",
+              "category": "报告文学",
+              "author": "胡松涛",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "要有光",
+              "category": "报告文学",
+              "author": "梁鸿",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "西海固笔记",
+              "category": "报告文学",
+              "author": "季栋梁",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "绽放：一位军人音乐家的生命课程",
+              "category": "报告文学",
+              "author": "丁捷",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "又见群山如黛",
+              "category": "诗歌",
+              "author": "梁小斌",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "入海的长笛",
+              "category": "诗歌",
+              "author": "叶玉琳",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "低处飞行",
+              "category": "诗歌",
+              "author": "王计兵",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "大地为万物彻夜生长",
+              "category": "诗歌",
+              "author": "江非",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "我愿埋首人间",
+              "category": "诗歌",
+              "author": "张二棍",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "古灵魂",
+              "category": "散文杂文",
+              "author": "张锐锋",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "生活在临终医院：最后的光阴",
+              "category": "散文杂文",
+              "author": "薛舒",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "人间珍贵",
+              "category": "散文杂文",
+              "author": "傅菲",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "天生草原",
+              "category": "散文杂文",
+              "author": "艾平",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "有所思",
+              "category": "散文杂文",
+              "author": "彭程",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "文学的深意",
+              "category": "文学理论评论",
+              "author": "谢有顺",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "劳者歌其事：新大众文艺与文学精神的重构",
+              "category": "文学理论评论",
+              "author": "卓今",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "文学的风景与思想的风致",
+              "category": "文学理论评论",
+              "author": "贺仲明",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "总体性与社会主义文学传统",
+              "category": "文学理论评论",
+              "author": "杨辉",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "“新红色经典”论",
+              "category": "文学理论评论",
+              "author": "傅逸尘",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "约翰生传",
+              "category": "文学翻译",
+              "author": "蒲隆",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "芬尼根的守灵夜（三卷）",
+              "category": "文学翻译",
+              "author": "戴从容",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "人类的末日：五幕悲剧",
+              "category": "文学翻译",
+              "author": "张芸",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "拉夫尔",
+              "category": "文学翻译",
+              "author": "刘洪波",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            },
+            {
+              "title": "战争，战争，战争",
+              "category": "文学翻译",
+              "author": "袁筱一",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html"
+            }
+          ]
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "文学奖项",
       "section": "文学奖项",
       "sortOrder": 500,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026,
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第九届（2026）",
+        "note": "中国作家网与文艺报公布第九届鲁迅文学奖七大门类35部获奖作品。已按中篇小说、短篇小说、报告文学、诗歌、散文杂文、文学理论评论、文学翻译七类录入35部作品；作者与门类已核验，出版社及作品简介待补。",
+        "sourceUrl": "https://wyb.chinawriter.com.cn/content/202607/17/content84608.html",
+        "officialArchiveUrl": "https://www.chinawriter.com.cn/"
+      }
     },
     {
       "id": "maodun",
@@ -1617,12 +2266,71 @@
       "intro": "由中国作家协会主办，奖励优秀长篇小说创作，每四年评选一次。",
       "officialUrl": "https://wyb.chinawriter.com.cn/content/202303/15/content69180.html",
       "archiveUrl": "https://www.chinawriter.com.cn/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2023,
+          "edition": "第十一届（2023）",
+          "jury": "评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。",
+          "theme": "官方未单列统一年度主题；按获奖类别和作品分别归档。",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html",
+          "officialSourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html",
+          "films": [],
+          "works": [
+            {
+              "title": "雪山大地",
+              "category": "长篇小说",
+              "author": "杨志军",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+            },
+            {
+              "title": "宝水",
+              "category": "长篇小说",
+              "author": "乔叶",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+            },
+            {
+              "title": "本巴",
+              "category": "长篇小说",
+              "author": "刘亮程",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+            },
+            {
+              "title": "千里江山图",
+              "category": "长篇小说",
+              "author": "孙甘露",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+            },
+            {
+              "title": "回响",
+              "category": "长篇小说",
+              "author": "东西",
+              "publisher": "官方获奖名单未单列",
+              "summary": "官方获奖公告未提供作品简介。",
+              "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html"
+            }
+          ]
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "文学奖项",
       "section": "文学奖项",
       "sortOrder": 500,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2023,
+      "latestEdition": {
+        "year": 2023,
+        "edition": "第十一届（2023）",
+        "note": "中国作家网及文艺报公布第十一届茅盾文学奖5部获奖长篇小说，作者与作品名单已录入；授奖辞、出版信息及作品简介待补充。",
+        "sourceUrl": "https://wyb.chinawriter.com.cn/content/202308/14/content71251.html",
+        "officialArchiveUrl": "https://www.chinawriter.com.cn/"
+      }
     },
     {
       "id": "white-magnolia",
@@ -1634,12 +2342,235 @@
       "intro": "上海电视节主体评奖，涵盖电视剧、纪录片、动画片及综艺等类别，设有中国电视剧与海外电视剧等单元。",
       "officialUrl": "https://www.stvf.com/",
       "archiveUrl": "https://www.stvf.com/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第31届（2026）",
+          "jury": "电视剧中国剧单元评委会主席张永新，委员刘丹、卢蓉、宁理、屠楠、邢键钧、徐萌；海外剧、纪录片、动画类别另设评委会，完整名单见官方评委会公告。",
+          "theme": "涵盖中国及海外电视剧、纪录片、动画片和综艺四大类别。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312",
+          "officialSourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312",
+          "officialArchiveUrl": "https://www.stvf.com/",
+          "films": [
+            {
+              "title": "太平年",
+              "awards": [
+                "最佳中国电视剧",
+                "最佳编剧（原创）",
+                "最佳男配角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "沉默的荣耀",
+              "awards": [
+                "评委会大奖",
+                "最佳男主角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "生命树",
+              "awards": [
+                "最佳女主角",
+                "最佳导演"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "生万物",
+              "awards": [
+                "最佳女配角",
+                "最佳编剧（改编）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "扫毒风暴",
+              "awards": [
+                "最佳摄影"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "人生若如初见",
+              "awards": [
+                "最佳美术"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "中国节气系列节目",
+              "awards": [
+                "国际传播奖"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "熊猫王国",
+              "awards": [
+                "国际传播奖"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "安全警长啦咘啦哆",
+              "awards": [
+                "国际传播奖"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "世代（Generations）",
+              "awards": [
+                "最佳海外电视剧（短）"
+              ],
+              "country": "丹麦",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "特别小组 第一季（Task Season 1）",
+              "awards": [
+                "最佳海外电视剧（长）"
+              ],
+              "country": "美国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "人生海海",
+              "awards": [
+                "最佳系列纪录片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "尘埃之子",
+              "awards": [
+                "最佳纪录片"
+              ],
+              "country": "波兰、越南、瑞典、捷克、卡塔尔合拍",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "灵笼 第二季",
+              "awards": [
+                "最佳动画片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "稻草人婚礼",
+              "awards": [
+                "最佳动画剧本"
+              ],
+              "country": "英国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "喜人奇妙夜 第二季",
+              "awards": [
+                "最佳综艺节目"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "中华考工记",
+              "awards": [
+                "最佳综艺节目"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            },
+            {
+              "title": "货币的故事",
+              "awards": [
+                "组委会特别奖"
+              ],
+              "country": "中国、法国合拍",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；作品资料待独立核验补充。",
+              "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312"
+            }
+          ],
+          "otherAwards": []
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电视奖项",
       "section": "电视奖项",
       "sortOrder": 500,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026,
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第31届（2026）",
+        "note": "已按上海电视节官方获奖综述录入电视剧中国剧、海外剧、纪录片、动画片、综艺及国际传播奖等18条作品记录；评委信息与各奖项归属有官方来源。",
+        "sourceUrl": "https://www.stvf.com/content?aid=101260627095433840491844059009029312",
+        "officialArchiveUrl": "https://www.stvf.com/"
+      }
     },
     {
       "id": "golden-eagle",
@@ -1651,12 +2582,197 @@
       "intro": "中国电视艺术领域的重要奖项，涵盖电视剧作品与电视艺术工作者等类别。",
       "officialUrl": "https://www.cflac.org.cn/",
       "archiveUrl": "https://www.cflac.org.cn/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第33届（2026）",
+          "jury": "中国电视艺术家协会组织评选；具体评审名单以当届官方评审公告为准。",
+          "theme": "本届奖项覆盖电视剧、电视纪录片、综艺（文艺）节目、动画片等类别。",
+          "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html",
+          "officialSourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html",
+          "films": [
+            {
+              "title": "生命树",
+              "awards": [
+                "最佳电视剧",
+                "最佳电视剧编剧",
+                "最佳女配角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "山花烂漫时",
+              "awards": [
+                "优秀电视剧",
+                "最佳女主角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "太平年",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "生万物",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "西北岁月",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "我的阿勒泰",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "我是刑警",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "沉默的荣耀",
+              "awards": [
+                "优秀电视剧",
+                "最佳男主角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "浴血荣光",
+              "awards": [
+                "优秀电视剧",
+                "最佳导演",
+                "最佳男配角"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "左宗棠收复新疆",
+              "awards": [
+                "最佳电视纪录片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "胜利",
+              "awards": [
+                "最佳电视纪录片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "非遗里的中国",
+              "awards": [
+                "最佳电视综艺（文艺）节目"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "新大头儿子和小头爸爸——带你看中国（第一季）",
+              "awards": [
+                "最佳电视动画片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            }
+          ],
+          "otherAwards": [
+            {
+              "title": "文化的力量——习近平文化思想在浙江的溯源与实践",
+              "award": "金鹰奖组委会特别荣誉",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "非遗里的中国",
+              "award": "最佳电视综艺（文艺）节目",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            },
+            {
+              "title": "2024中国广播电视精品盛典",
+              "award": "最佳电视节目主持人",
+              "creator": "李杨薇",
+              "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+            }
+          ]
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电视奖项",
       "section": "电视奖项",
       "sortOrder": 500,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026,
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第33届（2026）",
+        "note": "中国文艺网官方公布第33届金鹰奖完整结果，已录入最佳电视剧、8部优秀电视剧、导演、编剧、男女演员、纪录片、综艺、主持人与动画奖项。",
+        "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html",
+        "officialArchiveUrl": "https://www.cflac.org.cn/"
+      }
     },
     {
       "id": "feitian",
@@ -1668,12 +2784,232 @@
       "intro": "中国电视剧领域的重要专业评奖，表彰优秀电视剧作品及相关创作人员。",
       "officialUrl": "https://www.nrta.gov.cn/",
       "archiveUrl": "https://www.nrta.gov.cn/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "edition": "第35届（2026）",
+          "jury": "国家广播电视总局主办，由评审委员会评选；官方未在获奖公告中单列完整评委名单。",
+          "theme": "本届共评出16部优秀电视剧及4个单项奖。",
+          "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html",
+          "officialSourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html",
+          "films": [
+            {
+              "title": "西北岁月",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "生万物",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "山花烂漫时",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "我是刑警",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "日光之城",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "海天雄鹰",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "春风化雨",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "我的阿勒泰",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "南来北往",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "小巷人家",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "国色芳华",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "沉默的荣耀",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "归队",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "浴血荣光",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "反人类暴行",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "我们的河山",
+              "awards": [
+                "优秀电视剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            }
+          ],
+          "otherAwards": [
+            {
+              "title": "沉默的荣耀",
+              "award": "优秀编剧奖",
+              "creator": "卢敏、张玉、王昊天、刘菁芸",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "生万物、海天雄鹰",
+              "award": "优秀导演奖",
+              "creator": "刘家成",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "山花烂漫时",
+              "award": "优秀女演员奖",
+              "creator": "宋佳",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            },
+            {
+              "title": "浴血荣光",
+              "award": "优秀男演员奖",
+              "creator": "王仁君",
+              "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html"
+            }
+          ]
+        }
+      ],
       "archiveStatus": "获奖档案待补录",
       "subcategory": "电视奖项",
       "section": "电视奖项",
       "sortOrder": 500,
-      "latestVerifiedAwardYear": null
+      "latestVerifiedAwardYear": 2026,
+      "latestEdition": {
+        "year": 2026,
+        "edition": "第35届（2026）",
+        "note": "国家广播电视总局公布第35届飞天奖获奖结果，已录入16部优秀电视剧及4项单项奖；单项奖与作品的对应关系已按官方公告分开记录，完整主创资料待补。",
+        "sourceUrl": "https://www.nrta.gov.cn/art/2026/10/9/art_114_74183.html",
+        "officialArchiveUrl": "https://www.nrta.gov.cn/"
+      }
     },
     {
       "id": "cannes",
@@ -8850,9 +10186,9 @@
     "评委会名单与年度主题仅录入官方明确公布的信息；奥斯卡等非评审团制奖项将说明其投票机制，不虚构评委或主题。",
     "影片制片国家、导演、编剧及剧情简介需要逐项核验；未完成核验的字段明确标注待补，不以推测填充。"
   ],
-  "coverageNote": "截至2026年12月5日，目录共收录65项国际电影节展与重要电影、电视、文学及综合文艺奖项；其中49项已录入2026届获奖档案（含待补录档案中已核验的部分结果，完整度以各条档案状态为准；官方公告为主，个别资料以行业媒体报道与官方届次资料交叉核验），另有2025届最新可核验档案。全库当前含580条影片获奖记录。所有65项均已登记档案状态与排序；非竞赛型节展不虚构竞赛奖项，尚未核实的获奖名单明确标记待补录。历史年度档案仍在按官方来源逐届补充，不将入围、展映或产业项目奖误记为影片获奖。",
+  "coverageNote": "截至2026年12月5日，节展目录共65项，按地区与类别分层管理；其中55项已录入2026届获奖档案，另补充第九届鲁迅文学奖（35部作品）、第十一届茅盾文学奖（5部作品）、第十七届“五个一工程”奖已核验的网络文学作品及第二十届华表奖完整优秀故事片名单。全库已录入694条电影、电视及文学获奖作品记录。部分条目仍保留“获奖档案待补录”状态，表示完整门类、主创/作者资料或直接官方来源仍需补充核验。",
   "pendingUpdates": [],
-  "checkedAt": "2026-12-04T15:53:34.139Z",
+  "checkedAt": "2026-12-05T00:00:00.000Z",
   "discoverySummary": {
     "checkedAt": "2026-12-04T15:53:34.139Z",
     "festivalsChecked": 56,

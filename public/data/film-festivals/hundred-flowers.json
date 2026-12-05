@@ -1,0 +1,124 @@
+{
+  "id": "hundred-flowers",
+  "name": "大众电影百花奖",
+  "region": "中国",
+  "category": "电影奖项",
+  "tier": "全国性电影观众评选奖项",
+  "startYear": 1962,
+  "intro": "由观众投票评选的中国电影重要奖项，关注年度优秀影片及电影工作者。",
+  "officialUrl": "https://www.cgrhfff.com/",
+  "archiveUrl": "https://www.cgrhfff.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第38届（2026）",
+      "jury": "由观众投票评选；本届评选机制与投票细则以主办方公告为准。",
+      "theme": "官方未单列年度主题；按最佳影片、优秀影片及个人奖项归档。",
+      "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+      "officialSourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+      "films": [
+        {
+          "title": "哪吒之魔童闹海",
+          "awards": [
+            "最佳影片"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "惊蛰无声",
+          "awards": [
+            "优秀影片"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "南京照相馆",
+          "awards": [
+            "最佳编剧"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "长安的荔枝",
+          "awards": [
+            "最佳导演"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "小小的我",
+          "awards": [
+            "最佳男主角"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "破·地狱",
+          "awards": [
+            "最佳女主角"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "抓娃娃",
+          "awards": [
+            "最佳女配角"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        },
+        {
+          "title": "镖人：风起大漠",
+          "awards": [
+            "最佳新人"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+        }
+      ],
+      "otherAwards": []
+    }
+  ],
+  "archiveStatus": "获奖档案待补录",
+  "subcategory": "电影奖项",
+  "section": "电影奖项",
+  "sortOrder": 30,
+  "latestVerifiedAwardYear": 2026,
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第38届（2026）",
+    "note": "国家电影局公布第38届完整获奖名单，已录入最佳影片、优秀影片及个人主要奖项；后续补充作品主创、影片简介和完整奖项分项。",
+    "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+    "officialArchiveUrl": "https://www.cgrhfff.com/"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "shanghai",
+  "name": "上海国际电影节",
+  "region": "中国",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1993,
+  "intro": "中国重要国际电影节，以金爵奖为核心，兼具展映和电影市场功能。",
+  "officialUrl": "https://www.siff.com/",
+  "archiveUrl": "https://www.siff.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第28届（2026）",
+      "jury": "金爵奖官方获奖名单涵盖主竞赛、亚洲新人、动画、纪录片与短片单元。",
+      "theme": "收录金爵奖主竞赛单元主要影片奖项及官方公布的制片地区、导演信息。",
+      "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html",
+      "films": [
+        {
+          "title": "Atlantic Rhapsody",
+          "awards": [
+            "金爵奖·最佳影片",
+            "金爵奖·最佳摄影"
+          ],
+          "country": "中国",
+          "director": "钟凯峰",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+        },
+        {
+          "title": "Iluminada",
+          "awards": [
+            "金爵奖·评委会大奖"
+          ],
+          "country": "比利时",
+          "director": "Nicolás Rincón Gille",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+        },
+        {
+          "title": "Halima",
+          "awards": [
+            "金爵奖·最佳导演（Yassine El Idrissi）",
+            "金爵奖·最佳女演员（Khadija Amari）"
+          ],
+          "country": "摩洛哥",
+          "director": "Yassine El Idrissi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+        },
+        {
+          "title": "Secret in the Box",
+          "awards": [
+            "金爵奖·最佳男演员（张颂文）"
+          ],
+          "country": "中国内地、中国香港",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+        },
+        {
+          "title": "Night of Blindness",
+          "awards": [
+            "金爵奖·最佳编剧（Reis Çelik）"
+          ],
+          "country": "土耳其、德国",
+          "director": "Reis Çelik",
+          "writer": "Reis Çelik",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+        },
+        {
+          "title": "The Miserable Mother",
+          "awards": [
+            "金爵奖·艺术贡献奖"
+          ],
+          "country": "德国、法国",
+          "director": "Susanne Heinrich",
+          "writer": "Susanne Heinrich",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第28届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+    "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 60
+}

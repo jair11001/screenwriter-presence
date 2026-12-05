@@ -1,0 +1,231 @@
+{
+  "id": "jeonju",
+  "name": "全州国际电影节",
+  "region": "亚洲",
+  "category": "独立与实验电影",
+  "tier": "国际重要节展",
+  "startYear": 2000,
+  "intro": "韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。",
+  "officialUrl": "https://www.jeonjufest.kr/",
+  "archiveUrl": "https://www.jeonjufest.kr/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第27届（2026）",
+      "jury": "官方国际竞赛、韩国竞赛、短片竞赛及特别奖项分别设立评审团。",
+      "theme": "收录国际竞赛、韩国竞赛、韩国短片竞赛及NETPAC等特别奖项。",
+      "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617",
+      "films": [
+        {
+          "title": "The Night Is Fading Away",
+          "awards": [
+            "国际竞赛·大奖"
+          ],
+          "country": "阿根廷",
+          "director": "Ezequiel Salinas、Ramiro Sonzini",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Chronovisor",
+          "awards": [
+            "国际竞赛·最佳影片奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Jack Auen、Kevin Walker",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "The Visitor",
+          "awards": [
+            "国际竞赛·评审团特别奖"
+          ],
+          "country": "立陶宛",
+          "director": "Vytautas Katkus",
+          "writer": "Vytautas Katkus",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Michiyuki - Voices of Time",
+          "awards": [
+            "国际竞赛·特别提及"
+          ],
+          "country": "日本",
+          "director": "Nakao Hiromichi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "The Summer That Slipped Away",
+          "awards": [
+            "韩国竞赛·大奖"
+          ],
+          "country": "韩国",
+          "director": "Lee Seonyeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Karma",
+          "awards": [
+            "韩国竞赛·评审团特别奖；纪录片奖"
+          ],
+          "country": "韩国",
+          "director": "Kim Myunwoo",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Water Deer",
+          "awards": [
+            "韩国竞赛·Nongshim Shin Ramyun奖"
+          ],
+          "country": "韩国",
+          "director": "Yu Soyoung",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "INSOMNIA",
+          "awards": [
+            "韩国竞赛·演员奖（Ki Jinwoo）"
+          ],
+          "country": "韩国",
+          "director": "So Seong-seop",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Living Through the Same Season",
+          "awards": [
+            "韩国竞赛·演员奖（Yeo Daehyun）；CGV奖"
+          ],
+          "country": "韩国",
+          "director": "Goh Seng-hyeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Touch, took",
+          "awards": [
+            "韩国短片竞赛·大奖"
+          ],
+          "country": "韩国",
+          "director": "Tae Jiwon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Memil",
+          "awards": [
+            "韩国短片竞赛·最佳导演"
+          ],
+          "country": "韩国",
+          "director": "Kim Jungmin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Sales log",
+          "awards": [
+            "韩国短片竞赛·评审团特别奖"
+          ],
+          "country": "韩国",
+          "director": "Kang Mina",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Post poo drop",
+          "awards": [
+            "韩国短片竞赛·Aero K奖"
+          ],
+          "country": "韩国",
+          "director": "Kang Seungho",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Whale Hunting",
+          "awards": [
+            "韩国短片竞赛·Aero K奖"
+          ],
+          "country": "韩国",
+          "director": "Ryu Dohyeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Dark Beginnings",
+          "awards": [
+            "特别单元·FUJIFILM Korea奖"
+          ],
+          "country": "韩国",
+          "director": "Mun Jeonghyun",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Numb",
+          "awards": [
+            "特别单元·NETPAC奖"
+          ],
+          "country": "日本",
+          "director": "Uchiyama Takuya",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "Halo",
+          "awards": [
+            "特别单元·墨西哥国家电影资料馆发行支持奖"
+          ],
+          "country": "韩国",
+          "director": "Roh Youngwan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        },
+        {
+          "title": "The Yearbook: Waiting for the Teacher",
+          "awards": [
+            "特别单元·J Vision奖"
+          ],
+          "country": "韩国",
+          "director": "Kim Jongkwan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第27届（2026）",
+    "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+    "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "独立与实验电影",
+  "section": "电影节展",
+  "sortOrder": 40
+}

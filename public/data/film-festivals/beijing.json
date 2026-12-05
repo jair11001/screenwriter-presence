@@ -1,0 +1,103 @@
+{
+  "id": "beijing",
+  "name": "北京国际电影节",
+  "region": "中国",
+  "category": "综合节展与创投",
+  "tier": "中国重要节展",
+  "startYear": 2011,
+  "intro": "中国重要国际电影节展，涵盖天坛奖、北京展映、项目创投和产业交流。",
+  "officialUrl": "https://www.bjiff.com/",
+  "archiveUrl": "https://www.bjiff.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第16届（2026）",
+      "jury": "天坛奖评委会由朱丽叶·比诺什担任主席，官方公布十项天坛奖获奖结果。",
+      "theme": "收录天坛奖最佳影片、导演、编剧、表演及艺术贡献等主要获奖影片。",
+      "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html",
+      "films": [
+        {
+          "title": "Dragonfly",
+          "awards": [
+            "天坛奖·最佳影片",
+            "天坛奖·最佳编剧",
+            "天坛奖·最佳女演员"
+          ],
+          "country": "英国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+        },
+        {
+          "title": "Justa",
+          "awards": [
+            "天坛奖·最佳女配角",
+            "天坛奖·最佳艺术贡献"
+          ],
+          "country": "葡萄牙、法国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+        },
+        {
+          "title": "Our Girls",
+          "awards": [
+            "天坛奖·最佳导演"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+        },
+        {
+          "title": "All The Good Eyes",
+          "awards": [
+            "天坛奖·最佳男演员",
+            "天坛奖·最佳男配角"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+        },
+        {
+          "title": "Embers",
+          "awards": [
+            "天坛奖·最佳摄影"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+        },
+        {
+          "title": "Supporting Role",
+          "awards": [
+            "天坛奖·最佳音乐"
+          ],
+          "country": "格鲁吉亚、爱沙尼亚、土耳其",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第16届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
+    "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "综合节展与创投",
+  "section": "电影节展",
+  "sortOrder": 70
+}

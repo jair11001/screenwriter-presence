@@ -1,0 +1,77 @@
+{
+  "id": "bfi-london",
+  "name": "英国电影协会伦敦电影节",
+  "region": "欧洲",
+  "category": "国际重要展映",
+  "tier": "国际重要节展",
+  "startYear": 1957,
+  "intro": "英国重要国际电影节，展示全球年度影片与英国本土创作。",
+  "officialUrl": "https://www.bfi.org.uk/london-film-festival",
+  "archiveUrl": "https://www.bfi.org.uk/london-film-festival",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第70届（2026）",
+      "jury": "官方获奖公告列出Official Competition、First Feature、Documentary及Short Film四个竞赛单元。",
+      "theme": "收录最佳影片、萨瑟兰奖、格里尔森奖与短片奖。",
+      "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/",
+      "films": [
+        {
+          "title": "Imperium",
+          "awards": [
+            "官方竞赛·最佳影片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Sergei Loznitsa",
+          "writer": "Sergei Loznitsa",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
+        },
+        {
+          "title": "9 Temples to Heaven",
+          "awards": [
+            "首部长片竞赛·萨瑟兰奖"
+          ],
+          "country": "泰国",
+          "director": "Sompot Chidgasornpongse",
+          "writer": "Sompot Chidgasornpongse",
+          "synopsis": "影片以家庭、信仰与生命循环为线索，呈现一段平静而富有人情味的旅程。",
+          "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
+        },
+        {
+          "title": "Concrete Land",
+          "awards": [
+            "纪录片竞赛·格里尔森奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Asmahan Bkerat",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
+        },
+        {
+          "title": "Aman",
+          "awards": [
+            "短片竞赛·最佳短片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Rahul Roye",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第70届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
+    "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际重要展映",
+  "section": "电影节展",
+  "sortOrder": 100
+}

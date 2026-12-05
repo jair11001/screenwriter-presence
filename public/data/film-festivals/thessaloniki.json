@@ -1,0 +1,77 @@
+{
+  "id": "thessaloniki",
+  "name": "塞萨洛尼基国际电影节",
+  "region": "欧洲",
+  "category": "地区综合节展",
+  "tier": "国际重要节展",
+  "startYear": 1960,
+  "intro": "希腊重要国际电影节，关注欧洲及地中海地区电影与新导演。",
+  "officialUrl": "https://www.filmfestival.gr/",
+  "archiveUrl": "https://www.filmfestival.gr/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第67届（2026）",
+      "jury": "官方闭幕新闻稿公布Arrivals、Meet the Neighbors+及Film Forward三大竞赛单元结果。",
+      "theme": "收录三个竞赛单元的金亚历山大奖项及表演奖。",
+      "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/",
+      "films": [
+        {
+          "title": "A Day in the Life of Jo: Chapter Phaedra",
+          "awards": [
+            "Arrivals国际竞赛·金亚历山大奖"
+          ],
+          "country": "希腊",
+          "director": "Jacqueline Lentzou",
+          "writer": "Jacqueline Lentzou",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
+        },
+        {
+          "title": "Dua",
+          "awards": [
+            "Meet the Neighbors+国际竞赛·金亚历山大奖"
+          ],
+          "country": "科索沃",
+          "director": "Blerta Basholli",
+          "writer": "Blerta Basholli",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
+        },
+        {
+          "title": "I Plant My Hand in the Garden",
+          "awards": [
+            "Film Forward国际竞赛·金亚历山大奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Boris Hadžija、Hoda Taheri",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
+        },
+        {
+          "title": "Les Indes",
+          "awards": [
+            "Arrivals国际竞赛·最佳导演（Pauline Julier、Nicolas Chapoulier）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Pauline Julier、Nicolas Chapoulier",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第67届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
+    "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "地区综合节展",
+  "section": "电影节展",
+  "sortOrder": 140
+}

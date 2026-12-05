@@ -1,0 +1,102 @@
+{
+  "id": "tribeca",
+  "name": "翠贝卡电影节",
+  "region": "北美",
+  "category": "综合节展",
+  "tier": "国际重要节展",
+  "startYear": 2002,
+  "intro": "纽约重要综合影像节展，覆盖剧情片、纪录片、短片、电视与沉浸式内容。",
+  "officialUrl": "https://tribecafilm.com/",
+  "archiveUrl": "https://tribecafilm.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第25届（2026）",
+      "jury": "官方获奖公告按美国剧情、国际剧情、纪录片、Viewpoints、短片及新导演等竞赛单元公布结果。",
+      "theme": "收录主要长片竞赛、表演、编剧、纪录片及短片奖。",
+      "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners",
+      "films": [
+        {
+          "title": "Cotton Fever",
+          "awards": [
+            "美国剧情长片·创始人奖最佳影片",
+            "美国剧情长片·最佳摄影"
+          ],
+          "country": "美国",
+          "director": "Daniel Blake Schwartz",
+          "writer": "Daniel Blake Schwartz",
+          "synopsis": "官方获奖公告将影片描述为一部关于成瘾、亲密关系与自我毁损的剧情长片。",
+          "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+        },
+        {
+          "title": "Jail Time Records",
+          "awards": [
+            "纪录片竞赛·最佳纪录长片",
+            "Albert Maysles奖·最佳纪录片新导演"
+          ],
+          "country": "喀麦隆、美国",
+          "director": "Dione Roach、Steve Happi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "影片记录喀麦隆一所拥挤监狱内建立的音乐录音室，呈现被监禁者通过音乐表达自我的经历。",
+          "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+        },
+        {
+          "title": "Summer of Three",
+          "awards": [
+            "美国剧情长片·最佳表演",
+            "美国剧情长片·最佳剧本"
+          ],
+          "country": "波多黎各",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+        },
+        {
+          "title": "Zejtune",
+          "awards": [
+            "国际剧情长片·最佳剧本"
+          ],
+          "country": "马耳他、德国、卡塔尔",
+          "director": "Alex Camilleri",
+          "writer": "Alex Camilleri",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+        },
+        {
+          "title": "Crocodile",
+          "awards": [
+            "Viewpoints奖"
+          ],
+          "country": "尼日利亚、新西兰",
+          "director": "The Critics、Pietra Brettkelly",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+        },
+        {
+          "title": "32B",
+          "awards": [
+            "短片竞赛·最佳剧情短片"
+          ],
+          "country": "埃及",
+          "director": "Mohamed Taher",
+          "writer": "Mohamed Taher",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第25届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
+    "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "综合节展",
+  "section": "电影节展",
+  "sortOrder": 50
+}

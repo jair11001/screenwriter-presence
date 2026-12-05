@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -32,7 +32,9 @@ if (eventHandlers.length) scriptSources.push("'unsafe-hashes'")
 for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 
 const requiredCacheRules = [
-  '/data/film-festivals.json',
+  '/data/film-festivals-index.json',
+  '/data/film-festivals/*',
+  '/data/film-festivals-pending.json',
   '/data/screenwriting-library.json',
   '/data/submissions-weekly.json',
 ]
@@ -70,10 +72,29 @@ await Promise.all([
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 
-const dataFiles = ['film-festivals.json', 'screenwriting-library.json', 'submissions-weekly.json']
+const dataFiles = ['film-festivals-index.json', 'film-festivals-pending.json', 'screenwriting-library.json', 'submissions-weekly.json']
+const parsed = {}
 for (const file of dataFiles) {
   const raw = await readFile(resolve(output, 'data', file), 'utf8')
-  JSON.parse(raw)
+  parsed[file] = JSON.parse(raw)
+}
+const festivalIndex = parsed['film-festivals-index.json']
+if (festivalIndex.version !== 2 || festivalIndex.festivalCount !== 65 || festivalIndex.festivals?.length !== 65) {
+  throw new Error('The public festival index must contain 65 summary records.')
+}
+const totalFestivalRecords = festivalIndex.festivals.reduce((sum, item) => sum + Number(item.recordCount || item.filmRecordCount || 0), 0)
+if (totalFestivalRecords < 679) {
+  throw new Error('The public festival index must expose at least 679 film, television and literary work records.')
+}
+if (festivalIndex.festivals.some(item => Object.hasOwn(item, 'awards'))) {
+  throw new Error('Festival award detail must be loaded from per-festival data, not bundled in the directory index.')
+}
+const festivalDetails = await readdir(resolve(output, 'data', 'film-festivals'))
+if (festivalDetails.filter(name => name.endsWith('.json')).length !== 65) {
+  throw new Error('The public festival archive must contain exactly 65 on-demand detail files.')
+}
+if (await readFile(resolve(output, 'data', 'film-festivals.json'), 'utf8').then(() => true).catch(() => false)) {
+  throw new Error('The monolithic public festival archive must not be shipped.')
 }
 
 const builtHtml = await readFile(resolve(output, 'index.html'), 'utf8')

@@ -1,0 +1,198 @@
+{
+  "id": "oscars",
+  "name": "奥斯卡金像奖（美国电影艺术与科学学院奖）",
+  "region": "北美",
+  "category": "国际电影奖项",
+  "tier": "全球主流电影奖项",
+  "startYear": 1929,
+  "intro": "由美国电影艺术与科学学院主办的年度电影奖项。自1929年首届颁奖以来，奖项覆盖最佳影片、导演、表演、编剧、技术部门、纪录片与动画等类别。奥斯卡并非电影节竞赛，不设单一评审团；获奖结果由学院相应成员依规则投票产生。",
+  "officialUrl": "https://www.oscars.org/oscars",
+  "archiveUrl": "https://awardsdatabase.oscars.org/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第98届（表彰2025年上映影片）",
+      "jury": "美国电影艺术与科学学院相应分支及合资格成员依各奖项规则投票；非评审团制。",
+      "theme": "学院未设官方年度主题。",
+      "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026",
+      "films": [
+        {
+          "title": "One Battle After Another（《一战再战》）",
+          "awards": [
+            "最佳影片",
+            "最佳导演（保罗·托马斯·安德森）",
+            "最佳改编剧本（保罗·托马斯·安德森）",
+            "最佳男配角（西恩·潘）",
+            "最佳剪辑",
+            "最佳选角"
+          ],
+          "country": "美国",
+          "director": "保罗·托马斯·安德森",
+          "writer": "保罗·托马斯·安德森",
+          "synopsis": "一名前革命者为寻找并保护女儿重新卷入旧日政治冲突，个人关系与时代暴力交织。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Sinners（《罪人》）",
+          "awards": [
+            "最佳原创剧本（瑞恩·库格勒）",
+            "最佳男主角（迈克尔·B·乔丹）",
+            "最佳摄影",
+            "最佳原创配乐"
+          ],
+          "country": "美国",
+          "director": "瑞恩·库格勒",
+          "writer": "瑞恩·库格勒",
+          "synopsis": "一对双胞胎兄弟回到密西西比经营音乐酒馆，却在家族记忆与超自然威胁中遭遇生存危机。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "KPop Demon Hunters（《K-POP：猎魔女团》）",
+          "awards": [
+            "最佳动画长片",
+            "最佳原创歌曲（Golden）"
+          ],
+          "country": "美国",
+          "director": "玛吉·康、克里斯·阿佩尔汉斯",
+          "writer": "待核验（须依据影片片尾编剧署名确认）",
+          "synopsis": "一支走红的K-pop女团在舞台之外承担秘密使命，以音乐与团队协作对抗超自然威胁。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Frankenstein（《弗兰肯斯坦》）",
+          "awards": [
+            "最佳制作设计",
+            "最佳服装设计",
+            "最佳化妆与发型设计"
+          ],
+          "country": "美国、墨西哥",
+          "director": "吉尔莫·德尔·托罗",
+          "writer": "吉尔莫·德尔·托罗",
+          "synopsis": "科学家创造出生命后，创造者与造物之间的关系演变为关于孤独、责任与人性边界的悲剧。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Hamnet（《哈姆奈特》）",
+          "awards": [
+            "最佳女主角（杰西·巴克利）"
+          ],
+          "country": "英国、美国",
+          "director": "赵婷",
+          "writer": "赵婷、玛吉·奥法雷尔",
+          "synopsis": "以莎士比亚家庭经历为背景，描绘丧子之痛、婚姻关系与艺术创作之间的情感联系。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "F1（《F1：狂飙飞车》）",
+          "awards": [
+            "最佳音响"
+          ],
+          "country": "美国",
+          "director": "约瑟夫·科辛斯基",
+          "writer": "埃伦·克鲁格",
+          "synopsis": "一位曾经的赛车明星重返一级方程式赛场，与年轻队友并肩作战，帮助车队重回竞争行列。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Avatar: Fire and Ash（《阿凡达：火与烬》）",
+          "awards": [
+            "最佳视觉效果"
+          ],
+          "country": "美国",
+          "director": "詹姆斯·卡梅隆",
+          "writer": "詹姆斯·卡梅隆、瑞克·杰法、阿曼达·西尔弗等",
+          "synopsis": "杰克与奈蒂莉一家在潘多拉面对新的部族冲突与生态威胁，故事继续拓展纳美人的社会与世界。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Sentimental Value（《情感价值》）",
+          "awards": [
+            "最佳国际影片（挪威代表作）"
+          ],
+          "country": "挪威",
+          "director": "约阿希姆·提尔",
+          "writer": "约阿希姆·提尔、埃斯基尔·沃格特",
+          "synopsis": "一对姐妹与疏远多年的父亲重新相遇，家庭记忆、艺术创作和代际关系逐渐交织。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Mr. Nobody Against Putin",
+          "awards": [
+            "最佳纪录长片"
+          ],
+          "country": "丹麦、捷克等",
+          "director": "大卫·博伦斯坦",
+          "writer": "非虚构纪录作品；传统编剧署名待核验",
+          "synopsis": "通过一名俄罗斯学校教师的影像记录，观察战争背景下学校生活与国家宣传对日常生活的影响。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "All the Empty Rooms",
+          "awards": [
+            "最佳纪录短片"
+          ],
+          "country": "美国",
+          "director": "乔舒亚·塞夫特尔",
+          "writer": "非虚构纪录短片；传统编剧署名待核验",
+          "synopsis": "以儿童因枪支暴力失去生命后的空房间为线索，呈现家庭创伤与公共议题。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "The Girl Who Cried Pearls",
+          "awards": [
+            "最佳动画短片"
+          ],
+          "country": "加拿大",
+          "director": "克里斯·拉维斯、麦切克·什切尔博夫斯基",
+          "writer": "克里斯·拉维斯、麦切克·什切尔博夫斯基",
+          "synopsis": "以寓言式动画讲述一名女孩的眼泪与一段关于贪欲、情感和命运的故事。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "The Singers",
+          "awards": [
+            "最佳真人短片（并列）"
+          ],
+          "country": "美国",
+          "director": "萨姆·A·戴维斯",
+          "writer": "萨姆·A·戴维斯、杰克·皮亚特",
+          "synopsis": "一群陌生人在酒吧通过歌声建立短暂联结，日常空间成为情感交流现场。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Two People Exchanging Saliva",
+          "awards": [
+            "最佳真人短片（并列）"
+          ],
+          "country": "法国",
+          "director": "亚历山大·辛格、娜塔莉·穆斯特亚塔",
+          "writer": "亚历山大·辛格、娜塔莉·穆斯特亚塔",
+          "synopsis": "在亲密接触受到严苛规训的反乌托邦社会里，两个人之间的微小越界引发连锁变化。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        },
+        {
+          "title": "Weapons（《凶器》）",
+          "awards": [
+            "最佳女配角（艾米·马迪根）"
+          ],
+          "country": "美国",
+          "director": "扎克·克雷格",
+          "writer": "扎克·克雷格",
+          "synopsis": "一座小镇发生儿童集体失踪事件，居民在恐惧与猜疑中追寻事件背后的真相。",
+          "sourceUrl": "https://www.oscars.org/oscars/ceremonies/2026"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第98届（2026）",
+    "note": "已录入第98届奥斯卡主要获奖影片。奥斯卡为学院奖项而非电影节竞赛，评选机制与节展评审团不同。",
+    "sourceUrl": "https://awardsdatabase.oscars.org/"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际电影奖项",
+  "section": "电影奖项",
+  "sortOrder": 1
+}

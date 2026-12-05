@@ -1,6 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { splitFestivalArchive } from "./split-festival-archive.mjs";
 
-const FILE = new URL("../public/data/film-festivals.json", import.meta.url);
+const FILE = new URL("../data/film-festivals.json", import.meta.url);
 const data = JSON.parse(await readFile(FILE, "utf8"));
 const now = new Date();
 const stamp = now.toISOString();
@@ -102,4 +103,5 @@ data.discoverySummary = {
   policy: "Official-host candidates only; award data is not published until film-level facts and edition metadata are verified."
 };
 await writeFile(FILE, JSON.stringify(data, null, 2) + "\n", "utf8");
-console.log(JSON.stringify(data.discoverySummary, null, 2));
+const splitSummary = await splitFestivalArchive(data);
+console.log(JSON.stringify({ ...data.discoverySummary, ...splitSummary }, null, 2));

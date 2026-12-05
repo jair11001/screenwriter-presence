@@ -1,0 +1,24 @@
+{
+  "id": "new-york-asian",
+  "name": "纽约亚洲电影节",
+  "region": "北美",
+  "category": "亚洲电影专项",
+  "tier": "地区重要节展",
+  "startYear": 2002,
+  "intro": "北美重要亚洲电影展映平台，推动东亚与东南亚类型及作者电影传播。",
+  "officialUrl": "https://www.nyaff.org/",
+  "archiveUrl": "https://www.nyaff.org/",
+  "awards": [],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第25届（2026）",
+    "note": "NYAFF官方2026年第二轮新闻稿确认第25届于2026年7月10日至26日举行，并说明Uncaged获奖者将在7月26日闭幕颁奖礼公布。当前可访问的官方2026新闻稿仍以片单与提名为主，尚未找到正式获奖公告或完整获奖名单，因此暂不根据非官方转述补录。",
+    "sourceUrl": "https://www.nyaff.org/press-release/2026-2",
+    "officialArchiveUrl": "https://www.nyaff.org/nyaff26/schedule"
+  },
+  "archiveStatus": "获奖档案待补录",
+  "latestVerifiedAwardYear": null,
+  "subcategory": "亚洲电影专项",
+  "section": "电影节展",
+  "sortOrder": 130
+}
