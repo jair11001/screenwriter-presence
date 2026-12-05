@@ -317,7 +317,10 @@ assert.ok(html.includes('zhejiang-phoenix') && html.includes('hubei-golden-crane
 assert.ok(html.includes('entries.forEach(makeTrophy)') && html.includes('list.push(entry)') && html.includes('Array.isArray(raw)') && html.includes('button.dataset.awardRecord=String(index)') && !html.includes("'<small>'+award.level"), 'achievement awards must retain multiple wins per trophy and avoid level labels');
 assert.ok(html.includes("phoenix:'<path") && html.includes("crane:'<path") && html.includes("jiangsu:'<path"), 'each newly added provincial award must have its own trophy motif')
 assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
-assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('场景改写') && html.includes('jszc2023.pages.dev/'), 'login must randomize one of ten recreated classic-film scenes and link the production credit');
+assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('scene.title+" · 第"+scene.number+"场"'), 'login must randomly show one verified classic screenplay scene with its scene number');
+assert.equal((html.match(/sourceUrl:/g)||[]).length, 4, 'login classic-scene pool must contain exactly four sourced screenplay scenes');
+for (const title of ['《城南旧事》','《霸王别姬》','《饮食男女》','《阳光灿烂的日子》']) assert.ok(html.includes('title:"'+title+'"'), 'verified classic-scene pool must include '+title);
+assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
 assert.ok(worker.includes('estimatedMaxUsers') && worker.includes('estimatedRemainingUsers') && worker.includes('registrationUsePercent') && worker.includes('account_data_bytes'), 'admin metrics must expose storage-based registration capacity and remaining estimated users');
 assert.ok(html.includes('registrationRemaining') && html.includes('storageUse') && html.includes('REGISTRATION CAPACITY'), 'admin dashboard must visualize registration and cloud storage capacity');
