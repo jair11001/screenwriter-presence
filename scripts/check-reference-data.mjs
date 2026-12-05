@@ -28,8 +28,8 @@ assert.equal(new Set(unitKeys).size, expectedTypes.length, "each project type ha
 for (const type of expectedTypes) {
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
-assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
-assert.ok(festivals.festivals.every(f => f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl), "all festival entries must expose a sourced latest-edition record")
+assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
+assert.ok(festivals.festivals.every(f => (f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl) || (f.archiveStatus === "获奖档案待补录" && f.officialUrl)), "each entry must expose a sourced latest edition or an explicit pending archive state")
 assert.equal(library.books.length, 30, "screenwriting library must contain exactly 30 curated books");
 assert.equal(library.books.filter(book => book.group === "中国").length, 10, "screenwriting library must contain 10 China titles");
 assert.equal(library.books.filter(book => book.group === "世界").length, 20, "screenwriting library must contain 20 world titles");
@@ -37,7 +37,7 @@ assert.ok(library.selectionNote && library.books.every(book => book.title && boo
 assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
 assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
 
-assert.ok(festivals.festivals.every(f => ["已有获奖档案","获奖档案待补录","非竞赛型节展"].includes(f.archiveStatus)), "all festival entries must have an explicit archive status")
+assert.ok(festivals.festivals.every(f => ["已有获奖档案","获奖档案待补录","最新届次资料已录入 · 完整获奖档案待补录","非竞赛型节展"].includes(f.archiveStatus)), "all catalogue entries must have an explicit archive status")
 assert.ok(festivals.festivals.every(f => Number.isInteger(f.latestVerifiedAwardYear) || f.latestVerifiedAwardYear === null), "latest verified award year must be explicit")
 const award2026Count = festivals.festivals.filter(f => (f.awards || []).some(e => e.year === 2026)).length
 assert.ok(award2026Count >= 40, "2026 official award layers must cover at least forty festivals")
@@ -57,11 +57,16 @@ assert.ok(festivals.festivals.some(f => f.id === "hkiff" && f.awards.some(e => e
 assert.ok(festivals.festivals.some(f => f.id === "cairo" && f.awards.some(e => e.year === 2026 && e.officialArchiveUrl)), "Cairo 47th archive must distinguish official programme archive and award-list reporting")
 assert.equal(new Set(festivals.festivals.map(f => f.id)).size, festivals.festivals.length, "festival IDs are unique");
 assert.equal(festivals.festivals.filter(f => f.tier === "FIAPF A类（2026新体系）").length, 17, "17 FIAPF A-list festivals are marked");
+assert.ok(festivals.festivals.every(f => f.section && Number.isInteger(f.sortOrder)), "all catalogue entries have a normalized section and explicit rank");
+assert.deepEqual(festivals.festivals.filter(f => f.region === "北美").slice().sort((a,b) => a.sortOrder-b.sortOrder).slice(0,1).map(f => f.id), ["oscars"], "Oscars must lead the North America section");
+assert.ok(festivals.taxonomy?.sections?.some(x => x.id === "影视综合奖项") && festivals.taxonomy.sections.some(x => x.id === "电影奖项"), "normalized taxonomy includes film and cross-media awards");
+const goldenPanda = festivals.festivals.find(f => f.id === "golden-panda");
+assert.ok(goldenPanda && goldenPanda.region === "中国" && goldenPanda.section === "影视综合奖项" && goldenPanda.latestEdition?.year === 2025 && goldenPanda.latestEdition?.sourceUrl, "Golden Panda is classified as a cross-media award with sourced 2025 edition data");
 const archiveStatusCounts = festivals.festivals.reduce((counts, festival) => {
   counts[festival.archiveStatus] = (counts[festival.archiveStatus] || 0) + 1;
   return counts;
 }, {});
-assert.deepEqual(archiveStatusCounts, {"已有获奖档案":49,"获奖档案待补录":5,"非竞赛型节展":2}, "festival archive status totals must match the 56-entry catalogue");
+assert.deepEqual(archiveStatusCounts, {"已有获奖档案":49,"获奖档案待补录":13,"最新届次资料已录入 · 完整获奖档案待补录":1,"非竞赛型节展":2}, "archive status totals must match the 65-entry catalogue");
 const fantasticFest = festivals.festivals.find(f => f.id === "fantastic-fest");
 const fantasticEdition = fantasticFest && fantasticFest.awards.find(e => e.year === 2026);
 assert.ok(fantasticFest && fantasticFest.archiveStatus === "获奖档案待补录" && fantasticFest.latestVerifiedAwardYear === 2026, "Fantastic Fest 2026 must preserve its pending status while award-source discrepancy remains");
@@ -121,4 +126,4 @@ assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discov
 assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
 assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
 
-console.log("Reference data checks passed: 14 project formats, 56 festivals, 30 books (10 China + 20 world), and 40 writer profiles.");
+console.log("Reference data checks passed: 14 project formats, 65 awards/festivals, 30 books (10 China + 20 world), and 40 writer profiles.");
