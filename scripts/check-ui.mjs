@@ -350,13 +350,13 @@ assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') 
 
 assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("function wbDateBounds()"), "production workspace must use its own operational layout and bounded date pickers");
 assert.ok(html.includes('data-wb-action="history"') && html.includes('data-wb-action="export"') && html.includes('function wbChooseExport(sheet)') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(action==="export"&&selected){wbChooseExport(selected);return}'), 'production worksheet actions must expose history and a single export chooser in one toolbar row');
-assert.ok(html.includes('var selected=wbTemplate(category.value,this.value)') && html.includes('state.activeId=existing.id;renderProduction()') && html.includes('data-wb-action="clear"') && !html.includes('data-wb-action="create"') && !html.includes('data-wb-action="delete"') && !html.includes('data-wb-name'), 'selecting a worksheet template must display it immediately and replace create/delete with clear');
+assert.ok(html.includes('var chosen=selectedProject(),selected=wbTemplate(state.composerCategory,this.value)') && html.includes('state.activeId=created.id;wbScheduleSave("production");renderProduction()') && html.includes('data-wb-action="clear"') && !html.includes('data-wb-action="create"') && !html.includes('data-wb-action="delete"') && !html.includes('data-wb-name'), 'selecting a worksheet template must display it immediately and replace create/delete with clear');
 const wbTemplateStart = html.indexOf('var WB_PRODUCTION_TEMPLATES={');
-const wbTemplateEnd = html.indexOf('};', wbTemplateStart);
-const wbTemplateBlock = html.slice(wbTemplateStart, wbTemplateEnd + 2);
+const wbTemplateEnd = html.indexOf('function wbId()', wbTemplateStart);
+const wbTemplateBlock = html.slice(wbTemplateStart, wbTemplateEnd);
 const wbTemplateIds = [...wbTemplateBlock.matchAll(/\{id:"([^"]+)",name:"([^"]+)",desc:"([^"]+)",cols:\[/g)].map(match => match[1]);
 const wbTemplateCategories = [...wbTemplateBlock.matchAll(/^\s*"([^"]+)":\[/gm)].map(match => match[1]);
-assert.ok(wbTemplateCategories.length === 10 && wbTemplateIds.length >= 50 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must remain category-specific with unique IDs across all ten production categories');
+assert.ok(wbTemplateCategories.length === 14 && html.includes('WB_PRODUCTION_TEMPLATES["其他项目"]=[]') && wbTemplateIds.length === 132 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must expose 132 uniquely identified forms across all project-specific and shared categories');
 assert.ok(!html.includes('创建历史版本'), 'the UI must not expose a separate create-history action');
 assert.ok(html.includes("pitch-workspace") && css.includes("pitch-eligibility-note") && html.includes("pitch-material-grid") && html.includes("pitch-material-nav"), "pitch workspace must use its own application-material layout and navigation");
 assert.ok(css.includes("@media(max-width:1050px)") && css.includes("@media(max-width:760px)") && css.includes(".production-workspace .wb-table-wrap{width:100%;overflow:auto;") && css.includes(".production-workspace .wb-data-table{width:100%;min-width:1080px;"), "production workspace must preserve an editable table with responsive overflow handling");
