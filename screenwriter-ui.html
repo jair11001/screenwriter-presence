@@ -46,7 +46,7 @@ body>section{position:absolute;inset:0;min-width:0;min-height:0;padding-top:env(
 .word{font:500 15px var(--serif);letter-spacing:.4em}
 .hero h2{font:300 clamp(40px,5.2vw,78px)/1.25 var(--serif);margin:0;letter-spacing:.06em}.hero h2 em{font-style:normal;color:var(--gold2)}
 .slate{width:min(100%,560px);max-width:560px;padding:26px 30px;border:1px solid rgba(207,174,114,.2);border-left:3px solid var(--gold);border-radius:6px;background:rgba(0,0,0,.2);font:300 15px/2.05 var(--serif);min-height:210px;backdrop-filter:blur(8px);box-shadow:0 18px 50px rgba(0,0,0,.2)}.slate-source{margin-bottom:14px;color:var(--gold2);font-size:10px;letter-spacing:.14em;font-family:var(--sans)}
-.slate .sh{letter-spacing:.2em;color:var(--gold);font-weight:500}.slate .ch{text-align:center;letter-spacing:.5em;margin-top:6px}.slate .dl{text-align:center}
+.slate .sh{letter-spacing:.2em;color:var(--gold);font-weight:500}.slate-original{margin:5px 0 12px;color:var(--mute);font:11px/1.7 var(--sans);letter-spacing:.04em}.slate-excerpt{padding:7px 0;border-top:1px solid rgba(207,174,114,.16);border-bottom:1px solid rgba(207,174,114,.16);color:var(--tx)}.slate-summary{margin-top:10px;color:var(--mute);font:13px/1.85 var(--sans)}.slate-reference{display:inline-block;margin-top:12px;color:var(--gold2);font:11px/1.5 var(--sans);text-decoration:none}.slate-reference:hover{text-decoration:underline}.slate .ch{text-align:center;letter-spacing:.5em;margin-top:6px}.slate .dl{text-align:center}
 .caret{display:inline-block;width:1px;height:1.1em;background:var(--gold2);vertical-align:-3px;animation:cb 1s steps(1) infinite}@keyframes cb{50%{opacity:0}}
 .formside{display:grid;place-items:center;min-width:0;padding:0}
 .card{width:min(440px,100%);padding:clamp(30px,3.2vw,48px);background:linear-gradient(150deg,rgba(23,36,29,.96),rgba(12,20,16,.96));border:1px solid rgba(207,174,114,.2);border-radius:10px;backdrop-filter:blur(22px);box-shadow:0 34px 100px rgba(0,0,0,.48)}
@@ -1632,32 +1632,23 @@ $("af").addEventListener("submit",async function(e){
  }finally{b.disabled=false;b.removeAttribute("aria-busy");b.textContent=label;form.removeAttribute("aria-busy")}
 });
 var CLASSIC_SCENES=[
- {title:"《小城之春》",lines:[["sh","内景 · 旧宅 · 午后"],["","院子里的花开得很迟。她把茶放在桌上，没有问他什么时候走。"],["ch","玉纹"],["dl","有些话，隔了这么多年，还是不知道该从哪里说起。"]]},
- {title:"《一江春水向东流》",lines:[["sh","内景 · 灯火将尽 · 夜"],["","窗外传来远处的汽笛。她把孩子的衣领理好，桌上的饭已经凉了。"],["ch","素芬"],["dl","天亮以后，日子还得照常过。"]]},
- {title:"《城南旧事》",lines:[["sh","外景 · 胡同口 · 黄昏"],["","骆驼铃声渐渐远去。小英子站在门边，看大人们把话咽回去。"],["ch","英子"],["dl","我不知道他们为什么哭，只记得那天的风很大。"]]},
- {title:"《霸王别姬》",lines:[["sh","内景 · 戏台后台 · 夜"],["","锣鼓声停了。镜子里的人卸下一半妆，另一半还留在眼角。"],["ch","蝶衣"],["dl","戏唱完了，人却还在台上。"]]},
- {title:"《活着》",lines:[["sh","外景 · 田埂 · 日"],["","牛慢慢往前走。老人坐在田边歇气，像是把一辈子都放在了这条路上。"],["ch","福贵"],["dl","活着嘛，慢慢走，总能走到天黑。"]]},
- {title:"《阳光灿烂的日子》",lines:[["sh","外景 · 夏日街道 · 午后"],["","阳光落在空荡荡的院子里。少年骑车经过，车铃响得格外清脆。"],["ch","马小军"],["dl","那时候总觉得夏天不会结束。"]]},
- {title:"《饮食男女》",lines:[["sh","内景 · 厨房 · 傍晚"],["","锅里最后一道菜起了香气。几个人围着桌子，却各自想着没说出口的事。"],["ch","老朱"],["dl","菜凉了可以再热，话错过了就不一定了。"]]},
- {title:"《花样年华》",lines:[["sh","内景 · 长廊 · 夜"],["","楼梯间的灯忽明忽暗。两个人擦肩而过，谁也没有停下脚步。"],["ch","周慕云"],["dl","如果那时候多等一会儿，事情会不会不一样？"]]},
- {title:"《无间道》",lines:[["sh","内景 · 天台 · 阴天"],["","风吹动衣角。楼下车流没有停，天台上的沉默却越来越重。"],["ch","陈永仁"],["dl","我想做个好人，可有些路走进去就很难回头。"]]},
- {title:"《大红灯笼高高挂》",lines:[["sh","内景 · 深宅 · 夜"],["","灯笼一盏盏亮起来。院门合上，回廊里只剩下脚步声。"],["ch","颂莲"],["dl","这院子里，谁都知道规矩，却没人说得清规矩是谁定的。"]]}
+ {title:"《城南旧事》",number:1,heading:"胡同拐角的井窝子旁 · 外 · 日",original:"原剧本场次：1. 胡同拐角的井窝子旁 外 日",excerpt:"满地是水和冰",summary:"冬日胡同里，独轮水车往来，井边结着厚厚的冰柱。",sourceUrl:"https://www.esph.com.cn/docs/2025-04/6bd080ef125146d3bf254f52495ed731.pdf#page=40",sourceLabel:"电影剧本《城南旧事》（节选）"},
+ {title:"《霸王别姬》",number:1,heading:"剧院 · 日 · 内",original:"原剧本场次：1. 剧院 日 内",excerpt:"剧院闲置，没有一个观众。",summary:"大花脸与刀马旦重返空荡的剧院，与画外音交谈，谈起多年未同台的岁月。",sourceUrl:"https://www.juben.pro/writing/8-14352.html",sourceLabel:"华语剧本网·电影剧本《霸王别姬》"},
+ {title:"《饮食男女》",number:3,heading:"朱家 · 日 · 内",original:"原剧本场次：3 场 日／内景 朱家",excerpt:"朱家厨房宽敞明亮",summary:"剧本由朱家客厅的陈设转入厨房，交代老朱的家庭空间与日常生活环境。",sourceUrl:"https://www.juben.pro/writing/12-21498.html",sourceLabel:"华语剧本网·电影剧本《饮食男女》"},
+ {title:"《阳光灿烂的日子》",number:1,heading:"大院广场 · 日 · 外",original:"原完成台本标注：一、大院广场 日、外",excerpt:"天空（摇下）毛主席塑像半身。",summary:"广场塑像、礼堂前的队列与锣鼓声，构成影片开篇的大院集体场面。",sourceUrl:"https://surgery.matrix.jp/ent/movies/essay/yangguang.html",sourceLabel:"姜文《阳光灿烂的日子》完成台本"}
 ];
 var LOGIN_SCENE_TIMER=null;
 function startLoginScene(){
- if(!Array.isArray(CLASSIC_SCENES)||!$("typ"))return;
+ if(!Array.isArray(CLASSIC_SCENES)||!$(\"typ\"))return;
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
- var box=$("typ"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)],li=0,ci=0,el;
+ var box=$(\"typ\"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
  box.replaceChildren();
- var source=document.createElement("div");source.className="slate-source";source.textContent=scene.title+" · 场景改写";box.appendChild(source);
- function nx(){
-  if(li>=scene.lines.length)return;
-  if(!ci){el=document.createElement("div");el.className=scene.lines[li][0];box.appendChild(el)}
-  ci++;el.textContent=scene.lines[li][1].slice(0,ci);
-  if(ci>=scene.lines[li][1].length){li++;ci=0;LOGIN_SCENE_TIMER=setTimeout(nx,420)}
-  else LOGIN_SCENE_TIMER=setTimeout(nx,55);
- }
- LOGIN_SCENE_TIMER=setTimeout(nx,1000);
+ var source=document.createElement("div");source.className="slate-source";source.textContent=scene.title+" · 第"+scene.number+"场";box.appendChild(source);
+ var heading=document.createElement("div");heading.className="sh";heading.textContent=scene.heading;box.appendChild(heading);
+ var original=document.createElement("div");original.className="slate-original";original.textContent=scene.original;box.appendChild(original);
+ var excerpt=document.createElement("div");excerpt.className="slate-excerpt";excerpt.textContent="剧本摘录："+scene.excerpt;box.appendChild(excerpt);
+ var summary=document.createElement("div");summary.className="slate-summary";summary.textContent=scene.summary;box.appendChild(summary);
+ var link=document.createElement("a");link.className="slate-reference";link.href=scene.sourceUrl;link.target="_blank";link.rel="noopener noreferrer";link.textContent=scene.sourceLabel+" ↗";box.appendChild(link);
 }
 startLoginScene();
 
