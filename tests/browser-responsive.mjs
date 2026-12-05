@@ -382,7 +382,7 @@ try {
       buildDoc(renderer, null, {name:title,hint,templateId:title,renderer})
       const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
         .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
-      return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
+      return {projectType,title,kind:renderer,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || renderer==='script'}
     })
     ST.proj.type = 'Vlog'
     return results
