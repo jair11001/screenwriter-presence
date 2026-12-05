@@ -22,6 +22,7 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
       ADMIN_STORAGE_LIMIT_BYTES: ${{ vars.ADMIN_STORAGE_LIMIT_BYTES }}
+      ADMIN_USER_LIMIT: ${{ vars.ADMIN_USER_LIMIT }}
       ALLOWED_ORIGIN: https://screenwriter-presence.pages.dev
       PAGES_PROJECT: screenwriter-presence
 
@@ -45,6 +46,11 @@ jobs:
           if [ -n "$ADMIN_STORAGE_LIMIT_BYTES" ] && [ "$ADMIN_STORAGE_LIMIT_BYTES" != "unlimited" ]; then
             case "$ADMIN_STORAGE_LIMIT_BYTES" in
               *[!0-9]*|0|"") echo "ADMIN_STORAGE_LIMIT_BYTES must be a positive integer byte count or the literal unlimited." >&2; exit 1 ;;
+            esac
+          fi
+          if [ -n "$ADMIN_USER_LIMIT" ]; then
+            case "$ADMIN_USER_LIMIT" in
+              *[!0-9]*|0|"") echo "ADMIN_USER_LIMIT must be a positive integer account count." >&2; exit 1 ;;
             esac
           fi
 
@@ -83,11 +89,14 @@ jobs:
         env:
           ALLOWED_ORIGINS: ${{ steps.cloudflare.outputs.allowed_origins }}
         run: |
+          deploy_args=(--var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ALLOWED_ORIGINS:$ALLOWED_ORIGINS")
           if [ -n "$ADMIN_STORAGE_LIMIT_BYTES" ]; then
-            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ALLOWED_ORIGINS:$ALLOWED_ORIGINS" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
-          else
-            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ALLOWED_ORIGINS:$ALLOWED_ORIGINS"
+            deploy_args+=(--var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES")
           fi
+          if [ -n "$ADMIN_USER_LIMIT" ]; then
+            deploy_args+=(--var "ADMIN_USER_LIMIT:$ADMIN_USER_LIMIT")
+          fi
+          npx wrangler --config wrangler.worker.toml deploy "${deploy_args[@]}"
 
       - name: Verify deployed API health
         env:
