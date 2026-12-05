@@ -51,6 +51,8 @@ assert.ok(html.includes('data-wb-action="history">历史版本</button>') && htm
 assert.ok(html.includes('id="sb-version"') && html.includes('id="sb-history"'), 'storyboard must expose one history snapshot and restore controls')
 assert.ok(html.includes('function workspaceHasMeaningfulContent(id)') && html.includes('WORKSPACE_SCROLL_POSITIONS') && html.includes('targetScroller.scrollTop=0'), 'workspace navigation must restore scroll only when meaningful user work exists and reset empty sections');
 assert.ok(html.includes('accept=".txt,.docx"') && html.includes('function docxHasNonTextParts(buffer)') && html.includes('仅支持 Word（DOCX）和纯文本（TXT）文件') && !html.includes('FDX/XML 文件解析失败'), 'script import must accept only plain TXT and text-only DOCX and reject embedded media');
+assert.ok(html.includes('function parsePlainScript(text,formatType)') && html.includes('SCRIPT_FORMATS[formatType]') && html.includes('model.unmappedLines') && html.includes('无法可靠归类，已留空'), 'script import must map text against the active format and leave unrecognized lines unmapped');
+assert.ok(html.includes('parsePlainScript(plainText,ST.proj&&ST.proj.type)') && html.includes('parsePlainScript(texts.join("\\n"),ST.proj&&ST.proj.type)'), 'TXT and DOCX import must both use the project-specific script format');
 assert.ok(worker.includes("order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end"), 'storyboard history must be limited to one snapshot and regular project revisions to two')
 assert.ok(!worker.includes('/api/submissions/latest'), 'legacy request-time submission search must be removed')
 assert.ok(!html.includes('id="s-project-materials"'), 'detached project materials page must remain absent')
