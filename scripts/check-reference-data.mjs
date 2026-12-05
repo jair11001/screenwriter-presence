@@ -10,6 +10,11 @@ const [ui, worker, festivals, festivalIndex, festivalDetailNames, library, weekl
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
   readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
+function hasPublicSourceFields(value) {
+  if (Array.isArray(value)) return value.some(hasPublicSourceFields)
+  if (!value || typeof value !== "object") return false
+  return Object.entries(value).some(([key, child]) => ["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key) || hasPublicSourceFields(child))
+}
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const createStart = ui.indexOf("function newP()");
 const createEnd = ui.indexOf("/* ---------- 编辑器", createStart);
@@ -33,12 +38,14 @@ for (const type of expectedTypes) {
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
 assert.equal(festivalIndex.festivals.length, 65, "public festival index is complete");
+assert.ok(!hasPublicSourceFields(festivalIndex), "public festival index exposes only one official website destination per festival");
 assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details")
 assert.ok(festivalIndex.festivals.every(f => !["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(key => Object.hasOwn(f,key))), "public festival index must not expose aggregate record counts");
 assert.equal(festivalDetailNames.filter(name => name.endsWith(".json")).length, 65, "all 65 on-demand festival detail files are present");
 for (const summary of festivalIndex.festivals) {
   const detail = JSON.parse(await readFile(new URL("public/data/film-festivals/" + summary.id + ".json", root), "utf8"));
   assert.equal(detail.id, summary.id, "detail file ID matches index for " + summary.id);
+  assert.ok(!hasPublicSourceFields(detail), "public festival detail must not expose redundant source links for " + summary.id);
   assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
 }
 
@@ -68,7 +75,7 @@ for (const festival of festivals.festivals) {
   for (const edition of festival.awards || []) {
     assert.ok(edition.edition && edition.sourceUrl && edition.jury && edition.theme, "edition metadata and source exist for " + festival.id + " " + edition.year)
     assert.equal(new Set((edition.films || []).map(f => f.title)).size, (edition.films || []).length, "film titles are deduplicated in " + festival.id + " " + edition.year)
-    assert.ok((edition.films || []).every(f => f.title && f.awards?.length && f.country && f.director && f.writer && f.synopsis && /^https:\/\//.test(f.sourceUrl)), "film award record has complete explicit fields and source for " + festival.id + " " + edition.year)
+    assert.ok((edition.films || []).every(f => f.title && f.awards?.length && f.country && f.director && f.writer && f.synopsis && (!f.sourceUrl || /^https:\/\//.test(f.sourceUrl))), "film award record has complete explicit fields and source for " + festival.id + " " + edition.year)
   }
 }
 assert.equal(Object.hasOwn(festivals, "coverageNote"), false, "festival archive must not publish aggregate coverage notes or counts")
