@@ -107,6 +107,12 @@ for (const workflow of workflowFiles) {
   assert.ok(!workflow.includes('npm install --no-audit --no-fund'), 'CI and deployment installs must not mutate the lockfile');
 }
 
+assert.ok(html.includes('id="s-production"') && html.includes('id="s-pitch"') && html.indexOf('data-view="s-production"')<html.indexOf('data-view="s-submissions"') && html.indexOf('data-view="s-pitch"')<html.indexOf('data-view="s-submissions"'), 'production and pitch workspaces must be separate navigation items above submissions')
+assert.ok(html.includes('wbDownloadXlsx') && html.includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') && html.includes('wbPrintTable'), 'production sheets must export native Excel workbooks and print-ready PDF layouts')
+assert.ok(html.includes('film-budget') && html.includes('film-stripboard') && html.includes('film-call') && html.includes('opera-running') && html.includes('variety-running') && html.includes('festival-screening'), 'production templates must be differentiated by film, opera, variety and festival workflows')
+assert.ok(html.includes('PITCH_FIELDS') && html.includes('FIRST') && html.includes('BJIFF') && html.includes('SIFF') && html.includes('pitchExportDocx') && html.includes('data-pitch-track'), 'pitch workspace must map the three public fund requirements to track-specific editable materials and Word export')
+assert.ok(html.includes('workbench-tools/') && html.includes('wbSave(key)') && worker.includes('workbench_tool_data') && worker.includes('app.put(\'/api/workbench-tools/:toolKey\''), 'production and pitch workspaces must persist per-user data through authenticated cloud APIs')
+assert.ok(html.includes('var bookGroups=["中国","世界"];') && html.includes('var bookIndex=0;var items=books.filter(function(book){return book.group===group})'), 'world playwriting books must restart numbering from one independently of the China group')
 console.log('UI source test passed: inline JavaScript parses and production auth, import, export, drafts, deletion and admin workflows are present.')
 
 assert.ok(html.includes('body>section{position:absolute;inset:0;') && !/(^|[},])\s*section\s*\{\s*position\s*:\s*absolute/i.test(html), 'only direct body-level application screens may be positioned as full-screen layers');

@@ -308,3 +308,28 @@ assert.ok(scheduledCleanupQuery.includes("created_at < now() - interval '30 days
 assert.ok(scheduledCleanupQuery.includes('partition by project_id'),'daily cleanup must rank history per project')
 assert.ok(scheduledCleanupQuery.includes('version_rank > 2'),'daily cleanup must enforce the two-version ceiling')
 console.log('Worker Cron test passed: daily cleanup enforces both the 30-day and two-version limits.')
+
+let workbenchWrite=null,workbenchRead=null
+const workbenchSql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+ if(query.includes('select payload,to_char(updated_at')){workbenchRead={query,values};return [{payload:{sheets:[{id:'sheet-1',title:'电影预算表'}]},updated_at:updatedAt}]}
+ if(query.includes('insert into workbench_tool_data')){workbenchWrite={query,values};return [{payload:JSON.parse(values[2]),updated_at:updatedAt}]}
+ throw new Error('Unexpected workbench SQL: '+query)
+}
+const wbGet=await app.request('/api/workbench-tools/production',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
+assert.equal(wbGet.status,200)
+assert.equal((await wbGet.json()).payload.sheets[0].title,'电影预算表')
+assert.deepEqual(workbenchRead.values,[userId,'production'],'workbench reads must be scoped to the authenticated user')
+const wbPayload={sheets:[{id:'sheet-1',title:'电影预算表',rows:[{科目:'摄影器材',金额:12000}]}]}
+const wbPut=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:wbPayload})},{...envBase,__testSql:workbenchSql})
+assert.equal(wbPut.status,200)
+assert.deepEqual(JSON.parse(workbenchWrite.values[2]),wbPayload)
+assert.ok(workbenchWrite.query.includes('on conflict(user_id,tool_key) do update'),'workbench saves must upsert per-user module state')
+const wbBad=await app.request('/api/workbench-tools/unknown',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
+assert.equal(wbBad.status,404,'unsupported workbench modules must be rejected')
+const wbInvalid=await app.request('/api/workbench-tools/pitch',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:[]})},{...envBase,__testSql:workbenchSql})
+assert.equal(wbInvalid.status,400,'workbench payload must be a JSON object')
+console.log('Workbench tools passed: authenticated user-scoped read/write, upsert and payload validation.')
+
+

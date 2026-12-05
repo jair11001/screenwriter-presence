@@ -45,3 +45,10 @@ assert.ok(revisionRetentionMigration.includes('WHERE version_rank > 2'))
 assert.ok(revisionRetentionMigration.includes('CREATE INDEX IF NOT EXISTS revisions_expiry_idx'))
 console.log('Migration checks passed: expired and excess project revisions are purged and expiry lookup is indexed.');
 
+
+const workbenchMigration = await readFile(new URL('../db/migrations/0011_workbench_tool_data.sql', import.meta.url), 'utf8')
+assert.equal(splitSqlStatements(workbenchMigration).length, 2)
+assert.ok(workbenchMigration.includes("tool_key IN ('production','pitch')"))
+assert.ok(workbenchMigration.includes('PRIMARY KEY (user_id, tool_key)'))
+assert.ok(workbenchMigration.includes('REFERENCES users(id) ON DELETE CASCADE'))
+console.log('Migration checks passed: production and pitch workspaces use isolated per-user cloud records.')
