@@ -13,7 +13,8 @@ const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.me
 const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8'))
 const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
-const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
+const productionQaTest = await readFile(new URL('../tests/production-browser.mjs', import.meta.url), 'utf8')
+const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
@@ -260,6 +261,11 @@ assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerC
 assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config')
 assert.ok(workflowFiles[2].includes('ADMIN_USER_LIMIT: ${{ vars.ADMIN_USER_LIMIT }}') && workflowFiles[2].includes('ADMIN_USER_LIMIT:$ADMIN_USER_LIMIT') && workflowFiles[2].includes('ADMIN_USER_LIMIT must be a positive integer'), 'Worker deployment must pass and validate the optional registration account cap')
+const productionQaWorkflow = workflowFiles[4]
+assert.ok(productionQaWorkflow.includes('workflow_dispatch:') && productionQaWorkflow.includes('environment: production-qa') && productionQaWorkflow.includes('secrets.DATABASE_URL') && productionQaWorkflow.includes('tests/production-browser.mjs'), 'real production QA must be manually dispatched in a protected environment with the isolated browser test')
+assert.ok(productionQaWorkflow.includes('cancel-in-progress: false'), 'isolated production QA runs must not cancel each other and strand test identities')
+assert.ok(productionQaTest.includes('randomBytes(32)') && productionQaTest.includes('GITHUB_RUN_ID') && productionQaTest.includes('delete from users where email = ${email} returning id'), 'production QA must use a unique ephemeral identity and always attempt database cleanup')
+
 assert.ok(!workflowFiles[1].includes('coverageNote') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment verification must not depend on the deleted festival coverage note');
 assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
 for (const workflow of workflowFiles) {
