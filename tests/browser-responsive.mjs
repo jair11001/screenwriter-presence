@@ -338,12 +338,13 @@ try {
       ['广告短片','传播目标与受众',['传播目标','目标人群','使用场景','行为期待','衡量指标']],
       ['广告短片','核心创意与传播主张',['创意概念','核心主张','情绪价值','记忆点','传播语']],
     ]
-    return cases.map(([projectType,title,expected]) => {
+    const results = cases.map(([projectType,title,expected]) => {
       ST.proj.type = projectType
       buildDoc(ScreenwriterAPI.materialKind(title),null,{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
       return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim())}
     })
     ST.proj.type = 'Vlog'
+    return results
   })
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
