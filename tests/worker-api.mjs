@@ -82,6 +82,35 @@ assert.ok(restoreQuery.query.includes('update creative_materials'))
 assert.ok(restoreQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'restore must reject expired revisions')
 console.log('Worker API test passed: restore snapshots current content and enforces optimistic concurrency.')
 
+// Revision history is capped across the whole project, not independently per material.
+let revisionListQuery=''
+const revisionListSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+  if(query.includes('select r.id,r.version_label,r.revision_number,r.plain_text')){revisionListQuery=query;return []}
+  if(query.includes('delete from document_revisions'))return []
+  throw new Error('Unexpected revision-list SQL: '+query)
+}
+const revisionListResponse=await app.request('/api/materials/'+materialId+'/revisions',{headers:authHeaders},{...envBase,__testSql:revisionListSql})
+assert.equal(revisionListResponse.status,200)
+assert.ok(revisionListQuery.includes('keep.project_id=r.project_id'),'revision list must rank history across all materials in the same project')
+assert.ok(revisionListQuery.includes('limit 2'),'revision list must expose only the newest two project-wide versions')
+assert.ok(revisionListQuery.includes("keep.created_at >= now() - interval '30 days'"),'revision list must exclude versions older than 30 days')
+console.log('Worker API test passed: revision listing enforces the per-project two-version and 30-day policy.')
+
+let permanentDeleteQuery=''
+const permanentDeleteSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+  if(query.includes('delete from projects')){permanentDeleteQuery=query;return [{id:projectId}]}
+  throw new Error('Unexpected project-delete SQL: '+query)
+}
+const permanentDeleteResponse=await app.request('/api/projects/'+projectId,{method:'DELETE',headers:authHeaders},{...envBase,__testSql:permanentDeleteSql})
+assert.equal(permanentDeleteResponse.status,200)
+assert.equal((await permanentDeleteResponse.json()).permanentlyDeleted,true)
+assert.ok(permanentDeleteQuery.startsWith('delete from projects'),'project deletion must permanently delete the parent row and cascade its owned content')
+console.log('Worker API test passed: project deletion is permanent and relies on database cascades.')
+
 const missingTokenResponse = await app.request('/api/revisions/revision-id/restore', {
   method: 'POST', headers: authHeaders, body: JSON.stringify({}),
 }, { ...envBase, __testSql: restoreSql })
@@ -177,6 +206,11 @@ const authSql = async (strings, ...values) => {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
   if (query.includes('select role,status,token_version from users where id=')) return authUser?[{role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
+  if (query.includes('update users set token_version=token_version+1')) {
+    if (!authUser) return []
+    authUser.token_version += 1
+    return [{ token_version: authUser.token_version }]
+  }
   if (query.includes('select role,project_limit,status from users where id=')) return authUser?[{role:authUser.role,project_limit:authUser.project_limit,status:authUser.status}]:[]
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
@@ -207,12 +241,17 @@ const loginSession = await app.request('/api/auth/me', {
 }, authEnv)
 assert.equal(loginSession.status, 200, 'login token must pass /auth/me verification')
 assert.equal((await loginSession.json()).user.email, 'writer@example.com')
+const kickedRegistrationSession = await app.request('/api/auth/me', {
+  headers: { authorization: `Bearer ${registrationBody.token}` },
+}, authEnv)
+assert.equal(kickedRegistrationSession.status, 401, 'a new login must invalidate the previous device session')
 const rejectedLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ email: 'writer@example.com', password: 'incorrect-password' }),
 }, authEnv)
 assert.equal(rejectedLogin.status, 401, 'incorrect credentials must not issue a session')
-console.log('Worker auth round-trip passed: register, login, signed token, /auth/me, email normalization, and bad-password rejection.')
+assert.equal(authUser.token_version, 1, 'successful login must advance the single-session version')
+console.log('Worker auth round-trip passed: register, login, previous-session revocation, signed token, /auth/me, email normalization, and bad-password rejection.')
 
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
