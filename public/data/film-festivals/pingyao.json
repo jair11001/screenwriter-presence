@@ -1,0 +1,212 @@
+{
+  "id": "pingyao",
+  "name": "平遥国际电影展",
+  "region": "中国",
+  "category": "作者电影专项",
+  "tier": "中国重要节展",
+  "startYear": 2017,
+  "intro": "贾樟柯发起，重视作者电影、新导演和全球电影文化交流。",
+  "officialUrl": "https://www.pyiffestival.com/",
+  "archiveUrl": "https://www.pyiffestival.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第十届（2026）",
+      "jury": "费穆荣誉及罗伯托·罗西里尼荣誉分别设立评审团；另设青年评审、亚太电影促进会、全国艺联发行与迷影选择等荣誉。",
+      "theme": "收录费穆荣誉、罗伯托·罗西里尼荣誉、短片、学生短片及特别合作奖项；获奖名单来源为界面新闻报道，届次与单元设置以官方章程核验。",
+      "sourceUrl": "https://m.jiemian.com/article/15152562.html",
+      "films": [
+        {
+          "title": "尾款",
+          "awards": [
+            "费穆荣誉·最佳影片",
+            "费穆荣誉·最佳男演员（牛建荣）"
+          ],
+          "country": "中国",
+          "director": "牛牛",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "寒夜灯柱",
+          "awards": [
+            "费穆荣誉·最佳导演（徐澡）"
+          ],
+          "country": "中国",
+          "director": "徐澡",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "爱情笑话",
+          "awards": [
+            "费穆荣誉·最佳女演员（孙怡）"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "发现之旅",
+          "awards": [
+            "费穆荣誉·评审荣誉；迷影选择荣誉"
+          ],
+          "country": "中国",
+          "director": "董劼",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "四分之四",
+          "awards": [
+            "费穆荣誉·特别表扬"
+          ],
+          "country": "中国",
+          "director": "蔡成杰",
+          "writer": "蔡成杰",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "刚果男孩",
+          "awards": [
+            "罗伯托·罗西里尼荣誉·最佳影片"
+          ],
+          "country": "卢旺达",
+          "director": "Rafiki Fariala",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "菲律宾女孩",
+          "awards": [
+            "罗伯托·罗西里尼荣誉·最佳导演（拉斐尔·曼努埃尔）"
+          ],
+          "country": "菲律宾",
+          "director": "Rafael Manuel",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "神之子",
+          "awards": [
+            "罗伯托·罗西里尼荣誉·评审荣誉"
+          ],
+          "country": "卢旺达",
+          "director": "Marie-Clémentine Dusabejambo",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "昨天，那只眼彻夜未眠",
+          "awards": [
+            "罗伯托·罗西里尼荣誉·特别表扬",
+            "亚太电影促进会奖·最佳首作"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Lakan Mayasi",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "春日幻游",
+          "awards": [
+            "青年评审荣誉"
+          ],
+          "country": "中国",
+          "director": "陈东楠",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "无名女孩",
+          "awards": [
+            "全国艺联发行荣誉"
+          ],
+          "country": "中国",
+          "director": "邹静",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "天天的秘密",
+          "awards": [
+            "费穆荣誉·最佳短片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "核桃熟了的时候",
+          "awards": [
+            "费穆荣誉·最佳短片特别表扬"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "黑山羊",
+          "awards": [
+            "平遥一角·最佳学生短片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "秘密雨林",
+          "awards": [
+            "平遥一角·最佳学生短片特别表扬"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        },
+        {
+          "title": "转厝",
+          "awards": [
+            "平遥一角·最佳学生短片特别表扬"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖报道未提供完整剧情简介。",
+          "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+        }
+      ],
+      "officialArchiveUrl": "https://www.pyiffestival.com/assets/file/film/2026%E7%AC%AC%E5%8D%81%E5%B1%8A%E5%B9%B3%E9%81%A5%E5%9B%BD%E9%99%85%E7%94%B5%E5%BD%B1%E5%B1%95%E7%AB%A0%E7%A8%8B%E5%B1%95%E6%98%A0%E5%8D%95%E元.pdf"
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第十届（2026）",
+    "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。",
+    "sourceUrl": "https://m.jiemian.com/article/15152562.html"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "作者电影专项",
+  "section": "电影节展",
+  "sortOrder": 90
+}

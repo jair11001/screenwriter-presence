@@ -1,0 +1,122 @@
+{
+  "id": "sundance",
+  "name": "圣丹斯电影节",
+  "region": "北美",
+  "category": "独立电影专项",
+  "tier": "国际重要节展",
+  "startYear": 1978,
+  "intro": "美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。",
+  "officialUrl": "https://www.sundance.org/festivals/sundance-film-festival/",
+  "archiveUrl": "https://www.sundance.org/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第42届（2026）",
+      "jury": "官方获奖公告按美国剧情、美国纪录片、世界电影剧情、世界电影纪录片及NEXT等竞赛单元公布结果。",
+      "theme": "本届收录主要评审奖、观众奖及NEXT单元奖项；不将所有特别荣誉混作主竞赛奖项。",
+      "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/",
+      "films": [
+        {
+          "title": "Josephine",
+          "awards": [
+            "美国剧情片竞赛·评审团大奖",
+            "美国剧情片竞赛·观众奖"
+          ],
+          "country": "美国",
+          "director": "Beth de Araújo",
+          "writer": "Beth de Araújo",
+          "synopsis": "八岁的约瑟芬在旧金山金门公园意外目击犯罪，此后试图通过行动重新获得安全感，成年人却难以安抚她的恐惧。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "Nuisance Bear",
+          "awards": [
+            "美国纪录片竞赛·评审团大奖"
+          ],
+          "country": "美国、加拿大、英国",
+          "director": "Gabriela Osio Vanden、Jack Weisman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "影片以北极熊与人类社区的相遇为线索，讨论野生动物、环境与人类活动之间的冲突。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "Shame and Money",
+          "awards": [
+            "世界电影剧情片竞赛·评审团大奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "To Hold a Mountain",
+          "awards": [
+            "世界电影纪录片竞赛·评审团大奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "American Pachuco: The Legend of Luis Valdez",
+          "awards": [
+            "美国纪录片竞赛·观众奖"
+          ],
+          "country": "美国",
+          "director": "David Alvarado",
+          "writer": "David Alvarado",
+          "synopsis": "影片记录奇卡诺戏剧与电影创作者路易斯·巴尔德斯的艺术实践，呈现其如何拓展美国文化叙事。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "HOLD ONTO ME (Κράτα Με)",
+          "awards": [
+            "世界电影剧情片竞赛·观众奖"
+          ],
+          "country": "塞浦路斯、丹麦、希腊",
+          "director": "Myrsini Aristidou",
+          "writer": "Myrsini Aristidou",
+          "synopsis": "十一岁的艾丽丝得知疏远的父亲回到镇上参加祖父葬礼，决定主动寻找他，两人逐渐建立起脆弱而真切的联系。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "One In A Million",
+          "awards": [
+            "世界电影纪录片竞赛·观众奖"
+          ],
+          "country": "英国",
+          "director": "Itab Azzam、Jack MacInnes",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "影片跟随一名女孩及其家庭十年间从叙利亚迁往德国又返回的经历，记录战争、流亡与家庭生活。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        },
+        {
+          "title": "The Incomer",
+          "awards": [
+            "NEXT单元·创新奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Louis Paxton",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第42届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。",
+    "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "独立电影专项",
+  "section": "电影节展",
+  "sortOrder": 20
+}

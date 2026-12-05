@@ -1,0 +1,209 @@
+{
+  "id": "sitges",
+  "name": "锡切斯国际奇幻电影节",
+  "region": "欧洲",
+  "category": "类型电影专项",
+  "tier": "FIAPF认证节展",
+  "startYear": 1968,
+  "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。",
+  "officialUrl": "https://sitgesfilmfestival.com/",
+  "archiveUrl": "https://sitgesfilmfestival.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第59届（2026）",
+      "jury": "官方竞赛、Noves Visions、Òrbita、Anima’t、Brigadoon及影评人等单元分别设奖。",
+      "theme": "收录Fantàstic主竞赛及重要单元奖、Méliès、FIPRESCI和观众奖。",
+      "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners",
+      "films": [
+        {
+          "title": "Sanguine",
+          "awards": [
+            "Fantàstic主竞赛·最佳长片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Drag",
+          "awards": [
+            "Fantàstic主竞赛·评审团特别奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Greg Yagolnitzer、Raviv Ullman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Ghost in the Cell",
+          "awards": [
+            "Fantàstic主竞赛·最佳导演（Joko Anwar）"
+          ],
+          "country": "印度尼西亚",
+          "director": "Joko Anwar",
+          "writer": "Joko Anwar",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "The Spiral",
+          "awards": [
+            "Fantàstic主竞赛·最佳女演员（Jasmine Trinca）；Méliès d’Argent最佳奇幻长片"
+          ],
+          "country": "意大利、法国、比利时",
+          "director": "Paolo Strippoli",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "The Birthday Party (Historias de la noche)",
+          "awards": [
+            "Fantàstic主竞赛·最佳男演员（Benoît Magimel）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Buddy",
+          "awards": [
+            "Fantàstic主竞赛·最佳剧本（Casper Kelly、Jamie King）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Casper Kelly、Jamie King",
+          "writer": "Casper Kelly、Jamie King",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Mondo Boys",
+          "awards": [
+            "Fantàstic主竞赛·最佳摄影"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Colony",
+          "awards": [
+            "Fantàstic主竞赛·最佳音乐"
+          ],
+          "country": "韩国",
+          "director": "Hong Jeong-ho",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Man Eating Pussy",
+          "awards": [
+            "Fantàstic主竞赛·最佳特殊、视觉或化妆效果"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Emily Lawson",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Leviticus",
+          "awards": [
+            "Fantàstic主竞赛·最佳短片；Citizen Kane最佳新导演"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Adrian Chiarella",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Hen",
+          "awards": [
+            "Noves Visions单元·最佳影片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "The Flesh Dress",
+          "awards": [
+            "Anima’t单元·最佳动画短片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Joachim Hérissé",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "We Are Aliens",
+          "awards": [
+            "Anima’t单元·最佳动画长片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Kohei Kadowaki",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "The Last Snow",
+          "awards": [
+            "Brigadoon·Paul Naschy最佳短片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Rodolphe Bouquet-Populus",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "The Incomer",
+          "awards": [
+            "José Luis Guarner FIPRESCI奖"
+          ],
+          "country": "英国、爱尔兰",
+          "director": "Louis Paxton",
+          "writer": "Louis Paxton",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        },
+        {
+          "title": "Wildwood",
+          "awards": [
+            "Fantàstic主竞赛·最佳长片观众大奖"
+          ],
+          "country": "美国",
+          "director": "Travis Knight",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第59届（2026）",
+    "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+    "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "类型电影专项",
+  "section": "电影节展",
+  "sortOrder": 150
+}

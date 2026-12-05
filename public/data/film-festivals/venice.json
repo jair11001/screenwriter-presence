@@ -1,0 +1,201 @@
+{
+  "id": "venice",
+  "name": "威尼斯国际电影节",
+  "region": "欧洲",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1932,
+  "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。",
+  "officialUrl": "https://www.labiennale.org/en/cinema",
+  "archiveUrl": "https://www.labiennale.org/en/history-venice-film-festival",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第83届（2026年9月2日至12日）",
+      "jury": "主竞赛评审团：主席 Maggie Gyllenhaal；成员 Kaouther Ben Hania、Daniel Blumberg、Francesco Casetti、Xavier Giannoli、Shahrbanoo Sadat、Johnnie To。地平线评审团：主席 Valérie Donzelli；成员 Peter Becker、Elizabeth Lo、David Pablos、Barbara Ronchi。最佳处女作评审团：主席 Carolina Cavalli；成员 Akinola Davies Jr、Ted Hope。威尼斯经典评审团：主席 Daniele Vicari，由24名意大利大学电影专业学生组成。威尼斯沉浸式评审团：主席 Paul Raphaël；成员 Négar Motevalymeidanshah、Kate Voet。",
+      "theme": "官方未公布统一年度主题。本记录收录主竞赛、地平线、最佳处女作、威尼斯聚焦及威尼斯经典单元的官方影片奖项；不含另行公布的Collateral Awards，也不将沉浸式作品奖并入电影条目。",
+      "sourceUrl": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
+      "films": [
+        {
+          "title": "Kvinde Ukendt (Woman Unknown)",
+          "awards": [
+            "金狮奖·最佳影片",
+            "沃尔庇杯·最佳女演员（Mathilde Arcel）"
+          ],
+          "country": "丹麦、瑞典、拉脱维亚",
+          "director": "May el-Toukhy",
+          "writer": "Maren Louise Käehne、May el-Toukhy",
+          "synopsis": "年轻女佣玛丽即将嫁给雇主、一位年长的富有鳏夫，但她隐瞒着一段可能改变婚事的往事。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/kvinde-ukendt-woman-unknown"
+        },
+        {
+          "title": "Ga-neung-han sa-rang (Possible Love)",
+          "awards": [
+            "银狮奖·评审团大奖"
+          ],
+          "country": "韩国",
+          "director": "李沧东",
+          "writer": "李沧东、吴正美",
+          "synopsis": "一名遭遇裁员的工人与妻子，以及一位纪录片导演与其伴侣因拍摄纪录片相遇，两个家庭的生活与隐秘欲望逐渐交错。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/ga-neung-han-sa-rang-possible-love"
+        },
+        {
+          "title": "DAU",
+          "awards": [
+            "银狮奖·最佳导演（Ilya Khrzhanovsky）"
+          ],
+          "country": "德国、法国、瑞典",
+          "director": "Ilya Khrzhanovsky",
+          "writer": "Ilya Khrzhanovsky、Susanne Marian、Vladimir Sorokin、Ilia Permyakov",
+          "synopsis": "影片以苏联原子弹研发时期的物理学家为灵感，描绘一位科学家进入封闭研究机构后，在权力、监控、特权与个人自由之间逐渐失去自主的经历。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/dau"
+        },
+        {
+          "title": "Wild Horse Nine",
+          "awards": [
+            "沃尔庇杯·最佳男演员（John Malkovich）"
+          ],
+          "country": "英国、美国、智利",
+          "director": "Martin McDonagh",
+          "writer": "Martin McDonagh",
+          "synopsis": "1973年智利政变前夕，两名中情局特工被派往复活节岛执行任务。随着旧日秘密与新的关系浮现，这趟远行逐渐偏离原定轨道。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/wild-horse-nine"
+        },
+        {
+          "title": "Un bon petit soldat (A Good Little Soldier)",
+          "awards": [
+            "主竞赛·最佳剧本"
+          ],
+          "country": "法国",
+          "director": "Stéphane Brizé",
+          "writer": "Stéphane Brizé、Coralie Amédéo、Olivier Gorce",
+          "synopsis": "43岁的企业高管卡拉被任命为大型企业的人力资源经理，负责员工福祉，却必须同时执行上级设定的绩效目标。当她发现企业存在有害管理行为，职业忠诚与个人良知发生冲突。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/un-bon-petit-soldat"
+        },
+        {
+          "title": "NAZA",
+          "awards": [
+            "主竞赛·评审团特别奖"
+          ],
+          "country": "英国",
+          "director": "Yuval Abraham、Rachel Szor",
+          "writer": "Yuval Abraham、Rachel Szor",
+          "synopsis": "影片通过特拉维夫屋顶上的夜间谈话与记录，揭示军事与情报系统如何运作，以及技术系统如何参与加沙平民伤亡的预判与决策。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/naza"
+        },
+        {
+          "title": "15/18 (A Place to Heal)",
+          "awards": [
+            "马切洛·马斯楚安尼奖·最佳新人演员（Malou Khebizi）"
+          ],
+          "country": "法国",
+          "director": "Cédric Kahn",
+          "writer": "Cédric Kahn、Kahina Le Querrec",
+          "synopsis": "17岁的露西亚被警方送入一家公立医院的青少年精神科病房，在那里重逢旧友，也认识了其他正在与各自困境抗争的年轻人。医护团队在资源紧张的现实中努力照护患者、倾听家庭。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/1518-place-heal"
+        },
+        {
+          "title": "Un détour par Diane (Diane in the Loop)",
+          "awards": [
+            "地平线单元·最佳影片"
+          ],
+          "country": "比利时、法国",
+          "director": "Ann Sirot、Raphaël Balboni",
+          "writer": "Ann Sirot、Raphaël Balboni",
+          "synopsis": "戴安既厌恶又渴望男性。得知母亲在自己出生前曾遭受强暴后，她决意复仇；母亲却只想重新成为自己。一个想记住，一个想忘记，母女之间的张力不断升高。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/un-d%C3%A9tour-par-diane"
+        },
+        {
+          "title": "Mia mera sti zoi tis tzo: kefalaio Faidra (A Day in the Life of Jo: Chapter Phaedra)",
+          "awards": [
+            "地平线单元·最佳导演（Jacqueline Lentzou）"
+          ],
+          "country": "希腊、德国、法国",
+          "director": "Jacqueline Lentzou",
+          "writer": "Jacqueline Lentzou",
+          "synopsis": "十五岁的乔敏感、忧郁而叛逆，她梦见自己的死亡。梦境中的细微征兆与象征悄然进入日常生活，但她尚未意识到这些迹象的意义。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/mia-mera-sti-zoi-tis-tzo-kefalaio-faidra-day-life-jo-chapter-phaedra"
+        },
+        {
+          "title": "La maison du vent (House of the Wind)",
+          "awards": [
+            "地平线单元·评审团特别奖",
+            "路易吉·德·劳伦蒂斯奖·最佳处女作"
+          ],
+          "country": "喀麦隆、法国、比利时、贝宁、沙特阿拉伯、卡塔尔",
+          "director": "Auguste Bernard Kouemo Yanghu",
+          "writer": "Auguste Bernard Kouemo Yanghu",
+          "synopsis": "80岁的约瑟特独自生活在喀麦隆雅温得。孩子们都已远赴西方，她希望他们回乡建房；与邻居年轻女子萨拉意外建立的亲密关系，却打破了她对家庭和未来的安排。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/la-maison-du-vent-house-wind"
+        },
+        {
+          "title": "Moragheb (Falling House)",
+          "awards": [
+            "地平线单元·最佳女演员（Laleh Marzban）"
+          ],
+          "country": "伊朗、美国、德国",
+          "director": "Mohsen Gharaei",
+          "writer": "Mohsen Gharaei、Amirmohammad Abdi",
+          "synopsis": "德黑兰郊区一个普通家庭面临住房被大型改造项目拆除的危机。父亲身为狱警遭到腐败指控，大女儿则秘密计划离开伊朗成为模特，家庭内部的矛盾随之浮现。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/moragheb-falling-house"
+        },
+        {
+          "title": "I figli della scimmia (The Children of the Monkey)",
+          "awards": [
+            "地平线单元·最佳男演员（Riccardo Scamarcio）",
+            "地平线单元·最佳剧本"
+          ],
+          "country": "意大利",
+          "director": "Tommaso Landucci",
+          "writer": "Tommaso Landucci、Damiano Femfert",
+          "synopsis": "达里奥将全部心力投入需要照护的孩子，并与青春期侄子建立越来越亲密的关系。他逐渐把侄子视作自己理想中的儿子，这种投射与未说出口的欲望最终冲击整个家庭。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/i-figli-della-scimmia"
+        },
+        {
+          "title": "Quelques instants de bonheur (A Few Moments of Happiness)",
+          "awards": [
+            "地平线单元·最佳短片"
+          ],
+          "country": "法国、英国、黎巴嫩",
+          "director": "Shaden Safieddine Tazi",
+          "writer": "Shaden Safieddine Tazi",
+          "synopsis": "一位身在巴黎的黎巴嫩年轻导演通过手机观看故乡战事。她记录屏幕、家人的声音和日常沉默，以数字生活影像呈现一代人在远方目睹故土遭受破坏时的无力、牵挂与流亡经验。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/quelques-instants-de-bonheur-2026-09-03-16-45"
+        },
+        {
+          "title": "Eu contez (I Matter)",
+          "awards": [
+            "威尼斯聚焦单元·观众奖（Armani Beauty Audience Award）"
+          ],
+          "country": "罗马尼亚、德国、比利时",
+          "director": "Alina Şerban",
+          "writer": "Alina Şerban",
+          "synopsis": "年轻的罗姆女孩丽贝卡面临被迫离开孤儿院的处境，同时等待即将出狱的父亲。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venice-spotlight/eu-contez-i-matter"
+        },
+        {
+          "title": "La lunga notte del '43 (Long Night of 1943)",
+          "awards": [
+            "威尼斯经典单元·最佳修复影片"
+          ],
+          "country": "意大利",
+          "director": "Florestano Vancini",
+          "writer": "Ennio De Concini、Pier Paolo Pasolini、Florestano Vancini",
+          "synopsis": "1943年末的费拉拉，一名瘫痪的药剂师从窗前观察法西斯势力重组、准备报复与清洗的城市。个人生活与历史暴力在雾气笼罩的街道上交织。",
+          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venice-classics/la-lunga-notte-del-43-long-night-1943"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第83届（2026）",
+    "note": "已录入官方主竞赛及主要平行单元获奖档案；金狮奖与各单元奖项分别记录。",
+    "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 20
+}

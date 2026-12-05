@@ -1,0 +1,254 @@
+{
+  "id": "cannes",
+  "name": "戛纳国际电影节",
+  "region": "欧洲",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1946,
+  "intro": "作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。",
+  "officialUrl": "https://www.festival-cannes.com/",
+  "archiveUrl": "https://www.festival-cannes.com/en/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第79届（2026年5月12日至23日）",
+      "jury": "主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。",
+      "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）、金摄影机奖及技术委员会公布的影片相关奖项；影评人周、导演双周、独立评审团和沉浸式作品奖另行统计。",
+      "sourceUrl": "https://www.festival-cannes.com/en/press/press-releases/the-79th-festival-de-cannes-winners-list/",
+      "films": [
+        {
+          "title": "FJORD",
+          "awards": [
+            "主竞赛·金棕榈奖"
+          ],
+          "country": "罗马尼亚、法国、挪威、瑞典、丹麦",
+          "director": "Cristian Mungiu",
+          "writer": "Cristian Mungiu",
+          "synopsis": "一对虔诚的罗马尼亚裔挪威夫妇迁居峡湾村庄，与邻居家庭逐渐熟络。两个家庭的孩子建立友谊，但当少女埃利亚身上出现伤痕，社区开始追问家庭教育与传统观念是否造成伤害。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/fjord/"
+        },
+        {
+          "title": "MINOTAURE (MINOTAUR)",
+          "awards": [
+            "主竞赛·评审团大奖"
+          ],
+          "country": "法国、拉脱维亚、德国",
+          "director": "Andreï Zviaguintsev",
+          "writer": "Andreï Zviaguintsev",
+          "synopsis": "企业家格列布与妻子、儿子生活在一座地方城市，却不断遭遇职业危机。在日益不稳定的世界里，他精心构筑的生活秩序逐渐崩塌，并迅速滑向暴力。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/minotaur/"
+        },
+        {
+          "title": "LA BOLA NEGRA",
+          "awards": [
+            "主竞赛·最佳导演（并列，Javier Calvo、Javier Ambrossi）"
+          ],
+          "country": "西班牙、法国",
+          "director": "Javier Calvo、Javier Ambrossi",
+          "writer": "Javier Calvo、Javier Ambrossi、Alberto Conejero",
+          "synopsis": "影片交织1932年、1937年与2017年三个时代中三名男子的生命轨迹，以欲望、痛苦、继承与沉默为线索，连接西班牙社会的历史创伤和私人记忆。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/la-bola-negra/"
+        },
+        {
+          "title": "FATHERLAND",
+          "awards": [
+            "主竞赛·最佳导演（并列，Pawel Pawlikowski）"
+          ],
+          "country": "波兰、德国、意大利、法国",
+          "director": "Pawel Pawlikowski",
+          "writer": "Pawel Pawlikowski、Henk Handloegten",
+          "synopsis": "1949年冷战高峰期，诺贝尔文学奖得主托马斯·曼与女儿埃丽卡踏上一段穿越战后德国的公路旅程。父女在分裂的故土与家庭裂痕之间，重新面对身份、爱与愧疚。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/fatherland/"
+        },
+        {
+          "title": "NOTRE SALUT (A Man of His Time)",
+          "awards": [
+            "主竞赛·最佳剧本（Emmanuel Marre）",
+            "技术委员会·最佳艺术技术人员奖（剪辑师 Nicolas Rumpl）"
+          ],
+          "country": "比利时、法国",
+          "director": "Emmanuel Marre",
+          "writer": "Emmanuel Marre",
+          "synopsis": "1940年9月，亨利·马雷独自来到维希，试图进入新政权的行政体系。他带着自费出版的政治宣言，以效率和爱国为名寻找自己的位置，却也可能是在逃离个人生活的崩塌。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/notre-salut/"
+        },
+        {
+          "title": "DAS GETRÄUMTE ABENTEUER (The Dreamed Adventure)",
+          "awards": [
+            "主竞赛·评审团奖"
+          ],
+          "country": "德国、法国、保加利亚、奥地利",
+          "director": "Valeska Grisebach",
+          "writer": "Valeska Grisebach、Lisa Bierwirth",
+          "synopsis": "保加利亚边境小镇上，考古工作者韦斯卡遇见一位汽车被盗的旧相识萨伊德。她带他前往考古现场，也逐渐被卷入他身后暧昧而危险的犯罪关系，最终不得不面对小镇与自身过去的真相。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/das-getraumte-abenteuer/"
+        },
+        {
+          "title": "SOUDAIN (All of a Sudden)",
+          "awards": [
+            "主竞赛·最佳女演员（Virginie Efira、Tao Okamoto）"
+          ],
+          "country": "法国、日本、德国、比利时",
+          "director": "滨口龙介（Ryusuke Hamaguchi）",
+          "writer": "滨口龙介、Léa Le Dimna",
+          "synopsis": "养老机构负责人玛丽-卢努力推行以倾听和尊重老人尊严为核心的照护理念。她与一位罹患癌症的日本戏剧导演玛丽相遇，两人建立起深厚友谊，并共同推动一场看似不可能的改变。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/soudain/"
+        },
+        {
+          "title": "COWARD",
+          "awards": [
+            "主竞赛·最佳男演员（Emmanuel Macchia、Valentin Campagne）"
+          ],
+          "country": "比利时、法国、荷兰",
+          "director": "Lukas Dhont",
+          "writer": "Lukas Dhont、Angelo Tijssens",
+          "synopsis": "第一次世界大战期间，新兵皮埃尔来到前线，渴望证明自己。后方的弗朗西斯组织戏剧演出鼓舞士气，两人在战火持续之际，努力寻找短暂逃离残酷现实的方式。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/coward/"
+        },
+        {
+          "title": "PARA LOS CONTRINCANTES (For the Opponents)",
+          "awards": [
+            "短片竞赛·短片金棕榈"
+          ],
+          "country": "智利、墨西哥、法国",
+          "director": "Federico Luis",
+          "writer": "Federico Luis",
+          "synopsis": "在墨西哥城特皮托区，一个男孩追逐着墨西哥梦，渴望成为拳击冠军。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/para-los-contrincantes/"
+        },
+        {
+          "title": "EVERYTIME",
+          "awards": [
+            "一种关注单元·最佳影片"
+          ],
+          "country": "奥地利、德国",
+          "director": "Sandra Wollner",
+          "writer": "Sandra Wollner",
+          "synopsis": "一场悲剧让母亲、女儿和一名少年走到一起。三人带着对责任、宽恕与失落的不同理解，踏上一趟原本不曾实现的特内里费家庭旅行，过去与现在在阳光下悄然重叠。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/everytime/"
+        },
+        {
+          "title": "ELEPHANTS IN THE FOG",
+          "awards": [
+            "一种关注单元·评审团奖"
+          ],
+          "country": "尼泊尔、法国、德国、巴西、挪威",
+          "director": "Abinash Bikram Shah",
+          "writer": "Abinash Bikram Shah",
+          "synopsis": "尼泊尔森林中的一个村庄生活着Kinnar社群。族群领袖皮拉蒂渴望离开村庄，与爱人共同生活；当女儿失踪，她必须在个人自由与对社群的责任之间作出选择。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/elephants-in-the-fog/"
+        },
+        {
+          "title": "LE CORSET (Iron Boy)",
+          "awards": [
+            "一种关注单元·评审团特别奖"
+          ],
+          "country": "法国、比利时",
+          "director": "Louis Clichy",
+          "writer": "Louis Clichy、Franck Salomé",
+          "synopsis": "在法国乡村，十岁的克里斯托夫努力满足严厉而疏远的父亲，却突然出现身体无法直立的症状。穿上铁制矫形背心后，他不得不离开熟悉的农场生活，并在音乐与新友谊中寻找另一种成长方式。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/le-corset/"
+        },
+        {
+          "title": "CONGO BOY",
+          "awards": [
+            "一种关注单元·最佳男演员（Bradley Fiomona Dembeasset）"
+          ],
+          "country": "中非共和国、法国、刚果民主共和国、意大利",
+          "director": "Rafiki Fariala",
+          "writer": "Rafiki Fariala、Tommy Baron、Boris Lojkine",
+          "synopsis": "中非共和国班吉，17岁的罗伯特梦想成为音乐人，却因内战失去父母的照料，被迫独自抚养四个弟妹。他在打零工、备考与音乐梦想之间奔忙，试图为家庭找到出路。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/congo-boy/"
+        },
+        {
+          "title": "SIEMPRE SOY TU ANIMAL MATERNO (Forever Your Maternal Animal)",
+          "awards": [
+            "一种关注单元·最佳女演员（Marina de Tavira、Daniela Marín Navarro、Mariangel Villegas）"
+          ],
+          "country": "比利时、法国、墨西哥",
+          "director": "Valentina Maurel",
+          "writer": "Valentina Maurel",
+          "synopsis": "在欧洲求学多年后，埃尔莎回到哥斯达黎加与家人团聚，却发现妹妹日渐封闭，父母也各自沉浸于自己的生活。她的归来迫使母女三人重新面对彼此之间仍然存在的牵连。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/siempre-soy-tu-animal-materno/"
+        },
+        {
+          "title": "BEN’IMANA",
+          "awards": [
+            "金摄影机奖·最佳首作"
+          ],
+          "country": "卢旺达、加蓬、法国、挪威、科特迪瓦",
+          "director": "Marie-Clémentine Dusabejambo",
+          "writer": "Marie-Clémentine Dusabejambo",
+          "synopsis": "2012年卢旺达，图西族大屠杀后的社区审判仍在继续。幸存者维纳兰达促成受害者与加害者家属之间的对话，帮助人们重建生活；女儿意外怀孕的消息，却迫使她重新审视自己信奉的原则。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/ben-imana/"
+        },
+        {
+          "title": "LASER-GATO (LASER-CAT)",
+          "awards": [
+            "电影基石单元·一等奖"
+          ],
+          "country": "美国、巴西、英国",
+          "director": "Lucas Acher",
+          "writer": "Lucas Acher",
+          "synopsis": "一次激光笔恶作剧酿成意外后，一名社交焦虑的少年在圣保罗度过混乱的一夜，试图救回暗恋对象受伤严重的猫。愧疚与偏执逐渐将他推向崩溃边缘。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/laser-gato/"
+        },
+        {
+          "title": "SILENT VOICES",
+          "awards": [
+            "电影基石单元·二等奖"
+          ],
+          "country": "美国、韩国",
+          "director": "Nadine Misong Jin",
+          "writer": "Nadine Misong Jin",
+          "synopsis": "在纽约，一个韩国移民四口之家各自生活，分别面对日常挫败与生存压力。成员们努力维持生活，却把自己的伤口藏在彼此面前。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/silent-voices/"
+        },
+        {
+          "title": "ALDRIG NOK (NEVER ENOUGH)",
+          "awards": [
+            "电影基石单元·三等奖（并列）"
+          ],
+          "country": "法国",
+          "director": "Julius Lagoutte Larsen",
+          "writer": "Julius Lagoutte Larsen",
+          "synopsis": "阿涅丝与塞尔玛是分享一切的好友。当塞尔玛离开哥本哈根的合租公寓，阿涅丝陷入空虚与漂泊。她越想抓紧这段关系，两人之间的联系越是松动。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/aldrig-nok/"
+        },
+        {
+          "title": "GROWING STONES, FLYING PAPERS",
+          "awards": [
+            "电影基石单元·三等奖（并列）"
+          ],
+          "country": "德国",
+          "director": "Roozbeh Gezerseh、Soraya Shamsi",
+          "writer": "Roozbeh Gezerseh、Soraya Shamsi",
+          "synopsis": "独裁统治逐渐抬头，一名隐居公寓的作家秘密记录真相。邻居则在夜晚走上街头反抗。当她遭到威胁，他成为唯一的目击者，必须在沉默与行动之间作出选择。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/growing-stones-flying-papers/"
+        },
+        {
+          "title": "HISTOIRES DE LA NUIT (THE BIRTHDAY PARTY)",
+          "awards": [
+            "技术委员会·最佳年轻女性电影技术人员奖（美术指导 Esther Mysius）"
+          ],
+          "country": "法国",
+          "director": "Léa Mysius",
+          "writer": "Léa Mysius",
+          "synopsis": "托马斯、诺拉和他们十几岁的女儿艾达住在偏远的沼泽地，唯一的邻居是一位意大利画家。两家人正筹划为诺拉举办惊喜生日派对，周围却开始出现诡异动静，原本平静的湿地逐渐被不安笼罩。",
+          "sourceUrl": "https://www.festival-cannes.com/en/f/histoires-de-la-nuit/"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第79届（2026）",
+    "note": "已录入官方主竞赛、导演双周、影评人周等获奖档案；影片奖项按官方公布单元分别归档。",
+    "sourceUrl": "https://www.festival-cannes.com/"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 10
+}

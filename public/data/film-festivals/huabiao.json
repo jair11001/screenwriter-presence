@@ -1,0 +1,135 @@
+{
+  "id": "huabiao",
+  "name": "中国电影华表奖",
+  "region": "中国",
+  "category": "电影奖项",
+  "tier": "全国性电影政府奖项",
+  "startYear": 1994,
+  "intro": "中国电影重要政府奖项，表彰优秀电影作品及创作、制作领域的电影工作者。",
+  "officialUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
+  "archiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
+  "awards": [
+    {
+      "year": 2025,
+      "edition": "第二十届（2025）",
+      "jury": "由国家电影局组织评选。",
+      "theme": "第二十届中国电影华表奖，评选范围为2022年7月至2024年6月上映的国产优秀影片。",
+      "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
+      "officialSourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
+      "films": [
+        {
+          "title": "第二十条",
+          "awards": "优秀故事片",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "我本是高山",
+          "awards": "优秀农村题材影片",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "雪豹",
+          "awards": "优秀少数民族题材影片",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "小马鞭",
+          "awards": "优秀少儿题材影片",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "独行月球",
+          "awards": "优秀青年电影创作",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "流浪地球2",
+          "awards": "优秀导演",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "年会不能停！",
+          "awards": "优秀编剧",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "三大队",
+          "awards": "优秀男演员",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "我爱你！",
+          "awards": "优秀女演员",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "无名",
+          "awards": "优秀电影摄影",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        },
+        {
+          "title": "哪吒之魔童闹海",
+          "awards": "特别贡献影片",
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+        }
+      ],
+      "otherAwards": []
+    }
+  ],
+  "archiveStatus": "获奖档案待补录",
+  "subcategory": "电影奖项",
+  "section": "电影奖项",
+  "sortOrder": 20,
+  "latestVerifiedAwardYear": 2025,
+  "latestEdition": {
+    "year": 2025,
+    "edition": "第二十届（2025）",
+    "note": "国家电影局公布第二十届华表奖获奖名单，已录入优秀故事片、题材类影片、个人单项奖及特别贡献影片；十部优秀故事片的完整片目与主创资料仍需进一步补齐。",
+    "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
+    "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "dok-leipzig",
+  "name": "莱比锡国际纪录片与动画电影节",
+  "region": "欧洲",
+  "category": "纪录片与动画",
+  "tier": "国际重要节展",
+  "startYear": 1955,
+  "intro": "历史悠久的纪录片与动画节展，重视非虚构影像和动画纪录片。",
+  "officialUrl": "https://www.dok-leipzig.de/",
+  "archiveUrl": "https://www.dok-leipzig.de/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第69届（2026）",
+      "jury": "国际纪录片竞赛评审团由Diana El Jeiroudi、Ivan Ramljak、Raul Niño Zambrano组成。",
+      "theme": "收录Golden Dove与Silver Dove主要获奖影片；其余合作奖项待逐项核验。",
+      "sourceUrl": "https://www.dok-leipzig.de/en",
+      "films": [
+        {
+          "title": "Letters from the Silenced Country",
+          "awards": [
+            "国际纪录片竞赛·Golden Dove最佳长片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Andrei Kutsila",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.dok-leipzig.de/en"
+        },
+        {
+          "title": "They’re Here",
+          "awards": [
+            "国际纪录片竞赛·Golden Dove最佳短片"
+          ],
+          "country": "美国",
+          "director": "Laura Poitras、Rachel Lauren Mueller",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.dok-leipzig.de/en"
+        },
+        {
+          "title": "Concrete Land",
+          "awards": [
+            "国际纪录片竞赛·Silver Dove最佳长片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Asmahan Bkerat",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.dok-leipzig.de/en"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第69届（2026）",
+    "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+    "sourceUrl": "https://www.dok-leipzig.de/en"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "纪录片与动画",
+  "section": "电影节展",
+  "sortOrder": 200
+}

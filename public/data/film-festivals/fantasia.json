@@ -1,0 +1,69 @@
+{
+  "id": "fantasia",
+  "name": "蒙特利尔奇幻电影节",
+  "region": "北美",
+  "category": "类型电影专项",
+  "tier": "国际重要节展",
+  "startYear": 1996,
+  "intro": "北美重要类型电影节展，集中展示奇幻、恐怖、动作与亚洲类型电影。",
+  "officialUrl": "https://fantasiafestival.com/",
+  "archiveUrl": "https://fantasiafestival.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第30届（2026）",
+      "jury": "官方评审奖公告公布Cheval Noir主竞赛及导演、表演、摄影、音乐等类别。",
+      "theme": "收录Cheval Noir最佳影片及主要个人奖项。",
+      "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors",
+      "films": [
+        {
+          "title": "Nightborn",
+          "awards": [
+            "Cheval Noir·最佳影片",
+            "Cheval Noir·最佳女演员（Seidi Haarla）"
+          ],
+          "country": "芬兰",
+          "director": "Hanna Bergholm",
+          "writer": "Hanna Bergholm",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors"
+        },
+        {
+          "title": "No Rest for the Wicked",
+          "awards": [
+            "Cheval Noir·最佳导演",
+            "Cheval Noir·最佳男演员（Pilou Asbæk）"
+          ],
+          "country": "丹麦",
+          "director": "Kasper Kalle",
+          "writer": "Kasper Kalle",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors"
+        },
+        {
+          "title": "Ferine",
+          "awards": [
+            "Cheval Noir·最佳摄影",
+            "Cheval Noir·最佳原创配乐"
+          ],
+          "country": "意大利",
+          "director": "Andrea Corsini",
+          "writer": "官方获奖公告未提供剧情简介。",
+          "synopsis": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors",
+          "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第30届（2026）",
+    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。",
+    "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "类型电影专项",
+  "section": "电影节展",
+  "sortOrder": 110
+}

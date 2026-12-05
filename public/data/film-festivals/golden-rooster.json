@@ -1,0 +1,213 @@
+{
+  "id": "golden-rooster",
+  "name": "中国电影金鸡奖",
+  "region": "中国",
+  "category": "国家级电影奖项",
+  "tier": "中国重要奖项",
+  "startYear": 1981,
+  "intro": "中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。",
+  "officialUrl": "https://www.cfa.org.cn/",
+  "archiveUrl": "https://www.cfa.org.cn/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第39届（2026）",
+      "jury": "第39届中国电影金鸡奖评奖委员会；完整评委名单以中国电影家协会官方公告为准。",
+      "theme": "收录2026年11月10日揭晓的20项金鸡奖荣誉，影片奖项按获奖作品合并；不将提名计入获奖档案。",
+      "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html",
+      "films": [
+        {
+          "title": "南京照相馆",
+          "awards": [
+            "最佳故事片",
+            "最佳女主角（高叶）"
+          ],
+          "country": "中国",
+          "director": "申奥",
+          "writer": "申奥",
+          "synopsis": "以南京大屠杀期间的照相馆为叙事空间，讲述普通人在战争暴力中保存影像与守护真相的故事。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "给阿嬷的情书",
+          "awards": [
+            "评委会特别奖",
+            "最佳编剧（蓝鸿春、郑萱轩、杨冷、朱丽云）"
+          ],
+          "country": "中国",
+          "director": "蓝鸿春",
+          "writer": "蓝鸿春、郑萱轩、杨冷、朱丽云",
+          "synopsis": "围绕一封跨越海峡与年代的家书展开，呈现潮汕家庭记忆、亲情与时代变迁。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "密档",
+          "awards": [
+            "最佳导演（郑大圣）"
+          ],
+          "country": "中国",
+          "director": "郑大圣",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "捕风追影",
+          "awards": [
+            "最佳男主角（梁家辉）"
+          ],
+          "country": "中国",
+          "director": "杨子",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "万桐书",
+          "awards": [
+            "最佳男配角（吾守尔·赛来）",
+            "最佳音乐（高小阳）"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "震耳欲聋",
+          "awards": [
+            "最佳女配角（兰西雅）",
+            "最佳新晋导演（万力）"
+          ],
+          "country": "中国",
+          "director": "万力",
+          "writer": "获奖公告未单列",
+          "synopsis": "影片关注听障群体与法律援助议题，呈现普通人在现实困境中争取权利与尊严的过程。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "菜肉馄饨",
+          "awards": [
+            "最佳中小成本故事片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "镖人：风起大漠",
+          "awards": [
+            "最佳录音"
+          ],
+          "country": "中国",
+          "director": "袁和平",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "飞行家",
+          "awards": [
+            "最佳剪辑"
+          ],
+          "country": "中国",
+          "director": "鹏飞",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "得闲谨制",
+          "awards": [
+            "最佳美术"
+          ],
+          "country": "中国",
+          "director": "孔笙",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "狂野时代",
+          "awards": [
+            "最佳摄影"
+          ],
+          "country": "中国",
+          "director": "毕赣",
+          "writer": "毕赣",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "浪浪山小妖怪",
+          "awards": [
+            "最佳动画片"
+          ],
+          "country": "中国",
+          "director": "於水",
+          "writer": "於水",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "窗外是蓝星",
+          "awards": [
+            "最佳纪录/科教片"
+          ],
+          "country": "中国",
+          "director": "朱翌冉",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "马兰花开的声音",
+          "awards": [
+            "最佳儿童片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "顾炎武",
+          "awards": [
+            "最佳戏曲片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        },
+        {
+          "title": "情感价值 Sentimental Value",
+          "awards": [
+            "最佳外语片"
+          ],
+          "country": "挪威、法国、丹麦、瑞典、德国、英国",
+          "director": "Joachim Trier",
+          "writer": "Eskil Vogt、Joachim Trier",
+          "synopsis": "一对姐妹与她们疏离的导演父亲重新相遇，家庭记忆与创作关系逐渐交织。",
+          "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第39届（2026）",
+    "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。",
+    "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国家级电影奖项",
+  "section": "电影奖项",
+  "sortOrder": 10
+}

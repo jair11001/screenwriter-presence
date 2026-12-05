@@ -1,0 +1,169 @@
+{
+  "id": "first",
+  "name": "FIRST青年电影展",
+  "region": "中国",
+  "category": "青年电影专项",
+  "tier": "中国重要节展",
+  "startYear": 2006,
+  "intro": "中国青年电影创作的重要发现与扶持平台，关注青年导演和电影产业成长。",
+  "officialUrl": "https://www.firstfilm.org.cn/",
+  "archiveUrl": "https://www.firstfilm.org.cn/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第20届（2026）",
+      "jury": "主竞赛及FIRST FRAME她的一帧等平行单元分别设立评审与荣誉。",
+      "theme": "收录主竞赛长片、短片、纪录长片、动画短片、FIRST FRAME及观众选择荣誉；获奖名单来源为新浪电影认证账号发布的盛典荣誉信息，单元设置以官方章程核验。",
+      "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html",
+      "films": [
+        {
+          "title": "七分熟",
+          "awards": [
+            "主竞赛·最佳剧情长片",
+            "主竞赛·剧情长片观众选择荣誉"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "倒转来去",
+          "awards": [
+            "主竞赛·最佳导演（李炜、李炯达）",
+            "主竞赛·一种立场"
+          ],
+          "country": "中国",
+          "director": "李炜、李炯达",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "地下美人",
+          "awards": [
+            "主竞赛·评委会大奖",
+            "主竞赛·最佳演员（郝蕾）"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "鸵鸟",
+          "awards": [
+            "主竞赛·最佳演员（文昕）"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "当瓶子转动时",
+          "awards": [
+            "主竞赛·最佳编剧"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "山中来客",
+          "awards": [
+            "主竞赛·最佳艺术探索"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "爱人",
+          "awards": [
+            "主竞赛·最佳剧情短片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "从来",
+          "awards": [
+            "主竞赛·最佳纪录长片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "铸剑",
+          "awards": [
+            "主竞赛·最佳动画短片"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "一颗痣的自白",
+          "awards": [
+            "FIRST FRAME她的一帧·年度影像荣誉"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "隔壁女人 The Girl Next Door",
+          "awards": [
+            "FIRST FRAME她的一帧·短帧荐选荣誉"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        },
+        {
+          "title": "河以为家",
+          "awards": [
+            "观众选择荣誉·纪录长片类"
+          ],
+          "country": "中国",
+          "director": "获奖公告未单列",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供完整剧情简介。",
+          "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+        }
+      ],
+      "officialArchiveUrl": "https://www.firstfilm.org.cn/wp-content/uploads/2025/12/The-20th-FIRST-International-Film-Festival-General-Guidelines-for-Competition-Submission-and-Participation.pdf"
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第20届（2026）",
+    "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。",
+    "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "青年电影专项",
+  "section": "电影节展",
+  "sortOrder": 100
+}

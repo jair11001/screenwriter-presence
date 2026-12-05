@@ -1,0 +1,125 @@
+{
+  "id": "changchun",
+  "name": "中国长春电影节",
+  "region": "中国",
+  "category": "综合节展",
+  "tier": "中国重要节展",
+  "startYear": 1992,
+  "intro": "中国重要电影节展之一，关注华语电影创作与产业发展。",
+  "officialUrl": "https://www.changchun.gov.cn/",
+  "archiveUrl": "https://www.changchun.gov.cn/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第21届（2026）",
+      "jury": "本届金鹿奖评委会由冯小刚担任主席。",
+      "theme": "收录金鹿奖最佳影片、评委会大奖、导演、男女演员、编剧、摄影、剪辑、音乐及处女作奖。",
+      "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html",
+      "films": [
+        {
+          "title": "得闲谨制",
+          "awards": [
+            "金鹿奖·最佳影片",
+            "金鹿奖·最佳音乐（郭思达）"
+          ],
+          "country": "中国",
+          "director": "孔笙",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "给阿嬷的情书",
+          "awards": [
+            "金鹿奖·评委会大奖",
+            "金鹿奖·最佳女演员（李思潼）"
+          ],
+          "country": "中国",
+          "director": "蓝鸿春",
+          "writer": "蓝鸿春",
+          "synopsis": "围绕一封跨越海峡与年代的家书展开，呈现潮汕家庭记忆、亲情与时代变迁。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "飞行家",
+          "awards": [
+            "金鹿奖·最佳男演员（蒋奇明）"
+          ],
+          "country": "中国",
+          "director": "鹏飞",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "震耳欲聋",
+          "awards": [
+            "金鹿奖·最佳男演员（檀健次）",
+            "金鹿奖·最佳处女作（贾潇雨）"
+          ],
+          "country": "中国",
+          "director": "万力",
+          "writer": "获奖公告未单列",
+          "synopsis": "影片关注听障群体与法律援助议题，呈现普通人在现实困境中争取权利与尊严的过程。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "镖人：风起大漠",
+          "awards": [
+            "金鹿奖·最佳导演（袁和平）"
+          ],
+          "country": "中国",
+          "director": "袁和平",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "东极岛",
+          "awards": [
+            "金鹿奖·最佳摄影（高伟喆）",
+            "金鹿奖·最佳剪辑（杨红雨、李伟文）"
+          ],
+          "country": "中国",
+          "director": "管虎、费振翔",
+          "writer": "获奖公告未单列",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "浪浪山小妖怪",
+          "awards": [
+            "金鹿奖·最佳编剧（於水、刘佳）"
+          ],
+          "country": "中国",
+          "director": "於水",
+          "writer": "於水、刘佳",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        },
+        {
+          "title": "群星闪耀时",
+          "awards": [
+            "金鹿奖·最佳编剧（胡晓曦、章笛沙）"
+          ],
+          "country": "中国",
+          "director": "章笛沙",
+          "writer": "胡晓曦、章笛沙",
+          "synopsis": "获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第21届（2026）",
+    "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。",
+    "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "综合节展",
+  "section": "电影节展",
+  "sortOrder": 80
+}

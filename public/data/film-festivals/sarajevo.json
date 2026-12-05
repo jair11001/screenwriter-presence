@@ -1,0 +1,165 @@
+{
+  "id": "sarajevo",
+  "name": "萨拉热窝电影节",
+  "region": "欧洲",
+  "category": "地区综合节展",
+  "tier": "国际重要节展",
+  "startYear": 1995,
+  "intro": "东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。",
+  "officialUrl": "https://www.sff.ba/",
+  "archiveUrl": "https://www.sff.ba/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第32届（2026）",
+      "jury": "剧情长片竞赛评审团由Emily Watson担任主席；其他单元另设评审团。",
+      "theme": "收录Heart of Sarajevo剧情长片、纪录片、短片、学生片及青年视角奖项。",
+      "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival",
+      "films": [
+        {
+          "title": "Everytime",
+          "awards": [
+            "Heart of Sarajevo·最佳剧情长片"
+          ],
+          "country": "奥地利、德国",
+          "director": "Sandra Wollner",
+          "writer": "Sandra Wollner",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Supporting Role",
+          "awards": [
+            "Heart of Sarajevo·最佳导演（Ana Urushadze）"
+          ],
+          "country": "格鲁吉亚、爱沙尼亚、土耳其",
+          "director": "Ana Urushadze",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "17",
+          "awards": [
+            "Heart of Sarajevo·最佳女演员（Eva Kostić）"
+          ],
+          "country": "北马其顿、塞尔维亚、斯洛文尼亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "You Don’t Belong Here",
+          "awards": [
+            "Heart of Sarajevo·最佳男演员（Adrian Văncică）"
+          ],
+          "country": "罗马尼亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "To Hold a Mountain",
+          "awards": [
+            "Heart of Sarajevo·最佳纪录长片"
+          ],
+          "country": "塞尔维亚、法国",
+          "director": "Biljana Tutorov、Petar Glomazić",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Holy Defiance",
+          "awards": [
+            "Heart of Sarajevo·最佳短纪录片"
+          ],
+          "country": "克罗地亚",
+          "director": "Karla Jelić",
+          "writer": "Karla Jelić",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "The Ferry Flows",
+          "awards": [
+            "Heart of Sarajevo·评审团特别奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Zhora Papoian",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Nobody Said Anything",
+          "awards": [
+            "Heart of Sarajevo·最佳短片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Tamara Todorović",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Porkatal",
+          "awards": [
+            "Heart of Sarajevo·短片特别提及"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Sis Gurdal",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Unwellness",
+          "awards": [
+            "Heart of Sarajevo·最佳学生影片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Reka Pinczes",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Skateboarding Is Not for Girls",
+          "awards": [
+            "青年视角特别奖"
+          ],
+          "country": "北马其顿、比利时、斯洛文尼亚、克罗地亚",
+          "director": "Dina Duma",
+          "writer": "Dina Duma",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        },
+        {
+          "title": "Don’t Ask Me If I Killed",
+          "awards": [
+            "青年视角特别提及"
+          ],
+          "country": "罗马尼亚、荷兰、德国、乌克兰",
+          "director": "Helena Maksyom",
+          "writer": "Helena Maksyom",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第32届（2026）",
+    "note": "已录入官方获奖资料；未公开的影片字段明确标注。",
+    "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "地区综合节展",
+  "section": "电影节展",
+  "sortOrder": 130
+}

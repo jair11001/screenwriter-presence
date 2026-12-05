@@ -1,0 +1,89 @@
+{
+  "id": "toronto",
+  "name": "多伦多国际电影节",
+  "region": "北美",
+  "category": "国际综合展映",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1976,
+  "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
+  "officialUrl": "https://www.tiff.net/",
+  "archiveUrl": "https://www.tiff.net/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第51届（2026年9月10日至20日）",
+      "jury": "人民选择奖由观众投票决定；Platform Prize由评审团评选。当前可核验的官方资料未列出完整评审团成员名单。",
+      "theme": "官方未公布统一年度主题。本届主要奖项包括人民选择奖、Platform Prize，以及纪录片、午夜疯狂、短片等专项类别。",
+      "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637",
+      "officialSourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI",
+      "films": [
+        {
+          "title": "La Bola Negra",
+          "awards": [
+            "People’s Choice Award"
+          ],
+          "country": "西班牙",
+          "director": "Javier Calvo、Javier Ambrossi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+        },
+        {
+          "title": "Elsinore",
+          "awards": [
+            "People’s Choice Award · International"
+          ],
+          "country": "官方公告未单列",
+          "director": "Simon Stone",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+        },
+        {
+          "title": "Darlene Love: I Know Where I’ve Been",
+          "awards": [
+            "People’s Choice Award · Documentary"
+          ],
+          "country": "美国",
+          "director": "Barry Avrich",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+        },
+        {
+          "title": "Ladies and Gentlemen, Brian Mulroney",
+          "awards": [
+            "People’s Choice Award · Midnight Madness"
+          ],
+          "country": "加拿大",
+          "director": "Matthew Rankin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+        },
+        {
+          "title": "Angh",
+          "awards": [
+            "Platform Prize"
+          ],
+          "country": "官方公告未单列",
+          "director": "Theja Rio",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "sourceUrl": "https://www.torontotoday.ca/local/arts-culture/la-bola-negra-wins-peoples-choice-award-at-tiff-12800637"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第51届（2026）",
+    "note": "官方闭幕视频与加拿大新闻社报道确认主要人民选择奖及Platform Prize结果，已录入5项可核验的主要获奖记录。Short Cuts、FIPRESCI、NETPAC及其他专项奖项仍待逐项核对，因此本届状态仍标记为“获奖档案待补录”，不将部分名单误标为完整档案。",
+    "sourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI"
+  },
+  "archiveStatus": "获奖档案待补录",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合展映",
+  "section": "电影节展",
+  "sortOrder": 10
+}

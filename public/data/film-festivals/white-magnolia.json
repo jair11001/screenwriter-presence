@@ -1,0 +1,150 @@
+{
+  "id": "white-magnolia",
+  "name": "上海电视节白玉兰奖",
+  "region": "中国",
+  "category": "电视奖项",
+  "tier": "国际性电视专业奖项",
+  "startYear": 1988,
+  "intro": "上海电视节主体评奖，涵盖电视剧、纪录片、动画片及综艺等类别，设有中国电视剧与海外电视剧等单元。",
+  "officialUrl": "https://www.stvf.com/",
+  "archiveUrl": "https://www.stvf.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第31届（2026）",
+      "jury": "白玉兰奖专业评审；评委会名单与奖项类别以上海电视节官方公告为准。",
+      "theme": "覆盖中国电视剧、海外电视剧及纪录片、动画、综艺等视听类别。",
+      "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444",
+      "officialSourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444",
+      "films": [
+        {
+          "title": "太平年",
+          "awards": [
+            "最佳中国电视剧",
+            "最佳编剧（原创）",
+            "最佳男配角"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "沉默的荣耀",
+          "awards": [
+            "评委会大奖",
+            "最佳男主角"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "生命树",
+          "awards": [
+            "最佳女主角",
+            "最佳导演"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "生万物",
+          "awards": [
+            "最佳女配角",
+            "最佳编剧（改编）"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "扫毒风暴",
+          "awards": [
+            "最佳摄影"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "人生若如初见",
+          "awards": [
+            "最佳美术"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "Task Season 1",
+          "awards": [
+            "最佳海外电视剧（长）"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "世代 Generations",
+          "awards": [
+            "最佳海外电视剧（短）"
+          ],
+          "country": "中国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        }
+      ],
+      "otherAwards": [
+        {
+          "title": "货币的故事",
+          "award": "组委会特别奖",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "中国节气系列节目",
+          "award": "国际传播奖",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "熊猫王国",
+          "award": "国际传播奖",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        },
+        {
+          "title": "安全警长啦咘啦哆",
+          "award": "国际传播奖",
+          "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444"
+        }
+      ]
+    }
+  ],
+  "archiveStatus": "获奖档案待补录",
+  "subcategory": "电视奖项",
+  "section": "电视奖项",
+  "sortOrder": 500,
+  "latestVerifiedAwardYear": 2026,
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第31届（2026）",
+    "note": "上海电视节官方公布第31届白玉兰奖获奖名单，已录入主要电视剧、海外电视剧和特别奖；国际传播奖等跨媒介奖项单独归档，完整节目类别与主创资料继续补充。",
+    "sourceUrl": "https://www.stvf.com/content?aid=101260627005148708446076075511813444",
+    "officialArchiveUrl": "https://www.stvf.com/"
+  }
+}

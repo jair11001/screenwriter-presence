@@ -1,0 +1,24 @@
+{
+  "id": "kolkata",
+  "name": "加尔各答国际电影节",
+  "region": "亚洲",
+  "category": "地区综合节展",
+  "tier": "FIAPF认证节展",
+  "startYear": 1995,
+  "intro": "印度重要国际电影节，关注印度多语种电影与世界电影。",
+  "officialUrl": "https://kiff.in/",
+  "archiveUrl": "https://kiff.in/",
+  "awards": [],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第32届（2026）",
+    "note": "第32届KIFF官方届次资料已登记；FIAPF节展目录列明本届举办日期为2026年12月16日至23日。以2026年12月5日为核验时点，节展尚未开幕，获奖名单尚未产生，后续将按官方Winners页面逐项补录。",
+    "sourceUrl": "https://fiapf.org/festivals/kolkata-international-film-festival/",
+    "officialArchiveUrl": "https://kiff.in/"
+  },
+  "archiveStatus": "获奖档案待补录",
+  "latestVerifiedAwardYear": null,
+  "subcategory": "地区综合节展",
+  "section": "电影节展",
+  "sortOrder": 90
+}

@@ -1,0 +1,220 @@
+{
+  "id": "golden-horse",
+  "name": "台北金马影展",
+  "region": "中国",
+  "category": "华语电影奖项与展映",
+  "tier": "地区重要节展",
+  "startYear": 1962,
+  "intro": "华语电影重要奖项与影展平台，金马奖具有重要专业影响力。",
+  "officialUrl": "https://www.goldenhorse.org.tw/",
+  "archiveUrl": "https://www.goldenhorse.org.tw/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第63届（2026）",
+      "jury": "评审团主席张艾嘉；完整初选、复选、决选评审名单见金马官方公告。",
+      "theme": "收录正式竞赛奖项、观众票选及国际影评人奖；不把提名名单计入获奖档案。",
+      "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all",
+      "films": [
+        {
+          "title": "女孩 Girl",
+          "awards": [
+            "最佳新導演（舒淇）",
+            "國際影評人費比西獎"
+          ],
+          "country": "中国台湾",
+          "director": "舒淇",
+          "writer": "官方影片资料未单列",
+          "synopsis": "1988年的基隆港，女孩林小丽在家庭阴霾与童年创伤中成长，另一个女孩带她看见青春的色彩。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "双囍 Double Happiness",
+          "awards": [
+            "最佳導演（許承傑）",
+            "最佳男主角（劉冠廷）",
+            "最佳剪輯",
+            "觀眾票選最佳影片"
+          ],
+          "country": "中国台湾",
+          "director": "许承杰",
+          "writer": "谢沛如、许承杰",
+          "synopsis": "为了处理离异父母与婚礼安排，饭店主厨庭生不得不在大喜之日同时筹备两场婚礼，旧日创伤也随意外接连浮现。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "善男信女 We Are Born Good",
+          "awards": [
+            "最佳劇情片",
+            "最佳原著劇本（楊兩全、火車）"
+          ],
+          "country": "中国香港",
+          "director": "杨两全",
+          "writer": "杨两全、火车",
+          "synopsis": "出狱后经营茶餐厅的荣吉与离家独立谋生的若蕾，因一次错单意外交恶，又在生活的碰撞中成为彼此的支点。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "第四幕 Afterpiece",
+          "awards": [
+            "最佳女主角（袁澧林）"
+          ],
+          "country": "中国香港",
+          "director": "王德健",
+          "writer": "王德健",
+          "synopsis": "一位舞台剧导演为新剧寻找女演员，邀请素人汉娜分饰三角，原本由他主导的戏剧逐渐反噬现实生活。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "我们不是什麼 We're Nothing at All",
+          "awards": [
+            "最佳男配角（江𤒹生）"
+          ],
+          "country": "中国香港",
+          "director": "邱礼涛",
+          "writer": "邱礼涛",
+          "synopsis": "情人节巴士爆炸案后，前鉴识专家重返现场调查，在两具无人认领的遗体之间逐步发现被掩埋的往事。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "功夫 Kung Fu",
+          "awards": [
+            "最佳視覺效果",
+            "最佳造型設計",
+            "最佳動作設計"
+          ],
+          "country": "中国台湾",
+          "director": "九把刀（柯景腾）",
+          "writer": "九把刀（柯景腾）",
+          "synopsis": "两个高中生遇见自称身怀绝技的流浪汉，拜师后卷入一段跨越数百年的师门恩怨。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "狂忘警探 Arrested Memory",
+          "awards": [
+            "最佳美術設計",
+            "最佳音效"
+          ],
+          "country": "中国台湾、日本",
+          "director": "SABU",
+          "writer": "SABU",
+          "synopsis": "一名罹患早发性失忆症的传奇刑警调往偏乡后，卷入富商之子绑架案，必须在记忆崩解前追查真相。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "我们不是陌生人 We Are All Strangers",
+          "awards": [
+            "最佳原创电影音乐"
+          ],
+          "country": "新加坡",
+          "director": "陈哲艺",
+          "writer": "陈哲艺",
+          "synopsis": "即将退伍的俊阳与经营福建面的父亲同住，接连发生的两场婚礼让两个家庭挤进同一屋檐，也重新考验代际关系。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "沧海琴声 The Violinist",
+          "awards": [
+            "最佳動畫片",
+            "最佳改編劇本"
+          ],
+          "country": "新加坡、西班牙、意大利",
+          "director": "韩蕴光、Raúl García",
+          "writer": "韩蕴光、施涵",
+          "synopsis": "一张童年合照让新加坡小提琴家李菲回望殖民时期的往事；音乐、战争与承诺交织成一段跨越时代的故事。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "阳光女子合唱团 Sunshine Women's Choir",
+          "awards": [
+            "最佳女配角（翁倩玉）"
+          ],
+          "country": "中国台湾",
+          "director": "林孝谦",
+          "writer": "林孝谦",
+          "synopsis": "几名各有过往的狱友因照顾女婴而相互扶持，决定以合唱团为孩子送上一份深情的礼物。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "沙央 Sayang",
+          "awards": [
+            "最佳新演員（Nandagopall Mohan）"
+          ],
+          "country": "马来西亚、中国台湾",
+          "director": "汤湘竹",
+          "writer": "汤湘竹",
+          "synopsis": "在马来西亚东海岸，几个聋人少年少女面对家庭羁绊与各自的梦想，生活际遇逐渐交会。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "黑潮 Dead Tide",
+          "awards": [
+            "最佳攝影（Kartik Vijay）",
+            "最佳原創電影歌曲（〈一去不返〉）"
+          ],
+          "country": "馬來西亞",
+          "director": "池家慶 Kethsvin Chee",
+          "writer": "池家慶 Kethsvin Chee",
+          "synopsis": "小漁村裡，因誤殺入獄的阿忠刑滿返家；被家人視作精神病患、禁錮在海上高腳屋的阿雪，暗藏無法傾訴的祕密。兩個靈魂在長夜中不期而遇。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "離開即景 Leaving the Scene",
+          "awards": [
+            "最佳紀錄片"
+          ],
+          "country": "中國台灣",
+          "director": "陳淦熙",
+          "writer": "官方影片資料未單列",
+          "synopsis": "官方頒獎資料未提供完整劇情簡介；本條記錄金馬最佳紀錄片。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "三隻小豬",
+          "awards": [
+            "最佳劇情短片"
+          ],
+          "country": "中國台灣",
+          "director": "仲錦妮",
+          "writer": "官方影片資料未單列",
+          "synopsis": "官方頒獎資料未提供完整劇情簡介；本條記錄金馬最佳劇情短片。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "夜行",
+          "awards": [
+            "最佳紀錄短片"
+          ],
+          "country": "中國台灣",
+          "director": "蔡明亮",
+          "writer": "官方影片資料未單列",
+          "synopsis": "官方頒獎資料未提供完整劇情簡介；本條記錄金馬最佳紀錄短片。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        },
+        {
+          "title": "深水區",
+          "awards": [
+            "最佳動畫短片"
+          ],
+          "country": "中國台灣",
+          "director": "張樸真",
+          "writer": "官方影片資料未單列",
+          "synopsis": "官方頒獎資料未提供完整劇情簡介；本條記錄金馬最佳動畫短片。",
+          "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+        }
+      ],
+      "officialArchiveUrl": "https://www.goldenhorse.org.tw/awards/nw/?ins=53&sc=10&search_regist_year=2026&serach_type=award"
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第63届（2026）",
+    "note": "已依据金马63官方颁奖典礼获奖结果录入最佳剧情片、导演、表演、剧本、技术奖、纪录片、短片、动画及FIPRESCI等获奖影片；入围名单不计作获奖。",
+    "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
+  },
+  "archiveStatus": "已有获奖档案",
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "华语电影奖项与展映",
+  "section": "电影奖项",
+  "sortOrder": 40
+}
