@@ -2234,7 +2234,7 @@ function sheets(n){var pg=$("pgs"),g=GEO,Ht=n*g.PH+(n-1)*g.G,ti=ST.proj?ST.proj.
  while(pg.children.length<n){var s=document.createElement("div");s.className="sheet";s.innerHTML='<span class="ph"></span><span class="pn"></span>';pg.appendChild(s)}
  [].forEach.call(pg.children,function(s,k){s.style.top=k*g.step+"px";s.style.height=g.PH+"px";var a=s.firstChild,b=s.lastChild,v=String(k+1);if(a.textContent!==ti)a.textContent=ti;if(b.textContent!==v)b.textContent=v})}
 function doReflow(){rf=0;if(ST.kind!="script"||!ST.cur||$("s-edit").hidden)return;fit();var cp=curP(),act=document.activeElement===pa;renumber();var n=paginate();ST.pages=n;sheets(n);
- $("fp").textContent="共 "+n+" 页 · 约 "+n+" 分钟";
+ var estimateRuntime=["s","q","e","n","i","g"].indexOf(SCRIPT_ACTIVE.unitKey||"s")>=0;$("fp").textContent=estimateRuntime?"共 "+n+" 页 · 约 "+n+" 分钟（剧本页数估算）":"共 "+n+" 页 · A4版式";
  if(cp&&act&&!composing){var r=cp.getBoundingClientRect(),sr=$("sc").getBoundingClientRect();if(r.bottom>sr.bottom-24||r.top<sr.top+8)cp.scrollIntoView({block:"nearest"})}
  mark(cp);clearTimeout(tl);tl=setTimeout(refreshPane,250)}
 function reflow(now){if(now){cancelAnimationFrame(rf);doReflow();return}if(!rf)rf=requestAnimationFrame(doReflow)}
