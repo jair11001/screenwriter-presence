@@ -757,6 +757,7 @@ function wbDownloadXlsx(sheet){
    else formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="quantity"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="unitPrice"}))+(ri+1);
    return'<c r="'+ref+'"><f>'+formulaText+'</f><v>'+Number(value||0)+'</v></c>'
   }
+  if(ri>=matrix.dataStart&&ri<matrix.dataStart+matrix.dataCount&&column&&(column[2]==="number"||["quantity","unitPrice","pages","duration","runtime","frameRate","progress","budget","actual","fee","cost","quote","capacity","likelihood","impact","hours","overtime","breakHours","rate","overtimeRate","opening","inflow","outflow","closing","income","expense","balance","mileage","distance","extraCost","crewCount","castCount","crowdCount","peopleCount"].indexOf(column[0])>=0)&&value!==""&&Number.isFinite(Number(value)))return'<c r="'+ref+'"><v>'+Number(value)+'</v></c>';
   if(typeof value==="number")return'<c r="'+ref+'"><v>'+value+'</v></c>';
   return'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</t></is></c>'
  }).join("");return'<row r="'+(ri+1)+'">'+cells+'</row>'}).join("");
