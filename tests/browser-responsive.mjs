@@ -135,7 +135,7 @@ try {
       qaState.materialWrites.push(body)
       return json({ material: { id: 'qa-material-script', updated_at: new Date().toISOString() } })
     }
-    if (/^\\/api\\/materials\\/[^/]+\\/revisions$/.test(path)) {
+    if (/^\/api\/materials\/[^/]+\/revisions$/.test(path)) {
       if (method === 'POST') return json({ revision: {
         id: 'qa-revision-' + qaState.materialCreates.length,
         revision_number: 1,
