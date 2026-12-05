@@ -146,6 +146,16 @@ try {
     return json({ error: 'Unhandled isolated QA API route: ' + method + ' ' + path }, 500)
   })
 
+  const mobileEntryPage = await context.newPage()
+  await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
+  await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
+  await mobileEntryPage.waitForSelector('#mobile-entry:not([hidden])', { timeout: 15_000 })
+  await mobileEntryPage.waitForSelector('#mobile-entry-login:not([hidden])', { timeout: 5_000 })
+  await mobileEntryPage.locator('#mobile-entry-login').click()
+  await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 5_000 })
+  assert.equal(await mobileEntryPage.locator('#mobile-entry').isVisible(), false, 'mobile intro must hand off to the login page after the user taps')
+  await mobileEntryPage.close()
+
   const page = await context.newPage()
   const pageErrors = []
   page.on('pageerror', error => pageErrors.push(error.message))
@@ -178,12 +188,18 @@ try {
   for (const width of [1440, 1280, 1024, 768, 430, 390, 375, 360]) {
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(100)
-    const metrics = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth,
-      authVisible: !document.querySelector('#s-auth').hidden,
-      switchVisible: getComputedStyle(document.querySelector('#skin-switch')).display !== 'none',
-    }))
+    const metrics = await page.evaluate(() => {
+      const skin = document.querySelector('#skin-switch').getBoundingClientRect()
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        authVisible: !document.querySelector('#s-auth').hidden,
+        switchVisible: getComputedStyle(document.querySelector('#skin-switch')).display !== 'none',
+        skinTop: skin.top,
+        viewportHeight: window.innerHeight,
+      }
+    })
+    if (width <= 760) assert.ok(metrics.skinTop > metrics.viewportHeight * 0.7, 'mobile skin switch must stay in the bottom navigation, not cover the top content')
     assert.ok(metrics.authVisible, 'authentication view must remain visible at ' + width + 'px')
     assert.ok(metrics.switchVisible, 'skin switch must remain available at ' + width + 'px')
     assert.ok(metrics.document <= metrics.viewport + 1,
