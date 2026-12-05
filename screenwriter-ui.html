@@ -2095,8 +2095,7 @@ function pitchCount(v){return Array.from(String(v||"").replace(/\s/g,"")).length
 function pitchMeasure(v,field){return field&&field.measure==="lines"?String(v||"").split(/\r?\n/).filter(function(x){return x.trim()}).length:pitchCount(v)}
 function pitchMeasureUnit(field){return field&&field.measure==="lines"?"项":"字"}
 function pitchAskProjectName(){
- if(String(wbData.pitch.projectTitle||"").trim()){wbSave("pitch",true);return}
- modal('<h3>项目命名</h3><label for="pitch-project-name">项目名称</label><input class="in" id="pitch-project-name" maxlength="120"><div class="revision-preview-actions"><button class="btn" id="pitch-name-cancel">取消</button><button class="btn" id="pitch-name-confirm">确认并保存</button></div>');
+ modal('<h3>项目命名</h3><label for="pitch-project-name">项目名称</label><input class="in" id="pitch-project-name" maxlength="120" value="'+esc(wbData.pitch.projectTitle||"")+'"><div class="revision-preview-actions"><button class="btn" id="pitch-name-cancel">取消</button><button class="btn" id="pitch-name-confirm">确认并保存</button></div>');
  $("pitch-name-cancel").onclick=closeM;$("pitch-name-confirm").onclick=function(){var name=$("pitch-project-name").value.trim();if(!name){toast("请填写项目名称");return}wbData.pitch.projectTitle=name;closeM();wbSave("pitch",true)}
 }
 function renderPitch(){
@@ -2137,7 +2136,7 @@ function renderPitch(){
  if(!specificFields.length){var empty=document.createElement("div");empty.className="pitch-empty-materials";empty.textContent="该类别尚未公布统一必交材料。可先准备通用底稿，并以当届官方报名页为准。";list.appendChild(empty)}
  materialContent.appendChild(list);
  nav.addEventListener("click",function(e){var button=e.target.closest("[data-pitch-nav]");if(!button)return;var target=document.getElementById("pitch-field-"+button.dataset.pitchNav);if(target){target.scrollIntoView({behavior:"smooth",block:"start"});nav.querySelectorAll(".pitch-material-nav-item").forEach(function(item){item.classList.toggle("on",item===button)})}});
- root.addEventListener("input",function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),count=pitchMeasure(e.target.value,field),node=root.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" "+pitchMeasureUnit(field);var limit=field&&field.limits&&field.limits[selectedTrack.target],range=field&&field.ranges&&field.ranges[selectedTrack.target];node.classList.toggle("over",!!limit&&count>limit||!!range&&count>range.max);node.classList.toggle("under",!!range&&count<range.min)}wbScheduleSave("pitch")});
+ root.oninput=function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),count=pitchMeasure(e.target.value,field),node=root.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" "+pitchMeasureUnit(field);var limit=field&&field.limits&&field.limits[selectedTrack.target],range=field&&field.ranges&&field.ranges[selectedTrack.target];node.classList.toggle("over",!!limit&&count>limit||!!range&&count>range.max);node.classList.toggle("under",!!range&&count<range.min)}wbScheduleSave("pitch")};
 }
 function wbDocxZip(files){
  var enc=new TextEncoder(),locals=[],centrals=[],offset=0;
