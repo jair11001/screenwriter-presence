@@ -30,6 +30,13 @@ for (const type of expectedTypes) {
 }
 assert.equal(festivals.festivals.length, 56, "festival catalogue contains 56 entries");
 assert.ok(festivals.festivals.every(f => f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl), "all festival entries must expose a sourced latest-edition record")
+assert.equal(library.books.length, 30, "screenwriting library must contain exactly 30 curated books");
+assert.equal(library.books.filter(book => book.group === "中国").length, 10, "screenwriting library must contain 10 China titles");
+assert.equal(library.books.filter(book => book.group === "世界").length, 20, "screenwriting library must contain 20 world titles");
+assert.ok(library.selectionNote && library.books.every(book => book.title && book.author && book.coreConcept && book.method && book.use && book.caution && book.sourceUrl.startsWith("https://")), "every book must include a selection rationale, practical description, reading boundary, and source");
+assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
+assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
+
 assert.ok(festivals.festivals.every(f => ["已有获奖档案","获奖档案待补录","非竞赛型节展"].includes(f.archiveStatus)), "all festival entries must have an explicit archive status")
 assert.ok(festivals.festivals.every(f => Number.isInteger(f.latestVerifiedAwardYear) || f.latestVerifiedAwardYear === null), "latest verified award year must be explicit")
 const award2026Count = festivals.festivals.filter(f => (f.awards || []).some(e => e.year === 2026)).length
@@ -71,7 +78,7 @@ assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
-assert.equal(library.books.length, 10, "ten core screenwriting books exist");
+assert.equal(library.books.length, 30, "thirty curated screenwriting books exist");
 assert.equal(library.writers.length, 40, "forty screenwriters exist");
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
   assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
@@ -114,4 +121,4 @@ assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discov
 assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
 assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
 
-console.log("Reference data checks passed: 14 project formats, 56 festivals, 10 books, and 40 writer profiles.");
+console.log("Reference data checks passed: 14 project formats, 56 festivals, 30 books (10 China + 20 world), and 40 writer profiles.");
