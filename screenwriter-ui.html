@@ -2240,26 +2240,45 @@ function openFestivals(){
  fetch("./data/film-festivals-index.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展目录读取失败");return r.json()}).then(function(data){festivalArchiveData=data;render()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
 }
 var ACHIEVEMENT_AWARDS=[
- {id:"golden-rooster",name:"中国电影金鸡奖",level:"国家级 · 电影",symbol:"鸡"},
- {id:"huabiao",name:"中国电影华表奖",level:"国家级 · 电影",symbol:"表"},
- {id:"hundred-flowers",name:"大众电影百花奖",level:"国家级 · 电影",symbol:"花"},
- {id:"golden-goblet",name:"上海国际电影节金爵奖",level:"国际A类电影节",symbol:"爵"},
- {id:"tiantan",name:"北京国际电影节天坛奖",level:"电影节展 · 电影",symbol:"坛"},
- {id:"golden-deer",name:"中国长春电影节金鹿奖",level:"电影节展 · 电影",symbol:"鹿"},
- {id:"golden-panda",name:"金熊猫奖",level:"省级以上 · 影视",symbol:"熊"},
- {id:"golden-eagle",name:"中国电视金鹰奖",level:"国家级 · 电视",symbol:"鹰"},
- {id:"feitian",name:"中国电视剧飞天奖",level:"国家级 · 电视",symbol:"天"},
- {id:"magnolia",name:"上海电视节白玉兰奖",level:"电视节展 · 电视",symbol:"玉"},
- {id:"lu-xun",name:"鲁迅文学奖",level:"国家级 · 文学",symbol:"文"},
- {id:"mao-dun",name:"茅盾文学奖",level:"国家级 · 文学",symbol:"茅"},
- {id:"five-one",name:"精神文明建设“五个一工程”奖",level:"国家级 · 综合文艺",symbol:"一"},
- {id:"plum-blossom",name:"中国戏剧梅花奖",level:"国家级 · 戏剧",symbol:"梅"}
+ {id:"golden-rooster",name:"中国电影金鸡奖",level:"国家级 · 电影",symbol:"鸡",kind:"rooster"},
+ {id:"huabiao",name:"中国电影华表奖",level:"全国性电影政府奖项",symbol:"表",kind:"huabiao"},
+ {id:"hundred-flowers",name:"大众电影百花奖",level:"全国性电影观众评选奖项",symbol:"花",kind:"flower"},
+ {id:"golden-goblet",name:"上海国际电影节金爵奖",level:"国际A类电影节",symbol:"爵",kind:"goblet"},
+ {id:"tiantan",name:"北京国际电影节天坛奖",level:"中国重要电影节展",symbol:"坛",kind:"tiantan"},
+ {id:"golden-deer",name:"中国长春电影节金鹿奖",level:"中国重要电影节展",symbol:"鹿",kind:"deer"},
+ {id:"pingyao",name:"平遥国际电影展荣誉",level:"中国重要作者电影节展",symbol:"平",kind:"pingyao"},
+ {id:"first",name:"FIRST青年电影展荣誉",level:"中国重要青年电影节展",symbol:"F",kind:"first"},
+ {id:"golden-panda",name:"金熊猫奖",level:"国际影视综合奖项",symbol:"熊",kind:"panda"},
+ {id:"magnolia",name:"上海电视节白玉兰奖",level:"国际性电视专业奖项",symbol:"玉",kind:"magnolia"},
+ {id:"golden-eagle",name:"中国电视金鹰奖",level:"全国性电视艺术奖项",symbol:"鹰",kind:"eagle"},
+ {id:"feitian",name:"中国电视剧飞天奖",level:"全国性电视剧专业奖项",symbol:"天",kind:"feitian"},
+ {id:"lu-xun",name:"鲁迅文学奖",level:"全国性文学重要奖项",symbol:"文",kind:"book"},
+ {id:"mao-dun",name:"茅盾文学奖",level:"全国性长篇小说重要奖项",symbol:"茅",kind:"book"},
+ {id:"five-one",name:"精神文明建设“五个一工程”奖",level:"全国性综合文艺评奖",symbol:"一",kind:"star"}
 ];
 var ACHIEVEMENT_RECORDS_CACHE=null;
 function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+String(ST.user&&ST.user.id||"anonymous")}
 function loadAchievementRecords(){if(ACHIEVEMENT_RECORDS_CACHE)return ACHIEVEMENT_RECORDS_CACHE;try{ACHIEVEMENT_RECORDS_CACHE=JSON.parse(SW_STORAGE.getItem(achievementStorageKey())||"{}")||{}}catch(e){ACHIEVEMENT_RECORDS_CACHE={}}return ACHIEVEMENT_RECORDS_CACHE}
 function saveAchievementRecords(records){ACHIEVEMENT_RECORDS_CACHE=records;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(records));return A().workbench.save("achievements",{records:records})}
-function achievementTrophySvg(symbol){return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/><path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/><circle class="trophy-emblem" cx="60" cy="55" r="13"/><text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text><path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'}
+function achievementTrophySvg(kind,symbol){
+ var motifs={
+  rooster:'<path d="M53 62 C42 54 43 43 51 37 L47 27 L58 32 L66 25 L68 39 C80 45 76 56 67 62 L72 69 L55 69 Z M66 34 L76 30 L72 40 Z M49 43 L39 39 L44 49 Z"/>',
+  huabiao:'<path d="M55 30 H65 V72 H55 Z M49 30 L60 20 L71 30 Z M49 43 H71 M49 57 H71 M49 72 L60 80 L71 72 Z"/>',
+  flower:'<path d="M60 39 C48 27 41 39 50 48 C36 45 33 59 49 61 C40 73 53 80 60 66 C67 80 80 73 71 61 C87 59 84 45 70 48 C79 39 72 27 60 39 Z"/>',
+  goblet:'<path d="M48 30 H72 V43 C72 56 67 63 60 63 C53 63 48 56 48 43 Z M48 35 H39 V42 C39 52 45 57 52 57 M72 35 H81 V42 C81 52 75 57 68 57 M56 63 V77 H64 V63"/>',
+  tiantan:'<path d="M60 22 L78 34 H42 Z M45 38 H75 V45 H45 Z M49 48 H71 V59 H49 Z M43 63 H77 V70 H43 Z"/>',
+  deer:'<path d="M60 64 C49 57 48 43 59 39 C70 43 71 57 60 64 Z M54 42 L46 28 L48 42 L38 34 M66 42 L74 28 L72 42 L82 34 M53 63 L49 73 M67 63 L71 73"/>',
+  pingyao:'<path d="M43 36 H77 V66 H43 Z M49 43 H71 M49 50 H71 M49 57 H65 M38 70 H82"/>',
+  first:'<path d="M46 31 H74 V39 H54 V48 H70 V56 H54 V72 H46 Z M60 31 H76 V39 H60 Z"/>',
+  panda:'<circle cx="48" cy="42" r="8"/><circle cx="72" cy="42" r="8"/><ellipse cx="60" cy="55" rx="19" ry="17"/><circle cx="53" cy="53" r="3"/><circle cx="67" cy="53" r="3"/><path d="M57 62 Q60 66 63 62"/>',
+  magnolia:'<path d="M60 35 C48 29 43 42 55 50 C42 51 44 65 59 62 C56 77 69 80 67 64 C81 68 87 55 73 51 C85 41 73 30 64 43 Z"/>',
+  eagle:'<path d="M60 38 C48 30 39 35 31 47 C44 43 49 51 60 61 C71 51 76 43 89 47 C81 35 72 30 60 38 Z M60 61 L54 73 L66 73 Z"/>',
+  feitian:'<path d="M38 63 C52 59 45 45 59 39 C73 33 75 48 62 54 C52 59 59 70 77 65 M42 72 C57 69 62 78 78 72"/>',
+  book:'<path d="M39 36 Q49 32 60 40 Q71 32 81 36 V70 Q70 66 60 74 Q50 66 39 70 Z M60 40 V74"/>',
+  star:'<path d="M60 28 L67 47 L87 48 L71 60 L77 80 L60 68 L43 80 L49 60 L33 48 L53 47 Z"/>'
+ };
+ return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/><path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/><g class="trophy-motif trophy-motif-'+kind+'">'+(motifs[kind]||'')+'</g><text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text><path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'
+}
 function openAchievementEditor(award,records){
  var current=records[award.id]||{};
  modal('<form id="achievement-entry-form" class="achievement-entry-form"><div class="achievement-entry-kicker">PERSONAL AWARD RECORD</div><h3>'+esc(award.name)+'</h3><p class="mute">录入获奖届次、奖项名称、作品及主创信息。保存后，该奖杯将在成就柜中持续点亮。</p><label>届次 / 年份<input class="in" name="edition" required maxlength="60" placeholder="例如：第三十九届 / 2026年" value="'+esc(current.edition||"")+'"></label><label>具体奖项<input class="in" name="category" required maxlength="100" placeholder="例如：最佳导演、最佳故事片" value="'+esc(current.category||"")+'"></label><label>获奖作品<input class="in" name="work" required maxlength="160" placeholder="例如：《作品名称》" value="'+esc(current.work||"")+'"></label><label>主创 / 作者<input class="in" name="creator" maxlength="120" placeholder="例如：导演—影片名 / 作者姓名" value="'+esc(current.creator||"")+'"></label><div class="achievement-entry-actions"><button class="btn" type="button" data-ach-close>取消</button>'+(current.edition?'<button class="btn" type="button" data-ach-extinguish>熄灭奖杯</button>':"")+'<button class="btn pri" type="submit">保存并点亮</button></div></form>');
@@ -2270,8 +2289,8 @@ function openAchievementEditor(award,records){
 function renderAchievementCabinet(){
  var root=$("achievement-content"),records=loadAchievementRecords();root.replaceChildren();
  var intro=document.createElement("div");intro.className="achievement-cabinet-intro";intro.innerHTML='<p>把每一次抵达，留在这里。</p><small>选择奖杯，录入对应届次、奖项与作品。已获得的奖项将持续点亮。</small>';root.appendChild(intro);
- var groups=[{title:"电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-goblet","tiantan","golden-deer","golden-panda"]},{title:"电视与视听",ids:["golden-eagle","feitian","magnolia"]},{title:"文学与综合文艺",ids:["lu-xun","mao-dun","five-one","plum-blossom"]}];
- groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
+ var groups=[{title:"电影节展与电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-goblet","tiantan","golden-deer","pingyao","first","golden-panda"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]}];
+ groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
  var lit=Object.keys(records).filter(function(id){return!!records[id]}).length;var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已点亮 "+lit+" / "+ACHIEVEMENT_AWARDS.length+" 座奖杯";root.appendChild(foot);
 }
 function openAchievements(){renderAchievementCabinet();go("s-achievements");A().workbench.get("achievements").then(function(response){var remote=response&&response.payload&&response.payload.records;if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}}).catch(function(error){console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")})}
