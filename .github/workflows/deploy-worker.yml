@@ -127,3 +127,24 @@ jobs:
             test "$allowed" = "$origin" || (echo "CORS preflight failed for $origin" >&2; exit 1)
           done
           echo "Production CORS preflight passed for all attached Cloudflare Pages domains."
+
+      - name: Install production browser QA runner
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          google-chrome --version
+
+      - name: Run real production browser QA with an ephemeral isolated account
+        env:
+          QA_BASE_URL: https://screenwriter-presence.pages.dev
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: npm run test:production-browser
+
+      - if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: production-browser-qa-diagnostics
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
