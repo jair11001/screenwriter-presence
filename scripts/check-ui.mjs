@@ -26,6 +26,7 @@ assert.ok(css.includes('line-height:1.82') && css.includes('overflow-wrap:anywhe
 assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-password entry point must be removed from markup and script')
 assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";'), 'leaving the workspace must cancel pending route transitions')
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
+assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
 new vm.Script(scripts[0][1], { filename: 'screenwriter-ui.html' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
@@ -34,7 +35,7 @@ for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码'
 for (const required of ['ScreenwriterAPI', '/api/auth/login', 'parseScriptFile', 'makeDocx', 'sw_draft_', 'project-delete', 'openAdmin']) {
   assert.ok(html.includes(required), 'production UI missing required workflow: ' + required)
 }
-for (const required of ['materialHint', 'workbench-storyboard', 's-storyboard', 'sbQueueSave', 'isStoryboardDoc', 'scrollbar-width:none', 'episodeOutline:function', 'crossline:function', 'songlist:function', 'editing:function', 'factcheck:function', 'operaStructure:function', 'audioOutline:function']) {
+for (const required of ['materialHint', 'workbench-storyboard', 's-storyboard', 'sbQueueSave', 'isStoryboardDoc', 'episodeOutline:function', 'crossline:function', 'songlist:function', 'editing:function', 'factcheck:function', 'operaStructure:function', 'audioOutline:function']) {
   assert.ok(html.includes(required), 'production UI missing template or navigation regression guard: ' + required)
 }
 assert.ok(!html.includes('hint:"填写创作内容，系统自动保存"'), 'material navigation must show template-specific descriptions')
