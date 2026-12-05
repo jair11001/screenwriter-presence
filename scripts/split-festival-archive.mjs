@@ -20,7 +20,8 @@ function searchTerms(festival) {
     for (const film of edition.films || []) {
       values.push(film.title, ...(film.awards || []), film.country, film.director, film.writer);
     }
-    for (const work of edition.works || []) values.push(work.title, work.category, work.author, work.publisher, work.summary);\n    for (const award of edition.otherAwards || []) {
+    for (const work of edition.works || []) values.push(work.title, work.category, work.author, work.publisher, work.summary);
+    for (const award of edition.otherAwards || []) {
       values.push(award.title, award.award, award.director, award.creator);
     }
   }
@@ -51,7 +52,9 @@ export async function splitFestivalArchive(data) {
       latestEdition: festival.latestEdition || null,
       sortOrder: festival.sortOrder,
       archiveEditionCount: editions.length,
-      filmRecordCount: editions.reduce((sum, edition) => sum + (edition.films || []).length, 0),\n      workRecordCount: editions.reduce((sum, edition) => sum + (edition.works || []).length, 0),\n      recordCount: editions.reduce((sum, edition) => sum + (edition.films || []).length + (edition.works || []).length, 0),
+      filmRecordCount: editions.reduce((sum, edition) => sum + (edition.films || []).length, 0),
+      workRecordCount: editions.reduce((sum, edition) => sum + (edition.works || []).length, 0),
+      recordCount: editions.reduce((sum, edition) => sum + (edition.films || []).length + (edition.works || []).length, 0),
       searchTerms: searchTerms(festival),
     };
   });
