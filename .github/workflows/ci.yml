@@ -13,13 +13,13 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund
-      - name: Diagnose locked dependency advisories
-        run: |
-          npm audit --json > /tmp/audit-lock.json || true
-          node -e 'const a=require("/tmp/audit-lock.json");const p=Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,via:v.via.map(x=>typeof x==="string"?x:x.title),range:v.range,fixAvailable:v.fixAvailable}));console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities,packages:p},null,2))'
+      - run: npx wrangler --version
+      - name: Enforce dependency security audit
+        run: npm audit --audit-level=moderate
       - run: npm run check
 
   browser:
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -31,10 +31,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - run: npm install --no-save --no-package-lock playwright@1.56.1
-      - name: Diagnose browser test dependency advisories
-        run: |
-          npm audit --json > /tmp/audit-browser.json || true
-          node -e 'const a=require("/tmp/audit-browser.json");const p=Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,isDirect:v.isDirect,via:v.via.map(x=>typeof x==="string"?x:x.title),range:v.range,fixAvailable:v.fixAvailable}));console.log(JSON.stringify({metadata:a.metadata?.vulnerabilities,packages:p},null,2))'
+      - name: Enforce browser-test dependency security audit
+        run: npm audit --audit-level=moderate
       - run: google-chrome --version
       - run: node tests/browser-responsive.mjs
       - if: always()
