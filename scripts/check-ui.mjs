@@ -91,6 +91,19 @@ const projectTypesMatch = worker.match(/const allowed = \[([^\]]+)\]/s)
 assert.ok(projectTypesMatch, 'project type allowlist must be available for format coverage')
 const projectFormatNames = [...projectTypesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]).filter(type => type !== '分镜头创作')
 assert.deepEqual([...scriptFormatNames].sort(), [...projectFormatNames].sort(), 'every script project type must have a dedicated script format; storyboard remains a separate project type')
+const templateStart = worker.indexOf('const PROJECT_MATERIAL_TEMPLATES')
+const templateOpen = worker.indexOf('{', templateStart)
+const templateEnd = worker.indexOf("app.post('/api/projects'", templateOpen)
+const templateSource = worker.slice(templateOpen, worker.lastIndexOf('}', templateEnd) + 1)
+const projectMaterialTemplates = vm.runInNewContext('(' + templateSource + ')')
+const kindsStart = appScript.indexOf('const kinds=')
+const kindsOpen = appScript.indexOf('{', kindsStart)
+const kindsEnd = appScript.indexOf('};', kindsOpen) + 1
+const materialKinds = vm.runInNewContext('(' + appScript.slice(kindsOpen, kindsEnd) + ')')
+assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...projectTypes].sort(), 'every allowed project type must expose its own curated material template list')
+const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !materialKinds[item]).map(item => type + ' / ' + item))
+assert.deepEqual(unmappedMaterialTemplates, [], 'every project material template must resolve to a dedicated editor kind instead of the generic notes fallback')
+
 
 
 assert.ok(html.includes('parsePlainScript(plainText,ST.proj&&ST.proj.type)') && html.includes('parsePlainScript(texts.join("\\n"),ST.proj&&ST.proj.type)'), 'TXT and DOCX import must both use the project-specific script format');
