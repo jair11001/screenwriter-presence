@@ -424,24 +424,43 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-drop-placeholder.sb-drop-active{border-style:solid;background:linear-gradient(90deg,rgba(207,174,114,.24),rgba(207,174,114,.08));box-shadow:inset 3px 0 0 var(--gold)}
 .sb-sort-hint{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(207,174,114,.18);border-radius:4px;background:rgba(207,174,114,.045);font-size:12px;color:var(--mute)}
 .sb-sort-icon{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid rgba(207,174,114,.4);border-radius:4px;color:var(--gold2);font-size:16px}
-.sb-table-wrap{width:100%;overflow-x:auto}
-.sb-table-head,.sb-shot{display:grid;grid-template-columns:34px 72px 72px 104px 112px minmax(320px,2.6fr) 100px 112px minmax(160px,1.2fr) 34px;gap:9px;align-items:center;min-width:1220px}
-.sb-table-head{position:sticky;top:0;z-index:4;padding:12px 10px;background:var(--bg2);color:var(--gold2);font-size:12px;letter-spacing:.045em;border-bottom:1px solid var(--line)}
-.sb-shot{position:relative;padding:9px 10px;border-top:1px solid var(--line2);border-radius:4px;transition:background .22s,border-color .22s,box-shadow .22s;animation:sbRowIn .32s var(--ease) both}
+.sb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sb-shot{display:flex;min-width:0;flex-direction:column;gap:15px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(155deg,rgba(25,43,34,.94),rgba(13,22,18,.98));box-shadow:0 12px 30px rgba(0,0,0,.14);transition:border-color .2s,box-shadow .2s,transform .2s;animation:sbRowIn .28s var(--ease) both}
+.sb-shot:hover{border-color:rgba(207,174,114,.38);box-shadow:0 16px 36px rgba(0,0,0,.22)}
 @keyframes sbRowIn{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
-.sb-shot .sb-cell{display:flex;min-width:0;flex-direction:column;gap:5px;color:var(--mute);font-size:10px;line-height:1.35}.sb-shot .sb-cell>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb-shot input,.sb-shot textarea{width:100%;min-width:0;background:rgba(0,0,0,.22);border:1px solid var(--line2);border-radius:4px;padding:9px 10px;font-size:13px;outline:0;color:var(--tx)}
-.sb-shot textarea{height:38px;min-height:38px;resize:vertical;line-height:1.5}
-.sb-shot input:focus,.sb-shot textarea:focus{border-color:var(--gold)}
-.sb-drag-handle{display:grid;place-items:center;width:28px;height:34px;border:1px solid rgba(207,174,114,.28);border-radius:4px;color:var(--gold2);background:rgba(207,174,114,.07);font-size:17px;line-height:1;cursor:grab;touch-action:none;user-select:none;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
-.sb-drag-handle:hover{background:rgba(207,174,114,.16);border-color:var(--gold);box-shadow:0 0 0 3px rgba(207,174,114,.07);transform:scale(1.04)}
+.sb-card-head{display:flex;align-items:center;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line2)}
+.sb-card-number{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.sb-card-number>span{font-size:10px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.sb-cell{display:flex;min-width:0;flex-direction:column;gap:6px;color:var(--mute);font-size:11px;line-height:1.4}
+.sb-cell>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-shot input,.sb-shot textarea{width:100%;min-width:0;background:rgba(3,9,6,.36);border:1px solid var(--line2);border-radius:5px;padding:10px 11px;font-size:13px;outline:0;color:var(--tx);transition:border-color .18s,background .18s}
+.sb-shot input:focus,.sb-shot textarea:focus{border-color:var(--gold);background:rgba(3,9,6,.56)}
+.sb-number-cell{width:88px;flex:none}
+.sb-number-cell input{font:600 17px var(--serif);letter-spacing:.08em;color:var(--gold2);padding:7px 9px}
+.sb-card-meta{display:grid;grid-template-columns:.8fr 1fr 1.4fr;gap:10px}
+.sb-card-meta input{height:40px}
+.sb-frame{padding:14px;border:1px solid rgba(207,174,114,.2);border-radius:6px;background:linear-gradient(135deg,rgba(207,174,114,.07),rgba(4,11,7,.24))}
+.sb-frame-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sb-frame-heading strong{font-size:13px;font-weight:600;color:var(--gold2);letter-spacing:.04em}
+.sb-frame-heading span{font-size:10px;color:var(--mute);text-align:right}
+.sb-cell-4 textarea{min-height:142px;height:142px;resize:vertical;line-height:1.75;padding:13px 14px}
+.sb-card-craft{display:grid;grid-template-columns:.9fr .9fr 1.4fr;gap:10px;padding-top:2px}
+.sb-card-craft input{height:40px}
+.sb-cell-7 textarea{min-height:40px;height:40px;resize:vertical;line-height:1.5}
+.sb-drag-handle{display:grid;place-items:center;flex:none;width:32px;height:36px;border:1px solid rgba(207,174,114,.28);border-radius:5px;color:var(--gold2);background:rgba(207,174,114,.07);font-size:20px;line-height:1;cursor:grab;touch-action:none;user-select:none;transition:background .2s,border-color .2s,box-shadow .2s}
+.sb-drag-handle:hover{background:rgba(207,174,114,.16);border-color:var(--gold);box-shadow:0 0 0 3px rgba(207,174,114,.07)}
 .sb-drag-handle:active{cursor:grabbing}
-.sb-shot.sb-dragging{position:fixed!important;z-index:500;background:#1a2922;border:1px solid var(--gold);border-radius:5px;box-shadow:0 22px 55px rgba(0,0,0,.58),0 0 0 1px rgba(207,174,114,.2);opacity:.98;pointer-events:none;transform:scale(1.012);transition:box-shadow .18s,transform .18s}
+.sb-shot.sb-dragging{position:fixed!important;z-index:500;background:#1a2922;border:1px solid var(--gold);border-radius:8px;box-shadow:0 22px 55px rgba(0,0,0,.58),0 0 0 1px rgba(207,174,114,.2);opacity:.98;pointer-events:none;transform:scale(1.012);transition:box-shadow .18s,transform .18s}
 .sb-shot.sb-dragging .sb-drag-handle{background:var(--gold);color:#18130a;cursor:grabbing}
-.sb-drop-placeholder{border:1px dashed var(--gold);border-radius:5px;background:linear-gradient(90deg,rgba(207,174,114,.16),rgba(207,174,114,.045));min-width:1140px;position:relative}
-.sb-drop-placeholder:after{content:"放置到这里";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:11px;letter-spacing:.12em;color:var(--gold2)}
-.sb-actions{display:flex;justify-content:center;gap:2px}.sb-actions button{color:var(--mute);font-size:17px;padding:4px}.sb-actions button:hover{color:var(--bad)}
+.sb-drop-placeholder{position:relative;min-width:0;min-height:250px;border:1px dashed var(--gold);border-radius:8px;background:linear-gradient(135deg,rgba(207,174,114,.12),rgba(207,174,114,.035));}
+.sb-drop-placeholder:after{content:"放置镜头";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.12em;color:var(--gold2)}
+.sb-drop-placeholder.sb-drop-active{border-style:solid;background:rgba(207,174,114,.1);box-shadow:inset 0 0 0 1px rgba(207,174,114,.2)}
+.sb-actions{display:flex;justify-content:center;gap:2px}
+.sb-actions button{color:var(--mute);font-size:12px;padding:7px 10px;border:1px solid var(--line2);border-radius:4px;background:transparent}
+.sb-actions button:hover{color:var(--bad);border-color:var(--bad)}
 .sb-empty{padding:36px 12px;text-align:center;color:var(--mute);border-top:1px solid var(--line2)}
-@media(max-width:760px){.sb-shell{padding:20px 14px 44px}.sb-head{gap:12px;flex-wrap:wrap}.sb-head h1{font-size:22px}.sb-setup{grid-template-columns:1fr;gap:8px}.sb-setup #sb-open{width:100%}.sb-work-head{align-items:flex-start;flex-direction:column}.sb-work-actions{width:100%}.sb-work-actions .btn{flex:1;width:auto}.sb-status{margin-left:auto}}
+@media(max-width:900px){.sb-cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.sb-shell{padding:20px 14px 44px}.sb-head{gap:12px;flex-wrap:wrap}.sb-head h1{font-size:22px}.sb-setup{grid-template-columns:1fr;gap:8px}.sb-setup #sb-open{width:100%}.sb-work-head{align-items:flex-start;flex-direction:column}.sb-work-actions{width:100%;flex-wrap:wrap}.sb-work-actions .btn{flex:1;width:auto;min-width:calc(50% - 8px)}.sb-status{margin-left:auto}.sb-shot{padding:14px;gap:13px}.sb-card-meta{grid-template-columns:1fr 1fr}.sb-card-meta .sb-cell-3{grid-column:1/-1}.sb-card-craft{grid-template-columns:1fr 1fr}.sb-cell-7{grid-column:1/-1}.sb-frame-heading{align-items:flex-start;flex-direction:column;gap:4px}.sb-frame-heading span{text-align:left}}}
 /* Native scrolling without visible scrollbar tracks */
 @media(max-width:1000px){#s-edit .side .storyboard-nav{min-width:180px;max-width:240px}}
 html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style:none!important}
@@ -1225,8 +1244,8 @@ body.app-boot #skin-switch{display:none}
   </div>
   <main class="sb-work" id="sb-work" hidden>
    <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-version">保存</button><button class="btn" id="sb-history">历史版本</button><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
-   <div class="sb-sort-hint"><span class="sb-sort-icon">☰</span> 按住每条镜头左侧的三道杠，上下拖动即可调整顺序</div>
-   <div class="sb-table-wrap"><div class="sb-table-head"><span>排序</span><span>镜号</span><span>时长</span><span>景别</span><span>运动方式</span><span>画面内容</span><span>光线</span><span>声音</span><span>备注</span><span></span></div><div id="sb-rows"></div></div>
+   <div class="sb-sort-hint"><span class="sb-sort-icon">⠿</span><span>镜头以独立卡片呈现。拖动卡片左上角可调整顺序；编辑内容会自动同步至原分镜头文档。</span></div>
+   <div id="sb-rows" class="sb-cards" aria-live="polite"></div>
   </main>
   <datalist id="sb-sizes"><option value="大远景"><option value="远景"><option value="全景"><option value="中景"><option value="近景"><option value="特写"><option value="大特写"></datalist>
   <datalist id="sb-moves"><option value="固定"><option value="推镜头"><option value="拉镜头"><option value="摇镜头"><option value="移镜头"><option value="跟镜头"><option value="升降镜头"><option value="手持"><option value="航拍"></datalist>
@@ -2567,24 +2586,42 @@ function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-proj
 function sbStatus(t){$("sb-status").textContent=t}
 function sbRender(){
  var root=$("sb-rows");root.textContent="";
- if(!SB.shots.length){root.innerHTML='<div class="sb-empty">还没有镜头，点击“添加镜头”开始创作。</div>';return}
+ root.className="sb-cards";
+ if(!SB.shots.length){root.innerHTML='<div class="sb-empty">还没有镜头。点击“添加镜头”，从第一个可拍摄画面开始。</div>';return}
  SB.shots.forEach(function(vals,i){
-  var row=document.createElement("div");row.className="sb-shot";row.dataset.index=i;vals=vals||[];
-  var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="☰";handle.title="按住拖动调整顺序";handle.setAttribute("aria-label","按住拖动调整镜头顺序");row.appendChild(handle);
-  SB_FIELDS.forEach(function(label,j){
-   var cell=document.createElement("label");cell.className="sb-cell";
-   var caption=document.createElement("span");caption.textContent=label;cell.appendChild(caption);
-   var el=(j===4||j===7)?document.createElement("textarea"):document.createElement("input");
-   el.setAttribute("aria-label",label);el.placeholder=label;el.value=vals[j]||"";
-   if(j===1){el.type="number";el.min="0";el.step="0.5"}
-   if(j===2)el.setAttribute("list","sb-sizes");if(j===3)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");
-   cell.appendChild(el);row.appendChild(cell);
-  });
+  vals=vals||[];
+  var row=document.createElement("article");row.className="sb-shot";row.dataset.index=i;
+  var head=document.createElement("header");head.className="sb-card-head";
+  var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="⠿";handle.title="按住拖动调整镜头顺序";handle.setAttribute("aria-label","按住拖动调整镜头顺序");head.appendChild(handle);
+  var number=document.createElement("div");number.className="sb-card-number";
+  var eyebrow=document.createElement("span");eyebrow.textContent="SHOT";number.appendChild(eyebrow);
+  var indexField=document.createElement("label");indexField.className="sb-cell sb-number-cell";
+  var indexCaption=document.createElement("span");indexCaption.textContent="镜号";indexField.appendChild(indexCaption);
+  var indexInput=document.createElement("input");indexInput.type="text";indexInput.setAttribute("aria-label","镜号");indexInput.placeholder="01";indexInput.value=vals[0]||String(i+1).padStart(2,"0");indexField.appendChild(indexInput);number.appendChild(indexField);head.appendChild(number);
   var actions=document.createElement("div");actions.className="sb-actions";
-  var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="×";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
-  del.onclick=function(){SB.shots.splice(i,1);sbRenumberShots();sbRender();sbQueueSave()};actions.appendChild(del);
-  row.appendChild(actions);root.appendChild(row);
+  var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="删除镜头";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
+  del.onclick=function(){if(!confirm("确定删除镜头 "+(vals[0]||String(i+1).padStart(2,"0"))+"？"))return;SB.shots.splice(i,1);sbRenumberShots();sbRender();sbQueueSave()};
+  actions.appendChild(del);head.appendChild(actions);row.appendChild(head);
+  var meta=document.createElement("div");meta.className="sb-card-meta";
+  [1,2,3].forEach(function(j){meta.appendChild(sbField(j,vals[j]))});row.appendChild(meta);
+  var frame=document.createElement("section");frame.className="sb-frame";
+  var frameHead=document.createElement("div");frameHead.className="sb-frame-heading";
+  var frameTitle=document.createElement("strong");frameTitle.textContent="画面与调度";frameHead.appendChild(frameTitle);
+  var frameHint=document.createElement("span");frameHint.textContent="主体动作 · 人物位置 · 镜头内变化";frameHead.appendChild(frameHint);frame.appendChild(frameHead);
+  frame.appendChild(sbField(4,vals[4]));row.appendChild(frame);
+  var craft=document.createElement("div");craft.className="sb-card-craft";
+  [5,6,7].forEach(function(j){craft.appendChild(sbField(j,vals[j]))});row.appendChild(craft);
+  root.appendChild(row);
  });
+ function sbField(j,value){
+  var label=SB_FIELDS[j],cell=document.createElement("label");cell.className="sb-cell sb-cell-"+j;
+  var caption=document.createElement("span");caption.textContent=label;cell.appendChild(caption);
+  var el=(j===4||j===7)?document.createElement("textarea"):document.createElement("input");
+  el.setAttribute("aria-label",label);el.placeholder=j===4?"描述观众实际能看到的画面、人物动作与空间关系":label;el.value=value||"";
+  if(j===1){el.type="number";el.min="0";el.step="0.5";el.placeholder="秒"}
+  if(j===2)el.setAttribute("list","sb-sizes");if(j===3)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");
+  cell.appendChild(el);return cell;
+ }
 }
 function sbRenumberShots(){SB.shots.forEach(function(shot,i){shot[0]=String(i+1).padStart(2,"0")})}
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
