@@ -116,7 +116,7 @@ try {
   await page.locator('[data-pitch-stage]').selectOption('剧本开发')
   await page.locator('[data-pitch-track]').selectOption({ label: 'FIRST电影长片创投会' })
   assert.ok(await page.locator('.pitch-material-card').count() > 0, 'selected pitch route must reveal its material fields')
-  await page.locator('[data-pitch-field="oneLine"]').fill('生产环境创投 QA 材料')
+  await page.locator('[data-pitch-field="storyIntro"]').fill('生产环境创投 QA 材料')
   await page.locator('[data-pitch-action="save"]').click()
   await page.waitForSelector('#pitch-project-name', { timeout: 10_000 })
   await page.locator('#pitch-project-name').fill('生产环境创投 QA 项目')
