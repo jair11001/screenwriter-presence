@@ -340,13 +340,17 @@ app.get('/api/projects/:id/materials', async c => {
   return c.json({materials:rows,templates:PROJECT_MATERIAL_TEMPLATES[projectType]??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']})
 })
 app.post('/api/projects/:id/materials', async c => {
-  const b = await c.req.json<{materialType?:string;title?:string}>()
+  const b = await c.req.json<{materialType?:string;title?:string;contentJson?:Record<string,unknown>;plainText?:string}>()
   const title = b.title?.trim()
   const type = b.materialType?.trim()
   if (!title || title.length > 200 || !type || type.length > 48) return c.json({error:'材料名称或类型不正确'},400)
+  if (b.contentJson !== undefined && (!b.contentJson || typeof b.contentJson !== 'object' || Array.isArray(b.contentJson))) return c.json({error:'材料内容格式不正确'},400)
+  if (b.plainText !== undefined && (typeof b.plainText !== 'string' || b.plainText.length > 2000000)) return c.json({error:'材料正文不能超过 200 万字符'},400)
+  const contentJson=b.contentJson===undefined?{}:b.contentJson
+  const plainText=b.plainText??''
   const owned = await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'项目不存在'},404)
-  const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title) values(${c.req.param('id')},${type},${title}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
+  const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title,content_json,plain_text) values(${c.req.param('id')},${type},${title},${JSON.stringify(contentJson)}::jsonb,${plainText}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   return c.json({material:rows[0]},201)
 })
 app.get('/api/materials/:id', async c => {
