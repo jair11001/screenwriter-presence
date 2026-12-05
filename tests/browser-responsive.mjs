@@ -338,7 +338,7 @@ try {
   await page.locator('#mats .mt').filter({ hasText: '内容主题与叙事视角' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '结尾落点'))
   assert.deepEqual(await page.locator('#pa label').allTextContents(), ['本期主题','进入方式','观察视角','情绪线','结尾落点'], 'Vlog theme material must display its five dedicated fields')
-  const specializedFields = await page.evaluate(() => {
+  const specializedFields = await page.evaluate(templateCases => {
     const cases = [
       ['短片','项目创意',['创意来源','核心表达','形式特色','实现路径']],
       ['综艺','节目定位与受众',['节目类型与定位','目标观众与观看场景','核心机制与单期结构','主持嘉宾关系与核心看点','制作可行性与差异化定位']],
@@ -367,18 +367,19 @@ try {
     ]
     const results = cases.map(([projectType,title,expected]) => {
       ST.proj.type = projectType
-      buildDoc(ScreenwriterAPI.materialKind(title),null,{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
+      assert.ok(meta, 'specialized template must exist in the canonical registry: ' + projectType + ' / ' + title)
+      buildDoc(meta.renderer,null,{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim()).slice(0,expected.length)}
     })
     ST.proj.type = 'Vlog'
     return results
-  })
+  }, projectTemplateCases)
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
   const completeTemplateAudit = await page.evaluate(cases => {
-    const results = cases.map(({projectType,title}) => {
+    const results = cases.map(({projectType,title,renderer,hint}) => {
       ST.proj.type = projectType
-      const kind = ScreenwriterAPI.materialKind(title)
-      buildDoc(kind, null, {name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      buildDoc(renderer, null, {name:title,hint,templateId:title,renderer})
       const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
         .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
       return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
