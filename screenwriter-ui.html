@@ -2750,7 +2750,7 @@ $("lo").onclick=function(){stopPresenceHeartbeat();var pending=A().auth.logout()
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0,virtual:false,hasPersistedContent:false};
 var SB_FIELDS=["镜号","景别","运动方式","角度","画面内容","光线","声音","备注"];
-function sbNormalizeShots(rows){return(rows||[]).map(function(row){row=row||[];if(row.length>=8)return[String(row[0]||""),String(row[2]||""),String(row[3]||""),"",String(row[4]||""),String(row[5]||""),String(row[6]||""),String(row[7]||"")];var soundNote=String(row[6]||""),parts=soundNote.split(/\\s+\\/\\s+/);return[String(row[0]||""),String(row[1]||""),String(row[2]||""),String(row[3]||""),String(row[4]||""),String(row[5]||""),parts[0]||"",parts.slice(1).join(" / ")||""]})}
+function sbNormalizeShots(rows){return(rows||[]).map(function(row){row=row||[];if(row.length>=8)return[String(row[0]||""),String(row[2]||""),String(row[3]||""),"",String(row[4]||""),String(row[5]||""),String(row[6]||""),String(row[7]||"")];var soundNote=String(row[6]||""),parts=soundNote.split(/\s+\/\s+/);return[String(row[0]||""),String(row[1]||""),String(row[2]||""),String(row[3]||""),String(row[4]||""),String(row[5]||""),parts[0]||"",parts.slice(1).join(" / ")||""]})}
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
 function sbStatus(t){$("sb-status").textContent=t}
 function sbRender(){
