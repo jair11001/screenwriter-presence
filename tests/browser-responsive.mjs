@@ -785,7 +785,7 @@ try {
         })))
         assert.ok(trophyLayout.length > 0, 'achievement cabinet must render grouped award cards')
         for (const group of trophyLayout) {
-          assert.equal(group.columns, width <= 700 ? 2 : 4,
+          assert.equal(group.columns, width <= 380 ? 1 : width <= 700 ? 2 : width <= 1000 ? 3 : 4,
             'achievement cabinet must use the intended responsive column count at ' + width + 'px')
           assert.ok(group.cards.length > 0, 'each achievement group must contain award cards')
           for (const [index, card] of group.cards.entries()) {
