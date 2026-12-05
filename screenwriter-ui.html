@@ -1727,6 +1727,7 @@ function renderFestivalDetail(id){
   var pending=document.createElement("section");pending.className="festival-pending";pending.innerHTML=nonCompetitive?'<span>CURATED NON-COMPETITIVE FESTIVAL</span><h3>非竞赛型策展展映</h3><p>该节展以策展选片、专题展映及影人交流为主要机制，不设可归档的年度竞赛获奖名单。页面保留届次资料与官方节目内容，不以入围或展映片单冒充获奖记录。</p><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">打开官方档案 ↗</a>':'<span>ARCHIVE IN PROGRESS</span><h3>获奖档案尚待补录</h3><p>当前尚无可核验的历届获奖影片记录。基础介绍与官方网站已保留，后续以官方年度公告逐届补充。</p><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">打开官方档案 ↗</a>';root.appendChild(pending);
  }
  
+ var sourceNote=document.createElement("p");sourceNote.className="festival-field-note";sourceNote.textContent="未公开、官方未单列或尚待核验的字段会明确标注；影片资料来源集中列出。";root.appendChild(sourceNote);
 }
 
 function openFestivals(){
