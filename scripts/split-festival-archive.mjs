@@ -34,7 +34,6 @@ export async function splitFestivalArchive(data) {
   }
   await mkdir(detailDirectory, { recursive: true });
   const summaries = data.festivals.map(festival => {
-    const editions = festival.awards || [];
     return {
       id: festival.id,
       name: festival.name,
@@ -50,19 +49,13 @@ export async function splitFestivalArchive(data) {
       latestVerifiedAwardYear: festival.latestVerifiedAwardYear ?? null,
       latestEdition: festival.latestEdition || null,
       sortOrder: festival.sortOrder,
-      archiveEditionCount: editions.length,
-      filmRecordCount: editions.reduce((sum, edition) => sum + (edition.films || []).length, 0),
-      workRecordCount: editions.reduce((sum, edition) => sum + (edition.works || []).length, 0),
-      recordCount: editions.reduce((sum, edition) => sum + (edition.films || []).length + (edition.works || []).length, 0),
       searchTerms: searchTerms(festival),
     };
   });
   const index = {
     version: 2,
     checkedAt: data.checkedAt || new Date().toISOString(),
-    festivalCount: summaries.length,
     taxonomy: data.taxonomy || {},
-    discoverySummary: data.discoverySummary || null,
     festivals: summaries,
   };
   await writeFile(resolve(publicData, "film-festivals-index.json"), JSON.stringify(index, null, 2) + "\n", "utf8");
@@ -76,11 +69,7 @@ export async function splitFestivalArchive(data) {
   for (const name of await readdir(detailDirectory)) {
     if (name.endsWith(".json") && !valid.has(name)) await rm(resolve(detailDirectory, name), { force: true });
   }
-  return {
-    festivalCount: summaries.length,
-    detailFiles: data.festivals.length,
-    indexBytes: Buffer.byteLength(JSON.stringify(index)),
-  };
+  return { generated: true, indexBytes: Buffer.byteLength(JSON.stringify(index)) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
