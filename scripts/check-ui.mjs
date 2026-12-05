@@ -261,7 +261,7 @@ assert.ok(pagesConfig.includes('name = "screenwriter-presence"') && pagesConfig.
 assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerConfig.includes('main = "worker/index.ts"'), 'Worker must use a separate Wrangler config and entry point');
 assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config')
-assert.ok(workflowFiles[2].includes('ADMIN_USER_LIMIT: ${{ vars.ADMIN_USER_LIMIT }}') && workflowFiles[2].includes('ADMIN_USER_LIMIT:$ADMIN_USER_LIMIT') && workflowFiles[2].includes('ADMIN_USER_LIMIT must be a positive integer'), 'Worker deployment must pass and validate the optional registration account cap')
+assert.ok(!workflowFiles[2].includes('ADMIN_USER_LIMIT'), 'Worker deployment must derive registration capacity from database storage instead of a manually configured account cap')
 const productionQaWorkflow = workflowFiles[4]
 assert.ok(productionQaWorkflow.includes('workflow_dispatch:') && productionQaWorkflow.includes('environment: production-qa') && productionQaWorkflow.includes('secrets.DATABASE_URL') && productionQaWorkflow.includes('tests/production-browser.mjs'), 'real production QA must be manually dispatched in a protected environment with the isolated browser test')
 assert.ok(productionQaWorkflow.includes('cancel-in-progress: false'), 'isolated production QA runs must not cancel each other and strand test identities')
