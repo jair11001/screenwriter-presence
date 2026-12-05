@@ -10,6 +10,9 @@ const apiProxy = await readFile(new URL('../functions/api/[[path]].js', import.m
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 const pagesConfig = await readFile(new URL('../wrangler.toml', import.meta.url), 'utf8')
 const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.meta.url), 'utf8')
+const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8'))
+const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
+const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
@@ -116,6 +119,7 @@ assert.ok(html.indexOf('data-view="s-resources"') > html.indexOf('data-view="s-f
 
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
 assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('festival-directory-grid') && html.includes('festival-region-tabs') && !html.includes('按奖项与节展类型分类；同一地区内按行业影响力'), 'festival catalogue must retain useful filters without redundant taxonomy explanation')
+assert.ok(!Object.hasOwn(festivalData,'coverageNote') && !Object.hasOwn(festivalIndex,'coverageNote') && !readme.includes('65项节展') && !readme.includes('694条电影'), 'festival coverage statistics and pending-record summary must be removed from source data, public index and README')
 assert.ok(html.includes('function renderFestivalDetail(id)') && html.includes('festival-detail-facts') && html.includes('festival-year-nav'), 'festival detail pages must have their own editorial hierarchy and year navigation')
 assert.ok(html.includes('root.onclick=function(e){') && html.includes('e.target.closest("[data-festival-id]")') && html.includes('data-festival-pending'), 'festival navigation must use a reusable delegated handler for detail and pending routes')
 assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('festival-source-links'), 'festival editions must expose primary announcement, audience and programme archive sources')
@@ -187,3 +191,13 @@ assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') 
 assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("production-standards-note"), "production workspace must use its own operational layout");
 assert.ok(html.includes("pitch-workspace") && html.includes("pitch-eligibility-note") && html.includes("pitch-material-grid"), "pitch workspace must use its own application-material layout");
 assert.ok(html.includes("@media(max-width:1100px)") && html.includes("@media(max-width:760px)") && html.includes(".production-workspace .wb-data-table tr{display:grid"), "production workspace must reflow its editable table for touch screens");
+assert.ok(html.includes('function F(l,ph,c)') && html.includes('label contenteditable="false" spellcheck="false"'), 'template field labels must be immutable inside the contenteditable writing canvas');
+assert.ok(html.includes('ACHIEVEMENT_AWARDS') && html.includes('achievement-trophy-grid') && html.includes('data-ach-extinguish') && html.includes('is-lit'), 'achievements must be an interactive trophy cabinet with editable award records and persistent lighting state')
+assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
+assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('场景改写') && html.includes('jszc2023.pages.dev/'), 'login must randomize one of ten recreated classic-film scenes and link the production credit');
+assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
+assert.ok(worker.includes('ADMIN_USER_LIMIT') && worker.includes('remainingRegistrationSlots') && worker.includes('registrationUsePercent'), 'admin metrics must expose configured registration capacity and remaining seats');
+assert.ok(html.includes('registrationRemaining') && html.includes('storageUse') && html.includes('REGISTRATION CAPACITY'), 'admin dashboard must visualize registration and cloud storage capacity');
+assert.ok(!html.includes('coverageNote') && !html.includes('recordCount||f.filmRecordCount') && !html.includes('archiveEditionCount||0') && !html.includes('显示 "+filtered.length'), 'festival catalogue must not expose archive coverage statements or aggregate record counts');
+assert.ok(html.includes('sb-cell') && html.includes('data-label') && html.includes('.production-workspace .wb-data-table td::before'), 'mobile storyboard and production editors must expose field labels in their card layouts');
+assert.ok(html.includes('.pitch-workspace .pitch-material-grid{display:flex;flex-direction:column;') && html.includes('pitch-material-card textarea{display:block;width:100%'), 'pitch materials must be entered sequentially with full-width fields sized for content length');

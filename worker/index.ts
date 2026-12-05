@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; ADMIN_USER_LIMIT?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -199,8 +199,12 @@ app.get('/api/admin/metrics', async c => {
   const totalProjectQuota=Number(row.total_project_quota??0)
   const activeAccountProjects=Number(row.active_account_projects??0)
   const remainingProjectSlots=Math.max(0,totalProjectQuota-activeAccountProjects)
+  const configuredUserLimit=(c.env.ADMIN_USER_LIMIT??'').trim()
+  const registrationLimit=/^\d+$/.test(configuredUserLimit)&&Number.isSafeInteger(Number(configuredUserLimit))&&Number(configuredUserLimit)>0?Number(configuredUserLimit):null
+  const remainingRegistrationSlots=registrationLimit===null?null:Math.max(0,registrationLimit-Number(row.total_users??0))
+  const registrationUsePercent=registrationLimit===null?null:Math.min(100,Math.round(Number(row.total_users??0)/registrationLimit*100))
   return c.json({
-    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
+    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),registrationLimit,remainingRegistrationSlots,registrationUsePercent,
     totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
     totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitMode,storageLimitBytes,remainingBytes,
@@ -231,7 +235,7 @@ app.patch('/api/admin/users/:id', async c => {
 
 app.get('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
-  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  if(!['production','pitch','achievements'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
   const rows=await sqlFor(c.env)`select payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} limit 1`
   return c.json({payload:rows[0]?.payload??{},updatedAt:rows[0]?.updated_at??null})
 })
@@ -258,7 +262,7 @@ app.post('/api/workbench-tools/:toolKey/restore', async c => {
 })
 app.put('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
-  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
+  if(!['production','pitch','achievements'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
   const body=await c.req.json<{payload?:unknown}>()
   if(!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))return c.json({error:'保存内容必须是对象'},400)
   const encoded=JSON.stringify(body.payload)

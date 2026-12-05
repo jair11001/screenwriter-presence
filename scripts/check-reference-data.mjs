@@ -74,7 +74,7 @@ for (const festival of festivals.festivals) {
     assert.ok((edition.films || []).every(f => f.title && f.awards?.length && f.country && f.director && f.writer && f.synopsis && /^https:\/\//.test(f.sourceUrl)), "film award record has complete explicit fields and source for " + festival.id + " " + edition.year)
   }
 }
-assert.ok(festivals.coverageNote.includes(String(award2026Count) + "项已录入2026届获奖档案"), "festival coverage note must match current verified award coverage")
+assert.equal(Object.hasOwn(festivals, "coverageNote"), false, "festival archive must not publish aggregate coverage notes or counts")
 assert.ok(festivals.festivals.some(f => f.archiveStatus === "非竞赛型节展"), "non-competitive festivals must be identified rather than given invented awards")
 assert.ok(festivals.festivals.some(f => f.id === "sxsw" && f.awards.some(e => e.year === 2026 && e.officialAudienceSourceUrl)), "SXSW 2026 archive must retain separate jury and audience award sources")
 assert.ok(festivals.festivals.some(f => f.id === "hkiff" && f.awards.some(e => e.year === 2026 && e.officialSourceUrl && e.officialArchiveUrl)), "HKIFF50 archive must retain official award video and programme booklet")
