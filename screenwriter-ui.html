@@ -696,7 +696,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-access-steps li{padding:3px 0}
 .admin-access-steps a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .admin-access-steps code{padding:2px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--gold2);font-size:11px}
-@media(max-width:760px){#admin-nav{display:none!important}.rail .rail-brand{display:none}}
+@media(max-width:1000px){.rail #admin-nav{display:none!important}}@media(max-width:760px){.rail .rail-brand{display:none}}
 @media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}}
 
 /* Responsive workspace: touch-first navigation and stacked storyboard cards. */
@@ -1074,9 +1074,10 @@ var SW_STORAGE=(function(){
    if(field.closest(".it"))return;
    var label=field.querySelector("label"),mark=field.querySelector("i"),value=field.querySelector("[contenteditable],input,select,textarea");
    var v=value?(value.matches("input,select,textarea")?value.value:value.textContent):"";
+   if(!v||!String(v).trim())return;
    if(label&&label.textContent.trim())lines.push(label.textContent.trim());
    else if(mark&&mark.textContent.trim())lines.push(mark.textContent.trim());
-   if(v&&v.trim())lines.push(v.trim(),"");
+   lines.push(String(v).trim(),"");
   });
   [].forEach.call(root.querySelectorAll(".lst"),function(list){
    [].forEach.call(list.children,function(item){
@@ -1115,7 +1116,7 @@ var SW_STORAGE=(function(){
    if(sd){try{var sm=(await req("/api/materials/"+encodeURIComponent(sd.id))).material;summary=plain(sm.content_json)}catch(e){}}
    var front=document.createElement("div");front.className="print-front";
    var cover=document.createElement("div");cover.className="print-cover";var coverTitle=document.createElement("h1");coverTitle.textContent=title;var coverSub=document.createElement("p");coverSub.textContent=ST.proj.type+"正文";cover.append(coverTitle,coverSub);
-   var synopsis=document.createElement("div");synopsis.className="print-summary";var sh=document.createElement("h2");sh.textContent="故事梗概";var sp=document.createElement("p");sp.textContent=summary||"请先填写投稿梗概（300—500字）。";synopsis.append(sh,sp);front.append(cover,synopsis);
+   front.appendChild(cover);if(summary&&summary.trim()){var synopsis=document.createElement("div");synopsis.className="print-summary";var sh=document.createElement("h2");sh.textContent="故事梗概";var sp=document.createElement("p");sp.textContent=summary.trim();synopsis.append(sh,sp);front.appendChild(synopsis)}
    $("sc").insertBefore(front,pa);window.print();front.remove();document.title=oldTitle;return{printed:true}
   }
   if(ST.kind==="storyboard"&&opt.format==="csv"){
@@ -1123,7 +1124,8 @@ var SW_STORAGE=(function(){
    var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(cell).join(",")}).join(String.fromCharCode(13,10));
    download(title+"—分镜头表.csv","text/csv;charset=utf-8","\ufeff"+csv);return{downloaded:true}
   }
-  var blocks=model.b||[];
+  var rawBlocks=model.b||[],blocks=rawBlocks.filter(function(x){return x[0]==="pb"||String(x[1]||"").trim()});
+  blocks=blocks.filter(function(x,i){return x[0]!=="pb"||(i>0&&i<blocks.length-1&&blocks[i-1][0]!=="pb"&&blocks[i+1][0]!=="pb")});
   if(opt.format==="txt"){var txt=ST.kind==="script"?blocks.map(function(x){var t=x[0],v=x[1],item=T.filter(function(y){return y[1]===t})[0];if(t==="pb")return "\n──────── 分页 ────────\n";if(["电影","短片","电视剧","网络剧","网络微短剧","动画"].indexOf(ST.proj.type)<0&&item)return "\n"+item[0]+"："+v;return t===(SCRIPT_ACTIVE.unitKey||"s")?"\n"+v:t==="c"?"\n          "+v:t==="d"?"     "+v:t==="b"?"（"+v+"）":t==="t"?"\n"+v:v}).join("\n"):materialLines(model,pa).join("\n");download(title+".txt","text/plain;charset=utf-8",txt);return{downloaded:true}}
   if(opt.format==="docx"&&ST.kind!=="script"){download(title+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",makeMaterialDocx(title,(curDoc()&&curDoc().name)||"创作材料",materialLines(model,pa)));return{downloaded:true}}
   if(opt.format==="fdx"){var map={s:"Scene Heading",c:"Character",d:"Dialogue",b:"Parenthetical",t:"Transition",pb:"Page Break","":"Action"};map[SCRIPT_ACTIVE.unitKey||"s"]="Scene Heading";var body=blocks.map(function(x){return'<Paragraph Type="'+(map[x[0]]||"Action")+'"><Text>'+xml(x[1])+'</Text></Paragraph>'}).join("");download(title+".fdx","application/xml;charset=utf-8",'<?xml version="1.0" encoding="UTF-8"?><FinalDraft DocumentType="Script" Template="No" Version="5"><Content>'+body+'</Content></FinalDraft>');return{downloaded:true}}
