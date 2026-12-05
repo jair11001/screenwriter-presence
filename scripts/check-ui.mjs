@@ -220,7 +220,7 @@ assert.ok(pitchTracks.some(x => x.value === '全国青年剧作计划（2026）'
 const pitchOrgSource = html.slice(html.indexOf('var PITCH_ORGS='), html.indexOf('var PITCH_TRACKS='))
 const pitchOrgs = vm.runInNewContext(pitchOrgSource + ';PITCH_ORGS')
 assert.equal(Object.keys(pitchOrgs).length, 6, 'pitch directory must cover six official program brands')
-assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('通用材料底稿') && html.includes('本类别申报材料'), 'pitch form must separate reusable common materials from category-specific requirements')
+assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('var general=!state.target') && html.includes('>通用材料</h3>') && html.includes('申报材料</h3>'), 'pitch form must switch exclusively between general and category-specific material templates')
 assert.ok(html.includes('pitchVisibleFields(state).filter'), 'Word and PDF exports must include only filled fields for the selected category')
 assert.ok(html.includes('pitch-toolbar-fields') && html.includes('pitch-toolbar-actions') && !html.includes('class="pitch-source-strip"'), 'pitch must keep its controls but remove the explanatory official-source strip')
 assert.ok(html.includes('production-toolbar-fields') && html.includes('production-sheet-actions'), 'production type/template fields and unified sheet actions must remain available')
