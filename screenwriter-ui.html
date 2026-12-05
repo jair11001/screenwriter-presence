@@ -327,10 +327,11 @@ function go(id,cb){
   var rail=$("workspace-rail");if(rail)rail.hidden=!workspace;
   if(rail)[].forEach.call(rail.querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view===id)});
   var targetScroller=workspaceScrollNode(id);if(targetScroller){if(workspaceHasMeaningfulContent(id)&&Object.prototype.hasOwnProperty.call(WORKSPACE_SCROLL_POSITIONS,id))targetScroller.scrollTop=WORKSPACE_SCROLL_POSITIONS[id];else targetScroller.scrollTop=0}
-  return cb&&cb();
+  cb&&cb();
  }
  var reduceMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(typeof document.startViewTransition==="function"&&!reduceMotion){
+ var nativeEligible=workspace&&previous&&previous.id!=="s-auth"&&previous.id!=="s-edit"&&previous.id!=="s-storyboard"&&previous.id!=="s-admin"&&id!=="s-edit"&&id!=="s-storyboard"&&id!=="s-admin"&&!cb;
+ if(typeof document.startViewTransition==="function"&&!reduceMotion&&nativeEligible){
   w.className="";
   var transition=document.startViewTransition(applyView);
   transition.finished.then(function(){if(sequence===NAVIGATION_SEQUENCE)w.className=""},function(){if(sequence===NAVIGATION_SEQUENCE)w.className=""});
