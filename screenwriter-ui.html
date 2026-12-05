@@ -3285,7 +3285,7 @@ function showAuthentication(message){
  stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
  var reveal=function(){$("mobile-entry").hidden=true;$("s-auth").hidden=false;startLoginScene();$("ae").textContent=message||""};
- if(window.matchMedia&&window.matchMedia("(max-width:760px)").matches){var entry=$("mobile-entry"),login=$("mobile-entry-login");entry.hidden=false;entry.classList.remove("ready");login.hidden=true;window.setTimeout(function(){if(entry.hidden)return;entry.classList.add("ready");login.hidden=false},2000);login.onclick=reveal}
+ if(window.matchMedia&&window.matchMedia("(max-width:760px)").matches){var entry=$("mobile-entry"),login=$("mobile-entry-login");entry.hidden=false;entry.classList.add("ready");login.hidden=true;window.setTimeout(function(){if(entry.hidden)return;login.hidden=false},2000);login.onclick=reveal}
  else reveal();
 }
 function showAuthenticatedWorkspace(){
