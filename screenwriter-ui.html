@@ -80,9 +80,33 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .workspace-page .resource-content{display:block;width:100%;min-width:0;padding-top:24px}
 .workspace-page .resource-content article{min-height:0;padding:22px 24px;margin:0 0 14px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}.workspace-page .resource-content article h2{margin:0 0 14px;font:500 18px var(--serif);letter-spacing:.08em;color:var(--gold2)}.workspace-page .resource-content article p{margin:8px 0;color:var(--tx);font-size:13px;line-height:1.9;overflow-wrap:anywhere}.workspace-page .resource-content article a{display:inline-block;color:var(--gold2);text-decoration:none;border-bottom:1px solid rgba(207,174,114,.35);padding-bottom:2px}.workspace-page .resource-content article a:hover{color:var(--gold);border-color:var(--gold)}.workspace-page .resource-content article .resource-note{color:var(--mute)}
 .achievement-grid{display:flex;flex-direction:column;gap:28px;padding:20px 0 44px}
-.achievement-slot{min-height:176px;padding:22px 18px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.achievement-slot .seal{width:54px;height:54px;border:1px solid rgba(207,174,114,.24);border-radius:50%;display:grid;place-items:center;color:rgba(207,174,114,.45);font:500 21px var(--serif);margin-bottom:14px;filter:grayscale(1);opacity:.45;transition:.7s var(--ease)}
-.achievement-slot b{font:500 14px var(--serif);color:var(--tx);margin-bottom:5px}.achievement-slot small{font-size:11px;color:var(--mute)}
+.achievement-cabinet-intro{padding:18px 22px;border-left:2px solid var(--gold);background:linear-gradient(100deg,rgba(207,174,114,.08),transparent 75%);margin-bottom:4px}
+.achievement-cabinet-intro p{margin:0 0 6px;color:var(--gold2);font:500 19px var(--serif);letter-spacing:.08em}
+.achievement-cabinet-intro small,.achievement-cabinet-foot{color:var(--mute);font-size:12px}
+.achievement-group>header{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.achievement-group h2{margin:0;color:var(--gold2);font:500 18px var(--serif);letter-spacing:.08em}
+.achievement-trophy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.achievement-trophy{position:relative;display:flex;min-width:0;min-height:260px;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 14px 16px;border:1px solid var(--line2);border-radius:9px;background:linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.006));color:var(--tx);text-align:center;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.achievement-trophy:hover{transform:translateY(-4px);border-color:rgba(207,174,114,.45);box-shadow:0 16px 38px rgba(0,0,0,.22)}
+.achievement-trophy-art{display:grid;place-items:center;width:126px;height:142px;margin:0 auto 10px;filter:grayscale(1);opacity:.38;transition:filter .5s,opacity .5s,transform .5s}
+.achievement-trophy-svg{width:100%;height:100%;overflow:visible}
+.trophy-rays{fill:rgba(207,174,114,.07);stroke:rgba(207,174,114,.3);stroke-width:1.5}
+.trophy-cup,.trophy-base{fill:rgba(207,174,114,.1);stroke:rgba(207,174,114,.55);stroke-width:2.2;stroke-linejoin:round}
+.trophy-emblem{fill:rgba(207,174,114,.18);stroke:rgba(207,174,114,.7);stroke-width:1.4}
+.trophy-symbol{fill:var(--gold2);font:600 13px var(--serif)}
+.achievement-trophy>b{font:500 14px/1.55 var(--serif);min-height:44px}
+.achievement-trophy>small{margin-top:5px;color:var(--mute);font-size:10px}
+.achievement-unlit{margin-top:12px;color:var(--mute);font-size:10px}
+.achievement-trophy.is-lit{border-color:rgba(240,217,166,.68);background:radial-gradient(90% 80% at 50% 0%,rgba(240,217,166,.13),rgba(255,255,255,.01) 78%);box-shadow:0 0 24px rgba(207,174,114,.12),inset 0 0 25px rgba(207,174,114,.06)}
+.achievement-trophy.is-lit .achievement-trophy-art{filter:none;opacity:1;transform:translateY(-3px);animation:achievementLight .65s var(--ease)}
+.achievement-trophy.is-lit .trophy-rays{fill:rgba(240,217,166,.32);stroke:#f0d9a6;filter:drop-shadow(0 0 8px rgba(240,217,166,.8))}
+.achievement-trophy.is-lit .trophy-cup,.achievement-trophy.is-lit .trophy-base{fill:rgba(240,217,166,.48);stroke:#f0d9a6;filter:drop-shadow(0 0 5px rgba(240,217,166,.55))}
+.achievement-trophy.is-lit .trophy-emblem{fill:#f0d9a6;stroke:#fff0c8}
+.achievement-record{margin-top:12px;padding-top:10px;border-top:1px solid rgba(207,174,114,.24);color:var(--gold2);font-size:10px;line-height:1.8;overflow-wrap:anywhere}
+.achievement-cabinet-foot{margin:0;text-align:right}
+.achievement-entry-form{max-width:520px}.achievement-entry-form h3{margin:8px 0}.achievement-entry-form label{margin:14px 0 6px}.achievement-entry-form .in{margin-top:6px}
+.achievement-entry-kicker{color:var(--gold);font-size:10px;letter-spacing:.18em}
+.achievement-entry-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:22px}
 @keyframes achievementLight{0%{transform:scale(.65);opacity:.2}55%{transform:scale(1.13);opacity:1}100%{transform:scale(1);opacity:1}}
 .hm{flex:1;overflow:auto;padding:36px clamp(24px,5vw,72px) 60px}
 .bar{display:flex;align-items:center;gap:14px;margin-bottom:32px}.bar h1{font:300 34px var(--serif);margin:0;letter-spacing:.08em;flex:1}
@@ -704,7 +728,9 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-access-steps a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .admin-access-steps code{padding:2px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--gold2);font-size:11px}
 @media(max-width:1000px){.rail #admin-nav{display:none!important}}@media(max-width:760px){.rail .rail-brand{display:none}}
-@media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}}
+@media(max-width:1000px){.achievement-trophy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:230px;padding:14px 10px}.achievement-trophy-art{width:104px;height:116px}}
+@media(max-width:380px){.achievement-trophy-grid{grid-template-columns:1fr}.achievement-trophy{min-height:200px}}
 
 /* Responsive workspace: touch-first navigation and stacked storyboard cards. */
 @media(min-width:761px) and (max-width:1000px){
@@ -1548,9 +1574,19 @@ $("af").addEventListener("submit",async function(e){
   else{er.textContent=x&&x.message?x.message:"登录失败，请检查网络后重试。";form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}
  }finally{b.disabled=false;b.removeAttribute("aria-busy");b.textContent=label;form.removeAttribute("aria-busy")}
 });
-var lines=[["sh","内景 · 老屋 · 夜"],["","雨水顺着窗框渗进来。桌上的录音机还亮着红灯。"],["ch","陈默"],["dl","如果还有下一页，我想把没说完的话写下来。"]];
-(function type(){var box=$("typ"),li=0,ci=0,el;function nx(){if(li>=lines.length){setTimeout(function(){box.innerHTML="";li=0;ci=0;nx()},4200);return}if(!ci){el=document.createElement("div");el.className=lines[li][0];box.appendChild(el)}
- el.innerHTML=lines[li][1].slice(0,++ci)+'<span class="caret"></span>';if(ci>=lines[li][1].length){el.textContent=lines[li][1];li++;ci=0;setTimeout(nx,500)}else setTimeout(nx,70)}setTimeout(nx,2200)})();
+var CLASSIC_SCENES=[
+ {title:"《小城之春》",lines:[["sh","内景 · 旧宅 · 午后"],["","院子里的花开得很迟。她把茶放在桌上，没有问他什么时候走。"],["ch","玉纹"],["dl","有些话，隔了这么多年，还是不知道该从哪里说起。"]]},
+ {title:"《一江春水向东流》",lines:[["sh","内景 · 灯火将尽 · 夜"],["","窗外传来远处的汽笛。她把孩子的衣领理好，桌上的饭已经凉了。"],["ch","素芬"],["dl","天亮以后，日子还得照常过。"]]},
+ {title:"《城南旧事》",lines:[["sh","外景 · 胡同口 · 黄昏"],["","骆驼铃声渐渐远去。小英子站在门边，看大人们把话咽回去。"],["ch","英子"],["dl","我不知道他们为什么哭，只记得那天的风很大。"]]},
+ {title:"《霸王别姬》",lines:[["sh","内景 · 戏台后台 · 夜"],["","锣鼓声停了。镜子里的人卸下一半妆，另一半还留在眼角。"],["ch","蝶衣"],["dl","戏唱完了，人却还在台上。"]]},
+ {title:"《活着》",lines:[["sh","外景 · 田埂 · 日"],["","牛慢慢往前走。老人坐在田边歇气，像是把一辈子都放在了这条路上。"],["ch","福贵"],["dl","活着嘛，慢慢走，总能走到天黑。"]]},
+ {title:"《阳光灿烂的日子》",lines:[["sh","外景 · 夏日街道 · 午后"],["","阳光落在空荡荡的院子里。少年骑车经过，车铃响得格外清脆。"],["ch","马小军"],["dl","那时候总觉得夏天不会结束。"]]},
+ {title:"《饮食男女》",lines:[["sh","内景 · 厨房 · 傍晚"],["","锅里最后一道菜起了香气。几个人围着桌子，却各自想着没说出口的事。"],["ch","老朱"],["dl","菜凉了可以再热，话错过了就不一定了。"]]},
+ {title:"《花样年华》",lines:[["sh","内景 · 长廊 · 夜"],["","楼梯间的灯忽明忽暗。两个人擦肩而过，谁也没有停下脚步。"],["ch","周慕云"],["dl","如果那时候多等一会儿，事情会不会不一样？"]]},
+ {title:"《无间道》",lines:[["sh","内景 · 天台 · 阴天"],["","风吹动衣角。楼下车流没有停，天台上的沉默却越来越重。"],["ch","陈永仁"],["dl","我想做个好人，可有些路走进去就很难回头。"]]},
+ {title:"《大红灯笼高高挂》",lines:[["sh","内景 · 深宅 · 夜"],["","灯笼一盏盏亮起来。院门合上，回廊里只剩下脚步声。"],["ch","颂莲"],["dl","这院子里，谁都知道规矩，却没人说得清规矩是谁定的。"]]}
+];
+(function type(){var box=$("typ"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)],li=0,ci=0,el;box.replaceChildren();var source=document.createElement("div");source.className="slate-source";source.textContent=scene.title+" · 场景改写";box.appendChild(source);function nx(){if(li>=scene.lines.length){setTimeout(function(){type()},5200);return}if(!ci){el=document.createElement("div");el.className=scene.lines[li][0];box.appendChild(el)}ci++;el.textContent=scene.lines[li][1].slice(0,ci);if(ci>=scene.lines[li][1].length){li++;ci=0;setTimeout(nx,420)}else setTimeout(nx,55)}setTimeout(nx,1000)})();
 
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
