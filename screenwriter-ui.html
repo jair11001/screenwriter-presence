@@ -695,7 +695,7 @@ function wbHasContent(key){
  if(key==="production"){
   var state=wbData.production;
   return state.sheets.some(function(sheet){
-   if([sheet.projectName,sheet.date,sheet.preparedBy].some(function(value){return String(value||"").trim()}))return true;
+   if(String(sheet.preparedBy||"").trim())return true;
    var template=wbTemplate(sheet.category,sheet.templateId),defaults=template?wbDefaultRows(template):[];
    return(sheet.rows||[]).some(function(row,index){return Object.keys(row||{}).some(function(field){
     if(template&&template.cols.some(function(column){return column[0]===field&&column[2]==="calc"}))return false;
