@@ -25,7 +25,6 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       JWT_SECRET: ${{ secrets.JWT_SECRET }}
-      ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
       ADMIN_STORAGE_LIMIT_BYTES: ${{ vars.ADMIN_STORAGE_LIMIT_BYTES }}
       ALLOWED_ORIGIN: https://screenwriter-presence.pages.dev
       PAGES_PROJECT: screenwriter-presence
@@ -76,9 +75,6 @@ jobs:
         run: |
           printf '%s' "$DATABASE_URL" | npx wrangler --config wrangler.worker.toml secret put DATABASE_URL
           printf '%s' "$JWT_SECRET" | npx wrangler --config wrangler.worker.toml secret put JWT_SECRET
-          if [ -n "$ADMIN_EMAILS" ]; then
-            printf '%s' "$ADMIN_EMAILS" | npx wrangler --config wrangler.worker.toml secret put ADMIN_EMAILS
-          fi
 
       - name: Deploy Worker API
         env:
