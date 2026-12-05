@@ -899,7 +899,7 @@ var SW_STORAGE=(function(){
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers={};if(opts.headers){if(typeof Headers!=="undefined"&&opts.headers instanceof Headers)opts.headers.forEach(function(v,k){headers[k]=v});else Object.keys(opts.headers).forEach(function(k){headers[k]=opts.headers[k]})}headers["Content-Type"]="application/json";
-  var publicAuth=path==="/api/auth/login"||path==="/api/auth/register";if(token&&!publicAuth)headers.Authorization="Bearer "+token;
+  var publicAuth=path==="/api/auth/login"||path==="/api/auth/register",hadSession=!!token&&!publicAuth;if(token&&!publicAuth)headers.Authorization="Bearer "+token;
   var response,controller=typeof AbortController==="function"?new AbortController():null,timeout=controller?setTimeout(function(){controller.abort()},25000):null,requestOptions={...opts,headers:headers,credentials:"omit"};
   if(controller)requestOptions.signal=controller.signal;
   try{response=await fetch(BASE+path,requestOptions)}
@@ -910,7 +910,7 @@ var SW_STORAGE=(function(){
   }
   finally{if(timeout!==null)clearTimeout(timeout)}
   var data={};try{data=await response.json()}catch(e){}
-  if(response.status===401){token="";SW_STORAGE.removeItem(KEY)}
+  if(response.status===401){token="";SW_STORAGE.removeItem(KEY);if(hadSession)window.dispatchEvent(new Event("sw-session-invalid"))}
   if(!response.ok)error(data.error||("服务请求失败（"+response.status+"）"),response.status);
   return data
  }
@@ -1451,9 +1451,15 @@ function startPresenceHeartbeat(){
  stopPresenceHeartbeat();
  if(!ST.user)return;
  var beat=function(){A().presence.heartbeat().catch(function(){})};
- beat();presenceTimer=window.setInterval(beat,90000);
+ beat();presenceTimer=window.setInterval(beat,30000);
 }
 function stopPresenceHeartbeat(){if(presenceTimer){window.clearInterval(presenceTimer);presenceTimer=null}}
+window.addEventListener("sw-session-invalid",function(){
+ if(!ST.user)return;
+ stopPresenceHeartbeat();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];
+ updateAdminEntry();showAuthentication();
+ toast("此账号已在其他设备或浏览器登录，当前设备已自动退出。");
+});
 function updateAdminEntry(){
  var b=$("admin-nav");if(!b)return;
  var authorized=!!(ST.user&&ST.user.role==="admin");
