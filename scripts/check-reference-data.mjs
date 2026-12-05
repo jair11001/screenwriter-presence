@@ -37,9 +37,24 @@ const unitKeys = expectedTypes.map(type => {
   return match[1];
 });
 assert.equal(new Set(unitKeys).size, expectedTypes.length, "each project type has its own body-unit identity");
+assert.equal(Object.keys(projectTemplates).length, 15, "canonical registry contains 14 creative project types plus the dedicated storyboard workspace");
 for (const type of expectedTypes) {
   assert.ok(Array.isArray(projectTemplates[type]) && projectTemplates[type].length > 0, "canonical material template exists for " + type);
 }
+const rendererStart = ui.indexOf("var KIND={");
+assert.ok(rendererStart >= 0, "one canonical material renderer registry exists");
+const rendererSource = ui.slice(rendererStart);
+const rendererKeys = new Set([...rendererSource.matchAll(/(?:\{|,)\s*([A-Za-z][A-Za-z0-9]*):function/g)].map(match => match[1]));
+for (const [type, templates] of Object.entries(projectTemplates)) {
+  assert.ok(Array.isArray(templates) && templates.length > 0, "project type has a non-empty material sequence: " + type);
+  const names = templates.map(template => template.name);
+  assert.equal(new Set(names).size, names.length, "material titles must be unique within " + type);
+  assert.ok(templates.every(template => template.name && template.hint && template.renderer), "every material needs a title, hint and renderer: " + type);
+}
+const requiredRenderers = [...new Set(Object.values(projectTemplates).flat().map(template => template.renderer))];
+const missingRenderers = requiredRenderers.filter(renderer => !rendererKeys.has(renderer));
+assert.deepEqual(missingRenderers, [], "every canonical material renderer must resolve to a front-end editor: " + missingRenderers.join(", "));
+assert.ok(worker.includes("PROJECT_MATERIAL_TEMPLATES.projectTypes"), "Worker must consume the same canonical project material registry");
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
 assert.equal(festivalIndex.festivals.length, 65, "public festival index is complete");
