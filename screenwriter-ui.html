@@ -929,7 +929,7 @@ font-size:10px;
  #s-production .production-source-strip a,#s-pitch .pitch-source-strip a{flex:0 0 auto;min-width:185px;scroll-snap-align:start;padding:8px 10px}
  #s-production .production-sheet-switch{grid-template-columns:minmax(0,1fr);gap:8px;padding:9px;margin-bottom:9px}
  
- #s-production .production-sheet-actions>*{flex:0 0 auto}
+ #s-production .production-sheet-actions>*{flex:initial;width:100%;min-width:0;max-width:100%}
  #s-production .wb-sheet-editor{padding:12px}
  #s-pitch .pitch-material-card{padding:12px;border-radius:5px}
  #s-pitch .pitch-material-card textarea{min-height:calc(var(--pitch-rows,4)*1.55em + 18px);margin:8px 0;padding:9px 10px;font-size:13px}
@@ -1669,7 +1669,6 @@ body.app-boot #skin-switch{display:none}
 #s-production .wb-meta-grid input[type=date],#s-production .wb-data-table input[type=date]{color-scheme:dark}
 @media(max-width:760px){
 #s-production .production-sheet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:100%;overflow:visible;flex-wrap:initial;padding:4px 0 8px;justify-content:stretch}
-#s-production .production-sheet-actions>*{width:100%;min-width:0;max-width:100%}
 #s-production .production-sheet-actions .btn{width:100%;min-width:0;padding:7px 9px;font-size:11px}
 #s-production .production-sheet-actions .wb-save-status{grid-column:1/-1;margin:0;white-space:normal}
 }
