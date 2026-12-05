@@ -57,8 +57,10 @@ assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('
 assert.ok(html.includes('function renderFestivalDetail(id)') && html.includes('festival-detail-facts') && html.includes('festival-year-nav'), 'festival detail pages must have their own editorial hierarchy and year navigation')
 assert.ok(html.includes('root.onclick=function(e){var b=e.target.closest("[data-festival-id]")'), 'festival navigation must use a reusable delegated handler, not a one-shot listener')
 assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('festival-source-links'), 'festival editions must expose primary announcement, audience and programme archive sources')
-assert.ok(html.includes('festival-film-credits') && html.includes('festival-film-synopsis') && html.includes('festival-film-source'), 'festival film records must present credits, synopsis and source separately')
-assert.ok(html.includes('f.archiveStatus') && html.includes('non-competitive'), 'festival catalogue must distinguish pending archives from non-competitive festivals');
+assert.ok(html.includes('festival-film-credits') && html.includes('festival-film-synopsis') && !html.includes('festival-film-source'), 'festival film records must show credits and synopsis without repeating per-film source links')
+assert.ok(!html.includes('f.archiveStatus') && !html.includes('festival-archive-filter') && html.includes('nonCompetitive='), 'festival catalogue must omit archive-status search and detail labels while retaining non-competitive context')
+assert.ok(html.includes('id="hv"') && html.includes('data-vdetail') && html.includes('plainText:v.plain_text') && html.includes('revision-preview'), 'editor must provide a read-only history-version detail preview')
+assert.ok(html.includes('filmSourceUrls=Array.from(new Set') && html.includes('影片资料来源') && html.includes('评审信息 / 评选机制'), 'edition archives must aggregate film sources and label jury/archive fields explicitly')
 assert.ok(html.includes('project-archive-shell') && html.includes('project-archive-groups') && html.includes('project-group-head'), 'project archive must group all projects directly by creation type');
 assert.ok(!html.includes('id="archive-search"') && !html.includes('搜索项目') && !html.includes('archive-type-filter') && !html.includes('archive-count') && !html.includes('project-archive-controls'), 'project archive must not show redundant search, type selector, or project count bar');
 assert.ok(html.includes('archive-empty') && html.includes('@media(hover:none){.project-delete{opacity:1}}'), 'empty project archives and touch-device delete controls must remain usable');
@@ -83,12 +85,12 @@ assert.ok(!html.includes('https://screenwriter-presence-api.shanshifilm.workers.
 assert.ok(apiProxy.includes('https://screenwriter-presence-api.shanshifilm.workers.dev') && apiProxy.includes('new URL(incoming.pathname + incoming.search, API_ORIGIN)'), 'Pages Function must safely proxy the full API path and query to the Worker')
 assert.ok(apiProxy.includes('X-Screenwriter-API-Route') && apiProxy.includes('Cache-Control'), 'same-origin API proxy must expose route diagnostics and disable API caching')
 ;
-assert.ok(html.includes('archiveSelect.addEventListener("change",renderCards)') && html.includes('archive==="noncompetitive"'), 'festival catalogue must filter all three archive states');
+assert.ok(!html.includes('archiveSelect.addEventListener("change",renderCards)') && !html.includes('festival-archive-filter'), 'festival catalogue must not expose archive-status filtering');
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-film awards such as OTT prizes must render separately');
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
-assert.ok(html.includes('部分获奖记录已核验') && html.includes('archiveStatus==="获奖档案待补录"&&editions.length'), 'partially verified festival results must remain marked pending and visibly explain incomplete coverage');
-assert.ok(html.includes('status=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录")'), 'festival archive filtering must preserve explicit status and fallback state labels');
+assert.ok(html.includes('未公开、官方未单列或尚待核验') && html.includes('影片资料来源'), 'festival editions must label unpublished fields and aggregate source links by type');
+assert.ok(!html.includes('f.archiveStatus') && html.includes('nonCompetitive='), 'festival detail must not display archive status while retaining non-competitive handling');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
 for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
