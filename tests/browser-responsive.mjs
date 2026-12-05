@@ -325,6 +325,13 @@ try {
   await page.locator('#achievement-entry-form button[type="submit"]').click()
   await page.waitForSelector('.achievement-trophy.is-lit', { timeout: 5_000 })
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('sw_achievement_cabinet_v1:qa-user') || '{}')['golden-rooster'].work), '《QA测试作品》', 'achievement records must persist under the isolated account identity')
+  assert.equal(qaState.workbench.achievements.records['golden-rooster'].work, '《QA测试作品》', 'achievement record must be written to the authenticated cloud workspace')
+  await page.evaluate(() => localStorage.removeItem('sw_achievement_cabinet_v1:qa-user'))
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  await page.locator('[data-view="s-achievements"]').click()
+  await page.waitForSelector('.achievement-trophy.is-lit', { timeout: 10_000 })
+  assert.equal(await page.locator('.achievement-trophy.is-lit .achievement-record').first().textContent().then(text => text.includes('《QA测试作品》')), true, 'achievement record must restore from cloud after clearing local cache')
 
   assert.deepEqual(pageErrors, [], 'the authenticated app must not emit uncaught page errors')
   console.log('Browser QA passed: isolated login, lazy templates, first-write persistence, paper skin, mobile spacing, production/pitch defaults and workspace navigation.')
