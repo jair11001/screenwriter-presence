@@ -4,14 +4,9 @@ import { mkdir } from 'node:fs/promises'
 import { readFile } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { chromium } from 'playwright'
+import { PROJECT_MATERIAL_TEMPLATES } from '../shared/project-material-templates.ts'
 
-const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
-const templateStart = workerSource.indexOf('const PROJECT_MATERIAL_TEMPLATES')
-const templateOpen = workerSource.indexOf('{', templateStart)
-const templateEnd = workerSource.indexOf("\n}", templateOpen)
-assert.ok(templateStart >= 0 && templateOpen >= 0 && templateEnd > templateOpen,
-  'worker project material template catalogue must be readable for browser coverage')
-const projectMaterialTemplates = runInNewContext('({' + workerSource.slice(templateOpen + 1, templateEnd) + '})')
+const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES
 const projectTemplateCases = Object.entries(projectMaterialTemplates).flatMap(([projectType, titles]) =>
   titles.map(title => ({ projectType, title })))
 assert.ok(projectTemplateCases.length >= 100, 'browser QA must cover the complete project template catalogue')
