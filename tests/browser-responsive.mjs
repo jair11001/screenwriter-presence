@@ -326,6 +326,13 @@ try {
   assert.equal(qaState.materialCreates.length, 1, 'first meaningful edit must create exactly one material')
   assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的剧本正文'),
     'the first material insert must include the actual content atomically')
+  let manuscriptSavePrompt = ''
+  page.once('dialog', async dialog => { manuscriptSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('#sv').click()
+  assert.match(manuscriptSavePrompt, /最近2个历史版本/)
+  assert.match(manuscriptSavePrompt, /30天/)
+  assert.match(manuscriptSavePrompt, /正式正文会持续保存/)
+  await page.waitForTimeout(300)
   assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
     'a successfully synced draft must be removed from local storage')
 
