@@ -1009,6 +1009,374 @@
       "archiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
       "awards": [
         {
+          "year": 2023,
+          "edition": "第18届（2023年颁奖）",
+          "jury": "国家电影局组织评选；完整评委名单待补录。",
+          "theme": "中国电影华表奖年度优秀影片及单项荣誉。",
+          "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html",
+          "films": [
+            {
+              "title": "我和我的祖国",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（陈凯歌、管虎、薛晓路、徐峥、宁浩、文牧野等）",
+                "优秀男演员（张译）",
+                "优秀女演员（任素汐）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "流浪地球",
+              "awards": [
+                "优秀故事片",
+                "优秀编剧（龚格尔等）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "攀登者",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "中国机长",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "古田军号",
+              "awards": [
+                "优秀故事片",
+                "优秀电影音乐（居文沛）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "音乐家",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "黄大年",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "信仰者",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "烈火英雄",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "哪吒之魔童降世",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "远去的牧歌",
+              "awards": [
+                "优秀农村题材影片",
+                "优秀电影摄影（格日图）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "片警宝音",
+              "awards": [
+                "优秀少数民族题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "动物出击",
+              "awards": [
+                "优秀少儿题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "老师·好",
+              "awards": [
+                "优秀青年电影创作"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            }
+          ]
+        },
+        {
+          "year": 2023,
+          "edition": "第19届（2023年颁奖）",
+          "jury": "国家电影局组织评选；完整评委名单待补录。",
+          "theme": "中国电影华表奖年度优秀影片及单项荣誉。",
+          "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html",
+          "films": [
+            {
+              "title": "长津湖",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（陈凯歌、徐克、林超贤）",
+                "优秀电影音乐（王之一、梁皓一、李野）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "穿过寒冬拥抱你",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "邓小平小道",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "奇迹·笨小孩",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "你好，李焕英",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "守岛人",
+              "awards": [
+                "优秀故事片",
+                "优秀男演员（刘烨）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "我和我的父辈",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "白蛇传·情",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "送你一朵小红花",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "姜子牙",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "一点就到家",
+              "awards": [
+                "优秀农村题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "守望相思树",
+              "awards": [
+                "优秀少数民族题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "树上有个好地方",
+              "awards": [
+                "优秀少儿题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "人生大事",
+              "awards": [
+                "优秀青年电影创作"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "我的姐姐",
+              "awards": [
+                "优秀女演员（张子枫）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "夺冠",
+              "awards": [
+                "优秀编剧（张冀）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            },
+            {
+              "title": "刺杀小说家",
+              "awards": [
+                "优秀电影摄影（韩淇名）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+            }
+          ]
+        },
+        {
           "year": 2025,
           "edition": "第二十届（2025）",
           "jury": "由国家电影局组织评选。",
@@ -1208,13 +1576,13 @@
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
         "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       },
-      "historicalArchiveNote": "已修复第二十届华表奖中被拆成单字的优秀导演、优秀编剧、优秀男演员、优秀女演员奖项名称，并纠正与优秀故事片标签的错误混合。",
+      "historicalArchiveNote": "已录入第18、19、20届华表奖获奖档案。第18、19届在2023年同场颁奖，分别保留原届次，不合并为一届；更早届次继续追溯。",
       "historyCoverage": {
         "startYear": 1994,
         "endYear": 2025,
-        "source": "国家电影局华表奖官方专题及历届获奖公告",
-        "officialArchive": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
-        "coverageNote": "第20届已录入并修复；第17—19届及更早届次待补。"
+        "recordedEditions": 3,
+        "source": "国家电影局华表奖官方专题、新华社及中国文联获奖名单",
+        "officialArchive": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       }
     },
     {
@@ -2579,8 +2947,7 @@
             {
               "title": "最后的告别",
               "awards": [
-                "主竞赛·最佳剧情长片",
-                "主竞赛·最佳导演"
+                "主竞赛·最佳剧情长片"
               ],
               "country": "中国",
               "director": "张中臣",
