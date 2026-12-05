@@ -1709,7 +1709,7 @@ function updateAdminEntry(){
 }
 function openAdminAccessHelp(){
  var email=ST.user&&ST.user.email?ST.user.email:"当前登录账号";
- modal('<h3>管理者权限尚未开通</h3><p class="mute">管理者入口已显示。当前账号 <b>'+esc(email)+'</b> 尚未被服务端授予管理员角色，因此平台统计、账户管理和容量数据仍受到保护。</p><ol class="admin-access-steps"><li>打开 GitHub 仓库的 <a href="https://github.com/jair11001/screenwriter-presence/settings/secrets/actions" target="_blank" rel="noopener noreferrer">Actions Secrets 设置</a>。</li><li>新增或更新仓库 Secret：名称填写 <code>ADMIN_EMAILS</code>，值填写你注册编剧在场时使用的邮箱。</li><li>运行仓库中的 <a href="https://github.com/jair11001/screenwriter-presence/actions/workflows/deploy-worker.yml" target="_blank" rel="noopener noreferrer">Deploy Worker API</a> 工作流。</li><li>退出当前账号并重新登录。服务端会在登录时按邮箱同步管理员角色。</li></ol><p class="library-note">不要把密码、数据库连接串或其他密钥发送到聊天中。只有列入 ADMIN_EMAILS 的账号能通过服务端管理员鉴权。</p>');
+ modal('<h3>管理者权限尚未开通</h3><p class="mute">平台只设置一个固定管理者账号：<b>2301659986@qq.com</b>。当前登录账号 <b>'+esc(email)+'</b> 尚未获得管理权限。</p><ol class="admin-access-steps"><li>确认你已使用 2301659986@qq.com 注册编剧在场。</li><li>本轮服务端部署完成后，数据库会自动将该账号设为唯一管理员，并将其他账号恢复为普通用户。</li><li>退出当前账号，再使用该邮箱重新登录；若此前尚未注册，请先完成注册。</li></ol><p class="library-note">管理员身份由服务端固定邮箱和数据库迁移共同控制，不需要配置仓库 Secret，也不能通过前端修改角色。</p>');
 }
 function formatBytes(value){
  var n=Number(value||0);if(!Number.isFinite(n)||n<0)return"—";
