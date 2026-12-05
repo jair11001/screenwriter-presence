@@ -200,7 +200,7 @@ app.get('/api/admin/metrics', async c => {
   const activeAccountProjects=Number(row.active_account_projects??0)
   const remainingProjectSlots=Math.max(0,totalProjectQuota-activeAccountProjects)
   const configuredUserLimit=(c.env.ADMIN_USER_LIMIT??'').trim()
-  const registrationLimit=/^\\d+$/.test(configuredUserLimit)&&Number.isSafeInteger(Number(configuredUserLimit))&&Number(configuredUserLimit)>0?Number(configuredUserLimit):null
+  const registrationLimit=/^\d+$/.test(configuredUserLimit)&&Number.isSafeInteger(Number(configuredUserLimit))&&Number(configuredUserLimit)>0?Number(configuredUserLimit):null
   const remainingRegistrationSlots=registrationLimit===null?null:Math.max(0,registrationLimit-Number(row.total_users??0))
   const registrationUsePercent=registrationLimit===null?null:Math.min(100,Math.round(Number(row.total_users??0)/registrationLimit*100))
   return c.json({
