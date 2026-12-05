@@ -598,7 +598,7 @@ export { app }
 export default {
   fetch: app.fetch,
   async scheduled(_controller: ScheduledController, env: Env) {
-    const result = await sqlFor(env)`delete from document_revisions where created_at < now() - interval '30 days'`
+    const result = await sqlFor(env)`delete from document_revisions where created_at < now() - interval '30 days' returning id`
     console.log('Expired document revisions purged:', result.length)
   },
 }
