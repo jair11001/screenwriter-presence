@@ -34,7 +34,6 @@ for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 const requiredCacheRules = [
   '/data/film-festivals-index.json',
   '/data/film-festivals/*',
-  '/data/film-festivals-pending.json',
   '/data/screenwriting-library.json',
   '/data/submissions-weekly.json',
 ]
@@ -72,7 +71,7 @@ await Promise.all([
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 
-const dataFiles = ['film-festivals-index.json', 'film-festivals-pending.json', 'screenwriting-library.json', 'submissions-weekly.json']
+const dataFiles = ['film-festivals-index.json', 'screenwriting-library.json', 'submissions-weekly.json']
 const parsed = {}
 for (const file of dataFiles) {
   const raw = await readFile(resolve(output, 'data', file), 'utf8')
