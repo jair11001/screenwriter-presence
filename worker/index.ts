@@ -210,7 +210,7 @@ app.get('/api/admin/metrics', async c => {
 })
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
-  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
+  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
   return c.json({users:rows})
 })
 app.patch('/api/admin/users/:id', async c => {
