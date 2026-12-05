@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; ADMIN_USER_LIMIT?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -22,6 +22,11 @@ const enc = new TextEncoder()
 // Cloudflare Workers WebCrypto rejects PBKDF2 iteration counts above 100,000.
 // Keep registration and login on the same runtime-supported work factor.
 const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
+// Neon Free currently includes 1 GB of Postgres storage per project.
+// This provider default can be overridden for a different plan with ADMIN_STORAGE_LIMIT_BYTES.
+const NEON_FREE_DATABASE_LIMIT_BYTES = 1_000_000_000
+const MIN_ESTIMATED_BYTES_PER_USER = 64 * 1024
+const USER_CAPACITY_OVERHEAD_FACTOR = 1.5
 const PASSWORD_HASH_ITERATIONS = 100000
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const unb64 = (s: string) => {
@@ -175,6 +180,7 @@ app.get('/api/admin/metrics', async c => {
     (select count(*)::int from document_revisions) as total_revisions,
     (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
     pg_database_size(current_database())::text as database_bytes,
+    (pg_total_relation_size('users') + pg_total_relation_size('projects') + pg_total_relation_size('creative_materials') + pg_total_relation_size('episodes') + pg_total_relation_size('scenes') + pg_total_relation_size('characters') + pg_total_relation_size('character_relations') + pg_total_relation_size('plot_threads') + pg_total_relation_size('story_structures') + pg_total_relation_size('document_revisions') + pg_total_relation_size('user_presence') + pg_total_relation_size('workbench_tool_data') + pg_total_relation_size('workbench_tool_revisions'))::text as account_data_bytes,
     pg_total_relation_size('projects')::text as projects_table_bytes,
     pg_total_relation_size('creative_materials')::text as materials_table_bytes,
     pg_total_relation_size('scenes')::text as scenes_table_bytes,
@@ -192,19 +198,23 @@ app.get('/api/admin/metrics', async c => {
   const configuredLimitRaw=(c.env.ADMIN_STORAGE_LIMIT_BYTES??'').trim().toLowerCase()
   const storageLimitMode=configuredLimitRaw==='unlimited'
     ? 'unlimited'
-    : (/^\d+$/.test(configuredLimitRaw)&&Number.isSafeInteger(Number(configuredLimitRaw))&&Number(configuredLimitRaw)>0 ? 'fixed' : 'unconfigured')
-  const storageLimitBytes=storageLimitMode==='fixed'?Number(configuredLimitRaw):null
-  const remainingBytes=storageLimitMode==='fixed'?Math.max(0,storageLimitBytes!-usedBytes):null
+    : (/^\d+$/.test(configuredLimitRaw)&&Number.isSafeInteger(Number(configuredLimitRaw))&&Number(configuredLimitRaw)>0 ? 'fixed' : 'provider_default')
+  const storageLimitBytes=storageLimitMode==='fixed'?Number(configuredLimitRaw):storageLimitMode==='provider_default'?NEON_FREE_DATABASE_LIMIT_BYTES:null
+  const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
   const totalProjects=Number(row.total_projects??0)
   const totalProjectQuota=Number(row.total_project_quota??0)
   const activeAccountProjects=Number(row.active_account_projects??0)
   const remainingProjectSlots=Math.max(0,totalProjectQuota-activeAccountProjects)
-  const configuredUserLimit=(c.env.ADMIN_USER_LIMIT??'').trim()
-  const registrationLimit=/^\d+$/.test(configuredUserLimit)&&Number.isSafeInteger(Number(configuredUserLimit))&&Number(configuredUserLimit)>0?Number(configuredUserLimit):null
-  const remainingRegistrationSlots=registrationLimit===null?null:Math.max(0,registrationLimit-Number(row.total_users??0))
-  const registrationUsePercent=registrationLimit===null?null:Math.min(100,Math.round(Number(row.total_users??0)/registrationLimit*100))
+  const accountDataBytes=Number(row.account_data_bytes??0)
+  const observedBytesPerUser=Number(row.total_users??0)>0?accountDataBytes/Number(row.total_users):0
+  // Use observed account-table footprint with a 50% safety margin and a 64 KiB floor.
+  // Shared schema/table overhead is included, intentionally biasing the estimate downward.
+  const estimatedBytesPerUser=Math.max(MIN_ESTIMATED_BYTES_PER_USER,Math.ceil(observedBytesPerUser*USER_CAPACITY_OVERHEAD_FACTOR))
+  const estimatedMaxUsers=storageLimitBytes===null?null:Math.floor(storageLimitBytes/estimatedBytesPerUser)
+  const estimatedRemainingUsers=estimatedMaxUsers===null?null:Math.max(0,estimatedMaxUsers-Number(row.total_users??0))
+  const registrationUsePercent=estimatedMaxUsers===null||estimatedMaxUsers===0?null:Math.min(100,Math.round(Number(row.total_users??0)/estimatedMaxUsers*100))
   return c.json({
-    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),registrationLimit,remainingRegistrationSlots,registrationUsePercent,
+    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),estimatedMaxUsers,estimatedRemainingUsers,estimatedBytesPerUser,accountDataBytes,registrationUsePercent,
     totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
     totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitMode,storageLimitBytes,remainingBytes,
@@ -212,7 +222,8 @@ app.get('/api/admin/metrics', async c => {
     estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(24*30000)),
     storageBreakdown:{projectsTableBytes:Number(row.projects_table_bytes??0),materialsTableBytes:Number(row.materials_table_bytes??0),scenesTableBytes:Number(row.scenes_table_bytes??0),workbenchTableBytes:Number(row.workbench_table_bytes??0),workbenchRevisionsTableBytes:Number(row.workbench_revisions_table_bytes??0),materialContentBytes:Number(row.material_content_bytes??0),sceneContentBytes:Number(row.scene_content_bytes??0),workbenchPayloadBytes:Number(row.workbench_payload_bytes??0)},
     workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
-    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。数据库套餐容量策略通过 ADMIN_STORAGE_LIMIT_BYTES 配置：正整数表示固定容量字节数，unlimited 表示套餐无固定存储上限，未配置时不推测供应商套餐余量。',
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。ADMIN_STORAGE_LIMIT_BYTES 可用正整数覆盖套餐容量，unlimited 表示无固定存储上限；未配置时按 Neon Free 当前 1 GB / 项目的免费额度估算。',
+    registrationCapacityBasis:'预计注册容量按 Neon 数据库存储额度计算：统计用户及其项目、材料、场次、人物、历史版本、工作区等账户数据表（含索引）占用，除以当前注册人数得到人均占用，再增加 50% 安全余量且每人最低预留 64 KiB。该数字是基于当前使用习惯的保守存储估算，不是供应商承诺的并发人数，也不代表注册接口会自动关闭。Cloudflare Workers 免费版另有每日请求额度，需结合实际访问量观察。'
     projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；每个账户配额由管理员单独设置，系统上限为6个。',
     latestProjectUpdate:row.latest_project_update
   })
