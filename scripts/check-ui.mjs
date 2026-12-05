@@ -50,7 +50,7 @@ assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background
 assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"'), 'desktop admin console entry must always be visible after session validation')
 assert.ok(html.includes('b.hidden=false;b.dataset.authorized=authorized?"true":"false"') && html.includes('function openAdminAccessHelp()'), 'non-admin accounts must see an explicit authorization explanation instead of a missing entry')
 assert.ok(html.includes('ADMIN_EMAILS') && html.includes('deploy-worker.yml'), 'admin access help must point to the real server-side authorization setup')
-assert.ok(html.includes('@media(max-width:760px){#admin-nav{display:none!important}') && !html.includes('@media(max-width:1000px){#admin-nav'), 'admin console remains visible on desktop and is hidden only on mobile')
+assert.ok(html.includes('@media(max-width:1000px){.rail #admin-nav{display:none!important}}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
 assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('festival-directory-grid') && html.includes('festival-region-tabs'), 'festival catalogue must have region and category navigation')
@@ -73,6 +73,11 @@ assert.ok(worker.includes('ALLOWED_ORIGINS?: string') && worker.includes('config
 assert.ok(html.includes('showAuthenticatedWorkspace();') && html.includes('await restoreWorkspaceRoute()'), 'successful login must enter the workspace before restoring a prior route');
 assert.ok(html.includes('上次页面恢复失败') && html.includes('登录成功'), 'a failed route restore must not strand a logged-in user on the auth page');
 assert.ok(html.includes('controller.abort()') && html.includes('连接超时'), 'mobile API requests must have a bounded timeout')
+assert.ok(html.includes('if(!v||!String(v).trim())return;') && html.includes('lines.push(String(v).trim(),"")'), 'material exports must omit empty fields and their labels')
+assert.ok(html.includes('var rawBlocks=model.b||[],blocks=rawBlocks.filter(function(x){return x[0]==="pb"||String(x[1]||"").trim()})'), 'script exports must omit unfilled paragraphs')
+assert.ok(html.includes('if(summary&&summary.trim())') && !html.includes('请先填写投稿梗概（300—500字）。'), 'PDF exports must not generate a placeholder synopsis')
+assert.ok(html.includes('var hiddenEmpty=[];[].forEach.call(pa.children'), 'PDF script exports must hide empty editor paragraphs')
+assert.ok(html.includes('var columns=SB_FIELDS.map(function(label,j){return{label:label,index:j}}).filter(function(col){return col.index===0||shots.some(function(shot){return !!shot[col.index]})})'), 'storyboard exports must omit columns that were not filled')
 assert.ok(html.includes('const BASE=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:8787":location.origin'), 'production API calls must use the same Pages origin and local development must use the local Worker')
 assert.ok(!html.includes('https://screenwriter-presence-api.shanshifilm.workers.dev'), 'the browser must not connect directly to the workers.dev API hostname')
 assert.ok(apiProxy.includes('https://screenwriter-presence-api.shanshifilm.workers.dev') && apiProxy.includes('new URL(incoming.pathname + incoming.search, API_ORIGIN)'), 'Pages Function must safely proxy the full API path and query to the Worker')
