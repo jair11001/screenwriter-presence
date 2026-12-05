@@ -777,12 +777,10 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  #s-storyboard .sb-work-actions .btn{flex:1 1 130px;min-width:0}
  #s-storyboard .sb-table-wrap{overflow:visible}
  #s-storyboard .sb-table-head{display:none}
- #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;padding:9px 8px;margin:0 0 7px;border:1px solid var(--line2);border-radius:5px;background:var(--panel)}
- #s-storyboard .sb-shot .sb-drag-handle{grid-column:1;grid-row:1;width:30px;height:30px}
- #s-storyboard .sb-shot .sb-actions{grid-column:3;grid-row:1;justify-self:end}
+ #s-storyboard .sb-shot{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px;margin:0 0 10px;border:1px solid var(--line2);border-radius:7px;background:var(--panel)}
+ #s-storyboard .sb-shot .sb-drag-handle{width:30px;height:30px}
  #s-storyboard .sb-shot .sb-cell{min-width:0;gap:3px}
- #s-storyboard .sb-shot .sb-cell:nth-child(6),#s-storyboard .sb-shot .sb-cell:nth-child(9){grid-column:1/-1}
- #s-storyboard .sb-shot .sb-cell>span{font-size:10px;color:var(--gold)}
+ #s-storyboard .sb-shot .sb-card-meta,#s-storyboard .sb-shot .sb-card-craft{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:13px;padding:7px 8px}
  #s-storyboard .sb-shot textarea{min-height:48px;height:auto}
  #s-production .production-toolbar,#s-pitch .pitch-toolbar{padding:10px;gap:8px;border-radius:5px}
