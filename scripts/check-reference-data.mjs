@@ -32,17 +32,13 @@ for (const type of expectedTypes) {
 }
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
-assert.equal(festivalIndex.festivalCount, 65, "public festival index contains 65 summaries");
 assert.equal(festivalIndex.festivals.length, 65, "public festival index is complete");
-assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details");
+assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details")
+assert.ok(festivalIndex.festivals.every(f => !["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(key => Object.hasOwn(f,key))), "public festival index must not expose aggregate record counts");
 assert.equal(festivalDetailNames.filter(name => name.endsWith(".json")).length, 65, "all 65 on-demand festival detail files are present");
 for (const summary of festivalIndex.festivals) {
   const detail = JSON.parse(await readFile(new URL("public/data/film-festivals/" + summary.id + ".json", root), "utf8"));
   assert.equal(detail.id, summary.id, "detail file ID matches index for " + summary.id);
-  assert.equal(summary.archiveEditionCount, (detail.awards || []).length, "edition count matches on-demand detail for " + summary.id);
-  assert.equal(summary.filmRecordCount, (detail.awards || []).reduce((n, e) => n + (e.films || []).length, 0), "film count matches on-demand detail for " + summary.id);
-  assert.equal(summary.workRecordCount, (detail.awards || []).reduce((n, e) => n + (e.works || []).length, 0), "literary and non-film work count matches on-demand detail for " + summary.id);
-  assert.equal(summary.recordCount, summary.filmRecordCount + summary.workRecordCount, "combined award record count matches for " + summary.id);
   assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
 }
 
