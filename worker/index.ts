@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ADMIN_EMAILS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_EMAILS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -14,7 +14,8 @@ app.use('*', async (c, next) => {
   c.header('Cross-Origin-Resource-Policy', 'same-site')
   await next()
 })
-app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && origin === context.env.ALLOWED_ORIGIN ? origin : '', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
+const configuredOrigins = (env: Env) => new Set([...(env.ALLOWED_ORIGINS ?? '').split(','), env.ALLOWED_ORIGIN ?? ''].map(value => value.trim()).filter(Boolean))
+app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && configuredOrigins(context.env).has(origin) ? origin : '', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
 
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
@@ -308,8 +309,9 @@ app.delete('/api/materials/:id', async c => {
   return c.json({ok:true})
 })
 app.get('/api/materials/:id/revisions', async c => {
-  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by r.created_at desc,r.revision_number desc limit 2`
-  return c.json({revisions:rows})
+  await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
+  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' order by r.created_at desc,r.revision_number desc limit 2`
+  return c.json({revisions:rows,retentionDays:30,historyLimit:2})
 })
 app.post('/api/materials/:id/revisions', async c => {
   const b = await c.req.json<{label?:string;changeNote?:string}>()
@@ -318,6 +320,7 @@ app.post('/api/materials/:id/revisions', async c => {
   const owned = await sqlFor(c.env)`select m.id,m.project_id,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'材料不存在'},404)
   const material = owned[0] as {id:string;project_id:string;content_json:Record<string,unknown>;plain_text:string}
+  await sqlFor(c.env)`delete from document_revisions where project_id=${material.project_id} and created_at < now() - interval '30 days'`
   const next = await sqlFor(c.env)`select coalesce(max(revision_number),0)+1 as next from document_revisions where material_id=${material.id}`
   const number = Number((next[0] as {next:number}).next)
   const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${material.project_id},${material.id},${label},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')}) returning id,version_label,revision_number,plain_text,change_note,created_at`
@@ -326,7 +329,8 @@ app.post('/api/materials/:id/revisions', async c => {
 })
 
 app.get('/api/revisions/:id', async c => {
-  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
+  await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
+  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' order by keep.created_at desc,keep.revision_number desc,keep.id desc limit 2) limit 1`
   if(!rows.length)return c.json({error:'版本不存在'},404)
   return c.json({revision:rows[0]})
 })
@@ -341,6 +345,8 @@ app.post('/api/revisions/:id/restore', async c => {
     join projects p on p.id=r.project_id
     join creative_materials m on m.id=r.material_id
     where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null
+      and r.created_at >= now() - interval '30 days'
+      and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' order by keep.created_at desc,keep.revision_number desc,keep.id desc limit 2)
     limit 1
   ), current_material as (
     select m.id,m.project_id,m.content_json,m.plain_text
@@ -368,12 +374,12 @@ app.post('/api/revisions/:id/restore', async c => {
   )
   select * from applied`
   if(!restored.length){
-    const exists=await sqlFor(c.env)`select r.id from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
+    const exists=await sqlFor(c.env)`select r.id from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' order by keep.created_at desc,keep.revision_number desc,keep.id desc limit 2) limit 1`
     return exists.length?c.json({error:'材料已在其他位置更新，请刷新后重新确认恢复'},409):c.json({error:'版本不存在或材料已删除'},404)
   }
   const revision=await sqlFor(c.env)`select project_id,version_label from document_revisions where id=${c.req.param('id')} limit 1`
   const revisionMeta=revision[0] as {project_id:string;version_label:string}
-  await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and id not in (select id from document_revisions where project_id=${revisionMeta.project_id} order by created_at desc,revision_number desc limit 2)`
+  await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where project_id=${revisionMeta.project_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 2))`
   return c.json({material:restored[0],restoredFrom:revisionMeta.version_label,snapshotCreated:true,historyLimit:2})
 })
 
@@ -590,4 +596,11 @@ app.delete('/api/plot-threads/:id', async c => {
 
 
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
-export default app
+export { app }
+export default {
+  fetch: app.fetch,
+  async scheduled(_controller: ScheduledController, env: Env) {
+    const result = await sqlFor(env)`delete from document_revisions where created_at < now() - interval '30 days' or id in (select id from (select id,row_number() over (partition by project_id order by created_at desc,revision_number desc,id desc) as version_rank from document_revisions where created_at >= now() - interval '30 days') ranked where version_rank > 2) returning id`
+    console.log('Expired document revisions purged:', result.length)
+  },
+}

@@ -68,7 +68,7 @@ DATABASE_URL="你的 Neon 连接字符串" npm run db:migrate
 
 - 工作流：`.github/workflows/deploy-worker.yml`
 - 触发：推送修改 `worker/**`、`db/migrations/**`、`db/schema.sql`、`scripts/migrate.mjs` 或 `wrangler.worker.toml` 的主干提交时自动运行；也可在 GitHub Actions 中手动运行 **Deploy Worker API**。
-- 发布：检查 Worker、执行数据库迁移、配置 Worker Secrets、部署 API 并验证健康检查。
+- 发布：检查 Worker、执行数据库迁移、配置 Worker Secrets、部署 API 并验证健康检查。 Worker 从 Cloudflare Pages 项目实时读取已绑定的生产域名并生成精确 CORS 白名单，部署后逐一验证登录预检请求；不再只允许单一 pages.dev 域名。
 - API 健康检查：<https://screenwriter-presence-api.shanshifilm.workers.dev/api/health>
 
 GitHub Actions 需要配置以下 Secrets：
@@ -126,7 +126,7 @@ GitHub Actions 需要配置以下 Secrets：
 - 在 GitHub Actions → Variables 中设置 `ADMIN_STORAGE_LIMIT_BYTES`，填写为数据库分配给本平台的容量预算（字节）。例如 1 GiB = 1073741824。
 - 控制台通过 PostgreSQL `pg_database_size` 读取实际数据库占用，再以配置上限减去占用量，按每个汉字预留24字节（计入正文与结构化内容、最多两份历史版本及数据库开销）估算剩余字数和三万字剧本数量。该值是保守估算，不是写入容量保证。
 - 如果未配置该变量，控制台只显示真实已用空间，不会猜测数据库服务商的套餐上限。字数换算为估算值，不是精确的可写字数保证。
-- 每个项目最多保留2份历史版本；创建新版本或恢复历史版本后，服务端自动清理该项目较早的版本。每个账户最多创建6个项目。在线人数按最近5分钟的登录心跳统计，同一账户多标签页按1人计算。
+- 每个账户最多创建6个项目；每个项目最多保留最新2份历史版本（按项目整体计数，不按单份材料分别计数）。每次新增或恢复版本后立即清理超出两份的旧版本；每份保留版本自创建之日起最多30天，到期后列表、详情和恢复接口均不可访问。Worker 每日定时任务同时清理超期记录并复核项目级两份上限；数据库迁移负责清除存量超期/超量记录并建立到期索引。在线人数按最近5分钟的登录心跳统计，同一账户多标签页按1人计算。
 
 ## 编剧资料库
 

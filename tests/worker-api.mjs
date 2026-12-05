@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import app from '../worker/index.ts'
+import worker, { app } from '../worker/index.ts'
 
 const secret = 'worker-api-test-secret-with-at-least-32-characters'
 const userId = '00000000-0000-4000-8000-000000000001'
@@ -79,6 +79,7 @@ assert.ok(restoreQuery.query.includes('updated_at=?::timestamptz'))
 assert.ok(restoreQuery.values.includes(updatedAt), 'restore must bind the expected current updated_at')
 assert.ok(restoreQuery.query.includes('insert into document_revisions'))
 assert.ok(restoreQuery.query.includes('update creative_materials'))
+assert.ok(restoreQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'restore must reject expired revisions')
 console.log('Worker API test passed: restore snapshots current content and enforces optimistic concurrency.')
 
 const missingTokenResponse = await app.request('/api/revisions/revision-id/restore', {
@@ -86,6 +87,52 @@ const missingTokenResponse = await app.request('/api/revisions/revision-id/resto
 }, { ...envBase, __testSql: restoreSql })
 assert.equal(missingTokenResponse.status, 400)
 console.log('Worker API test passed: restore rejects requests without a current-version token.')
+
+// Revision history is bounded by both the project-wide count and the 30-day age limit.
+let revisionListQuery, revisionExpiryCleanup
+const revisionListSql = async (strings, ...values) => {
+  const query = strings.join('?')
+  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
+  if (query.includes('delete from document_revisions')) { revisionExpiryCleanup = { query, values }; return [] }
+  if (query.includes('select r.id,r.version_label,r.revision_number')) {
+    revisionListQuery = { query, values }
+    return [{ id:'recent-revision', version_label:'近稿', revision_number:2, plain_text:'内容', change_note:'', created_at:updatedAt, expires_at:'2027-01-03T01:02:03.000Z' }]
+  }
+  throw new Error(`Unexpected revision list SQL: ${query}`)
+}
+const revisionListResponse = await app.request('/api/materials/material-id/revisions', {
+  headers: authHeaders,
+}, { ...envBase, __testSql: revisionListSql })
+assert.equal(revisionListResponse.status, 200)
+const revisionListBody = await revisionListResponse.json()
+assert.equal(revisionListBody.retentionDays, 30)
+assert.equal(revisionListBody.historyLimit, 2)
+assert.equal(revisionListBody.revisions.length, 1)
+assert.ok(revisionListQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'history list must exclude expired versions')
+assert.ok(revisionListQuery.query.includes('limit 2'), 'history list must cap results at two')
+assert.ok(revisionExpiryCleanup.query.includes("interval '30 days'"), 'history listing must opportunistically purge expired versions')
+console.log('Worker API test passed: revision history exposes only the newest two versions within 30 days.')
+
+let revisionCreateQueries=[]
+const revisionCreateSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
+  if(query.includes('select m.id,m.project_id,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,content_json:{type:'doc',content:[]},plain_text:'新内容'}]
+  if(query.includes('select coalesce(max(revision_number),0)+1'))return [{next:3}]
+  if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:'新稿',revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
+  if(query.includes('delete from document_revisions')){revisionCreateQueries.push({query,values});return []}
+  throw new Error('Unexpected revision create SQL: '+query)
+}
+const revisionCreateResponse=await app.request('/api/materials/material-id/revisions',{
+  method:'POST',headers:authHeaders,body:JSON.stringify({label:'新稿',changeNote:'新增版本'}),
+},{...envBase,__testSql:revisionCreateSql})
+assert.equal(revisionCreateResponse.status,201,'creating a new revision must succeed')
+assert.equal(revisionCreateQueries.length,2,'create must expire old rows and then prune excess project history')
+assert.ok(revisionCreateQueries[0].query.includes("created_at < now() - interval '30 days'"),'create must remove expired history first')
+assert.ok(revisionCreateQueries[1].query.includes('id not in'),'create must delete history beyond the project-wide cap')
+assert.ok(revisionCreateQueries[1].query.includes('limit 2'),'create must keep only the newest two project versions')
+console.log('Worker API test passed: each new version expires old records and prunes the project to two.')
+
 
 const malformedTokenResponse = await app.request('/api/projects', {
   headers: { authorization: 'Bearer not.a.valid.jwt' },
@@ -181,12 +228,17 @@ const blockedCors = await app.request('/api/health', {
 }, { ...envBase, ALLOWED_ORIGIN: 'https://screenwriter-presence.pages.dev', __testSql: plotSql })
 assert.notEqual(blockedCors.headers.get('access-control-allow-origin'), '*')
 assert.notEqual(blockedCors.headers.get('access-control-allow-origin'), 'https://attacker.example')
-const allowedCors = await app.request('/api/health', {
+const allowedCors = await app.request('/api/auth/login', {
   method: 'OPTIONS',
-  headers: { origin: 'https://screenwriter-presence.pages.dev', 'access-control-request-method': 'GET' },
-}, { ...envBase, ALLOWED_ORIGIN: 'https://screenwriter-presence.pages.dev', __testSql: plotSql })
+  headers: { origin: 'https://screenwriter-presence.pages.dev', 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' },
+}, { ...envBase, ALLOWED_ORIGINS: 'https://screenwriter-presence.pages.dev,https://writer.example.com', __testSql: plotSql })
 assert.equal(allowedCors.headers.get('access-control-allow-origin'), 'https://screenwriter-presence.pages.dev')
-console.log('Worker API tests passed: malformed auth, input validation, and strict CORS.');
+const customDomainCors = await app.request('/api/auth/login', {
+  method: 'OPTIONS',
+  headers: { origin: 'https://writer.example.com', 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' },
+}, { ...envBase, ALLOWED_ORIGINS: 'https://screenwriter-presence.pages.dev,https://writer.example.com', __testSql: plotSql })
+assert.equal(customDomainCors.headers.get('access-control-allow-origin'), 'https://writer.example.com', 'attached custom Pages domains must pass CORS preflight')
+console.log('Worker API tests passed: malformed auth, input validation, and exact multi-domain CORS.');
 
 const adminSql = async (strings, ...values) => {
   const query = strings.join('?')
@@ -234,3 +286,13 @@ const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders
 }})
 assert.equal(kickedTokenResponse.status,401,'incrementing token_version must invalidate existing sessions immediately')
 console.log('Admin controls passed: role-gated user list, ban, session kick and six-project quota.')
+
+let scheduledCleanupQuery=''
+await worker.scheduled({}, {...envBase,__testSql:async(strings,...values)=>{
+  scheduledCleanupQuery=strings.join('?')
+  return [{id:'expired-a'},{id:'excess-b'}]
+}})
+assert.ok(scheduledCleanupQuery.includes("created_at < now() - interval '30 days'"),'daily cleanup must delete expired history')
+assert.ok(scheduledCleanupQuery.includes('partition by project_id'),'daily cleanup must rank history per project')
+assert.ok(scheduledCleanupQuery.includes('version_rank > 2'),'daily cleanup must enforce the two-version ceiling')
+console.log('Worker Cron test passed: daily cleanup enforces both the 30-day and two-version limits.')
