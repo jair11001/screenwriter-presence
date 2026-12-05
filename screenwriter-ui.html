@@ -1590,7 +1590,23 @@ var CLASSIC_SCENES=[
  {title:"《无间道》",lines:[["sh","内景 · 天台 · 阴天"],["","风吹动衣角。楼下车流没有停，天台上的沉默却越来越重。"],["ch","陈永仁"],["dl","我想做个好人，可有些路走进去就很难回头。"]]},
  {title:"《大红灯笼高高挂》",lines:[["sh","内景 · 深宅 · 夜"],["","灯笼一盏盏亮起来。院门合上，回廊里只剩下脚步声。"],["ch","颂莲"],["dl","这院子里，谁都知道规矩，却没人说得清规矩是谁定的。"]]}
 ];
-(function type(){var box=$("typ"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)],li=0,ci=0,el;box.replaceChildren();var source=document.createElement("div");source.className="slate-source";source.textContent=scene.title+" · 场景改写";box.appendChild(source);function nx(){if(li>=scene.lines.length){setTimeout(function(){type()},5200);return}if(!ci){el=document.createElement("div");el.className=scene.lines[li][0];box.appendChild(el)}ci++;el.textContent=scene.lines[li][1].slice(0,ci);if(ci>=scene.lines[li][1].length){li++;ci=0;setTimeout(nx,420)}else setTimeout(nx,55)}setTimeout(nx,1000)})();
+var LOGIN_SCENE_TIMER=null;
+function startLoginScene(){
+ if(!Array.isArray(CLASSIC_SCENES)||!$("typ"))return;
+ if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
+ var box=$("typ"),scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)],li=0,ci=0,el;
+ box.replaceChildren();
+ var source=document.createElement("div");source.className="slate-source";source.textContent=scene.title+" · 场景改写";box.appendChild(source);
+ function nx(){
+  if(li>=scene.lines.length)return;
+  if(!ci){el=document.createElement("div");el.className=scene.lines[li][0];box.appendChild(el)}
+  ci++;el.textContent=scene.lines[li][1].slice(0,ci);
+  if(ci>=scene.lines[li][1].length){li++;ci=0;LOGIN_SCENE_TIMER=setTimeout(nx,420)}
+  else LOGIN_SCENE_TIMER=setTimeout(nx,55);
+ }
+ LOGIN_SCENE_TIMER=setTimeout(nx,1000);
+}
+startLoginScene();
 
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
@@ -3133,7 +3149,7 @@ function showAuthentication(message){
  NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
  stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-auth"});
- $("s-auth").hidden=false;$("workspace-rail").hidden=true;$("ae").textContent=message||"";
+ $("s-auth").hidden=false;startLoginScene();$("workspace-rail").hidden=true;$("ae").textContent=message||"";
 }
 function showAuthenticatedWorkspace(){
  document.body.classList.remove("app-boot");$("app-boot").hidden=true;
