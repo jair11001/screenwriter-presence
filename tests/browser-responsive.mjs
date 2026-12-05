@@ -381,7 +381,7 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-frame-heading').count(), 0, 'storyboard must not render tall card sections')
   assert.deepEqual(await page.locator('#sb-rows .sb-shot').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['镜号','景别','运动方式','角度','画面内容','光线','声音备注'], 'storyboard strip must show the seven requested fields in order')
-  const desktopColumns = await page.locator('#sb-rows .sb-strip-fields').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
+  const desktopColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
   assert.equal(desktopColumns, 7, 'each storyboard strip must use seven horizontal fields')
   assert.equal(await page.locator('#sb-rows [aria-label="镜号"]').getAttribute('placeholder'), '镜号', 'only the first strip row may show field hints')
   await page.locator('#sb-add').click()
