@@ -145,7 +145,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 [data-ph]:empty::before{content:attr(data-ph)}.board [data-ph]:empty::before{color:#566860;pointer-events:none}
 .beam{transform:translateX(calc(-50% + var(--px,0)*70px));transition:transform 1.4s var(--ease)}
 .btn.pri{position:relative;overflow:hidden}.btn.pri::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s var(--ease)}.btn.pri:hover::after{transform:translateX(120%)}
-.it::after,.pj::after,.last::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(240,217,166,.13),transparent 70%)}.it:hover::after,.pj:hover::after,.last:hover::after{opacity:1}
+.it::after,.pj::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(240,217,166,.13),transparent 70%)}.it:hover::after,.pj:hover::after{opacity:1}
 @keyframes ent{from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(6px)}}
 @keyframes mk{from{clip-path:inset(0 100% 0 0);opacity:0;letter-spacing:.45em}to{clip-path:inset(0);letter-spacing:.14em}}
 @keyframes pls{0%{background:rgba(207,174,114,.55)}100%{background:transparent}}
@@ -3232,7 +3232,7 @@ $("asl").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;var p=
  if(k=="io")scn(p,0,v);else if(k=="tm")scn(p,2,v);else if(k=="lc")scn(p,1,v);else if(k=="c"||k=="t")p.textContent=v;else if(k=="b")p.textContent="（"+v+"）";
  else{if(curP()!==p)focusP(p);insText(v)}
  var ap=ST.ap;fixDoc();if(k!="a")focusP(p);else mark(p);ST.ap=ap;record(false);dirty();clearTimeout(tl);tl=setTimeout(scenes,300)};
-document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".it,.pj,.last");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}document.documentElement.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3))});
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".it,.pj");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}document.documentElement.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3))});
 /* ---------- v4：场次编号 / 真分页 / 页面管理 ----------
    场次号与页码都由排版实时计算，不写入存储；只有“手动分页”是文档内容（类型 pb）。
    页面按 A4 比例排版，整块下推：场景标题/人物/括号不会孤悬在页底，且各设备页数一致（整页等比缩放）。 */
