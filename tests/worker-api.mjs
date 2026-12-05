@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import worker, { app } from '../worker/index.ts'
+import { PROJECT_MATERIAL_TEMPLATES } from '../shared/project-material-templates.ts'
 
 const secret = 'worker-api-test-secret-with-at-least-32-characters'
 const userId = '00000000-0000-4000-8000-000000000001'
@@ -468,7 +469,7 @@ const templateListResponse=await app.request('/api/projects/'+projectId+'/materi
 assert.equal(templateListResponse.status,200)
 const templateListBody=await templateListResponse.json()
 assert.deepEqual(templateListBody.materials,[])
-assert.ok(templateListBody.templates.includes('选题策划')&&templateListBody.templates.includes('一句话故事')&&templateListBody.templates.includes('文学剧本'))
+assert.deepEqual(templateListBody.templates,PROJECT_MATERIAL_TEMPLATES.projectTypes['电影'],'Worker must expose the canonical metadata and renderer for every template')
 assert.equal(templateListQueries.length,2,'template listing must read project type and existing materials only')
 console.log('Lazy template catalogue test passed: available templates are virtual until the user writes content.')
 
