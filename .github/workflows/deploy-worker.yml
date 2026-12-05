@@ -28,6 +28,7 @@ jobs:
       ADMIN_EMAILS: ${{ secrets.ADMIN_EMAILS }}
       ADMIN_STORAGE_LIMIT_BYTES: ${{ vars.ADMIN_STORAGE_LIMIT_BYTES }}
       ALLOWED_ORIGIN: https://screenwriter-presence.pages.dev
+      PAGES_PROJECT: screenwriter-presence
 
     steps:
       - name: Checkout
@@ -53,7 +54,14 @@ jobs:
             -H "Content-Type: application/json")
           subdomain=$(echo "$response" | jq -r '.result.subdomain // empty')
           test -n "$subdomain" || (echo "Unable to resolve Workers subdomain." && exit 1)
+          pages=$(curl -fsS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT" \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json")
+          allowed_origins=$(echo "$pages" | jq -er '([.result.subdomain + ".pages.dev"] + [.result.domains[]?]) | unique | map("https://" + .) | join(",")')
+          test -n "$allowed_origins" || (echo "Unable to resolve Cloudflare Pages production domains." && exit 1)
           echo "api_url=https://screenwriter-presence-api.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
+          echo "allowed_origins=$allowed_origins" >> "$GITHUB_OUTPUT"
+          echo "Resolved Pages origins for Worker CORS allowlist."
 
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
@@ -75,14 +83,15 @@ jobs:
       - name: Deploy Worker API
         run: |
           if [ -n "$ADMIN_STORAGE_LIMIT_BYTES" ]; then
-            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
+            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ALLOWED_ORIGINS:$ALLOWED_ORIGINS" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
           else
-            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN"
+            npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ALLOWED_ORIGINS:$ALLOWED_ORIGINS"
           fi
 
       - name: Verify deployed API health
         env:
           API_URL: ${{ steps.cloudflare.outputs.api_url }}
+          ALLOWED_ORIGINS: ${{ steps.cloudflare.outputs.allowed_origins }}
         run: |
           for attempt in $(seq 1 12); do
             if response=$(curl -fsS "$API_URL/api/health"); then
@@ -93,3 +102,18 @@ jobs:
           done
           echo "Worker API health check failed." >&2
           exit 1
+
+      - name: Verify production CORS for every attached Pages domain
+        env:
+          API_URL: ${{ steps.cloudflare.outputs.api_url }}
+          ALLOWED_ORIGINS: ${{ steps.cloudflare.outputs.allowed_origins }}
+        run: |
+          for origin in $(printf '%s' "$ALLOWED_ORIGINS" | tr ',' ' '); do
+            headers=$(curl -sS -D - -o /dev/null -X OPTIONS "$API_URL/api/auth/login" \
+              -H "Origin: $origin" \
+              -H "Access-Control-Request-Method: POST" \
+              -H "Access-Control-Request-Headers: content-type")
+            allowed=$(printf '%s\n' "$headers" | awk 'BEGIN{IGNORECASE=1} /^access-control-allow-origin:/{sub(/\r$/, "", $2); print $2}')
+            test "$allowed" = "$origin" || (echo "CORS preflight failed for $origin" >&2; exit 1)
+          done
+          echo "Production CORS preflight passed for all attached Cloudflare Pages domains."
