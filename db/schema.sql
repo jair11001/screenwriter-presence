@@ -132,6 +132,7 @@ create table if not exists plot_threads (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+create index if not exists plot_threads_project_updated_idx on plot_threads(project_id,updated_at desc);
 
 create table if not exists story_structures (
   id uuid primary key default gen_random_uuid(),
