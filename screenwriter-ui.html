@@ -1451,6 +1451,8 @@ var SW_STORAGE=(function(){
  }
  window.ScreenwriterAPI={
   materialHint:materialHint,
+  materialGroup:group,
+  materialKind:function(name){return kinds[name]||"notes"},
   auth:{
    me:async function(){if(!token)return null;try{return(await req("/api/auth/me")).user}catch(e){if(e.status===401)return null;throw e}},
    login:async function(v){return session(await req("/api/auth/login",{method:"POST",body:JSON.stringify(v)}))},
@@ -2594,7 +2596,7 @@ function isStoryboardDoc(d){return d.kind==="storyboard"||d.materialType==="分�
 function openP(p,preferredId){
  ST.proj=p;ST.cur=null;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
-  var persisted=ds.slice(),templates=(ds.availableTemplates||[]),virtual=templates.filter(function(name){return!persisted.some(function(d){return d.materialType===name||d.name===name})}).map(function(name){return{id:"template:"+encodeURIComponent(name),name:name,hint:A().materialHint(name,name),group:group(name),kind:kinds[name]||"notes",status:0,materialType:name,virtual:true}});
+  var persisted=ds.slice(),templates=(ds.availableTemplates||[]),virtual=templates.filter(function(name){return!persisted.some(function(d){return d.materialType===name||d.name===name})}).map(function(name){return{id:"template:"+encodeURIComponent(name),name:name,hint:A().materialHint(name,name),group:A().materialGroup(name),kind:A().materialKind(name),status:0,materialType:name,virtual:true}});
   ST.docs=persisted.concat(virtual);
   var visible=p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)}),g="",h="";
   if(!visible.length)h='<div class="mute" style="padding:18px 10px">暂无其他创作材料</div>';
