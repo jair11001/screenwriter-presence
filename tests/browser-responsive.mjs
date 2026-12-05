@@ -325,7 +325,7 @@ try {
   const protectedLabels = await page.locator('#pa label').evaluateAll(nodes => nodes.filter(node => ['本期选题与具体内容', '选题与栏目关联'].includes(node.textContent.trim())).map(node => ({ text: node.textContent.trim(), editable: node.getAttribute('contenteditable') })))
   assert.deepEqual(protectedLabels, [{ text: '本期选题与具体内容', editable: 'false' }, { text: '选题与栏目关联', editable: 'false' }], 'Vlog topic labels must match the dedicated six-field topic renderer')
   await page.locator('#mats .mt').filter({ hasText: '账号/栏目定位' }).click()
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '内容边界'))
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '内容边界与长期选题范围'))
   assert.deepEqual(await page.locator('#pa label').allTextContents(), ['账号 / 栏目主题','目标受众','内容边界与长期选题范围','个人视角与辨识度','内容形态与视听风格','更新节奏与发布策略'], 'Vlog account positioning must not reuse one-episode planning fields')
   await page.locator('#mats .mt').filter({ hasText: '内容主题与叙事视角' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '结尾落点'))
@@ -333,7 +333,7 @@ try {
   const specializedFields = await page.evaluate(() => {
     const cases = [
       ['短片','项目创意',['创意来源','核心表达','形式特色','实现路径']],
-      ['综艺','节目定位与受众',['节目类型与定位','目标观众','播出场景','核心看点','差异化定位']],
+      ['综艺','节目定位与受众',['节目类型与定位','目标观众与观看场景','核心机制与单期结构','主持嘉宾关系与核心看点','制作可行性与差异化定位']],
       ['综艺','节目创意与核心机制',['核心创意','节目机制','参与方式','情绪体验','可持续性']],
       ['广告短片','传播目标与受众',['传播目标','目标人群','使用场景','行为期待','衡量指标']],
       ['广告短片','核心创意与传播主张',['创意概念','核心主张','情绪价值','记忆点','传播语']],
