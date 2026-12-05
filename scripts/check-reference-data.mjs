@@ -80,10 +80,10 @@ assert.equal(new Set(library.books.map(book => book.title + "|" + book.author)).
 assert.equal(library.writers.length, 40, "screenwriting library must contain 40 curated writer profiles");
 assert.equal(new Set(library.writers.map(writer => writer.name)).size, library.writers.length, "writer names must be unique");
 assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && writer.note && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields");
-assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\/\//.test(source.url)), "library source index must contain titled HTTPS references");
+assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\//.test(source.url)), "library source index must contain titled HTTPS references");
 assert.equal(library.policyDocs.length, 10, "screenwriting library must contain 10 policy documents");
 assert.equal(new Set(library.policyDocs.map(policy => policy.title)).size, library.policyDocs.length, "policy document titles must be unique");
-assert.ok(library.policyDocs.every(policy => policy.category && policy.title && policy.issuer && policy.date && policy.summary && policy.keyPoints?.length && /^https:\/\/\//.test(policy.sourceUrl) && policy.sourceLabel), "every policy document must include issuer, key points and an official source");
+assert.ok(library.policyDocs.every(policy => policy.category && policy.title && policy.issuer && policy.date && policy.summary && policy.keyPoints?.length && /^https:\/\//.test(policy.sourceUrl) && policy.sourceLabel), "every policy document must include issuer, key points and an official source");
 
 assert.ok(festivals.festivals.every(f => !Object.hasOwn(f,"archiveStatus")), "source archive must not expose internal archive status labels")
 assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f,"archiveStatus")), "public index must not expose internal archive status labels")
