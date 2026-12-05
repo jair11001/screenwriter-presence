@@ -56,19 +56,19 @@ const appScript = scripts[0][1]
 const parserStart = appScript.indexOf('function parsePlainScript(text,formatType){')
 const parserEnd = appScript.indexOf('function docxHasNonTextParts(buffer){', parserStart)
 assert.ok(parserStart >= 0 && parserEnd > parserStart, 'format-aware parser source must be extractable for focused tests')
-const parsePlainScript = vm.runInNewContext(appScript.slice(parserStart, parserEnd) + '\\nparsePlainScript', {
+const parsePlainScript = vm.runInNewContext(appScript.slice(parserStart, parserEnd) + '\nparsePlainScript', {
   SCRIPT_FORMATS: {
     '电影': { unitKey: 's' }, '纪录片': { unitKey: 'r' }, '综艺': { unitKey: 'h' },
     'Vlog': { unitKey: 'v' }, '广告短片': { unitKey: 'm' }, '话剧': { unitKey: 'a' },
     '戏曲剧本': { unitKey: 'o' }, '音乐剧': { unitKey: 'u' }, '广播剧': { unitKey: 'z' }
   }
 })
-const documentaryImport = parsePlainScript('段落：矿区旧址\\n采访对象：老周\\n同期声：这里以前是矿\\n解说：生态修复持续推进\\n资料/声音提示：旧档案照片\\n一段无法判断用途的散文', '纪录片')
+const documentaryImport = parsePlainScript('段落：矿区旧址\n采访对象：老周\n同期声：这里以前是矿\n解说：生态修复持续推进\n资料/声音提示：旧档案照片\n一段无法判断用途的散文', '纪录片')
 assert.deepEqual(JSON.parse(JSON.stringify(documentaryImport.b)), [['r','矿区旧址'],['c','老周'],['d','这里以前是矿'],['b','生态修复持续推进'],['t','旧档案照片']])
 assert.equal(documentaryImport.unmappedLines, 1, 'unclassified documentary text must be left unmapped rather than dumped into the picture field')
-const varietyImport = parsePlainScript('节目环节：开场\\n主持/嘉宾：主持人\\n现场台词/指令：欢迎来到现场\\n字幕/屏幕包装：第一轮\\n音乐/转场：音乐起', '综艺')
+const varietyImport = parsePlainScript('节目环节：开场\n主持/嘉宾：主持人\n现场台词/指令：欢迎来到现场\n字幕/屏幕包装：第一轮\n音乐/转场：音乐起', '综艺')
 assert.deepEqual(JSON.parse(JSON.stringify(varietyImport.b)), [['h','开场'],['c','主持人'],['d','欢迎来到现场'],['b','第一轮'],['t','音乐起']])
-const screenplayImport = parsePlainScript('内景 · 老屋 · 夜\\n张三\\n你来了。\\n（低声）\\n切至 外景', '电影')
+const screenplayImport = parsePlainScript('内景 · 老屋 · 夜\n张三\n你来了。\n（低声）\n切至 外景', '电影')
 assert.deepEqual(JSON.parse(JSON.stringify(screenplayImport.b)), [['s','内景 · 老屋 · 夜'],['c','张三'],['d','你来了。'],['b','低声'],['t','切至 外景']])
 
 assert.ok(html.includes('parsePlainScript(plainText,ST.proj&&ST.proj.type)') && html.includes('parsePlainScript(texts.join("\\n"),ST.proj&&ST.proj.type)'), 'TXT and DOCX import must both use the project-specific script format');
