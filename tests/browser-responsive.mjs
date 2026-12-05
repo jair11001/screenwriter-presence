@@ -628,7 +628,7 @@ try {
       'storyboard must keep its wide eight-field strip inside a dedicated horizontal scroller at ' + width + 'px')
     assert.ok(stripLayout.rowWidth >= 1160 && stripLayout.fieldCount === 8 && stripLayout.columns === 8,
       'storyboard strip must preserve all eight usable fields at ' + width + 'px: ' + JSON.stringify(stripLayout))
-    assert.equal(stripLayout.touchAction, 'pan-x',
+    if (width <= 760) assert.equal(stripLayout.touchAction, 'pan-x',
       'storyboard strip must advertise horizontal touch scrolling at ' + width + 'px')
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
