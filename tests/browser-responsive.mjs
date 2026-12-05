@@ -319,6 +319,10 @@ try {
   }
 
   await page.locator('[data-view="s-achievements"]').click()
+  for (const id of ['zhejiang-phoenix', 'hubei-golden-crane', 'jiangsu-arts-film']) {
+    assert.equal(await page.locator('.achievement-trophy[data-award="' + id + '"]').count(), 1, 'provincial film award trophy must be visible: ' + id)
+  }
+  assert.equal(await page.locator('.achievement-sources a').count(), 3, 'all newly included provincial awards must expose their verification sources')
   await page.locator('.achievement-trophy').first().click()
   await page.locator('[name="edition"]').fill('第三十九届')
   await page.locator('[name="category"]').fill('最佳导演')
