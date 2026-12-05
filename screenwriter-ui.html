@@ -1500,20 +1500,16 @@ padding:12px;
 padding:12px;gap:10px;
 }
  .pitch-toolbar-fields{
-grid-template-columns:1fr;
-grid-template-columns:minmax(0,1fr);gap:9px;
+display:grid;grid-template-columns:minmax(0,1fr);gap:9px;overflow:visible;
 }
  .pitch-toolbar-actions{
-display:grid;grid-template-columns:1fr 1fr;
-gap:7px;padding-top:10px;
+display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding-top:10px;
 }
  .pitch-toolbar-actions .wb-actions{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;grid-column:1/-1;
-display:flex;flex-wrap:wrap;gap:6px;
+display:grid;grid-template-columns:minmax(0,1fr);width:100%;grid-column:1/-1;
 }
  .pitch-toolbar-actions .btn{
-width:100%;min-width:0;
-padding:7px 10px;font-size:11px;
+width:100%;min-width:0;padding:7px 10px;font-size:11px;
 }
  .pitch-layout{
 grid-template-columns:minmax(0,1fr);gap:12px;
@@ -1548,12 +1544,11 @@ grid-template-columns:1fr;
 grid-template-columns:minmax(0,1fr);gap:9px;
 }
  .production-sheet-actions{
-flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;justify-content:flex-start;padding:2px 0 6px;
-justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px;
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
-gap:6px;max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:4px 0 8px;
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:100%;overflow:visible;flex-wrap:initial;padding:4px 0 8px;justify-content:stretch;
 }
- .production-sheet-actions .btn{flex:0 0 auto;padding:7px 9px;font-size:11px}
+ .production-sheet-actions .btn{
+width:100%;min-width:0;padding:7px 9px;font-size:11px;
+}
  .wb-meta-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px}
  .wb-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
  .wb-data-table{min-width:720px}
@@ -1580,6 +1575,13 @@ height:38px;min-height:38px;font-size:12px;
 min-height:48px;height:auto;
 height:52px;min-height:52px;
 }
+
+ .production-sheet-actions>*{width:100%;min-width:0;max-width:100%}
+ #s-pitch .pitch-toolbar-fields>label{width:100%;min-width:0}
+ #s-pitch .pitch-toolbar-actions>[data-pitch-history]{width:100%}
+ #s-pitch .pitch-toolbar-actions .wb-save-status{width:100%;margin:0}
+ .production-sheet-actions .wb-save-status{grid-column:1/-1;margin:0;white-space:normal}
+ #s-storyboard .sb-strip-fields .sb-cell-7{grid-column:auto}
 }
 @media(max-width:420px){
  #s-home .project-card .pj{
@@ -1589,25 +1591,6 @@ min-height:72px;
  .workspace-page .resources-shell{padding-left:10px;padding-right:10px}
  #s-storyboard .sb-shot{min-width:1320px}
 }
-
-/* Mobile workspace controls: override legacy ID-scoped horizontal toolbars. */
-@media(max-width:760px){
- #s-pitch .pitch-toolbar-fields{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;}
- #s-pitch .pitch-toolbar-fields>label{width:100%;min-width:0;}
- #s-pitch .pitch-toolbar-actions{display:grid;grid-template-columns:minmax(0,1fr);}
- #s-pitch .pitch-toolbar-actions .wb-actions{display:grid;grid-template-columns:minmax(0,1fr);width:100%;grid-column:1/-1;}
- #s-pitch .pitch-toolbar-actions>[data-pitch-history]{width:100%;}
- #s-pitch .pitch-toolbar-actions .wb-save-status{width:100%;margin:0;}
- #s-production .production-sheet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex-wrap:initial;overflow:visible;max-width:100%;}
- #s-production .production-sheet-actions>*{width:100%;min-width:0;max-width:100%;}
- #s-production .production-sheet-actions .wb-save-status{
-flex:0 0 auto;white-space:nowrap;margin-left:4px;
-grid-column:1/-1;margin:0;white-space:normal;
-}
-}
-
-/* Keep the eighth storyboard field in the same horizontal strip as the other seven. */
-#s-storyboard .sb-strip-fields .sb-cell-7{grid-column:auto;}
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
