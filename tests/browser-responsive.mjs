@@ -4,6 +4,17 @@ import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const baseURL = 'http://127.0.0.1:8788'
+const QA_ACCOUNT = Object.freeze({
+  email: 'qa@screenwriter-presence.test',
+  password: 'qa-only-fixture-password',
+})
+const qaState = {
+  projects: [],
+  materialCreates: [],
+  materialWrites: [],
+  workbench: { production: {}, pitch: {} },
+  workbenchWrites: [],
+}
 const server = spawn('npx', ['wrangler', 'pages', 'dev', 'dist', '--ip', '127.0.0.1', '--port', '8788'], {
   stdio: 'inherit',
   env: { ...process.env, WRANGLER_SEND_METRICS: 'false' },
@@ -28,6 +39,99 @@ try {
   await mkdir('artifacts', { recursive: true })
   browser = await chromium.launch({ headless: true, channel: 'chrome' })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
+
+  // This identity exists only inside the isolated browser fixture. It is not a
+  // production user and never touches the production database or email service.
+  await context.route('**/api/**', async route => {
+    const request = route.request()
+    const url = new URL(request.url())
+    const path = url.pathname
+    const method = request.method()
+    const body = request.postDataJSON?.() ?? {}
+    const json = (payload, status = 200) => route.fulfill({
+      status,
+      contentType: 'application/json; charset=utf-8',
+      body: JSON.stringify(payload),
+    })
+    const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 6 }
+
+    if (path === '/api/auth/login' && method === 'POST') {
+      if (body.email !== QA_ACCOUNT.email || body.password !== QA_ACCOUNT.password) {
+        return json({ error: '邮箱或密码不正确' }, 401)
+      }
+      return json({ user, token: 'qa-session-token' })
+    }
+    if (path === '/api/auth/me' && method === 'GET') {
+      return request.headers()['authorization'] === 'Bearer qa-session-token'
+        ? json({ user })
+        : json({ error: '需要登录' }, 401)
+    }
+    if (path === '/api/presence/heartbeat' && method === 'POST') return json({ ok: true })
+    if (path === '/api/projects' && method === 'GET') return json({ projects: qaState.projects })
+    if (path === '/api/projects' && method === 'POST') {
+      const project = {
+        id: 'qa-project',
+        title: body.title,
+        project_type: body.projectType,
+        status: '创作中',
+        target_words: 0,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      }
+      qaState.projects = [project]
+      return json({ project }, 201)
+    }
+    if (path === '/api/projects/qa-project/materials' && method === 'GET') {
+      return json({
+        materials: [],
+        templates: ['选题策划', '一句话故事', '故事梗概', '文学剧本'],
+      })
+    }
+    if (path === '/api/projects/qa-project/materials' && method === 'POST') {
+      qaState.materialCreates.push({ body, method })
+      const material = {
+        id: 'qa-material-script',
+        material_type: body.materialType,
+        title: body.title,
+        content_json: body.contentJson || {},
+        plain_text: body.plainText || '',
+        target_min_words: null,
+        target_max_words: null,
+        status: '进行中',
+        updated_at: new Date().toISOString(),
+      }
+      return json({ material }, 201)
+    }
+    if (path === '/api/materials/qa-material-script' && method === 'GET') {
+      const created = qaState.materialCreates.at(-1)?.body || {}
+      return json({ material: {
+        id: 'qa-material-script',
+        material_type: created.materialType || '文学剧本',
+        title: created.title || '文学剧本',
+        content_json: created.contentJson || {},
+        plain_text: created.plainText || '',
+        target_min_words: null,
+        target_max_words: null,
+        status: '进行中',
+        updated_at: new Date().toISOString(),
+      } })
+    }
+    if (path === '/api/materials/qa-material-script' && method === 'PATCH') {
+      qaState.materialWrites.push(body)
+      return json({ material: { id: 'qa-material-script', updated_at: new Date().toISOString() } })
+    }
+    if (path.startsWith('/api/workbench-tools/')) {
+      const key = path.split('/').at(-1)
+      if (method === 'GET') return json({ payload: qaState.workbench[key] || {} })
+      if (method === 'PUT') {
+        qaState.workbench[key] = body.payload
+        qaState.workbenchWrites.push({ key, payload: body.payload })
+        return json({ payload: body.payload, updatedAt: new Date().toISOString() })
+      }
+    }
+    return json({ error: 'Unhandled isolated QA API route: ' + method + ' ' + path }, 500)
+  })
+
   const page = await context.newPage()
   const pageErrors = []
   page.on('pageerror', error => pageErrors.push(error.message))
@@ -71,8 +175,95 @@ try {
   await page.locator('[data-m="register"]').click()
   assert.equal(await page.locator('[data-m="register"]').getAttribute('class'), 'on',
     'registration tab must respond to interaction')
-  assert.deepEqual(pageErrors, [], 'the browser must not emit uncaught page errors')
-  console.log('Browser regression passed: auth, theme persistence, 8 viewport widths, registration interaction.')
+  await page.locator('[data-m="login"]').click()
+
+  // Authenticate as the isolated QA identity and exercise the real app shell.
+  await page.locator('#em').fill(QA_ACCOUNT.email)
+  await page.locator('#pw').fill(QA_ACCOUNT.password)
+  await page.locator('#ab').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  await page.waitForSelector('#np', { state: 'visible' })
+
+  // A newly opened project exposes virtual templates only. Merely opening and
+  // leaving an empty template must not create a database row or local draft.
+  await page.locator('#np').click()
+  await page.locator('#nt').fill('自动化 QA 项目')
+  await page.locator('#nc').click()
+  await page.waitForSelector('#s-edit:not([hidden])', { timeout: 15_000 })
+  await page.waitForSelector('#mats .mt', { timeout: 10_000 })
+  await page.waitForTimeout(1_500)
+  assert.equal(qaState.materialCreates.length, 0, 'opening an empty template must not create a database material')
+  assert.equal(qaState.materialWrites.length, 0, 'opening an empty template must not send an empty document update')
+  assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
+    'an untouched template must not allocate a local draft')
+
+  await page.locator('#mats .mt').filter({ hasText: '文学剧本' }).click()
+  await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
+  await page.locator('#pa').click({ position: { x: 110, y: 100 } })
+  await page.keyboard.type('自动化 QA 写入的剧本正文')
+  await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 10_000 })
+  assert.equal(qaState.materialCreates.length, 1, 'first meaningful edit must create exactly one material')
+  assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的剧本正文'),
+    'the first material insert must include the actual content atomically')
+  assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
+    'a successfully synced draft must be removed from local storage')
+
+  // The rebuilt paper skin must cover the writing canvas, not just recolor a few
+  // shell panels; mobile template labels must have deliberate separation.
+  await page.locator('#skin-switch').click()
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
+  const paperCanvas = await page.locator('#s-edit .paper').evaluate(node => getComputedStyle(node).backgroundColor)
+  assert.equal(paperCanvas, 'rgb(255, 255, 255)', 'paper skin must provide a clean white writing surface')
+  await page.setViewportSize({ width: 390, height: 844 })
+  const templateSpacing = await page.locator('#mats .mt').first().evaluate(node => ({
+    gap: getComputedStyle(node).gap,
+    titleLineHeight: getComputedStyle(node.querySelector('b')).lineHeight,
+    hintMargin: getComputedStyle(node.querySelector('small')).marginTop,
+  }))
+  assert.equal(templateSpacing.gap, '5px', 'mobile template title and hint must have deliberate spacing')
+  assert.equal(templateSpacing.hintMargin, '0px', 'mobile template hint must not crowd the title')
+
+  // Verify neutral defaults and empty-workspace behavior in both production
+  // and pitch workspaces before writing any data.
+  await page.locator('[data-view="s-production"]').click()
+  await page.waitForSelector('#s-production:not([hidden]) [data-wb-category]', { timeout: 15_000 })
+  assert.equal(await page.locator('[data-wb-category]').inputValue(), '', 'production must default to no project type')
+  assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must default to no template')
+  await page.locator('[data-wb-category]').selectOption('电影')
+  await page.locator('[data-wb-template]').selectOption('film-budget')
+  await page.locator('[data-wb-action="create"]').click()
+  await page.waitForTimeout(900)
+  assert.equal(qaState.workbenchWrites.filter(x => x.key === 'production').length, 0,
+    'selecting a type and creating an empty sheet must not persist a blank workbench')
+  await page.locator('[data-cell="item"]').first().fill('QA 自动化测试费用')
+  await page.waitForFunction(() => window.__qaWorkbenchSaved === true, { timeout: 10_000 }).catch(() => {})
+  await page.waitForTimeout(900)
+  assert.ok(qaState.workbenchWrites.some(x => x.key === 'production'),
+    'the first meaningful production field must persist the workbench')
+
+  await page.locator('[data-view="s-pitch"]').click()
+  await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
+  assert.equal(await page.locator('[data-pitch-target]').inputValue(), '', 'pitch must default to no named program')
+  assert.equal(await page.locator('[data-pitch-track]').inputValue(), '', 'pitch must default to no specific track')
+  assert.equal(await page.locator('[data-pitch-track]').isDisabled(), true, 'track selection must remain neutral until a brand is chosen')
+  await page.locator('[data-pitch-title]').fill('QA 通用创投材料')
+  await page.waitForTimeout(900)
+  assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'),
+    'the first meaningful pitch field must persist the workbench')
+
+  for (const [view, selector] of [
+    ['s-storyboard', '#s-storyboard'],
+    ['s-submissions', '#s-submissions'],
+    ['s-festivals', '#s-festivals'],
+    ['s-resources', '#s-resources'],
+    ['s-achievements', '#s-achievements'],
+  ]) {
+    await page.locator('[data-view="' + view + '"]').click()
+    await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
+  }
+
+  assert.deepEqual(pageErrors, [], 'the authenticated app must not emit uncaught page errors')
+  console.log('Browser QA passed: isolated login, lazy templates, first-write persistence, paper skin, mobile spacing, production/pitch defaults and workspace navigation.')
 } catch (error) {
   if (browser) {
     const pages = browser.contexts().flatMap(context => context.pages())
