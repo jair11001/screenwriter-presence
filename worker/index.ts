@@ -154,7 +154,6 @@ app.post('/api/auth/login', async c => {
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   const role=user.role
-  if(role!==user.role) await sqlFor(c.env)`update users set role=${role},updated_at=now() where id=${user.id}`
   // Every successful login advances the account session version. All previously issued
   // tokens (on desktop, mobile, tablet, or another browser) become invalid immediately.
   const sessionRows=await sqlFor(c.env)`update users set token_version=token_version+1,updated_at=now() where id=${user.id} and status='active' and deleted_at is null returning token_version`
