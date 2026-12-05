@@ -90,7 +90,7 @@ try {
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
       const material = {
-        id: 'qa-material-script',
+        id: body.materialType === '分镜头创作' ? 'qa-material-storyboard' : 'qa-material-script',
         material_type: body.materialType,
         title: body.title,
         content_json: body.contentJson || {},
@@ -236,7 +236,6 @@ try {
   assert.equal(qaState.workbenchWrites.filter(x => x.key === 'production').length, 0,
     'selecting a type and creating an empty sheet must not persist a blank workbench')
   await page.locator('[data-cell="item"]').first().fill('QA 自动化测试费用')
-  await page.waitForFunction(() => window.__qaWorkbenchSaved === true, { timeout: 10_000 }).catch(() => {})
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'production'),
     'the first meaningful production field must persist the workbench')
@@ -251,8 +250,22 @@ try {
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'),
     'the first meaningful pitch field must persist the workbench')
 
+  // The independent storyboard workspace follows the same lazy-persistence rule.
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.locator('[data-view="s-storyboard"]').click()
+  await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 15_000 })
+  await page.locator('#sb-project').selectOption('qa-project')
+  await page.locator('#sb-open').click()
+  await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
+  await page.locator('#sb-add').click()
+  await page.waitForTimeout(1_200)
+  assert.equal(qaState.materialCreates.length, 1, 'an empty storyboard row must not create a cloud material')
+  await page.locator('#sb-rows [aria-label="时长"]').fill('1.5')
+  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
+  assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
+  assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
+
   for (const [view, selector] of [
-    ['s-storyboard', '#s-storyboard'],
     ['s-submissions', '#s-submissions'],
     ['s-festivals', '#s-festivals'],
     ['s-resources', '#s-resources'],
