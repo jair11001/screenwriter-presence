@@ -60,7 +60,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-cabinet-intro p{margin:0 0 6px;color:var(--gold2);font:500 19px var(--serif);letter-spacing:.08em}
 .achievement-cabinet-intro small,.achievement-cabinet-foot{color:var(--mute);font-size:12px}
 
-@media(max-width:700px){}
+
 .achievement-group>header{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .achievement-group h2{margin:0;color:var(--gold2);font:500 18px var(--serif);letter-spacing:.08em}
 .achievement-trophy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
