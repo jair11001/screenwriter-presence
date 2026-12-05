@@ -796,10 +796,67 @@ try {
             'mobile production fields must expose their column labels at ' + width + 'px')
           assert.ok(sheet.rowWidths.every(rowWidth => rowWidth <= sheet.width + 1),
             'mobile production field cards must fit the editor width at ' + width + 'px')
+          const actionMetrics = await page.locator('#s-production .production-sheet-actions').evaluate(node => {
+            const rect = node.getBoundingClientRect()
+            const buttons = Array.from(node.querySelectorAll('button'))
+            return {
+              display: getComputedStyle(node).display,
+              width: node.clientWidth,
+              scrollWidth: node.scrollWidth,
+              buttons: buttons.map(button => {
+                const box = button.getBoundingClientRect()
+                return { visible: box.width > 0 && box.height > 0, left: box.left, right: box.right }
+              }),
+              statusVisible: !!node.querySelector('.wb-save-status') && node.querySelector('.wb-save-status').getBoundingClientRect().height > 0,
+              left: rect.left,
+              right: rect.right,
+            }
+          })
+          assert.equal(actionMetrics.display, 'grid',
+            'mobile production actions must use a visible grid instead of a clipped horizontal strip')
+          assert.equal(actionMetrics.buttons.length, 5, 'all five production actions must remain present')
+          assert.ok(actionMetrics.buttons.every(button => button.visible &&
+            button.left >= actionMetrics.left - 1 && button.right <= actionMetrics.right + 1),
+            'all production actions must be visible inside the mobile action area')
+          assert.ok(actionMetrics.scrollWidth <= actionMetrics.width + 1 && actionMetrics.statusVisible,
+            'mobile production action area and cloud status must fit without horizontal scrolling')
         } else {
           assert.ok(sheet.wrapWidth > 0 && sheet.wrapScrollWidth >= sheet.wrapWidth,
             'desktop production table must remain inside its table viewport at ' + width + 'px')
         }
+      }
+      if (view === 's-pitch' && width <= 760) {
+        const toolbarMetrics = await page.locator('#s-pitch .pitch-toolbar').evaluate(toolbar => {
+          const fields = toolbar.querySelector('.pitch-toolbar-fields')
+          const actions = toolbar.querySelector('.pitch-toolbar-actions')
+          const bounds = node => {
+            const rect = node.getBoundingClientRect()
+            return { left: rect.left, right: rect.right, width: rect.width, height: rect.height }
+          }
+          return {
+            fieldDisplay: getComputedStyle(fields).display,
+            fieldColumns: getComputedStyle(fields).gridTemplateColumns.split(' ').length,
+            labels: Array.from(fields.querySelectorAll(':scope > label')).map(bounds),
+            fields: bounds(fields),
+            actionWidth: actions.clientWidth,
+            actionScrollWidth: actions.scrollWidth,
+            buttons: Array.from(actions.querySelectorAll('button')).map(button => ({ ...bounds(button), visible: button.getBoundingClientRect().height > 0 })),
+            actionBounds: bounds(actions),
+          }
+        })
+        assert.equal(toolbarMetrics.fieldDisplay, 'grid',
+          'mobile pitch filters must stack vertically instead of becoming a clipped horizontal strip')
+        assert.equal(toolbarMetrics.fieldColumns, 1, 'mobile pitch filters must use one column')
+        assert.equal(toolbarMetrics.labels.length, 3, 'all three pitch filters must remain present')
+        assert.ok(toolbarMetrics.labels.every(label => label.width > 0 &&
+          label.left >= toolbarMetrics.fields.left - 1 && label.right <= toolbarMetrics.fields.right + 1),
+          'all pitch filters must fit inside the mobile toolbar')
+        assert.equal(toolbarMetrics.buttons.length, 4, 'mobile pitch toolbar must show save, Word export, print and history actions')
+        assert.ok(toolbarMetrics.buttons.every(button => button.visible &&
+          button.left >= toolbarMetrics.actionBounds.left - 1 && button.right <= toolbarMetrics.actionBounds.right + 1),
+          'all pitch actions must be visible inside the mobile toolbar')
+        assert.ok(toolbarMetrics.actionScrollWidth <= toolbarMetrics.actionWidth + 1,
+          'mobile pitch actions must not require horizontal scrolling')
       }
       if (view === 's-pitch') {
         const pitchCards = await page.locator('.pitch-material-card').evaluateAll(cards => cards.map(card => {
