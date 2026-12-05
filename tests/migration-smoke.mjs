@@ -36,3 +36,9 @@ assert.ok(projectRevisionMigration.includes('project_limit BETWEEN 1 AND 6'))
 assert.ok(projectRevisionMigration.includes('PARTITION BY project_id'))
 assert.ok(projectRevisionMigration.includes('WHERE version_rank > 2'))
 console.log('Migration checks passed: six-project ceiling and two-revision project retention migration parses.')
+
+const revisionRetentionMigration = await readFile(new URL('../db/migrations/0010_revision_30_day_retention.sql', import.meta.url), 'utf8')
+assert.equal(splitSqlStatements(revisionRetentionMigration).length, 1)
+assert.ok(revisionRetentionMigration.includes("created_at < now() - interval '30 days'"))
+console.log('Migration checks passed: expired document revisions older than 30 days are purged.');
+
