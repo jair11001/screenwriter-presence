@@ -82,7 +82,7 @@ app.get('/api/health', async c => {
   try {
     const sql = sqlFor(c.env)
     await sql`select 1 as database_ready`
-    await sql`select id,email,password_hash,password_salt,role,status,token_version,project_limit from users limit 0`
+    await sql`select id,email,password_hash,password_salt,role,professional_identity,status,token_version,project_limit from users limit 0`
     const jwtSecret = c.env.JWT_SECRET?.trim() ?? ''
     const jwtSecretConfigured = jwtSecret.length >= 32
     const probeToken = jwtSecretConfigured
@@ -98,11 +98,14 @@ app.get('/api/health', async c => {
 app.post('/api/auth/register', async c => {
   let stage = 'parse_request'
   try {
-    const body = await c.req.json<{email?:string;password?:string}>()
+    const body = await c.req.json<{email?:string;password?:string;professionalIdentity?:string}>()
     const email = body.email?.trim().toLowerCase() ?? ''
     const password = body.password ?? ''
+    const professionalIdentity = body.professionalIdentity ?? ''
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || password.length > 200)
       return c.json({error:'请输入有效邮箱，密码长度须为 10–200 位'},400)
+    if (!['在职编剧','老师','学生'].includes(professionalIdentity))
+      return c.json({error:'请选择身份：在职编剧、老师或学生'},400)
     stage = 'database_lookup'
     const sql = sqlFor(c.env)
     const exists = await sql`select id from users where email = ${email} limit 1`
@@ -114,12 +117,12 @@ app.post('/api/auth/register', async c => {
     stage = 'password_hash_encode'
     stage = 'database_insert'
     const role=email===PLATFORM_ADMIN_EMAIL?'admin':'user'
-    const rows = await sql`insert into users(email,password_hash,password_salt,role) values(${email},${pw.hash},${pw.salt},${role}) returning id,email,role,status,project_limit,token_version,created_at`
-    const user = rows[0] as {id:string;email:string;role:string;status:string;project_limit:number;token_version:number}
+    const rows = await sql`insert into users(email,password_hash,password_salt,role,professional_identity) values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity}) returning id,email,role,professional_identity,status,project_limit,token_version,created_at`
+    const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number}
     if (!user?.id) throw new Error('User insert returned no row')
     stage = 'token_sign'
     const token = await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
-    return c.json({user,token},201)
+    return c.json({user:{...user,professionalIdentity:user.professional_identity},token},201)
   } catch (error) {
     console.error('Registration failed at stage: '+stage, error)
     const code = 'REGISTER_'+stage.toUpperCase()
@@ -144,12 +147,12 @@ app.post('/api/auth/login', async c => {
   const password=typeof body.password==='string'?body.password:''
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<1||password.length>200)
     return c.json({error:'邮箱或密码不正确'},400)
-  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=${email} and deleted_at is null limit 1`
+  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version from users where email=${email} and deleted_at is null limit 1`
   if(!rows.length){
     await passwordHash(password,new Uint8Array(16))
     return c.json({error:'邮箱或密码不正确'},401)
   }
-  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string;role:string;status:string;project_limit:number;token_version:number}
+  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string;role:string;professional_identity:string|null;status:string;project_limit:number;token_version:number}
   const check=await passwordHash(password,unb64(user.password_salt))
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
@@ -161,9 +164,9 @@ app.post('/api/auth/login', async c => {
   if(!sessionRows.length)return c.json({error:'账户状态已变化，请重新登录'},401)
   const sessionVersion=Number((sessionRows[0] as {token_version:number}).token_version)
   const token=await sign({sub:user.id,email:user.email,ver:sessionVersion,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
-  return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
+  return c.json({user:{id:user.id,email:user.email,role,professionalIdentity:user.professional_identity??null,status:user.status,project_limit:user.project_limit},token})
 })
-app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??6,status:u?.status??'active'}}) })
+app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,professional_identity,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;professional_identity:string|null;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',professionalIdentity:u?.professional_identity??null,project_limit:u?.project_limit??6,status:u?.status??'active'}}) })
 app.post('/api/presence/heartbeat', async c => {
   await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
   return c.json({ok:true,recordedAt:new Date().toISOString()})
@@ -230,7 +233,7 @@ app.get('/api/admin/metrics', async c => {
 })
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
-  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
+  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.professional_identity,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
   return c.json({users:rows})
 })
 app.patch('/api/admin/users/:id', async c => {
