@@ -661,23 +661,18 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-edition-meta>div{padding:11px 12px;border:1px solid var(--line2);border-radius:5px;background:rgba(0,0,0,.08)}
 .festival-edition-meta b{display:block;margin-bottom:5px;color:var(--gold);font-size:10px}
 .festival-edition-meta p{margin:0;color:var(--tx);font-size:10px;line-height:1.85;overflow-wrap:anywhere}
-.festival-film-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
-.festival-film{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,1.3fr) minmax(190px,2fr);align-items:center;gap:10px;min-width:0;padding:11px 13px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.12)}
-.festival-film-top{grid-column:1;min-width:0}
-.festival-award-tags{grid-column:2;margin:0}
-.festival-film-credits{grid-column:3;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;border:0}
-.festival-film-synopsis{grid-column:1/-1;margin:0;padding-top:7px;border-top:1px solid var(--line2)}
-.festival-film{min-width:0;padding:13px 14px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.12)}
-.festival-film-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.festival-film h4{margin:0;color:var(--tx);font:500 13px/1.6 var(--serif);overflow-wrap:anywhere}
-.festival-film-top>span{flex:none;color:var(--gold);font-size:8px}
-.festival-award-tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 10px}
-.festival-award-tags span{padding:4px 6px;border:1px solid rgba(207,174,114,.2);border-radius:3px;color:var(--gold2);font-size:9px;line-height:1.45}
-.festival-film-credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:0;padding:9px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.festival-film-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.festival-film{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:min(66.6667%,1040px);margin:0 auto;padding:15px 18px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.12);min-width:0}
+.festival-film-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+.festival-film h4{margin:0;color:var(--tx);font:500 15px/1.55 var(--serif);overflow-wrap:anywhere}
+.festival-film-top>span{flex:none;color:var(--gold);font-size:9px}
+.festival-award-tags{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}
+.festival-award-tags span{padding:4px 7px;border:1px solid rgba(207,174,114,.24);border-radius:3px;color:var(--gold2);font-size:10px;line-height:1.5}
+.festival-film-credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:0;padding:11px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .festival-film-credits>div{min-width:0}
-.festival-film-credits dt{color:var(--mute);font-size:8px}
-.festival-film-credits dd{margin:3px 0 0;color:var(--tx);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
-.festival-film-synopsis{margin:9px 0 0;color:var(--mute);font-size:10px;line-height:1.8;overflow-wrap:anywhere}
+.festival-film-credits dt{color:var(--mute);font-size:9px}
+.festival-film-credits dd{margin:4px 0 0;color:var(--tx);font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.festival-film-synopsis{margin:10px 0 0;color:var(--mute);font-size:11px;line-height:1.8;overflow-wrap:anywhere}
 .revision-item{padding:12px;margin-bottom:10px}.revision-item>b{display:block;color:var(--tx);font-weight:500}.revision-item>small{display:block;margin-top:4px;color:var(--mute);font-size:11px}.revision-actions,.revision-preview-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.revision-actions .btn{padding:5px 9px;font-size:11px}.revision-preview{max-height:min(58vh,620px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#0a100d;border:1px solid var(--line2);border-radius:5px;color:var(--tx);font:12px/1.9 var(--sans)}.revision-preview-actions{justify-content:flex-end}
 
 @media(max-width:1100px){.festival-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-writer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -699,20 +694,20 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .festival-toolbar{align-items:stretch;flex-direction:column}
  
  .festival-card-grid{grid-template-columns:1fr}
- .festival-film{grid-template-columns:minmax(110px,.9fr) minmax(130px,1fr) minmax(160px,1.5fr);gap:8px}
+ .festival-film{width:82%;padding:13px 15px}.festival-film-credits{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}
  .festival-detail-hero{padding:18px}
  .festival-detail-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .festival-latest-edition{grid-template-columns:1fr;gap:6px}
  .festival-edition{padding:12px}.festival-edition-meta{grid-template-columns:1fr}
  .festival-archive-heading{align-items:flex-start;flex-direction:column}
- .festival-film-credits{grid-template-columns:1fr 1fr}
+ .festival-film{width:100%;padding:12px 14px}.festival-film-credits{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:420px){
  .library-overview-grid{grid-template-columns:1fr 1fr}
  .library-overview-card:last-child{grid-column:1/-1}
  .library-tabs button{font-size:9px}
  .festival-detail-topline{font-size:8px}
- .festival-film{padding:10px;min-width:620px}.festival-film-grid{overflow-x:auto;padding-bottom:5px}
+ .festival-film{padding:11px 12px}.festival-film-credits{grid-template-columns:1fr}
 }
 .submission-status.is-pending{color:var(--gold2);background:rgba(207,174,114,.08);border-color:rgba(207,174,114,.2)}
 .admin-metric{padding:18px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
@@ -1464,7 +1459,7 @@ var SW_STORAGE=(function(){
  const BASE=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:8787":location.origin,KEY="sw_session_token";
  let token=SW_STORAGE.getItem(KEY)||"";
  const times=new Map();
- const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"stageOutline","分场大纲":"beats","分幕大纲":"stageOutline","分折大纲":"operaStructure","场次大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"script","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"hostGuest","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"programEpisode","环节设计与游戏规则":"gameDesign","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"synopsis","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"captureList","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"brandInfo","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"adScene","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"brandPlacement","声音与音乐设计":"sounddesign","制作执行与交付要求":"deliveryPlan"};
+ const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"stageOutline","分场大纲":"beats","分幕大纲":"stageOutline","分折大纲":"operaStructure","场次大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"script","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"hostGuest","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"programEpisode","环节设计与游戏规则":"gameDesign","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"vlogTheme","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"captureList","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"brandInfo","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"adScene","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"brandPlacement","声音与音乐设计":"sounddesign","制作执行与交付要求":"deliveryPlan"};
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
   opts=opts||{};var headers={};if(opts.headers){if(typeof Headers!=="undefined"&&opts.headers instanceof Headers)opts.headers.forEach(function(v,k){headers[k]=v});else Object.keys(opts.headers).forEach(function(k){headers[k]=opts.headers[k]})}headers["Content-Type"]="application/json";
@@ -1728,9 +1723,9 @@ var SW_STORAGE=(function(){
    restoreHistory:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/restore",{method:"POST",body:"{}"})}
   },
   docs:{
-   list:async function(id){var response=await req("/api/projects/"+encodeURIComponent(id)+"/materials"),rows=response.materials||[];times.clear();var docs=rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}});docs.availableTemplates=Array.isArray(response.templates)?response.templates:[];return docs},
+   list:async function(id){var response=await req("/api/projects/"+encodeURIComponent(id)+"/materials"),rows=response.materials||[];times.clear();var docs=rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",templateId:m.material_type||m.title,status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}});docs.availableTemplates=Array.isArray(response.templates)?response.templates:[];return docs},
    get:async function(projectId,id){var m=(await req("/api/materials/"+encodeURIComponent(id))).material;times.set(id,m.updated_at);return{content:m.content_json&&Object.keys(m.content_json).length?m.content_json:null,rev:Date.parse(m.updated_at)||0,updatedAt:m.updated_at}},
-   create:async function(projectId,v){var payload={materialType:v.materialType,title:v.title};if(v.content){payload.contentJson=v.content;payload.plainText=plain(v.content)}var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify(payload)})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",materialType:m.material_type,updatedAt:m.updated_at,status:m.plain_text?1:0}},
+   create:async function(projectId,v){var payload={materialType:v.materialType,title:v.title};if(v.content){payload.contentJson=v.content;payload.plainText=plain(v.content)}var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:JSON.stringify(payload)})).material;times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",templateId:m.material_type||m.title,materialType:m.material_type,updatedAt:m.updated_at,status:m.plain_text?1:0}},
    save:async function(projectId,id,v){var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null})})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}},
    delete:async function(id){return req("/api/materials/"+encodeURIComponent(id),{method:"DELETE"})}
   },
@@ -2909,10 +2904,13 @@ function sane(k,c){if(!c||typeof c!="object")return null;
 function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text/html");return sane(k,readModel(k,d.body))}
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
+var MATERIAL_TEMPLATE_RENDERERS={"内容主题与叙事视角":"vlogTheme"};
 function buildDoc(k,m,d){pa.textContent="";
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[[SCRIPT_ACTIVE.unitKey||"s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
- var box=document.createElement("div");box.innerHTML=(KIND[k]||KIND.notes)();while(box.firstChild)pa.appendChild(box.firstChild);
+ var renderer=(d&&d.templateId&&MATERIAL_TEMPLATE_RENDERERS[d.templateId])||k;
+ if(renderer==="vlogTheme"&&m&&Array.isArray(m.f)&&m.f.length===4&&Number(m.v||2)<3){m={v:3,k:renderer,f:[""].concat(m.f),l:m.l||null}}
+ var box=document.createElement("div");box.innerHTML=(KIND[renderer]||KIND.notes)();while(box.firstChild)pa.appendChild(box.firstChild);
  if(!m)return;
  [].slice.call(pa.querySelectorAll("[data-field], [contenteditable='true']")).filter(function(e){return!e.closest(".it")}).forEach(function(e,i){if(m.f&&i<m.f.length){if(e.matches("select,input,textarea"))e.value=m.f[i];else put(e,m.f[i])}});
  [].forEach.call(pa.querySelectorAll(".lst"),function(ls,i){var items=m.l&&m.l[i];if(!items)return;var ad=ls.parentNode.querySelector("[data-add]"),t=ad&&ad.dataset.add;if(!t||!TP[t])return;ls.textContent="";
@@ -2983,7 +2981,7 @@ function isStoryboardDoc(d){return d.kind==="storyboard"||d.materialType==="分�
 function openP(p,preferredId){
  ST.proj=p;ST.cur=null;$("et").textContent=p.title;$("ec").textContent=p.type+" · "+p.status;$("s-edit").classList.remove("noside","panel-open");
  A().docs.list(p.id).then(function(ds){
-  var persisted=ds.slice(),templates=(ds.availableTemplates||[]),virtual=templates.filter(function(name){return!persisted.some(function(d){return d.materialType===name||d.name===name})}).map(function(name){return{id:"template:"+encodeURIComponent(name),name:name,hint:A().materialHint(name,name),group:A().materialGroup(name),kind:A().materialKind(name),status:0,materialType:name,virtual:true}});
+  var persisted=ds.slice(),templates=(ds.availableTemplates||[]),virtual=templates.filter(function(name){return!persisted.some(function(d){return d.materialType===name||d.name===name})}).map(function(name){return{id:"template:"+encodeURIComponent(name),name:name,hint:A().materialHint(name,name),group:A().materialGroup(name),kind:A().materialKind(name),templateId:name,status:0,materialType:name,virtual:true}});
   ST.docs=persisted.concat(virtual);
   var visible=p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)}),g="",h="";
   if(!visible.length)h='<div class="mute" style="padding:18px 10px">暂无其他创作材料</div>';
@@ -3223,6 +3221,7 @@ var KIND={pitch:function(){
  if(type==="广告短片")return '<div class="g2">'+F("品牌与产品","品牌定位、产品事实与核心卖点","w")+F("传播目标","希望目标受众理解、记住或采取什么行动","w")+F("核心创意","以何种故事/视觉概念表达传播主张","w")+F("受众洞察","目标人群、使用场景与真实需求")+F("产品露出","产品出现方式、时点与信息边界")+F("制作交付","片长、平台版本、画幅及审核要求")+'</div>';
  return '<div class="g2">'+F("题材与类型","明确类型、亚类型及作品气质")+F("核心议题","作品真正要讨论的问题")+F("主人公与目标","主角是谁，主动追求什么","w")+F("核心冲突","人物与何种力量持续对抗","w")+F("类型承诺与观众","观众为何观看，期待获得何种体验")+F("独特卖点与可行性","作品差异、制作体量及实现条件","w")+'</div>';
  },
+vlogTheme:function(){return '<div class="g2">'+F("本期主题","明确本期要呈现的主题、问题或具体内容","w")+F("进入方式","从人物、事件、地点或一个具体动作切入")+F("观察视角","本期持续跟随谁或什么，从什么位置观察")+F("情绪线","开场到结尾，情绪或认知如何发生变化")+F("结尾落点","最终停留在哪个画面、事实或问题","w")+"</div>"},
 programFlow:function(){return '<div class="g2">'+F("环节顺序","按实际录制顺序排列环节及时间码","w")+F("环节时长","单环节时长与总时长")+F("主持人与参与者","主持人、嘉宾、选手及现场关系")+F("规则与任务","目标、规则、胜负/计分判定","w")+F("现场动作与调度","走位、道具、机位、导播提示","w")+F("屏幕包装与声音","字幕、图文包装、音乐、音效及衔接")+'</div>'+LS("beat",2,"＋ 添加流程节点","rows")},
 synopsis:function(){var h="";[["起","人物与故事如何开始"],["承","主要矛盾如何持续发展"],["转","关键转折如何改变人物处境"],["合","结局与人物命运如何落定"]].forEach(function(x){h+='<div class="sy"><i contenteditable="false">'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300—1500 字<div class="b"><span></span></div></div>'},
 logline:function(){return'<div class="g2">'+F("一句话故事","建议 80—120 字，交代主角、目标与核心阻碍","w")+'</div><div class="meter"><b>0</b> / 120 字<div class="b"><span></span></div></div>'},
