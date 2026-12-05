@@ -2553,7 +2553,7 @@ $("sb-export").onclick=function(){
  a.href=url;a.download=name+"_分镜头表.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);toast("分镜头表格已导出，可用 Excel 或表格软件打开")
 };
 $("sb-rows").addEventListener("input",function(e){
- var row=e.target.closest(".sb-shot");if(!row)return;var i=+row.dataset.index,j=[].indexOf.call(row.children,e.target)-1;if(SB.shots[i]&&j>=0&&j<SB_FIELDS.length){SB.shots[i][j]=e.target.value;sbQueueSave()}
+ var row=e.target.closest(".sb-shot"),cell=e.target.closest(".sb-cell");if(!row||!cell)return;var i=+row.dataset.index,j=[].indexOf.call(row.querySelectorAll(".sb-cell"),cell);if(SB.shots[i]&&j>=0&&j<SB_FIELDS.length){SB.shots[i][j]=e.target.value;sbQueueSave()}
 });
 function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="120"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>综艺</button><button>Vlog</button><button>广告短片</button><button>话剧</button><button>戏曲剧本</button><button>音乐剧</button><button>广播剧</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
