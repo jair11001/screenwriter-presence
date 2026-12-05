@@ -1,12 +1,11 @@
 import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, festivalIndex, festivalPending, festivalDetailNames, library, weekly] = await Promise.all([
+const [ui, worker, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
   readFile(new URL("data/film-festivals.json", root), "utf8").then(JSON.parse),
   readFile(new URL("public/data/film-festivals-index.json", root), "utf8").then(JSON.parse),
-  readFile(new URL("public/data/film-festivals-pending.json", root), "utf8").then(JSON.parse),
   readdir(new URL("public/data/film-festivals/", root)),
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
   readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
@@ -33,22 +32,17 @@ for (const type of expectedTypes) {
 }
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
-assert.equal(festivalIndex.festivalCount, 65, "public festival index contains 65 summaries");
 assert.equal(festivalIndex.festivals.length, 65, "public festival index is complete");
-assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details");
+assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details")
+assert.ok(festivalIndex.festivals.every(f => !["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(key => Object.hasOwn(f,key))), "public festival index must not expose aggregate record counts");
 assert.equal(festivalDetailNames.filter(name => name.endsWith(".json")).length, 65, "all 65 on-demand festival detail files are present");
-assert.equal(festivalPending.items.length, festivals.pendingUpdates?.length || 0, "pending official-source candidates are stored separately");
 for (const summary of festivalIndex.festivals) {
   const detail = JSON.parse(await readFile(new URL("public/data/film-festivals/" + summary.id + ".json", root), "utf8"));
   assert.equal(detail.id, summary.id, "detail file ID matches index for " + summary.id);
-  assert.equal(summary.archiveEditionCount, (detail.awards || []).length, "edition count matches on-demand detail for " + summary.id);
-  assert.equal(summary.filmRecordCount, (detail.awards || []).reduce((n, e) => n + (e.films || []).length, 0), "film count matches on-demand detail for " + summary.id);
-  assert.equal(summary.workRecordCount, (detail.awards || []).reduce((n, e) => n + (e.works || []).length, 0), "literary and non-film work count matches on-demand detail for " + summary.id);
-  assert.equal(summary.recordCount, summary.filmRecordCount + summary.workRecordCount, "combined award record count matches for " + summary.id);
   assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
 }
 
-assert.ok(festivals.festivals.every(f => (f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl) || (f.archiveStatus === "获奖档案待补录" && f.officialUrl)), "each entry must expose a sourced latest edition or an explicit pending archive state")
+assert.ok(festivals.festivals.every(f => f.id && f.name && f.officialUrl), "each catalogue entry must retain its official destination")
 assert.equal(library.books.length, 30, "screenwriting library must contain exactly 30 curated books");
 assert.equal(library.books.filter(book => book.group === "中国").length, 10, "screenwriting library must contain 10 China titles");
 assert.equal(library.books.filter(book => book.group === "世界").length, 20, "screenwriting library must contain 20 world titles");
@@ -56,7 +50,10 @@ assert.ok(library.selectionNote && library.books.every(book => book.title && boo
 assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
 assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
 
-assert.ok(festivals.festivals.every(f => ["已有获奖档案","获奖档案待补录","最新届次资料已录入 · 完整获奖档案待补录","非竞赛型节展"].includes(f.archiveStatus)), "all catalogue entries must have an explicit archive status")
+assert.ok(festivals.festivals.every(f => !Object.hasOwn(f,"archiveStatus")), "source archive must not expose internal archive status labels")
+assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f,"archiveStatus")), "public index must not expose internal archive status labels")
+assert.equal(Object.hasOwn(festivalIndex,"coverageNote"), false, "public index must not expose coverage notes")
+assert.equal(Object.hasOwn(festivalIndex,"pendingUpdatesCount"), false, "public index must not expose pending queue counts")
 assert.ok(festivals.festivals.every(f => Number.isInteger(f.latestVerifiedAwardYear) || f.latestVerifiedAwardYear === null), "latest verified award year must be explicit")
 const award2026Count = festivals.festivals.filter(f => (f.awards || []).some(e => e.year === 2026)).length
 assert.ok(award2026Count >= 40, "2026 official award layers must cover at least forty festivals")
@@ -75,7 +72,6 @@ for (const festival of festivals.festivals) {
   }
 }
 assert.equal(Object.hasOwn(festivals, "coverageNote"), false, "festival archive must not publish aggregate coverage notes or counts")
-assert.ok(festivals.festivals.some(f => f.archiveStatus === "非竞赛型节展"), "non-competitive festivals must be identified rather than given invented awards")
 assert.ok(festivals.festivals.some(f => f.id === "sxsw" && f.awards.some(e => e.year === 2026 && e.officialAudienceSourceUrl)), "SXSW 2026 archive must retain separate jury and audience award sources")
 assert.ok(festivals.festivals.some(f => f.id === "hkiff" && f.awards.some(e => e.year === 2026 && e.officialSourceUrl && e.officialArchiveUrl)), "HKIFF50 archive must retain official award video and programme booklet")
 assert.ok(festivals.festivals.some(f => f.id === "cairo" && f.awards.some(e => e.year === 2026 && e.officialArchiveUrl)), "Cairo 47th archive must distinguish official programme archive and award-list reporting")
@@ -86,21 +82,16 @@ assert.deepEqual(festivals.festivals.filter(f => f.region === "北美").slice().
 assert.ok(festivals.taxonomy?.sections?.some(x => x.id === "影视综合奖项") && festivals.taxonomy.sections.some(x => x.id === "电影奖项"), "normalized taxonomy includes film and cross-media awards");
 const goldenPanda = festivals.festivals.find(f => f.id === "golden-panda");
 assert.ok(goldenPanda && goldenPanda.region === "中国" && goldenPanda.section === "影视综合奖项" && goldenPanda.latestEdition?.year === 2025 && goldenPanda.latestEdition?.sourceUrl, "Golden Panda is classified as a cross-media award with sourced 2025 edition data");
-const archiveStatusCounts = festivals.festivals.reduce((counts, festival) => {
-  counts[festival.archiveStatus] = (counts[festival.archiveStatus] || 0) + 1;
-  return counts;
-}, {});
-assert.deepEqual(archiveStatusCounts, {"已有获奖档案":49,"获奖档案待补录":13,"最新届次资料已录入 · 完整获奖档案待补录":1,"非竞赛型节展":2}, "archive status totals must match the 65-entry catalogue");
 const fantasticFest = festivals.festivals.find(f => f.id === "fantastic-fest");
 const fantasticEdition = fantasticFest && fantasticFest.awards.find(e => e.year === 2026);
-assert.ok(fantasticFest && fantasticFest.archiveStatus === "获奖档案待补录" && fantasticFest.latestVerifiedAwardYear === 2026, "Fantastic Fest 2026 must preserve its pending status while award-source discrepancy remains");
+assert.ok(fantasticFest && fantasticFest.latestVerifiedAwardYear === 2026 && fantasticFest.officialUrl, "Fantastic Fest 2026 must retain its latest verified year and official destination");
 assert.ok(fantasticEdition && fantasticEdition.films.length === 16 && fantasticEdition.otherAwards.length === 2 && fantasticEdition.sourceUrl, "Fantastic Fest 2026 must retain the verified feature, shorts and pitch-project awards with provenance");
 const toronto = festivals.festivals.find(f => f.id === "toronto");
 const toronto2026 = toronto && toronto.awards.find(e => e.year === 2026);
-assert.ok(toronto && toronto.archiveStatus === "获奖档案待补录" && toronto.latestVerifiedAwardYear === 2026, "TIFF 2026 must remain marked pending while partial awards are verified");
+assert.ok(toronto && toronto.latestVerifiedAwardYear === 2026 && toronto.officialUrl, "TIFF 2026 must retain its latest verified year and official destination");
 assert.ok(toronto2026 && toronto2026.films.length === 5 && toronto2026.officialSourceUrl && toronto2026.sourceUrl, "TIFF 2026 major award results retain official and cross-check sources");
 const iffi = festivals.festivals.find(f => f.id === "iffi");
-assert.ok(iffi && iffi.archiveStatus === "已有获奖档案" && iffi.awards.some(e => e.year === 2026), "57th IFFI 2026 official awards archive exists");
+assert.ok(iffi && iffi.awards.some(e => e.year === 2026), "57th IFFI 2026 official awards archive exists");
 assert.ok(iffi.awards.find(e => e.year === 2026).otherAwards?.some(a => a.title === "Made in India: A Titan Story"), "IFFI OTT award is stored separately from feature-film records");
 const oscar = festivals.festivals.find(f => f.id === "oscars");
 assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive entry exists");

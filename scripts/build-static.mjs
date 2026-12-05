@@ -34,7 +34,6 @@ for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 const requiredCacheRules = [
   '/data/film-festivals-index.json',
   '/data/film-festivals/*',
-  '/data/film-festivals-pending.json',
   '/data/screenwriting-library.json',
   '/data/submissions-weekly.json',
 ]
@@ -72,25 +71,59 @@ await Promise.all([
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 
-const dataFiles = ['film-festivals-index.json', 'film-festivals-pending.json', 'screenwriting-library.json', 'submissions-weekly.json']
+const publicFestivalIndexPath = resolve(output, 'data/film-festivals-index.json')
+const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, 'utf8'))
+delete publicFestivalIndex.coverageNote
+delete publicFestivalIndex.pendingUpdatesCount
+delete publicFestivalIndex.festivalCount
+delete publicFestivalIndex.discoverySummary
+for (const festival of publicFestivalIndex.festivals || []) {
+  delete festival.archiveStatus
+  delete festival.archiveEditionCount
+  delete festival.filmRecordCount
+  delete festival.workRecordCount
+  delete festival.recordCount
+}
+await writeFile(publicFestivalIndexPath, JSON.stringify(publicFestivalIndex, null, 2) + '\n')
+const publicFestivalDetails = resolve(output, 'data/film-festivals')
+for (const name of await readdir(publicFestivalDetails)) {
+  if (!name.endsWith('.json')) continue
+  const path = resolve(publicFestivalDetails, name)
+  const detail = JSON.parse(await readFile(path, 'utf8'))
+  delete detail.archiveStatus
+  delete detail.coverageNote
+  await writeFile(path, JSON.stringify(detail, null, 2) + '\n')
+}
+
+const dataFiles = ['film-festivals-index.json', 'screenwriting-library.json', 'submissions-weekly.json']
 const parsed = {}
 for (const file of dataFiles) {
   const raw = await readFile(resolve(output, 'data', file), 'utf8')
   parsed[file] = JSON.parse(raw)
 }
 const festivalIndex = parsed['film-festivals-index.json']
-if (festivalIndex.version !== 2 || festivalIndex.festivalCount !== 65 || festivalIndex.festivals?.length !== 65) {
-  throw new Error('The public festival index must contain 65 summary records.')
+if (festivalIndex.version !== 2 || festivalIndex.festivals?.length !== 65) {
+  throw new Error('The public festival index is incomplete.')
 }
-const totalFestivalRecords = festivalIndex.festivals.reduce((sum, item) => sum + Number(item.recordCount || item.filmRecordCount || 0), 0)
+if (Object.hasOwn(festivalIndex, 'coverageNote') || Object.hasOwn(festivalIndex, 'pendingUpdatesCount') || festivalIndex.festivals.some(item => Object.hasOwn(item, 'archiveStatus'))) {
+  throw new Error('The public festival index must not expose archive coverage or pending-status metadata.')
+}
+const publicDetailFiles = await readdir(resolve(output, 'data/film-festivals'))
+let totalFestivalRecords = 0
+for (const name of publicDetailFiles.filter(name => name.endsWith('.json'))) {
+  const detail = JSON.parse(await readFile(resolve(output, 'data/film-festivals', name), 'utf8'))
+  if (Object.hasOwn(detail, 'archiveStatus') || Object.hasOwn(detail, 'coverageNote')) {
+    throw new Error('The public festival detail must not expose archive status metadata: ' + name)
+  }
+  totalFestivalRecords += (detail.awards || []).reduce((sum, edition) => sum + (edition.films || []).length + (edition.works || []).length, 0)
+}
 if (totalFestivalRecords < 679) {
-  throw new Error('The public festival index must expose at least 679 film, television and literary work records.')
+  throw new Error('The on-demand festival archive is missing expected source records.')
 }
-if (festivalIndex.festivals.some(item => Object.hasOwn(item, 'awards'))) {
+if (festivalIndex.festivals.some(item => Object.hasOwn(item, 'awards') || ['archiveEditionCount','filmRecordCount','workRecordCount','recordCount'].some(key => Object.hasOwn(item,key)))) {
   throw new Error('Festival award detail must be loaded from per-festival data, not bundled in the directory index.')
 }
-const festivalDetails = await readdir(resolve(output, 'data', 'film-festivals'))
-if (festivalDetails.filter(name => name.endsWith('.json')).length !== 65) {
+if (publicDetailFiles.filter(name => name.endsWith('.json')).length !== 65) {
   throw new Error('The public festival archive must contain exactly 65 on-demand detail files.')
 }
 if (await readFile(resolve(output, 'data', 'film-festivals.json'), 'utf8').then(() => true).catch(() => false)) {

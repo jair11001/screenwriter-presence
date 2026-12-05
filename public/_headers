@@ -13,9 +13,6 @@
 /data/film-festivals/*
   Cache-Control: public, max-age=0, s-maxage=300, must-revalidate
 
-/data/film-festivals-pending.json
-  Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
-
 /data/screenwriting-library.json
   Cache-Control: public, max-age=0, s-maxage=60, must-revalidate
 

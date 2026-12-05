@@ -1,7 +1,6 @@
 {
   "version": 2,
   "checkedAt": "2026-12-05T00:00:00.000Z",
-  "festivalCount": 65,
   "taxonomy": {
     "sections": [
       {
@@ -42,16 +41,6 @@
     ],
     "rankingNote": "同一地区内按国际影响力、专业评审机制、行业认可度及历史积淀排序；奖项与节展分类型呈现，不以单一榜单混排。"
   },
-  "discoverySummary": {
-    "checkedAt": "2026-12-04T15:53:34.139Z",
-    "festivalsChecked": 56,
-    "festivalsTotal": 56,
-    "failedFeeds": 0,
-    "newOfficialCandidates": 0,
-    "candidateResults": 0,
-    "policy": "Official-host candidates only; award data is not published until film-level facts and edition metadata are verified."
-  },
-  "pendingUpdatesCount": 0,
   "festivals": [
     {
       "id": "golden-rooster",
@@ -65,7 +54,6 @@
       "intro": "中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。",
       "officialUrl": "https://www.cfa.org.cn/",
       "archiveUrl": "https://www.cfa.org.cn/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -74,10 +62,6 @@
         "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "golden-rooster 中国电影金鸡奖 中国 电影奖项 国家级电影奖项 中国重要奖项 中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。 1981 2026 第39届（2026） 已录入本届主要荣誉；来源类型与未公开字段均明确标注。 第39届中国电影金鸡奖评奖委员会；完整评委名单以中国电影家协会官方公告为准。 收录2026年11月10日揭晓的20项金鸡奖荣誉，影片奖项按获奖作品合并；不将提名计入获奖档案。 南京照相馆 最佳故事片 最佳女主角（高叶） 申奥 给阿嬷的情书 评委会特别奖 最佳编剧（蓝鸿春、郑萱轩、杨冷、朱丽云） 蓝鸿春 蓝鸿春、郑萱轩、杨冷、朱丽云 密档 最佳导演（郑大圣） 郑大圣 获奖公告未单列 捕风追影 最佳男主角（梁家辉） 杨子 万桐书 最佳男配角（吾守尔·赛来） 最佳音乐（高小阳） 震耳欲聋 最佳女配角（兰西雅） 最佳新晋导演（万力） 万力 菜肉馄饨 最佳中小成本故事片 镖人：风起大漠 最佳录音 袁和平 飞行家 最佳剪辑 鹏飞 得闲谨制 最佳美术 孔笙 狂野时代 最佳摄影 毕赣 浪浪山小妖怪 最佳动画片 於水 窗外是蓝星 最佳纪录/科教片 朱翌冉 马兰花开的声音 最佳儿童片 顾炎武 最佳戏曲片 情感价值 Sentimental Value 最佳外语片 挪威、法国、丹麦、瑞典、德国、英国 Joachim Trier Eskil Vogt、Joachim Trier"
     },
     {
@@ -92,7 +76,6 @@
       "intro": "中国电影重要政府奖项，表彰优秀电影作品及创作、制作领域的电影工作者。",
       "officialUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
       "archiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2025,
@@ -102,10 +85,6 @@
         "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       },
       "sortOrder": 20,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "huabiao 中国电影华表奖 中国 电影奖项 全国性电影政府奖项 中国电影重要政府奖项，表彰优秀电影作品及创作、制作领域的电影工作者。 1994 2025 第二十届（2025） 国家电影局官方公布获奖名单；已录入10部优秀故事片、农村/少数民族/少儿/青年题材影片、导演/编剧/男女演员/电影音乐/摄影单项奖及《哪吒之魔童闹海》特别贡献荣誉。 由国家电影局组织评选。 第二十届中国电影华表奖，评选范围为2022年7月至2024年6月上映的国产优秀影片。 第二十条 优 秀 故 事 片 官方获奖公告未单列 我本是高山 农 村 题 材 影 雪豹 少 数 民 族 小马鞭 儿 独行月球 青 年 电 创 作 流浪地球2 导 演 优秀故事片 年会不能停！ 编 剧 三大队 男 员 优秀电影音乐 我爱你！ 女 无名 摄 哪吒之魔童闹海 特 别 贡 献 封神第一部：朝歌风云 志愿军：雄兵出击 万里归途 觅渡 长安三万里"
     },
     {
@@ -120,7 +99,6 @@
       "intro": "由观众投票评选的中国电影重要奖项，关注年度优秀影片及电影工作者。",
       "officialUrl": "https://www.cgrhfff.com/",
       "archiveUrl": "https://www.cgrhfff.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -130,10 +108,6 @@
         "officialArchiveUrl": "https://www.cgrhfff.com/"
       },
       "sortOrder": 30,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 8,
-      "workRecordCount": 0,
-      "recordCount": 8,
       "searchTerms": "hundred-flowers 大众电影百花奖 中国 电影奖项 全国性电影观众评选奖项 由观众投票评选的中国电影重要奖项，关注年度优秀影片及电影工作者。 1962 2026 第38届（2026） 国家电影局公布第38届完整获奖名单，已录入最佳影片、优秀影片及个人主要奖项；后续补充作品主创、影片简介和完整奖项分项。 由观众投票评选；本届评选机制与投票细则以主办方公告为准。 官方未单列年度主题；按最佳影片、优秀影片及个人奖项归档。 哪吒之魔童闹海 最佳影片 官方获奖公告未单列 惊蛰无声 优秀影片 南京照相馆 最佳编剧 长安的荔枝 最佳导演 小小的我 最佳男主角 破·地狱 最佳女主角 抓娃娃 最佳女配角 镖人：风起大漠 最佳新人"
     },
     {
@@ -148,7 +122,6 @@
       "intro": "华语电影重要奖项与影展平台，金马奖具有重要专业影响力。",
       "officialUrl": "https://www.goldenhorse.org.tw/",
       "archiveUrl": "https://www.goldenhorse.org.tw/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -157,10 +130,6 @@
         "sourceUrl": "https://www.goldenhorse.org.tw/highlights/album/868?news_field=18&offset=1&search_category=all&search_year=all"
       },
       "sortOrder": 40,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "golden-horse 台北金马影展 中国 电影奖项 华语电影奖项与展映 地区重要节展 华语电影重要奖项与影展平台，金马奖具有重要专业影响力。 1962 2026 第63届（2026） 已依据金马63官方颁奖典礼获奖结果录入最佳剧情片、导演、表演、剧本、技术奖、纪录片、短片、动画及FIPRESCI等获奖影片；入围名单不计作获奖。 评审团主席张艾嘉；完整初选、复选、决选评审名单见金马官方公告。 收录正式竞赛奖项、观众票选及国际影评人奖；不把提名名单计入获奖档案。 女孩 Girl 最佳新導演（舒淇） 國際影評人費比西獎 中国台湾 舒淇 官方影片资料未单列 双囍 Double Happiness 最佳導演（許承傑） 最佳男主角（劉冠廷） 最佳剪輯 觀眾票選最佳影片 许承杰 谢沛如、许承杰 善男信女 We Are Born Good 最佳劇情片 最佳原著劇本（楊兩全、火車） 中国香港 杨两全 杨两全、火车 第四幕 Afterpiece 最佳女主角（袁澧林） 王德健 我们不是什麼 We're Nothing at All 最佳男配角（江𤒹生） 邱礼涛 功夫 Kung Fu 最佳視覺效果 最佳造型設計 最佳動作設計 九把刀（柯景腾） 狂忘警探 Arrested Memory 最佳美術設計 最佳音效 中国台湾、日本 SABU 我们不是陌生人 We Are All Strangers 最佳原创电影音乐 新加坡 陈哲艺 沧海琴声 The Violinist 最佳動畫片 最佳改編劇本 新加坡、西班牙、意大利 韩蕴光、Raúl García 韩蕴光、施涵 阳光女子合唱团 Sunshine Women's Choir 最佳女配角（翁倩玉） 林孝谦 沙央 Sayang 最佳新演員（Nandagopall Mohan） 马来西亚、中国台湾 汤湘竹 黑潮 Dead Tide 最佳攝影（Kartik Vijay） 最佳原創電影歌曲（〈一去不返〉） 馬來西亞 池家慶 Kethsvin Chee 離開即景 Leaving the Scene 最佳紀錄片 中國台灣 陳淦熙 官方影片資料未單列 三隻小豬 最佳劇情短片 仲錦妮 夜行 最佳紀錄短片 蔡明亮 深水區 最佳動畫短片 張樸真"
     },
     {
@@ -175,7 +144,6 @@
       "intro": "由中国文联、四川省人民政府主办，每两年举办一届，面向全球评选电影、电视剧、纪录片、动画片作品，兼具国际征集与影视专业评审属性。",
       "officialUrl": "https://www.goldenpanda-awards.com/",
       "archiveUrl": "https://www.goldenpanda-awards.com/",
-      "archiveStatus": "最新届次资料已录入 · 完整获奖档案待补录",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2025,
@@ -184,10 +152,6 @@
         "sourceUrl": "https://www.xinhuanet.com/ent/20250915/6ed787d2bcc945de9e15a336a1c68a0d/c.html"
       },
       "sortOrder": 50,
-      "archiveEditionCount": 0,
-      "filmRecordCount": 0,
-      "workRecordCount": 0,
-      "recordCount": 0,
       "searchTerms": "golden-panda 金熊猫奖 中国 影视综合奖项 国际影视综合奖项 由中国文联、四川省人民政府主办，每两年举办一届，面向全球评选电影、电视剧、纪录片、动画片作品，兼具国际征集与影视专业评审属性。 2023 2025 第二届（2025） 第二届于成都举办，设电影、电视剧、纪录片、动画片四大单元，共揭晓27个奖项；征集作品来自126个国家和地区，共5343部。当前先录入届次与官方概况，完整获奖影片档案待逐项核验。"
     },
     {
@@ -202,7 +166,6 @@
       "intro": "中国重要国际电影节，以金爵奖为核心，兼具展映和电影市场功能。",
       "officialUrl": "https://www.siff.com/",
       "archiveUrl": "https://www.siff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -211,10 +174,6 @@
         "sourceUrl": "https://www.siff.com/archives/awards_2026_cn.html"
       },
       "sortOrder": 60,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 6,
-      "workRecordCount": 0,
-      "recordCount": 6,
       "searchTerms": "shanghai 上海国际电影节 中国 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 中国重要国际电影节，以金爵奖为核心，兼具展映和电影市场功能。 1993 2026 第28届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 金爵奖官方获奖名单涵盖主竞赛、亚洲新人、动画、纪录片与短片单元。 收录金爵奖主竞赛单元主要影片奖项及官方公布的制片地区、导演信息。 Atlantic Rhapsody 金爵奖·最佳影片 金爵奖·最佳摄影 钟凯峰 官方获奖公告未单列 Iluminada 金爵奖·评委会大奖 比利时 Nicolás Rincón Gille Halima 金爵奖·最佳导演（Yassine El Idrissi） 金爵奖·最佳女演员（Khadija Amari） 摩洛哥 Yassine El Idrissi Secret in the Box 金爵奖·最佳男演员（张颂文） 中国内地、中国香港 Night of Blindness 金爵奖·最佳编剧（Reis Çelik） 土耳其、德国 Reis Çelik The Miserable Mother 金爵奖·艺术贡献奖 德国、法国 Susanne Heinrich"
     },
     {
@@ -229,7 +188,6 @@
       "intro": "中国重要国际电影节展，涵盖天坛奖、北京展映、项目创投和产业交流。",
       "officialUrl": "https://www.bjiff.com/",
       "archiveUrl": "https://www.bjiff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -238,10 +196,6 @@
         "sourceUrl": "https://www.bjiff.com/Banner/202604/t20260426_195466_ext.html"
       },
       "sortOrder": 70,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 6,
-      "workRecordCount": 0,
-      "recordCount": 6,
       "searchTerms": "beijing 北京国际电影节 中国 电影节展 综合节展与创投 中国重要节展 中国重要国际电影节展，涵盖天坛奖、北京展映、项目创投和产业交流。 2011 2026 第16届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 天坛奖评委会由朱丽叶·比诺什担任主席，官方公布十项天坛奖获奖结果。 收录天坛奖最佳影片、导演、编剧、表演及艺术贡献等主要获奖影片。 Dragonfly 天坛奖·最佳影片 天坛奖·最佳编剧 天坛奖·最佳女演员 英国 官方获奖公告未单列 Justa 天坛奖·最佳女配角 天坛奖·最佳艺术贡献 葡萄牙、法国 Our Girls 天坛奖·最佳导演 All The Good Eyes 天坛奖·最佳男演员 天坛奖·最佳男配角 Embers 天坛奖·最佳摄影 Supporting Role 天坛奖·最佳音乐 格鲁吉亚、爱沙尼亚、土耳其"
     },
     {
@@ -256,7 +210,6 @@
       "intro": "中国重要电影节展之一，关注华语电影创作与产业发展。",
       "officialUrl": "https://www.changchun.gov.cn/",
       "archiveUrl": "https://www.changchun.gov.cn/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -265,10 +218,6 @@
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/hyzx/202609/t20260901_1006274.html"
       },
       "sortOrder": 80,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 8,
-      "workRecordCount": 0,
-      "recordCount": 8,
       "searchTerms": "changchun 中国长春电影节 中国 电影节展 综合节展 中国重要节展 中国重要电影节展之一，关注华语电影创作与产业发展。 1992 2026 第21届（2026） 已录入本届主要荣誉；来源类型与未公开字段均明确标注。 本届金鹿奖评委会由冯小刚担任主席。 收录金鹿奖最佳影片、评委会大奖、导演、男女演员、编剧、摄影、剪辑、音乐及处女作奖。 得闲谨制 金鹿奖·最佳影片 金鹿奖·最佳音乐（郭思达） 孔笙 获奖公告未单列 给阿嬷的情书 金鹿奖·评委会大奖 金鹿奖·最佳女演员（李思潼） 蓝鸿春 飞行家 金鹿奖·最佳男演员（蒋奇明） 鹏飞 震耳欲聋 金鹿奖·最佳男演员（檀健次） 金鹿奖·最佳处女作（贾潇雨） 万力 镖人：风起大漠 金鹿奖·最佳导演（袁和平） 袁和平 东极岛 金鹿奖·最佳摄影（高伟喆） 金鹿奖·最佳剪辑（杨红雨、李伟文） 管虎、费振翔 浪浪山小妖怪 金鹿奖·最佳编剧（於水、刘佳） 於水 於水、刘佳 群星闪耀时 金鹿奖·最佳编剧（胡晓曦、章笛沙） 章笛沙 胡晓曦、章笛沙"
     },
     {
@@ -283,7 +232,6 @@
       "intro": "贾樟柯发起，重视作者电影、新导演和全球电影文化交流。",
       "officialUrl": "https://www.pyiffestival.com/",
       "archiveUrl": "https://www.pyiffestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -292,10 +240,6 @@
         "sourceUrl": "https://m.jiemian.com/article/15152562.html"
       },
       "sortOrder": 90,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "pingyao 平遥国际电影展 中国 电影节展 作者电影专项 中国重要节展 贾樟柯发起，重视作者电影、新导演和全球电影文化交流。 2017 2026 第十届（2026） 已录入本届主要荣誉；来源类型与未公开字段均明确标注。 费穆荣誉及罗伯托·罗西里尼荣誉分别设立评审团；另设青年评审、亚太电影促进会、全国艺联发行与迷影选择等荣誉。 收录费穆荣誉、罗伯托·罗西里尼荣誉、短片、学生短片及特别合作奖项；获奖名单来源为界面新闻报道，届次与单元设置以官方章程核验。 尾款 费穆荣誉·最佳影片 费穆荣誉·最佳男演员（牛建荣） 牛牛 获奖公告未单列 寒夜灯柱 费穆荣誉·最佳导演（徐澡） 徐澡 爱情笑话 费穆荣誉·最佳女演员（孙怡） 发现之旅 费穆荣誉·评审荣誉；迷影选择荣誉 董劼 四分之四 费穆荣誉·特别表扬 蔡成杰 刚果男孩 罗伯托·罗西里尼荣誉·最佳影片 卢旺达 Rafiki Fariala 菲律宾女孩 罗伯托·罗西里尼荣誉·最佳导演（拉斐尔·曼努埃尔） 菲律宾 Rafael Manuel 神之子 罗伯托·罗西里尼荣誉·评审荣誉 Marie-Clémentine Dusabejambo 昨天，那只眼彻夜未眠 罗伯托·罗西里尼荣誉·特别表扬 亚太电影促进会奖·最佳首作 官方获奖公告未单列 Lakan Mayasi 春日幻游 青年评审荣誉 陈东楠 无名女孩 全国艺联发行荣誉 邹静 天天的秘密 费穆荣誉·最佳短片 核桃熟了的时候 费穆荣誉·最佳短片特别表扬 黑山羊 平遥一角·最佳学生短片 秘密雨林 平遥一角·最佳学生短片特别表扬 转厝"
     },
     {
@@ -310,7 +254,6 @@
       "intro": "中国青年电影创作的重要发现与扶持平台，关注青年导演和电影产业成长。",
       "officialUrl": "https://www.firstfilm.org.cn/",
       "archiveUrl": "https://www.firstfilm.org.cn/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -319,10 +262,6 @@
         "sourceUrl": "https://www.sina.cn/news/detail/5324687208614897.html"
       },
       "sortOrder": 100,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 12,
-      "workRecordCount": 0,
-      "recordCount": 12,
       "searchTerms": "first FIRST青年电影展 中国 电影节展 青年电影专项 中国重要节展 中国青年电影创作的重要发现与扶持平台，关注青年导演和电影产业成长。 2006 2026 第20届（2026） 已录入本届主要荣誉；来源类型与未公开字段均明确标注。 主竞赛及FIRST FRAME她的一帧等平行单元分别设立评审与荣誉。 收录主竞赛长片、短片、纪录长片、动画短片、FIRST FRAME及观众选择荣誉；获奖名单来源为新浪电影认证账号发布的盛典荣誉信息，单元设置以官方章程核验。 七分熟 主竞赛·最佳剧情长片 主竞赛·剧情长片观众选择荣誉 获奖公告未单列 倒转来去 主竞赛·最佳导演（李炜、李炯达） 主竞赛·一种立场 李炜、李炯达 地下美人 主竞赛·评委会大奖 主竞赛·最佳演员（郝蕾） 鸵鸟 主竞赛·最佳演员（文昕） 当瓶子转动时 主竞赛·最佳编剧 山中来客 主竞赛·最佳艺术探索 爱人 主竞赛·最佳剧情短片 从来 主竞赛·最佳纪录长片 铸剑 主竞赛·最佳动画短片 一颗痣的自白 FIRST FRAME她的一帧·年度影像荣誉 隔壁女人 The Girl Next Door FIRST FRAME她的一帧·短帧荐选荣誉 河以为家 观众选择荣誉·纪录长片类"
     },
     {
@@ -337,7 +276,6 @@
       "intro": "全国性综合文艺评奖，覆盖电影、电视剧（片）、戏剧、歌曲和文艺类图书等作品门类。",
       "officialUrl": "https://www.cflac.org.cn/",
       "archiveUrl": "https://www.cflac.org.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -347,10 +285,6 @@
         "officialArchiveUrl": "https://www.cflac.org.cn/"
       },
       "sortOrder": 500,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 0,
-      "workRecordCount": 3,
-      "recordCount": 3,
       "searchTerms": "five-one-project 精神文明建设“五个一工程”奖 中国 综合文艺奖项 全国性综合文艺评奖 全国性综合文艺评奖，覆盖电影、电视剧（片）、戏剧、歌曲和文艺类图书等作品门类。 1991 2026 第十七届（2026） 中国作协主管主办的文艺报2026年12月2日报道确认第十七届精神文明建设“五个一工程”奖，并明确列出3部获奖网络文学作品。当前仅录入该报道明确提及的网络文学类别，其他门类完整获奖名单仍待权威公告逐项核验。 评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。 官方未单列统一年度主题；按获奖类别和作品分别归档。 陶三圆的春夏秋冬 网络文学 官方报道未单列 官方获奖名单未单列 官方获奖公告未提供作品简介。 滨江警事（第1部） 我们生活在南京"
     },
     {
@@ -365,7 +299,6 @@
       "intro": "由中国作家协会主办，涵盖中篇小说、短篇小说、报告文学、诗歌、散文杂文、文学理论评论及文学翻译等门类，每四年评选一次。",
       "officialUrl": "https://wyb.chinawriter.com.cn/content/202603/02/content82880.html",
       "archiveUrl": "https://www.chinawriter.com.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -375,10 +308,6 @@
         "officialArchiveUrl": "https://www.chinawriter.com.cn/"
       },
       "sortOrder": 500,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 0,
-      "workRecordCount": 35,
-      "recordCount": 35,
       "searchTerms": "luxun 鲁迅文学奖 中国 文学奖项 全国性综合文学重要奖项 由中国作家协会主办，涵盖中篇小说、短篇小说、报告文学、诗歌、散文杂文、文学理论评论及文学翻译等门类，每四年评选一次。 1995 2026 第九届（2026） 中国作家网与文艺报公布第九届鲁迅文学奖七大门类35部获奖作品。已按中篇小说、短篇小说、报告文学、诗歌、散文杂文、文学理论评论、文学翻译七类录入35部作品；作者与门类已核验，出版社及作品简介待补。 评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。 官方未单列统一年度主题；按获奖类别和作品分别归档。 秘密 中篇小说 全勇先 官方获奖名单未单列 官方获奖公告未提供作品简介。 父亲和雕像 肖克凡 阳关三叠 林那北 屋檐 罗伟章 猛犸象 胡性能 漫长的季节 短篇小说 班宇 彼此 哲贵 她和她的麦子 何玉茹 不知 储福金 序曲 艾玛 穿越人间的象群 报告文学 陈启文 遵义三日 胡松涛 要有光 梁鸿 西海固笔记 季栋梁 绽放：一位军人音乐家的生命课程 丁捷 又见群山如黛 诗歌 梁小斌 入海的长笛 叶玉琳 低处飞行 王计兵 大地为万物彻夜生长 江非 我愿埋首人间 张二棍 古灵魂 散文杂文 张锐锋 生活在临终医院：最后的光阴 薛舒 人间珍贵 傅菲 天生草原 艾平 有所思 彭程 文学的深意 文学理论评论 谢有顺 劳者歌其事：新大众文艺与文学精神的重构 卓今 文学的风景与思想的风致 贺仲明 总体性与社会主义文学传统 杨辉 “新红色经典”论 傅逸尘 约翰生传 文学翻译 蒲隆 芬尼根的守灵夜（三卷） 戴从容 人类的末日：五幕悲剧 张芸 拉夫尔 刘洪波 战争，战争，战争 袁筱一"
     },
     {
@@ -393,7 +322,6 @@
       "intro": "由中国作家协会主办，奖励优秀长篇小说创作，每四年评选一次。",
       "officialUrl": "https://wyb.chinawriter.com.cn/content/202303/15/content69180.html",
       "archiveUrl": "https://www.chinawriter.com.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2023,
       "latestEdition": {
         "year": 2023,
@@ -403,10 +331,6 @@
         "officialArchiveUrl": "https://www.chinawriter.com.cn/"
       },
       "sortOrder": 500,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 0,
-      "workRecordCount": 5,
-      "recordCount": 5,
       "searchTerms": "maodun 茅盾文学奖 中国 文学奖项 全国性长篇小说重要奖项 由中国作家协会主办，奖励优秀长篇小说创作，每四年评选一次。 1982 2023 第十一届（2023） 中国作家网及文艺报公布第十一届茅盾文学奖5部获奖长篇小说，作者与作品名单已录入；授奖辞、出版信息及作品简介待补充。 评奖委员会按本届评奖办法组织评审；详细评委信息以官方评奖公告为准。 官方未单列统一年度主题；按获奖类别和作品分别归档。 雪山大地 长篇小说 杨志军 官方获奖名单未单列 官方获奖公告未提供作品简介。 宝水 乔叶 本巴 刘亮程 千里江山图 孙甘露 回响 东西"
     },
     {
@@ -421,7 +345,6 @@
       "intro": "上海电视节主体评奖，涵盖电视剧、纪录片、动画片及综艺等类别，设有中国电视剧与海外电视剧等单元。",
       "officialUrl": "https://www.stvf.com/",
       "archiveUrl": "https://www.stvf.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -431,10 +354,6 @@
         "officialArchiveUrl": "https://www.stvf.com/"
       },
       "sortOrder": 500,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 18,
-      "workRecordCount": 0,
-      "recordCount": 18,
       "searchTerms": "white-magnolia 上海电视节白玉兰奖 中国 电视奖项 国际性电视专业奖项 上海电视节主体评奖，涵盖电视剧、纪录片、动画片及综艺等类别，设有中国电视剧与海外电视剧等单元。 1988 2026 第31届（2026） 已按上海电视节官方获奖综述录入电视剧中国剧、海外剧、纪录片、动画片、综艺及国际传播奖等18条作品记录；评委信息与各奖项归属有官方来源。 电视剧中国剧单元评委会主席张永新，委员刘丹、卢蓉、宁理、屠楠、邢键钧、徐萌；海外剧、纪录片、动画类别另设评委会，完整名单见官方评委会公告。 涵盖中国及海外电视剧、纪录片、动画片和综艺四大类别。 太平年 最佳中国电视剧 最佳编剧（原创） 最佳男配角 官方获奖公告未单列 沉默的荣耀 评委会大奖 最佳男主角 生命树 最佳女主角 最佳导演 生万物 最佳女配角 最佳编剧（改编） 扫毒风暴 最佳摄影 人生若如初见 最佳美术 中国节气系列节目 国际传播奖 熊猫王国 安全警长啦咘啦哆 世代（Generations） 最佳海外电视剧（短） 丹麦 特别小组 第一季（Task Season 1） 最佳海外电视剧（长） 美国 人生海海 最佳系列纪录片 尘埃之子 最佳纪录片 波兰、越南、瑞典、捷克、卡塔尔合拍 灵笼 第二季 最佳动画片 稻草人婚礼 最佳动画剧本 英国 喜人奇妙夜 第二季 最佳综艺节目 中华考工记 货币的故事 组委会特别奖 中国、法国合拍"
     },
     {
@@ -449,7 +368,6 @@
       "intro": "中国电视艺术领域的重要奖项，涵盖电视剧作品与电视艺术工作者等类别。",
       "officialUrl": "https://www.cflac.org.cn/",
       "archiveUrl": "https://www.cflac.org.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -459,10 +377,6 @@
         "officialArchiveUrl": "https://www.cflac.org.cn/"
       },
       "sortOrder": 500,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 13,
-      "workRecordCount": 0,
-      "recordCount": 13,
       "searchTerms": "golden-eagle 中国电视金鹰奖 中国 电视奖项 全国性电视艺术奖项 中国电视艺术领域的重要奖项，涵盖电视剧作品与电视艺术工作者等类别。 1983 2026 第33届（2026） 中国文艺网官方公布第33届金鹰奖完整结果，已录入最佳电视剧、8部优秀电视剧、导演、编剧、男女演员、纪录片、综艺、主持人与动画奖项。 中国电视艺术家协会组织评选；具体评审名单以当届官方评审公告为准。 本届奖项覆盖电视剧、电视纪录片、综艺（文艺）节目、动画片等类别。 生命树 最佳电视剧 最佳电视剧编剧 最佳女配角 官方获奖公告未单列 山花烂漫时 优秀电视剧 最佳女主角 太平年 生万物 西北岁月 我的阿勒泰 我是刑警 沉默的荣耀 最佳男主角 浴血荣光 最佳导演 最佳男配角 左宗棠收复新疆 最佳电视纪录片 胜利 非遗里的中国 最佳电视综艺（文艺）节目 新大头儿子和小头爸爸——带你看中国（第一季） 最佳电视动画片 文化的力量——习近平文化思想在浙江的溯源与实践 金鹰奖组委会特别荣誉 2024中国广播电视精品盛典 最佳电视节目主持人 李杨薇"
     },
     {
@@ -477,7 +391,6 @@
       "intro": "中国电视剧领域的重要专业评奖，表彰优秀电视剧作品及相关创作人员。",
       "officialUrl": "https://www.nrta.gov.cn/",
       "archiveUrl": "https://www.nrta.gov.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -487,10 +400,6 @@
         "officialArchiveUrl": "https://www.nrta.gov.cn/"
       },
       "sortOrder": 500,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "feitian 中国电视剧飞天奖 中国 电视奖项 全国性电视剧专业奖项 中国电视剧领域的重要专业评奖，表彰优秀电视剧作品及相关创作人员。 1981 2026 第35届（2026） 国家广播电视总局公布第35届飞天奖获奖结果，已录入16部优秀电视剧及4项单项奖；单项奖与作品的对应关系已按官方公告分开记录，完整主创资料待补。 国家广播电视总局主办，由评审委员会评选；官方未在获奖公告中单列完整评委名单。 本届共评出16部优秀电视剧及4个单项奖。 西北岁月 优秀电视剧 官方获奖公告未单列 生万物 山花烂漫时 我是刑警 日光之城 海天雄鹰 春风化雨 我的阿勒泰 南来北往 小巷人家 国色芳华 沉默的荣耀 归队 浴血荣光 反人类暴行 我们的河山 优秀编剧奖 卢敏、张玉、王昊天、刘菁芸 生万物、海天雄鹰 优秀导演奖 刘家成 优秀女演员奖 宋佳 优秀男演员奖 王仁君"
     },
     {
@@ -505,7 +414,6 @@
       "intro": "作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。",
       "officialUrl": "https://www.festival-cannes.com/",
       "archiveUrl": "https://www.festival-cannes.com/en/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -514,10 +422,6 @@
         "sourceUrl": "https://www.festival-cannes.com/"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 20,
-      "workRecordCount": 0,
-      "recordCount": 20,
       "searchTerms": "cannes 戛纳国际电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。 1946 2026 第79届（2026） 已录入官方主竞赛、导演双周、影评人周等获奖档案；影片奖项按官方公布单元分别归档。 第79届（2026年5月12日至23日） 主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。 官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）、金摄影机奖及技术委员会公布的影片相关奖项；影评人周、导演双周、独立评审团和沉浸式作品奖另行统计。 FJORD 主竞赛·金棕榈奖 罗马尼亚、法国、挪威、瑞典、丹麦 Cristian Mungiu MINOTAURE (MINOTAUR) 主竞赛·评审团大奖 法国、拉脱维亚、德国 Andreï Zviaguintsev LA BOLA NEGRA 主竞赛·最佳导演（并列，Javier Calvo、Javier Ambrossi） 西班牙、法国 Javier Calvo、Javier Ambrossi Javier Calvo、Javier Ambrossi、Alberto Conejero FATHERLAND 主竞赛·最佳导演（并列，Pawel Pawlikowski） 波兰、德国、意大利、法国 Pawel Pawlikowski Pawel Pawlikowski、Henk Handloegten NOTRE SALUT (A Man of His Time) 主竞赛·最佳剧本（Emmanuel Marre） 技术委员会·最佳艺术技术人员奖（剪辑师 Nicolas Rumpl） 比利时、法国 Emmanuel Marre DAS GETRÄUMTE ABENTEUER (The Dreamed Adventure) 主竞赛·评审团奖 德国、法国、保加利亚、奥地利 Valeska Grisebach Valeska Grisebach、Lisa Bierwirth SOUDAIN (All of a Sudden) 主竞赛·最佳女演员（Virginie Efira、Tao Okamoto） 法国、日本、德国、比利时 滨口龙介（Ryusuke Hamaguchi） 滨口龙介、Léa Le Dimna COWARD 主竞赛·最佳男演员（Emmanuel Macchia、Valentin Campagne） 比利时、法国、荷兰 Lukas Dhont Lukas Dhont、Angelo Tijssens PARA LOS CONTRINCANTES (For the Opponents) 短片竞赛·短片金棕榈 智利、墨西哥、法国 Federico Luis EVERYTIME 一种关注单元·最佳影片 奥地利、德国 Sandra Wollner ELEPHANTS IN THE FOG 一种关注单元·评审团奖 尼泊尔、法国、德国、巴西、挪威 Abinash Bikram Shah LE CORSET (Iron Boy) 一种关注单元·评审团特别奖 法国、比利时 Louis Clichy Louis Clichy、Franck Salomé CONGO BOY 一种关注单元·最佳男演员（Bradley Fiomona Dembeasset） 中非共和国、法国、刚果民主共和国、意大利 Rafiki Fariala Rafiki Fariala、Tommy Baron、Boris Lojkine SIEMPRE SOY TU ANIMAL MATERNO (Forever Your Maternal Animal) 一种关注单元·最佳女演员（Marina de Tavira、Daniela Marín Navarro、Mariangel Villegas） 比利时、法国、墨西哥 Valentina Maurel BEN’IMANA 金摄影机奖·最佳首作 卢旺达、加蓬、法国、挪威、科特迪瓦 Marie-Clémentine Dusabejambo LASER-GATO (LASER-CAT) 电影基石单元·一等奖 美国、巴西、英国 Lucas Acher SILENT VOICES 电影基石单元·二等奖 美国、韩国 Nadine Misong Jin ALDRIG NOK (NEVER ENOUGH) 电影基石单元·三等奖（并列） 法国 Julius Lagoutte Larsen GROWING STONES, FLYING PAPERS 德国 Roozbeh Gezerseh、Soraya Shamsi HISTOIRES DE LA NUIT (THE BIRTHDAY PARTY) 技术委员会·最佳年轻女性电影技术人员奖（美术指导 Esther Mysius） Léa Mysius"
     },
     {
@@ -532,7 +436,6 @@
       "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。",
       "officialUrl": "https://www.labiennale.org/en/cinema",
       "archiveUrl": "https://www.labiennale.org/en/history-venice-film-festival",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -541,10 +444,6 @@
         "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival"
       },
       "sortOrder": 20,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 15,
-      "workRecordCount": 0,
-      "recordCount": 15,
       "searchTerms": "venice 威尼斯国际电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。 1932 2026 第83届（2026） 已录入官方主竞赛及主要平行单元获奖档案；金狮奖与各单元奖项分别记录。 第83届（2026年9月2日至12日） 主竞赛评审团：主席 Maggie Gyllenhaal；成员 Kaouther Ben Hania、Daniel Blumberg、Francesco Casetti、Xavier Giannoli、Shahrbanoo Sadat、Johnnie To。地平线评审团：主席 Valérie Donzelli；成员 Peter Becker、Elizabeth Lo、David Pablos、Barbara Ronchi。最佳处女作评审团：主席 Carolina Cavalli；成员 Akinola Davies Jr、Ted Hope。威尼斯经典评审团：主席 Daniele Vicari，由24名意大利大学电影专业学生组成。威尼斯沉浸式评审团：主席 Paul Raphaël；成员 Négar Motevalymeidanshah、Kate Voet。 官方未公布统一年度主题。本记录收录主竞赛、地平线、最佳处女作、威尼斯聚焦及威尼斯经典单元的官方影片奖项；不含另行公布的Collateral Awards，也不将沉浸式作品奖并入电影条目。 Kvinde Ukendt (Woman Unknown) 金狮奖·最佳影片 沃尔庇杯·最佳女演员（Mathilde Arcel） 丹麦、瑞典、拉脱维亚 May el-Toukhy Maren Louise Käehne、May el-Toukhy Ga-neung-han sa-rang (Possible Love) 银狮奖·评审团大奖 韩国 李沧东 李沧东、吴正美 DAU 银狮奖·最佳导演（Ilya Khrzhanovsky） 德国、法国、瑞典 Ilya Khrzhanovsky Ilya Khrzhanovsky、Susanne Marian、Vladimir Sorokin、Ilia Permyakov Wild Horse Nine 沃尔庇杯·最佳男演员（John Malkovich） 英国、美国、智利 Martin McDonagh Un bon petit soldat (A Good Little Soldier) 主竞赛·最佳剧本 法国 Stéphane Brizé Stéphane Brizé、Coralie Amédéo、Olivier Gorce NAZA 主竞赛·评审团特别奖 英国 Yuval Abraham、Rachel Szor 15/18 (A Place to Heal) 马切洛·马斯楚安尼奖·最佳新人演员（Malou Khebizi） Cédric Kahn Cédric Kahn、Kahina Le Querrec Un détour par Diane (Diane in the Loop) 地平线单元·最佳影片 比利时、法国 Ann Sirot、Raphaël Balboni Mia mera sti zoi tis tzo: kefalaio Faidra (A Day in the Life of Jo: Chapter Phaedra) 地平线单元·最佳导演（Jacqueline Lentzou） 希腊、德国、法国 Jacqueline Lentzou La maison du vent (House of the Wind) 地平线单元·评审团特别奖 路易吉·德·劳伦蒂斯奖·最佳处女作 喀麦隆、法国、比利时、贝宁、沙特阿拉伯、卡塔尔 Auguste Bernard Kouemo Yanghu Moragheb (Falling House) 地平线单元·最佳女演员（Laleh Marzban） 伊朗、美国、德国 Mohsen Gharaei Mohsen Gharaei、Amirmohammad Abdi I figli della scimmia (The Children of the Monkey) 地平线单元·最佳男演员（Riccardo Scamarcio） 地平线单元·最佳剧本 意大利 Tommaso Landucci Tommaso Landucci、Damiano Femfert Quelques instants de bonheur (A Few Moments of Happiness) 地平线单元·最佳短片 法国、英国、黎巴嫩 Shaden Safieddine Tazi Eu contez (I Matter) 威尼斯聚焦单元·观众奖（Armani Beauty Audience Award） 罗马尼亚、德国、比利时 Alina Şerban La lunga notte del '43 (Long Night of 1943) 威尼斯经典单元·最佳修复影片 Florestano Vancini Ennio De Concini、Pier Paolo Pasolini、Florestano Vancini"
     },
     {
@@ -559,7 +458,6 @@
       "intro": "以金熊奖为核心，长期关注社会现实、政治议题与电影语言。",
       "officialUrl": "https://www.berlinale.de/",
       "archiveUrl": "https://www.berlinale.de/en/archive/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -568,10 +466,6 @@
         "sourceUrl": "https://www.berlinale.de/en/archive/"
       },
       "sortOrder": 30,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 27,
-      "workRecordCount": 0,
-      "recordCount": 27,
       "searchTerms": "berlin 柏林国际电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 以金熊奖为核心，长期关注社会现实、政治议题与电影语言。 1951 2026 第76届（2026） 已录入官方主竞赛及主要平行单元获奖档案；评审团与奖项按官方届次资料整理。 第76届（2026年2月12日至22日） 国际评审团：主席 Wim Wenders；成员 Min Bahadur Bham、裴斗娜（Bae Doona）、Shivendra Singh Dungarpur、Reinaldo Marcus Green、HIKARI、Ewa Puszczyńska。Perspectives评审团：Sofia Alaoui、Frédéric Hambalek、Dorota Lech。柏林电影节纪录片奖评审团：Lemohang Mosese、B Ruby Rich、Shaunak Sen。国际短片评审团：Ameer Fakher Eldin、Stefan Grissemann、Gabriele Stötzer。 Generation Kplus儿童评审团：Walter Moritz Arndt、Gustav Arnz、Thabani Dabulamanzi、Rosa Sophie Krasznahorkai、Vera Marsh、Emir Efe Özeren、Alma Sofia Villanueva Bullemer；Generation Kplus国际评审团：Khozy Rizal、Lena Urzendowsky、Kim Yutani。Generation 14plus青年评审团：Lorin Aktaş、Sherwin Lo-Kuo、Minou Monfared、Elda Pfäfflin、Curt Willemeit；Generation 14plus国际评审团：Khozy Rizal、Lena Urzendowsky、Kim Yutani。 官方未公布统一年度主题。本记录收录国际评审团、Perspectives、纪录片、国际短片及Generation Kplus/14plus官方评审团奖项与特别提及；独立评审团、观众奖和发展资助奖另行统计。 Gelbe Briefe (Yellow Letters) 国际评审团·金熊奖最佳影片 德国、法国、土耳其 İlker Çatak İlker Çatak、Ayda Meryem Çatak、Enis Köstepen Kurtuluş (Salvation) 国际评审团·银熊奖评审团大奖 土耳其、法国、荷兰、希腊、瑞典、沙特阿拉伯 Emin Alper Queen at Sea 国际评审团·银熊奖评审团奖 国际评审团·银熊奖最佳配角表演（Anna Calder-Marshall、Tom Courtenay） 英国、美国 Lance Hammer Everybody Digs Bill Evans 国际评审团·银熊奖最佳导演（Grant Gee） 爱尔兰、英国 Grant Gee Mark O’Halloran Rose 国际评审团·银熊奖最佳主角表演（Sandra Hüller） 奥地利、德国 Markus Schleinzer Markus Schleinzer、Alexander Brom Nina Roza 国际评审团·银熊奖最佳剧本（Geneviève Dulude-de Celles） 加拿大、意大利、保加利亚、比利时 Geneviève Dulude-de Celles Yo (Love is a Rebellious Bird) 国际评审团·银熊奖杰出艺术贡献（Anna Fitch、Banker White） 美国 Anna Fitch、Banker White 纪录片；官方节目页未列独立编剧署名 Chronicles From the Siege Perspectives单元·最佳处女作奖 阿尔及利亚、法国、巴勒斯坦 Abdallah Alkhatib Forêt Ivre (Forest High) Perspectives单元·评审团特别提及 比利时、法国 Manon Coubia If Pigeons Turned to Gold 柏林电影节纪录片奖 卡里加里电影奖 捷克、斯洛伐克 Pepa Lubojacki TUTU 柏林电影节纪录片奖·特别提及 和平电影奖 英国 Sam Pollard Was an Empfindsamkeit bleibt (Sometimes, I Imagine Them All at a Party) 德国 Daniela Magnani Hüller Yawman ma walad (Someday a Child) 国际短片评审团·金熊奖最佳短片 法国、罗马尼亚、黎巴嫩 Marie-Rose Osta A Woman’s Place Is Everywhere 国际短片评审团·银熊奖短片评审团奖 Fanny Texier Di san xian (Kleptomania) 柏林短片单元·CUPRA电影人奖 中国 Jingkai Qu Feito Pipa (Gugu’s World) Generation Kplus·水晶熊奖最佳影片（儿童评审团） Generation Kplus·国际评审团最佳影片大奖 巴西 Allan Deberton André Araújo Not a Hero Generation Kplus·特别提及（儿童评审团） 印度、新加坡 Rima Das Whale 52 – Suite for Man, Boy, and Whale Generation Kplus·水晶熊奖最佳短片（儿童评审团） Daniel Neiden Daniel Neiden、Edward Jordon Under the Wave off Little Dragon Generation Kplus·国际评审团最佳短片特别奖·特别提及 Luo Jian Atlasul universului (Atlas of the Universe) Generation Kplus·国际评审团最佳影片特别提及 罗马尼亚、保加利亚 Paul Negoescu Paul Negoescu、Mihai Mincan Spî (White) Generation Kplus·国际评审团最佳短片特别奖 伊拉克（库尔德斯坦地区） Navroz Shaban Chicas Tristes (Sad Girlz) Generation 14plus·水晶熊奖最佳影片（青年评审团） Generation 14plus·国际评审团最佳影片大奖 墨西哥、西班牙、法国 Fernanda Tovar A Family Generation 14plus·特别提及（青年评审团） 荷兰、比利时 Mees Peijnenburg Mees Peijnenburg、Bastiaan Kroeger Memories of a Window Generation 14plus·水晶熊奖最佳短片（青年评审团） Generation 14plus·国际评审团最佳短片特别奖·特别提及 美国、伊朗 Mehraneh Salimian、Amin Pakparvar Allá en el cielo (Nobody Knows the World) 秘鲁 Roddy Dextre Matapanki Generation 14plus·国际评审团最佳影片特别提及 智利 Diego “Mapache” Fuentes The Thread Generation 14plus·国际评审团最佳短片特别奖 Fenn O’Meally"
     },
     {
@@ -586,20 +480,15 @@
       "intro": "重视电影语言探索、独立制作与新锐作者，金豹奖具有重要影响。",
       "officialUrl": "https://www.locarnofestival.ch/",
       "archiveUrl": "https://www.locarnofestival.ch/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2026,
         "edition": "第79届（2026）",
-        "note": "2026届已作为最新届次登记；本库目前可核验的完整官方获奖名单为第78届（2025），第79届获奖名单仍待补录。",
+        "note": "2026届为最新届次；可通过官方网站查看当届活动与历届获奖资料。",
         "sourceUrl": "https://www.locarnofestival.ch/"
       },
       "sortOrder": 40,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 5,
-      "workRecordCount": 0,
-      "recordCount": 5,
-      "searchTerms": "locarno 洛迦诺电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 重视电影语言探索、独立制作与新锐作者，金豹奖具有重要影响。 1946 2025 2026 第79届（2026） 2026届已作为最新届次登记；本库目前可核验的完整官方获奖名单为第78届（2025），第79届获奖名单仍待补录。 第78届（2025） 国际竞赛评审团主席Rithy Panh；评审成员Joslyn Barnes、Ursina Lardi、Carlos Reygadas、Renée Soutendijk。 收录Concorso Internazionale主竞赛Pardo d’Oro、评审团特别奖、导演奖、表演奖及特别提及。 Two Seasons, Two Strangers Pardo d’Oro·金豹奖 日本 Sho Miyake White Snail 国际竞赛·评审团特别奖 最佳表演（Marya Imbro、Mikhail Senkov） 奥地利、德国 Elsa Kremser、Levin Peter Tales of the Wounded Land 国际竞赛·最佳导演（Abbas Fahdel） 黎巴嫩 Abbas Fahdel God Will Not Help 国际竞赛·最佳表演（Manuela Martelli、Ana Marija Veselić） 克罗地亚、意大利、罗马尼亚、希腊、法国、斯洛文尼亚 Hana Jušić Dry Leaf 国际竞赛·特别提及 德国、格鲁吉亚 Aleksandre Koberidze"
+      "searchTerms": "locarno 洛迦诺电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 重视电影语言探索、独立制作与新锐作者，金豹奖具有重要影响。 1946 2025 2026 第79届（2026） 2026届为最新届次；可通过官方网站查看当届活动与历届获奖资料。 第78届（2025） 国际竞赛评审团主席Rithy Panh；评审成员Joslyn Barnes、Ursina Lardi、Carlos Reygadas、Renée Soutendijk。 收录Concorso Internazionale主竞赛Pardo d’Oro、评审团特别奖、导演奖、表演奖及特别提及。 Two Seasons, Two Strangers Pardo d’Oro·金豹奖 日本 Sho Miyake White Snail 国际竞赛·评审团特别奖 最佳表演（Marya Imbro、Mikhail Senkov） 奥地利、德国 Elsa Kremser、Levin Peter Tales of the Wounded Land 国际竞赛·最佳导演（Abbas Fahdel） 黎巴嫩 Abbas Fahdel God Will Not Help 国际竞赛·最佳表演（Manuela Martelli、Ana Marija Veselić） 克罗地亚、意大利、罗马尼亚、希腊、法国、斯洛文尼亚 Hana Jušić Dry Leaf 国际竞赛·特别提及 德国、格鲁吉亚 Aleksandre Koberidze"
     },
     {
       "id": "san-sebastian",
@@ -613,7 +502,6 @@
       "intro": "西班牙语电影与欧洲作者电影的重要平台，最高奖为金贝壳奖。",
       "officialUrl": "https://www.sansebastianfestival.com/",
       "archiveUrl": "https://www.sansebastianfestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -622,10 +510,6 @@
         "sourceUrl": "https://www.sansebastianfestival.com/2026/awards_and_jury_members/1/23725/in"
       },
       "sortOrder": 50,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 7,
-      "workRecordCount": 0,
-      "recordCount": 7,
       "searchTerms": "san-sebastian 圣塞巴斯蒂安国际电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 西班牙语电影与欧洲作者电影的重要平台，最高奖为金贝壳奖。 1953 2026 第74届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方竞赛评审团名单及奖项见本届官方Awards and Jury Members页面。 收录官方FIAPF奖项及部分官方单元奖；不把非官方合作奖项与主竞赛奖项混并。 Tender Loving Care 金贝壳奖·最佳影片 银贝壳奖·最佳主演表演（Kate O’Flynn） 评审团奖·最佳剧本 英国 Mike Leigh Bian jing (Border) 评审团特别奖 中国香港、美国、韩国 Ah Biao 官方获奖公告未单列 Garrat du váimmu (Brace Your Heart) 银贝壳奖·最佳导演（Amanda Kernell） 瑞典、挪威、丹麦、冰岛、保加利亚 Amanda Kernell Markens grøde (Growth of the Soil) 银贝壳奖·最佳主演表演（Asta Kamma August） 挪威、丹麦、德国 5 minutos más (5 More Minutes) 银贝壳奖·最佳配角表演（Javier Cámara） 西班牙 Body of Glass Kutxabank新导演奖 德国、法国 Naëmi Ada The Illusion of an Everlasting Summer Horizontes奖 阿根廷、美国 Alessandra Sanguinetti"
     },
     {
@@ -640,7 +524,6 @@
       "intro": "以创新电影、实验影像和新锐作者为特色，老虎奖是重要竞赛荣誉。",
       "officialUrl": "https://iffr.com/",
       "archiveUrl": "https://iffr.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -649,10 +532,6 @@
         "sourceUrl": "https://iffr.com/en/blog-iffr-2026-tiger-big-screen-award-winners"
       },
       "sortOrder": 60,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 5,
-      "workRecordCount": 0,
-      "recordCount": 5,
       "searchTerms": "rotterdam 鹿特丹国际电影节 欧洲 电影节展 国际综合竞赛 国际重要节展 以创新电影、实验影像和新锐作者为特色，老虎奖是重要竞赛荣誉。 1972 2026 第55届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方获奖公告公布Tiger Competition、Big Screen Competition及评审团特别奖。 收录Tiger大奖、Tiger评审团特别奖、Big Screen大奖及观众奖。 Variations on a Theme Tiger Award 南非、荷兰、卡塔尔 Jason Jacobs、Devon Delmar Master Big Screen Award 孟加拉国 Rezwan Shahriar Sumit 官方获奖公告未单列 La belle année Tiger Competition·评审团特别奖 瑞典、挪威 Angelica Ruffier Supporting Role 格鲁吉亚、爱沙尼亚、土耳其、瑞士、美国 Ana Urushadze I Swear 观众奖 英国 Kirk Jones"
     },
     {
@@ -667,7 +546,6 @@
       "intro": "中东欧重要国际电影节，以水晶地球仪奖和中欧电影文化交流见长。",
       "officialUrl": "https://www.kviff.com/",
       "archiveUrl": "https://www.kviff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -676,10 +554,6 @@
         "sourceUrl": "https://www.kviff.com/en/about-us/festival-archive/2026"
       },
       "sortOrder": 70,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 5,
-      "workRecordCount": 0,
-      "recordCount": 5,
       "searchTerms": "karlovy-vary 卡罗维发利国际电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 中东欧重要国际电影节，以水晶地球仪奖和中欧电影文化交流见长。 1946 2026 第60届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方届次档案列出主竞赛评审团成员Justin Chang、Amanda Nell Eu、Pavel Rejholec、Nadia Turincev及Eskil Vogt。 收录水晶地球仪大奖、评审团特别奖、导演、表演与观众奖。 Fruit Gathering (Thit-thee Khu) 水晶地球仪·最佳影片 缅甸、捷克、法国 Aung Phyoe 官方获奖公告未单列 The Guest (Gæsten) 评审团特别奖 最佳导演（Mads Mengel） Mads Mengel A Happy Family 最佳女演员（Anna Schinz） Pipes 最佳男演员（Ghassan Saad） Bára - Diary of a Rockstar Právo观众奖 捷克"
     },
     {
@@ -694,7 +568,6 @@
       "intro": "中东欧重要国际电影节，关注新导演、世界电影与地区电影生态。",
       "officialUrl": "https://wff.pl/",
       "archiveUrl": "https://wff.pl/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -703,10 +576,6 @@
         "sourceUrl": "https://wff.pl/en/news/42-winners"
       },
       "sortOrder": 80,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 4,
-      "workRecordCount": 0,
-      "recordCount": 4,
       "searchTerms": "warsaw 华沙国际电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 中东欧重要国际电影节，关注新导演、世界电影与地区电影生态。 1985 2026 第42届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方获奖公告汇总四个竞赛单元及独立评审团奖项。 收录华沙大奖、导演、表演及波兰电影学院奖。 What Belongs to Others 华沙大奖 波兰 Grzegorz Dębowski Suzhou Quartet 最佳导演（Cai Chengjie） 中国 Cai Chengjie Through the Wall 评审团特别奖·表演 官方获奖公告未单列 Maria Dębska Josephine 波兰电影学院奖 美国 Beth de Araújo"
     },
     {
@@ -721,7 +590,6 @@
       "intro": "波罗的海地区重要国际电影节，关注国际新片、类型电影与新锐作者。",
       "officialUrl": "https://poff.ee/",
       "archiveUrl": "https://poff.ee/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -730,10 +598,6 @@
         "sourceUrl": "https://poff.ee/en/news/p-oe-ff-30-announced-the-winners/"
       },
       "sortOrder": 90,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 28,
-      "workRecordCount": 0,
-      "recordCount": 28,
       "searchTerms": "tallinn 塔林黑夜电影节 欧洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 波罗的海地区重要国际电影节，关注国际新片、类型电影与新锐作者。 1997 2026 第30届（2026） 已按官方获奖公告录入主要竞赛与特别奖项，覆盖多单元，不将入围影片计作获奖。 官方竞赛评审团包括Sir Christopher Hampton、David Stump、Julie Billy、Tiina Tauraite、Myriam Sassine；各单元评审团名单见官方获奖公告。 收录官方竞赛、首部长片、Critics’ Picks、Rebels with a Cause、波罗的海、纪录片、NETPAC、FIPRESCI、观众奖及Free World Award。 On Top of the Cliff 官方竞赛·最佳影片大奖；最佳女演员（Bianca Buchelli） 墨西哥、秘鲁、瑞士 Enrica Perez A Job Well Done 官方竞赛·最佳导演（Fred Baillif） 瑞士 Fred Baillif 官方获奖公告未单列 One Sweet Hour 官方竞赛·最佳摄影（Owen McPolin） 爱尔兰 The Matriarch 官方竞赛·最佳剧本（Alison Kuhn） 德国 Alison Kuhn The Assignment 官方竞赛·最佳男演员（Mathisse De Sutter） 比利时、德国、荷兰 Caballé 官方竞赛·最佳原创配乐及最佳艺术指导 西班牙、比利时 When She Hears the Bells 首部长片竞赛·最佳影片 法国、德国、比利时 Chabname Zariab Lionheart 首部长片竞赛·最佳导演（Nagieb Khaja） 丹麦 Nagieb Khaja Exotic 首部长片竞赛·评审团特别奖 波兰 Sonia Orlewicz-Zakrzewska Oblivion 立陶宛 Danielius Minkevičius One Month Critics’ Picks竞赛·最佳影片 保加利亚、罗马尼亚、西班牙 Maya Vitkova-Kosev The Great Family Critics’ Picks竞赛·最佳导演（Matías Meyer） 墨西哥、意大利 Matías Meyer Pop Pop Rebels with a Cause竞赛·最佳影片 美国 Dylan Stephen Levers Night Vision Rebels with a Cause竞赛·最佳导演（Christopher Yates） 比利时 Christopher Yates How to Divorce during the War 波罗的海电影竞赛·最佳影片 立陶宛、卢森堡、爱尔兰、捷克 Andrius Blaževičius The Child 波罗的海电影竞赛·最佳导演（Linda Olte） 拉脱维亚、立陶宛 Linda Olte Vesna 波罗的海电影竞赛·最佳联合制片人奖 法国、立陶宛、爱沙尼亚 The War We Carry Doc@PÖFF国际竞赛·最佳影片 Kaspar Astrup Schröder Child of Sinai Doc@PÖFF国际竞赛·最佳摄影（Loup Bureau） 埃及、法国 Father's House Doc@PÖFF国际竞赛·特别奖 Adam Nielsen、Andreas Koefoed、Eva Mulvad La Pietà Doc@PÖFF波罗的海竞赛·最佳影片 冰岛、立陶宛、西班牙 Pepe Andreu、Rafa Molés Riga, My Love Doc@PÖFF波罗的海竞赛·特别奖 Karolina Peterson White as Salt NETPAC评审团奖 土耳其 Murat Eroğlu Princess FIPRESCI影评人奖 厄瓜多尔、墨西哥、阿根廷、秘鲁、玻利维亚 Christian Rojas The Incomer 观众奖 英国、爱尔兰 Louis Paxton No Paradise If You Are Killed by a Woman Free World Award 挪威、伊拉克、阿联酋、瑞典 Halkawt Mustafa Arrow for a Stone Heart Rebels with a Cause竞赛·特别提及 巴西 Luiza Calagian If Only Rebels with a Cause竞赛·最佳短片 Ada Güvenir"
     },
     {
@@ -748,7 +612,6 @@
       "intro": "英国重要国际电影节，展示全球年度影片与英国本土创作。",
       "officialUrl": "https://www.bfi.org.uk/london-film-festival",
       "archiveUrl": "https://www.bfi.org.uk/london-film-festival",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -757,10 +620,6 @@
         "sourceUrl": "https://www.bfi.org.uk/london-film-festival/news/competition-winners-announced-70th-bfi-london-film-festival/"
       },
       "sortOrder": 100,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 4,
-      "workRecordCount": 0,
-      "recordCount": 4,
       "searchTerms": "bfi-london 英国电影协会伦敦电影节 欧洲 电影节展 国际重要展映 国际重要节展 英国重要国际电影节，展示全球年度影片与英国本土创作。 1957 2026 第70届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方获奖公告列出Official Competition、First Feature、Documentary及Short Film四个竞赛单元。 收录最佳影片、萨瑟兰奖、格里尔森奖与短片奖。 Imperium 官方竞赛·最佳影片 官方获奖公告未单列 Sergei Loznitsa 9 Temples to Heaven 首部长片竞赛·萨瑟兰奖 泰国 Sompot Chidgasornpongse Concrete Land 纪录片竞赛·格里尔森奖 Asmahan Bkerat Aman 短片竞赛·最佳短片 Rahul Roye"
     },
     {
@@ -775,7 +634,6 @@
       "intro": "波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。",
       "officialUrl": "https://www.nowehoryzonty.pl/",
       "archiveUrl": "https://www.nowehoryzonty.pl/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -784,10 +642,6 @@
         "sourceUrl": "https://www.nowehoryzonty.pl/menu.do?id=4073&lang=en"
       },
       "sortOrder": 110,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 3,
-      "workRecordCount": 0,
-      "recordCount": 3,
       "searchTerms": "new-horizons 新视野国际电影节 欧洲 电影节展 作者电影专项 国际重要节展 波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。 2001 2026 第26届（2026） 已录入官方国际竞赛Grand Prix、特别提及及观众奖。 国际竞赛评审团由Ashley Clark、Jessica Kiang、Caroline von Kühn、Beatrice Loayza、Maciej Nowicki组成。 收录New Horizons International Competition Grand Prix、评审团特别提及及观众奖。 Dry Leaf 国际竞赛·Grand Prix 德国、格鲁吉亚 Aleksandre Koberidze Once Upon a Time in Harlem 国际竞赛·特别提及 美国 William Greaves、David Greaves 官方公告未单列 La Gradiva 国际竞赛·观众奖 法国 Marine Atlan"
     },
     {
@@ -802,7 +656,6 @@
       "intro": "意大利重要作者电影节，关注独立电影、新导演与电影语言探索。",
       "officialUrl": "https://www.torinofilmfest.org/",
       "archiveUrl": "https://www.torinofilmfest.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -811,10 +664,6 @@
         "sourceUrl": "https://www.torinofilmfest.org/en/44tff-official-awards-winners/"
       },
       "sortOrder": 120,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 12,
-      "workRecordCount": 0,
-      "recordCount": 12,
       "searchTerms": "torino 都灵电影节 欧洲 电影节展 作者电影专项 FIAPF认证节展 意大利重要作者电影节，关注独立电影、新导演与电影语言探索。 1982 2026 第44届（2026） 已录入官方获奖公告中的主要奖项；未公开字段明确标注。 长片竞赛评审团由Francesca Archibugi担任主席；纪录片与短片另设评审团。 收录长片、纪录片、短片竞赛及FIPRESCI奖。 L’Espèce Explosive 长片竞赛·最佳影片 法国 Sarah Arnold Girl in the Night 长片竞赛·评审团特别奖 克罗地亚 Luka Marčetić Butterfly 长片竞赛·最佳表演1（Renate Reinsve、Helene Bjørnebye） 官方获奖公告未单列 The Last Day 长片竞赛·最佳表演2（Alicia Vikander、Victoria Pedretti） Paradise 长片竞赛·最佳剧本（Jérémy Comte、Will Niava） Jérémy Comte Jérémy Comte、Will Niava Truly Naked 长片竞赛·特别提及 Muriel d’Ansembourg Dream of Another Summer 纪录片竞赛·最佳影片 西班牙、黎巴嫩 Irene Bartolomé Les Survivants du Che 纪录片竞赛·评审团特别奖 Christophe Dimitri Réveille Qué tú hace? 短片竞赛·最佳影片（并列） Carolina Meza Torres Monochrome Justice Rutikara Madre Mía 短片竞赛·评审团特别奖 Mónica G. Carter Les Clochettes de Kaboul FIPRESCI国际影评人奖 Chabname Zariab"
     },
     {
@@ -829,7 +678,6 @@
       "intro": "东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。",
       "officialUrl": "https://www.sff.ba/",
       "archiveUrl": "https://www.sff.ba/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -838,10 +686,6 @@
         "sourceUrl": "https://www.sarajevofilmfestival.ba/en/news/13163/awards-of-the-32nd-sarajevo-film-festival"
       },
       "sortOrder": 130,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 12,
-      "workRecordCount": 0,
-      "recordCount": 12,
       "searchTerms": "sarajevo 萨拉热窝电影节 欧洲 电影节展 地区综合节展 国际重要节展 东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。 1995 2026 第32届（2026） 已录入官方获奖资料；未公开的影片字段明确标注。 剧情长片竞赛评审团由Emily Watson担任主席；其他单元另设评审团。 收录Heart of Sarajevo剧情长片、纪录片、短片、学生片及青年视角奖项。 Everytime Heart of Sarajevo·最佳剧情长片 奥地利、德国 Sandra Wollner Supporting Role Heart of Sarajevo·最佳导演（Ana Urushadze） 格鲁吉亚、爱沙尼亚、土耳其 Ana Urushadze 官方获奖公告未单列 17 Heart of Sarajevo·最佳女演员（Eva Kostić） 北马其顿、塞尔维亚、斯洛文尼亚 You Don’t Belong Here Heart of Sarajevo·最佳男演员（Adrian Văncică） 罗马尼亚 To Hold a Mountain Heart of Sarajevo·最佳纪录长片 塞尔维亚、法国 Biljana Tutorov、Petar Glomazić Holy Defiance Heart of Sarajevo·最佳短纪录片 克罗地亚 Karla Jelić The Ferry Flows Heart of Sarajevo·评审团特别奖 Zhora Papoian Nobody Said Anything Heart of Sarajevo·最佳短片 Tamara Todorović Porkatal Heart of Sarajevo·短片特别提及 Sis Gurdal Unwellness Heart of Sarajevo·最佳学生影片 Reka Pinczes Skateboarding Is Not for Girls 青年视角特别奖 北马其顿、比利时、斯洛文尼亚、克罗地亚 Dina Duma Don’t Ask Me If I Killed 青年视角特别提及 罗马尼亚、荷兰、德国、乌克兰 Helena Maksyom"
     },
     {
@@ -856,7 +700,6 @@
       "intro": "希腊重要国际电影节，关注欧洲及地中海地区电影与新导演。",
       "officialUrl": "https://www.filmfestival.gr/",
       "archiveUrl": "https://www.filmfestival.gr/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -865,10 +708,6 @@
         "sourceUrl": "https://filmfestival.gr/en/tiff/newsroom/ta-brabeia-toy-67oy-festibal-kinhmatografoy-8essalonikhs/"
       },
       "sortOrder": 140,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 4,
-      "workRecordCount": 0,
-      "recordCount": 4,
       "searchTerms": "thessaloniki 塞萨洛尼基国际电影节 欧洲 电影节展 地区综合节展 国际重要节展 希腊重要国际电影节，关注欧洲及地中海地区电影与新导演。 1960 2026 第67届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方闭幕新闻稿公布Arrivals、Meet the Neighbors+及Film Forward三大竞赛单元结果。 收录三个竞赛单元的金亚历山大奖项及表演奖。 A Day in the Life of Jo: Chapter Phaedra Arrivals国际竞赛·金亚历山大奖 希腊 Jacqueline Lentzou Dua Meet the Neighbors+国际竞赛·金亚历山大奖 科索沃 Blerta Basholli I Plant My Hand in the Garden Film Forward国际竞赛·金亚历山大奖 官方获奖公告未单列 Boris Hadžija、Hoda Taheri Les Indes Arrivals国际竞赛·最佳导演（Pauline Julier、Nicolas Chapoulier） Pauline Julier、Nicolas Chapoulier"
     },
     {
@@ -883,7 +722,6 @@
       "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。",
       "officialUrl": "https://sitgesfilmfestival.com/",
       "archiveUrl": "https://sitgesfilmfestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -892,10 +730,6 @@
         "sourceUrl": "https://sitgesfilmfestival.com/en/edition/award-winners"
       },
       "sortOrder": 150,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "sitges 锡切斯国际奇幻电影节 欧洲 电影节展 类型电影专项 FIAPF认证节展 世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。 1968 2026 第59届（2026） 已录入官方获奖资料；未公开的影片字段明确标注。 官方竞赛、Noves Visions、Òrbita、Anima’t、Brigadoon及影评人等单元分别设奖。 收录Fantàstic主竞赛及重要单元奖、Méliès、FIPRESCI和观众奖。 Sanguine Fantàstic主竞赛·最佳长片 官方获奖公告未单列 Drag Fantàstic主竞赛·评审团特别奖 Greg Yagolnitzer、Raviv Ullman Ghost in the Cell Fantàstic主竞赛·最佳导演（Joko Anwar） 印度尼西亚 Joko Anwar The Spiral Fantàstic主竞赛·最佳女演员（Jasmine Trinca）；Méliès d’Argent最佳奇幻长片 意大利、法国、比利时 Paolo Strippoli The Birthday Party (Historias de la noche) Fantàstic主竞赛·最佳男演员（Benoît Magimel） Buddy Fantàstic主竞赛·最佳剧本（Casper Kelly、Jamie King） Casper Kelly、Jamie King Mondo Boys Fantàstic主竞赛·最佳摄影 Colony Fantàstic主竞赛·最佳音乐 韩国 Hong Jeong-ho Man Eating Pussy Fantàstic主竞赛·最佳特殊、视觉或化妆效果 Emily Lawson Leviticus Fantàstic主竞赛·最佳短片；Citizen Kane最佳新导演 Adrian Chiarella Hen Noves Visions单元·最佳影片 The Flesh Dress Anima’t单元·最佳动画短片 Joachim Hérissé We Are Aliens Anima’t单元·最佳动画长片 Kohei Kadowaki The Last Snow Brigadoon·Paul Naschy最佳短片 Rodolphe Bouquet-Populus The Incomer José Luis Guarner FIPRESCI奖 英国、爱尔兰 Louis Paxton Wildwood Fantàstic主竞赛·最佳长片观众大奖 美国 Travis Knight"
     },
     {
@@ -910,7 +744,6 @@
       "intro": "全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。",
       "officialUrl": "https://www.annecyfestival.com/",
       "archiveUrl": "https://www.annecyfestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -919,10 +752,6 @@
         "sourceUrl": "https://www.annecyfestival.com/en/the-festival/2026-awards"
       },
       "sortOrder": 160,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 32,
-      "workRecordCount": 0,
-      "recordCount": 32,
       "searchTerms": "annecy 安纳西国际动画电影节 欧洲 电影节展 动画专项 FIAPF A类（2026新体系） 全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。 1960 2026 2026届 已录入长片、短片、TV与委托制作、毕业作品、沉浸式及特别奖项；获奖信息以官方年度奖项页为准，部分影片主创字段以官方影片页补充。 官方页面公布动画长片、短片、电视与委托制作、毕业作品、沉浸式作品及特别奖。 本条优先记录官方主奖类别；动画作品的导演、国家等未在奖项汇总页列出的字段明确标注待核验。 A Long Goodbye 水晶奖·最佳沉浸式作品 Festivals Connexion奖·最佳沉浸式作品 官方获奖页面未列 A New Dawn Contrechamp单元·评审团奖 官方影片资料未单列 Ball Face 水晶奖·最佳毕业作品 Because Today Is Saturday 安纳西市政府奖 Blaise Contrechamp单元·大奖 Brave Cat Annecy Presents·观众奖 智利 Gabriel Osorio CORE DUMP Off-Limits奖 Creation Vimeo Staff Pick短片奖 Decorado Paul Grimault奖 Dying Embers 毕业作品评审团奖 Eclosión 午夜短片奖 Eco Beat 委托影片评审团奖 Gently Lotte Reiniger奖 God Is Shy 动画短片评审团奖及观众奖 短片观众奖 SACEM奖·最佳短片原创配乐 法国 Jocelyn Charles Hold It Together André Martin奖·最佳法国短片 冰岛、法国、比利时 Fan Sissoko I Have a Titmouse WTF评审团特别提及 Into the Forest Young Audience Award 瑞士 Antonin Niclass Cécile Vargaftig、Antonin Niclass Iron Boy 评审团奖·最佳动画长片 Gan基金会发行奖 长片观众奖 My Bellyaching Skin Alexeïeff–Parker奖 Paper Trail 水晶奖·最佳动画短片 美国 Don Hertzfeldt Piccolo Piccolo CANAL+ Junior评审团奖 法国、瑞士 Marta Gennari Please Jean-Luc Xiberras奖·最佳首部短片 Song of the Storms TV特别节目评审团奖 Takopi’s Original Sin TV系列评审团奖 日本 Shingo Natsume The 12 Inch Pianist 华纳兄弟动画奖·最佳毕业作品 The Broos TV制作观众奖 The Violinist 水晶奖·最佳动画长片 SACEM奖·最佳长片原创配乐 Uka-uka ARTE奖·最佳欧洲短片 爱沙尼亚 Henri Veermäe Unloved 水晶奖·最佳委托影片 Voooooo---Peeeeee--- You Are Not Part of the Cake Titmouse WTF奖 The Great Dreamscape 水晶奖·最佳TV制作"
     },
     {
@@ -937,7 +766,6 @@
       "intro": "全球短片创作、产业交流与发行的重要枢纽。",
       "officialUrl": "https://www.clermont-filmfest.org/",
       "archiveUrl": "https://www.clermont-filmfest.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -946,10 +774,6 @@
         "sourceUrl": "https://www.lecourt-clermont.org/en/winners/"
       },
       "sortOrder": 170,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 23,
-      "workRecordCount": 0,
-      "recordCount": 23,
       "searchTerms": "clermont 克莱蒙费朗国际短片电影节 欧洲 电影节展 短片专项 FIAPF A类（2026新体系） 全球短片创作、产业交流与发行的重要枢纽。 1979 2026 第48届（2026） 已依据官方获奖档案录入国际、国家、Lab与XR竞赛主要获奖影片。 国际、国家、Lab及XR竞赛分别设立评审团和专业奖项。 收录国际竞赛、国家竞赛、Lab、XR及学生、观众、动画、纪录片等奖项。 Cœur Bleu (Blue Heart) 国际竞赛·Grand Prix 海地、法国 Samuel Suffren Buah (The Fruit) 国际竞赛·评审团特别奖 Queer评审团特别提及 新加坡 Jen Nee Lim A Shot at Art 国际竞赛·观众奖 荷兰 Ilke Paddenburg 官方获奖公告未单列 Breaking Walls 国际竞赛·最佳动画 荷兰、挪威、比利时 Jan-Dirk Bouw Buda 国际竞赛·最佳欧洲影片 学生评审团特别提及 比利时 Raphaël Kaddour Casi Septiembre (Close to September) 国际竞赛·最佳表演（Ana Barja） 西班牙 Lucia G. Romero Bleat! 国际竞赛·学生奖 马来西亚、菲律宾 Ananth Subramaniam We Were Here 国际竞赛·Canal+ / Ciné+ OCS奖 印度 Pranav Bhasin Birthmark 国际竞赛·最佳Queer短片 黎巴嫩、法国、克罗地亚 George Peter Barbari Intersecting Memory 国家竞赛·Grand Prix 法国、巴勒斯坦 Shayma’ Awawdeh Du Pain et des Jeux (Bread and Games) 国家竞赛·评审团特别奖 Fernand-Raynaud最佳喜剧奖 法国、比利时 Judith Longuet-Marx、Léa Tarral Veuillez patienter 国家竞赛·观众奖 Canal+奖 法国 Solal Bouloudnine Sulaimani 国家竞赛·最佳法语动画 Vinnie Ann Bose Sous les ruines 国家竞赛·最佳首部或第二部真人短片 Nadhir Bouslama Curiosity on Planet Mars 国家竞赛·最佳原创配乐（Amélie Bonfils） Tommy Baron Murs (Walls) 国家竞赛·学生奖 Basile Charpentier Dieu est timide (God Is Shy) Lab竞赛·Grand Prix Jocelyn Charles L’Mina Lab竞赛·评审团特别奖 法国、摩洛哥 Randa Maroufi Soixante-sept millisecondes Lab竞赛·观众奖 Festivals Connexion奖 Fleuryfontaine Lengua Muerta (Dead Tongue) Lab竞赛·学生奖 智利 José Jiménez UM Lab竞赛·Adobe最佳特效奖 Nieto O Rio de Janeiro Continua Lindo (Rio Remains Beautiful) Lab竞赛·最佳纪录片 评审团特别提及 比利时、巴西、瑞士 Felipe Casanova A Long Goodbye XR竞赛·最佳XR影片 比利时、荷兰、卢森堡 Victor Maes、Kate Voet"
     },
     {
@@ -964,7 +788,6 @@
       "intro": "全球纪录片领域重要节展，关注作者纪录片与非虚构影像创新。",
       "officialUrl": "https://www.idfa.nl/",
       "archiveUrl": "https://www.idfa.nl/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -973,10 +796,6 @@
         "sourceUrl": "https://professionals.idfa.nl/stories/celebrating-the-idfa-2026-award-winners/"
       },
       "sortOrder": 180,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 13,
-      "workRecordCount": 0,
-      "recordCount": 13,
       "searchTerms": "idfa 阿姆斯特丹国际纪录片电影节 欧洲 电影节展 纪录片专项 国际重要节展 全球纪录片领域重要节展，关注作者纪录片与非虚构影像创新。 1988 2026 第39届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方获奖公告列出International、Envision、DocLab及短片等竞赛单元评审团与结果。 收录国际竞赛、Envision、沉浸式非虚构、数字叙事及短纪录片主要奖项。 The Year of the Ghost 国际竞赛·最佳影片 国际竞赛·最佳剪辑 最佳荷兰影片 荷兰、中国 Louis HotHotHot Memories of Lightning Envision竞赛·最佳影片 杰出艺术贡献奖 法国、意大利 Riccardo Giacconi Bardi 国际竞赛·最佳摄影 摩洛哥 Tala Hadid Being in You DocLab·沉浸式非虚构最佳作品 波兰 Michał Stankiewicz 官方获奖公告未单列 All the Downtime DocLab·数字叙事奖 荷兰、比利时 Ant Hampton The Clearing Beeld & Geluid IDFA ReFrame Award 荷兰、印度尼西亚 Sabine Groenewegen Hazara Town 国际竞赛·特别提及 最佳首部长片奖 FIPRESCI奖 比利时、澳大利亚、德国 Khadim Dai Lonan Tché 国际竞赛·最佳导演（Joël Richmond Mathieu Akafou） Joël Richmond Mathieu Akafou The Black Box Is Orange Envision竞赛·最佳导演（Yuula Benivolski） Yuula Benivolski Memories Envision竞赛·特别提及 Anna Falguères all that appears solid is built on blood 最佳短纪录片 Izdihar Afyouni、Gelare Khoshgozaran A Modern Roma Fairytale 最佳荷兰影片·特别提及 Raluca Lupaşcu Revolutionaries Never Die ReFrame Award·特别提及 Mohanad Yaqubi"
     },
     {
@@ -991,7 +810,6 @@
       "intro": "欧洲重要纪录片节展，关注艺术表达、现实议题和跨媒介非虚构作品。",
       "officialUrl": "https://cphdox.dk/",
       "archiveUrl": "https://cphdox.dk/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1000,10 +818,6 @@
         "sourceUrl": "https://cphdox.dk/here-are-all-the-award-winners-of-cphdox-2026/"
       },
       "sortOrder": 190,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 10,
-      "workRecordCount": 0,
-      "recordCount": 10,
       "searchTerms": "cphdox 哥本哈根国际纪录片电影节 欧洲 电影节展 纪录片专项 国际重要节展 欧洲重要纪录片节展，关注艺术表达、现实议题和跨媒介非虚构作品。 2003 2026 2026届 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方获奖公告公布DOX:AWARD、NEW:VISION、F:ACT等竞赛单元结果。 收录国际竞赛及纪录片、互动影像等主要奖项。 Whispers in May DOX:AWARD·最佳影片 中国香港、荷兰、韩国、瑞典 Dongnan Chen The Cord DOX:AWARD·特别提及 法国 Nolwenn Hervé Compact Disc NEW:VISION单元·最佳影片 中国香港、英国 Rico Wong Local Sensations NEW:VISION单元·特别提及 泰国 Tulapop Saenjaroen Just Look Up F:ACT单元·最佳影片 美国、丹麦 Emma Wall、Betsy Hershey 官方获奖公告未单列 The Great Experiment F:ACT单元·特别提及 美国、墨西哥 Stephen Maing、Eric Daniel Metzgar Dream of Another Summer NEXT:WAVE·最佳影片 西班牙、黎巴嫩 Irene Bartolomé The Phantom Pain of Rojava HUMAN:RIGHTS·最佳影片 瑞典、挪威 Maryam Embrahimi The Secret Reading Club of Kabul NORDIC:DOX·最佳影片 芬兰、挪威 Shakiba Adil、Elina Hirvonen Amazomania FIPRESCI影评人奖 瑞典、丹麦、法国 Nathan Grossman"
     },
     {
@@ -1018,7 +832,6 @@
       "intro": "历史悠久的纪录片与动画节展，重视非虚构影像和动画纪录片。",
       "officialUrl": "https://www.dok-leipzig.de/",
       "archiveUrl": "https://www.dok-leipzig.de/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1027,10 +840,6 @@
         "sourceUrl": "https://www.dok-leipzig.de/en"
       },
       "sortOrder": 200,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 3,
-      "workRecordCount": 0,
-      "recordCount": 3,
       "searchTerms": "dok-leipzig 莱比锡国际纪录片与动画电影节 欧洲 电影节展 纪录片与动画 国际重要节展 历史悠久的纪录片与动画节展，重视非虚构影像和动画纪录片。 1955 2026 第69届（2026） 已录入官方获奖资料；未公开的影片字段明确标注。 国际纪录片竞赛评审团由Diana El Jeiroudi、Ivan Ramljak、Raul Niño Zambrano组成。 收录Golden Dove与Silver Dove主要获奖影片；其余合作奖项待逐项核验。 Letters from the Silenced Country 国际纪录片竞赛·Golden Dove最佳长片 官方获奖公告未单列 Andrei Kutsila They’re Here 国际纪录片竞赛·Golden Dove最佳短片 美国 Laura Poitras、Rachel Lauren Mueller Concrete Land 国际纪录片竞赛·Silver Dove最佳长片 Asmahan Bkerat"
     },
     {
@@ -1045,7 +854,6 @@
       "intro": "英国重要纪录片节展与行业市场，聚焦纪录片创作、发行和新形式。",
       "officialUrl": "https://www.sheffdocfest.com/",
       "archiveUrl": "https://www.sheffdocfest.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1054,10 +862,6 @@
         "sourceUrl": "https://www.sheffdocfest.com/news/announcing-our-2026-sheffield-docfest-award-winners"
       },
       "sortOrder": 210,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 5,
-      "workRecordCount": 0,
-      "recordCount": 5,
       "searchTerms": "sheffield 谢菲尔德纪录片节 欧洲 电影节展 纪录片专项 国际重要节展 英国重要纪录片节展与行业市场，聚焦纪录片创作、发行和新形式。 1994 2026 第33届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方公告公布International、International First Feature、International Short Film等竞赛单元获奖结果。 收录国际竞赛、首部长片、短片及观众奖。 Filthy (Sucia – Per què no vas fer res?) 国际竞赛·评审团大奖 西班牙 Bàrbara Mestanza、Marc Pujolar Magma 国际首部长片竞赛·评审团大奖 官方获奖公告未单列 Maybe Tomorrow 国际短片竞赛·评审团大奖 Waad Al-Kateab、Wafa Mustafa Ultimate Thunder 观众奖 The Long Cuban Night Tim Hetherington奖 Sergio Fernandez Borras"
     },
     {
@@ -1072,7 +876,6 @@
       "intro": "世界重要短片电影节之一，关注短片创作、青年作者与影像实验。",
       "officialUrl": "https://tamperefilmfestival.fi/",
       "archiveUrl": "https://tamperefilmfestival.fi/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1081,10 +884,6 @@
         "sourceUrl": "https://tamperefilmfestival.fi/en/industry/competitions/awarded-films-2026/"
       },
       "sortOrder": 220,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 8,
-      "workRecordCount": 0,
-      "recordCount": 8,
       "searchTerms": "tampere 坦佩雷电影节 欧洲 电影节展 短片专项 FIAPF认证节展 世界重要短片电影节之一，关注短片创作、青年作者与影像实验。 1969 2026 2026届 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 国际竞赛、国家竞赛及Generation XYZ单元分别设立评审团与奖项。 收录国际竞赛大奖、动画、剧情、纪录片、观众奖与部分国家竞赛荣誉。 Inherited Silence 国际竞赛·大奖 格鲁吉亚 Mariam Khatchvani SON 国际竞赛·最佳纪录片 瑞典 Leona Cauklija 官方获奖公告未单列 Unanimated Strangers 国际竞赛·最佳动画 爱尔兰 Róisín Kelly Uragshaa Harsan Tsonh 国际竞赛·最佳剧情片 法国、蒙古 Lkhagvadulam Purev-Ochir It Lives Under the Snow 欧洲短片候选奖 阿塞拜疆、新加坡 Igor Smola Living Despite Them 国际竞赛·观众奖 巴勒斯坦 Antonia Colodro、Alaa Hathleen Too Blue a Sky 国家竞赛·30分钟以下主奖 芬兰 Risto-Pekka Blom Dieu est timide Generation XYZ·最佳类型片 法国 Jocelyn Charles"
     },
     {
@@ -1099,7 +898,6 @@
       "intro": "由美国电影艺术与科学学院主办的年度电影奖项。自1929年首届颁奖以来，奖项覆盖最佳影片、导演、表演、编剧、技术部门、纪录片与动画等类别。奥斯卡并非电影节竞赛，不设单一评审团；获奖结果由学院相应成员依规则投票产生。",
       "officialUrl": "https://www.oscars.org/oscars",
       "archiveUrl": "https://awardsdatabase.oscars.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1108,10 +906,6 @@
         "sourceUrl": "https://awardsdatabase.oscars.org/"
       },
       "sortOrder": 1,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 14,
-      "workRecordCount": 0,
-      "recordCount": 14,
       "searchTerms": "oscars 奥斯卡金像奖（美国电影艺术与科学学院奖） 北美 电影奖项 国际电影奖项 全球主流电影奖项 由美国电影艺术与科学学院主办的年度电影奖项。自1929年首届颁奖以来，奖项覆盖最佳影片、导演、表演、编剧、技术部门、纪录片与动画等类别。奥斯卡并非电影节竞赛，不设单一评审团；获奖结果由学院相应成员依规则投票产生。 1929 2026 第98届（2026） 已录入第98届奥斯卡主要获奖影片。奥斯卡为学院奖项而非电影节竞赛，评选机制与节展评审团不同。 第98届（表彰2025年上映影片） 美国电影艺术与科学学院相应分支及合资格成员依各奖项规则投票；非评审团制。 学院未设官方年度主题。 One Battle After Another（《一战再战》） 最佳影片 最佳导演（保罗·托马斯·安德森） 最佳改编剧本（保罗·托马斯·安德森） 最佳男配角（西恩·潘） 最佳剪辑 最佳选角 美国 保罗·托马斯·安德森 Sinners（《罪人》） 最佳原创剧本（瑞恩·库格勒） 最佳男主角（迈克尔·B·乔丹） 最佳摄影 最佳原创配乐 瑞恩·库格勒 KPop Demon Hunters（《K-POP：猎魔女团》） 最佳动画长片 最佳原创歌曲（Golden） 玛吉·康、克里斯·阿佩尔汉斯 待核验（须依据影片片尾编剧署名确认） Frankenstein（《弗兰肯斯坦》） 最佳制作设计 最佳服装设计 最佳化妆与发型设计 美国、墨西哥 吉尔莫·德尔·托罗 Hamnet（《哈姆奈特》） 最佳女主角（杰西·巴克利） 英国、美国 赵婷 赵婷、玛吉·奥法雷尔 F1（《F1：狂飙飞车》） 最佳音响 约瑟夫·科辛斯基 埃伦·克鲁格 Avatar: Fire and Ash（《阿凡达：火与烬》） 最佳视觉效果 詹姆斯·卡梅隆 詹姆斯·卡梅隆、瑞克·杰法、阿曼达·西尔弗等 Sentimental Value（《情感价值》） 最佳国际影片（挪威代表作） 挪威 约阿希姆·提尔 约阿希姆·提尔、埃斯基尔·沃格特 Mr. Nobody Against Putin 最佳纪录长片 丹麦、捷克等 大卫·博伦斯坦 非虚构纪录作品；传统编剧署名待核验 All the Empty Rooms 最佳纪录短片 乔舒亚·塞夫特尔 非虚构纪录短片；传统编剧署名待核验 The Girl Who Cried Pearls 最佳动画短片 加拿大 克里斯·拉维斯、麦切克·什切尔博夫斯基 The Singers 最佳真人短片（并列） 萨姆·A·戴维斯 萨姆·A·戴维斯、杰克·皮亚特 Two People Exchanging Saliva 法国 亚历山大·辛格、娜塔莉·穆斯特亚塔 Weapons（《凶器》） 最佳女配角（艾米·马迪根） 扎克·克雷格"
     },
     {
@@ -1126,20 +920,15 @@
       "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
       "officialUrl": "https://www.tiff.net/",
       "archiveUrl": "https://www.tiff.net/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
         "edition": "第51届（2026）",
-        "note": "官方闭幕视频与加拿大新闻社报道确认主要人民选择奖及Platform Prize结果，已录入5项可核验的主要获奖记录。Short Cuts、FIPRESCI、NETPAC及其他专项奖项仍待逐项核对，因此本届状态仍标记为“获奖档案待补录”，不将部分名单误标为完整档案。",
+        "note": "官方闭幕视频与加拿大新闻社报道可确认人民选择奖及Platform Prize的获奖信息，相关获奖记录均保留对应来源。",
         "sourceUrl": "https://www.youtube.com/watch?v=1l73NCsdyFI"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 5,
-      "workRecordCount": 0,
-      "recordCount": 5,
-      "searchTerms": "toronto 多伦多国际电影节 北美 电影节展 国际综合展映 FIAPF A类（2026新体系） 北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。 1976 2026 第51届（2026） 官方闭幕视频与加拿大新闻社报道确认主要人民选择奖及Platform Prize结果，已录入5项可核验的主要获奖记录。Short Cuts、FIPRESCI、NETPAC及其他专项奖项仍待逐项核对，因此本届状态仍标记为“获奖档案待补录”，不将部分名单误标为完整档案。 第51届（2026年9月10日至20日） 人民选择奖由观众投票决定；Platform Prize由评审团评选。当前可核验的官方资料未列出完整评审团成员名单。 官方未公布统一年度主题。本届主要奖项包括人民选择奖、Platform Prize，以及纪录片、午夜疯狂、短片等专项类别。 La Bola Negra People’s Choice Award 西班牙 Javier Calvo、Javier Ambrossi 官方获奖公告未单列 Elsinore People’s Choice Award · International 官方公告未单列 Simon Stone Darlene Love: I Know Where I’ve Been People’s Choice Award · Documentary 美国 Barry Avrich Ladies and Gentlemen, Brian Mulroney People’s Choice Award · Midnight Madness 加拿大 Matthew Rankin Angh Platform Prize Theja Rio"
+      "searchTerms": "toronto 多伦多国际电影节 北美 电影节展 国际综合展映 FIAPF A类（2026新体系） 北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。 1976 2026 第51届（2026） 官方闭幕视频与加拿大新闻社报道可确认人民选择奖及Platform Prize的获奖信息，相关获奖记录均保留对应来源。 第51届（2026年9月10日至20日） 人民选择奖由观众投票决定；Platform Prize由评审团评选。当前可核验的官方资料未列出完整评审团成员名单。 官方未公布统一年度主题。本届主要奖项包括人民选择奖、Platform Prize，以及纪录片、午夜疯狂、短片等专项类别。 La Bola Negra People’s Choice Award 西班牙 Javier Calvo、Javier Ambrossi 官方获奖公告未单列 Elsinore People’s Choice Award · International 官方公告未单列 Simon Stone Darlene Love: I Know Where I’ve Been People’s Choice Award · Documentary 美国 Barry Avrich Ladies and Gentlemen, Brian Mulroney People’s Choice Award · Midnight Madness 加拿大 Matthew Rankin Angh Platform Prize Theja Rio"
     },
     {
       "id": "sundance",
@@ -1153,7 +942,6 @@
       "intro": "美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。",
       "officialUrl": "https://www.sundance.org/festivals/sundance-film-festival/",
       "archiveUrl": "https://www.sundance.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1162,10 +950,6 @@
         "sourceUrl": "https://www.sundance.org/blogs/2026-sundance-film-festival-announces-award-winners/"
       },
       "sortOrder": 20,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 8,
-      "workRecordCount": 0,
-      "recordCount": 8,
       "searchTerms": "sundance 圣丹斯电影节 北美 电影节展 独立电影专项 国际重要节展 美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。 1978 2026 第42届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方获奖公告按美国剧情、美国纪录片、世界电影剧情、世界电影纪录片及NEXT等竞赛单元公布结果。 本届收录主要评审奖、观众奖及NEXT单元奖项；不将所有特别荣誉混作主竞赛奖项。 Josephine 美国剧情片竞赛·评审团大奖 美国剧情片竞赛·观众奖 美国 Beth de Araújo Nuisance Bear 美国纪录片竞赛·评审团大奖 美国、加拿大、英国 Gabriela Osio Vanden、Jack Weisman 官方获奖公告未单列 Shame and Money 世界电影剧情片竞赛·评审团大奖 To Hold a Mountain 世界电影纪录片竞赛·评审团大奖 American Pachuco: The Legend of Luis Valdez 美国纪录片竞赛·观众奖 David Alvarado HOLD ONTO ME (Κράτα Με) 世界电影剧情片竞赛·观众奖 塞浦路斯、丹麦、希腊 Myrsini Aristidou One In A Million 世界电影纪录片竞赛·观众奖 英国 Itab Azzam、Jack MacInnes The Incomer NEXT单元·创新奖 Louis Paxton"
     },
     {
@@ -1180,7 +964,6 @@
       "intro": "林肯中心主办的重要非竞赛电影节，重视电影艺术价值与年度代表作品。",
       "officialUrl": "https://www.filmlinc.org/nyff/",
       "archiveUrl": "https://www.filmlinc.org/nyff/",
-      "archiveStatus": "非竞赛型节展",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1189,10 +972,6 @@
         "sourceUrl": "https://www.filmlinc.org/nyff/"
       },
       "sortOrder": 30,
-      "archiveEditionCount": 0,
-      "filmRecordCount": 0,
-      "workRecordCount": 0,
-      "recordCount": 0,
       "searchTerms": "new-york 纽约电影节 北美 电影节展 国际重要展映 国际重要节展 林肯中心主办的重要非竞赛电影节，重视电影艺术价值与年度代表作品。 1963 2026 第64届（2026） 本节展为非竞赛型策展展映活动，不设传统年度主竞赛奖项；档案以官方片单、策展专题及年度放映资料为主。"
     },
     {
@@ -1207,7 +986,6 @@
       "intro": "以策展品质、年度作者电影发现和口碑传播著称，通常不设传统竞赛奖。",
       "officialUrl": "https://www.telluridefilmfestival.org/",
       "archiveUrl": "https://www.telluridefilmfestival.org/",
-      "archiveStatus": "非竞赛型节展",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1216,10 +994,6 @@
         "sourceUrl": "https://www.telluridefilmfestival.org/"
       },
       "sortOrder": 40,
-      "archiveEditionCount": 0,
-      "filmRecordCount": 0,
-      "workRecordCount": 0,
-      "recordCount": 0,
       "searchTerms": "telluride 特柳赖德电影节 北美 电影节展 国际重要展映 国际重要节展 以策展品质、年度作者电影发现和口碑传播著称，通常不设传统竞赛奖。 1974 2026 第53届（2026） 以策展与首映展映为主，通常不设传统竞赛获奖名单；本条保留届次资料，影片入选不记作获奖。"
     },
     {
@@ -1234,7 +1008,6 @@
       "intro": "纽约重要综合影像节展，覆盖剧情片、纪录片、短片、电视与沉浸式内容。",
       "officialUrl": "https://tribecafilm.com/",
       "archiveUrl": "https://tribecafilm.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1243,10 +1016,6 @@
         "sourceUrl": "https://tribecafilm.com/press-center/festival/press-releases/2026-tribeca-festival-announces-winners"
       },
       "sortOrder": 50,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 6,
-      "workRecordCount": 0,
-      "recordCount": 6,
       "searchTerms": "tribeca 翠贝卡电影节 北美 电影节展 综合节展 国际重要节展 纽约重要综合影像节展，覆盖剧情片、纪录片、短片、电视与沉浸式内容。 2002 2026 第25届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方获奖公告按美国剧情、国际剧情、纪录片、Viewpoints、短片及新导演等竞赛单元公布结果。 收录主要长片竞赛、表演、编剧、纪录片及短片奖。 Cotton Fever 美国剧情长片·创始人奖最佳影片 美国剧情长片·最佳摄影 美国 Daniel Blake Schwartz Jail Time Records 纪录片竞赛·最佳纪录长片 Albert Maysles奖·最佳纪录片新导演 喀麦隆、美国 Dione Roach、Steve Happi 官方获奖公告未单列 Summer of Three 美国剧情长片·最佳表演 美国剧情长片·最佳剧本 波多黎各 Zejtune 国际剧情长片·最佳剧本 马耳他、德国、卡塔尔 Alex Camilleri Crocodile Viewpoints奖 尼日利亚、新西兰 The Critics、Pietra Brettkelly 32B 短片竞赛·最佳剧情短片 埃及 Mohamed Taher"
     },
     {
@@ -1261,7 +1030,6 @@
       "intro": "融合电影、电视、音乐与科技文化，强调新锐内容和跨媒介创新。",
       "officialUrl": "https://www.sxsw.com/festivals/film/",
       "archiveUrl": "https://www.sxsw.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1270,10 +1038,6 @@
         "sourceUrl": "https://sxsw.com/wp-content/uploads/sites/2/2026/10/2026-FTV-Jury-Special-Awards.pdf"
       },
       "sortOrder": 60,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 33,
-      "workRecordCount": 0,
-      "recordCount": 33,
       "searchTerms": "sxsw 西南偏南电影与电视节 北美 电影节展 综合节展 国际重要节展 融合电影、电视、音乐与科技文化，强调新锐内容和跨媒介创新。 1987 2026 第33届（2026） 已录入官方评审奖、特别奖与观众奖；长片、短片、XR各类别均保留原始奖项层级。 官方评审团涵盖叙事长片、纪录长片、短片、动画、午夜短片、XR等单元；各单元评委名单见SXSW Jury & Special Awards原始公告。 本届共展映120部长片、52部短片及20部音乐视频；本档案收录电影、短片、XR评审奖与观众奖，不将音乐人Grulke奖或TV项目奖混入电影获奖名单。 Wishful Thinking 叙事长片竞赛·评审团最佳影片 美国 Graham Parkes The Snake 叙事长片竞赛·评审团表演特别奖（Susan Kent） 爱尔兰 官方获奖公告未单列 Plantman & Blondie: A Dress Up Gang Film 叙事长片竞赛·编剧特别奖 叙事长片竞赛·观众奖 Green Lens Award Robb Boardman Robb Boardman、Cory Loykasek、Donny Divianian、Frankie Quinones Summer 2000: The X-Cetra Story 纪录长片竞赛·评审团最佳影片 Ayden Mayeri The Last Critic 纪录长片竞赛·评审团特别奖 Matty Wishnow Stormbound Miko Lim Over Your Dead Body Headliner单元·观众奖 Jorma Taccone Nick Kocher、Brian McElhaney The Ascent 纪录长片竞赛·观众奖 Edward Drake、Scott Veltri、Francis Cronin Campeón Gabacho Narrative Spotlight·观众奖 墨西哥 Jonás Cuarón Jonás Cuarón、Aura Xilonen Ceremony Documentary Spotlight·观众奖 加拿大 Banchi Hanuse Never After Dark Midnighter·观众奖 美国、日本 Dave Boyle Daughters of the Forest Visions·观众奖 Otilia Portillo Padua Mickey Global·观众奖 Dano García Dano García、Tonatiuh Israel Noah Kahan: Out of Body 24 Beats Per Second·观众奖 Nick Sweeney Cookie Queens Festival Favorite·观众奖 Alysa Nahmias Souvenir 叙事短片竞赛·评审团最佳影片 Renée Marie Petropoulos Supper 叙事短片竞赛·评审团特别奖 Savannah Braswell In The Morning Sun 纪录短片竞赛·评审团最佳影片 菲律宾、美国 Serville Poblete Eructation 纪录短片竞赛·评审团特别奖 Victoria Trow Paper Trail 动画短片竞赛·评审团最佳影片 动画短片竞赛·观众奖 Don Hertzfeldt Hag 动画短片竞赛·评审团特别奖 英国 Anna Ginsburg Tongue Midnight短片竞赛·评审团最佳影片 韩国 Lim Da-seul Man Eating Pussy Midnight短片竞赛·评审团特别奖 Emily Lawson Forcefield of Love Texas短片竞赛·评审团最佳影片 Liz Moskowitz、Riley Engemoen Stalin Boys Texas短片竞赛·评审团群像表演特别奖；Texas短片观众奖 Ora DeKornfeld、Bianca Giaever We Were Here 叙事短片竞赛·观众奖 Redbreast Unhidden Award 印度 Pranav Bhasin I Got My Brother 纪录短片竞赛·观众奖 Victor K. Gabriel The Seeing Eye Dog Who Saw Too Much Midnight短片竞赛·观众奖 Eric Jackowitz Stages SXSW Best of Texas Award Ryan Booth The Peril at Pincer Point NEON Auteur Award Jake Kuhn、Noah Stratton-Twine Body Proxy XR Experience·评审团最佳作品 Danny Cannizzaro、Samantha Gorman The Forgotten War XR Experience·评审团特别奖 韩国、法国 Hayoun Kwon A Long Goodbye Agog Immersive Impact Award 比利时、荷兰、卢森堡 Kate Voet、Victor Maes"
     },
     {
@@ -1288,7 +1052,6 @@
       "intro": "加拿大西海岸重要电影节，覆盖国际剧情片、纪录片与加拿大电影。",
       "officialUrl": "https://viff.org/",
       "archiveUrl": "https://viff.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1297,10 +1060,6 @@
         "sourceUrl": "https://viff.org/festival/awards/viff-2026/"
       },
       "sortOrder": 70,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 12,
-      "workRecordCount": 0,
-      "recordCount": 12,
       "searchTerms": "vancouver 温哥华国际电影节 北美 电影节展 地区综合节展 国际重要节展 加拿大西海岸重要电影节，覆盖国际剧情片、纪录片与加拿大电影。 1982 2026 第45届（2026） 已录入官方获奖公告中的主要奖项；未公开字段明确标注。 VIFF 2026评审团分别评选Summit、Horizon、Tides、Arbutus、Short Forum及Vanguard奖。 收录加拿大与原住民叙事长片、纪录片、短片及国际先锋单元主要奖项。 Nina Roza Summit Award·最佳加拿大/原住民剧情长片 加拿大 Geneviève Dulude-De Celles In the Heart of the South Horizon Award·最佳首部或第二部长片 Nyla Innuksuk Ceremony Tides Award·最佳纪录长片 Banchi Hanuse How We Stand Arbutus Award·最佳卑诗省长片 Marie Clements Pre-Parenting Short Forum Award 官方获奖公告未单列 Yu Yu Hear the Yellow Vanguard Award 土耳其 Banu Sıvacı Strong Son Summit Award·特别提及 Ian Bawa Clubfoot Horizon Award·特别提及 Nathan Donovan Still Night, Burning House Tides Award·特别提及 Carol Nguyen Send the Rain Arbutus Award·特别提及 Hayley Gray、Kaayla Whachell Going Home Short Forum Award·特别提及 Kamal Aljafari That Shadow Fading Vanguard Award·特别提及 Samuel Urbina"
     },
     {
@@ -1315,7 +1074,6 @@
       "intro": "北美重要观众型电影节之一，重视国际影片、独立电影与公众电影教育。",
       "officialUrl": "https://www.siff.net/",
       "archiveUrl": "https://www.siff.net/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1324,10 +1082,6 @@
         "sourceUrl": "https://www.siff.net/festival/archives/festival-2026"
       },
       "sortOrder": 80,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 12,
-      "workRecordCount": 0,
-      "recordCount": 12,
       "searchTerms": "seattle 西雅图国际电影节 北美 电影节展 地区综合节展 国际重要节展 北美重要观众型电影节之一，重视国际影片、独立电影与公众电影教育。 1976 2026 第52届（2026） 已录入官方获奖资料；未公开的影片字段明确标注。 官方竞赛评审团由电影人、记者与行业人士组成；Golden Space Needle由观众投票产生。 收录最佳影片、纪录片、导演、表演、短片及官方竞赛奖。 Edie Arnold is a Loser Golden Space Needle·最佳影片 美国 Megan Rico、Kade Atwood 官方获奖公告未单列 The Life We Leave Golden Space Needle·最佳纪录片 JJ Gerber Silent Friend Golden Space Needle·最佳导演（Ildikó Enyedi） 德国、匈牙利 Ildikó Enyedi Obsession Golden Space Needle·最佳表演（Inde Navarrette） Curry Barker The Gnawer of Rocks Golden Space Needle·最佳短片 加拿大 Louise Flaherty The Big Cheese Lena Sharpe Award·Persistence of Vision Sara Joe Wolansky Mārama 官方竞赛·评审团大奖 新西兰 Taratoa Stappard Burn 官方竞赛·评审团特别提及 日本 Makoto Nagahisa The Garden We Dreamed Ibero-American Competition·评审团大奖 Shape of Momo New Directors Competition·评审团大奖 Lucky Lu New American Cinema·评审团大奖 Birds of War 纪录片竞赛·评审团大奖"
     },
     {
@@ -1342,7 +1096,6 @@
       "intro": "国际电影与奥斯卡国际影片奖季的重要展映平台。",
       "officialUrl": "https://www.psfilmfest.org/",
       "archiveUrl": "https://www.psfilmfest.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1351,10 +1104,6 @@
         "sourceUrl": "https://www.psfilmfest.org/film-festival-2026/awards-and-jury-2026"
       },
       "sortOrder": 90,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "palm-springs 棕榈泉国际电影节 北美 电影节展 国际电影展映 国际重要节展 国际电影与奥斯卡国际影片奖季的重要展映平台。 1990 2026 第37届（2026） 已录入官方获奖公告中的主要奖项；未公开字段明确标注。 FIPRESCI国际评审团及纪录片、伊比利亚美洲、青年电影人、新声新视野等专项评审团。 收录国际剧情片、编剧、表演、纪录片、伊比利亚美洲及短片节主要奖项。 Sirāt FIPRESCI·最佳国际影片 西班牙 Oliver Laxe Oliver Laxe、Santiago Fillol Sentimental Value FIPRESCI·最佳国际剧本 挪威 Joachim Trier Eskil Vogt、Joachim Trier Happy Birthday FIPRESCI·最佳国际首部长片 埃及 Sarah Goher Left-Handed Girl FIPRESCI·最佳国际影片群体表演 中国台湾 Shih-Ching Tsou Shih-Ching Tsou、Sean Baker Father FIPRESCI·最佳国际男演员（Milan Ondrík） 斯洛伐克 Tereza Nvotová Remaining Native Young Cineastes Award 美国 Paige Bethmann Beloved Tropic Desert Views Award 巴拿马 Ana Endara 3670 New Voices New Visions Award 韩国 Joonho Park Natchez 最佳纪录片奖 Suzannah Herbert Runa Simi Ibero-American Award 秘鲁 Augusto Zegarra Fruit ShortFest·Best of the Festival 新加坡 Jen Nee Lim 官方获奖公告未单列 Fačuk ShortFest·最佳动画短片 克罗地亚、斯洛文尼亚 Maida Srabović Water Cooler ShortFest·最佳纪录短片 Emma V.F. Marga en el DF ShortFest·最佳15分钟以上真人短片 墨西哥、美国、多米尼加共和国 Gabriela Ortega We Were Here ShortFest·最佳15分钟及以下真人短片 印度 Pranav Bhasin Agapito ShortFest·最佳国际短片 菲律宾、法国 Arvin Belarmino、Kyla Romero"
     },
     {
@@ -1369,7 +1118,6 @@
       "intro": "北美重要纪录片节展与市场，连接创作者、发行机构和国际观众。",
       "officialUrl": "https://hotdocs.ca/",
       "archiveUrl": "https://hotdocs.ca/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1378,10 +1126,6 @@
         "sourceUrl": "https://hotdocs.ca/news/hd26-awards"
       },
       "sortOrder": 100,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 9,
-      "workRecordCount": 0,
-      "recordCount": 9,
       "searchTerms": "hotdocs 加拿大Hot Docs纪录片节 北美 电影节展 纪录片专项 FIAPF认证节展 北美重要纪录片节展与市场，连接创作者、发行机构和国际观众。 1993 2026 2026届 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方获奖公告公布12项竞赛及行业荣誉，部分观众奖在后续公告中发布。 收录加拿大及国际长片、短片、社会影响纪录片和新锐创作者奖。 My Body Goes to Work 最佳加拿大短纪录片 加拿大 Fernanda Molina Replikka 最佳国际短纪录片 巴西、美国、英国 Pirata Waurá、Heloisa Passos 官方获奖公告未单列 Code of Misconduct Earl A. Glick新锐加拿大导演奖 Sébastien Trahan The Seoul Guardians Bill Nemtin最佳社会影响纪录片奖 韩国 Chul Young Cho、Shin Wan Kim、Jong Woo Kim Paikar 新锐国际电影人奖 荷兰 Dawood Hilmandi Ceremony 加拿大长片纪录片评审团特别奖 Banchi Hanuse The 49th Year 国际长片纪录片评审团特别奖 奥地利、德国、日本 Heidrun Holzfeind Saigon Story: Two Shootings in the Forest Kingdom 最佳加拿大长片纪录片 Kim Nguyen House of Hope 最佳国际长片纪录片 荷兰、巴勒斯坦 Marjolein Busstra"
     },
     {
@@ -1396,7 +1140,6 @@
       "intro": "北美重要类型电影节展，集中展示奇幻、恐怖、动作与亚洲类型电影。",
       "officialUrl": "https://fantasiafestival.com/",
       "archiveUrl": "https://fantasiafestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1405,10 +1148,6 @@
         "sourceUrl": "https://fantasiafestival.com/en/news/the-2026-edition-of-fantasia-international-film-festival-announces-juried-awards-hanna-bergholms-nightborn-takes-top-honors"
       },
       "sortOrder": 110,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 3,
-      "workRecordCount": 0,
-      "recordCount": 3,
       "searchTerms": "fantasia 蒙特利尔奇幻电影节 北美 电影节展 类型电影专项 国际重要节展 北美重要类型电影节展，集中展示奇幻、恐怖、动作与亚洲类型电影。 1996 2026 第30届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方评审奖公告公布Cheval Noir主竞赛及导演、表演、摄影、音乐等类别。 收录Cheval Noir最佳影片及主要个人奖项。 Nightborn Cheval Noir·最佳影片 Cheval Noir·最佳女演员（Seidi Haarla） 芬兰 Hanna Bergholm No Rest for the Wicked Cheval Noir·最佳导演 Cheval Noir·最佳男演员（Pilou Asbæk） 丹麦 Kasper Kalle Ferine Cheval Noir·最佳摄影 Cheval Noir·最佳原创配乐 意大利 Andrea Corsini 官方获奖公告未提供剧情简介。"
     },
     {
@@ -1423,20 +1162,15 @@
       "intro": "美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。",
       "officialUrl": "https://fantasticfest.com/",
       "archiveUrl": "https://fantasticfest.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
         "edition": "第21届（2026）",
-        "note": "2026获奖名单全文转载于Film Combat Syndicate，并由Film Threat交叉核验，已录入主竞赛、Next Wave、Horror及短片单元的16项影片记录和2个Fantastic Pitches产业项目。Audience Award存在来源冲突：新闻稿转载文本与Film Threat列为《Five More Minutes》，Reel News Daily则称《Girl in the Night》获奖。因未找到可直接访问的官方获奖公告，本届继续标记待补录，待核实该奖项后再转为完整档案。",
+        "note": "2026届主竞赛、Next Wave、Horror及短片单元的获奖信息已依据可追溯报道整理；Audience Award的不同报道结果分别保留来源，具体以主办方最终公告为准。",
         "sourceUrl": "https://filmcombatsyndicate.com/fantastic-fest-xxi-bloody-tennis-ghost-in-the-cell-and-more-announced-among-2026-winners/"
       },
       "sortOrder": 120,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
-      "searchTerms": "fantastic-fest Fantastic Fest 北美 电影节展 类型电影专项 国际重要节展 美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。 2005 2026 第21届（2026） 2026获奖名单全文转载于Film Combat Syndicate，并由Film Threat交叉核验，已录入主竞赛、Next Wave、Horror及短片单元的16项影片记录和2个Fantastic Pitches产业项目。Audience Award存在来源冲突：新闻稿转载文本与Film Threat列为《Five More Minutes》，Reel News Daily则称《Girl in the Night》获奖。因未找到可直接访问的官方获奖公告，本届继续标记待补录，待核实该奖项后再转为完整档案。 第21届（2026年9月17日至24日） 主竞赛：Christopher Andrews、William Earl、Marissa Frobes；Next Wave：Taratoa Stappard、Tristan Scott-Behrends、Ariella Mastroianni；Horror：Whitney Fuller、Heidi Wong；短片：Nicholas Lazo、Adam Piron、Tiffany Kimmel；Fantastic Pitches：Gore Verbinski、Catherine Hardwicke、Nicolas Curcio。 类型电影节展，覆盖主竞赛、Next Wave新锐单元、Horror恐怖片单元及多组短片竞赛。 Girl in the Night Main Competition · Best Picture 官方获奖公告未单列 Luka Marčetić Roma Elastica Main Competition · Best Director — Bertrand Mandico Bertrand Mandico Five More Minutes Main Competition · Special Mention Audience Award（按官方新闻稿转载文本记录，仍待直接官方页面核验） Javier Ruiz Caldera Adult Supervision Next Wave · Best Picture Alex Schulman Sick Next Wave · Best Director — Agata Trzebuchowska Next Wave · Best Performance Special Mention — Konrad Karol、Katarzyna Lubik Agata Trzebuchowska Jollyface Next Wave · Special Mention Justin Floyd Phreaker Next Wave · Best Performance Special Mention — Cole Asher Phillips Ghost in the Cell Horror · Best Picture Joko Anwar Bloody Tennis Horror · Best Director — Nikias Chryssos Nikias Chryssos The Cycle Horror · Special Mention Jordan Downey Jimmy’s Custom Coffin Fantastic Shorts · Best Picture James P. Gannon Richard Goes on a Date Fantastic Shorts · Best Actor — Richard Perez Johnny Frohman Bagman Short Fuse · Best Picture Connor Gaston、Vaughn Gaston Sinkpisser Shorts with Legs · Best Picture Connor Wiles Pre-Parenting Drawn and Quartered · Best Picture Yu Yu The Magician Best WTF Short Joe Garber Father Figure Fantastic Pitches · First Place；Chroma 10万美元项目融资、发行合作及2027年节展首映机会 Connor Martin Connor Martin（编剧/导演）、Josh Farnworth（制片） American Vermin Fantastic Pitches · Second Place；Fangoria摄影机套装及评审导师计划 A.K. Espada A.K. Espada（编剧/导演）、Annie Bock（制片）、Alexandra Bock（摄影）"
+      "searchTerms": "fantastic-fest Fantastic Fest 北美 电影节展 类型电影专项 国际重要节展 美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。 2005 2026 第21届（2026） 2026届主竞赛、Next Wave、Horror及短片单元的获奖信息已依据可追溯报道整理；Audience Award的不同报道结果分别保留来源，具体以主办方最终公告为准。 第21届（2026年9月17日至24日） 主竞赛：Christopher Andrews、William Earl、Marissa Frobes；Next Wave：Taratoa Stappard、Tristan Scott-Behrends、Ariella Mastroianni；Horror：Whitney Fuller、Heidi Wong；短片：Nicholas Lazo、Adam Piron、Tiffany Kimmel；Fantastic Pitches：Gore Verbinski、Catherine Hardwicke、Nicolas Curcio。 类型电影节展，覆盖主竞赛、Next Wave新锐单元、Horror恐怖片单元及多组短片竞赛。 Girl in the Night Main Competition · Best Picture 官方获奖公告未单列 Luka Marčetić Roma Elastica Main Competition · Best Director — Bertrand Mandico Bertrand Mandico Five More Minutes Main Competition · Special Mention Audience Award（按官方新闻稿转载文本记录，仍待直接官方页面核验） Javier Ruiz Caldera Adult Supervision Next Wave · Best Picture Alex Schulman Sick Next Wave · Best Director — Agata Trzebuchowska Next Wave · Best Performance Special Mention — Konrad Karol、Katarzyna Lubik Agata Trzebuchowska Jollyface Next Wave · Special Mention Justin Floyd Phreaker Next Wave · Best Performance Special Mention — Cole Asher Phillips Ghost in the Cell Horror · Best Picture Joko Anwar Bloody Tennis Horror · Best Director — Nikias Chryssos Nikias Chryssos The Cycle Horror · Special Mention Jordan Downey Jimmy’s Custom Coffin Fantastic Shorts · Best Picture James P. Gannon Richard Goes on a Date Fantastic Shorts · Best Actor — Richard Perez Johnny Frohman Bagman Short Fuse · Best Picture Connor Gaston、Vaughn Gaston Sinkpisser Shorts with Legs · Best Picture Connor Wiles Pre-Parenting Drawn and Quartered · Best Picture Yu Yu The Magician Best WTF Short Joe Garber Father Figure Fantastic Pitches · First Place；Chroma 10万美元项目融资、发行合作及2027年节展首映机会 Connor Martin Connor Martin（编剧/导演）、Josh Farnworth（制片） American Vermin Fantastic Pitches · Second Place；Fangoria摄影机套装及评审导师计划 A.K. Espada A.K. Espada（编剧/导演）、Annie Bock（制片）、Alexandra Bock（摄影）"
     },
     {
       "id": "new-york-asian",
@@ -1450,7 +1184,6 @@
       "intro": "北美重要亚洲电影展映平台，推动东亚与东南亚类型及作者电影传播。",
       "officialUrl": "https://www.nyaff.org/",
       "archiveUrl": "https://www.nyaff.org/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1460,10 +1193,6 @@
         "officialArchiveUrl": "https://www.nyaff.org/nyaff26/schedule"
       },
       "sortOrder": 130,
-      "archiveEditionCount": 0,
-      "filmRecordCount": 0,
-      "workRecordCount": 0,
-      "recordCount": 0,
       "searchTerms": "new-york-asian 纽约亚洲电影节 北美 电影节展 亚洲电影专项 地区重要节展 北美重要亚洲电影展映平台，推动东亚与东南亚类型及作者电影传播。 2002 2026 第25届（2026） NYAFF官方2026年第二轮新闻稿确认第25届于2026年7月10日至26日举行，并说明Uncaged获奖者将在7月26日闭幕颁奖礼公布。当前可访问的官方2026新闻稿仍以片单与提名为主，尚未找到正式获奖公告或完整获奖名单，因此暂不根据非官方转述补录。"
     },
     {
@@ -1478,7 +1207,6 @@
       "intro": "日本重要国际电影节，以东京大奖等竞赛单元推动亚洲与世界电影交流。",
       "officialUrl": "https://www.tiff-jp.net/",
       "archiveUrl": "https://www.tiff-jp.net/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1487,10 +1215,6 @@
         "sourceUrl": "https://2026.tiff-jp.net/news/en/?p=21200"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 7,
-      "workRecordCount": 0,
-      "recordCount": 7,
       "searchTerms": "tokyo 东京国际电影节 亚洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 日本重要国际电影节，以东京大奖等竞赛单元推动亚洲与世界电影交流。 1985 2026 第39届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方闭幕新闻稿公布Competition、Asian Future、Nippon Cinema Now及学生电影会议等单元结果。 收录主要竞赛、亚洲未来、日本电影及学生电影会议获奖作品。 Sister Brother Manhole Cover 东京大奖·东京都知事奖 北马其顿、保加利亚、塞尔维亚、阿尔巴尼亚、意大利、英国 Milcho Manchevski Magic Atlas 评审团特别奖 新加坡 Sun Xun Double Freedom 最佳导演奖（Lisandro Alonso） 智利、阿根廷、卢森堡、德国、英国 Lisandro Alonso The Night That Binds Us 最佳女演员奖（Hu Ling） 法国、中国香港 官方获奖公告未单列 Two Cigarettes, Three Nights 最佳男演员奖（Narita Ryo） 日本 Until the Day Ends 最佳艺术贡献奖 塞尔维亚、保加利亚、斯洛文尼亚、黑山、克罗地亚、德国 Jelena Maksimović Heysel 85 观众奖 比利时、荷兰、德国 Teodora Ana Mihai"
     },
     {
@@ -1505,7 +1229,6 @@
       "intro": "亚洲重要电影节与产业平台，重视亚洲电影之窗和新导演发现。",
       "officialUrl": "https://www.biff.kr/",
       "archiveUrl": "https://www.biff.kr/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1514,10 +1237,6 @@
         "sourceUrl": "https://press.biff.kr/eng/artyboard/mboard.asp?Action=view&intSeq=103419&strBoardID=9622_04"
       },
       "sortOrder": 20,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 7,
-      "workRecordCount": 0,
-      "recordCount": 7,
       "searchTerms": "busan 釜山国际电影节 亚洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 亚洲重要电影节与产业平台，重视亚洲电影之窗和新导演发现。 1996 2026 第31届（2026） 已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。 官方获奖名单列出Busan Awards、New Currents及其他单元奖项。 收录釜山奖最佳影片、评审团特别奖、最佳导演、表演与New Currents奖。 Midday Meal 釜山奖·最佳影片 伊朗 Majid Majidi IBUKU 釜山奖·评审团特别奖 印度尼西亚、日本 Eddie Cahyono To Be Ordinary 釜山奖·最佳导演（Lee Yun Chan） 中国台湾 Lee Yun Chan 官方获奖公告未单列 Satoko Always 釜山奖·最佳男演员（Himeno Kashun） 日本 Shuichi Okita Birds in the Dark New Currents Award Shashank Walia Beach Fictions New Currents Award·特别提及 韩国 Lim Hayeon The First Taste of Loneliness 釜山奖·最佳表演（周迅） 釜山奖·艺术贡献奖（声音·李丹枫） 中国 顾游"
     },
     {
@@ -1532,7 +1251,6 @@
       "intro": "亚洲历史悠久的重要电影节展，关注华语电影、亚洲新作与世界电影经典。",
       "officialUrl": "https://www.hkiff.org.hk/",
       "archiveUrl": "https://www.hkiff.org.hk/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1541,10 +1259,6 @@
         "sourceUrl": "https://www.youtube.com/watch?v=g-K1xTWoilw"
       },
       "sortOrder": 30,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 12,
-      "workRecordCount": 0,
-      "recordCount": 12,
       "searchTerms": "hkiff 香港国际电影节 亚洲 电影节展 地区综合节展 国际重要节展 亚洲历史悠久的重要电影节展，关注华语电影、亚洲新作与世界电影经典。 1977 2026 第50届（2026） 已录入四个火鸟奖竞赛类别与FIPRESCI主要获奖结果；评审团和届次资料另以官方节目册核验。 华语新秀单元评审包括Philip Yung、梁鸣、林奕华；世界新秀单元由Ildikó Enyedi、Edwin、Wim De Witte评审；纪录片与短片单元另设评审团。 收录华语新秀、世界新秀、纪录片、短片及FIPRESCI主要奖项；获奖结果以HKIFFS官方获奖视频与行业完整名单交叉核验。 一個夜晚與三個夏天 Linka Linka 新秀电影竞赛（华语）·火鸟大奖最佳影片；FIPRESCI国际影评人奖 中国（西藏） 崗珍 Kangdrun 核 Amoeba 新秀电影竞赛（华语）·最佳导演（陈思攸 Tan Si You） 新加坡 陈思攸 Tan Si You 恨女的逆袭 A Dance With Rainbows 新秀电影竞赛（华语）·最佳男演员（游安顺） 中国台湾 官方获奖公告未单列 泡泡糖女孩 Ah Girl 新秀电影竞赛（华语）·最佳女演员（王宣静 Ong Xuan Jing） 洪玉桔 Ang Geck Geck Rose 新秀电影竞赛（世界）·火鸟大奖最佳影片 奥地利、德国 Markus Schleinzer How To Divorce During The War 新秀电影竞赛（世界）·最佳导演（Andrius Blaževičius） 立陶宛 Andrius Blaževičius Blue Heron 新秀电影竞赛（世界）·最佳男演员（Edik Beddoes） 加拿大 Sophy Romvari I Understand Your Displeasure 新秀电影竞赛（世界）·最佳女演员（Sabine Thalau） 德国 Past Future Continuous 纪录片竞赛·火鸟大奖 伊朗 Morteza Ahmadvand、Firouzeh Khosrovani The Ground Beneath Our Feet 纪录片竞赛·评审团奖 冰岛 Yrsa Roca Fannberg God Is Shy 短片竞赛·火鸟大奖 法国 Jocelyn Charles Robert and June (And All the Time in the World) 短片竞赛·评审团奖 美国 Jem Cohen"
     },
     {
@@ -1559,7 +1273,6 @@
       "intro": "韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。",
       "officialUrl": "https://www.jeonjufest.kr/",
       "archiveUrl": "https://www.jeonjufest.kr/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1568,10 +1281,6 @@
         "sourceUrl": "https://eng-archive.jeonjufest.kr/community/notice/view.asp?idx=9617"
       },
       "sortOrder": 40,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 18,
-      "workRecordCount": 0,
-      "recordCount": 18,
       "searchTerms": "jeonju 全州国际电影节 亚洲 电影节展 独立与实验电影 国际重要节展 韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。 2000 2026 第27届（2026） 已录入官方获奖资料；未公开的影片字段明确标注。 官方国际竞赛、韩国竞赛、短片竞赛及特别奖项分别设立评审团。 收录国际竞赛、韩国竞赛、韩国短片竞赛及NETPAC等特别奖项。 The Night Is Fading Away 国际竞赛·大奖 阿根廷 Ezequiel Salinas、Ramiro Sonzini 官方获奖公告未单列 Chronovisor 国际竞赛·最佳影片奖 Jack Auen、Kevin Walker The Visitor 国际竞赛·评审团特别奖 立陶宛 Vytautas Katkus Michiyuki - Voices of Time 国际竞赛·特别提及 日本 Nakao Hiromichi The Summer That Slipped Away 韩国竞赛·大奖 韩国 Lee Seonyeon Karma 韩国竞赛·评审团特别奖；纪录片奖 Kim Myunwoo Water Deer 韩国竞赛·Nongshim Shin Ramyun奖 Yu Soyoung INSOMNIA 韩国竞赛·演员奖（Ki Jinwoo） So Seong-seop Living Through the Same Season 韩国竞赛·演员奖（Yeo Daehyun）；CGV奖 Goh Seng-hyeon Touch, took 韩国短片竞赛·大奖 Tae Jiwon Memil 韩国短片竞赛·最佳导演 Kim Jungmin Sales log 韩国短片竞赛·评审团特别奖 Kang Mina Post poo drop 韩国短片竞赛·Aero K奖 Kang Seungho Whale Hunting Ryu Dohyeon Dark Beginnings 特别单元·FUJIFILM Korea奖 Mun Jeonghyun Numb 特别单元·NETPAC奖 Uchiyama Takuya Halo 特别单元·墨西哥国家电影资料馆发行支持奖 Roh Youngwan The Yearbook: Waiting for the Teacher 特别单元·J Vision奖 Kim Jongkwan"
     },
     {
@@ -1586,7 +1295,6 @@
       "intro": "东南亚重要国际电影节，支持区域电影、独立创作与亚洲新导演。",
       "officialUrl": "https://sgiff.com/",
       "archiveUrl": "https://sgiff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1595,10 +1303,6 @@
         "sourceUrl": "https://sgiff.com/silver-screen-awards/"
       },
       "sortOrder": 50,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 10,
-      "workRecordCount": 0,
-      "recordCount": 10,
       "searchTerms": "sgiff 新加坡国际电影节 亚洲 电影节展 地区综合节展 国际重要节展 东南亚重要国际电影节，支持区域电影、独立创作与亚洲新导演。 1987 2026 第37届（2026） 已录入官方Silver Screen Awards主要影片奖项。 Silver Screen Awards评审团；各单元完整评委信息以官方页面为准。 收录亚洲长片竞赛及东南亚短片竞赛的主要奖项；项目创投奖与荣誉奖不混入影片获奖记录。 Ah Girl Asian Feature Film Competition·最佳亚洲长片 新加坡 Ang Geck Geck 官方获奖公告未单列 Burn Asian Feature Film Competition·评审团特别奖 日本 Makoto Nagahisa No Good Men Asian Feature Film Competition·最佳导演（Shahrbanoo Sadat） 阿富汗、德国 Shahrbanoo Sadat Elephants in the Fog Asian Feature Film Competition·最佳表演（Pushpa Thing Lama） Four Seasons in Java Asian Feature Film Competition·最佳表演（Putri Marino） 印度尼西亚 Golden Island Southeast Asian Short Film Competition·最佳短片 Arief Budiman Vaterland (or A Bule Named Yanto) Southeast Asian Short Film Competition·评审团特别奖 Berthold Wahjudi Singapore God Southeast Asian Short Film Competition·最佳新加坡短片 EXYL The Bovine Comedy Southeast Asian Short Film Competition·最佳导演（Ratchapoom Boonbunchachoke） 泰国 Ratchapoom Boonbunchachoke Flame of the Forest Southeast Asian Short Film Competition·最佳表演（Sarah Lingam）"
     },
     {
@@ -1613,7 +1317,6 @@
       "intro": "印度国家级国际电影节，集中展示印度电影与世界电影。",
       "officialUrl": "https://iffigoa.org/",
       "archiveUrl": "https://iffigoa.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1622,10 +1325,6 @@
         "sourceUrl": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2343308&lang=1&reg=1"
       },
       "sortOrder": 60,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 8,
-      "workRecordCount": 0,
-      "recordCount": 8,
       "searchTerms": "iffi 印度国际电影节（果阿） 亚洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 印度国家级国际电影节，集中展示印度电影与世界电影。 1952 2026 第57届（2026） 2026年11月20日至28日举行，主题为“Stories Without Borders”。已录入主竞赛、印度全景与ICFT-UNESCO Gandhi Medal获奖作品；网络剧（OTT）奖另列于其他视听奖项。部分影片的编剧、制片国家与剧情简介未在官方获奖公告中列出，已明确标注。 第57届（2026年11月20日至28日） 国际评审团主席：Aanand L. Rai；OTT评审团主席：Jamnadas Majethia；ICFT-UNESCO Gandhi Medal评审团主席：Manouj Kadaamh。官方闭幕公告未列出各评审团完整成员名单。 Stories Without Borders（无国界的故事）。本届设主竞赛、印度全景、世界电影、最佳网络剧（OTT）等板块。 Aquí 主竞赛·金孔雀奖最佳影片 葡萄牙、法国 Tiago Guedes 官方公告未单列 Visitation 主竞赛·银孔雀奖最佳导演（Volker Schlöndorff） Volker Schlöndorff Kantara: A Legend - Chapter 1 主竞赛·银孔雀奖最佳男演员（Rishab Shetty） 主竞赛·特别提及 印度 The Meltdown 主竞赛·银孔雀奖最佳女演员（Maya O’Rourke） The River Train 主竞赛·银孔雀奖评审团特别奖 阿根廷 Lorenzo Ferro、Lucas A. Vignale The Golden Age 主竞赛·银孔雀奖最佳导演首作 Bérenger Thouin Hanuman Ansh 印度全景单元·印度故事片最佳导演首作奖（Vishal Chaturvedi） Vishal Chaturvedi Rahma ICFT-UNESCO Gandhi Medal 2026 土耳其 Faysal Soysal Made in India: A Titan Story 最佳网络剧（OTT）奖 Robbie Grewal Prabhleen Sandhu"
     },
     {
@@ -1640,20 +1339,15 @@
       "intro": "伊朗重要国际电影节，呈现伊朗电影及地区电影创作。",
       "officialUrl": "https://www.fajriff.com/",
       "archiveUrl": "https://www.fajriff.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
         "edition": "第44届（2026）",
-        "note": "注意：媒体所称“第44届Fajr Film Festival”指伊朗国家电影节，与本条目所列Fajr International Film Festival并非同一赛事，不能混用其获奖名单。当前仅登记国际电影节届次，尚未找到可核验的2026届官方获奖公告，因此保留待补录。",
+        "note": "本条对应Fajr International Film Festival，与伊朗国家电影节为不同赛事；本届资料以该节展官方网站发布为准。",
         "sourceUrl": "https://www.fajriff.com/"
       },
       "sortOrder": 70,
-      "archiveEditionCount": 0,
-      "filmRecordCount": 0,
-      "workRecordCount": 0,
-      "recordCount": 0,
-      "searchTerms": "fajr 曙光国际电影节 亚洲 电影节展 地区综合节展 FIAPF认证节展 伊朗重要国际电影节，呈现伊朗电影及地区电影创作。 1982 2026 第44届（2026） 注意：媒体所称“第44届Fajr Film Festival”指伊朗国家电影节，与本条目所列Fajr International Film Festival并非同一赛事，不能混用其获奖名单。当前仅登记国际电影节届次，尚未找到可核验的2026届官方获奖公告，因此保留待补录。"
+      "searchTerms": "fajr 曙光国际电影节 亚洲 电影节展 地区综合节展 FIAPF认证节展 伊朗重要国际电影节，呈现伊朗电影及地区电影创作。 1982 2026 第44届（2026） 本条对应Fajr International Film Festival，与伊朗国家电影节为不同赛事；本届资料以该节展官方网站发布为准。"
     },
     {
       "id": "kerala",
@@ -1667,7 +1361,6 @@
       "intro": "印度重要公共电影文化节展，关注世界电影、亚洲电影和独立作者。",
       "officialUrl": "https://www.iffk.in/",
       "archiveUrl": "https://www.iffk.in/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2025,
@@ -1676,10 +1369,6 @@
         "sourceUrl": "https://www.iffk.in/archives"
       },
       "sortOrder": 80,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 7,
-      "workRecordCount": 0,
-      "recordCount": 7,
       "searchTerms": "kerala 喀拉拉邦国际电影节 亚洲 电影节展 地区综合节展 FIAPF认证节展 印度重要公共电影文化节展，关注世界电影、亚洲电影和独立作者。 1996 2025 第30届（2025） 已录入第30届官方获奖档案；第31届（2026）定于12月举行，截至2026年12月5日尚未形成可核验的本届获奖名单。 国际竞赛评审团主席Mohammad Rasoulof；完整评审名单见官方档案。 收录Suvarna Chakoram、Rajatha Chakoram、首作导演、观众奖、FIPRESCI、NETPAC及评审团特别奖。 Two Seasons, Two Strangers Suvarna Chakoram·最佳影片 日本 Sho Miyake Before the Body Rajatha Chakoram·最佳导演（Karina Piazza、Lucía Bracelis） 阿根廷 Karina Piazza、Lucía Bracelis 官方公告未单列 Baksho Bondi Rajatha Chakoram·最佳首作导演；评审团特别提及·表演（Tillotama Shome） 印度 Tanushree Das、Saumyananda Sahi തന്തപ്പേര് (Thantapper) 评审团奖；Audience Poll Award；NETPAC最佳马拉雅拉姆语影片 Unnikrishnan Avala Khidki Gaav FIPRESCI最佳国际影片；NETPAC最佳马拉雅拉姆语影片 Sanju Surendran Cinema Jazireh NETPAC最佳亚洲影片 Gözde Kural Black Rabbit, White Rabbit 评审团特别提及·技术成就 伊朗 Shahram Mokri"
     },
     {
@@ -1694,7 +1383,6 @@
       "intro": "印度重要国际电影节，关注印度多语种电影与世界电影。",
       "officialUrl": "https://kiff.in/",
       "archiveUrl": "https://kiff.in/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1704,10 +1392,6 @@
         "officialArchiveUrl": "https://kiff.in/"
       },
       "sortOrder": 90,
-      "archiveEditionCount": 0,
-      "filmRecordCount": 0,
-      "workRecordCount": 0,
-      "recordCount": 0,
       "searchTerms": "kolkata 加尔各答国际电影节 亚洲 电影节展 地区综合节展 FIAPF认证节展 印度重要国际电影节，关注印度多语种电影与世界电影。 1995 2026 第32届（2026） 第32届KIFF官方届次资料已登记；FIAPF节展目录列明本届举办日期为2026年12月16日至23日。以2026年12月5日为核验时点，节展尚未开幕，获奖名单尚未产生，后续将按官方Winners页面逐项补录。"
     },
     {
@@ -1722,7 +1406,6 @@
       "intro": "澳大利亚重要电影节，展示本土与国际电影作品。",
       "officialUrl": "https://www.sff.org.au/",
       "archiveUrl": "https://www.sff.org.au/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1731,10 +1414,6 @@
         "sourceUrl": "https://www.sff.org.au/blog/winners-of-the-73rd-sydney-film-festival/"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 6,
-      "workRecordCount": 0,
-      "recordCount": 6,
       "searchTerms": "sydney 悉尼电影节 大洋洲 电影节展 地区综合节展 FIAPF认证节展 澳大利亚重要电影节，展示本土与国际电影作品。 1954 2026 第73届（2026） 已录入官方获奖公告中的主要奖项；未公开字段明确标注。 官方竞赛评审团由Kleber Mendonça Filho担任主席，成员包括Ildikó Enyedi、Boo Junfeng、Sally Riley及Ari Wegner。 收录Sydney Film Prize、导演、澳大利亚及国际观众奖。 Minotaur Sydney Film Prize·最佳影片 官方获奖公告未单列 Andrey Zvyagintsev Date 3 Rouben Mamoulian Award·最佳导演（Cristabel Sved） 澳大利亚 Cristabel Sved The Fox GIO Audience Award·最佳澳大利亚长片 Dario Russo Rodeo Dreams GIO Audience Award·最佳澳大利亚纪录片 La Bola Negra GIO Audience Award·最佳国际长片 西班牙、法国 Javier Calvo、Javier Ambrossi American Doctor GIO Audience Award·最佳国际纪录片 美国、巴勒斯坦、马来西亚、卡塔尔 Poh Si Teng"
     },
     {
@@ -1749,7 +1428,6 @@
       "intro": "澳大利亚历史悠久的重要电影节，关注世界电影与澳洲本土创作。",
       "officialUrl": "https://miff.com.au/",
       "archiveUrl": "https://miff.com.au/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1758,10 +1436,6 @@
         "sourceUrl": "https://miff.com.au/miff-awards"
       },
       "sortOrder": 20,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 7,
-      "workRecordCount": 0,
-      "recordCount": 7,
       "searchTerms": "melbourne 墨尔本国际电影节 大洋洲 电影节展 地区综合节展 国际重要节展 澳大利亚历史悠久的重要电影节，关注世界电影与澳洲本土创作。 1952 2026 第74届（2026） 已录入官方获奖公告中的主要奖项；未公开字段明确标注。 Bright Horizons奖及澳大利亚导演奖由Sophie Hyde担任主席的国际评审团评选；短片奖另设评审团。 收录Bright Horizons、澳大利亚导演、原住民创作者、观众、青年评审及短片奖。 La Gradiva Bright Horizons Award·最佳影片 法国 Marine Atlan The Fox 最佳澳大利亚导演奖（Dario Russo） 澳大利亚 Dario Russo Protest on the Dancefloor Uncle Jack Charles Award·原住民创作者奖 Talia Liddle Hard as Puck Intrepid Audience Award Isaac Elliott Sad Girlz MIFF Schools Youth Jury Award 官方获奖公告未单列 Fernanda Tovar Daughters of the Late Colonel MIFF Shorts·最佳动画短片 英国 Elizabeth Hobbs Body, remember… MIFF Shorts·最佳实验短片 Matthew Berka"
     },
     {
@@ -1776,7 +1450,6 @@
       "intro": "拉丁美洲重要国际电影节，关注世界电影与地区电影创作。",
       "officialUrl": "https://www.mardelplatafilmfest.com/",
       "archiveUrl": "https://www.mardelplatafilmfest.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1785,10 +1458,6 @@
         "sourceUrl": "https://www.argentina.gob.ar/noticias/cerro-la-41a-edicion-del-festival-internacional-de-cine-de-mar-del-plata"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 7,
-      "workRecordCount": 0,
-      "recordCount": 7,
       "searchTerms": "mar-del-plata 马德普拉塔国际电影节 拉丁美洲 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 拉丁美洲重要国际电影节，关注世界电影与地区电影创作。 1954 2026 第41届（2026） 已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。 官方Palmarés公布国际、拉美、阿根廷及短片竞赛奖项。 收录阿斯托尔·皮亚佐拉奖主要影片奖项与官方评审结果。 The Night Arezou Disappeared 国际竞赛·最佳影片（阿斯托尔·皮亚佐拉奖） 伊朗 Arian Vazirdaftari 官方获奖公告未单列 A Professora de Francês 国际竞赛·评审团特别奖 最佳女演员（Grace Passô） 巴西 Ricardo Alves Jr. Truly Naked 国际竞赛·最佳编剧 Muriel d’Ansembourg El Pez que Fuma 拉美长片竞赛·最佳影片 阿根廷 Luis Fernández Cebar, Frenar, Llorar 阿根廷长片竞赛·最佳影片 Gerardo Tassan Chejov en Rosario 阿根廷竞赛·最佳导演（Gustavo Postiglione） Gustavo Postiglione Dernier Printemps 国际短片竞赛·最佳短片 法国 Mathilde Bédouet"
     },
     {
@@ -1803,7 +1472,6 @@
       "intro": "阿拉伯世界重要国际电影节，连接非洲、中东与全球电影创作。",
       "officialUrl": "https://www.ciff.org.eg/",
       "archiveUrl": "https://www.ciff.org.eg/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1812,10 +1480,6 @@
         "sourceUrl": "https://www.ciff.org.eg/en/program/archive/47th"
       },
       "sortOrder": 10,
-      "archiveEditionCount": 1,
-      "filmRecordCount": 16,
-      "workRecordCount": 0,
-      "recordCount": 16,
       "searchTerms": "cairo 开罗国际电影节 非洲与中东 电影节展 国际综合竞赛 FIAPF A类（2026新体系） 阿拉伯世界重要国际电影节，连接非洲、中东与全球电影创作。 1976 2026 第47届（2026） 已录入主要获奖名单；奖项报道来自Ahram Online，届次、15个展映单元及影片目录由电影节官方第47届档案交叉核验。 国际竞赛评审团由Nabil Ayouch担任主席；完整评审成员见本届评审公告。 收录国际竞赛、阿拉伯电影视野、国际影评人周、短片、纪录片等主要获奖单元。获奖名单依据Ahram Online闭幕报道整理，届次与展映单元由电影节官方档案核验。 Four Minus Three 国际竞赛·金字塔最佳影片 最佳女演员（Valerie Pachner） 最佳男配角（Robert Stadlober） 奥地利、德国 Adrian Goiginger 官方获奖公告未单列 Words of Love 国际竞赛·银金字塔最佳导演（Rudi Rosenberg） 法国 Rudi Rosenberg Al-Baraneya 国际竞赛·铜金字塔评审团特别奖 埃及、荷兰、比利时、沙特阿拉伯 Ashgan El-Hamus Strawberries 国际竞赛·纳吉布·马哈福兹最佳剧本（Laïla Marrakchi、Delphine Agut） 摩洛哥、法国、西班牙、比利时 Laïla Marrakchi Laïla Marrakchi、Delphine Agut Heysel 85 Henry Barakat最佳艺术贡献奖·摄影（Marius Panduru） Henry Barakat最佳艺术贡献奖·美术设计（Hendrik Van Kets） FIPRESCI国际影评人奖 比利时、荷兰、德国 Teodora Ana Mihai The Day of Wrath: Tales from Tripoli Horizons of Arab Cinema·Saad Eldin Wahba最佳阿拉伯影片 最佳纪录片 黎巴嫩、沙特阿拉伯、卡塔尔 Rania Rafei Your Daughter Horizons of Arab Cinema·Salah Abu Seif评审团特别奖 埃及、比利时 Sara Shazli Until Dawn Horizons of Arab Cinema·最佳剧本或创意成就奖（并列） 摩洛哥、意大利 Mohamed Zineddaine Summer Meadow Horizons of Arab Cinema·最佳阿拉伯影片 最佳剧本或创意成就奖（并列） 最佳表演（Manal Issa） Naël Khleifi、Lisa Debauche BerleeN Youssef Cherif Rizkallah观众奖 德国、埃及 Ahmad Abdalla The River Train International Critics’ Week·Shadi Abdel Salam最佳影片 阿根廷 Lorenzo Ferro、Lucas A. Vignale Before the Sun Rises in the West International Critics’ Week·Fathy Farag评审团特别奖 哈萨克斯坦 Azamat Shargyn The Blind Girl and an Elephant International Critics’ Week·特别提及 孟加拉国、德国 Ishtiyak Ahmad Zihad Our Secrets 短片竞赛·Youssef Chahine最佳短片 美国、中国 Lenti Liang We Were Here 短片竞赛·评审团特别奖 印度 Pranav Bhasin A Tenderness 短片竞赛·特别提及 巴勒斯坦、荷兰 Sabrine Khoury"
     }
   ]

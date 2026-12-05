@@ -97,6 +97,11 @@ try {
 
   await page.locator('[data-view="s-storyboard"]').click()
   await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 20_000 })
+  const storyboardProject = await page.locator('#sb-project option').filter({ hasText: '生产环境隔离 QA 项目' }).getAttribute('value')
+  assert.ok(storyboardProject, 'the newly created QA project must appear in the storyboard project selector')
+  await page.locator('#sb-project').selectOption(storyboardProject)
+  await page.locator('#sb-open').click()
+  await page.waitForSelector('#sb-work:not([hidden])', { timeout: 20_000 })
   await page.locator('#sb-add').click()
   await page.locator('#sb-rows [aria-label="时长"]').fill('1.5')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 20_000 })
@@ -112,7 +117,7 @@ try {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/achievements', { headers: { Authorization: 'Bearer ' + token } })
     const data = await response.json()
-    return data.payload?.records?.['golden-rooster']?.work === '《隔离测试作品》'
+    return data.payload?.records?.['golden-rooster']?.[0]?.work === '《隔离测试作品》'
   }, { timeout: 20_000 })
   await page.evaluate(() => {
     const key = 'sw_achievement_cabinet_v1:' + window.ST.user.id
@@ -153,9 +158,7 @@ try {
   throw error
 } finally {
   if (browser) await browser.close().catch(() => {})
-  if (registered) {
-    const deleted = await sql`delete from users where email = ${email} returning id`
-    if (!deleted.length) throw new Error('Production QA cleanup did not remove the ephemeral test identity.')
-    console.log('Cleaned up ephemeral production QA identity and all cascading test data.')
-  }
+  const deleted = await sql`delete from users where email = ${email} returning id`
+  if (registered && !deleted.length) throw new Error('Production QA cleanup did not remove the ephemeral test identity.')
+  if (deleted.length) console.log('Cleaned up ephemeral production QA identity and all cascading test data.')
 }
