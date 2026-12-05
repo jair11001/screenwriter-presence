@@ -179,7 +179,7 @@ const authSql = async (strings, ...values) => {
   if (query.includes('select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=')) {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
-  if (query.includes('select email,role,status,token_version from users where id=')) return authUser?[{role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
+  if (query.includes('select email,role,status,token_version from users where id=')) return authUser?[{email:authUser.email,role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
   if (query.includes('update users set token_version=token_version+1')) {
     if (!authUser) return []
     authUser.token_version += 1
