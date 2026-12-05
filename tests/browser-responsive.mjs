@@ -135,6 +135,18 @@ try {
       qaState.materialWrites.push(body)
       return json({ material: { id: 'qa-material-script', updated_at: new Date().toISOString() } })
     }
+    if (/^\/api\/materials\/[^/]+\/revisions$/.test(path)) {
+      if (method === 'POST') return json({ revision: {
+        id: 'qa-revision-' + qaState.materialCreates.length,
+        revision_number: 1,
+        version_label: body.label || 'QA 历史版本',
+        change_note: body.changeNote || '',
+        created_at: new Date().toISOString(),
+        expires_at: new Date(Date.now() + 30 * 86400000).toISOString(),
+        plain_text: qaState.materialCreates.at(-1)?.body?.plainText || '',
+      } }, 201)
+      if (method === 'GET') return json({ revisions: [], historyLimit: 2, retentionDays: 30 })
+    }
     if (/^\/api\/workbench-tools\/(production|pitch)\/history$/.test(path)) {
       const key = path.split('/')[3]
       if (method === 'GET') return json({ revision: qaState.workbenchHistory[key] || null, historyLimit: 1, retentionDays: 30 })
@@ -326,6 +338,13 @@ try {
   assert.equal(qaState.materialCreates.length, 1, 'first meaningful edit must create exactly one material')
   assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的剧本正文'),
     'the first material insert must include the actual content atomically')
+  let manuscriptSavePrompt = ''
+  page.once('dialog', async dialog => { manuscriptSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('#sv').click()
+  assert.match(manuscriptSavePrompt, /最近2个历史版本/)
+  assert.match(manuscriptSavePrompt, /30天/)
+  assert.match(manuscriptSavePrompt, /正式正文会持续保存/)
+  await page.waitForTimeout(300)
   assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
     'a successfully synced draft must be removed from local storage')
 
@@ -398,6 +417,14 @@ try {
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'production'),
     'the first meaningful production field must persist the workbench')
+  let productionSavePrompt = ''
+  page.once('dialog', async dialog => { productionSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('[data-wb-action="save"]').click()
+  assert.match(productionSavePrompt, /最近1份恢复快照/)
+  assert.match(productionSavePrompt, /30天/)
+  assert.match(productionSavePrompt, /正式数据会持续保存/)
+  await page.waitForTimeout(300)
+  assert.ok(qaState.workbenchHistory.production, 'manual production save must create one restorable snapshot')
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
@@ -423,7 +450,12 @@ try {
   await page.locator('[data-pitch-action="save"]').click()
   await page.waitForSelector('#pitch-project-name', { timeout: 5_000 })
   await page.locator('#pitch-project-name').fill('QA 创投项目命名')
+  let pitchSavePrompt = ''
+  page.once('dialog', async dialog => { pitchSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#pitch-name-confirm').click()
+  assert.match(pitchSavePrompt, /最近1份恢复快照/)
+  assert.match(pitchSavePrompt, /30天/)
+  assert.match(pitchSavePrompt, /正式数据会持续保存/)
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
     'project naming must appear only after save and persist with the materials')
@@ -460,6 +492,11 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.v, 3, 'storyboard must persist the new eight-field schema version')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].length, 8, 'storyboard persistence must retain all eight fields')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][4], '镜头内容 QA', 'storyboard content must map to the correct migrated column')
+  let storyboardSavePrompt = ''
+  page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('#sb-version').click()
+  assert.match(storyboardSavePrompt, /最近1个历史版本/)
+  assert.match(storyboardSavePrompt, /30天/)
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 

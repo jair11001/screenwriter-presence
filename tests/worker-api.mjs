@@ -234,12 +234,17 @@ console.log('Worker auth round-trip passed: register, login, previous-session re
 
 
 authUser = null
-const adminRegistration = await app.request('/api/auth/register', {
+const protectedEmailRegistration = await app.request('/api/auth/register', {
   method:'POST', headers:{'content-type':'application/json'},
   body:JSON.stringify({email:'2301659986@qq.com',password:'correct-horse-battery-staple',professionalIdentity:'老师'}),
 }, authEnv)
-assert.equal(adminRegistration.status,201)
-assert.equal((await adminRegistration.json()).user.role,'admin','the single configured administrator email receives admin role on registration')
+assert.equal(protectedEmailRegistration.status,201)
+const protectedEmailBody = await protectedEmailRegistration.json()
+assert.equal(protectedEmailBody.user.role,'user','a public email address must never grant administrator privileges during registration')
+const forbiddenAdminMetrics = await app.request('/api/admin/metrics', {
+  headers:{authorization:'Bearer '+protectedEmailBody.token},
+}, authEnv)
+assert.equal(forbiddenAdminMetrics.status,403,'a normal account using the former administrator email must not access administrator APIs')
 
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
