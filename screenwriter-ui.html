@@ -1526,19 +1526,14 @@ function loadHome(){
   var recent=ps.slice().sort(function(a,b){return new Date(b.updatedAt)-new Date(a.updatedAt)})[0];
   if(recent)$("lastw").innerHTML='<div class="last"><div class="beam"></div><div><span class="tag">最近在场 · '+esc(recent.type==="其他视听项目"?"历史项目":recent.type||"项目")+'</span><h2>'+esc(recent.title)+'</h2><span class="mute">最近更新于 '+fmt(recent.updatedAt)+'</span></div><button class="btn pri" data-o="'+esc(recent.id)+'">继续创作</button></div>';
   var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","历史项目"];
-  var shell='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2><p>项目按创作类型归档，六个项目以内直接浏览即可。</p></div><b>'+ps.length+'<small>个项目</small></b></header><div class="project-archive-controls"><label class="project-archive-type"><span>创作类型</span><select class="in" id="archive-type-filter" aria-label="筛选项目类型"><option value="">全部类型</option></select></label><span class="project-archive-count" id="archive-count" aria-live="polite"></span></div><div class="project-archive-groups" id="project-archive-groups"></div></div><button class="pj new" id="np">＋　开启一个新故事</button>';
+  var shell='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2><p>项目按创作类型归档，六个项目以内直接浏览即可。</p></div></header><div class="project-archive-groups" id="project-archive-groups"></div></div><button class="pj new" id="np">＋　开启一个新故事</button>';
   $("pg").innerHTML=shell;
-  var typeFilter=$("archive-type-filter"),count=$("archive-count"),groupsRoot=$("project-archive-groups"),projectTypes=order.slice(0,14);
-  function displayType(p){return projectTypes.indexOf(p.type)>=0?p.type:"历史项目"}
-  order.forEach(function(type){var exists=ps.some(function(p){return displayType(p)===type});if(exists){var option=document.createElement("option");option.value=type;option.textContent=type;typeFilter.appendChild(option)}});
-  function renderArchive(){
-   var selectedType=typeFilter.value;
-   var filtered=ps.filter(function(p){var type=displayType(p);return !selectedType||type===selectedType});
-   count.textContent="显示 "+filtered.length+" / "+ps.length+" 个项目";
-   if(!ps.length){groupsRoot.innerHTML='<div class="archive-empty"><span>YOUR STORY STARTS HERE</span><h3>还没有项目档案</h3><p>新建一个项目，开始保存你的创作材料。</p></div>';return}
-   if(!filtered.length){groupsRoot.innerHTML='<div class="archive-empty"><span>NO PROJECT IN THIS TYPE</span><h3>该类型下暂无项目</h3><p>可以切换创作类型查看其他项目。</p></div>';return}
+  var groupsRoot=$("project-archive-groups");
+  function displayType(p){return order.indexOf(p.type)>=0&&p.type!=="历史项目"?p.type:"历史项目"}
+  if(!ps.length){groupsRoot.innerHTML='<div class="archive-empty"><span>YOUR STORY STARTS HERE</span><h3>还没有项目档案</h3><p>新建一个项目，开始保存你的创作材料。</p></div>'}
+  else{
    var groups=[];
-   filtered.slice().sort(function(a,b){var ai=order.indexOf(displayType(a)),bi=order.indexOf(displayType(b));return(ai<0?99:ai)-(bi<0?99:bi)||new Date(b.updatedAt)-new Date(a.updatedAt)}).forEach(function(p){var type=displayType(p),g=groups.find(function(x){return x.type===type});if(!g){g={type:type,items:[]};groups.push(g)}g.items.push(p)});
+   ps.slice().sort(function(a,b){var ai=order.indexOf(displayType(a)),bi=order.indexOf(displayType(b));return(ai<0?99:ai)-(bi<0?99:bi)||new Date(b.updatedAt)-new Date(a.updatedAt)}).forEach(function(p){var type=displayType(p),g=groups.find(function(x){return x.type===type});if(!g){g={type:type,items:[]};groups.push(g)}g.items.push(p)});
    var html="";
    groups.forEach(function(g,i){
     html+='<section class="project-group" data-kind="'+esc(g.type)+'"><div class="project-group-head"><span class="group-index">'+("0"+(i+1)).slice(-2)+'</span><b>'+esc(g.type)+'</b><span class="group-count">'+g.items.length+' 个项目</span></div><div class="project-group-grid">';
@@ -1547,7 +1542,6 @@ function loadHome(){
    });
    groupsRoot.innerHTML=html;
   }
-  typeFilter.addEventListener("change",renderArchive);renderArchive();
   $("np").onclick=newP;
  }).catch(function(x){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(x.message)+'　<button class="btn" id="retry-home">重试</button></div>';var b=$("retry-home");if(b)b.onclick=loadHome})
 }
