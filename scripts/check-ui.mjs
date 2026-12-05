@@ -207,7 +207,7 @@ assert.ok(browserTest.includes('qa@screenwriter-presence.test') && browserTest.i
 assert.ok(browserTest.includes('empty template must not create a database material') && browserTest.includes('paper skin must provide a clean white writing surface') && browserTest.includes('mobile template title and hint'), 'browser QA must verify lazy saving, paper skin and mobile template spacing')
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
-assert.ok(!html.includes('class="wb-guidance-row"') && html.includes('placeholder="提示：填写') && !html.includes('当前工作表<select'), "production field guidance must be embedded in first-row input placeholders without a separate row or current-sheet selector")
+assert.ok(!html.includes('class="wb-guidance-row"') && !html.includes('placeholder="提示：填写') && html.includes('index===0?"填写"+column[1]:""') && !html.includes('当前工作表<select'), "production field guidance must appear only in first-row placeholders without a prefix or separate row")
 const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('function pitchTrack()', html.indexOf('var PITCH_TRACKS=')))
 const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
 assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
