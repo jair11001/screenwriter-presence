@@ -81,6 +81,8 @@ jobs:
           fi
 
       - name: Deploy Worker API
+        env:
+          ALLOWED_ORIGINS: ${{ steps.cloudflare.outputs.allowed_origins }}
         run: |
           if [ -n "$ADMIN_STORAGE_LIMIT_BYTES" ]; then
             npx wrangler --config wrangler.worker.toml deploy --var "ALLOWED_ORIGIN:$ALLOWED_ORIGIN" --var "ALLOWED_ORIGINS:$ALLOWED_ORIGINS" --var "ADMIN_STORAGE_LIMIT_BYTES:$ADMIN_STORAGE_LIMIT_BYTES"
