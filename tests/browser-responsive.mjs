@@ -149,15 +149,15 @@ try {
   const mobileEntryPage = await context.newPage()
   await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
   await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
-  await mobileEntryPage.waitForSelector('#mobile-entry:not([hidden])', { timeout: 15_000 })
-  assert.equal(await mobileEntryPage.locator('#mobile-entry-login').isVisible(), false,
-    'mobile login action must remain hidden during the screenplay intro')
-  assert.equal(await mobileEntryPage.locator('#mobile-entry .mobile-entry-paper p').first().evaluate(el => getComputedStyle(el).animationName),
-    'mobileScriptTyping', 'screenplay typing animation must start before the login action appears')
-  await mobileEntryPage.waitForSelector('#mobile-entry-login:not([hidden])', { timeout: 5_000 })
-  await mobileEntryPage.locator('#mobile-entry-login').click()
-  await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 5_000 })
-  assert.equal(await mobileEntryPage.locator('#mobile-entry').isVisible(), false, 'mobile intro must hand off to the login page after the user taps')
+  await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
+  await mobileEntryPage.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
+  assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), false,
+    'mobile entry must initially show only screenplay content')
+  assert.equal(await mobileEntryPage.locator('#login-script-entry').innerText(), await mobileEntryPage.locator('#typ').innerText(),
+    'mobile entry must not add branding, labels, login actions or non-screenplay copy')
+  await mobileEntryPage.locator('#login-script-entry').click()
+  await mobileEntryPage.waitForSelector('#login-auth-panel:not([hidden])', { timeout: 5_000 })
+  assert.equal(await mobileEntryPage.locator('#em').isVisible(), true, 'screenplay entry activation must reveal the real login form')
   await mobileEntryPage.close()
 
   const page = await context.newPage()
@@ -168,14 +168,13 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
-  assert.equal(await page.locator('#mobile-entry').isVisible(), false, 'mobile-only intro must not appear on desktop')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
-  await page.waitForSelector('#typ .slate-source', { timeout: 5_000 })
+  await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 4, 'login must randomly select from four sourced classic screenplay scenes')
-  assert.match(await page.locator('#typ .slate-source').textContent(), /^《.+》 · 第\d+场$/, 'login scene heading must show the film title and scene number')
-  assert.equal(await page.locator('#typ .slate-reference').count(), 1, 'login scene must link to its screenplay source')
-  assert.equal(await page.locator(".global-credit").count(), 1, "production credit must be a single global footer link")
-
+  assert.equal(await page.locator('#typ .slate-source,#typ .slate-reference,#s-auth .hero,#s-auth .demo').count(), 0, 'login gate must not show metadata, references, branding or explanatory copy')
+  assert.equal(await page.locator('#login-auth-panel').isVisible(), false, 'login controls must remain hidden behind the screenplay-only entry')
+  await page.locator('#login-script-entry').click()
+  await page.waitForSelector('#login-auth-panel:not([hidden])', { timeout: 5_000 })
   assert.equal(await page.locator('#em').count(), 1, 'login email field must exist')
   assert.equal(await page.locator('#pw').count(), 1, 'login password field must exist')
   assert.equal(await page.locator('#ab').count(), 1, 'login submit action must exist')
@@ -404,6 +403,17 @@ try {
     await page.screenshot({ path: 'artifacts/' + view + '-responsive.png', fullPage: true })
   }
 
+  const railMarkers = await page.evaluate(() => ({
+    paper: getComputedStyle(document.querySelector('#skin-switch'), '::before').content,
+    logout: getComputedStyle(document.querySelector('#lo'), '::before').content,
+    paperRect: document.querySelector('#skin-switch').getBoundingClientRect().toJSON(),
+    logoutRect: document.querySelector('#lo').getBoundingClientRect().toJSON(),
+  }))
+  assert.ok(['none','normal'].includes(railMarkers.paper) && ['none','normal'].includes(railMarkers.logout),
+    'paper and logout must not render recording indicators')
+  assert.ok(Math.abs(railMarkers.paperRect.left - railMarkers.logoutRect.left) < 1 &&
+    Math.abs(railMarkers.paperRect.width - railMarkers.logoutRect.width) < 1,
+    'paper and logout controls must align to the same rail width')
   assert.deepEqual(pageErrors, [], 'the authenticated app must not emit uncaught page errors')
   console.log('Browser QA passed: isolated login, lazy templates, first-write persistence, paper skin, mobile spacing, production/pitch defaults and workspace navigation.')
 } catch (error) {
