@@ -58,8 +58,10 @@ function parseRules(source, context = 'root') {
       cursor += 1
     }
     const body = source.slice(position + 1, cursor - 1)
-    if (head.startsWith('@')) rules.push(...parseRules(body, context + ' > ' + head))
-    else rules.push({ selector: head, context, body })
+    if (head.startsWith('@')) {
+      if (body.trim()) rules.push(...parseRules(body, context + ' > ' + head))
+      else rules.push({ selector: head, context, body })
+    } else rules.push({ selector: head, context, body })
     position = cursor
     selectorStart = cursor
   }
