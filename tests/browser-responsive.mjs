@@ -347,6 +347,29 @@ try {
     return results
   })
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
+  const legacyMigration = await page.evaluate(() => {
+    const cases = [
+      ['Vlog','账号/栏目定位','vlogAccount'],
+      ['Vlog','选题策划','vlogTopic'],
+      ['短片','项目创意','projectIdea'],
+      ['综艺','节目定位与受众','programPosition'],
+      ['综艺','节目创意与核心机制','programConcept'],
+      ['广告短片','传播目标与受众','adAudience'],
+      ['广告短片','核心创意与传播主张','adConcept'],
+    ]
+    return cases.map(([projectType,title,renderer]) => {
+      ST.proj.type = projectType
+      const old = ['legacy-field-0','legacy-field-1','legacy-field-2','legacy-field-3','legacy-field-4','legacy-field-5']
+      const kind = ScreenwriterAPI.materialKind(title)
+      buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const visible = Array.from(pa.querySelectorAll('[data-field], [contenteditable="true"]'))
+        .filter(node => !node.closest('.it')).map(node => node.innerText || node.value || '')
+        .join('\\n')
+      return {title,missing:old.filter(value => !visible.includes(value))}
+    })
+  })
+  for (const item of legacyMigration) assert.deepEqual(item.missing,[],item.title+' must retain every legacy field value after template migration')
+  await page.evaluate(() => { ST.proj.type = 'Vlog' })
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForTimeout(1_500)
   assert.equal(qaState.materialCreates.length, 0, 'opening an empty template must not create a database material')
