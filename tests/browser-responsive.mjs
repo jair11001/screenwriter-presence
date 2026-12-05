@@ -409,6 +409,8 @@ try {
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
   assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
+  assert.equal(qaState.materialCreates[1].body.contentJson.v, 3, 'storyboard must persist the new eight-field schema version')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].length, 8, 'storyboard persistence must retain all eight fields')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][4], '镜头内容 QA', 'storyboard content must map to the correct migrated column')
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
