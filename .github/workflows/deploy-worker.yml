@@ -57,7 +57,7 @@ jobs:
           pages=$(curl -fsS "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT" \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
             -H "Content-Type: application/json")
-          allowed_origins=$(echo "$pages" | jq -er '([.result.subdomain + ".pages.dev"] + [.result.domains[]?]) | unique | map("https://" + .) | join(",")')
+          allowed_origins=$(echo "$pages" | jq -er '([.result.subdomain + ".pages.dev"] + [.result.domains[]? | (if type == "string" then . else .name end) | select(type == "string" and length > 0)]) | unique | map("https://" + .) | join(",")')
           test -n "$allowed_origins" || (echo "Unable to resolve Cloudflare Pages production domains." && exit 1)
           echo "api_url=https://screenwriter-presence-api.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
           echo "allowed_origins=$allowed_origins" >> "$GITHUB_OUTPUT"
@@ -115,7 +115,7 @@ jobs:
               -H "Origin: $origin" \
               -H "Access-Control-Request-Method: POST" \
               -H "Access-Control-Request-Headers: content-type")
-            allowed=$(printf '%s\n' "$headers" | awk 'BEGIN{IGNORECASE=1} /^access-control-allow-origin:/{sub(/\r$/, "", $2); print $2}')
+            allowed=$(printf '%s\n' "$headers" | awk 'tolower($1)=="access-control-allow-origin:" {sub(/\r$/, "", $2); print $2}')
             test "$allowed" = "$origin" || (echo "CORS preflight failed for $origin" >&2; exit 1)
           done
           echo "Production CORS preflight passed for all attached Cloudflare Pages domains."
