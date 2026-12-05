@@ -70,6 +70,7 @@ await Promise.all([
   writeFile(resolve(output, '_redirects'), redirects),
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
+await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 
 const publicFestivalIndexPath = resolve(output, 'data/film-festivals-index.json')
 const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, 'utf8'))
