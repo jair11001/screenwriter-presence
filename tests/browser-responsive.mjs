@@ -345,6 +345,14 @@ try {
   assert.ok(mobileScriptLayout.paddingLeft <= 24 && mobileScriptLayout.paddingRight <= 24, 'mobile screenplay must use compact page margins')
   assert.ok(mobileScriptLayout.lineHeight >= mobileScriptLayout.fontSize * 1.7, 'mobile screenplay line height must remain readable and prevent line collisions')
   assert.ok(mobileScriptLayout.scrollWidth <= mobileScriptLayout.clientWidth + 1, 'mobile screenplay text must not create horizontal overflow')
+  assert.ok(await page.locator('#pgs .sheet .ph').count() > 0, 'screenplay page header element must exist for responsive visibility checks')
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  const desktopPageHeader = await page.locator('#pgs .sheet .ph').first().evaluate(node => getComputedStyle(node).display)
+  assert.notEqual(desktopPageHeader, 'none', 'desktop screenplay must retain the project name · screenplay header')
+  await page.setViewportSize({ width: 390, height: 844 })
+  const mobilePageHeader = await page.locator('#pgs .sheet .ph').first().evaluate(node => getComputedStyle(node).display)
+  assert.equal(mobilePageHeader, 'none', 'mobile screenplay must hide only the project name · screenplay page header')
+
   const templateSpacing = await page.locator('#mats .mt').first().evaluate(node => ({
     gap: getComputedStyle(node).gap,
     titleLineHeight: getComputedStyle(node.querySelector('b')).lineHeight,
