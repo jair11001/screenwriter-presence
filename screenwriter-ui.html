@@ -1444,7 +1444,7 @@ var PITCH_FIELDS=[
  {id:"scenes",name:"连续十五场戏",about:"提交剧本中任意连续十五场戏；建议保留场次号、时空、人物和完整场景文本。",limits:{FIRST:null},required:["FIRST"]},
  {id:"screenplay",name:"完整剧本",about:"提交可拍摄的完整剧本。北影节剧本项目与制作中项目均要求完整剧本；FIRST、SIFF可按单元和阶段补充。",limits:{BJIFF:null},required:["BJIFF"],optional:["FIRST","SIFF"]},
  {id:"creative",name:"创作阐述",about:"说明创作缘起、主题表达、叙事策略及项目独特性。",limits:{FIRST:1000},required:["FIRST"],optional:["BJIFF","SIFF"]},
- {id:"directorStatement",name:"导演阐述 / 导演项目阐述",about:"说明导演视角、影像方法、人物关系与创作动机。",limits:{SIFF:200,BJIFF:200},required:["SIFF"],optional:["BJIFF","FIRST"]},
+ {id:"directorStatement",name:"导演阐述 / 导演项目阐述",about:"说明导演视角、影像方法、人物关系与创作动机；SIFF章程按具体单元及项目情况注明“如有”。",limits:{SIFF:200,BJIFF:200},required:[],optional:["SIFF","BJIFF","FIRST"]},
  {id:"producerStatement",name:"制片人项目阐述",about:"说明项目开发、制作可行性、资源配置与市场路径。",limits:{SIFF:200},required:[],optional:["SIFF"]},
  {id:"productionStatement",name:"制作阐述",about:"说明制作规模、拍摄方式、制作条件与执行重点。",limits:{FIRST:500},required:["FIRST"],optional:["BJIFF","SIFF"]},
  {id:"directorBio",name:"导演简历及作品年表",about:"突出导演经历、代表作品、入围获奖与项目经验；FIRST及SIFF章程均按具体单元和是否已确定导演设置要求。",limits:{FIRST:200,SIFF:200},required:[],optional:["FIRST","SIFF","BJIFF"]},
