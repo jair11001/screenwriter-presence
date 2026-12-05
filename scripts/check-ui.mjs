@@ -42,6 +42,8 @@ assert.ok(html.includes('id="professional-identity"') && html.includes('在职�
 assert.ok(worker.includes('professional_identity') && worker.includes('professionalIdentity'), 'registration identity must persist and return from the API')
 assert.ok(html.includes('id="mobile-entry"') && html.includes('setTimeout(function(){if(entry.hidden)return;entry.classList.add("ready");login.hidden=false},2000)'), 'mobile authentication must show the two-second screenplay intro before login')
 assert.ok(html.includes('festival-toolbar-compact') && !html.includes('var regions=["全部板块","中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"]'), 'festival catalogue must use compact, single-row filters')
+assert.ok(html.includes('String(grid.children.length+1)') && html.includes('String(bookIndex)'), 'child-level resource numbering must use single digits beneath two-digit group numbering')
+assert.ok(html.includes('String(PITCH_FIELDS.indexOf(field)+1)'), 'pitch field numbering must not repeat its parent two-digit index style')
 assert.ok(html.includes('>晋师在场出品</a>'), 'workbench signature must only read 晋师在场出品')
 assert.ok(!html.includes('class="cred dashboard-brand"'), 'workbench signature must not float independently from the navigation rail')
 assert.ok(!worker.includes("'短片':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','分镜头脚本']"), 'short-film templates must not include storyboard')
