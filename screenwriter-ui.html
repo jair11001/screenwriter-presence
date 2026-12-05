@@ -1544,6 +1544,7 @@ var SW_STORAGE=(function(){
    "广播剧剧本":"人物对白 · 旁白 · 音效 · 音乐 · 声音转场",
    "创作阐述":"创作缘起 · 主题表达 · 人物叙事选择 · 形式选择 · 现实意义",
    "节目定位与受众":"节目类型 · 目标观众 · 播出场景 · 核心看点 · 差异化定位",
+   "常驻/飞行嘉宾关系":"常驻嘉宾 · 飞行嘉宾 · 关系基础 · 互动功能 · 出场安排",
    "节目创意与核心机制":"核心创意 · 节目机制 · 参与方式 · 情绪体验 · 可持续性",
    "节目规则与流程":"环节顺序 · 时长 · 规则 · 任务 · 淘汰/计分 · 衔接",
    "主持人与嘉宾设定":"主持功能 · 嘉宾特质 · 人物关系 · 参与任务 · 现场反应",
@@ -1576,6 +1577,13 @@ var SW_STORAGE=(function(){
    "声音与音乐设计":"音乐方向 · 声音标识 · 音效 · 旁白 · 混音要求",
    "制作执行与交付要求":"时长规格 · 画幅 · 平台版本 · 素材清单 · 版权授权 · 交付节点"
   };
+  if(title==="项目创意")return "创意来源 · 核心表达 · 形式特色 · 实现路径";
+  if(title==="节目定位与受众")return "节目类型与定位 · 目标观众 · 播出场景 · 核心看点 · 差异化定位";
+  if(title==="节目创意与核心机制")return "核心创意 · 节目机制 · 参与方式 · 情绪体验 · 可持续性";
+  if(title==="账号/栏目定位")return "账号/栏目主题 · 目标受众 · 内容边界 · 个人视角 · 更新节奏";
+  if(title==="传播目标与受众")return "传播目标 · 目标人群 · 使用场景 · 行为期待 · 衡量指标";
+  if(title==="核心创意与传播主张")return "创意概念 · 核心主张 · 情绪价值 · 记忆点 · 传播语";
+  if(title==="选题策划"&&ST.proj&&ST.proj.type==="Vlog")return "本期选题 · 选题缘起 · 人物/地点/事件 · 可拍摄行动 · 核心问题 · 观众看点";
   if(title==="选题策划"&&ST.proj){
    if(ST.proj.type==="纪录片")return "现实议题 · 观察视角 · 拍摄对象 · 现场事件 · 资料核实 · 伦理边界";
    if(ST.proj.type==="动画")return "核心概念 · 世界规则 · 角色视觉 · 类型体验 · 影像形式 · 制作可行性";
@@ -2905,11 +2913,27 @@ function sane(k,c){if(!c||typeof c!="object")return null;
 function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text/html");return sane(k,readModel(k,d.body))}
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
-var MATERIAL_TEMPLATE_RENDERERS={"内容主题与叙事视角":"vlogTheme"};
+var MATERIAL_TEMPLATE_RENDERERS={
+ "内容主题与叙事视角":"vlogTheme",
+ "项目创意":"projectIdea",
+ "节目定位与受众":"programPosition",
+ "节目创意与核心机制":"programConcept",
+ "账号/栏目定位":"vlogAccount",
+ "传播目标与受众":"adAudience",
+ "核心创意与传播主张":"adConcept"
+};
+var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT={
+ "Vlog":{"选题策划":"vlogTopic"}
+};
+function materialRenderer(d,k){
+ var title=d&&d.templateId||d&&d.name||"";
+ var projectType=ST.proj&&ST.proj.type||"";
+ return (MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT[projectType]&&MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT[projectType][title])||MATERIAL_TEMPLATE_RENDERERS[title]||k;
+}
 function buildDoc(k,m,d){pa.textContent="";
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[[SCRIPT_ACTIVE.unitKey||"s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
- var renderer=(d&&d.templateId&&MATERIAL_TEMPLATE_RENDERERS[d.templateId])||k;
+ var renderer=materialRenderer(d,k);
  if(renderer==="vlogTheme"&&m&&Array.isArray(m.f)&&m.f.length===4&&Number(m.v||2)<3){m={v:3,k:renderer,f:[""].concat(m.f),l:m.l||null}}
  var box=document.createElement("div");box.innerHTML=(KIND[renderer]||KIND.notes)();while(box.firstChild)pa.appendChild(box.firstChild);
  if(!m)return;
@@ -3223,6 +3247,13 @@ var KIND={pitch:function(){
  return '<div class="g2">'+F("题材与类型","明确类型、亚类型及作品气质")+F("核心议题","作品真正要讨论的问题")+F("主人公与目标","主角是谁，主动追求什么","w")+F("核心冲突","人物与何种力量持续对抗","w")+F("类型承诺与观众","观众为何观看，期待获得何种体验")+F("独特卖点与可行性","作品差异、制作体量及实现条件","w")+'</div>';
  },
 vlogTheme:function(){return '<div class="g2">'+F("本期主题","明确本期要呈现的主题、问题或具体内容","w")+F("进入方式","从人物、事件、地点或一个具体动作切入")+F("观察视角","本期持续跟随谁或什么，从什么位置观察")+F("情绪线","开场到结尾，情绪或认知如何发生变化")+F("结尾落点","最终停留在哪个画面、事实或问题","w")+"</div>"},
+projectIdea:function(){return '<div class="g2">'+F("创意来源","从何种观察、经历、素材或问题产生")+F("核心表达","作品最希望传达或追问的内容","w")+F("形式特色","叙事结构、影像形式或表现手法的独特之处")+F("实现路径","人物、场景、素材、制作条件及下一步验证","w")+'</div>'},
+programPosition:function(){return '<div class="g2">'+F("节目类型与定位","节目属于何种类型，以什么内容机制形成辨识度")+F("目标观众","核心观众是谁，具有什么观看需求")+F("播出场景","播出平台、时段、观看场景与时长")+F("核心看点","观众持续观看的主要理由与记忆点","w")+F("差异化定位","与同类节目相比的独特价值和竞争区隔","w")+'</div>'},
+programConcept:function(){return '<div class="g2">'+F("核心创意","用一句话说明节目最独特的创意概念","w")+F("节目机制","节目如何持续产生事件、关系与内容变化","w")+F("参与方式","主持人、嘉宾、选手或观众如何参与")+F("情绪体验","观众在每期获得怎样的情绪起伏与观看体验")+F("可持续性","机制如何支撑多期内容，如何迭代而不重复")+'</div>'},
+vlogAccount:function(){return '<div class="g2">'+F("账号 / 栏目主题","账号长期关注的领域、主题与核心内容","w")+F("目标受众","主要面向谁，他们为什么持续观看")+F("内容边界","选题范围、表达尺度及不涉及的内容")+F("个人视角与辨识度","创作者凭借何种经验、观察或表达形成个人特色","w")+F("更新节奏与持续机制","更新频率、单期时长及长期内容来源")+'</div>'},
+vlogTopic:function(){return '<div class="g2">'+F("本期选题","本期具体要拍摄、记录或讨论什么","w")+F("选题缘起","选题来自什么现实触发、个人经验或待回答的问题")+F("人物 / 地点 / 事件","本期进入的具体对象及其关系")+F("可拍摄行动","能够实际发生、跟随和记录的行动与场景","w")+F("核心问题与叙事悬念","拍摄过程中需要观察、验证或等待什么变化")+F("观众看点与表达落点","观众为何愿意看完，最终留下什么信息或画面")+'</div>'},
+adAudience:function(){return '<div class="g2">'+F("传播目标","本次传播希望实现的具体目标","w")+F("目标人群","核心受众及其真实需求、认知和态度")+F("使用场景","产品 / 服务出现的实际场景与触发时机")+F("行为期待","希望受众看完后理解、记住或采取什么行动","w")+F("衡量指标","播放、互动、转化或认知指标及评估方式")+'</div>'},
+adConcept:function(){return '<div class="g2">'+F("创意概念","以何种故事、人物或视觉概念承载传播内容","w")+F("核心主张","整支短片最重要、可被清楚复述的一句话","w")+F("情绪价值","希望受众获得的情绪感受与品牌联想")+F("记忆点","最具辨识度的画面、动作、声音或叙事设计")+F("传播语","片中 / 片尾的核心文案及不同平台表达")+'</div>'},
 programFlow:function(){return '<div class="g2">'+F("环节顺序","按实际录制顺序排列环节及时间码","w")+F("环节时长","单环节时长与总时长")+F("主持人与参与者","主持人、嘉宾、选手及现场关系")+F("规则与任务","目标、规则、胜负/计分判定","w")+F("现场动作与调度","走位、道具、机位、导播提示","w")+F("屏幕包装与声音","字幕、图文包装、音乐、音效及衔接")+'</div>'+LS("beat",2,"＋ 添加流程节点","rows")},
 synopsis:function(){var h="";[["起","人物与故事如何开始"],["承","主要矛盾如何持续发展"],["转","关键转折如何改变人物处境"],["合","结局与人物命运如何落定"]].forEach(function(x){h+='<div class="sy"><i contenteditable="false">'+x[0]+"</i>"+E(x[1])+"</div>"});return h+'<div class="meter"><b>0</b> / 300—1500 字<div class="b"><span></span></div></div>'},
 logline:function(){return'<div class="g2">'+F("一句话故事","建议 80—120 字，交代主角、目标与核心阻碍","w")+'</div><div class="meter"><b>0</b> / 120 字<div class="b"><span></span></div></div>'},
