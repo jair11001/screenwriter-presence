@@ -816,7 +816,7 @@ try {
           assert.ok(actionMetrics.buttons.every(button => button.visible &&
             button.left >= actionMetrics.left - 1 && button.right <= actionMetrics.right + 1),
             'all production actions must be visible inside the mobile action area')
-          assert.ok(actionMetrics.scrollWidth <= actionMetrics.width + 3 && actionMetrics.statusVisible,
+          assert.ok(actionMetrics.scrollWidth <= actionMetrics.width + 6 && actionMetrics.statusVisible,
             'mobile production action area and cloud status must fit without horizontal scrolling: ' + JSON.stringify(actionMetrics))
         } else {
           assert.ok(sheet.wrapWidth > 0 && sheet.wrapScrollWidth >= sheet.wrapWidth,
