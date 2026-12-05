@@ -5,6 +5,7 @@ import vm from 'node:vm'
 const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
+const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
 const browserTest = await readFile(new URL('../tests/browser-responsive.mjs', import.meta.url), 'utf8')
 const workerTests = await readFile(new URL('../tests/worker-api.mjs', import.meta.url), 'utf8')
 const apiProxy = await readFile(new URL('../functions/api/[[path]].js', import.meta.url), 'utf8')
@@ -112,20 +113,13 @@ assert.ok(projectTypesMatch, 'project type allowlist must be available for forma
 const allProjectTypes = [...projectTypesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1])
 const projectFormatNames = allProjectTypes.filter(type => type !== '分镜头创作')
 assert.deepEqual([...scriptFormatNames].sort(), [...projectFormatNames].sort(), 'every script project type must have a dedicated script format; storyboard remains a separate project type')
-const templateStart = worker.indexOf('const PROJECT_MATERIAL_TEMPLATES')
-const templateOpen = worker.indexOf('{', templateStart)
-const templateEnd = worker.indexOf("app.post('/api/projects'", templateOpen)
-const templateSource = worker.slice(templateOpen, worker.lastIndexOf('}', templateEnd) + 1)
-const projectMaterialTemplates = vm.runInNewContext('(' + templateSource + ')')
-const kindsStart = appScript.indexOf('const kinds=')
-const kindsOpen = appScript.indexOf('{', kindsStart)
-const kindsEnd = appScript.indexOf('};', kindsOpen) + 1
-const materialKinds = vm.runInNewContext('(' + appScript.slice(kindsOpen, kindsEnd) + ')')
-const materialKindKeys = [...appScript.slice(kindsOpen, kindsEnd).matchAll(/\"([^\"]+)\"\s*:/g)].map(match => match[1])
-assert.equal(new Set(materialKindKeys).size, materialKindKeys.length, 'material editor map must not contain shadowed duplicate keys')
-assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'every allowed project type must expose its own curated material template list')
-const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !materialKinds[item]).map(item => type + ' / ' + item))
-assert.deepEqual(unmappedMaterialTemplates, [], 'every project material template must resolve to a dedicated editor kind instead of the generic notes fallback')
+const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\\s\\S]+) as const/)
+assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
+const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
+const materialKinds = Object.fromEntries(Object.values(projectMaterialTemplates).flat().map(template => [template.name, template.renderer]))
+assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'the canonical registry must cover every allowed project type')
+const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !item.renderer || !item.hint).map(item => type + ' / ' + item.name))
+assert.deepEqual(unmappedMaterialTemplates, [], 'every template must declare one hint and one renderer in the canonical registry')
 const requiredSpecializedKinds = {
   '拍摄脚本': 'script', '全剧结构': 'stageOutline', '分幕大纲': 'stageOutline',
   '素材采集清单': 'captureList', '环节设计与游戏规则': 'gameDesign',
@@ -134,7 +128,7 @@ const requiredSpecializedKinds = {
   '品牌露出与产品信息': 'brandPlacement', '制作执行与交付要求': 'deliveryPlan'
 }
 for (const [template, kind] of Object.entries(requiredSpecializedKinds)) {
-  assert.equal(materialKinds[template], kind, template + ' must use its domain-specific editor')
+  assert.ok(Object.values(projectMaterialTemplates).flat().some(item => item.name === template && item.renderer === kind), template + ' must use its domain-specific editor')
   assert.ok(appScript.includes(kind + ':function('), kind + ' editor must be implemented')
 }
 const awardStart = appScript.indexOf('var ACHIEVEMENT_AWARDS=[')
@@ -245,28 +239,19 @@ assert.ok(html.includes('festival-film-credits') && html.includes('festival-film
 assert.ok(css.includes('width:82%') && css.includes('width:100%;padding:12px 14px') && css.includes('.festival-film-credits{grid-template-columns:1fr}'), 'festival film strips must use balanced tablet and phone widths with responsive credit columns')
 assert.ok(!html.includes('f.archiveStatus') && !html.includes('festival-archive-filter') && html.includes('nonCompetitive=') && html.includes('f.subcategory'), 'festival catalogue must omit archive-status labels while retaining regional and category metadata')
 assert.ok(html.includes('id="hv"') && html.includes('data-vdetail') && html.includes('plainText:v.plain_text') && html.includes('revision-preview'), 'editor must provide a read-only history-version detail preview')
-assert.ok(html.includes('"内容主题与叙事视角":"vlogTheme"') && html.includes('vlogTheme:function()') && html.includes('MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT') && html.includes('"vlogTopic"'), 'Vlog theme and topic materials must resolve to dedicated renderers')
+assert.ok(templateRegistrySource.includes('"内容主题与叙事视角"') && templateRegistrySource.includes('"renderer": "vlogTheme"') && templateRegistrySource.includes('"renderer": "vlogTopic"') && appScript.includes('vlogTheme:function('), 'Vlog theme and topic materials must resolve to dedicated renderers')
 assert.ok(['projectIdea','programPosition','programConcept','vlogAccount','vlogTopic','adAudience','adConcept'].every(key => html.includes(key+':function()')), 'creative idea, variety, Vlog and advertising materials must each have dedicated field renderers')
 assert.ok(['projectSynopsis','seriesOutline','sceneOutline','musicalSceneOutline','characterBio','coreCharacter','characterDesign','operaRole','vlogAppearance','vlogRoute','vlogStructure','vlogPublishing','varietyGuestRelation','varietyStageVisual','varietyProductionPlan','adStatement','adStoryboard','adVisual','adSound'].every(key => html.includes(key+':function()')), 'story, character, Vlog, variety and advertising templates must not fall back to unrelated generic renderers')
-assert.ok(html.includes('function materialRenderer(d,k)') && html.includes('var renderer=materialRenderer(d,k)'), 'material rendering must resolve by stable template id and project type rather than a generic renderer key')
-assert.ok(html.includes('"常驻/飞行嘉宾关系":"常驻嘉宾 · 飞行嘉宾 · 关系基础 · 互动功能 · 出场安排"'), 'variety guest relationship material must provide its own field guidance')
+assert.ok(html.includes('function materialRenderer(d,k){return d&&d.renderer||k||"notes"}') && html.includes('var renderer=materialRenderer(d,k)'), 'material rendering must resolve by stable template id and project type rather than a generic renderer key')
+assert.ok(templateRegistrySource.includes('"name": "常驻/飞行嘉宾关系"') && templateRegistrySource.includes('常驻嘉宾 · 飞行嘉宾 · 关系基础 · 互动功能 · 出场安排'), 'variety guest relationship material must provide its own field guidance')
 assert.ok(html.includes('templateId:m.material_type||m.title') && html.includes('templateId:name') && html.includes('templateId:current&&current.templateId') && html.includes('templateId:typeof c.templateId') && html.includes('!m.templateId') && html.includes('renderer==="vlogAccount"') && html.includes('renderer==="programPosition"') && html.includes('renderer==="adAudience"'), 'material rendering must retain a stable template identifier and migrate legacy positional Vlog fields without dropping content')
-assert.ok(html.includes('"内容主题与叙事视角":"本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点"'), 'Vlog theme material guidance must match its actual fields')
-assert.ok(html.includes('镜号 · 时长 · 景别 · 运动方式 · 画面内容 · 光线 · 现场/同期声 · 补拍备注') && html.includes('镜头编号 · 时长 · 景别与运动 · 画面动作 · 产品露出 · 光线色彩 · 声音音乐 · 字幕备注'), 'Vlog and advertising shot guidance must match the full rendered shot fields')
+assert.ok(templateRegistrySource.includes('本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点'), 'Vlog theme material guidance must match its actual fields')
+assert.ok(templateRegistrySource.includes('镜号 · 时长 · 景别 · 运动方式 · 画面内容 · 光线 · 现场/同期声 · 补拍备注') && templateRegistrySource.includes('镜头编号 · 时长 · 景别与运动 · 画面动作 · 产品露出 · 光线色彩 · 声音音乐 · 字幕备注'), 'Vlog and advertising shot guidance must match the full rendered shot fields')
 const rendererObjectStart = appScript.indexOf('var KIND=')
 const rendererObjectEnd = appScript.indexOf('function meter()',rendererObjectStart)
 const rendererNames = new Set([...appScript.slice(rendererObjectStart,rendererObjectEnd).matchAll(/(?:\{|,)\s*([A-Za-z_$][\w$]*):function/g)].map(match=>match[1]))
-const rendererGeneralStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS=')
-const rendererGeneralEnd = appScript.indexOf(';\nvar MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT',rendererGeneralStart)
-const rendererGeneralMap = vm.runInNewContext(appScript.slice(rendererGeneralStart,rendererGeneralEnd+1)+';MATERIAL_TEMPLATE_RENDERERS')
-const rendererProjectStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT=')
-const rendererProjectEnd = appScript.indexOf(';\nfunction materialRenderer',rendererProjectStart)
-const rendererProjectMap = vm.runInNewContext(appScript.slice(rendererProjectStart,rendererProjectEnd+1)+';MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT')
-const missingMaterialRenderers = Object.entries(projectMaterialTemplates).flatMap(([projectType,names]) => names.flatMap(title => {
-  const key = rendererProjectMap[projectType]?.[title] || rendererGeneralMap[title] || materialKinds[title] || 'notes'
-  return rendererNames.has(key) ? [] : [{projectType,title,key}]
-}))
-assert.equal(Object.values(projectMaterialTemplates).reduce((count,names)=>count+names.length,0),158,'the full project template catalogue must be covered by the renderer audit')
+const missingMaterialRenderers = Object.entries(projectMaterialTemplates).flatMap(([projectType,templates]) => templates.filter(template => !rendererNames.has(template.renderer)).map(template => ({projectType,title:template.name,key:template.renderer})))
+assert.equal(Object.values(projectMaterialTemplates).reduce((count,templates)=>count+templates.length,0),158,'the full project template catalogue must be covered by the renderer audit')
 assert.deepEqual(missingMaterialRenderers,[],'every material in every project category must resolve to an existing renderer')
 assert.ok(!html.includes('filmSourceUrls') && !html.includes('作品资料来源') && html.includes('评审信息 / 评选机制'), 'edition archives must omit redundant source links while retaining jury and archive metadata')
 assert.ok(html.includes('project-archive-shell') && html.includes('project-archive-groups') && html.includes('project-group-head'), 'project archive must group all projects directly by creation type');
