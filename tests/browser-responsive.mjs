@@ -173,18 +173,6 @@ try {
   assert.equal(await page.locator('#pw').count(), 1, 'login password field must exist')
   assert.equal(await page.locator('#ab').count(), 1, 'login submit action must exist')
 
-  const switcher = page.locator('#skin-switch')
-  await switcher.click()
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
-  assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
-
-  await page.reload({ waitUntil: 'networkidle' })
-  await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  await page.locator('#skin-switch').click()
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'dark')
-
   for (const width of [1440, 1280, 1024, 768, 430, 390, 375, 360]) {
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(100)
@@ -195,13 +183,10 @@ try {
         document: document.documentElement.scrollWidth,
         authVisible: !document.querySelector('#s-auth').hidden,
         switchVisible: getComputedStyle(document.querySelector('#skin-switch')).display !== 'none',
-        skinTop: skin.top,
-        viewportHeight: window.innerHeight,
       }
     })
-    if (width <= 760) assert.ok(metrics.skinTop > metrics.viewportHeight * 0.7, 'mobile skin switch must stay in the bottom navigation, not cover the top content')
-    assert.ok(metrics.authVisible, 'authentication view must remain visible at ' + width + 'px')
-    assert.ok(metrics.switchVisible, 'skin switch must remain available at ' + width + 'px')
+        assert.ok(metrics.authVisible, 'authentication view must remain visible at ' + width + 'px')
+    assert.equal(metrics.switchVisible, false, 'skin switch must stay hidden until a user enters the workspace')
     assert.ok(metrics.document <= metrics.viewport + 1,
       'horizontal page overflow at ' + width + 'px: document=' + metrics.document + ', viewport=' + metrics.viewport)
     await page.screenshot({ path: 'artifacts/browser-' + width + '.png', fullPage: true })
@@ -220,6 +205,24 @@ try {
   await page.locator('#ab').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
   await page.waitForSelector("#skin-switch", { state: "visible" })
+  const switcher = page.locator('#skin-switch')
+  await switcher.click()
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
+  assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
+  assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
+  await page.locator('#skin-switch').click()
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'dark')
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 844 })
+    const mobileSkin = await page.locator('#skin-switch').boundingBox()
+    assert.ok(mobileSkin && mobileSkin.y > 844 * 0.7, 'mobile skin switch must remain in the bottom navigation')
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    assert.ok(overflow <= 1, 'workspace must not overflow horizontally at ' + width + 'px')
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
   await page.waitForSelector('#np', { state: 'visible' })
 
