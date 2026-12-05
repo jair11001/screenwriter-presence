@@ -1394,6 +1394,8 @@ function renderProduction(){
  var top=document.createElement("div");top.className="wb-toolbar";
  top.innerHTML='<div class="wb-toolbar-left"><label>项目类型<select class="in" data-wb-category>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select></label><label>表格模板<select class="in" data-wb-template></select></label><label>表格名称<input class="in" data-wb-name placeholder="可自定义表格名称"></label><button class="btn pri" data-wb-action="create">新建工作表</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span>';
  root.appendChild(top);
+ var sources=document.createElement("div");sources.className="pitch-source-strip production-source-strip";sources.innerHTML='<a href="https://www.cnsa.cn/art/2022/4/26/art_1955_43759.html" target="_blank" rel="noopener noreferrer"><b>摄制组生产运行规范（试行）</b><small>中国网络视听节目服务协会等 · 拍摄计划、部门职责、财务与成本控制 ↗</small></a><a href="https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5f68ee31b2b2bda7c523d115" target="_blank" rel="noopener noreferrer"><b>《电影制片管理》</b><small>夏卫国、张旭著 · 高等教育出版社（2023）· 项目、预算、统筹、现场与资金管理 ↗</small></a><a href="https://www.cucp.com.cn/Book/Details/2279" target="_blank" rel="noopener noreferrer"><b>《影视制片管理基础》</b><small>中国传媒大学出版社 · 剧本研发预算表格、制片流程与管理 ↗</small></a></div><p class="wb-source-note">电影、综艺类模板参考公开行业规范与制片管理教材；戏曲、电影节展模板结合演出制作、活动统筹与放映运营流程设计。除公开规范明确要求外，以下均为可编辑工作底表，不宣称是全国统一制式表格；正式使用前请按制片公司、剧场/主办方制度和项目合同复核。</p>
+ root.appendChild(sources);
  var category=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]");
  function fillTemplates(){var list=WB_PRODUCTION_TEMPLATES[category.value]||[];templateSelect.innerHTML=list.map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("")}
  fillTemplates();category.onchange=fillTemplates;
@@ -1433,7 +1435,7 @@ var PITCH_FIELDS=[
  {id:"productionStatement",name:"制作阐述",about:"说明制作规模、拍摄方式、制作条件与执行重点。",limits:{FIRST:500},required:["FIRST"],optional:["BJIFF","SIFF"]},
  {id:"directorBio",name:"导演简历及作品年表",about:"突出导演经历、代表作品、入围获奖与项目经验。",limits:{FIRST:200,SIFF:200},required:["SIFF"],optional:["FIRST","BJIFF"]},
  {id:"producerBio",name:"制片人简历及作品年表",about:"呈现制片经验、已完成作品及项目执行能力。",limits:{FIRST:200,SIFF:200},required:["SIFF"],optional:["FIRST","BJIFF"]},
- {id:"writerBio",name:"编剧简历及作品年表",about:"说明编剧创作经历与代表作品。",limits:{SIFF:200},required:["SIFF"],optional:["FIRST","BJIFF"]},
+ {id:"writerBio",name:"作者 / 编剧简历及作品年表",about:"说明项目作者或编剧的创作经历、代表作品与作品年表。FIRST要求作者简历及作品年表；SIFF要求编剧简历及作品年表。",limits:{FIRST:200,SIFF:200},required:["FIRST","SIFF"],optional:["BJIFF"]},
  {id:"companyBio",name:"制作公司简介及作品年表",about:"公司主体、制作经验、代表项目与产业资源。",limits:{SIFF:200},required:["SIFF"],optional:["BJIFF"]},
  {id:"pastWorks",name:"主创过往作品链接",about:"提供可观看链接、访问密码及有效期；FIRST建议1—3部代表作，SIFF导演代表作不超过3部。",limits:{FIRST:3,SIFF:3},required:["FIRST","SIFF"],optional:["BJIFF"]},
  {id:"comps",name:"对标影片",about:"从视听方向、主题方向、类型方向选择1—3部，并写明对标维度。",limits:{FIRST:3},required:["FIRST"],optional:["BJIFF","SIFF"]},
@@ -1445,13 +1447,16 @@ var PITCH_FIELDS=[
  {id:"progress",name:"项目进展概述",about:"说明当前开发/拍摄/后期进度、已完成事项及待解决问题。",limits:{BJIFF:200,SIFF:300},required:[],optional:["BJIFF","SIFF"]},
  {id:"filing",name:"立项备案与摄制许可材料",about:"制作中项目需按适用规则提供备案回执、摄制电影许可证等证明文件。",limits:{},required:[],optional:["BJIFF","SIFF"]},
  {id:"animation",name:"动画项目补充阐述",about:"说明世界观、美术风格、动画技术路线、制作流程与团队经验。北影节设动画项目单元。",limits:{},required:[],optional:["BJIFF"]},
+ {id:"poster",name:"概念海报 / 视觉方案",about:"可提交项目概念海报或视觉方向，建议标注设计版本与版权归属。",limits:{},required:[],optional:["FIRST","BJIFF"]},
  {id:"rights",name:"版权与授权证明",about:"原创声明、改编授权、著作权登记或作品登记等可核验文件。",limits:{},required:[],optional:["FIRST","BJIFF","SIFF"]},
  {id:"international",name:"国际合作说明",about:"说明合作国家/地区、合作方、语言版本、权利结构与跨境制作计划。",limits:{},required:[],optional:["SIFF"]}
 ];
 var PITCH_ORGS={FIRST:{name:"FIRST创投会",url:"https://www.firstfilm.org.cn/entries/gudie-regulation/",detail:"第二十届FIRST电影市场创投会章程（2026）"},BJIFF:{name:"北京国际电影节项目创投",url:"https://www.bjiff.com/dysc/ljcgbg/xmctgs/index.html",detail:"项目创投公开说明及剧本项目、制作中项目等单元要求"},SIFF:{name:"上海国际电影节 SIFF PROJECT",url:"https://www.siff.com/content?aid=101251229113852775288281322491909240",detail:"第二十八届电影项目创投章程（2026）"}};
-function pitchLimit(field,target){var n=field.limits&&field.limits[target];return n==null?"未设统一字数上限":(field.id==="pastWorks"||field.id==="comps"?"最多":"不超过")+n+(field.id==="pastWorks"||field.id==="comps"?"部":"字")}
-function pitchRequirement(field,target){if(field.required&&field.required.indexOf(target)>=0)return"必交";if(field.optional&&field.optional.indexOf(target)>=0)return"选交/视单元";if(field.recommended&&field.recommended.indexOf(target)>=0)return"建议准备";return"非该单元通用必交"}
+function pitchLimit(field,target){var n=field.limits&&field.limits[target];if(n==null)return"未设统一字数上限";if(field.id==="pastWorks"||field.id==="comps")return"最多"+n+"部";return"不超过"+n+"字"}
+function pitchRequirement(field,target){var making=wbData.pitch.stage==="制作中"||wbData.pitch.stage==="后期制作";if(making&&target==="BJIFF"&&["budget","projectPlan","shootPlan","teaser","progress","filing"].indexOf(field.id)>=0)return"制作中项目必交";if(making&&target==="SIFF"&&["teaser","progress","filing"].indexOf(field.id)>=0)return"制作中项目必交";if(field.required&&field.required.indexOf(target)>=0)return"必交";if(field.optional&&field.optional.indexOf(target)>=0)return"选交/视单元";if(field.recommended&&field.recommended.indexOf(target)>=0)return"建议准备";return"非该单元通用必交"}
 function pitchCount(v){return Array.from(String(v||"").replace(/\s/g,"")).length}
+function pitchMeasure(field,value){if(field.id==="pastWorks"||field.id==="comps")return String(value||"").split(/\r?\n/).filter(function(x){return x.trim()}).length;return pitchCount(value)}
+function pitchMeasureUnit(field){return field.id==="pastWorks"||field.id==="comps"?"部":"字"}
 function renderPitch(){
  var root=$("pitch-content"),state=wbData.pitch;root.replaceChildren();
  var top=document.createElement("div");top.className="wb-toolbar pitch-toolbar";
@@ -1462,15 +1467,15 @@ function renderPitch(){
  var list=document.createElement("div");list.className="pitch-material-grid";
  PITCH_FIELDS.forEach(function(field,i){
   var targets=state.target==="综合对照"?["FIRST","BJIFF","SIFF"]:[state.target],requirements=targets.map(function(k){return k+":"+pitchRequirement(field,k)+"（"+pitchLimit(field,k)+"）"}).join("；");
-  var val=state.fields[field.id]||"",limit=field.limits&&field.limits[state.target],isRequired=targets.some(function(k){return field.required&&field.required.indexOf(k)>=0});
+  var val=state.fields[field.id]||"",limit=field.limits&&field.limits[state.target],isRequired=targets.some(function(k){return pitchRequirement(field,k).indexOf("必交")>=0});
   var card=document.createElement("article");card.className="pitch-material-card";
-  card.innerHTML='<header><span class="pitch-index">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired?"required":"")+'">'+(isRequired?"必交材料":"选交 / 补充")+'</b></header><textarea class="in" data-pitch-field="'+field.id+'" rows="'+(field.id==="outline"||field.id==="screenplay"||field.id==="projectPlan"?8:4)+'" placeholder="在此撰写或粘贴材料…">'+esc(val)+'</textarea><footer><span>'+esc(requirements)+'</span><b data-pitch-count="'+field.id+'">'+pitchCount(val)+' 字'+(limit?" / "+limit+" 字":"")+'</b></footer>';
+  card.innerHTML='<header><span class="pitch-index">'+String(i+1).padStart(2,"0")+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired?"required":"")+'">'+(isRequired?"必交材料":"选交 / 补充")+'</b></header><textarea class="in" data-pitch-field="'+field.id+'" rows="'+(field.id==="outline"||field.id==="screenplay"||field.id==="projectPlan"?8:4)+'" placeholder="在此撰写或粘贴材料…">'+esc(val)+'</textarea><footer><span>'+esc(requirements)+'</span><b data-pitch-count="'+field.id+'">'+pitchMeasure(field,val)+' '+pitchMeasureUnit(field)+(limit?" / "+pitchLimit(field,state.target):"")+'</b></footer>';
   list.appendChild(card)
  });root.appendChild(list);
  top.querySelector("[data-pitch-title]").oninput=function(){state.projectTitle=this.value;wbScheduleSave("pitch")};
  top.querySelector("[data-pitch-target]").onchange=function(){state.target=this.value;wbScheduleSave("pitch");renderPitch()};
- top.querySelector("[data-pitch-stage]").onchange=function(){state.stage=this.value;wbScheduleSave("pitch")};
- list.addEventListener("input",function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),limit=field&&field.limits&&field.limits[state.target],count=pitchCount(e.target.value),node=list.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" 字"+(limit?" / "+limit+" 字":"");node.classList.toggle("over",!!limit&&count>limit)}wbScheduleSave("pitch")});
+ top.querySelector("[data-pitch-stage]").onchange=function(){state.stage=this.value;wbScheduleSave("pitch");renderPitch()};
+ list.addEventListener("input",function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),limit=field&&field.limits&&field.limits[state.target],count=pitchMeasure(field,e.target.value),node=list.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" "+pitchMeasureUnit(field)+(limit?" / "+pitchLimit(field,state.target):"");node.classList.toggle("over",!!limit&&count>limit)}wbScheduleSave("pitch")});
  top.onclick=function(e){var b=e.target.closest("[data-pitch-action]");if(!b)return;var action=b.dataset.pitchAction;if(action==="save")wbSave("pitch");if(action==="docx")pitchExportDocx();if(action==="print")pitchPrint()};
 }
 function wbDocxZip(files){
