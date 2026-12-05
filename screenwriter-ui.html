@@ -2036,13 +2036,20 @@ function wbHasContent(key){
  var pitch=wbData.pitch;
  return !!(String(pitch.projectTitle||"").trim()||Object.keys(pitch.fields||{}).some(function(id){return String(pitch.fields[id]||"").trim()}))
 }
+function wbConfirmSave(key){
+ var name=key==="production"?"制片专区":"创投专区";
+ var message=name+"保存说明：\\n\\n本次将保存当前工作区，并更新唯一一份恢复快照。\\n\\n每个专区仅保留最近1份恢复快照，保存后旧快照会被新快照替换；快照自生成之日起保留30天，过期后自动清理。\\n\\n当前工作区的正式数据会持续保存，不会因为恢复快照过期而删除。\\n\\n确认继续保存？";
+ if(!confirm(message)){var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="已取消保存";return false}
+ return true
+}
 function wbSave(key,createRevision){
  clearTimeout(wbSaveTimers[key]);
+ if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var cat=document.querySelector("[data-wb-category]"),tpl=document.querySelector("[data-wb-template]");if(cat)wbData.production.composerCategory=cat.value;if(tpl)wbData.production.composerTemplateId=tpl.value}
  if(!wbHasContent(key)&&!wbPersisted[key]){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
-  try{if(createRevision){var previous=await A().workbench.history(key);if(previous.revision&&!confirm("保存将覆盖上一历史版本内容，是否继续？")){if(status)status.textContent="已取消保存";return}}await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并生成历史版本":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
+  try{await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
   catch(e){if(status)status.textContent="同步失败："+e.message;toast("保存失败："+e.message)}
   finally{wbSaving[key]=false}
  });return wbSaveChains[key]
@@ -2818,7 +2825,7 @@ $("sb-open").onclick=function(){
   return{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};
  }).then(function(doc){return sbLoad(project,doc)}).then(function(){b.disabled=false}).catch(function(e){b.disabled=false;sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
-$("sb-version").onclick=async function(){if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("保存将覆盖上一历史版本内容，是否继续？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("已保存并生成历史版本")}catch(e){toast("保存分镜头历史版本失败："+e.message)}};
+$("sb-version").onclick=async function(){if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}if(!confirm("分镜头保存说明：\\n\\n本次操作会同步当前分镜头，并生成一个恢复版本。\\n\\n分镜头仅保留最近1个历史版本，保留30天；再次保存会替换上一版本，过期后自动清理。当前分镜头内容会持续保存，不会因历史版本过期而删除。\\n\\n确认保存？"))return;var ok=await sbSave();if(!ok)return;try{await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("已保存并生成历史版本")}catch(e){toast("保存分镜头历史版本失败："+e.message)}};
 $("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前暂无分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂无历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-restore">恢复此版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-restore").onclick=async function(){closeM();try{var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=sbNormalizeShots(content&&content.l&&content.l[0]?content.l[0]:[]);SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}}}catch(e){toast("读取历史版本失败："+e.message)}};
 $("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","",""]);sbRender();sbQueueSave()};
 $("sb-export").onclick=function(){
@@ -3085,7 +3092,11 @@ function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().ver
 $("hv").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.add("panel-open");else $("s-edit").classList.remove("noside");tabP("ver")};
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches){var opening=!$("s-edit").classList.contains("panel-open");$("s-edit").classList.toggle("panel-open");if(opening)tabP("ast")}else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)}).catch(function(){toast("云端保存失败，已保留本地草稿；请先处理同步状态")})};
-$("sv").onclick=function(){flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent="版本 v"+v.n;var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()}).catch(function(e){toast("保存版本失败："+e.message)})};
+$("sv").onclick=function(){
+ var message="正文历史版本保存说明：\\n\\n本次操作会先同步当前正文，再生成一个可恢复的历史版本。\\n\\n系统最多保留最近2个历史版本，历史版本自创建之日起保留30天；超过数量或期限的旧版本会自动清理。\\n\\n当前正式正文会持续保存，不会因为历史版本过期而删除。自动同步不会额外生成历史版本。\\n\\n确认保存当前版本？";
+ if(!confirm(message))return;
+ flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent="版本 v"+v.n;var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()}).catch(function(e){toast("保存版本失败："+e.message)})
+};
 $("ex").onclick=function(){
  var choices=ST.kind==="storyboard"?'<button class="on" data-f="csv">CSV 分镜头表（Excel）</button><button data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>':ST.kind==="script"?'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button>'+(['电影','短片','电视剧','网络剧','网络微短剧','动画'].indexOf(ST.proj.type)>=0?'<button data-f="fdx">Final Draft（FDX）</button>':'')+'<button data-f="txt">纯文本（TXT）</button>':'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>';
  modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of">'+choices+'</div><p class="mute">'+(ST.kind==="script"?esc(ST.proj.type)+"正文按对应类型的单元结构导出；不同项目类型的字段标签与正文提示会保留。":"电影文学剧本采用 A4、宋体正文、小四号、1.5 倍行距、场景标题加粗、页脚居中页码。")+'投稿前请按实际交付要求核对格式。</p><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
