@@ -72,7 +72,7 @@ assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-aw
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
 assert.ok(html.includes('部分获奖记录已核验') && html.includes('archiveStatus==="获奖档案待补录"&&editions.length'), 'partially verified festival results must remain marked pending and visibly explain incomplete coverage');
-assert.ok(html.includes('f.archiveStatus==="已有获奖档案"'), 'complete archive counts must use explicit status rather than any non-empty partial awards array');
+assert.ok(html.includes('status=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录")'), 'festival archive filtering must preserve explicit status and fallback state labels');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
 for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
