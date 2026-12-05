@@ -430,7 +430,7 @@ app.post('/api/revisions/:id/restore', async c => {
   }else{
     await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where project_id=${revisionMeta.project_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 2))`
   }
-  return c.json({material:restored[0],restoredFrom:revisionMeta.version_label,snapshotCreated:true,historyLimit:2})
+  return c.json({material:restored[0],restoredFrom:revisionMeta.version_label,snapshotCreated:true,historyLimit:(revisionMaterial[0] as {material_type:string}|undefined)?.material_type==='分镜头创作'?1:2})
 })
 
 
