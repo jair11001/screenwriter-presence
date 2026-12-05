@@ -49,6 +49,7 @@
 - `npm run build`：仅从 `screenwriter-ui.html`、`public/` 和生成规则构建 `dist/`；不会改写源文件。
 - Pages 工作流只发布静态页面并执行生产页面/静态数据冒烟检查；Worker 工作流独立执行数据库迁移、Worker 发布和 API 健康检查。
 - 2026-12-06：PR #67（生产浏览器验收触发条件）与 PR #72（CSS 权威化、模板治理）已合并；main CI、Pages 部署、Worker 部署及隔离生产浏览器验收均通过。生产验收使用临时账户，测试结束后清理账户和关联数据。
+- 2026-12-06：部署工具 Wrangler 固定升级至 4.171.0，`@cloudflare/workers-types` 升级至 5.20261203.1；锁文件审计为 0 项漏洞。CI、Pages 与 Worker 部署工作流均执行 `npm audit --audit-level=moderate`，在中危及以上漏洞出现时阻止后续流程。
 - 浏览器回归覆盖 Chromium 多视口；隔离生产验收覆盖真实注册/登录、剧本写入、制片、创投、分镜头、成就云端持久化及多视口。仍需在真实 iOS Safari、Android Chrome 设备上补充键盘弹出、滚动、断网恢复和保存冲突验收。
 
 ## 已知边界与待验收项
