@@ -1117,7 +1117,8 @@ var SW_STORAGE=(function(){
    var front=document.createElement("div");front.className="print-front";
    var cover=document.createElement("div");cover.className="print-cover";var coverTitle=document.createElement("h1");coverTitle.textContent=title;var coverSub=document.createElement("p");coverSub.textContent=ST.proj.type+"正文";cover.append(coverTitle,coverSub);
    front.appendChild(cover);if(summary&&summary.trim()){var synopsis=document.createElement("div");synopsis.className="print-summary";var sh=document.createElement("h2");sh.textContent="故事梗概";var sp=document.createElement("p");sp.textContent=summary.trim();synopsis.append(sh,sp);front.appendChild(synopsis)}
-   $("sc").insertBefore(front,pa);window.print();front.remove();document.title=oldTitle;return{printed:true}
+   var hiddenEmpty=[];[].forEach.call(pa.children,function(node){if(node.tagName==="P"&&node.dataset.t!=="pb"&&!node.textContent.trim()){hiddenEmpty.push([node,node.style.display]);node.style.display="none"}});
+   $("sc").insertBefore(front,pa);window.print();front.remove();hiddenEmpty.forEach(function(x){x[0].style.display=x[1]});document.title=oldTitle;return{printed:true}
   }
   if(ST.kind==="storyboard"&&opt.format==="csv"){
    var heads=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"],rows=model.l&&model.l[0]||[];
@@ -1636,8 +1637,10 @@ $("sb-open").onclick=function(){
 };
 $("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","","",""]);sbRender();sbQueueSave()};
 $("sb-export").onclick=function(){
- if(!SB.shots.length){toast("当前没有可导出的镜头");return}
- var rows=[SB_FIELDS].concat(SB.shots.map(function(shot,i){var row=SB_FIELDS.map(function(_,j){return String(shot[j]||"")});row[0]=String(i+1).padStart(2,"0");return row}));
+ var shots=SB.shots.map(function(shot){return(shot||[]).map(function(v){return String(v||"").trim()})}).filter(function(shot){return shot.slice(1).some(Boolean)});
+ if(!shots.length){toast("当前没有填写可导出的镜头内容");return}
+ var columns=SB_FIELDS.map(function(label,j){return{label:label,index:j}}).filter(function(col){return col.index===0||shots.some(function(shot){return !!shot[col.index]})});
+ var rows=[columns.map(function(col){return col.label})].concat(shots.map(function(shot,i){return columns.map(function(col){return col.index===0?String(i+1).padStart(2,"0"):(shot[col.index]||"")})}));
  function cell(value){return '"'+String(value==null?"":value).replace(/"/g,'""')+'"'}
  var csv="\\uFEFF"+rows.map(function(row){return row.map(cell).join(",")}).join("\\r\\n");
  var blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
