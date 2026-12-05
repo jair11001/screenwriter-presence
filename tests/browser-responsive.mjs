@@ -50,10 +50,21 @@ try {
     if (!path.startsWith('/api/')) return route.continue()
     const method = request.method()
     qaState.requests.push(method + ' ' + path)
+    const origin = request.headers().origin || '*'
+    const corsHeaders = {
+      'access-control-allow-origin': origin,
+      'access-control-allow-credentials': 'true',
+      'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+      'access-control-allow-headers': 'authorization, content-type',
+      'access-control-max-age': '600',
+      'vary': 'Origin',
+    }
+    if (method === 'OPTIONS') return route.fulfill({ status: 204, headers: corsHeaders })
     const body = request.postDataJSON?.() ?? {}
     const json = (payload, status = 200) => route.fulfill({
       status,
       contentType: 'application/json; charset=utf-8',
+      headers: corsHeaders,
       body: JSON.stringify(payload),
     })
     const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 6 }
