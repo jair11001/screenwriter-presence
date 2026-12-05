@@ -748,7 +748,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .workspace-page .resources-top h1{font-size:25px}
  .workspace-page .resource-content article{padding:16px}
  #s-admin .admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #s-admin .admin-capacity{grid-template-columns:1fr 1fr}
+ #s-admin .admin-capacity{grid-template-columns:1fr 1fr}.admin-breakdown-grid,.admin-type-breakdown{grid-template-columns:1fr}.admin-quota-foot{flex-direction:column}
 }
 @media(max-width:420px){
  .rail button{min-width:55px;padding-left:5px;padding-right:5px;font-size:9px}
@@ -884,6 +884,32 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-capacity-note{padding:16px;border:1px dashed var(--line2);color:var(--mute);font-size:12px;line-height:1.8}
 .admin-dashboard-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .admin-load-error{padding:18px;border:1px solid var(--line2);border-radius:6px;color:var(--mute);line-height:1.8}
+.admin-load-error h3{margin:0 0 8px;color:var(--gold2);font:500 18px var(--serif)}
+.admin-load-error p{margin:7px 0;font-size:12px}
+.admin-dashboard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 18px;padding-bottom:13px;border-bottom:1px solid var(--line2)}
+.admin-dashboard-heading>div>span{color:var(--gold);font-size:10px;letter-spacing:.16em}
+.admin-dashboard-heading h2{margin:5px 0;font:500 23px var(--serif);color:var(--gold2)}
+.admin-dashboard-heading p{margin:0;color:var(--mute);font-size:11px}
+.admin-status-live{padding:6px 9px;border:1px solid var(--line2);border-radius:3px;color:var(--gold2);font-size:10px;white-space:nowrap}
+.admin-capacity-current{display:flex;align-items:center;justify-content:space-between;padding:14px;margin-bottom:10px;border:1px solid var(--line2);border-radius:5px}
+.admin-capacity-current span{display:block;color:var(--mute);font-size:10px}
+.admin-capacity-current b{display:block;margin-top:5px;color:var(--gold2);font:500 22px var(--serif)}
+.admin-quota-track{height:8px;overflow:hidden;border-radius:10px;background:rgba(255,255,255,.08)}
+.admin-quota-track i{display:block;height:100%;border-radius:inherit;background:var(--gold)}
+.admin-quota-foot{display:flex;justify-content:space-between;gap:12px;margin-top:9px;color:var(--mute);font-size:11px}
+.admin-quota-foot b{color:var(--gold2)}
+.admin-breakdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.admin-breakdown-grid>div,.admin-type-breakdown>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px;border:1px solid var(--line2);border-radius:4px}
+.admin-breakdown-grid span,.admin-type-breakdown span{color:var(--mute);font-size:10px;line-height:1.5}
+.admin-breakdown-grid b,.admin-type-breakdown b{color:var(--tx);font-size:12px;white-space:nowrap}
+.admin-type-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.admin-user>header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-account-status{font-size:10px;padding:3px 7px;border:1px solid var(--line2);border-radius:3px}
+.admin-account-status.active{color:var(--gold2)}
+.admin-account-status.disabled{color:var(--bad)}
+.admin-user-usage{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.admin-user-usage span{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:10px}
+.admin-user-usage b{color:var(--tx);font-weight:500}
 .admin-user{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:14px;border:1px solid var(--line);background:var(--panel)}
 .admin-user>b{font:500 15px var(--serif);overflow-wrap:anywhere}
 .admin-user>small{grid-column:1/-1;color:var(--mute)}
@@ -902,6 +928,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .production-toolbar-actions .wb-save-status,.pitch-toolbar-actions .wb-save-status{margin-left:0}
  .pitch-toolbar-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-breakdown-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-type-breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
  .production-source-strip{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0;padding:11px}
