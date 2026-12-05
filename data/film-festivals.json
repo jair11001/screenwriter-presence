@@ -48103,6 +48103,245 @@
       "archiveUrl": "https://www.hkiff.org.hk/",
       "awards": [
         {
+          "year": 2023,
+          "edition": "第47届（2023）",
+          "jury": "火鸟奖按新秀电影竞赛（华语/世界）、纪录片及国际短片等分组设立独立评审团；完整评审名单待补录。",
+          "theme": "火鸟奖竞赛获奖档案，含新秀电影竞赛、纪录片与国际短片单元。",
+          "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html",
+          "films": [
+            {
+              "title": "石门",
+              "awards": [
+                "新秀电影竞赛（华语）·火鸟奖最佳影片",
+                "新秀电影竞赛（华语）·最佳女演员（黄小雄、姚红贵）",
+                "FIPRESCI国际影评人奖"
+              ],
+              "country": "中国",
+              "director": "黄骥、大塚龙治",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "海鸥来过的房间",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳导演（孔庆辉）"
+              ],
+              "country": "中国澳门",
+              "director": "孔庆辉",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "再团圆",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳男演员（李雪健）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "黑的教育",
+              "awards": [
+                "新秀电影竞赛（华语）·评审团特别表扬"
+              ],
+              "country": "中国台湾",
+              "director": "柯震东",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "女孩的成长图腾（Tótem）",
+              "awards": [
+                "新秀电影竞赛（世界）·火鸟奖最佳影片"
+              ],
+              "country": "墨西哥",
+              "director": "莉拉·阿维莱斯",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "城堡（The Castle）",
+              "awards": [
+                "新秀电影竞赛（世界）·最佳导演（马丁·本奇莫尔）"
+              ],
+              "country": "阿根廷",
+              "director": "马丁·本奇莫尔",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "阿波罗尼亚，阿波罗尼亚",
+              "awards": [
+                "纪录片竞赛·火鸟奖"
+              ],
+              "country": "丹麦",
+              "director": "莉雅·格洛",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            },
+            {
+              "title": "熊视眈眈（Bear）",
+              "awards": [
+                "国际短片竞赛·火鸟奖"
+              ],
+              "country": "瑞士",
+              "director": "摩根·弗伦德",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2023/20230409/index.html"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "edition": "第48届（2024）",
+          "jury": "火鸟奖按新秀电影竞赛（华语/世界）、纪录片及国际短片等分组设立独立评审团；完整评审名单待补录。",
+          "theme": "火鸟奖竞赛获奖档案，含新秀电影竞赛、纪录片与国际短片单元。",
+          "sourceUrl": "https://vimooz.com/category/film-festivals/hong-kong-international-film-festival-hkiff/",
+          "films": [
+            {
+              "title": "雪水消融（Snow in Midsummer）",
+              "awards": [
+                "新秀电影竞赛（华语）·火鸟奖最佳影片"
+              ],
+              "country": "马来西亚、中国台湾",
+              "director": "张吉安",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://vimooz.com/category/film-festivals/hong-kong-international-film-festival-hkiff/"
+            },
+            {
+              "title": "Sons",
+              "awards": [
+                "新秀电影竞赛（世界）·火鸟奖最佳影片"
+              ],
+              "country": "丹麦、瑞典",
+              "director": "古斯塔夫·莫勒",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://vimooz.com/category/film-festivals/hong-kong-international-film-festival-hkiff/"
+            },
+            {
+              "title": "春行（A Journey in Spring）",
+              "awards": [
+                "纪录片竞赛·火鸟奖"
+              ],
+              "country": "中国台湾",
+              "director": "王品文、彭紫惠",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://vimooz.com/category/film-festivals/hong-kong-international-film-festival-hkiff/"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "edition": "第49届（2025）",
+          "jury": "火鸟奖按新秀电影竞赛（华语/世界）、纪录片及国际短片等分组设立独立评审团；完整评审名单待补录。",
+          "theme": "火鸟奖竞赛获奖档案，含新秀电影竞赛、纪录片与国际短片单元。",
+          "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html",
+          "films": [
+            {
+              "title": "一匹白马的热梦（To Kill a Mongolian Horse）",
+              "awards": [
+                "新秀电影竞赛（华语）·火鸟奖最佳影片"
+              ],
+              "country": "中国",
+              "director": "姜晓萱",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "植物学家",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳导演（景一）",
+                "FIPRESCI国际影评人奖"
+              ],
+              "country": "中国",
+              "director": "景一",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "世界日出时",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳男演员（王科）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "蓝色太阳宫",
+              "awards": [
+                "新秀电影竞赛（华语）·最佳女演员（吴可熙、徐海鹏）"
+              ],
+              "country": "中国台湾、美国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "黑之牛（Black Ox）",
+              "awards": [
+                "新秀电影竞赛（世界）·火鸟奖最佳影片"
+              ],
+              "country": "日本",
+              "director": "蔦哲一朗",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "五个小孩的魔烟（The Devil Smokes）",
+              "awards": [
+                "新秀电影竞赛（世界）·最佳导演（恩尼斯杜·马丁内斯·布西奥）"
+              ],
+              "country": "墨西哥",
+              "director": "恩尼斯杜·马丁内斯·布西奥",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "加沙飞跃道（Yalla Parkour）",
+              "awards": [
+                "纪录片竞赛·火鸟奖"
+              ],
+              "country": "巴勒斯坦、瑞典、卡塔尔、沙特阿拉伯",
+              "director": "雅蕾·祖艾特",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            },
+            {
+              "title": "我是你的眼（Their Eyes）",
+              "awards": [
+                "国际短片竞赛·火鸟奖"
+              ],
+              "country": "法国",
+              "director": "尼古拉斯·古洛",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。",
+              "sourceUrl": "https://usercontent.hkiff.org.hk/edm/hkiff/2025/20250420/index.html"
+            }
+          ]
+        },
+        {
           "year": 2026,
           "edition": "第50届（2026）",
           "jury": "华语新秀单元评审包括Philip Yung、梁鸣、林奕华；世界新秀单元由Ildikó Enyedi、Edwin、Wim De Witte评审；纪录片与短片单元另设评审团。",
@@ -48255,7 +48494,15 @@
       "latestVerifiedAwardYear": 2026,
       "subcategory": "地区综合节展",
       "section": "电影节展",
-      "sortOrder": 30
+      "sortOrder": 30,
+      "historicalArchiveNote": "已补录2023—2025年第47—49届火鸟奖主要竞赛结果；2026年第50届沿用现有档案。火鸟奖的竞赛结构与奖项类别随年份演变，2001年前后及2019年新增华语新秀单元的历史变化需继续逐届梳理，不将非竞赛展映年份虚构为获奖届次。",
+      "historyCoverage": {
+        "startYear": 1977,
+        "endYear": 2026,
+        "recordedEditions": 4,
+        "coverage": "当前结构化补录2023—2026火鸟奖主要单元；更早竞赛档案待核验",
+        "officialSource": "https://www.hkiff.org.hk/"
+      }
     },
     {
       "id": "jeonju",
