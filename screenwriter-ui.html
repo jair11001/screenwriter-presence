@@ -1374,6 +1374,7 @@ async function wbLoad(key){
  else wbData.pitch=Object.assign({target:"综合对照",stage:"剧本开发",track:"普通剧情长片 / 类型片",projectTitle:"",fields:{}},data,{fields:data.fields||{}});
  wbLoaded[key]=true;return wbData[key]
 }
+function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 function wbCsvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
 function wbDownloadXlsx(sheet){
@@ -1386,7 +1387,7 @@ function wbDownloadXlsx(sheet){
  var colCount=t.cols.length,last=wbExcelColumn(colCount-1)+all.length;
  var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:'+last+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="20"/><sheetData>'+sheetRows+'</sheetData></worksheet>';
  var files={"[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',"_rels/.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',"xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="工作表" sheetId="1" r:id="rId1"/></sheets></workbook>',"xl/_rels/workbook.xml.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',"xl/worksheets/sheet1.xml":xml};
- download((sheet.name||t.name)+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wbDocxZip(files));toast("已导出 Excel 工作簿")
+ wbDownloadFile((sheet.name||t.name)+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wbDocxZip(files));toast("已导出 Excel 工作簿")
 }
 
 function wbDownloadCsv(sheet){
@@ -1395,7 +1396,7 @@ function wbDownloadCsv(sheet){
  sheet.rows.forEach(function(row){var values=cols.map(function(c){if(c[2]==="calc")return Number(row.quantity||0)*Number(row.unitPrice||0)||"";return row[c[0]]||""});if(values.some(function(v){return String(v).trim()!==""}))rows.push(values)});
  if(!rows.length)return toast("没有可导出的内容");
  var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(wbCsvCell).join(",")}).join(String.fromCharCode(13,10));
- download((sheet.name||t.name)+".csv","text/csv;charset=utf-8",csv);toast("已导出 Excel 可打开的 CSV 表格")
+ wbDownloadFile((sheet.name||t.name)+".csv","text/csv;charset=utf-8",csv);toast("已导出 Excel 可打开的 CSV 表格")
 }
 function wbPrintTable(sheet){
  var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
@@ -1509,7 +1510,7 @@ function pitchExportDocx(){
  filled.forEach(function(f){p+='<w:p><w:pPr><w:spacing w:before="300" w:after="120"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/></w:rPr><w:t>'+x(f.name)+'</w:t></w:r></w:p>';String(state.fields[f.id]).split(/\r?\n/).forEach(function(line){p+='<w:p><w:pPr><w:spacing w:line="360" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:sz w:val="24"/></w:rPr><w:t xml:space="preserve">'+x(line||" ")+'</w:t></w:r></w:p>'})});
  var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+p+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>';
  var files={"[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',"_rels/.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',"word/document.xml":doc};
- download((state.projectTitle||"创投项目")+"—材料包.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",wbDocxZip(files));toast("已导出 Word 创投材料包")
+ wbDownloadFile((state.projectTitle||"创投项目")+"—材料包.docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",wbDocxZip(files));toast("已导出 Word 创投材料包")
 }
 function pitchPrint(){
  var state=wbData.pitch,filled=PITCH_FIELDS.filter(function(f){return String(state.fields[f.id]||"").trim()});if(!filled.length)return toast("请先填写至少一项创投材料");
