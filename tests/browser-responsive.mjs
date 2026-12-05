@@ -367,7 +367,7 @@ try {
   await page.locator('[data-pitch-stage]').selectOption('剧本开发')
   await page.locator('[data-pitch-track]').selectOption({ label: 'FIRST电影长片创投会' })
   assert.ok(await page.locator('.pitch-material-card').count() > 0, 'choosing brand, stage and category must reveal matching materials')
-  assert.equal(await page.locator('#pitch-field-projectPlan').count(), 0, 'specific programs must hide the general project-book template')
+  assert.equal(await page.locator('#pitch-field-directorBio').count(), 0, 'specific programs must hide fields that belong only to the general template')
   assert.equal(await page.locator('.pitch-material-card .pitch-index').first().textContent(), '1', 'specific pitch numbering must restart at one')
   await page.locator('[data-pitch-field="storyIntro"]').fill('QA 创投材料底稿')
   await page.waitForTimeout(900)
