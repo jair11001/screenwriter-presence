@@ -398,6 +398,14 @@ try {
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'production'),
     'the first meaningful production field must persist the workbench')
+  let productionSavePrompt = ''
+  page.once('dialog', async dialog => { productionSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('[data-wb-action="save"]').click()
+  assert.match(productionSavePrompt, /最近1份恢复快照/)
+  assert.match(productionSavePrompt, /30天/)
+  assert.match(productionSavePrompt, /正式数据会持续保存/)
+  await page.waitForTimeout(300)
+  assert.ok(qaState.workbenchHistory.production, 'manual production save must create one restorable snapshot')
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
@@ -423,7 +431,12 @@ try {
   await page.locator('[data-pitch-action="save"]').click()
   await page.waitForSelector('#pitch-project-name', { timeout: 5_000 })
   await page.locator('#pitch-project-name').fill('QA 创投项目命名')
+  let pitchSavePrompt = ''
+  page.once('dialog', async dialog => { pitchSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#pitch-name-confirm').click()
+  assert.match(pitchSavePrompt, /最近1份恢复快照/)
+  assert.match(pitchSavePrompt, /30天/)
+  assert.match(pitchSavePrompt, /正式数据会持续保存/)
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
     'project naming must appear only after save and persist with the materials')
@@ -460,6 +473,11 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.v, 3, 'storyboard must persist the new eight-field schema version')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].length, 8, 'storyboard persistence must retain all eight fields')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][4], '镜头内容 QA', 'storyboard content must map to the correct migrated column')
+  let storyboardSavePrompt = ''
+  page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('#sb-version').click()
+  assert.match(storyboardSavePrompt, /最近1个历史版本/)
+  assert.match(storyboardSavePrompt, /30天/)
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
