@@ -1121,9 +1121,13 @@ var SW_STORAGE=(function(){
    $("sc").insertBefore(front,pa);window.print();front.remove();hiddenEmpty.forEach(function(x){x[0].style.display=x[1]});document.title=oldTitle;return{printed:true}
   }
   if(ST.kind==="storyboard"&&opt.format==="csv"){
-   var heads=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"],rows=model.l&&model.l[0]||[];
-   var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(cell).join(",")}).join(String.fromCharCode(13,10));
-   download(title+"—分镜头表.csv","text/csv;charset=utf-8","\ufeff"+csv);return{downloaded:true}
+   var rawRows=model.l&&model.l[0]||[],shots=rawRows.map(function(row){return(row||[]).map(function(v){return String(v||"").trim()})}).filter(function(row){return row.some(Boolean)});
+   if(!shots.length)error("当前没有填写可导出的镜头内容");
+   var columns=SB_FIELDS.map(function(label,j){return{label:label,index:j}}).filter(function(col){return col.index===0||shots.some(function(row){return !!row[col.index]})});
+   var rows=[columns.map(function(col){return col.label})].concat(shots.map(function(row,i){return columns.map(function(col){return col.index===0?(row[col.index]||String(i+1).padStart(2,"0")):(row[col.index]||"")})}));
+   function csvCell(value){return '"'+String(value==null?"":value).replace(/"/g,'""')+'"'}
+   var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(csvCell).join(",")}).join(String.fromCharCode(13,10));
+   download(title+"—分镜头表.csv","text/csv;charset=utf-8",csv);return{downloaded:true}
   }
   var rawBlocks=model.b||[],blocks=rawBlocks.filter(function(x){return x[0]==="pb"||String(x[1]||"").trim()});
   blocks=blocks.filter(function(x,i){return x[0]!=="pb"||(i>0&&i<blocks.length-1&&blocks[i-1][0]!=="pb"&&blocks[i+1][0]!=="pb")});
