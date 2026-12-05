@@ -1415,7 +1415,14 @@ var WB_PRODUCTION_TEMPLATES={
   {id:"doc-budget",name:"纪录片项目预算表",desc:"按调研开发、田野拍摄、差旅驻地、资料版权、后期及传播拆分；兼顾长周期、多次进组与不可控支出。",cols:[["category","成本阶段/科目"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["funding","资金来源/承担方"],["note","备注"]]},
   {id:"doc-research",name:"拍摄对象与田野调研档案",desc:"纪录片前期核心档案：记录人物/机构、议题、进入渠道、接触状态、知情同意与潜在风险，避免把采访对象当作普通演员管理。",cols:[["subject","人物/机构/议题"],["topic","拟核实内容/关系"],["location","所在地点"],["contact","联络方式/引荐人"],["access","进入拍摄条件"],["consent","知情同意/授权状态"],["risk","伦理与安全风险"],["followup","后续行动/负责人"]]},
   {id:"doc-fieldplan",name:"纪录片田野拍摄计划表",desc:"按阶段与地点安排观察、访谈、跟拍和补拍，记录季节、人物可拍窗口及现实事件变化，不以固定场次顺场替代纪录片调度。",cols:[["phase","拍摄阶段"],["date","日期/时间窗口"],["place","地点/路线"],["subject","拍摄对象"],["method","观察/访谈/跟拍"],["crew","随组人员"],["equipment","设备/备份方案"],["permission","许可/授权"],["contingency","天气/人物变动预案"]]},
-  {id:"doc-footage",name:"纪录片素材与事实核查日志",desc:"把素材卡号、时间码、内容摘要、人物授权、史料来源与待核实事实关联起来，方便剪辑检索和后续核验。",cols:[["clip","素材编号/卡号"],["date","拍摄日期"],["tc","时间码/时长"],["subject","人物/事件/地点"],["summary","内容摘要"],["source","原始来源/档案出处"],["release","肖像/场地/音乐授权"],["factcheck","事实核查状态"],["backup","备份位置/校验"],["note","剪辑提示"]]}
+  {id:"doc-footage",name:"纪录片素材与事实核查日志",desc:"把素材卡号、时间码、内容摘要、人物授权、史料来源与待核实事实关联起来，方便剪辑检索和后续核验。",cols:[["clip","素材编号/卡号"],["date","拍摄日期"],["tc","时间码/时长"],["subject","人物/事件/地点"],["summary","内容摘要"],["source","原始来源/档案出处"],["release","肖像/场地/音乐授权"],["factcheck","事实核查状态"],["backup","备份位置/校验"],["note","剪辑提示"]]},
+  {id:"doc-commission",name:"纪录片委制需求与创意简报",desc:"面向品牌、企业、电视台和平台委制项目，先锁定委托目标、编辑自主权、交付规格与审看边界，避免后期才出现需求冲突。",cols:[["client","委托方/品牌/平台"],["objective","项目目标/传播任务"],["audience","目标受众/投放场景"],["subject","议题/人物/产品信息"],["facts","必须准确呈现的事实"],["editorial","编辑自主权/审稿边界"],["deliverables","交付形态/集数/时长"],["spec","画幅/语言/字幕/平台"],["rights","版权范围/地域/期限"],["review","审核节点/修改轮次"],["schedule","关键节点/负责人"],["risk","合规与声誉风险"]]},
+  {id:"doc-release",name:"纪录片人物与场地授权台账",desc:"区分人物肖像与声音、场地进入、未成年人监护人同意及特殊敏感内容授权；授权范围须与实际发行渠道、地域和期限一致。",cols:[["subject","人物/机构/场地"],["type","授权类型"],["identity","身份/权利主体"],["scope","拍摄与使用范围"],["purpose","使用目的/内容范围"],["media","发行媒介/平台"],["territory","使用地域"],["term","使用期限"],["minor","未成年人/代理授权"],["risk","敏感事项/撤回风险"],["proof","签署文件/存档位置"],["note","限制条件/备注"]]},
+  {id:"doc-rights",name:"纪录片档案与第三方素材版权清单",desc:"用于历史影像、照片、报刊、音乐、地图、监控、网络视频和资料库素材；逐项记录权利链、使用范围、期限及证明文件。",cols:[["asset","素材编号/名称"],["source","来源/提供方"],["holder","权利人/授权主体"],["type","素材类型"],["tc","使用时间码/时长"],["scope","授权权利/使用方式"],["media","媒介/发行平台"],["territory","授权地域"],["term","授权期限"],["fee","授权费用（元）"],["proof","合同/授权凭证"],["restriction","署名/修改/限制条件"]]},
+  {id:"doc-production",name:"纪录片制作计划与阶段进度表",desc:"兼顾作者型项目的长期跟拍、商业委制项目的交付节点和系列项目的分集制作；按阶段、成果物和责任人管理。",cols:[["stage","制作阶段"],["window","计划时间/窗口"],["deliverable","阶段成果/交付物"],["owner","责任人/部门"],["location","地点/拍摄区域"],["subject","人物/机构/对象"],["crew","团队/设备资源"],["dependency","前置条件/许可"],["status","当前状态"],["risk","延期风险/预案"],["actual","实际完成时间"],["note","备注"]]},
+  {id:"doc-logging",name:"纪录片拍摄日志与素材卡登记表",desc:"把拍摄日记、摄影机卡号、文件名、时间码、采访对象和备份状态关联起来，支持多机位、异地拍摄和长期项目交接。",cols:[["date","拍摄日期"],["location","地点/场景"],["camera","机位/摄影机"],["card","卡号/卷号"],["file","文件名/片段编号"],["tc","时间码/时长"],["subject","人物/事件"],["summary","内容摘要/采访主题"],["transcript","转写/标注状态"],["backup","主备份位置"],["checksum","校验/双备份状态"],["note","剪辑提示/待补拍"]]},
+  {id:"doc-review",name:"纪录片后期审看与事实核查表",desc:"将粗剪、精剪、事实核查、法律审查、委托方意见与编辑边界分开记录；受访者事实核对不等于对影片拥有最终剪辑权。",cols:[["version","剪辑版本/日期"],["tc","时间码"],["claim","待核实表述/画面"],["evidence","证据/原始出处"],["subject","当事人事实核对"],["legal","法律/隐私/名誉审查"],["client","委托方意见/合同范围"],["editorial","编辑判断/最终处理"],["request","修改要求"],["owner","处理责任人"],["result","处理结果/复核"],["note","备注"]]},
+  {id:"doc-delivery",name:"纪录片平台与委托方交付验收表",desc:"用于电视台、流媒体、品牌客户及影展多版本交付，逐项检查母版、音轨、字幕、片长、版权文件、元数据和验收记录。",cols:[["deliverable","交付项目/版本"],["platform","接收平台/客户"],["runtime","片长/集数"],["picture","画幅/分辨率/帧率"],["codec","编码/封装格式"],["audio","声道/响度/音轨"],["subtitle","字幕语言/格式"],["rights","音乐/素材/肖像权文件"],["metadata","片名/主创/简介/海报"],["qc","技术质检结果"],["acceptance","验收人/结果/日期"],["archive","母版与工程归档位置"]]}
  ],
  "电视剧":[
   {id:"tv-budget",name:"电视剧整季制作预算表",desc:"以集数和制作阶段为核算基础，区分单集成本、整季固定成本、演员周期、后期集数与交付成本。",cols:[["category","成本中心"],["episode","集数/批次"],["item","费用项目"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["department","负责部门"],["note","备注"]]},
@@ -1487,6 +1494,7 @@ function wbDefaultRows(template){
 function wbTemplate(category,id){return(WB_PRODUCTION_TEMPLATES[category]||[]).find(function(t){return t.id===id})}
 function wbSave(key){
  clearTimeout(wbSaveTimers[key]);
+ if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var cat=document.querySelector("[data-wb-category]"),tpl=document.querySelector("[data-wb-template]");if(cat)wbData.production.composerCategory=cat.value;if(tpl)wbData.production.composerTemplateId=tpl.value}
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
   try{await A().workbench.save(key,wbData[key]);if(status)status.textContent="已同步至云端"}
@@ -1499,7 +1507,7 @@ async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
  var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在读取云端资料…";
  var result=await A().workbench.get(key);var data=result.payload||{};
- if(key==="production")wbData.production={sheets:Array.isArray(data.sheets)?data.sheets:[]};
+ if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0];wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||"film-budget"};}
  else wbData.pitch=Object.assign({target:"综合对照",stage:"剧本开发",track:"普通剧情长片 / 类型片",projectTitle:"",fields:{}},data,{fields:data.fields||{}});
  wbLoaded[key]=true;return wbData[key]
 }
@@ -1544,8 +1552,9 @@ function renderProduction(){
  root.appendChild(sources);
  var standards=document.createElement("p");standards.className="production-standards-note";standards.textContent="工作表为可编辑执行底表，不替代制作公司财务制度、正式拍摄通告或项目合同；具体审批、安全与用工要求以项目所在地规定及制片方制度为准。";root.appendChild(standards);
  var category=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]");
- function fillTemplates(){var list=WB_PRODUCTION_TEMPLATES[category.value]||[];templateSelect.innerHTML=list.map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("")}
- fillTemplates();category.onchange=fillTemplates;
+ category.value=state.composerCategory||((state.sheets.find(function(sh){return sh.id===state.activeId})||{}).category)||"电影";
+ function fillTemplates(preferred){var list=WB_PRODUCTION_TEMPLATES[category.value]||[],chosen=preferred||state.composerTemplateId||"";templateSelect.innerHTML=list.map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("");if(!list.some(function(t){return t.id===chosen}))chosen=list[0]&&list[0].id||"";templateSelect.value=chosen;state.composerCategory=category.value;state.composerTemplateId=chosen}
+ fillTemplates(state.composerTemplateId);category.onchange=function(){state.composerCategory=this.value;fillTemplates("");wbScheduleSave("production")};templateSelect.onchange=function(){state.composerTemplateId=this.value;wbScheduleSave("production")};
  var chooser=document.createElement("div");chooser.className="wb-sheet-switch production-sheet-switch";
  chooser.innerHTML='<label>当前工作表<select class="in" data-wb-active></select></label><div class="wb-actions"><button class="btn" data-wb-action="add-row">新增一行</button><button class="btn" data-wb-action="save">保存</button><button class="btn" data-wb-action="xlsx">导出 Excel</button><button class="btn" data-wb-action="csv">导出 CSV</button><button class="btn" data-wb-action="print">打印 / PDF</button><button class="btn" data-wb-action="delete">删除工作表</button></div>';
  root.appendChild(chooser);
@@ -1555,7 +1564,7 @@ function renderProduction(){
  var sheet=state.sheets.find(function(sh){return sh.id===state.activeId})||state.sheets[0];
  if(sheet){state.activeId=sheet.id;active.value=sheet.id;renderProductionSheet(root,sheet)}
  else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML='<b>从一张专业工作表开始</b><p>选择项目类型和表格模板，创建后即可录入并保存到个人云端工作区。</p>';root.appendChild(empty)}
- top.querySelector('[data-wb-action="create"]').onclick=function(){var t=wbTemplate(category.value,templateSelect.value);if(!t)return;var sh={id:wbId(),category:category.value,templateId:t.id,name:top.querySelector("[data-wb-name]").value.trim()||t.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(t)};state.sheets.push(sh);state.activeId=sh.id;wbScheduleSave("production");renderProduction()};
+ top.querySelector('[data-wb-action="create"]').onclick=function(){var selectedCategory=category.value,selectedTemplate=templateSelect.value,t=wbTemplate(selectedCategory,selectedTemplate);if(!t)return;state.composerCategory=selectedCategory;state.composerTemplateId=selectedTemplate;var sh={id:wbId(),category:selectedCategory,templateId:t.id,name:top.querySelector("[data-wb-name]").value.trim()||t.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(t)};state.sheets.push(sh);state.activeId=sh.id;wbSave("production").then(function(){renderProduction()})};
  top.querySelector('[data-wb-action="version"]').onclick=function(){wbCreateHistory("production")};top.querySelector('[data-wb-action="history"]').onclick=function(){wbRestoreHistory("production")};
  active.onchange=function(){state.activeId=this.value;renderProduction()};
  chooser.onclick=function(e){var b=e.target.closest("[data-wb-action]");if(!b)return;var action=b.dataset.wbAction,sh=state.sheets.find(function(x){return x.id===state.activeId});if(action==="add-row"&&sh){sh.rows.push({});wbScheduleSave("production");renderProductionSheet(root,sh)}if(action==="save")wbSave("production");if(action==="xlsx"&&sh)wbDownloadXlsx(sh);if(action==="csv"&&sh)wbDownloadCsv(sh);if(action==="print"&&sh)wbPrintTable(sh);if(action==="delete"&&sh&&confirm("确定删除这张工作表？删除后将同步移除云端记录。")){state.sheets=state.sheets.filter(function(x){return x.id!==sh.id});state.activeId=state.sheets[0]&&state.sheets[0].id||"";wbScheduleSave("production");renderProduction()}}
