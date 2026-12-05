@@ -146,6 +146,20 @@ try {
     return json({ error: 'Unhandled isolated QA API route: ' + method + ' ' + path }, 500)
   })
 
+  const mobileEntryPage = await context.newPage()
+  await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
+  await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
+  await mobileEntryPage.waitForSelector('#mobile-entry:not([hidden])', { timeout: 15_000 })
+  assert.equal(await mobileEntryPage.locator('#mobile-entry-login').isVisible(), false,
+    'mobile login action must remain hidden during the screenplay intro')
+  assert.equal(await mobileEntryPage.locator('#mobile-entry .mobile-entry-paper p').first().evaluate(el => getComputedStyle(el).animationName),
+    'mobileScriptTyping', 'screenplay typing animation must start before the login action appears')
+  await mobileEntryPage.waitForSelector('#mobile-entry-login:not([hidden])', { timeout: 5_000 })
+  await mobileEntryPage.locator('#mobile-entry-login').click()
+  await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 5_000 })
+  assert.equal(await mobileEntryPage.locator('#mobile-entry').isVisible(), false, 'mobile intro must hand off to the login page after the user taps')
+  await mobileEntryPage.close()
+
   const page = await context.newPage()
   const pageErrors = []
   page.on('pageerror', error => pageErrors.push(error.message))
@@ -154,38 +168,30 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
-  await page.waitForSelector('#skin-switch', { state: 'visible' })
+  assert.equal(await page.locator('#mobile-entry').isVisible(), false, 'mobile-only intro must not appear on desktop')
+  assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForSelector('#typ .slate-source', { timeout: 5_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 10, 'login typewriter must randomly select from ten classic-film scene recreations')
-  assert.equal(await page.locator('.cred a').getAttribute('href'), 'https://jszc2023.pages.dev/', 'login production credit must link to 晋师在场')
+  assert.equal(await page.locator(".global-credit").count(), 1, "production credit must be a single global footer link")
 
   assert.equal(await page.locator('#em').count(), 1, 'login email field must exist')
   assert.equal(await page.locator('#pw').count(), 1, 'login password field must exist')
   assert.equal(await page.locator('#ab').count(), 1, 'login submit action must exist')
 
-  const switcher = page.locator('#skin-switch')
-  await switcher.click()
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
-  assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
-
-  await page.reload({ waitUntil: 'networkidle' })
-  await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  await page.locator('#skin-switch').click()
-  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'dark')
-
   for (const width of [1440, 1280, 1024, 768, 430, 390, 375, 360]) {
     await page.setViewportSize({ width, height: 900 })
     await page.waitForTimeout(100)
-    const metrics = await page.evaluate(() => ({
-      viewport: document.documentElement.clientWidth,
-      document: document.documentElement.scrollWidth,
-      authVisible: !document.querySelector('#s-auth').hidden,
-      switchVisible: getComputedStyle(document.querySelector('#skin-switch')).display !== 'none',
-    }))
-    assert.ok(metrics.authVisible, 'authentication view must remain visible at ' + width + 'px')
-    assert.ok(metrics.switchVisible, 'skin switch must remain available at ' + width + 'px')
+    const metrics = await page.evaluate(() => {
+      const skin = document.querySelector('#skin-switch').getBoundingClientRect()
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        authVisible: !document.querySelector('#s-auth').hidden,
+        switchVisible: document.querySelector('#skin-switch').getClientRects().length > 0,
+      }
+    })
+        assert.ok(metrics.authVisible, 'authentication view must remain visible at ' + width + 'px')
+    assert.equal(metrics.switchVisible, false, 'skin switch must stay hidden until a user enters the workspace')
     assert.ok(metrics.document <= metrics.viewport + 1,
       'horizontal page overflow at ' + width + 'px: document=' + metrics.document + ', viewport=' + metrics.viewport)
     await page.screenshot({ path: 'artifacts/browser-' + width + '.png', fullPage: true })
@@ -194,13 +200,32 @@ try {
   await page.locator('[data-m="register"]').click()
   assert.equal(await page.locator('[data-m="register"]').getAttribute('class'), 'on',
     'registration tab must respond to interaction')
+  assert.equal(await page.locator("#professional-identity-field").isVisible(), true, "registration identity must appear only in registration mode")
   await page.locator('[data-m="login"]').click()
+  assert.equal(await page.locator("#professional-identity-field").isVisible(), false, "login must not request the registration identity again")
 
   // Authenticate as the isolated QA identity and exercise the real app shell.
   await page.locator('#em').fill(QA_ACCOUNT.email)
   await page.locator('#pw').fill(QA_ACCOUNT.password)
   await page.locator('#ab').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  await page.waitForSelector("#skin-switch", { state: "visible" })
+  const switcher = page.locator('#skin-switch')
+  await switcher.click()
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
+  assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
+  assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
+  for (const width of [390, 360]) {
+    await page.setViewportSize({ width, height: 844 })
+    const mobileSkin = await page.locator('#skin-switch').boundingBox()
+    assert.ok(mobileSkin && mobileSkin.y > 844 * 0.7, 'mobile skin switch must remain in the bottom navigation')
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    assert.ok(overflow <= 1, 'workspace must not overflow horizontally at ' + width + 'px')
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
   await page.waitForSelector('#np', { state: 'visible' })
 
@@ -242,7 +267,6 @@ try {
 
   // The rebuilt paper skin must cover the writing canvas, not just recolor a few
   // shell panels; mobile template labels must have deliberate separation.
-  await page.locator('#skin-switch').click()
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
   const paperCanvas = await page.locator('#s-edit .paper').evaluate(node => getComputedStyle(node).backgroundColor)
   assert.equal(paperCanvas, 'rgb(255, 255, 255)', 'paper skin must provide a clean white writing surface')

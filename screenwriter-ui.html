@@ -56,11 +56,12 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .in{width:100%;padding:11px 14px;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:4px;transition:.3s}.in:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(207,174,114,.12)}
 .pw{position:relative}.pw button{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mute)}
 .err{min-height:20px;margin:12px 0 0;color:var(--bad);font-size:13px}.card .btn.pri{width:100%;padding:12px;margin-top:6px}.lk{font-size:12px;color:var(--mute);float:right;margin-top:-22px}.lk:hover{color:var(--gold)}
-.demo{margin-top:16px;font-size:12px;color:var(--mute);text-align:center;opacity:.8}.cred{font:300 12px var(--serif);letter-spacing:.32em;color:var(--mute);text-align:center;margin-top:24px}.cred a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(207,174,114,.3);padding-bottom:4px;transition:color .25s,border-color .25s}.cred a:hover{color:var(--gold2);border-color:var(--gold2)}.formside{position:relative}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.demo{margin-top:16px;font-size:12px;color:var(--mute);text-align:center;opacity:.8}.formside{position:relative}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* HOME */
 #s-home{display:flex;background:radial-gradient(100% 70% at 50% -10%,#16291f,var(--ink) 65%)}.dashboard-brand{position:fixed;right:20px;bottom:14px;z-index:120;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:11px;letter-spacing:.16em;text-align:right;backdrop-filter:none;pointer-events:none}
 .rail{position:fixed;z-index:180;left:0;top:0;bottom:0;width:142px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:stretch;padding:24px 12px 18px;gap:7px;background:rgba(8,13,11,.94);backdrop-filter:blur(18px);box-shadow:12px 0 40px rgba(0,0,0,.16)}
-.rail .mk{font:500 14px var(--serif);letter-spacing:.16em;color:var(--gold);margin:2px 8px 25px;padding:0 0 18px;border-bottom:1px solid var(--line);text-align:center}
+.rail .mk{font:500 14px var(--serif);letter-spacing:.16em;color:var(--gold);margin:2px 8px 25px;padding:0 0 18px;border-bottom:1px solid var(--line);text-align:center;background:linear-gradient(105deg,var(--gold) 0%,var(--gold2) 42%,var(--gold) 70%,var(--gold2) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:writerPresenceGlow 5s ease-in-out infinite;text-shadow:0 0 18px rgba(207,174,114,.08)}
+@keyframes writerPresenceGlow{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 1px rgba(207,174,114,.12))}50%{background-position:100% 50%;filter:drop-shadow(0 0 7px rgba(207,174,114,.28))}}
 .rail button{width:100%;padding:11px 12px;text-align:left;font-size:13px;letter-spacing:.04em;color:var(--mute);border-radius:4px;transition:color .25s,background .25s;white-space:nowrap}
 .rail button::before{content:"";display:inline-block;width:7px;height:7px;margin:0 11px 1px 0;border:1px solid rgba(180,190,184,.45);border-radius:50%;background:rgba(180,190,184,.12);box-shadow:inset 0 0 2px rgba(0,0,0,.8);transition:border-color .25s,background .25s,box-shadow .25s}
 .rail button.on,.rail button:hover{color:var(--gold2);background:rgba(207,174,114,.09)}
@@ -68,8 +69,6 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 @keyframes recordingPulse{0%,100%{opacity:.72;box-shadow:0 0 3px rgba(143,37,37,.35),inset 0 0 2px rgba(255,220,210,.2)}50%{opacity:1;box-shadow:0 0 8px rgba(143,37,37,.8),0 0 14px rgba(143,37,37,.22),inset 0 0 3px rgba(255,220,210,.45)}}
 @media(prefers-reduced-motion:reduce){.rail button.on::before{animation:none}}
 .rail .sp{flex:1}
-.rail .rail-brand{display:block;width:100%;padding:11px 12px;margin:0 0 2px;text-align:left;color:var(--mute);font:300 11px var(--serif);letter-spacing:.12em;text-decoration:none;white-space:nowrap;border-top:1px solid var(--line2);transition:.25s}
-.rail .rail-brand:hover{color:var(--gold2)}
 body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:142px}
 .workspace-page{position:absolute;inset:0;display:block;width:auto;height:100%;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
 .workspace-page .resources-shell{width:min(1180px,100%);margin:0 auto;padding:36px clamp(18px,4vw,54px) 64px}
@@ -227,7 +226,9 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 #s-home .project-group-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 }
 @media(max-width:600px){
-#s-auth{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:16px;padding:16px;overflow:auto}#s-auth .hero{min-height:250px;padding:22px 20px;gap:22px}#s-auth .hero h2{font-size:30px;line-height:1.25}#s-auth .word{font-size:12px}#s-auth .slate{min-height:118px;padding:14px 16px;font-size:12px;line-height:1.75}#s-auth .formside{padding:0 0 20px;place-items:start center}#s-auth .card{padding:26px 22px}#s-auth .cred{margin:14px 0 0}
+#s-auth{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px;min-height:100%;padding:18px 14px calc(28px + env(safe-area-inset-bottom));overflow-y:auto}#s-auth .hero{min-height:0;padding:18px 16px;gap:14px}#s-auth .hero h2{font-size:clamp(28px,8vw,38px);line-height:1.28}#s-auth .word{font-size:12px}#s-auth .slate{min-height:0;padding:15px 16px;font-size:12px;line-height:1.8}#s-auth .formside{display:block;padding:0 0 20px;place-items:start center}#s-auth .card{width:100%;padding:20px 18px}#s-auth .card h3{font-size:22px}#s-auth .tabs{margin:17px 0 12px}#s-auth label{margin-top:12px}#s-auth .tabs{margin:17px 0 12px}
+#professional-identity-field{margin-top:8px}#professional-identity-field[hidden]{display:none!important}
+#s-home .project-group-grid{grid-template-columns:1fr}#s-home .last{display:block}#s-home .last .btn{margin-top:14px}
 #s-edit .top{gap:4px}#s-edit .top .btn{padding:6px 7px;font-size:11px}
 #s-edit .top #et{max-width:22vw}#s-edit .top #im{display:inline-block;font-size:0}#s-edit .top #im::after{content:"导入";font-size:11px}#s-edit .top #ex{padding:6px 8px}
 #s-edit .tb{gap:2px}#s-edit .tb button{font-size:12px;padding:6px}
@@ -235,7 +236,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 #s-home .project-group-grid{grid-template-columns:1fr}
 #s-home .last{display:block}#s-home .last .btn{margin-top:14px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lb,.beam{display:none}.rise{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rail .mk{background:none;color:var(--gold2)}.lb,.beam{display:none}.rise{opacity:1;transform:none}}
 #toast.act{pointer-events:auto}#toast button{margin-left:14px;padding:0 4px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}.it[data-del]{pointer-events:none}
 
 /* v4 · 场次编号 / 真分页 / 页面管理 */
@@ -296,7 +297,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
  #s-edit .print-document h1{text-align:center;font-size:18pt;margin:0 0 20pt}
  #s-edit .print-document .print-subtitle{text-align:center;font-size:12pt;margin:0 0 24pt}
  #s-edit .print-document p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10pt;text-indent:2em}
-}.print-document{display:none}.shot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;padding-top:24px}.shot-row .fd:nth-of-type(5),.shot-row .fd:nth-of-type(8){grid-column:1/-1}.shot-row .fd .in{width:100%;min-width:0;padding:8px 10px;background:rgba(0,0,0,.18)}.shot-row .fd [contenteditable]{min-height:3em}@media(max-width:1000px){.shot-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shot-row .fd:nth-of-type(5),.shot-row .fd:nth-of-type(8){grid-column:1/-1}}@media(max-width:600px){.shot-row{grid-template-columns:1fr}.shot-row .fd:nth-of-type(5),.shot-row .fd:nth-of-type(8){grid-column:1}}.print-front{display:none}@media print{.print-front{display:block!important;color:#000!important;font-family:"宋体",serif!important}.print-cover{height:245mm;display:flex;flex-direction:column;align-items:center;justify-content:center;page-break-after:always;break-after:page}.print-cover h1{font-size:28pt;font-weight:bold;margin:0 0 24pt}.print-cover p{font-size:16pt}.print-summary{page-break-after:always;break-after:page}.print-summary h2{text-align:center;font-size:16pt;margin:0 0 20pt}.print-summary p{font-size:12pt;line-height:1.5;text-indent:2em;white-space:pre-wrap}}.admin-users{display:grid;gap:12px;max-height:58vh;overflow:auto;padding-right:4px}.admin-user{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:14px;border:1px solid var(--line);background:var(--panel)}.admin-user>b{font:500 15px var(--serif);overflow-wrap:anywhere}.admin-user>small{grid-column:1/-1;color:var(--mute)}.admin-user>label{font-size:12px;color:var(--mute)}.admin-user .in{width:90px;margin-left:8px}.admin-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}.admin-actions .btn{padding:6px 10px;font-size:12px}.resource-list{display:grid;gap:16px;max-height:60vh;overflow:auto;padding-right:6px}.resource-list section{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:9px}.resource-list section>b{color:var(--gold2);font:500 15px var(--serif);letter-spacing:.1em}.resource-list a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.resource-list p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}.shot-row .fd label{font-size:11px;letter-spacing:.06em}.shot-row .fd .in{font-size:13px}.ptabs #dm{flex:0 0 auto;padding:8px 10px;color:var(--bad);font-size:11px;border-left:1px solid var(--line2)}.ptabs #dm:hover{background:rgba(190,80,80,.1);color:#e99}
+}.print-document{display:none}.shot-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px;padding-top:24px}.shot-row .fd:nth-of-type(5),.shot-row .fd:nth-of-type(8){grid-column:1/-1}.shot-row .fd .in{width:100%;min-width:0;padding:8px 10px;background:rgba(0,0,0,.18)}.shot-row .fd [contenteditable]{min-height:3em}@media(max-width:1000px){.shot-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shot-row .fd:nth-of-type(5),.shot-row .fd:nth-of-type(8){grid-column:1/-1}}@media(max-width:600px){.shot-row{grid-template-columns:1fr}.shot-row .fd:nth-of-type(5),.shot-row .fd:nth-of-type(8){grid-column:1}}.print-front{display:none}@media print{.print-front{display:block!important;color:#000!important;font-family:"宋体",serif!important}.print-cover{height:245mm;display:flex;flex-direction:column;align-items:center;justify-content:center;page-break-after:always;break-after:page}.print-cover h1{font-size:28pt;font-weight:bold;margin:0 0 24pt}.print-cover p{font-size:16pt}.print-summary{page-break-after:always;break-after:page}.print-summary h2{text-align:center;font-size:16pt;margin:0 0 20pt}.print-summary p{font-size:12pt;line-height:1.5;text-indent:2em;white-space:pre-wrap}}.admin-users{display:grid;gap:12px;max-height:58vh;overflow:auto;padding-right:4px}.admin-user{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:14px;border:1px solid var(--line);background:var(--panel)}.admin-user>b{font:500 15px var(--serif);overflow-wrap:anywhere}.admin-user>small{grid-column:1/-1;color:var(--mute)}.admin-user>label{font-size:12px;color:var(--mute)}.admin-account-identity{grid-column:1/-1;color:var(--gold2);font-size:11px;letter-spacing:.06em}.admin-user .in{width:90px;margin-left:8px}.admin-user [data-identity]{width:160px}.admin-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}.admin-actions .btn{padding:6px 10px;font-size:12px}.resource-list{display:grid;gap:16px;max-height:60vh;overflow:auto;padding-right:6px}.resource-list section{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:9px}.resource-list section>b{color:var(--gold2);font:500 15px var(--serif);letter-spacing:.1em}.resource-list a{color:var(--ink2);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}.resource-list p{margin:0;color:var(--mute);font-size:13px;line-height:1.8}.shot-row .fd label{font-size:11px;letter-spacing:.06em}.shot-row .fd .in{font-size:13px}.ptabs #dm{flex:0 0 auto;padding:8px 10px;color:var(--bad);font-size:11px;border-left:1px solid var(--line2)}.ptabs #dm:hover{background:rgba(190,80,80,.1);color:#e99}
 /* Workspace archive and resource library */
 #s-home .hm{width:100%;max-width:1500px;margin:0 auto;padding:38px clamp(18px,4vw,60px) 64px}
 #s-home .bar{align-items:center;gap:12px;margin-bottom:22px}
@@ -591,14 +592,14 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-scope-note summary span,.festival-weekly-note summary span{color:var(--mute);font-size:10px}
 .festival-scope-note p,.festival-weekly-note p{margin:0;padding:0 14px 10px;color:var(--mute);font-size:10px;line-height:1.8}
 .festival-weekly-note>div{padding-top:8px}
-\n.festival-taxonomy-note{margin:0 0 7px;color:var(--mute);font-size:10px;line-height:1.6}\n.festival-type-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px;padding:8px 0 10px;border-bottom:1px solid var(--line2)}\n.festival-type-tabs button{padding:7px 12px;border:1px solid var(--line2);border-radius:4px;color:var(--mute);font-size:11px;white-space:nowrap;transition:.2s}\n.festival-type-tabs button.on{border-color:rgba(207,174,114,.48);background:rgba(207,174,114,.1);color:var(--gold2)}\n.festival-toolbar .festival-filter-wrap{width:min(220px,30%)}\n.festival-card-meta span:first-child{color:var(--gold2);font-size:10px}\n@media(max-width:760px){.festival-toolbar{align-items:stretch;flex-direction:column;gap:8px}.festival-toolbar .festival-filter-wrap{width:100%}.festival-type-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.festival-type-tabs button{flex:none}.festival-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:520px){.festival-card-grid{grid-template-columns:minmax(0,1fr)}}\n.festival-toolbar{display:flex;align-items:flex-end;gap:12px;margin:20px 0 12px}
-.festival-search-wrap{flex:1}
+\n.festival-taxonomy-note{margin:0 0 7px;color:var(--mute);font-size:10px;line-height:1.6}\n\n\n\n.festival-toolbar .festival-filter-wrap{width:min(220px,30%)}\n.festival-card-meta span:first-child{color:var(--gold2);font-size:10px}\n@media(max-width:760px){.festival-toolbar{grid-template-columns:1fr 1fr;gap:8px}.festival-toolbar .festival-search-wrap{grid-column:1/-1}.festival-toolbar .festival-filter-wrap{width:auto}.festival-card-grid{grid-template-columns:1fr}}\n@media(max-width:520px){.festival-card-grid{grid-template-columns:minmax(0,1fr)}}\n.festival-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,190px) minmax(140px,170px);align-items:end;gap:12px;margin:20px 0 12px}
+.festival-search-wrap{min-width:0}
 .festival-search{width:100%;margin:0}
-.festival-filter-wrap{width:min(260px,32%)}
+.festival-filter-wrap{width:auto;min-width:0}
 .festival-category-filter{width:100%}
-.festival-region-tabs,.festival-year-nav{display:flex;gap:5px;overflow-x:auto;padding:3px 0 9px;scrollbar-width:none}
-.festival-region-tabs button,.festival-year-nav button{flex:none;padding:8px 12px;border:1px solid var(--line2);border-radius:4px;color:var(--mute);font-size:10px;white-space:nowrap}
-.festival-region-tabs button.on,.festival-year-nav button:hover{border-color:rgba(207,174,114,.38);background:rgba(207,174,114,.08);color:var(--gold2)}
+
+
+
 .festival-filter-count{margin:0 0 9px;text-align:right;color:var(--mute);font-size:10px}
 .festival-directory-grid{display:flex;flex-direction:column;gap:16px}
 .festival-region{margin:0}
@@ -640,8 +641,9 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-archive-heading h3{margin:5px 0;color:var(--gold2);font:500 20px var(--serif)}
 .festival-archive-heading p{margin:0;color:var(--mute);font-size:10px}
 .festival-archive-heading>b{flex:none;color:var(--mute);font-size:10px;font-weight:400}
-.festival-year-nav{margin:0 0 10px}
-.festival-year-nav button{color:var(--gold2)}
+.festival-year-nav{display:flex;gap:5px;overflow-x:auto;padding:3px 0 9px;margin:0 0 10px;scrollbar-width:none}
+.festival-year-nav button{flex:none;padding:8px 12px;border:1px solid var(--line2);border-radius:4px;color:var(--gold2);font-size:10px;white-space:nowrap}
+.festival-year-nav button:hover{border-color:rgba(207,174,114,.38);background:rgba(207,174,114,.08)}
 .festival-edition{scroll-margin-top:24px;margin:14px 0 18px;padding:17px;border:1px solid var(--line2);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.025),rgba(255,255,255,.008))}
 .festival-edition-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
 .festival-edition-head>div>span{color:var(--gold);font-size:9px;letter-spacing:.12em}
@@ -723,7 +725,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-access-steps li{padding:3px 0}
 .admin-access-steps a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .admin-access-steps code{padding:2px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--gold2);font-size:11px}
-@media(max-width:1000px){.rail #admin-nav{display:none!important}}@media(max-width:760px){.rail .rail-brand{display:none}}
+@media(max-width:1000px){.rail #admin-nav{display:none!important}}
 @media(max-width:1000px){.achievement-trophy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:230px;padding:14px 10px}.achievement-trophy-art{width:104px;height:116px}}
 @media(max-width:380px){.achievement-trophy-grid{grid-template-columns:1fr}.achievement-trophy{min-height:200px}}
@@ -734,7 +736,6 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .rail .mk{margin:2px 4px 18px;font-size:12px;letter-spacing:.1em}
  .rail button{padding:10px 7px;font-size:11px}
  .rail button::before{margin-right:8px}
- .rail .rail-brand{padding:10px 7px;font-size:10px;letter-spacing:.04em}
  body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:112px!important}
 }
 @media(max-width:760px){
@@ -744,8 +745,13 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .rail button{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:auto;min-width:60px;padding:6px 7px 4px;text-align:center;font-size:10px;letter-spacing:0;white-space:nowrap}
  .rail button::before{width:5px;height:5px;margin:0}
  .rail .sp{display:none}
- .rail .rail-brand{flex:0 0 auto;align-self:center;width:auto;margin:0;padding:0 7px;border:0;font-size:9px;letter-spacing:0;white-space:nowrap}
+ .rail #skin-switch{flex:0 0 auto;align-self:center;width:auto;min-width:76px;margin:0 2px;padding:6px 8px;font-size:9px;white-space:nowrap}
  .rail #lo{flex:0 0 auto;align-self:center;width:auto;padding:8px 9px;font-size:11px}
+ .global-credit{display:none}
+ #s-home .hm{padding:18px 12px calc(88px + env(safe-area-inset-bottom))}
+ #s-home .pj,#s-home .project-card,#s-home .home-card{min-width:0;max-width:100%;padding:13px}
+ #s-home .pj h3,#s-home .project-card h3,#s-home .home-card h3{font-size:15px;overflow-wrap:anywhere}
+ #s-storyboard .sb-work{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
  #s-home>.hm{min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  #s-storyboard{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
@@ -790,7 +796,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 }
 @media(max-width:420px){
  .rail button{min-width:55px;padding-left:5px;padding-right:5px;font-size:9px}
- .rail .rail-brand{font-size:8px;padding-left:4px;padding-right:4px}
+ 
  #s-home>.hm{padding-left:12px;padding-right:12px}
  #s-admin .admin-metric-grid{grid-template-columns:1fr 1fr;gap:8px}
  #s-admin .admin-capacity{grid-template-columns:1fr}
@@ -1044,11 +1050,27 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 p,li,dd,dt,small,.mute,.desc,.intro,.note,.resource-note,.festival-field-note,.festival-detail-intro,.pitch-material-card p,.production-sheet p{line-break:strict;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty}
 h1,h2,h3,h4,.sec,.sb-head h1,.festival-detail-hero h2,.resources-top h1{text-wrap:balance;overflow-wrap:anywhere}
 article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.production-sheet-card{min-width:0}
-#skin-switch{position:fixed;top:12px;right:16px;z-index:240;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--gold2);font:500 11px/1.2 var(--sans);letter-spacing:.04em;box-shadow:0 3px 12px rgba(0,0,0,.14);backdrop-filter:blur(14px);transition:background .2s,color .2s,border-color .2s,transform .2s}
-#skin-switch:hover{border-color:var(--gold);transform:translateY(-1px)}
+#skin-switch{position:relative;inset:auto;z-index:auto;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:10px 8px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.025);color:var(--gold2);font:500 11px/1.2 var(--sans);letter-spacing:.04em;box-shadow:none;backdrop-filter:none;transition:background .2s,color .2s,border-color .2s}
+#skin-switch:hover{border-color:var(--gold);background:rgba(207,174,114,.06)}
 #skin-switch:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#professional-identity-field{margin-top:8px}
+#professional-identity-field[hidden]{display:none!important}
+.global-credit{position:fixed;right:22px;bottom:14px;z-index:125;color:var(--mute);font:300 11px var(--serif);letter-spacing:.16em;text-decoration:none;opacity:.72;transition:opacity .2s,color .2s}
+.global-credit:hover{opacity:1;color:var(--gold2)}
+#mobile-entry{position:fixed;inset:0;z-index:260;background:radial-gradient(90% 70% at 50% 0%,#20392d,#0a100d 72%);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
+#mobile-entry[hidden]{display:none!important}
+.mobile-entry-mark{font:500 25px var(--serif);letter-spacing:.34em;color:var(--gold2);text-shadow:0 0 22px rgba(207,174,114,.2)}
+.mobile-entry-paper{width:min(100%,390px);margin:34px auto 28px;padding:25px 22px;border:1px solid rgba(207,174,114,.24);border-left:3px solid var(--gold);background:rgba(0,0,0,.22);text-align:left;font:300 14px/2.1 var(--serif);box-shadow:0 22px 60px rgba(0,0,0,.25)}
+.mobile-entry-paper span{display:block;color:var(--gold2);font:10px var(--sans);letter-spacing:.16em;margin-bottom:12px}
+.mobile-entry-paper p{margin:0;color:var(--tx);overflow:hidden;white-space:nowrap;width:0;opacity:.35}
+#mobile-entry.ready .mobile-entry-paper p{animation:mobileScriptTyping .7s steps(22,end) forwards}
+#mobile-entry.ready .mobile-entry-paper p:nth-of-type(2){animation-delay:.35s}
+#mobile-entry.ready .mobile-entry-paper p:nth-of-type(3){animation-delay:.7s}
+@keyframes mobileScriptTyping{0%{width:0;opacity:.25}100%{width:100%;opacity:1}}
+#mobile-entry-login{padding:11px 30px;border:1px solid rgba(207,174,114,.5);border-radius:4px;color:var(--gold2);letter-spacing:.18em;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+#mobile-entry.ready #mobile-entry-login:not([hidden]){opacity:1;transform:none}
+.festival-toolbar-compact .festival-filter-wrap{min-width:0}
 body.app-boot #skin-switch{display:none}
-#s-edit .top{padding-right:104px}
 :root[data-skin="paper"]{
  color-scheme:light;
  --ink:#f4f5f1;--bg2:#edf0eb;--panel:#ffffff;--panel2:#f5f7f3;
@@ -1084,7 +1106,7 @@ body.app-boot #skin-switch{display:none}
 :root[data-skin="paper"] .rail button::before{border-color:#aab6ad;background:#eef2ed;box-shadow:none}
 :root[data-skin="paper"] .rail button.on,:root[data-skin="paper"] .rail button:hover{background:#e9f0ea;color:#3f614d}
 :root[data-skin="paper"] .rail button.on::before{border-color:#6f8c79;background:#6f8c79;box-shadow:0 0 0 3px rgba(111,140,121,.12);animation:none}
-:root[data-skin="paper"] .rail .rail-brand{border-color:var(--line2);color:#77847b}
+
 :root[data-skin="paper"] .workspace-page{background:var(--ink)}
 :root[data-skin="paper"] .resources-top h1,:root[data-skin="paper"] .archive-summary h2{color:var(--tx)}
 :root[data-skin="paper"] .last{background:#e9f0ea;border-color:#d8e2d9;box-shadow:none}
@@ -1147,8 +1169,6 @@ body.app-boot #skin-switch{display:none}
 :root[data-skin="paper"] #toast{background:#fff;color:var(--tx);border-color:#a8b8ac;box-shadow:0 4px 16px rgba(35,51,40,.1)}
 :root[data-skin="paper"] #skin-switch{background:#fff;color:#587463;border-color:var(--line);box-shadow:0 3px 12px rgba(45,61,49,.08)}
 @media(max-width:760px){
- #skin-switch{top:calc(7px + env(safe-area-inset-top,0px));right:8px;padding:6px 9px;font-size:10px}
- #s-edit .top{padding-right:92px}
  #s-edit .side .mt{min-height:62px;padding:12px 14px 12px 24px;display:flex;flex-direction:column;justify-content:center;gap:5px}
  #s-edit .side .mt b{display:block;margin:0;line-height:1.55;letter-spacing:.035em}
  #s-edit .side .mt small{display:block;margin:0;line-height:1.65;white-space:normal}
@@ -1156,11 +1176,12 @@ body.app-boot #skin-switch{display:none}
  #s-edit .side .hl{left:4px;right:4px}
 }
 @media(prefers-reduced-motion:reduce){#skin-switch{transition:none}#skin-switch:hover{transform:none}}
+
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
 
-<button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button>
+<div id="mobile-entry" hidden aria-live="polite"><div class="mobile-entry-mark">编剧在场</div><div class="mobile-entry-paper"><span>场景一　内景 · 深夜</span><p>灯光落在摊开的剧本上。</p><p>光标停住，等待下一行。</p><p>一个故事，正要开始。</p></div><button id="mobile-entry-login" type="button" hidden>点击登录</button></div>
 <section id="s-auth" hidden>
  <div class="hero"><div class="beam"></div>
   <div class="word rise" style="--d:0">编剧在场</div>
@@ -1174,9 +1195,10 @@ body.app-boot #skin-switch{display:none}
    <label for="em">邮箱地址</label><input class="in" id="em" type="email" autocomplete="email" required>
    <label for="pw">密码</label><a class="lk" id="fg" href="#" role="button">忘记密码？</a><div class="mute" id="phint" style="font-size:11px">登录请输入注册时的密码。</div>
    <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
+   <div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div>
    <div class="err" id="ae" role="alert"></div>
    <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
-  </form><div class="demo">真实账户登录 · 创作内容保存至个人云端空间</div></div><div class="cred rise" style="--d:5"><a href="https://jszc2023.pages.dev/" target="_blank" rel="noopener noreferrer">晋师在场出品 ↗</a></div></div>
+  </form><div class="demo">真实账户登录 · 创作内容保存至个人云端空间</div></div></div>
 </section>
 
 <section id="s-home" hidden>
@@ -1233,7 +1255,7 @@ body.app-boot #skin-switch{display:none}
 </section>
 
 <input id="script-file" type="file" accept=".txt,.docx" hidden>
-<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><a class="rail-brand" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a><button id="lo">退出</button></nav>
+<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
 <script>
@@ -1587,7 +1609,7 @@ function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function close
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
 /* ---------- 登录 ---------- */
 var mode="login",tabs=$("tabs"),ink=tabs.querySelector("i");
-function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("phint").textContent=mode=="login"?"登录请输入注册时的密码。":"注册密码至少 10 位，请妥善保管。";$("ae").textContent=""}
+function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("phint").textContent=mode=="login"?"登录请输入注册时的密码。":"注册密码至少 10 位，请妥善保管。";$("professional-identity-field").hidden=mode!=="register";$("professional-identity").required=mode==="register";$("ae").textContent=""}
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
@@ -1598,7 +1620,7 @@ $("af").addEventListener("submit",async function(e){
  if(!email||!password){er.textContent="请填写邮箱和密码。";return}
  ST.user=null;er.textContent="正在连接账户服务…";b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="正在验证…";form.setAttribute("aria-busy","true");
  try{
-  var u=await A().auth[mode]({email:email,password:password});
+  var payload={email:email,password:password};if(mode==="register"){payload.professionalIdentity=$("professional-identity").value;if(!payload.professionalIdentity){er.textContent="请选择你的身份。";return}}var u=await A().auth[mode](payload);
   if(!u||!u.id)throw new Error("服务端未返回有效账户信息，请重试。");
   ST.user=u;if(!SW_STORAGE.hasPersistentStorage())toast("登录成功，但当前浏览器不允许保存登录状态；关闭页面后需要重新登录，建议使用系统浏览器打开。");showAuthenticatedWorkspace();updateAdminEntry();startPresenceHeartbeat();
   try{await restoreWorkspaceRoute()}catch(x){console.error("Workspace route restore failed after authentication",x);toHome();toast("登录成功，已打开项目档案；上次页面恢复失败。")}
@@ -1654,7 +1676,7 @@ function renderScreenwritingLibrary(data){
   var grid=document.createElement("div");grid.className="library-policy-grid";
   group.items.forEach(function(doc){
    var card=document.createElement("details");card.className="library-policy-card";card.dataset.search=(doc.title+" "+doc.summary+" "+(doc.keyPoints||[]).join(" ")+" "+doc.issuer+" "+doc.category+" "+doc.date).toLowerCase();
-   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(grid.children.length+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(doc.title)+'</b><small>'+esc(doc.issuer)+' · '+esc(doc.date)+'</small></span><span class="library-card-open">查看</span>';card.appendChild(summary);
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(grid.children.length+1)+'</span><span class="library-card-main"><b>'+esc(doc.title)+'</b><small>'+esc(doc.issuer)+' · '+esc(doc.date)+'</small></span><span class="library-card-open">查看</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-policy-body";
    body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(doc.sourceLabel||"查看官方原文")+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
    card.appendChild(body);grid.appendChild(card);
@@ -1673,7 +1695,7 @@ function renderScreenwritingLibrary(data){
   items.forEach(function(book){
    bookIndex++;
    var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.group+" "+book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
-   var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex)+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-book-body";body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div><a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>';card.appendChild(body);bookGrid.appendChild(card);
   });
   section.appendChild(bookGrid);bookPanel.appendChild(section);
@@ -2070,7 +2092,7 @@ function renderPitch(){
  function makeCard(field,status){
   var val=state.fields[field.id]||"",limit=pitchLimit(field,selectedTrack),count=pitchMeasure(val,field),isRequired=(selectedTrack.required||[]).indexOf(field.id)>=0;
   var card=document.createElement("article");card.className="pitch-material-card";
-  card.innerHTML='<header><span class="pitch-index">'+String(PITCH_FIELDS.indexOf(field)+1).padStart(2,"0")+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired&&!selectedTrack.provisional?"required":"")+'">'+esc(status)+'</b></header><textarea class="in" data-pitch-field="'+field.id+'" rows="'+(["outline","screenplay","projectPlan","projectDeck","documentaryStatement","shortFilmScript","longFeatureOutline","longFeatureScenes"].indexOf(field.id)>=0?8:4)+'" placeholder="在此撰写、粘贴内容或填写材料链接…">'+esc(val)+'</textarea><footer><span>'+esc(limit)+'</span><b data-pitch-count="'+field.id+'">'+count+' '+pitchMeasureUnit(field)+(field.limits&&field.limits[selectedTrack.target]?" / "+esc(limit):"")+'</b></footer>';
+  card.innerHTML='<header><span class="pitch-index">'+String(PITCH_FIELDS.indexOf(field)+1)+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired&&!selectedTrack.provisional?"required":"")+'">'+esc(status)+'</b></header><textarea class="in" data-pitch-field="'+field.id+'" rows="'+(["outline","screenplay","projectPlan","projectDeck","documentaryStatement","shortFilmScript","longFeatureOutline","longFeatureScenes"].indexOf(field.id)>=0?8:4)+'" placeholder="在此撰写、粘贴内容或填写材料链接…">'+esc(val)+'</textarea><footer><span>'+esc(limit)+'</span><b data-pitch-count="'+field.id+'">'+count+' '+pitchMeasureUnit(field)+(field.limits&&field.limits[selectedTrack.target]?" / "+esc(limit):"")+'</b></footer>';
   return card;
  }
  if(commonIds.length){
@@ -2210,21 +2232,20 @@ function renderFestivalCatalogue(){
  festivalDetailRequest++;activeFestivalId="";saveWorkspaceRoute("s-festivals");
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展目录…";return}
  var festivals=data.festivals||[];
- var toolbar=document.createElement("div");toolbar.className="festival-toolbar";
- toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、奖项、影片、作品与年份</span><input class="in festival-search" type="search" placeholder="名称、影片、作品、作者、导演、奖项或年份" aria-label="检索电影节展与获奖档案"></label>';
+ var toolbar=document.createElement("div");toolbar.className="festival-toolbar festival-toolbar-compact";
+ toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、奖项、影片、作品与年份</span><input class="in festival-search" type="search" placeholder="输入名称、作品或年份" aria-label="检索电影节展与获奖档案"></label><label class="festival-filter-wrap"><span>类别</span><select class="in festival-category-filter" aria-label="按类别筛选"><option value="">全部类别</option><option value="电影节展">电影节展</option><option value="电影奖项">电影奖项</option><option value="影视综合奖项">影视综合奖项</option><option value="电视奖项">电视奖项</option><option value="文学奖项">文学奖项</option><option value="综合文艺奖项">综合文艺奖项</option></select></label><label class="festival-filter-wrap"><span>地区</span><select class="in festival-region-filter" aria-label="按地区筛选"><option value="">全部地区</option><option>中国</option><option>欧洲</option><option>北美</option><option>亚洲</option><option>大洋洲</option><option>拉丁美洲</option><option>非洲与中东</option></select></label>';
  root.appendChild(toolbar);
- var regions=["全部板块","中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"],regionBar=document.createElement("div");regionBar.className="festival-region-tabs";regions.forEach(function(region,i){var b=document.createElement("button");b.type="button";b.dataset.regionFilter=region;b.className=i===0?"on":"";b.textContent=region;regionBar.appendChild(b)});root.appendChild(regionBar);
- var sectionDefs=[{id:"",label:"全部类型"},{id:"电影奖项",label:"电影奖项"},{id:"影视综合奖项",label:"影视综合奖项"},{id:"电影节展",label:"电影节展"},{id:"电视奖项",label:"电视奖项"},{id:"文学奖项",label:"文学奖项"},{id:"综合文艺奖项",label:"综合文艺奖项"}],typeBar=document.createElement("div");typeBar.className="festival-type-tabs";sectionDefs.forEach(function(item,i){var b=document.createElement("button");b.type="button";b.dataset.sectionFilter=item.id;b.className=i===0?"on":"";b.textContent=item.label;typeBar.appendChild(b)});root.appendChild(typeBar);
  var grid=document.createElement("div");grid.className="festival-directory-grid";root.appendChild(grid);
- var activeRegion="全部板块",activeSection="",search=root.querySelector(".festival-search");
+ var search=root.querySelector(".festival-search"),category=root.querySelector(".festival-category-filter"),region=root.querySelector(".festival-region-filter");
  function renderCards(){
-  var q=search.value.trim().toLowerCase();
-  var filtered=festivals.filter(function(f){var text=[f.searchTerms,f.name,f.region,f.section,f.subcategory,f.category,f.tier].join(" ").toLowerCase();return(activeRegion==="全部板块"||f.region===activeRegion)&&(!activeSection||f.section===activeSection)&&(!q||text.indexOf(q)>=0)});
+  var q=search.value.trim().toLowerCase(),activeSection=category.value,activeRegion=region.value;
+  var filtered=festivals.filter(function(f){var text=[f.searchTerms,f.name,f.region,f.section,f.subcategory,f.category,f.tier].join(" ").toLowerCase();return(!activeRegion||f.region===activeRegion)&&(!activeSection||f.section===activeSection)&&(!q||text.indexOf(q)>=0)});
   grid.replaceChildren();
-  if(!filtered.length){var empty=document.createElement("p");empty.className="festival-empty";empty.textContent="没有找到符合条件的节展，请调整筛选条件。";grid.appendChild(empty);return}
-  regions.slice(1).forEach(function(region){
-   var items=filtered.filter(function(f){return f.region===region}).sort(function(a,b){return(a.sortOrder??500)-(b.sortOrder??500)||a.name.localeCompare(b.name,"zh")});if(!items.length)return;
-   var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(region)+'</span>';section.appendChild(head);
+  if(!filtered.length){var empty=document.createElement("p");empty.className="festival-empty";empty.textContent="没有找到符合条件的节展，请调整检索条件。";grid.appendChild(empty);return}
+  var regions=activeRegion?[activeRegion]:["中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"];
+  regions.forEach(function(regionName){
+   var items=filtered.filter(function(f){return f.region===regionName}).sort(function(a,b){return(a.sortOrder??500)-(b.sortOrder??500)||a.name.localeCompare(b.name,"zh")});if(!items.length)return;
+   var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(regionName)+'</span><small>'+items.length+' 项</small>';section.appendChild(head);
    var cards=document.createElement("div");cards.className="festival-card-grid";
    items.forEach(function(f){
     var latestInfo=f.latestEdition||null,archiveLabel=latestInfo?latestInfo.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";
@@ -2234,13 +2255,8 @@ function renderFestivalCatalogue(){
    });section.appendChild(cards);grid.appendChild(section);
   });
  }
- regionBar.addEventListener("click",function(e){var b=e.target.closest("[data-region-filter]");if(!b)return;activeRegion=b.dataset.regionFilter;regionBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});
- typeBar.addEventListener("click",function(e){var b=e.target.closest("[data-section-filter]");if(!b)return;activeSection=b.dataset.sectionFilter;typeBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});
- search.addEventListener("input",renderCards);
- root.onclick=function(e){
-  var b=e.target.closest("[data-festival-id]");if(b){renderFestivalDetail(b.dataset.festivalId);return}
-
- };
+ search.addEventListener("input",renderCards);category.addEventListener("change",renderCards);region.addEventListener("change",renderCards);
+ root.onclick=function(e){var b=e.target.closest("[data-festival-id]");if(b)renderFestivalDetail(b.dataset.festivalId)};
  renderCards();
 }
 function renderFestivalDetail(id){
@@ -2492,11 +2508,13 @@ function openAdmin(){
   var root=$("admin-users");if(!root)return;
   root.innerHTML=users.map(function(u){
    var used=Number(u.project_count||0),limit=Number(u.project_limit||0),remaining=Number(u.remaining_project_slots||Math.max(0,limit-used));
-   return'<article class="admin-user" data-user="'+esc(u.id)+'"><header><b>'+esc(u.email)+'</b><span class="admin-account-status '+(u.status==="active"?"active":"disabled")+'">'+(u.status==="active"?"正常":"已停用")+'</span></header><div class="admin-user-usage"><span>项目配额 <b>'+used+' / '+limit+'</b></span><span>剩余项目名额 <b>'+remaining+'</b></span><span>材料正文 <b>'+formatBytes(u.material_content_bytes)+'</b></span><span>制片 / 创投数据 <b>'+formatBytes(u.workbench_bytes)+'</b></span></div><label>调整项目上限<input class="in" data-limit type="number" min="1" max="6" value="'+limit+'"></label><div class="admin-actions"><button class="btn" data-act="limit">保存配额</button><button class="btn" data-act="kick">踢出登录</button><button class="btn" data-act="status">'+(u.status==="active"?"停用账户":"恢复账户")+'</button></div></article>'
+   var createdAt=u.created_at?new Date(u.created_at).toLocaleString("zh-CN"):"时间未知",updatedAt=u.updated_at?new Date(u.updated_at).toLocaleString("zh-CN"):"暂无更新记录";
+   return'<article class="admin-user" data-user="'+esc(u.id)+'"><header><b>'+esc(u.email)+'</b><span class="admin-account-identity">'+esc(u.professional_identity||"历史账户 / 未填写身份")+'</span><span class="admin-account-status '+(u.status==="active"?"active":"disabled")+'">'+(u.status==="active"?"正常":"已停用")+'</span></header><small class="admin-account-meta">账户类型：'+(u.role==="admin"?"平台管理员":"普通账户")+' · 注册：'+esc(createdAt)+' · 最近更新：'+esc(updatedAt)+'</small><div class="admin-user-usage"><span>项目配额 <b>'+used+' / '+limit+'</b></span><span>剩余项目名额 <b>'+remaining+'</b></span><span>材料正文 <b>'+formatBytes(u.material_content_bytes)+'</b></span><span>制片 / 创投数据 <b>'+formatBytes(u.workbench_bytes)+'</b></span></div><label>调整项目上限<input class="in" data-limit type="number" min="1" max="6" value="'+limit+'"></label><label>调整身份<select class="in" data-identity><option value="">选择身份</option><option value="在职编剧" '+(u.professional_identity==="在职编剧"?"selected":"")+' >在职编剧</option><option value="老师" '+(u.professional_identity==="老师"?"selected":"")+' >老师</option><option value="学生" '+(u.professional_identity==="学生"?"selected":"")+' >学生</option></select></label><div class="admin-actions"><button class="btn" data-act="limit">保存配额</button><button class="btn" data-act="identity">保存身份</button><button class="btn" data-act="kick">踢出登录</button><button class="btn" data-act="status">'+(u.status==="active"?"停用账户":"恢复账户")+'</button></div></article>'
   }).join("")||'<p class="mute">暂无账户。</p>';
   var searchInput=$("admin-user-search");if(searchInput)searchInput.oninput=function(){var q=this.value.trim().toLowerCase();root.querySelectorAll(".admin-user").forEach(function(card){card.hidden=!!q&&!card.textContent.toLowerCase().includes(q)})};
   root.onclick=function(e){var b=e.target.closest("[data-act]");if(!b)return;var row=b.closest(".admin-user"),u=users.find(function(x){return x.id===row.dataset.user}),body={};
    if(b.dataset.act==="limit")body.projectLimit=Number(row.querySelector("[data-limit]").value);
+   if(b.dataset.act==="identity"){body.professionalIdentity=row.querySelector("[data-identity]").value;if(!body.professionalIdentity){toast("请选择要保存的身份");return}}
    if(b.dataset.act==="kick")body.revokeSessions=true;
    if(b.dataset.act==="status")body.status=u.status==="active"?"disabled":"active";
    b.disabled=true;A().admin.update(u.id,body).then(function(){toast("账户设置已更新");openAdmin()}).catch(function(x){toast("操作失败："+x.message);b.disabled=false})
@@ -3262,12 +3280,14 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* ---------- 页面与会话恢复 ---------- */
 function showAuthentication(message){
  NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
- stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;
- document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-auth"});
- $("s-auth").hidden=false;startLoginScene();$("workspace-rail").hidden=true;$("ae").textContent=message||"";
+ stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
+ document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
+ var reveal=function(){$("mobile-entry").hidden=true;$("s-auth").hidden=false;startLoginScene();$("ae").textContent=message||""};
+ if(window.matchMedia&&window.matchMedia("(max-width:760px)").matches){var entry=$("mobile-entry"),login=$("mobile-entry-login");entry.hidden=false;entry.classList.add("ready");login.hidden=true;window.setTimeout(function(){if(entry.hidden)return;login.hidden=false},2000);login.onclick=reveal}
+ else reveal();
 }
 function showAuthenticatedWorkspace(){
- document.body.classList.remove("app-boot");$("app-boot").hidden=true;
+ $("mobile-entry").hidden=true;document.body.classList.remove("app-boot");$("app-boot").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-home"});
  document.body.classList.add("workspace-open");$("workspace-rail").hidden=false;
  [].forEach.call($("workspace-rail").querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view==="s-home")});

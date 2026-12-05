@@ -6,6 +6,7 @@ create table if not exists users (
   password_hash text not null,
   password_salt text not null,
   role varchar(16) not null default 'user' check (role in ('user','admin')),
+  professional_identity varchar(24) check (professional_identity in ('在职编剧','老师','学生')),
   status varchar(16) not null default 'active' check (status in ('active','disabled')),
   token_version integer not null default 0,
   project_limit integer not null default 6 check (project_limit between 1 and 6),
