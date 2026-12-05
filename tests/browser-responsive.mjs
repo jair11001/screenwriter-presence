@@ -149,6 +149,8 @@ try {
   const page = await context.newPage()
   const pageErrors = []
   page.on('pageerror', error => pageErrors.push(error.message))
+  page.on('console', message => { if (message.type() === 'error') pageErrors.push('console: ' + message.text()) })
+  page.on('requestfailed', request => pageErrors.push('requestfailed: ' + request.method() + ' ' + request.url() + ' :: ' + (request.failure()?.errorText || 'unknown')))
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
@@ -202,9 +204,13 @@ try {
   // A newly opened project exposes virtual templates only. Merely opening and
   // leaving an empty template must not create a database row or local draft.
   await page.locator('#np').click()
+  await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
   await page.locator('#nc').click()
-  await page.waitForSelector('#s-edit:not([hidden])', { timeout: 15_000 })
+  await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(() => {
+    console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors }))
+    throw new Error('Project creation did not enter the editor; inspect isolated API and browser diagnostics.')
+  })
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
   await page.waitForTimeout(1_500)
   assert.equal(qaState.materialCreates.length, 0, 'opening an empty template must not create a database material')
