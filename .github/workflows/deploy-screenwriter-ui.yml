@@ -13,6 +13,12 @@ on:
       - package.json
       - package-lock.json
       - wrangler.toml
+      - worker/**
+      - db/migrations/**
+      - db/schema.sql
+      - scripts/migrate.mjs
+      - wrangler.worker.toml
+      - .github/workflows/deploy-worker.yml
       - .github/workflows/deploy-screenwriter-ui.yml
 
 concurrency:
