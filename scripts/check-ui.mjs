@@ -104,6 +104,18 @@ const materialKinds = vm.runInNewContext('(' + appScript.slice(kindsOpen, kindsE
 assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'every allowed project type must expose its own curated material template list')
 const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !materialKinds[item]).map(item => type + ' / ' + item))
 assert.deepEqual(unmappedMaterialTemplates, [], 'every project material template must resolve to a dedicated editor kind instead of the generic notes fallback')
+const requiredSpecializedKinds = {
+  '拍摄脚本': 'script', '全剧结构': 'stageOutline', '分幕大纲': 'stageOutline',
+  '素材采集清单': 'captureList', '环节设计与游戏规则': 'gameDesign',
+  '单期主题与内容策划': 'programEpisode', '主持人与嘉宾设定': 'hostGuest',
+  '人物/场景设定': 'adScene', '品牌与产品资料': 'brandInfo',
+  '品牌露出与产品信息': 'brandPlacement', '制作执行与交付要求': 'deliveryPlan'
+}
+for (const [template, kind] of Object.entries(requiredSpecializedKinds)) {
+  assert.equal(materialKinds[template], kind, template + ' must use its domain-specific editor')
+  assert.ok(appScript.includes(kind + ':function('), kind + ' editor must be implemented')
+}
+
 
 
 
