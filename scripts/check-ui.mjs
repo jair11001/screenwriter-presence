@@ -352,7 +352,7 @@ assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.rand
 const classicSceneBlock = html.slice(html.indexOf('var CLASSIC_SCENES=['), html.indexOf('var LOGIN_SCENE_TIMER=null;'));
 assert.equal((classicSceneBlock.match(/"heading":/g)||[]).length, 6, 'login screenplay pool must contain all six supplied classic scene headings');
 assert.equal((classicSceneBlock.match(/"excerpt":/g)||[]).length, 6, 'login screenplay pool must contain all six supplied classic screenplay excerpts');
-assert.ok((classicSceneBlock.match(/"title":/g)||[]).length===6 && html.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'six login scenes must be attributed and the split-screen copy must use the requested labels without a forgotten-password control');
+assert.ok((classicSceneBlock.match(/"title":/g)||[]).length===6 && css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'six login scenes must be attributed and the split-screen copy must use the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
 assert.ok(worker.includes('estimatedMaxUsers') && worker.includes('estimatedRemainingUsers') && worker.includes('registrationUsePercent') && worker.includes('account_data_bytes'), 'admin metrics must expose storage-based registration capacity and remaining estimated users');
