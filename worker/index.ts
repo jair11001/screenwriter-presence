@@ -170,6 +170,7 @@ app.get('/api/admin/metrics', async c => {
     (select count(*)::int from users where deleted_at is null and status='active') as active_users,
     (select coalesce(sum(project_limit),0)::int from users where deleted_at is null and status='active') as total_project_quota,
     (select count(*)::int from projects where deleted_at is null) as total_projects,
+    (select count(*)::int from projects p join users u on u.id=p.owner_id where p.deleted_at is null and u.deleted_at is null and u.status='active') as active_account_projects,
     (select count(*)::int from creative_materials where deleted_at is null) as total_materials,
     (select count(*)::int from document_revisions) as total_revisions,
     (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
@@ -193,10 +194,11 @@ app.get('/api/admin/metrics', async c => {
   const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
   const totalProjects=Number(row.total_projects??0)
   const totalProjectQuota=Number(row.total_project_quota??0)
-  const remainingProjectSlots=Math.max(0,totalProjectQuota-totalProjects)
+  const activeAccountProjects=Number(row.active_account_projects??0)
+  const remainingProjectSlots=Math.max(0,totalProjectQuota-activeAccountProjects)
   return c.json({
     totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
-    totalProjects,totalProjectQuota,remainingProjectSlots,
+    totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
     totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
     estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/24),
