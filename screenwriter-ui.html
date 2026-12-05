@@ -2332,9 +2332,9 @@ function openAdminDashboard(){
    if(sequence!==ADMIN_DASHBOARD_SEQUENCE||!root.isConnected)return;
    var projectQuota=Number(m.totalProjectQuota||0),projects=Number(m.totalProjects||0),quotaProjects=Number(m.activeAccountProjects??m.totalProjects??0),remainingProjects=Number(m.remainingProjectSlots||0),projectUse=projectQuota?Math.min(100,Math.round(quotaProjects/projectQuota*100)):0;
    var registrationLimit=Number(m.registrationLimit||0),registrationUsed=Number(m.totalUsers||0),registrationRemaining=m.remainingRegistrationSlots===null?null:Number(m.remainingRegistrationSlots||0),registrationUse=registrationLimit?Math.min(100,Math.round(registrationUsed/registrationLimit*100)):0;
-   var storageUse=storageLimitMode==='fixed'&&Number(m.storageLimitBytes)>0?Math.min(100,Math.round(Number(m.databaseUsedBytes||0)/Number(m.storageLimitBytes)*100)):null;
    var storage=m.storageBreakdown||{},typeRows=Object.entries(m.projectTypeBreakdown||{}).sort(function(a,b){return b[1]-a[1]});
    var storageLimitMode=m.storageLimitMode||(m.storageLimitBytes>0?'fixed':'unconfigured');
+   var storageUse=storageLimitMode==='fixed'&&Number(m.storageLimitBytes)>0?Math.min(100,Math.round(Number(m.databaseUsedBytes||0)/Number(m.storageLimitBytes)*100)):null;
    var capacity=storageLimitMode==='unlimited'
     ?'<div class="admin-capacity"><div><span>数据库实际占用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div><div><span>套餐存储策略</span><b>无固定容量上限</b><small>按实际使用量计费，并非无限免费</small></div><div><span>剩余容量</span><b>不设固定上限</b><small>请持续关注存储用量与账单</small></div></div>'
     :storageLimitMode==='fixed'
