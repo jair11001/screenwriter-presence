@@ -170,7 +170,7 @@ assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerC
 assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config')
 assert.ok(workflowFiles[2].includes('ADMIN_USER_LIMIT: ${{ vars.ADMIN_USER_LIMIT }}') && workflowFiles[2].includes('ADMIN_USER_LIMIT:$ADMIN_USER_LIMIT') && workflowFiles[2].includes('ADMIN_USER_LIMIT must be a positive integer'), 'Worker deployment must pass and validate the optional registration account cap')
-assert.ok(!workflowFiles[1].includes('coverageNote') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment verification must not depend on the deleted festival coverage note');
+assert.ok(workflowFiles[1].includes('Object.hasOwn(i,"coverageNote")') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment must reject stale coverage metadata without depending on a deleted coverage note');
 assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
 for (const workflow of workflowFiles) {
   assert.ok(workflow.includes('actions/checkout@v5') && workflow.includes('actions/setup-node@v5'), 'GitHub workflows must use the supported Node 24 action versions');
