@@ -212,13 +212,14 @@ assert.ok(html.indexOf('data-view="s-resources"') > html.indexOf('data-view="s-f
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
 assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('festival-directory-grid') && html.includes('festival-region-tabs') && !html.includes('按奖项与节展类型分类；同一地区内按行业影响力'), 'festival catalogue must retain useful filters without redundant taxonomy explanation')
 assert.ok(!Object.hasOwn(festivalData,'coverageNote') && !Object.hasOwn(festivalIndex,'coverageNote') && !readme.includes('65项节展') && !readme.includes('694条电影'), 'festival coverage statistics and pending-record summary must be removed from source data, public index and README')
+assert.ok(festivalData.festivals.every(f => !Object.hasOwn(f,'archiveStatus')) && festivalIndex.festivals.every(f => !Object.hasOwn(f,'archiveStatus')) && !Object.hasOwn(festivalIndex,'pendingUpdatesCount'), 'internal archive-status and pending-count fields must not be published')
 assert.ok(html.includes('function renderFestivalDetail(id)') && html.includes('festival-detail-facts') && html.includes('festival-year-nav'), 'festival detail pages must have their own editorial hierarchy and year navigation')
-assert.ok(html.includes('root.onclick=function(e){') && html.includes('e.target.closest("[data-festival-id]")') && html.includes('data-festival-pending'), 'festival navigation must use a reusable delegated handler for detail and pending routes')
+assert.ok(html.includes('root.onclick=function(e){') && html.includes('e.target.closest("[data-festival-id]")') && !html.includes('data-festival-pending') && !html.includes('renderFestivalPendingUpdates') && !html.includes('获奖档案尚待补录'), 'festival navigation must retain detail routing without publishing pending-status views')
 assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('festival-source-links'), 'festival editions must expose primary announcement, audience and programme archive sources')
 assert.ok(html.includes('festival-film-credits') && html.includes('festival-film-synopsis') && !html.includes('festival-film-source'), 'festival film records must show credits and synopsis without repeating per-film source links')
-assert.ok(!html.includes('f.archiveStatus') && !html.includes('festival-archive-filter') && html.includes('nonCompetitive='), 'festival catalogue must omit archive-status search and detail labels while retaining non-competitive context')
+assert.ok(!html.includes('f.archiveStatus') && !html.includes('festival-archive-filter') && html.includes('nonCompetitive=') && html.includes('f.subcategory'), 'festival catalogue must omit archive-status labels while retaining regional and category metadata')
 assert.ok(html.includes('id="hv"') && html.includes('data-vdetail') && html.includes('plainText:v.plain_text') && html.includes('revision-preview'), 'editor must provide a read-only history-version detail preview')
-assert.ok(html.includes('filmSourceUrls=Array.from(new Set') && html.includes('影片资料来源') && html.includes('评审信息 / 评选机制'), 'edition archives must aggregate film sources and label jury/archive fields explicitly')
+assert.ok(html.includes('filmSourceUrls=Array.from(new Set') && html.includes('作品资料来源') && html.includes('评审信息 / 评选机制'), 'edition archives must aggregate film sources and label jury/archive fields explicitly')
 assert.ok(html.includes('project-archive-shell') && html.includes('project-archive-groups') && html.includes('project-group-head'), 'project archive must group all projects directly by creation type');
 assert.ok(!html.includes('id="archive-search"') && !html.includes('搜索项目') && !html.includes('archive-type-filter') && !html.includes('archive-count') && !html.includes('project-archive-controls'), 'project archive must not show redundant search, type selector, or project count bar');
 assert.ok(html.includes('archive-empty') && html.includes('@media(hover:none){.project-delete{opacity:1}}'), 'empty project archives and touch-device delete controls must remain usable');
@@ -247,12 +248,12 @@ assert.ok(!html.includes('archiveSelect.addEventListener("change",renderCards)')
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-film awards such as OTT prizes must render separately');
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
-assert.ok(html.includes('未公开、官方未单列或尚待核验') && html.includes('影片资料来源'), 'festival editions must label unpublished fields and aggregate source links by type');
+assert.ok(!html.includes('未公开、官方未单列或尚待核验') && html.includes('作品资料来源'), 'festival editions must omit missing-field status labels and retain grouped source links');
 assert.ok(!html.includes('f.archiveStatus') && html.includes('nonCompetitive='), 'festival detail must not display archive status while retaining non-competitive handling');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
 assert.ok(html.includes('./data/film-festivals-index.json') && html.includes('encodeURIComponent(id)+".json"'), 'festival directory must load the summary index and fetch a single detail archive on demand')
-assert.ok(html.includes('./data/film-festivals-pending.json') && !html.includes('./data/film-festivals.json'), 'pending-source candidates and the full archive must not be bundled into the directory page')
-for (const path of ['/data/film-festivals-index.json','/data/film-festivals/*','/data/film-festivals-pending.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
+assert.ok(!html.includes('./data/film-festivals-pending.json') && !html.includes('./data/film-festivals.json') && html.includes('./data/film-festivals-index.json'), 'the directory page must load only the public summary index, not pending candidates or the full archive')
+for (const path of ['/data/film-festivals-index.json','/data/film-festivals/*','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
 }
 assert.ok(headers.includes('s-maxage=60, must-revalidate') && !headers.includes('stale-while-revalidate'), 'archive data must not remain stale for days after a production deployment');
@@ -266,7 +267,7 @@ assert.ok(productionQaWorkflow.includes('workflow_dispatch:') && productionQaWor
 assert.ok(productionQaWorkflow.includes('cancel-in-progress: false'), 'isolated production QA runs must not cancel each other and strand test identities')
 assert.ok(productionQaTest.includes('randomBytes(32)') && productionQaTest.includes('GITHUB_RUN_ID') && productionQaTest.includes('delete from users where email = ${email} returning id'), 'production QA must use a unique ephemeral identity and always attempt database cleanup')
 
-assert.ok(!workflowFiles[1].includes('coverageNote') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment verification must not depend on the deleted festival coverage note');
+assert.ok(workflowFiles[1].includes('Object.hasOwn(i,"coverageNote")') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment must reject stale coverage metadata without depending on a deleted coverage note');
 assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
 for (const workflow of workflowFiles) {
   assert.ok(workflow.includes('actions/checkout@v5') && workflow.includes('actions/setup-node@v5'), 'GitHub workflows must use the supported Node 24 action versions');
