@@ -424,7 +424,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-drop-placeholder.sb-drop-active{border-style:solid;background:linear-gradient(90deg,rgba(207,174,114,.24),rgba(207,174,114,.08));box-shadow:inset 3px 0 0 var(--gold)}
 .sb-sort-hint{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(207,174,114,.18);border-radius:4px;background:rgba(207,174,114,.045);font-size:12px;color:var(--mute)}
 .sb-sort-icon{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid rgba(207,174,114,.4);border-radius:4px;color:var(--gold2);font-size:16px}
-.sb-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sb-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 .sb-shot{display:flex;min-width:0;flex-direction:column;gap:15px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(155deg,rgba(25,43,34,.94),rgba(13,22,18,.98));box-shadow:0 12px 30px rgba(0,0,0,.14);transition:border-color .2s,box-shadow .2s,transform .2s;animation:sbRowIn .28s var(--ease) both}
 .sb-shot:hover{border-color:rgba(207,174,114,.38);box-shadow:0 16px 36px rgba(0,0,0,.22)}
 @keyframes sbRowIn{from{opacity:.25;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -777,12 +777,10 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  #s-storyboard .sb-work-actions .btn{flex:1 1 130px;min-width:0}
  #s-storyboard .sb-table-wrap{overflow:visible}
  #s-storyboard .sb-table-head{display:none}
- #s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;padding:9px 8px;margin:0 0 7px;border:1px solid var(--line2);border-radius:5px;background:var(--panel)}
- #s-storyboard .sb-shot .sb-drag-handle{grid-column:1;grid-row:1;width:30px;height:30px}
- #s-storyboard .sb-shot .sb-actions{grid-column:3;grid-row:1;justify-self:end}
+ #s-storyboard .sb-shot{display:flex;flex-direction:column;gap:12px;min-width:0;padding:14px;margin:0 0 10px;border:1px solid var(--line2);border-radius:7px;background:var(--panel)}
+ #s-storyboard .sb-shot .sb-drag-handle{width:30px;height:30px}
  #s-storyboard .sb-shot .sb-cell{min-width:0;gap:3px}
- #s-storyboard .sb-shot .sb-cell:nth-child(6),#s-storyboard .sb-shot .sb-cell:nth-child(9){grid-column:1/-1}
- #s-storyboard .sb-shot .sb-cell>span{font-size:10px;color:var(--gold)}
+ #s-storyboard .sb-shot .sb-card-meta,#s-storyboard .sb-shot .sb-card-craft{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
  #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{min-width:0;font-size:13px;padding:7px 8px}
  #s-storyboard .sb-shot textarea{min-height:48px;height:auto}
  #s-production .production-toolbar,#s-pitch .pitch-toolbar{padding:10px;gap:8px;border-radius:5px}
@@ -1945,21 +1943,17 @@ function renderProduction(){
  var standards=document.createElement("p");standards.className="production-standards-note";standards.textContent="工作表为可编辑执行底表，不替代制作公司财务制度、正式拍摄通告或项目合同；具体审批、安全与用工要求以项目所在地规定及制片方制度为准。";
  var reference=document.createElement("details");reference.className="production-reference";var referenceSummary=document.createElement("summary");referenceSummary.textContent="参考规范与使用说明";reference.appendChild(referenceSummary);reference.appendChild(sources);reference.appendChild(standards);root.appendChild(reference);
  var category=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]");
- category.value=state.composerCategory||((state.sheets.find(function(sh){return sh.id===state.activeId})||{}).category)||"";
- function fillTemplates(preferred){var list=category.value?(WB_PRODUCTION_TEMPLATES[category.value]||[]):[],chosen=preferred||state.composerTemplateId||"";templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+list.map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("");if(!list.some(function(t){return t.id===chosen}))chosen="";templateSelect.value=chosen;state.composerCategory=category.value;state.composerTemplateId=chosen}
+ var activeSheet=state.sheets.find(function(sh){return sh.id===state.activeId})||{};
+ category.value=state.composerCategory||activeSheet.category||"";
+ function fillTemplates(preferred){var list=category.value?(WB_PRODUCTION_TEMPLATES[category.value]||[]):[],chosen=preferred||state.composerTemplateId||activeSheet.templateId||"";templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+list.map(function(t){return'<option value="'+t.id+'">'+esc(t.name)+'</option>'}).join("");if(!list.some(function(t){return t.id===chosen}))chosen="";templateSelect.value=chosen;state.composerCategory=category.value;state.composerTemplateId=chosen}
  fillTemplates(state.composerTemplateId);category.onchange=function(){state.composerCategory=this.value;state.composerTemplateId="";fillTemplates("");wbScheduleSave("production")};templateSelect.onchange=function(){state.composerTemplateId=this.value;var selected=wbTemplate(category.value,this.value);if(!selected)return;var existing=state.sheets.find(function(sheet){return sheet.category===category.value&&sheet.templateId===selected.id});if(existing){state.activeId=existing.id;renderProduction();return}var sheet={id:wbId(),category:category.value,templateId:selected.id,name:selected.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(selected)};state.sheets.push(sheet);state.activeId=sheet.id;renderProduction()};
  var chooser=document.createElement("div");chooser.className="wb-sheet-switch production-sheet-switch";
- chooser.innerHTML='<label class="production-active-sheet">当前工作表<select class="in" data-wb-active></select></label><div class="production-sheet-actions"><button class="btn pri" data-wb-action="create">新建工作表</button><button class="btn" data-wb-action="history">历史版本</button><button class="btn" data-wb-action="add-row">新增一行</button><button class="btn pri" data-wb-action="save">保存</button><label class="production-export-control"><span>导出</span><select class="in" data-wb-export><option value="">选择格式</option><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select></label><button class="btn danger" data-wb-action="delete">删除工作表</button></div>';
+ chooser.innerHTML='<div class="production-sheet-actions"><button class="btn pri" data-wb-action="create">新建工作表</button><button class="btn" data-wb-action="history">历史版本</button><button class="btn" data-wb-action="add-row">新增一行</button><button class="btn pri" data-wb-action="save">保存</button><label class="production-export-control"><span>导出</span><select class="in" data-wb-export><option value="">选择格式</option><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select></label><button class="btn danger" data-wb-action="delete">删除工作表</button></div>';
  top.appendChild(chooser);
- var active=chooser.querySelector("[data-wb-active]");
- active.innerHTML=state.sheets.map(function(sh,i){return'<option value="'+esc(sh.id)+'" '+(sh.id===state.activeId?'selected':'')+'>'+esc(sh.name||"未命名工作表 "+(i+1))+'</option>'}).join("");
- 
  var sheet=state.sheets.find(function(sh){return sh.id===state.activeId})||state.sheets[0];
- if(sheet){state.activeId=sheet.id;active.value=sheet.id;renderProductionSheet(root,sheet)}
- else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML='<b>从一张专业工作表开始</b><p>选择项目类型和表格模板，创建后即可录入并保存到个人云端工作区。</p>';root.appendChild(empty)}
+ if(sheet){state.activeId=sheet.id;renderProductionSheet(root,sheet)}
+ else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML='<b>从一张专业工作表开始</b><p>选择项目类型和工作表模板，创建后即可录入并保存到个人云端工作区。</p>';root.appendChild(empty)}
  
- 
- active.onchange=function(){state.activeId=this.value;wbSave("production").then(function(){renderProduction()})};
  chooser.querySelector("[data-wb-export]").onchange=function(){var format=this.value,sh=state.sheets.find(function(x){return x.id===state.activeId});this.value="";if(!sh||!format)return;if(format==="image")wbDownloadImage(sh);if(format==="xlsx")wbDownloadXlsx(sh);if(format==="csv")wbDownloadCsv(sh);if(format==="print")wbPrintTable(sh)};
  chooser.onclick=function(e){var b=e.target.closest("[data-wb-action]");if(!b)return;var action=b.dataset.wbAction,sh=state.sheets.find(function(x){return x.id===state.activeId});if(action==="create"){var selectedCategory=category.value,selectedTemplate=templateSelect.value,t=wbTemplate(selectedCategory,selectedTemplate);if(!t){toast("请先选择项目类型和工作表模板");return}state.composerCategory=selectedCategory;state.composerTemplateId=selectedTemplate;var created={id:wbId(),category:selectedCategory,templateId:t.id,name:top.querySelector("[data-wb-name]").value.trim()||t.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(t)};state.sheets.push(created);state.activeId=created.id;renderProduction()}if(action==="history")wbOpenHistory("production");if(action==="add-row"&&sh){sh.rows.push({});wbScheduleSave("production");renderProductionSheet(root,sh)}if(action==="save")wbSave("production",true);if(action==="delete"&&sh&&confirm("确定删除这张工作表？删除后将同步移除云端记录。")){state.sheets=state.sheets.filter(function(x){return x.id!==sh.id});state.activeId=state.sheets[0]&&state.sheets[0].id||"";wbScheduleSave("production");renderProduction()}}
 }
@@ -1967,7 +1961,7 @@ function renderProductionSheet(root,sheet){
  var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
  var old=root.querySelector(".wb-sheet-editor");if(old)old.remove();
  var box=document.createElement("section");box.className="wb-sheet-editor";
- box.innerHTML='<div class="wb-sheet-heading"><div><span>'+esc(sheet.category)+' / 制片工作表</span><h2>'+esc(sheet.name)+'</h2><p>'+esc(t.desc)+'</p></div></div><div class="wb-meta-grid"><label>项目名称<input class="in" data-meta="projectName" value="'+esc(sheet.projectName)+'"></label><label>日期/拍摄日<input class="in" data-meta="date" value="'+esc(sheet.date)+'" placeholder="YYYY-MM-DD"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+t.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+'<th>操作</th></tr></thead><tbody><tr class="wb-guidance-row"><td data-label="填写提示">填写提示</td>'+t.cols.map(function(c){return'<td data-label="'+esc(c[1])+'">'+(c[2]==="calc"?"自动计算":"填写"+esc(c[1]))+'</td>'}).join("")+'<td data-label="操作">无需填写</td></tr>'+sheet.rows.map(function(row,i){return'<tr data-row="'+i+'">'+t.cols.map(function(c){var v=c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)||"":row[c[0]]||"";return'<td data-label="'+esc(c[1])+'">'+(c[2]==="calc"?'<output class="wb-amount">'+(v?Number(v).toLocaleString("zh-CN"):"—")+'</output>':'<input class="in" data-cell="'+c[0]+'" data-row="'+i+'" type="'+(c[2]==="number"?"number":"text")+'" value="'+esc(v)+'">')+'</td>'}).join("")+'<td><button class="wb-remove-row" data-remove-row="'+i+'" title="删除本行">删除</button></td></tr>'}).join("")+'</tbody></table></div>'+(t.id.indexOf("budget")>=0?'<div class="wb-budget-total">预算合计 <b data-budget-total>¥0</b></div>':"")+'<p class="wb-source-note">模板依据制片统筹、剧组日计划与制片预算常见工作流程设计，属于可编辑工作底表；具体科目、审批口径、工会/税务及安全要求以制作公司制度、合同和项目所在地规定为准。</p>';
+ box.innerHTML='<div class="wb-sheet-heading"><div><span>'+esc(sheet.category)+' / 制片工作表</span><h2>'+esc(sheet.name)+'</h2><p>'+esc(t.desc)+'</p></div></div><div class="wb-meta-grid"><label>项目名称<input class="in" data-meta="projectName" value="'+esc(sheet.projectName)+'"></label><label>日期/拍摄日<input class="in" data-meta="date" value="'+esc(sheet.date)+'" placeholder="YYYY-MM-DD"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+t.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+'<th>操作</th></tr></thead><tbody>'+sheet.rows.map(function(row,i){return'<tr data-row="'+i+'">'+t.cols.map(function(c){var v=c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)||"":row[c[0]]||"";return'<td data-label="'+esc(c[1])+'">'+(c[2]==="calc"?'<output class="wb-amount">'+(v?Number(v).toLocaleString("zh-CN"):"—")+'</output>':'<input class="in" data-cell="'+c[0]+'" data-row="'+i+'" type="'+(c[2]==="number"?"number":"text")+'" placeholder="提示：填写'+esc(c[1])+'" value="'+esc(v)+'">')+'</td>'}).join("")+'<td><button class="wb-remove-row" data-remove-row="'+i+'" title="删除本行">删除</button></td></tr>'}).join("")+'</tbody></table></div>';
  box.addEventListener("input",function(e){var meta=e.target.dataset.meta;if(meta){sheet[meta]=e.target.value;wbScheduleSave("production");return}var key=e.target.dataset.cell,row=Number(e.target.dataset.row);if(!key||!sheet.rows[row])return;sheet.rows[row][key]=e.target.value;var tr=e.target.closest("tr");if(tr&&t.cols.some(function(c){return c[2]==="calc"})){var amount=Number(sheet.rows[row].quantity||0)*Number(sheet.rows[row].unitPrice||0),out=tr.querySelector(".wb-amount");if(out)out.textContent=amount?amount.toLocaleString("zh-CN"):"—";var total=sheet.rows.reduce(function(n,r){return n+Number(r.quantity||0)*Number(r.unitPrice||0)},0),totalNode=box.querySelector("[data-budget-total]");if(totalNode)totalNode.textContent="¥"+total.toLocaleString("zh-CN")}wbScheduleSave("production")});
  box.addEventListener("click",function(e){var b=e.target.closest("[data-remove-row]");if(!b)return;sheet.rows.splice(Number(b.dataset.removeRow),1);wbScheduleSave("production");renderProductionSheet(root,sheet)});
  root.appendChild(box);
@@ -2594,10 +2588,8 @@ function sbRender(){
   var head=document.createElement("header");head.className="sb-card-head";
   var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="⠿";handle.title="按住拖动调整镜头顺序";handle.setAttribute("aria-label","按住拖动调整镜头顺序");head.appendChild(handle);
   var number=document.createElement("div");number.className="sb-card-number";
-  var eyebrow=document.createElement("span");eyebrow.textContent="SHOT";number.appendChild(eyebrow);
   var indexField=document.createElement("label");indexField.className="sb-cell sb-number-cell";
-  var indexCaption=document.createElement("span");indexCaption.textContent="镜号";indexField.appendChild(indexCaption);
-  var indexInput=document.createElement("input");indexInput.type="text";indexInput.setAttribute("aria-label","镜号");indexInput.placeholder="01";indexInput.value=vals[0]||String(i+1).padStart(2,"0");indexField.appendChild(indexInput);number.appendChild(indexField);head.appendChild(number);
+  var indexInput=document.createElement("input");indexInput.type="text";indexInput.setAttribute("aria-label","镜号");indexInput.placeholder="镜号";indexInput.value=vals[0]||String(i+1).padStart(2,"0");indexField.appendChild(indexInput);number.appendChild(indexField);head.appendChild(number);
   var actions=document.createElement("div");actions.className="sb-actions";
   var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="删除镜头";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
   del.onclick=function(){if(!confirm("确定删除镜头 "+(vals[0]||String(i+1).padStart(2,"0"))+"？"))return;SB.shots.splice(i,1);sbRenumberShots();sbRender();sbQueueSave()};
@@ -2615,10 +2607,9 @@ function sbRender(){
  });
  function sbField(j,value){
   var label=SB_FIELDS[j],cell=document.createElement("label");cell.className="sb-cell sb-cell-"+j;
-  var caption=document.createElement("span");caption.textContent=label;cell.appendChild(caption);
   var el=(j===4||j===7)?document.createElement("textarea"):document.createElement("input");
-  el.setAttribute("aria-label",label);el.placeholder=j===4?"描述观众实际能看到的画面、人物动作与空间关系":label;el.value=value||"";
-  if(j===1){el.type="number";el.min="0";el.step="0.5";el.placeholder="秒"}
+  el.setAttribute("aria-label",label);el.placeholder=j===4?"画面内容：描述可见动作与空间关系":j===1?"时长（秒）":label;el.value=value||"";
+  if(j===1){el.type="number";el.min="0";el.step="0.5"}
   if(j===2)el.setAttribute("list","sb-sizes");if(j===3)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");
   cell.appendChild(el);return cell;
  }

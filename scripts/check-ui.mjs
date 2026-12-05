@@ -162,7 +162,10 @@ assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
 assert.ok(html.includes('route.festivalId') && html.includes('renderFestivalDetail(route.festivalId)'), 'festival detail pages must be restorable')
 assert.ok(html.includes('@media(max-width:760px)') && html.includes('height:calc(66px + env(safe-area-inset-bottom))'), 'mobile workspace must use a safe-area-aware bottom navigation')
-assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
+assert.ok(html.includes('.sb-cards{display:grid;grid-template-columns:minmax(0,1fr)') && html.includes('#s-storyboard .sb-shot{display:flex;flex-direction:column;'), 'storyboard shots must use one vertical column on desktop and mobile')
+assert.ok(!html.includes('var caption=document.createElement("span");caption.textContent=label') && html.includes('el.setAttribute("aria-label",label);el.placeholder='), 'storyboard fields must remove repeated captions while retaining in-field and accessible labels')
+assert.ok(!html.includes('data-wb-active') && !html.includes('当前工作表<select'), 'production workspace must not render a current-sheet selector')
+assert.ok(!html.includes('class="wb-guidance-row"') && html.includes('placeholder="提示：填写'), 'production guidance must live in first-row input placeholders instead of a separate row')
 assert.ok(html.includes('.project-group-grid{display:flex;flex-wrap:nowrap;') && html.includes('.production-sheet-actions{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap') && html.includes('.pitch-material-nav{position:relative;top:auto;display:flex;flex-direction:row;overflow-x:auto'), 'mobile project and workbench controls must use compact horizontal navigation and action strips');
 assert.ok(html.includes('.rail button[data-view].on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'only active workspace navigation items may show the dark red active marker');
 assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"') && html.includes('b.hidden=!visible;') && html.includes('isDesktopAdminViewport()'), 'admin console entry must only be exposed to authorized administrators')
@@ -200,7 +203,7 @@ assert.ok(browserTest.includes('qa@screenwriter-presence.test') && browserTest.i
 assert.ok(browserTest.includes('empty template must not create a database material') && browserTest.includes('paper skin must provide a clean white writing surface') && browserTest.includes('mobile template title and hint'), 'browser QA must verify lazy saving, paper skin and mobile template spacing')
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
-assert.ok(html.includes("wb-guidance-row") && html.includes('"自动计算":"填写"+esc(c[1])') && !html.includes('t.cols.indexOf(c)===0?"填写"+esc(c[1]):""'), "production field guidance must appear once in the first table row, not in first-column placeholders")
+assert.ok(!html.includes('class="wb-guidance-row"') && html.includes('placeholder="提示：填写') && !html.includes('当前工作表<select'), "production field guidance must be embedded in first-row input placeholders without a separate row or current-sheet selector")
 const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('function pitchTrack()', html.indexOf('var PITCH_TRACKS=')))
 const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
 assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
