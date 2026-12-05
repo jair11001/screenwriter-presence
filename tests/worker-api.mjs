@@ -189,6 +189,10 @@ const authSql = async (strings, ...values) => {
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
 const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
+const missingIdentityRegistration = await app.request('/api/auth/register', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({email:'missing-identity@example.com',password:'correct-horse-battery-staple'}) }, authEnv)
+assert.equal(missingIdentityRegistration.status,400,'registration must require a professional identity')
+const invalidIdentityRegistration = await app.request('/api/auth/register', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({email:'invalid-identity@example.com',password:'correct-horse-battery-staple',professionalIdentity:'观众'}) }, authEnv)
+assert.equal(invalidIdentityRegistration.status,400,'registration must reject unsupported identity values')
 const registrationResponse = await app.request('/api/auth/register', {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple', professionalIdentity:'在职编剧' }),
