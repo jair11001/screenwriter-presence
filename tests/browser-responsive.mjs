@@ -13,6 +13,7 @@ const qaState = {
   materialCreates: [],
   materialWrites: [],
   workbench: { production: {}, pitch: {} },
+  workbenchHistory: {},
   workbenchWrites: [],
   requests: [],
 }
@@ -133,6 +134,15 @@ try {
     if (path === '/api/materials/qa-material-script' && method === 'PATCH') {
       qaState.materialWrites.push(body)
       return json({ material: { id: 'qa-material-script', updated_at: new Date().toISOString() } })
+    }
+    if (/^\/api\/workbench-tools\/(production|pitch)\/history$/.test(path)) {
+      const key = path.split('/')[3]
+      if (method === 'GET') return json({ revision: qaState.workbenchHistory[key] || null, historyLimit: 1, retentionDays: 30 })
+      if (method === 'POST') {
+        if (!qaState.workbench[key]) return json({ error: '当前没有可保存的工作区内容' }, 404)
+        qaState.workbenchHistory[key] = { created_at: new Date().toISOString() }
+        return json({ revision: qaState.workbenchHistory[key], historyLimit: 1, retentionDays: 30 }, 201)
+      }
     }
     if (path.startsWith('/api/workbench-tools/')) {
       const key = path.split('/').at(-1)
