@@ -406,6 +406,57 @@ assert.equal(wbRestoreHistory.status,200)
 assert.equal((await wbRestoreHistory.json()).payload.projectTitle,'已恢复')
 console.log('Workbench history tests passed: one user-scoped snapshot, 30-day expiry and reversible restore.')
 
+// New projects expose template definitions without inserting empty material rows.
+// The first non-empty editor save creates the material and its body atomically.
+const projectCreateQueries=[]
+const projectCreateSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+  projectCreateQueries.push({query,values})
+  if(query.includes('with locked_user as'))return [{id:projectId,title:'按需材料项目',project_type:'电影',status:'创作中',target_words:0,created_at:updatedAt,updated_at:updatedAt}]
+  throw new Error('Unexpected project create SQL: '+query)
+}
+const projectCreateResponse=await app.request('/api/projects',{
+  method:'POST',headers:authHeaders,body:JSON.stringify({title:'按需材料项目',projectType:'电影'}),
+},{...envBase,__testSql:projectCreateSql})
+assert.equal(projectCreateResponse.status,201)
+assert.equal(projectCreateQueries.length,1,'creating a project must execute only the project insert')
+assert.ok(!projectCreateQueries.some(x=>x.query.includes('insert into creative_materials')),'creating a project must not insert empty template rows')
+console.log('Lazy project template test passed: new projects do not allocate blank material records.')
 
+const templateListQueries=[]
+const templateListSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+  templateListQueries.push({query,values})
+  if(query.includes('select project_type from projects'))return [{project_type:'电影'}]
+  if(query.includes('select m.id,m.material_type,m.title'))return []
+  throw new Error('Unexpected template list SQL: '+query)
+}
+const templateListResponse=await app.request('/api/projects/'+projectId+'/materials',{headers:authHeaders},{...envBase,__testSql:templateListSql})
+assert.equal(templateListResponse.status,200)
+const templateListBody=await templateListResponse.json()
+assert.deepEqual(templateListBody.materials,[])
+assert.ok(templateListBody.templates.includes('选题策划')&&templateListBody.templates.includes('一句话故事')&&templateListBody.templates.includes('文学剧本'))
+assert.equal(templateListQueries.length,2,'template listing must read project type and existing materials only')
+console.log('Lazy template catalogue test passed: available templates are virtual until the user writes content.')
 
-
+let atomicMaterialInsert=null
+const atomicMaterialSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+  if(query.includes('select id from projects'))return [{id:projectId}]
+  if(query.includes('insert into creative_materials(project_id,material_type,title,content_json,plain_text)')){
+    atomicMaterialInsert={query,values}
+    return [{id:'first-written-material',material_type:'文学剧本',title:'文学剧本',content_json:{v:2,k:'script',b:[['','第一次写入']]},plain_text:'第一次写入',target_min_words:null,target_max_words:null,status:'进行中',updated_at:updatedAt}]
+  }
+  throw new Error('Unexpected atomic material SQL: '+query)
+}
+const atomicContent={v:2,k:'script',b:[['','第一次写入']]}
+const atomicMaterialResponse=await app.request('/api/projects/'+projectId+'/materials',{
+  method:'POST',headers:authHeaders,body:JSON.stringify({materialType:'文学剧本',title:'文学剧本',contentJson:atomicContent,plainText:'第一次写入'}),
+},{...envBase,__testSql:atomicMaterialSql})
+assert.equal(atomicMaterialResponse.status,201)
+assert.ok(atomicMaterialInsert.query.includes('content_json')&&atomicMaterialInsert.query.includes('plain_text'))
+assert.ok(atomicMaterialInsert.values.includes(JSON.stringify(atomicContent))&&atomicMaterialInsert.values.includes('第一次写入'),'the first material body must be inserted atomically with its template row')
+console.log('Atomic material creation test passed: a material row is created only together with its first written content.')
