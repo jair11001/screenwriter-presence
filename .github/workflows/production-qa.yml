@@ -1,0 +1,33 @@
+name: Isolated production QA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isolated-production-qa
+  cancel-in-progress: false
+
+jobs:
+  production-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production-qa
+    env:
+      QA_BASE_URL: ${{ vars.QA_BASE_URL || 'https://screenwriter-presence.pages.dev' }}
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: google-chrome --version
+      - name: Verify isolated QA database configuration
+        run: test -n "$DATABASE_URL"
+      - name: Run real API and browser workflow with an ephemeral account
+        run: node tests/production-browser.mjs
