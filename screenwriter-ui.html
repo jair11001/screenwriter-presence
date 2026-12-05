@@ -2216,7 +2216,8 @@ function renderFestivalDetailContent(f){
  root.appendChild(hero);
  if(latestInfo){
   var latestCard=document.createElement("section");latestCard.className="festival-latest-edition";
-  latestCard.innerHTML='<div><span>最新届次资料</span><h3>'+esc(latestInfo.year)+' · '+esc(latestInfo.edition||"届次资料")+'</h3></div><p>'+esc(latestInfo.note||"")+'</p>'+(latestInfo.sourceUrl?'<a href="'+esc(latestInfo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">查看本届资料来源 ↗</a>':"");
+  var latestNote=latestInfo.note&&!/(待补录|待核验|官方未公开|官方未单列)/.test(latestInfo.note)?latestInfo.note:"";
+  latestCard.innerHTML='<div><span>最新届次资料</span><h3>'+esc(latestInfo.year)+' · '+esc(latestInfo.edition||"届次资料")+'</h3></div>'+(latestNote?'<p>'+esc(latestNote)+'</p>':"")+(latestInfo.sourceUrl?'<a href="'+esc(latestInfo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">查看本届资料来源 ↗</a>':"");
   root.appendChild(latestCard);
  }
  var heading=document.createElement("header");heading.className="festival-archive-heading";heading.innerHTML='<div><span>OFFICIAL AWARDS / ARCHIVE</span><h3>历届主要荣誉</h3><p>按届次呈现已公开的主要获奖作品及对应来源。</p></div>';root.appendChild(heading);
