@@ -888,7 +888,8 @@ var SW_STORAGE=(function(){
  function getItem(k){for(var i=0;i<stores.length;i++){try{var v=stores[i].getItem(k);if(v!==null)return v}catch(e){stores.splice(i--,1)}}return Object.prototype.hasOwnProperty.call(memory,k)?memory[k]:null}
  function setItem(k,v){v=String(v);memory[k]=v;var saved=false;for(var i=0;i<stores.length;i++){try{stores[i].setItem(k,v);saved=true}catch(e){stores.splice(i--,1)}}return saved}
  function removeItem(k){for(var i=0;i<stores.length;i++){try{stores[i].removeItem(k)}catch(e){stores.splice(i--,1)}}delete memory[k]}
- return{getItem:getItem,setItem:setItem,removeItem:removeItem,hasPersistentStorage:function(){return stores.length>0}};
+ function keys(){var found=Object.keys(memory);for(var i=0;i<stores.length;i++){try{for(var j=0;j<stores[i].length;j++){var k=stores[i].key(j);if(k&&found.indexOf(k)<0)found.push(k)}}catch(e){stores.splice(i--,1)}}return found}
+ return{getItem:getItem,setItem:setItem,removeItem:removeItem,keys:keys,hasPersistentStorage:function(){return stores.length>0}};
 })();
 (function(){
  const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
@@ -1138,7 +1139,7 @@ var SW_STORAGE=(function(){
   projects:{
    list:async function(){return(await req("/api/projects")).projects.map(project)},
    create:async function(v){return project((await req("/api/projects",{method:"POST",body:JSON.stringify({title:v.title,projectType:v.type})})).project)},
-   delete:async function(id){return req("/api/projects/"+encodeURIComponent(id),{method:"DELETE"})}
+   delete:async function(id){var result=await req("/api/projects/"+encodeURIComponent(id),{method:"DELETE"});SW_STORAGE.keys().filter(function(k){return k.indexOf("sw_draft_"+id+":")===0}).forEach(function(k){SW_STORAGE.removeItem(k)});return result}
   },
   docs:{
    list:async function(id){var rows=(await req("/api/projects/"+encodeURIComponent(id)+"/materials")).materials;times.clear();return rows.map(function(m){times.set(m.id,m.updated_at);return{id:m.id,name:m.title,hint:materialHint(m.title,m.material_type),group:group(m.title),kind:kinds[m.material_type]||kinds[m.title]||"notes",status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}})},
@@ -1538,7 +1539,7 @@ function loadHome(){
 $("hr").onclick=loadHome;$("hn").onclick=newP;
 $("s-home").onclick=function(e){
  var del=e.target.closest("[data-delete]");
- if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;if(confirm("删除这个项目？项目及其创作材料将从工作台移除。"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
+ if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("确定删除项目“"+name+"”吗？项目中的材料、剧本、分集、人物、分镜头及历史版本都将被删除。")&&confirm("请再次确认：删除后所有项目内容将从平台数据库永久删除，无法恢复。是否继续？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
  var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p)openP(p)}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
