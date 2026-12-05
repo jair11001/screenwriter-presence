@@ -19,6 +19,7 @@ app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && con
 
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
+const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
 // Neon Free currently includes 1 GB of Postgres storage per project.
 // This provider default can be overridden for a different plan with ADMIN_STORAGE_LIMIT_BYTES.
 const NEON_FREE_DATABASE_LIMIT_BYTES = 1_000_000_000
@@ -72,7 +73,7 @@ app.use('/api/*', async (c,next) => {
   const account=accountRows[0] as {email:string;role:string;status:string;token_version:number}|undefined
   if(!account||account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   if(Number(account.token_version??0)!==Number(payload.ver??0))return c.json({error:'登录已在其他位置终止，请重新登录'},401)
-  c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role)
+  c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role==='admin'&&account.email===PLATFORM_ADMIN_EMAIL?'admin':'user')
   await next()
 })
 app.get('/api/health', async c => {
@@ -153,7 +154,7 @@ app.post('/api/auth/login', async c => {
   const check=await passwordHash(password,unb64(user.password_salt))
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
-  const role=user.role
+  const role=user.role==='admin'&&user.email===PLATFORM_ADMIN_EMAIL?'admin':'user'
   // Every successful login advances the account session version. All previously issued
   // tokens (on desktop, mobile, tablet, or another browser) become invalid immediately.
   const sessionRows=await sqlFor(c.env)`update users set token_version=token_version+1,updated_at=now() where id=${user.id} and status='active' and deleted_at is null returning token_version`
