@@ -53,10 +53,10 @@ assert.ok(html.includes('route.festivalId') && html.includes('renderFestivalDeta
 assert.ok(html.includes('@media(max-width:760px)') && html.includes('height:calc(66px + env(safe-area-inset-bottom))'), 'mobile workspace must use a safe-area-aware bottom navigation')
 assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
 assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'the active navigation lamp must remain dark red')
-assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"') && html.includes('b.hidden=!authorized;'), 'admin console entry must only be exposed to authorized administrators')
+assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"') && html.includes('b.hidden=!visible;') && html.includes('isDesktopAdminViewport()'), 'admin console entry must only be exposed to authorized administrators')
 assert.ok(html.includes('.rail #admin-nav:not([hidden]){display:block!important') && !html.includes('.rail #admin-nav{display:block!important'), 'admin navigation CSS must respect the hidden attribute for non-admin accounts')
 assert.ok(html.includes('2301659986@qq.com') && worker.includes('PLATFORM_ADMIN_EMAIL') && !html.includes('ADMIN_EMAILS'), 'admin access help must explain the single fixed server-side administrator identity')
-assert.ok(html.includes('@media(max-width:1000px){.rail #admin-nav{display:none!important}}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
+assert.ok(html.includes('@media(max-width:1000px){#admin-nav{display:none!important}}') && html.includes('#admin-nav[hidden]{display:none!important}'), 'admin console must be hidden on tablet and mobile, remaining desktop-only')
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
 
 const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
@@ -66,13 +66,24 @@ for (const category of ['电影','纪录片','电视剧','网络剧/微短剧','
   assert.ok(Array.isArray(productionTemplates[category]) && productionTemplates[category].length >= 4, 'each production type must have at least four tailored sheets: ' + category)
 }
 assert.ok(html.includes('function wbDefaultRows(template)') && html.includes('doc-budget') && html.includes('animation-budget') && html.includes('stage-budget'), 'production sheets must have category-specific starting rows and budgets')
+const documentarySheets = productionTemplates['纪录片'].map(x => x.id)
+assert.ok(documentarySheets.includes('doc-fieldplan') && documentarySheets.includes('doc-commission') && documentarySheets.includes('doc-rights') && documentarySheets.includes('doc-delivery'), 'documentary workbooks must cover field research, commercial commissioning, rights and platform delivery')
+assert.ok(html.includes('composerCategory') && html.includes('composerTemplateId') && html.includes('state.composerCategory=selectedCategory'), 'production category and template selections must persist after creating a new sheet')
 assert.ok(html.includes('t.cols.indexOf(c)===0?"填写"+esc(c[1]):""'), 'production table placeholders must appear only in the first column')
 const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('var PITCH_ORGS='))
 const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
-assert.equal(pitchTracks.length, 10, 'pitch workspace must provide ten distinct official program categories')
-assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optional.includes('documentaryStatement')), 'documentary lab must use a tailored development brief without invented mandatory limits')
-assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional), '2027 BJIFF details must be marked provisional until the official application page confirms them')
+assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
+assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optional.includes('documentaryStatement') && x.required.length === 0), 'documentary lab must use a tailored recommendation list without invented mandatory limits')
+assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional && x.required.length === 0), '2027 BJIFF fields must remain provisional until the official application page confirms them')
 assert.ok(pitchTracks.some(x => x.value === 'SIFF制作中项目' && x.required.includes('teaser')), 'SIFF work-in-progress applications must require the project excerpt')
+assert.ok(pitchTracks.some(x => x.value === '金鸡创投制作中项目（WIP）' && x.required.includes('filing') && x.required.includes('progress')), 'Golden Rooster WIP must include clip, progress and permit materials')
+assert.ok(pitchTracks.some(x => x.value === '海南岛国际电影节·青椰计划' && x.required.includes('shortFilmScript') && x.required.includes('longFeatureOutline')), 'Qingye must distinguish the short-film application and long-feature concept')
+assert.ok(pitchTracks.some(x => x.value === '全国青年剧作计划（2026）'), 'national youth screenplay solicitation must be classified separately from project markets')
+const pitchOrgSource = html.slice(html.indexOf('var PITCH_ORGS='), html.indexOf('var PITCH_TRACKS='))
+const pitchOrgs = vm.runInNewContext(pitchOrgSource + ';PITCH_ORGS')
+assert.equal(Object.keys(pitchOrgs).length, 6, 'pitch directory must cover six official program brands')
+assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('通用材料底稿') && html.includes('本类别申报材料'), 'pitch form must separate reusable common materials from category-specific requirements')
+assert.ok(html.includes('pitchVisibleFields(state).filter'), 'Word and PDF exports must include only filled fields for the selected category')
 assert.ok(html.includes('pitch-toolbar-fields') && html.includes('pitch-toolbar-actions') && html.includes('pitch-source-strip{display:flex'), 'pitch fields and actions must use separate aligned rows and official links a single horizontal strip')
 assert.ok(html.includes('production-toolbar-fields') && html.includes('production-toolbar-actions'), 'production form fields and actions must occupy separate aligned rows')
 assert.ok(!html.includes('.production-toolbar .wb-toolbar-left') && !html.includes('.pitch-toolbar .wb-toolbar-left'), 'superseded workspace toolbar CSS must be removed rather than layered over')
@@ -118,7 +129,9 @@ assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive fe
 assert.ok(html.includes('未公开、官方未单列或尚待核验') && html.includes('影片资料来源'), 'festival editions must label unpublished fields and aggregate source links by type');
 assert.ok(!html.includes('f.archiveStatus') && html.includes('nonCompetitive='), 'festival detail must not display archive status while retaining non-competitive handling');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
-for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
+assert.ok(html.includes('./data/film-festivals-index.json') && html.includes('./data/film-festivals/'+encodeURIComponent(id)+'.json'), 'festival directory must load the summary index and fetch a single detail archive on demand')
+assert.ok(html.includes('./data/film-festivals-pending.json') && !html.includes('./data/film-festivals.json'), 'pending-source candidates and the full archive must not be bundled into the directory page')
+for (const path of ['/data/film-festivals-index.json','/data/film-festivals/','/data/film-festivals-pending.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
 }
 assert.ok(headers.includes('s-maxage=60, must-revalidate') && !headers.includes('stale-while-revalidate'), 'archive data must not remain stale for days after a production deployment');
