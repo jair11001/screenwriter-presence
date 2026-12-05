@@ -630,6 +630,7 @@ try {
       'storyboard strip must preserve all eight usable fields at ' + width + 'px: ' + JSON.stringify(stripLayout))
     if (width <= 760) assert.equal(stripLayout.touchAction, 'pan-x',
       'storyboard strip must advertise horizontal touch scrolling at ' + width + 'px')
+    await page.screenshot({ path: 'artifacts/storyboard-work-' + width + '.png', fullPage: true })
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
   const storyboardOverflow = await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth)
@@ -844,6 +845,7 @@ try {
         assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1 || width <= 760,
           'desktop pitch directory must not overflow its column')
       }
+      await page.screenshot({ path: 'artifacts/' + view + '-' + width + '-responsive.png', fullPage: true })
       if (view === 's-achievements') {
         const trophyLayout = await page.locator('.achievement-trophy-grid').evaluateAll(grids => grids.map(grid => ({
           columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
