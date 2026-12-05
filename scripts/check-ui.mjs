@@ -254,10 +254,10 @@ const rendererObjectStart = appScript.indexOf('var KIND=')
 const rendererObjectEnd = appScript.indexOf('function meter()',rendererObjectStart)
 const rendererNames = new Set([...appScript.slice(rendererObjectStart,rendererObjectEnd).matchAll(/(?:\{|,)\s*([A-Za-z_$][\w$]*):function/g)].map(match=>match[1]))
 const rendererGeneralStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS=')
-const rendererGeneralEnd = appScript.indexOf(';\\nvar MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT',rendererGeneralStart)
+const rendererGeneralEnd = appScript.indexOf(';\nvar MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT',rendererGeneralStart)
 const rendererGeneralMap = vm.runInNewContext(appScript.slice(rendererGeneralStart,rendererGeneralEnd+1)+';MATERIAL_TEMPLATE_RENDERERS')
 const rendererProjectStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT=')
-const rendererProjectEnd = appScript.indexOf(';\\nfunction materialRenderer',rendererProjectStart)
+const rendererProjectEnd = appScript.indexOf(';\nfunction materialRenderer',rendererProjectStart)
 const rendererProjectMap = vm.runInNewContext(appScript.slice(rendererProjectStart,rendererProjectEnd+1)+';MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT')
 const missingMaterialRenderers = Object.entries(projectMaterialTemplates).flatMap(([projectType,names]) => names.flatMap(title => {
   const key = rendererProjectMap[projectType]?.[title] || rendererGeneralMap[title] || materialKinds[title] || 'notes'
