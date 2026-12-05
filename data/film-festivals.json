@@ -1009,6 +1009,428 @@
       "archiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
       "awards": [
         {
+          "year": 2013,
+          "edition": "第15届（2013）",
+          "jury": "国家电影局组织评选；完整评委名单待补录。",
+          "theme": "中国电影华表奖年度优秀影片及单项荣誉。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html",
+          "films": [
+            {
+              "title": "中国合伙人",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（陈可辛）",
+                "优秀男演员（黄晓明）",
+                "优秀剧作（周智勇、张冀）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "一九四二",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（冯小刚）",
+                "优秀电影摄影（吕乐）",
+                "优秀剧作（刘震云）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "周恩来的四个昼夜",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（陈力）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "万箭穿心",
+              "awards": [
+                "优秀故事片",
+                "优秀女演员（颜丙燕）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "忠诚与背叛",
+              "awards": [
+                "优秀故事片",
+                "优秀男演员（刘之冰）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "桃姐",
+              "awards": [
+                "优秀对外合拍片",
+                "优秀境外华裔女演员（叶德娴）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "百鸟朝凤",
+              "awards": [
+                "优秀农村题材影片",
+                "优秀电影音乐（张大龙）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            },
+            {
+              "title": "滚蛋吧！肿瘤君",
+              "awards": [
+                "优秀青年电影创作",
+                "优秀女演员（白百何）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+            }
+          ]
+        },
+        {
+          "year": 2015,
+          "edition": "第16届（2015）",
+          "jury": "国家电影局组织评选；完整评委名单待补录。",
+          "theme": "中国电影华表奖年度优秀影片及单项荣誉。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html",
+          "films": [
+            {
+              "title": "狼图腾",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "智取威虎山",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（徐克）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "战狼",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "捉妖记",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "破风",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "失孤",
+              "awards": [
+                "优秀故事片",
+                "优秀男演员（刘德华）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "真爱",
+              "awards": [
+                "优秀农村题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "天上的菊美",
+              "awards": [
+                "优秀少数民族题材影片",
+                "优秀电影音乐（陈其钢）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "家在水草丰茂的地方",
+              "awards": [
+                "优秀少儿题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "滚蛋吧！肿瘤君",
+              "awards": [
+                "优秀青年创作影片",
+                "优秀女演员（白百何）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            },
+            {
+              "title": "土地志",
+              "awards": [
+                "优秀编剧（邢原平、贾茹）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+            }
+          ]
+        },
+        {
+          "year": 2017,
+          "edition": "第17届（2017）",
+          "jury": "国家电影局组织评选；完整评委名单待补录。",
+          "theme": "中国电影华表奖年度优秀影片及单项荣誉。",
+          "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html",
+          "films": [
+            {
+              "title": "战狼2",
+              "awards": [
+                "优秀故事片",
+                "优秀男演员（吴京）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "十八洞村",
+              "awards": [
+                "优秀故事片",
+                "优秀编剧（苗月）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "大唐玄奘",
+              "awards": [
+                "优秀故事片",
+                "优秀电影音乐（王晓锋）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "湄公河行动",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "红海行动",
+              "awards": [
+                "优秀故事片",
+                "优秀导演（林超贤）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "龙之战",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "老阿姨",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "建军大业",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "明月几时有",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "大鱼海棠",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "丢羊",
+              "awards": [
+                "优秀农村题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "塔克拉玛干的鼓声",
+              "awards": [
+                "优秀少数民族题材影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "旋风女队",
+              "awards": [
+                "优秀少儿影片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "超时空同居",
+              "awards": [
+                "优秀青年电影创作",
+                "优秀女演员（佟丽娅）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            },
+            {
+              "title": "妖猫传",
+              "awards": [
+                "优秀电影摄影（曹郁）"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+            }
+          ]
+        },
+        {
           "year": 2023,
           "edition": "第18届（2023年颁奖）",
           "jury": "国家电影局组织评选；完整评委名单待补录。",
@@ -1576,11 +1998,11 @@
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
         "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       },
-      "historicalArchiveNote": "已录入第18、19、20届华表奖获奖档案。第18、19届在2023年同场颁奖，分别保留原届次，不合并为一届；更早届次继续追溯。",
+      "historicalArchiveNote": "已补录第15—20届华表奖获奖档案（2013、2015、2017、2023双届、2025）；更早第1—14届继续追溯。",
       "historyCoverage": {
         "startYear": 1994,
         "endYear": 2025,
-        "recordedEditions": 3,
+        "recordedEditions": 6,
         "source": "国家电影局华表奖官方专题、新华社及中国文联获奖名单",
         "officialArchive": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       }
