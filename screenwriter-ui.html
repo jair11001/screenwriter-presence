@@ -881,10 +881,14 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 /* ---------- 真实业务 API ---------- */
 /* Prefer durable local storage, fall back to tab storage, then memory for restricted mobile webviews. */
 var SW_STORAGE=(function(){
- function usable(s){try{var k="__sw_storage_probe__";s.setItem(k,"1");s.removeItem(k);return s}catch(e){return null}}
- var store=null;try{store=usable(window.localStorage)}catch(e){}if(store)return store;
- try{store=usable(window.sessionStorage)}catch(e){}if(store)return store;
- var memory=Object.create(null);return{getItem:function(k){return Object.prototype.hasOwnProperty.call(memory,k)?memory[k]:null},setItem:function(k,v){memory[k]=String(v)},removeItem:function(k){delete memory[k]}};
+ var memory=Object.create(null),stores=[];
+ function add(getter){try{var s=getter(),k="__sw_storage_probe__";s.setItem(k,"1");s.removeItem(k);stores.push(s)}catch(e){}}
+ add(function(){return window.localStorage});
+ add(function(){return window.sessionStorage});
+ function getItem(k){for(var i=0;i<stores.length;i++){try{var v=stores[i].getItem(k);if(v!==null)return v}catch(e){stores.splice(i--,1)}}return Object.prototype.hasOwnProperty.call(memory,k)?memory[k]:null}
+ function setItem(k,v){v=String(v);memory[k]=v;for(var i=0;i<stores.length;i++){try{stores[i].setItem(k,v);return true}catch(e){stores.splice(i--,1)}}return false}
+ function removeItem(k){for(var i=0;i<stores.length;i++){try{stores[i].removeItem(k)}catch(e){stores.splice(i--,1)}}delete memory[k]}
+ return{getItem:getItem,setItem:setItem,removeItem:removeItem,hasPersistentStorage:function(){return stores.length>0}};
 })();
 (function(){
  const BASE="https://screenwriter-presence-api.shanshifilm.workers.dev",KEY="sw_session_token";
@@ -893,15 +897,17 @@ var SW_STORAGE=(function(){
  const kinds={"选题策划":"pitch","一句话故事":"logline","故事梗概":"synopsis","项目梗概":"synopsis","投稿梗概（300—500字）":"submission","核心人物设定":"chars","角色设定":"chars","剪辑结构":"editing","人物小传":"chars","全剧人物小传":"chars","人物关系表":"relations","故事大纲":"outline","全剧故事大纲":"outline","全剧结构":"outline","分场大纲":"beats","分幕大纲":"outline","分折大纲":"operaStructure","场次大纲":"beats","分集/分场大纲":"beats","文学剧本":"script","单集剧本":"script","核心议题":"issue","拍摄对象":"subject","采访提纲":"interview","资料与史料":"sources","事实核查记录":"factcheck","叙事大纲":"docOutline","解说词":"script","拍摄脚本":"shootplan","分镜头脚本":"storyboard","集数规划":"seriesPlan","分集梗概":"episodes","分集大纲":"episodeOutline","跨集情节线索":"crossline","世界观设定":"world","视觉风格设定":"visual","拍摄计划":"shootplan","场景规划":"sceneplan","项目创意":"pitch","创作阐述":"statement","分镜头创作":"storyboard","话剧剧本":"script","戏曲剧本":"script","音乐剧剧本":"script","广播剧剧本":"script","剧种与声腔":"operaGenre","题材来源与史料":"operaSource","人物行当与角色小传":"operaRole","唱词与念白":"operaText","舞台提示与身段":"operaStage","音乐唱腔设计":"operaMusic","舞台调度与场面设计":"stagePlan","舞台调度":"stagePlan","核心概念与主题":"musicalConcept","歌曲清单与戏剧情境":"songlist","歌词与唱段":"musicalText","声音世界设定":"soundworld","对白与旁白":"audioText","音效与音乐设计":"sounddesign","录音提示":"recording","分集/分场大纲":"audioOutline","节目定位与受众":"pitch","节目创意与核心机制":"pitch","节目规则与流程":"programFlow","主持人与嘉宾设定":"chars","常驻/飞行嘉宾关系":"relations","单期主题与内容策划":"episodes","环节设计与游戏规则":"beats","现场执行台本":"script","主持串词与嘉宾任务":"script","舞美与视听包装":"visual","拍摄及后期方案":"shootplan","账号/栏目定位":"pitch","内容主题与叙事视角":"synopsis","人物与出镜设定":"chars","拍摄地点与行动路线":"sceneplan","素材采集清单":"shootplan","段落结构与节奏":"outline","Vlog正文脚本":"script","口播与旁白":"script","镜头及现场声提示":"storyboard","剪辑与字幕设计":"editing","发布文案与封面方向":"statement","品牌与产品资料":"sources","传播目标与受众":"pitch","核心创意与传播主张":"pitch","创意阐述":"statement","人物/场景设定":"sceneplan","分段/分镜脚本":"storyboard","画面与动作设计":"visual","对白/旁白/字幕":"script","品牌露出与产品信息":"pitch","声音与音乐设计":"sounddesign","制作执行与交付要求":"shootplan"};
  function error(message,status){var e=new Error(message||"请求失败");e.status=status;e.conflict=status===409;throw e}
  async function req(path,opts){
-  opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");if(token)headers.set("Authorization","Bearer "+token);
-  var response,controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},25000);
-  try{response=await fetch(BASE+path,{...opts,headers:headers,credentials:"omit",signal:controller.signal})}
+  opts=opts||{};var headers=new Headers(opts.headers||{});headers.set("Content-Type","application/json");
+  var publicAuth=path==="/api/auth/login"||path==="/api/auth/register";if(token&&!publicAuth)headers.set("Authorization","Bearer "+token);
+  var response,controller=typeof AbortController==="function"?new AbortController():null,timeout=controller?setTimeout(function(){controller.abort()},25000):null,requestOptions={...opts,headers:headers,credentials:"omit"};
+  if(controller)requestOptions.signal=controller.signal;
+  try{response=await fetch(BASE+path,requestOptions)}
   catch(e){
    if(e&&e.name==="AbortError")error("账户服务连接超时（25秒）。请切换网络后重试。");
    if(typeof navigator!=="undefined"&&navigator.onLine===false)error("设备当前处于离线状态，请恢复网络后重试。");
    var origin=typeof location!=="undefined"?location.origin:"当前页面";error("无法连接创作服务。当前页面来源："+origin+"；请检查网络，或核对该域名是否已加入 API 跨域白名单。");
   }
-  finally{clearTimeout(timeout)}
+  finally{if(timeout!==null)clearTimeout(timeout)}
   var data={};try{data=await response.json()}catch(e){}
   if(response.status===401){token="";SW_STORAGE.removeItem(KEY)}
   if(!response.ok)error(data.error||("服务请求失败（"+response.status+"）"),response.status);
@@ -1200,7 +1206,7 @@ $("af").addEventListener("submit",async function(e){
  try{
   var u=await A().auth[mode]({email:email,password:password});
   if(!u||!u.id)throw new Error("服务端未返回有效账户信息，请重试。");
-  ST.user=u;showAuthenticatedWorkspace();updateAdminEntry();startPresenceHeartbeat();
+  ST.user=u;if(!SW_STORAGE.hasPersistentStorage())toast("登录成功，但当前浏览器不允许保存登录状态；关闭页面后需要重新登录，建议使用系统浏览器打开。");showAuthenticatedWorkspace();updateAdminEntry();startPresenceHeartbeat();
   try{await restoreWorkspaceRoute()}catch(x){console.error("Workspace route restore failed after authentication",x);toHome();toast("登录成功，已打开项目档案；上次页面恢复失败。")}
  }catch(x){
   if(ST.user&&ST.user.id){console.error("Authenticated session UI recovery",x);showAuthenticatedWorkspace();toHome();toast("账户已验证，页面恢复异常，已返回项目档案。")}
