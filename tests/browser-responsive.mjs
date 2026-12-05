@@ -224,6 +224,15 @@ try {
     await page.setViewportSize({ width, height: 844 })
     const mobileSkin = await page.locator('#skin-switch').boundingBox()
     assert.ok(mobileSkin && mobileSkin.y > 844 * 0.7, 'mobile skin switch must remain in the bottom navigation')
+    const mobileRailPair = await page.evaluate(() => {
+      const paper = document.querySelector('#skin-switch').getBoundingClientRect()
+      const logout = document.querySelector('#lo').getBoundingClientRect()
+      return { paperY: paper.y, logoutY: logout.y, paperHeight: paper.height, logoutHeight: logout.height, paperWidth: paper.width, logoutWidth: logout.width }
+    })
+    assert.ok(Math.abs(mobileRailPair.paperY - mobileRailPair.logoutY) < 1 &&
+      Math.abs(mobileRailPair.paperHeight - mobileRailPair.logoutHeight) < 1 &&
+      Math.abs(mobileRailPair.paperWidth - mobileRailPair.logoutWidth) < 1,
+      'mobile paper and logout controls must align on the same row with matching dimensions')
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     assert.ok(overflow <= 1, 'workspace must not overflow horizontally at ' + width + 'px')
   }
