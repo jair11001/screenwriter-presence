@@ -195,7 +195,7 @@ for (const category of ['电影','纪录片','电视剧','网络剧/微短剧','
 assert.ok(html.includes('function wbDefaultRows(template)') && html.includes('doc-budget') && html.includes('animation-budget') && html.includes('stage-budget'), 'production sheets must have category-specific starting rows and budgets')
 const documentarySheets = productionTemplates['纪录片'].map(x => x.id)
 assert.ok(documentarySheets.includes('doc-fieldplan') && documentarySheets.includes('doc-commission') && documentarySheets.includes('doc-rights') && documentarySheets.includes('doc-delivery'), 'documentary workbooks must cover field research, commercial commissioning, rights and platform delivery')
-assert.ok(html.includes('composerCategory') && html.includes('composerTemplateId') && html.includes('state.composerCategory=selectedCategory'), 'production category and template selections must persist after creating a new sheet')
+assert.ok(html.includes('composerCategory') && html.includes('composerTemplateId') && html.includes('state.composerCategory=category.value'), 'production category and template selections must persist after creating a new sheet')
 assert.ok(worker.includes('const PROJECT_MATERIAL_TEMPLATES:Record<string,string[]>') && !worker.includes('const materialRows=defaults.map'), 'project templates must be catalogued without eagerly inserting empty database rows')
 assert.ok(worker.includes('templates:PROJECT_MATERIAL_TEMPLATES[projectType]') && html.includes('docs.availableTemplates'), 'the API and editor must expose virtual templates independently of persisted material records')
 assert.ok(html.includes('id:"template:"+encodeURIComponent(name)') && html.includes('ST.materialVirtual') && html.includes('function modelHasContent'), 'virtual materials must become database records only after meaningful writing')
@@ -207,7 +207,7 @@ assert.ok(browserTest.includes('qa@screenwriter-presence.test') && browserTest.i
 assert.ok(browserTest.includes('empty template must not create a database material') && browserTest.includes('paper skin must provide a clean white writing surface') && browserTest.includes('mobile template title and hint'), 'browser QA must verify lazy saving, paper skin and mobile template spacing')
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
-assert.ok(!html.includes('class="wb-guidance-row"') && !html.includes('placeholder="提示：填写') && html.includes('index===0?"填写"+column[1]:""') && !html.includes('当前工作表<select'), "production field guidance must appear only in first-row placeholders without a prefix or separate row")
+assert.ok(!html.includes('class="wb-guidance-row"') && !html.includes('placeholder="提示：填写') && !html.includes('index===0?"填写"+column[1]:""') && !html.includes('当前工作表<select') && html.includes('data-cell="'+column[0]+'" data-row="'+index+'" type='), "production table must not show filling hints or a current-sheet selector")
 const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('function pitchTrack()', html.indexOf('var PITCH_TRACKS=')))
 const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
 assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
