@@ -2943,8 +2943,8 @@ function parsePlainScript(text,formatType){
    if(/^(内景|外景|内外景)\s*[·.。]/.test(line)||/^第[一二三四五六七八九十百0-9]+场/.test(line)||/^(INT\.|EXT\.|INT\/EXT\.)/i.test(line)){add(unit,line);return}
    if(/^（.*）$/.test(line)||/^\(.*\)$/.test(line)){add("b",line.replace(/^[（(]|[）)]$/g,""));return}
    if(/^(切至|淡入|淡出|叠化|黑场|转场)/.test(line)){add("t",line);return}
-   var speaker=line.match(/^([\u4e00-\u9fa5A-Z][\u4e00-\u9fa5A-Za-z0-9·]{0,11})(?:（(?:画外音|内心|OS|VO)）|\((?:OS|VO)\))?$/);
-   if(speaker&&line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)){add("c",line);return}
+   var speaker=line.match(/^([\u4e00-\u9fa5A-Z][\u4e00-\u9fa5A-Za-z0-9·]{0,11})(?:（(?:画外音|内心|OS|VO)）|\((?:OS|VO)\))?$/),actionLike=/(走|跑|看|转身|推开|拿起|放下|坐下|站起|沉默|突然|此时|镜头|画面|随后|然后|正在|开始|继续|来到|离开|进入|走进|回头|抬头|低头|点头|摇头|微笑|哭|笑|说|问|答|喊|叫)/.test(line);
+   if(speaker&&!actionLike&&line.length<=16&&!/[，。！？；：,.!?;:]/.test(line)){add("c",line);return}
    if(last==="c"||last==="b")add("d",line);else add("",line);
    return;
   }
