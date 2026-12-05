@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import app from '../worker/index.ts'
+import { app } from '../worker/index.ts'
 
 const secret = 'worker-api-test-secret-with-at-least-32-characters'
 const userId = '00000000-0000-4000-8000-000000000001'
@@ -79,6 +79,7 @@ assert.ok(restoreQuery.query.includes('updated_at=?::timestamptz'))
 assert.ok(restoreQuery.values.includes(updatedAt), 'restore must bind the expected current updated_at')
 assert.ok(restoreQuery.query.includes('insert into document_revisions'))
 assert.ok(restoreQuery.query.includes('update creative_materials'))
+assert.ok(restoreQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'restore must reject expired revisions')
 console.log('Worker API test passed: restore snapshots current content and enforces optimistic concurrency.')
 
 const missingTokenResponse = await app.request('/api/revisions/revision-id/restore', {
@@ -86,6 +87,31 @@ const missingTokenResponse = await app.request('/api/revisions/revision-id/resto
 }, { ...envBase, __testSql: restoreSql })
 assert.equal(missingTokenResponse.status, 400)
 console.log('Worker API test passed: restore rejects requests without a current-version token.')
+
+// Revision history is bounded by both the project-wide count and the 30-day age limit.
+let revisionListQuery, revisionExpiryCleanup
+const revisionListSql = async (strings, ...values) => {
+  const query = strings.join('?')
+  if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
+  if (query.includes('delete from document_revisions')) { revisionExpiryCleanup = { query, values }; return [] }
+  if (query.includes('select r.id,r.version_label,r.revision_number')) {
+    revisionListQuery = { query, values }
+    return [{ id:'recent-revision', version_label:'近稿', revision_number:2, plain_text:'内容', change_note:'', created_at:updatedAt, expires_at:'2027-01-03T01:02:03.000Z' }]
+  }
+  throw new Error(`Unexpected revision list SQL: ${query}`)
+}
+const revisionListResponse = await app.request('/api/materials/material-id/revisions', {
+  headers: authHeaders,
+}, { ...envBase, __testSql: revisionListSql })
+assert.equal(revisionListResponse.status, 200)
+const revisionListBody = await revisionListResponse.json()
+assert.equal(revisionListBody.retentionDays, 30)
+assert.equal(revisionListBody.historyLimit, 2)
+assert.equal(revisionListBody.revisions.length, 1)
+assert.ok(revisionListQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'history list must exclude expired versions')
+assert.ok(revisionListQuery.query.includes('limit 2'), 'history list must cap results at two')
+assert.ok(revisionExpiryCleanup.query.includes("interval '30 days'"), 'history listing must opportunistically purge expired versions')
+console.log('Worker API test passed: revision history exposes only the newest two versions within 30 days.')
 
 const malformedTokenResponse = await app.request('/api/projects', {
   headers: { authorization: 'Bearer not.a.valid.jwt' },
