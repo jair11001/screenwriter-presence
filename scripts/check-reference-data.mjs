@@ -1,10 +1,13 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, festivals, library, weekly] = await Promise.all([
+const [ui, worker, festivals, festivalIndex, festivalPending, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
-  readFile(new URL("public/data/film-festivals.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("data/film-festivals.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("public/data/film-festivals-index.json", root), "utf8").then(JSON.parse),
+  readFile(new URL("public/data/film-festivals-pending.json", root), "utf8").then(JSON.parse),
+  readdir(new URL("public/data/film-festivals/", root)),
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
   readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
@@ -29,6 +32,20 @@ for (const type of expectedTypes) {
   assert.ok(worker.includes("'"+type+"':["), "worker material template exists for " + type);
 }
 assert.equal(festivals.festivals.length, 65, "festival catalogue contains 65 entries");
+assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
+assert.equal(festivalIndex.festivalCount, 65, "public festival index contains 65 summaries");
+assert.equal(festivalIndex.festivals.length, 65, "public festival index is complete");
+assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details");
+assert.equal(festivalDetailNames.filter(name => name.endsWith(".json")).length, 65, "all 65 on-demand festival detail files are present");
+assert.equal(festivalPending.items.length, festivals.pendingUpdates?.length || 0, "pending official-source candidates are stored separately");
+for (const summary of festivalIndex.festivals) {
+  const detail = JSON.parse(await readFile(new URL("public/data/film-festivals/" + summary.id + ".json", root), "utf8"));
+  assert.equal(detail.id, summary.id, "detail file ID matches index for " + summary.id);
+  assert.equal(summary.archiveEditionCount, (detail.awards || []).length, "edition count matches on-demand detail for " + summary.id);
+  assert.equal(summary.filmRecordCount, (detail.awards || []).reduce((n, e) => n + (e.films || []).length, 0), "film count matches on-demand detail for " + summary.id);
+  assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
+}
+
 assert.ok(festivals.festivals.every(f => (f.latestEdition?.year && f.latestEdition?.edition && f.latestEdition?.note && f.latestEdition?.sourceUrl) || (f.archiveStatus === "获奖档案待补录" && f.officialUrl)), "each entry must expose a sourced latest edition or an explicit pending archive state")
 assert.equal(library.books.length, 30, "screenwriting library must contain exactly 30 curated books");
 assert.equal(library.books.filter(book => book.group === "中国").length, 10, "screenwriting library must contain 10 China titles");
@@ -122,8 +139,9 @@ for (const id of ["cannes","berlin","venice"]) {
   assert.ok(edition.films.every(f => f.awards?.length && f.country && f.director && f.writer && f.synopsis && f.sourceUrl), "every 2026 award-film record has credits, synopsis and source for " + id);
 }
 assert.ok(weekly.includes("Math.ceil(data.festivals.length * 0.5)"), "weekly discovery aborts only when more than half of feeds fail");
+assert.ok(weekly.includes("../data/film-festivals.json") && weekly.includes("splitFestivalArchive(data)"), "weekly discovery updates the private source archive and regenerates on-demand files");
 assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discovery checks RSS titles and descriptions");
 assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
 assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
 
-console.log("Reference data checks passed: 14 project formats, 65 awards/festivals, 30 books (10 China + 20 world), and 40 writer profiles.");
+console.log("Reference data checks passed: 14 project formats, 65 split festival archives, 30 books (10 China + 20 world), and 40 writer profiles.");
