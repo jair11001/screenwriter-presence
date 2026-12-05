@@ -304,6 +304,7 @@ try {
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
   assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][1], '1.5', 'mobile storyboard field edits must map to the correct shot column')
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
