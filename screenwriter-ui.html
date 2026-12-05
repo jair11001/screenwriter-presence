@@ -1135,6 +1135,70 @@ body.auth-open #skin-switch,body.auth-open #workspace-rail{display:none!importan
 }
 @media(prefers-reduced-motion:reduce){.login-screenplay{scroll-behavior:auto}}
 
+/* Project archive: predictable row-major columns; no floated or oversized cards. */
+#s-home .project-archive-shell{width:100%;min-width:0;overflow:hidden}
+#s-home .project-archive-groups{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#s-home .project-group{min-width:0;width:100%}
+#s-home .project-group-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row;align-items:stretch;gap:12px;min-width:0;width:100%;overflow:visible}
+#s-home .project-card{display:block;width:100%;height:auto;min-width:0;max-width:100%;margin:0;padding:0}
+#s-home .project-card .pj{display:flex;width:100%;height:116px;min-height:116px;max-width:100%;min-width:0;padding:14px 44px 14px 16px;overflow:hidden}
+#s-home .project-card .pj b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;overflow-wrap:anywhere}
+#s-home .project-delete{right:8px;top:8px}
+.pitch-general-layout .pitch-material-nav{position:sticky;top:10px}
+.pitch-readonly{padding:14px 16px;border:1px dashed var(--line2);border-radius:5px;color:var(--mute);font-size:12px;line-height:1.8;background:rgba(0,0,0,.08)}
+@media(max-width:760px){
+ #s-home .project-group-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+ #s-home .project-card .pj{height:auto;min-height:76px;padding:10px 42px 10px 12px;gap:3px}
+ #s-home .project-card .pj b{font-size:14px;line-height:1.4}
+ #s-home .project-card .pj .tag,#s-home .project-card .pj .mute{font-size:9px}
+ .rail button[data-view]::before{display:block!important;width:6px!important;height:6px!important;min-width:6px!important;min-height:6px!important;flex:0 0 6px!important;aspect-ratio:1/1;border-radius:50%!important;box-sizing:border-box}
+ .workspace-page .resources-shell{width:100%;padding:20px 12px calc(96px + env(safe-area-inset-bottom))}
+ .workspace-page .resources-top h1{font-size:24px}
+ .workspace-page .resources-top p{font-size:12px;line-height:1.65}
+ .workspace-page .resource-content{padding-top:16px}
+ .workspace-page .resource-content article{min-width:0;max-width:100%;min-height:0;padding:13px 12px;margin:0 0 10px;overflow-wrap:anywhere}
+ .workspace-page .resource-content article header{gap:8px;min-width:0}
+ .workspace-page .resource-content article header h3{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+ .workspace-page .resource-content article p{font-size:12px;line-height:1.65}
+ .pitch-toolbar{padding:12px;gap:10px}
+ .pitch-toolbar-fields{grid-template-columns:minmax(0,1fr);gap:9px}
+ .pitch-toolbar-actions{gap:7px;padding-top:10px}
+ .pitch-toolbar-actions .wb-actions{display:flex;flex-wrap:wrap;gap:6px}
+ .pitch-toolbar-actions .btn{padding:7px 10px;font-size:11px}
+ .pitch-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .pitch-material-nav{position:static!important;display:flex;gap:6px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 0;white-space:nowrap}
+ .pitch-material-nav h3{display:none}
+ .pitch-material-nav-item{flex:0 0 auto;max-width:220px;padding:7px 10px;font-size:11px}
+ .pitch-material-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ .pitch-material-card{min-width:0;padding:12px!important}
+ .pitch-material-card header{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px!important}
+ .pitch-material-card header .pitch-flag{grid-column:2;justify-self:start}
+ .pitch-material-card header p{overflow-wrap:anywhere}
+ .pitch-material-card textarea{min-height:96px;font-size:13px}
+ .pitch-material-card footer{flex-wrap:wrap;gap:6px}
+ .pitch-readonly{padding:10px 11px;font-size:11px}
+ .production-toolbar{padding:12px}
+ .production-toolbar-fields{grid-template-columns:minmax(0,1fr);gap:9px}
+ .production-sheet-actions{gap:6px;max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding:4px 0 8px}
+ .production-sheet-actions .btn{flex:0 0 auto;padding:7px 9px;font-size:11px}
+ .wb-meta-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ .wb-table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ .wb-data-table{min-width:720px}
+ .sb-shell{padding:16px 12px calc(100px + env(safe-area-inset-bottom))}
+ #s-storyboard .sb-strip-list{display:flex;max-width:calc(100vw - 24px);width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x;gap:8px;padding-bottom:10px}
+ #s-storyboard .sb-shot{flex:0 0 auto;width:max-content;min-width:1380px;max-width:none;grid-template-columns:34px minmax(0,1fr) 54px}
+ #s-storyboard .sb-strip-fields{grid-template-columns:76px 112px 132px 100px minmax(300px,2fr) 104px 140px minmax(190px,1.2fr);min-width:0}
+ #s-storyboard .sb-cell{min-width:0}
+ #s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{height:38px;min-height:38px;font-size:12px}
+ #s-storyboard .sb-shot textarea{height:52px;min-height:52px}
+}
+@media(max-width:420px){
+ #s-home .project-card .pj{min-height:72px}
+ .workspace-page .resources-shell{padding-left:10px;padding-right:10px}
+ #s-storyboard .sb-shot{min-width:1320px}
+}
+
+
 body.app-boot #skin-switch{display:none}
 :root[data-skin="paper"]{
  color-scheme:light;
@@ -2100,8 +2164,8 @@ var PITCH_TRACKS=[
 var PITCH_GENERAL_TRACK={value:"",target:"",kind:"general",shared:["oneLine","synopsis","outline","screenplay","creative","writerBio","directorBio","producerBio","projectPlan","budget"],required:[],optional:[],note:"通用创作材料底稿，可先整理故事、剧本、主创与制作方案；不对应任何特定创投或征集项目，也不代表主办方必交材料。"};
 function pitchTrack(){return PITCH_TRACKS.find(function(t){return t.value===wbData.pitch.track})||PITCH_GENERAL_TRACK}
 function pitchVisibleFields(state){
- var track=PITCH_TRACKS.find(function(t){return t.value===(state||wbData.pitch).track})||PITCH_GENERAL_TRACK;
- var ids=new Set([].concat(track.shared||[],track.required||[],track.optional||[]));
+ var current=state||wbData.pitch,track=PITCH_TRACKS.find(function(t){return t.value===current.track})||PITCH_GENERAL_TRACK;
+ var ids=new Set(current.target?[].concat(track.required||[],track.optional||[]):track.shared||[]);
  return PITCH_FIELDS.filter(function(field){return ids.has(field.id)});
 }
 function pitchLimit(field,track){
@@ -2144,7 +2208,7 @@ function renderPitch(){
  var targetSelect=top.querySelector("[data-pitch-target]"),stageSelect=top.querySelector("[data-pitch-stage]"),trackSelect=top.querySelector("[data-pitch-track]");
  if(!PITCH_ORGS[state.target])state.target="";
  targetSelect.value=state.target||"";stageSelect.value=state.stage||"";
- function fillTracks(){var choices=state.target?PITCH_TRACKS.filter(function(t){return t.target===state.target}):[];trackSelect.innerHTML=state.target?'<option value="">请选择申报类别</option>':'<option value="">通用</option>'+choices.map(function(t){return'<option value="'+esc(t.value)+'">'+esc(t.value)+'</option>'}).join("");trackSelect.disabled=!state.target;if(state.target&&!choices.some(function(t){return t.value===state.track}))state.track="";trackSelect.value=state.track||""}
+ function fillTracks(){var choices=state.target?PITCH_TRACKS.filter(function(t){return t.target===state.target}):[];trackSelect.innerHTML=state.target?'<option value="">请选择申报类别</option>'+choices.map(function(t){return'<option value="'+esc(t.value)+'">'+esc(t.value)+'</option>'}).join(""):'<option value="">通用</option>';trackSelect.disabled=!state.target;if(state.target&&!choices.some(function(t){return t.value===state.track}))state.track="";trackSelect.value=state.track||""}
  fillTracks();
  targetSelect.onchange=function(){state.target=this.value;state.track="";wbScheduleSave("pitch");renderPitch()};
  stageSelect.onchange=function(){state.stage=this.value;wbScheduleSave("pitch");renderPitch()};
