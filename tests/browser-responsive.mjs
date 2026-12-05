@@ -619,6 +619,7 @@ try {
         rowMinWidth: parseFloat(getComputedStyle(row).minWidth) || 0,
         fieldCount: fields?.querySelectorAll('.sb-cell').length || 0,
         columns: fields ? getComputedStyle(fields).gridTemplateColumns.split(' ').length : 0,
+        fieldRows: fields ? Array.from(new Set(Array.from(fields.querySelectorAll('.sb-cell')).map(cell => Math.round(cell.getBoundingClientRect().top)))) : [],
         touchAction: getComputedStyle(root).touchAction,
       }
     })
@@ -628,6 +629,8 @@ try {
       'storyboard must keep its wide eight-field strip inside a dedicated horizontal scroller at ' + width + 'px')
     assert.ok(stripLayout.rowWidth >= 1160 && stripLayout.fieldCount === 8 && stripLayout.columns === 8,
       'storyboard strip must preserve all eight usable fields at ' + width + 'px: ' + JSON.stringify(stripLayout))
+    assert.equal(stripLayout.fieldRows.length, 1,
+      'all eight storyboard fields, including notes, must stay on one horizontal row at ' + width + 'px')
     if (width <= 760) assert.equal(stripLayout.touchAction, 'pan-x',
       'storyboard strip must advertise horizontal touch scrolling at ' + width + 'px')
     await page.screenshot({ path: 'artifacts/storyboard-work-' + width + '.png', fullPage: true })
