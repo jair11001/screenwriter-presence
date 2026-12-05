@@ -159,6 +159,8 @@ create table if not exists document_revisions (
   unique(project_id,material_id,scene_id,revision_number)
 );
 create index if not exists revisions_project_time_idx on document_revisions(project_id,created_at desc);
+-- Historical document versions expire 30 days after creation; the Worker cron purges expired rows.
+create index if not exists revisions_expiry_idx on document_revisions(created_at);
 
 create table if not exists policy_templates (
   id uuid primary key default gen_random_uuid(),
