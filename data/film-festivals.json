@@ -3997,22 +3997,80 @@
           ]
         },
         {
-          "year": 2023,
-          "edition": "第37届（2023）",
+          "year": 2024,
+          "edition": "第37届（2024）",
           "jury": "百花奖以观众投票为主要评选机制；本条仅录入最佳故事片结果，未设置电影节式评审团。",
           "theme": "大众电影百花奖最佳故事片历史获奖名单；同届多部影片并列获奖按原名单保留。",
-          "sourceUrl": "https://m.maigoo.com/news/517264.html",
+          "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml",
           "films": [
             {
               "title": "志愿军：雄兵出击",
               "awards": [
-                "最佳故事片"
+                "最佳影片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "陈凯歌",
+              "writer": "兰晓龙",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+            },
+            {
+              "title": "长安三万里",
+              "awards": [
+                "优秀影片"
+              ],
+              "country": "中国",
+              "director": "谢君伟、邹靖",
+              "writer": "红泥小火炉、王微",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+            },
+            {
+              "title": "第二十条",
+              "awards": [
+                "最佳导演（张艺谋）",
+                "最佳女主角（马丽）",
+                "最佳女配角（赵丽颖）"
+              ],
+              "country": "中国",
+              "director": "张艺谋",
+              "writer": "张艺谋、陈宇",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+            },
+            {
+              "title": "年会不能停！",
+              "awards": [
+                "最佳编剧（董润年、应萝佳）"
+              ],
+              "country": "中国",
+              "director": "董润年",
+              "writer": "董润年、应萝佳",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+            },
+            {
+              "title": "人生大事",
+              "awards": [
+                "最佳男主角（朱一龙）"
+              ],
+              "country": "中国",
+              "director": "刘江江",
+              "writer": "刘江江",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+            },
+            {
+              "title": "封神第一部：朝歌风云",
+              "awards": [
+                "最佳男配角（李雪健）",
+                "最佳新人（于适）"
+              ],
+              "country": "中国",
+              "director": "乌尔善",
+              "writer": "冉平、冉甲男、乌尔善",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
             }
           ]
         },
@@ -4127,14 +4185,14 @@
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
         "officialArchiveUrl": "https://www.cgrhfff.com/"
       },
-      "historicalArchiveNote": "已补录1962、1963及1980—2023年可核验的历届百花奖最佳故事片结果；1964—1979年未举行该奖项评选，近年2026届保留现有记录。此批仅覆盖最佳故事片，最佳导演、表演及其他奖项需另行扩展。",
+      "historicalArchiveNote": "已补录1962、1963及1980—2024年可核验的历届百花奖最佳故事片结果；第37届实际于2024年颁奖，已更正年度。第38届（2026）保留现有当届完整获奖档案。1964—1979年未举行该奖项评选；此批历史记录以最佳故事片为主，2024、2026届补齐主要奖项。",
       "historyCoverage": {
         "startYear": 1962,
         "endYear": 2026,
         "recordedEditions": 38,
-        "coverage": "最佳故事片获奖记录：1962、1963、1980—2004、2006—2023及2026",
-        "source": "https://m.maigoo.com/news/517264.html",
-        "officialContext": "https://www.cfa.org.cn/"
+        "coverage": "最佳故事片获奖记录：1962、1963、1980—2004、2006—2024及2026；2024和2026主要奖项已补齐",
+        "source": "大众电影百花奖历史获奖名单及央广网官方报道",
+        "officialSource": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
       }
     },
     {
