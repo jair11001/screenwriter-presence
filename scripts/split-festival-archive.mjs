@@ -7,6 +7,12 @@ const sourceFile = resolve(root, "data/film-festivals.json");
 const publicData = resolve(root, "public/data");
 const detailDirectory = resolve(publicData, "film-festivals");
 
+function publicFestivalRecord(value) {
+  if (Array.isArray(value)) return value.map(publicFestivalRecord);
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(Object.entries(value).filter(([key]) => !["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key)).map(([key, child]) => [key, publicFestivalRecord(child)]));
+}
+
 function searchTerms(festival) {
   const values = [
     festival.id, festival.name, festival.region, festival.section,
@@ -45,9 +51,9 @@ export async function splitFestivalArchive(data) {
       startYear: festival.startYear || null,
       intro: festival.intro || "",
       officialUrl: festival.officialUrl,
-      archiveUrl: festival.archiveUrl || festival.officialUrl,
+      
       latestVerifiedAwardYear: festival.latestVerifiedAwardYear ?? null,
-      latestEdition: festival.latestEdition || null,
+      latestEdition: festival.latestEdition ? publicFestivalRecord(festival.latestEdition) : null,
       sortOrder: festival.sortOrder,
       searchTerms: searchTerms(festival),
     };
@@ -60,7 +66,7 @@ export async function splitFestivalArchive(data) {
   };
   await writeFile(resolve(publicData, "film-festivals-index.json"), JSON.stringify(index, null, 2) + "\n", "utf8");
   for (const festival of data.festivals) {
-    const detail = { ...festival };
+    const detail = publicFestivalRecord(festival);
     delete detail.archiveStatus;
     delete detail.coverageNote;
     await writeFile(resolve(detailDirectory, festival.id + ".json"), JSON.stringify(detail, null, 2) + "\n", "utf8");

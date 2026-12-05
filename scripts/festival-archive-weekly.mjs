@@ -30,7 +30,7 @@ function extractItems(xml) {
   return items;
 }
 async function discoverOnce(festival) {
-  const officialHosts = [rootHost(festival.officialUrl), rootHost(festival.archiveUrl)].filter(Boolean);
+  const officialHosts = [rootHost(festival.officialUrl)].filter(Boolean);
   if (!officialHosts.length) return { checked: true, candidates: [] };
   const query = encodeURIComponent('"' + festival.name + '" ' + now.getUTCFullYear() + ' film festival awards winners results');
   const url = "https://news.google.com/rss/search?q=" + query + "&hl=en-US&gl=US&ceid=US:en";

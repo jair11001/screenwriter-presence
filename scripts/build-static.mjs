@@ -77,6 +77,16 @@ delete publicFestivalIndex.coverageNote
 delete publicFestivalIndex.pendingUpdatesCount
 delete publicFestivalIndex.festivalCount
 delete publicFestivalIndex.discoverySummary
+function stripPublicSources(value) {
+  if (Array.isArray(value)) return value.map(stripPublicSources)
+  if (!value || typeof value !== 'object') return value
+  for (const key of Object.keys(value)) {
+    if (['sourceUrl','officialSourceUrl','officialAudienceSourceUrl','officialArchiveUrl','officialSource','archiveUrl'].includes(key)) delete value[key]
+    else value[key] = stripPublicSources(value[key])
+  }
+  return value
+}
+stripPublicSources(publicFestivalIndex)
 for (const festival of publicFestivalIndex.festivals || []) {
   delete festival.archiveStatus
   delete festival.archiveEditionCount
@@ -89,7 +99,7 @@ const publicFestivalDetails = resolve(output, 'data/film-festivals')
 for (const name of await readdir(publicFestivalDetails)) {
   if (!name.endsWith('.json')) continue
   const path = resolve(publicFestivalDetails, name)
-  const detail = JSON.parse(await readFile(path, 'utf8'))
+  const detail = stripPublicSources(JSON.parse(await readFile(path, 'utf8')))
   delete detail.archiveStatus
   delete detail.coverageNote
   await writeFile(path, JSON.stringify(detail, null, 2) + '\n')

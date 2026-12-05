@@ -5,16 +5,1950 @@
   "category": "国际综合竞赛",
   "tier": "FIAPF A类（2026新体系）",
   "startYear": 1932,
-  "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。",
+  "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
   "officialUrl": "https://www.labiennale.org/en/cinema",
-  "archiveUrl": "https://www.labiennale.org/en/history-venice-film-festival",
   "awards": [
+    {
+      "year": 1932,
+      "edition": "第1届（首届非竞赛展映）（1932）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "A nous la liberté",
+          "awards": [
+            "观众投票·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "René Clair",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Putjovka v zizn",
+          "awards": [
+            "观众投票·最佳导演"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Nikolaj Ekk",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1933,
+      "edition": "1933年（未举办）",
+      "jury": "当年未举办电影节。",
+      "theme": "首届影展后未举行当届活动。",
+      "films": []
+    },
+    {
+      "year": 1934,
+      "edition": "第2届（1934）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Man of Aran",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Robert Flaherty",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Teresa Confalonieri",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Guido Brignone",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1935,
+      "edition": "第3届（1935）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Casta Diva",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Carmine Gallone",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Anna Karenina",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Clarence Brown",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1936,
+      "edition": "第4届（1936）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Squadrone bianco",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Augusto Genina",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Der Kaiser von Kalifornien",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Luis Trenker",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1937,
+      "edition": "第5届（1937）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Scipione l'africano",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Carmine Gallone",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Un carnet de bal",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Julien Duvivier",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1938,
+      "edition": "第6届（1938）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Luciano Serra pilota",
+          "awards": [
+            "Coppa Mussolini·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Goffredo Alessandrini",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Olympia",
+          "awards": [
+            "Coppa Mussolini·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Leni Riefenstahl",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1939,
+      "edition": "第7届（1939）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Abuna Messias",
+          "awards": [
+            "Coppa Mussolini·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Goffredo Alessandrini",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1940,
+      "edition": "历史届次（1940）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "L'assedio dell'Alcazar",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Augusto Genina",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Der Postmeister",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Gustav Ucicky",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1941,
+      "edition": "历史届次（1941）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "La corona di ferro",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Alessandro Blasetti",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Ohm Krüger",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Hans Steinhoff",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1942,
+      "edition": "历史届次（1942）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Bengasi",
+          "awards": [
+            "Coppa Mussolini·最佳意大利影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Augusto Genina",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Der Grosse König",
+          "awards": [
+            "Coppa Mussolini·最佳外国影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Veit Harlan",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1943,
+      "edition": "1943年（未举办）",
+      "jury": "当年未举办电影节。",
+      "theme": "第二次世界大战期间未举办电影节。",
+      "films": []
+    },
+    {
+      "year": 1944,
+      "edition": "1944年（未举办）",
+      "jury": "当年未举办电影节。",
+      "theme": "第二次世界大战期间未举办电影节。",
+      "films": []
+    },
+    {
+      "year": 1945,
+      "edition": "1945年（未举办）",
+      "jury": "当年未举办电影节。",
+      "theme": "第二次世界大战期间未举办电影节。",
+      "films": []
+    },
+    {
+      "year": 1946,
+      "edition": "历史届次（1946）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "The Southerner",
+          "awards": [
+            "新闻评审委员会·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Jean Renoir",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1947,
+      "edition": "历史届次（1947）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Sirena",
+          "awards": [
+            "威尼斯国际大奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Karel Stekly",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1948,
+      "edition": "历史届次（1948）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Hamlet",
+          "awards": [
+            "威尼斯国际大奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Laurence Olivier",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1949,
+      "edition": "历史档案（1949）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Manon",
+          "awards": [
+            "圣马可金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Henri-Georges Clouzot",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1950,
+      "edition": "历史档案（1950）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Justice est faite",
+          "awards": [
+            "圣马可金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "André Cayatte",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1951,
+      "edition": "历史档案（1951）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Rashô-mon",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Akira Kurosawa",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1952,
+      "edition": "历史档案（1952）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Jeux interdits",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "René Clément",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1953,
+      "edition": "历史档案（1953）",
+      "jury": "官方历史页明确记载当年未颁发圣马可金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1954,
+      "edition": "历史档案（1954）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Romeo and Juliet",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Renato Castellani",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1955,
+      "edition": "历史档案（1955）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Ordet",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Carl Theodor Dreyer",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1956,
+      "edition": "历史档案（1956）",
+      "jury": "官方历史页明确记载当年未颁发圣马可金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1957,
+      "edition": "历史档案（1957）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Aparajito",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Satyajit Ray",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1958,
+      "edition": "历史档案（1958）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Muhô-Matsu no Isshô",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Hiroshi Inagaki",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1959,
+      "edition": "历史档案（1959）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Il generale Della Rovere",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Roberto Rossellini",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "La grande guerra",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Mario Monicelli",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1960,
+      "edition": "历史档案（1960）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Le passage du Rhin",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "André Cayatte",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1961,
+      "edition": "历史档案（1961）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "L'année dernière à Marienbad",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Alain Resnais",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1962,
+      "edition": "历史档案（1962）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Ivanovo detstvo",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Andrej Tarkovskij",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Cronaca familiare",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Valerio Zurlini",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1963,
+      "edition": "历史档案（1963）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Le mani sulla città",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Francesco Rosi",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1964,
+      "edition": "历史档案（1964）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Deserto rosso",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Michelangelo Antonioni",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1965,
+      "edition": "历史档案（1965）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Vaghe stelle dell'Orsa",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Luchino Visconti",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1966,
+      "edition": "历史档案（1966）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "La battaglia di Algeri",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Gillo Pontecorvo",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1967,
+      "edition": "历史档案（1967）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Belle de jour",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Luis Buñuel",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1968,
+      "edition": "历史档案（1968）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Die Artisten in der Zirkuskuppel: ratlos",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Alexander Kluge",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1969,
+      "edition": "历史档案（1969）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1970,
+      "edition": "历史档案（1970）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1971,
+      "edition": "历史档案（1971）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1972,
+      "edition": "历史档案（1972）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1973,
+      "edition": "历史档案（1973）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1974,
+      "edition": "历史档案（1974）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1975,
+      "edition": "历史档案（1975）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1976,
+      "edition": "历史档案（1976）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1977,
+      "edition": "历史档案（1977）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1978,
+      "edition": "历史档案（1978）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1979,
+      "edition": "历史档案（1979）",
+      "jury": "威尼斯双年展官方历史页记载1969—1979年未颁发金狮奖。",
+      "theme": "未颁发金狮奖。",
+      "films": []
+    },
+    {
+      "year": 1980,
+      "edition": "历史档案（1980）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Atlantic City",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Louis Malle",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Gloria",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "John Cassavetes",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1981,
+      "edition": "历史档案（1981）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Die Bleierne Zeit",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Margarethe von Trotta",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1982,
+      "edition": "历史档案（1982）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Der Stand der Dinge",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Wim Wenders",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1983,
+      "edition": "历史档案（1983）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Prénom Carmen",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Jean-Luc Godard",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1984,
+      "edition": "历史档案（1984）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Rok Spokojnego Slonca",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Krzysztof Zanussi",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1985,
+      "edition": "历史档案（1985）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Sans toit ni loi",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Agnès Varda",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1986,
+      "edition": "历史档案（1986）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Le rayon vert",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Eric Rohmer",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1987,
+      "edition": "历史档案（1987）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Au revoir les enfants",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Louis Malle",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1988,
+      "edition": "历史档案（1988）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "La leggenda del santo bevitore",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Ermanno Olmi",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1989,
+      "edition": "历史档案（1989）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Beiqing shenghsi (A City of Sadness)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Hou Hsiao-hsien",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1990,
+      "edition": "历史档案（1990）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Rosencrantz and Guildestern are dead",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Tom Stoppard",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1991,
+      "edition": "历史档案（1991）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Urga",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Nikita Mikhalkov",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1992,
+      "edition": "历史档案（1992）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Qui Ju da guansi (The Story of Qiu Ju)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Zhang Yimou",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1993,
+      "edition": "历史档案（1993）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Short Cuts",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Robert Altman",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Trois couleurs. Bleu",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Krzysztof Kieslowski",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1994,
+      "edition": "历史档案（1994）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Before the Rain",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Milcho Manchevski",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        },
+        {
+          "title": "Aiqing wansui (Vive l’amour)",
+          "awards": [
+            "金狮奖·最佳影片（并列）"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Tsai Ming-liang",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1995,
+      "edition": "历史档案（1995）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Cyclo",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Tran Anh Hung",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1996,
+      "edition": "历史档案（1996）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Michael Collins",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Neil Jordan",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1997,
+      "edition": "历史档案（1997）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Hana-bi",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Takeshi Kitano",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1998,
+      "edition": "历史档案（1998）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Così ridevano",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Gianni Amelio",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 1999,
+      "edition": "历史档案（1999）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Not One Less",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Zhang Yimou",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2000,
+      "edition": "历史档案（2000）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Dayereh",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Jafar Panahi",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2001,
+      "edition": "历史档案（2001）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Monsoon Wedding",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Mira Nair",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2002,
+      "edition": "历史档案（2002）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "The Magdalene Sisters",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Peter Mullan",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2003,
+      "edition": "历史档案（2003）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Vozvrashcheniye (The Return)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Andrei Zvyagintsev",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2004,
+      "edition": "历史档案（2004）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Vera Drake",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Mike Leigh",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2005,
+      "edition": "历史档案（2005）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Brokeback Mountain",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Ang Lee",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2006,
+      "edition": "历史档案（2006）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Sanxia haoren (Still Life)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Jia Zhangke",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2007,
+      "edition": "历史档案（2007）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Se, jie (Lust, Caution)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Ang Lee",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2008,
+      "edition": "历史档案（2008）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "The Wrestler",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Darren Aronofsky",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2009,
+      "edition": "历史档案（2009）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Lebanon",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Samuel Maoz",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2010,
+      "edition": "历史档案（2010）",
+      "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
+      "theme": "历史奖项名称依威尼斯双年展官方历史页保留。",
+      "films": [
+        {
+          "title": "Somewhere",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "威尼斯双年展历史页所列信息",
+          "director": "Sofia Coppola",
+          "writer": "官方历史页未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录该届主要影片荣誉。"
+        }
+      ]
+    },
+    {
+      "year": 2011,
+      "edition": "第68届（2011）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Faust",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "俄罗斯",
+          "director": "Aleksander Sokurov",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Shame",
+          "awards": [
+            "沃尔庇杯·最佳男演员（MICHAEL FASSBENDER）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Tao jie",
+          "awards": [
+            "沃尔庇杯·最佳女演员（DEANIE YIP）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2012,
+      "edition": "第69届（2012）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Pieta",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "韩国",
+          "director": "Kim Ki-duk",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "The Master",
+          "awards": [
+            "沃尔庇杯·最佳男演员（PHILIP SEYMOUR HOFFMAN、JOAQUIN PHOENIX）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Lemale Et Ha'Chalal",
+          "awards": [
+            "沃尔庇杯·最佳女演员（HADAS YARON）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2013,
+      "edition": "第70届（2013）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Sacro GRA",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "意大利、法国",
+          "director": "Gianfranco Rosi",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Miss Violence",
+          "awards": [
+            "沃尔庇杯·最佳男演员（THEMIS PANOU）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Via Castellana Bandiera",
+          "awards": [
+            "沃尔庇杯·最佳女演员（ELENA COTTA）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2014,
+      "edition": "第71届（2014）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "En duva satt på en gren och funderade på tillvaron (A Pigeon Sat on a Branch Reflecting on Existence)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "瑞典、德国、挪威、法国",
+          "director": "Roy Andersson",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Hungry Hearts",
+          "awards": [
+            "沃尔庇杯·最佳男演员（ADAM DRIVER）",
+            "沃尔庇杯·最佳女演员（ALBA ROHRWACHER）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "edition": "第72届（2015）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Desde allá",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "委内瑞拉、墨西哥",
+          "director": "Lorenzo Vigas",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "L’hermine",
+          "awards": [
+            "沃尔庇杯·最佳男演员（FABRICE LUCHINI）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Per amor vostro",
+          "awards": [
+            "沃尔庇杯·最佳女演员（VALERIA GOLINO）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "edition": "第73届（2016）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Ang babaeng humayo (The Woman Who Left)",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "菲律宾",
+          "director": "Lav Diaz",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "El ciudadano ilustre",
+          "awards": [
+            "沃尔庇杯·最佳男演员（OSCAR MARTINEZ）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "La La Land",
+          "awards": [
+            "沃尔庇杯·最佳女演员（EMMA STONE）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "edition": "第74届（2017）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "The Shape of Water",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "美国",
+          "director": "Guillermo del Toro",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "The Insult",
+          "awards": [
+            "沃尔庇杯·最佳男演员（KAMEL EL BASHA）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Hannah",
+          "awards": [
+            "沃尔庇杯·最佳女演员（CHARLOTTE RAMPLING）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "edition": "第75届（2018）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "ROMA",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "墨西哥",
+          "director": "Alfonso Cuarón",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "At Eternity’s Gate",
+          "awards": [
+            "沃尔庇杯·最佳男演员（WILLEM DAFOE）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "The Favourite",
+          "awards": [
+            "沃尔庇杯·最佳女演员（OLIVIA COLMAN）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "edition": "第76届（2019）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Joker",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "美国",
+          "director": "Todd Phillips",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Martin Eden",
+          "awards": [
+            "沃尔庇杯·最佳男演员（LUCA MARINELLI）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Gloria Mundi",
+          "awards": [
+            "沃尔庇杯·最佳女演员（ARIANE ASCARIDE）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "edition": "第77届（2020）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Nomadland",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "美国",
+          "director": "Chloé Zhao",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Padrenostro",
+          "awards": [
+            "沃尔庇杯·最佳男演员（PIERFRANCESCO FAVINO）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Pieces of a Woman",
+          "awards": [
+            "沃尔庇杯·最佳女演员（VANESSA KIRBY）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "edition": "第78届（2021）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "L’événement",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "法国",
+          "director": "Audrey Diwan",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "On The Job: The Missing 8",
+          "awards": [
+            "沃尔庇杯·最佳男演员（JOHN ARCILLA）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Madres Paralelas",
+          "awards": [
+            "沃尔庇杯·最佳女演员（PENÉLOPE CRUZ）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "edition": "第79届（2022）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "All the Beauty and the Bloodshed",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "美国",
+          "director": "Laura Poitras",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "The Banshees of Inisherin",
+          "awards": [
+            "沃尔庇杯·最佳男演员（COLIN FARRELL）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "TÁR",
+          "awards": [
+            "沃尔庇杯·最佳女演员（CATE BLANCHETT）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "edition": "第80届（2023）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Poor Things",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "英国",
+          "director": "Yorgos Lanthimos",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Memory",
+          "awards": [
+            "沃尔庇杯·最佳男演员（PETER SARSGAARD）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Priscilla",
+          "awards": [
+            "沃尔庇杯·最佳女演员（CAILEE SPAENY）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "edition": "第81届（2024）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "The Room Next Door",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "西班牙",
+          "director": "Pedro Almodóvar",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "Jouer avec le feu",
+          "awards": [
+            "沃尔庇杯·最佳男演员（VINCENT LINDON）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Babygirl",
+          "awards": [
+            "沃尔庇杯·最佳女演员（NICOLE KIDMAN）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "edition": "第82届（2025）",
+      "jury": "本条依据威尼斯双年展官方历史档案整理金狮奖及沃尔庇杯最佳男女演员结果；评审团完整名单待按届次补录。",
+      "theme": "官方未公布统一年度主题。本条仅收录官方历史档案明确列出的主要奖项，不将未列明奖项补写为事实。",
+      "films": [
+        {
+          "title": "Father Mother Sister Brother",
+          "awards": [
+            "金狮奖·最佳影片"
+          ],
+          "country": "美国、爱尔兰、法国",
+          "director": "Jim Jarmusch",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的金狮奖结果。"
+        },
+        {
+          "title": "La Grazia",
+          "awards": [
+            "沃尔庇杯·最佳男演员（TONI SERVILLO）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        },
+        {
+          "title": "Ri gua zhong tian (The Sun Rises on Us All)",
+          "awards": [
+            "沃尔庇杯·最佳女演员（XIN ZHILEI）"
+          ],
+          "country": "官方历史档案未列制片国家",
+          "director": "官方历史档案未列导演",
+          "writer": "官方历史档案未列编剧信息",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录可核验的表演奖结果。"
+        }
+      ]
+    },
     {
       "year": 2026,
       "edition": "第83届（2026年9月2日至12日）",
       "jury": "主竞赛评审团：主席 Maggie Gyllenhaal；成员 Kaouther Ben Hania、Daniel Blumberg、Francesco Casetti、Xavier Giannoli、Shahrbanoo Sadat、Johnnie To。地平线评审团：主席 Valérie Donzelli；成员 Peter Becker、Elizabeth Lo、David Pablos、Barbara Ronchi。最佳处女作评审团：主席 Carolina Cavalli；成员 Akinola Davies Jr、Ted Hope。威尼斯经典评审团：主席 Daniele Vicari，由24名意大利大学电影专业学生组成。威尼斯沉浸式评审团：主席 Paul Raphaël；成员 Négar Motevalymeidanshah、Kate Voet。",
       "theme": "官方未公布统一年度主题。本记录收录主竞赛、地平线、最佳处女作、威尼斯聚焦及威尼斯经典单元的官方影片奖项；不含另行公布的Collateral Awards，也不将沉浸式作品奖并入电影条目。",
-      "sourceUrl": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival",
       "films": [
         {
           "title": "Kvinde Ukendt (Woman Unknown)",
@@ -25,8 +1959,7 @@
           "country": "丹麦、瑞典、拉脱维亚",
           "director": "May el-Toukhy",
           "writer": "Maren Louise Käehne、May el-Toukhy",
-          "synopsis": "年轻女佣玛丽即将嫁给雇主、一位年长的富有鳏夫，但她隐瞒着一段可能改变婚事的往事。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/kvinde-ukendt-woman-unknown"
+          "synopsis": "年轻女佣玛丽即将嫁给雇主、一位年长的富有鳏夫，但她隐瞒着一段可能改变婚事的往事。"
         },
         {
           "title": "Ga-neung-han sa-rang (Possible Love)",
@@ -36,8 +1969,7 @@
           "country": "韩国",
           "director": "李沧东",
           "writer": "李沧东、吴正美",
-          "synopsis": "一名遭遇裁员的工人与妻子，以及一位纪录片导演与其伴侣因拍摄纪录片相遇，两个家庭的生活与隐秘欲望逐渐交错。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/ga-neung-han-sa-rang-possible-love"
+          "synopsis": "一名遭遇裁员的工人与妻子，以及一位纪录片导演与其伴侣因拍摄纪录片相遇，两个家庭的生活与隐秘欲望逐渐交错。"
         },
         {
           "title": "DAU",
@@ -47,8 +1979,7 @@
           "country": "德国、法国、瑞典",
           "director": "Ilya Khrzhanovsky",
           "writer": "Ilya Khrzhanovsky、Susanne Marian、Vladimir Sorokin、Ilia Permyakov",
-          "synopsis": "影片以苏联原子弹研发时期的物理学家为灵感，描绘一位科学家进入封闭研究机构后，在权力、监控、特权与个人自由之间逐渐失去自主的经历。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/dau"
+          "synopsis": "影片以苏联原子弹研发时期的物理学家为灵感，描绘一位科学家进入封闭研究机构后，在权力、监控、特权与个人自由之间逐渐失去自主的经历。"
         },
         {
           "title": "Wild Horse Nine",
@@ -58,8 +1989,7 @@
           "country": "英国、美国、智利",
           "director": "Martin McDonagh",
           "writer": "Martin McDonagh",
-          "synopsis": "1973年智利政变前夕，两名中情局特工被派往复活节岛执行任务。随着旧日秘密与新的关系浮现，这趟远行逐渐偏离原定轨道。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/wild-horse-nine"
+          "synopsis": "1973年智利政变前夕，两名中情局特工被派往复活节岛执行任务。随着旧日秘密与新的关系浮现，这趟远行逐渐偏离原定轨道。"
         },
         {
           "title": "Un bon petit soldat (A Good Little Soldier)",
@@ -69,8 +1999,7 @@
           "country": "法国",
           "director": "Stéphane Brizé",
           "writer": "Stéphane Brizé、Coralie Amédéo、Olivier Gorce",
-          "synopsis": "43岁的企业高管卡拉被任命为大型企业的人力资源经理，负责员工福祉，却必须同时执行上级设定的绩效目标。当她发现企业存在有害管理行为，职业忠诚与个人良知发生冲突。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/un-bon-petit-soldat"
+          "synopsis": "43岁的企业高管卡拉被任命为大型企业的人力资源经理，负责员工福祉，却必须同时执行上级设定的绩效目标。当她发现企业存在有害管理行为，职业忠诚与个人良知发生冲突。"
         },
         {
           "title": "NAZA",
@@ -80,8 +2009,7 @@
           "country": "英国",
           "director": "Yuval Abraham、Rachel Szor",
           "writer": "Yuval Abraham、Rachel Szor",
-          "synopsis": "影片通过特拉维夫屋顶上的夜间谈话与记录，揭示军事与情报系统如何运作，以及技术系统如何参与加沙平民伤亡的预判与决策。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/naza"
+          "synopsis": "影片通过特拉维夫屋顶上的夜间谈话与记录，揭示军事与情报系统如何运作，以及技术系统如何参与加沙平民伤亡的预判与决策。"
         },
         {
           "title": "15/18 (A Place to Heal)",
@@ -91,8 +2019,7 @@
           "country": "法国",
           "director": "Cédric Kahn",
           "writer": "Cédric Kahn、Kahina Le Querrec",
-          "synopsis": "17岁的露西亚被警方送入一家公立医院的青少年精神科病房，在那里重逢旧友，也认识了其他正在与各自困境抗争的年轻人。医护团队在资源紧张的现实中努力照护患者、倾听家庭。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venezia-83-competition/1518-place-heal"
+          "synopsis": "17岁的露西亚被警方送入一家公立医院的青少年精神科病房，在那里重逢旧友，也认识了其他正在与各自困境抗争的年轻人。医护团队在资源紧张的现实中努力照护患者、倾听家庭。"
         },
         {
           "title": "Un détour par Diane (Diane in the Loop)",
@@ -102,8 +2029,7 @@
           "country": "比利时、法国",
           "director": "Ann Sirot、Raphaël Balboni",
           "writer": "Ann Sirot、Raphaël Balboni",
-          "synopsis": "戴安既厌恶又渴望男性。得知母亲在自己出生前曾遭受强暴后，她决意复仇；母亲却只想重新成为自己。一个想记住，一个想忘记，母女之间的张力不断升高。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/un-d%C3%A9tour-par-diane"
+          "synopsis": "戴安既厌恶又渴望男性。得知母亲在自己出生前曾遭受强暴后，她决意复仇；母亲却只想重新成为自己。一个想记住，一个想忘记，母女之间的张力不断升高。"
         },
         {
           "title": "Mia mera sti zoi tis tzo: kefalaio Faidra (A Day in the Life of Jo: Chapter Phaedra)",
@@ -113,8 +2039,7 @@
           "country": "希腊、德国、法国",
           "director": "Jacqueline Lentzou",
           "writer": "Jacqueline Lentzou",
-          "synopsis": "十五岁的乔敏感、忧郁而叛逆，她梦见自己的死亡。梦境中的细微征兆与象征悄然进入日常生活，但她尚未意识到这些迹象的意义。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/mia-mera-sti-zoi-tis-tzo-kefalaio-faidra-day-life-jo-chapter-phaedra"
+          "synopsis": "十五岁的乔敏感、忧郁而叛逆，她梦见自己的死亡。梦境中的细微征兆与象征悄然进入日常生活，但她尚未意识到这些迹象的意义。"
         },
         {
           "title": "La maison du vent (House of the Wind)",
@@ -125,8 +2050,7 @@
           "country": "喀麦隆、法国、比利时、贝宁、沙特阿拉伯、卡塔尔",
           "director": "Auguste Bernard Kouemo Yanghu",
           "writer": "Auguste Bernard Kouemo Yanghu",
-          "synopsis": "80岁的约瑟特独自生活在喀麦隆雅温得。孩子们都已远赴西方，她希望他们回乡建房；与邻居年轻女子萨拉意外建立的亲密关系，却打破了她对家庭和未来的安排。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/la-maison-du-vent-house-wind"
+          "synopsis": "80岁的约瑟特独自生活在喀麦隆雅温得。孩子们都已远赴西方，她希望他们回乡建房；与邻居年轻女子萨拉意外建立的亲密关系，却打破了她对家庭和未来的安排。"
         },
         {
           "title": "Moragheb (Falling House)",
@@ -136,8 +2060,7 @@
           "country": "伊朗、美国、德国",
           "director": "Mohsen Gharaei",
           "writer": "Mohsen Gharaei、Amirmohammad Abdi",
-          "synopsis": "德黑兰郊区一个普通家庭面临住房被大型改造项目拆除的危机。父亲身为狱警遭到腐败指控，大女儿则秘密计划离开伊朗成为模特，家庭内部的矛盾随之浮现。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/moragheb-falling-house"
+          "synopsis": "德黑兰郊区一个普通家庭面临住房被大型改造项目拆除的危机。父亲身为狱警遭到腐败指控，大女儿则秘密计划离开伊朗成为模特，家庭内部的矛盾随之浮现。"
         },
         {
           "title": "I figli della scimmia (The Children of the Monkey)",
@@ -148,8 +2071,7 @@
           "country": "意大利",
           "director": "Tommaso Landucci",
           "writer": "Tommaso Landucci、Damiano Femfert",
-          "synopsis": "达里奥将全部心力投入需要照护的孩子，并与青春期侄子建立越来越亲密的关系。他逐渐把侄子视作自己理想中的儿子，这种投射与未说出口的欲望最终冲击整个家庭。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/orizzonti/i-figli-della-scimmia"
+          "synopsis": "达里奥将全部心力投入需要照护的孩子，并与青春期侄子建立越来越亲密的关系。他逐渐把侄子视作自己理想中的儿子，这种投射与未说出口的欲望最终冲击整个家庭。"
         },
         {
           "title": "Quelques instants de bonheur (A Few Moments of Happiness)",
@@ -159,8 +2081,7 @@
           "country": "法国、英国、黎巴嫩",
           "director": "Shaden Safieddine Tazi",
           "writer": "Shaden Safieddine Tazi",
-          "synopsis": "一位身在巴黎的黎巴嫩年轻导演通过手机观看故乡战事。她记录屏幕、家人的声音和日常沉默，以数字生活影像呈现一代人在远方目睹故土遭受破坏时的无力、牵挂与流亡经验。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/program-cinema-2026-public/quelques-instants-de-bonheur-2026-09-03-16-45"
+          "synopsis": "一位身在巴黎的黎巴嫩年轻导演通过手机观看故乡战事。她记录屏幕、家人的声音和日常沉默，以数字生活影像呈现一代人在远方目睹故土遭受破坏时的无力、牵挂与流亡经验。"
         },
         {
           "title": "Eu contez (I Matter)",
@@ -170,8 +2091,7 @@
           "country": "罗马尼亚、德国、比利时",
           "director": "Alina Şerban",
           "writer": "Alina Şerban",
-          "synopsis": "年轻的罗姆女孩丽贝卡面临被迫离开孤儿院的处境，同时等待即将出狱的父亲。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venice-spotlight/eu-contez-i-matter"
+          "synopsis": "年轻的罗姆女孩丽贝卡面临被迫离开孤儿院的处境，同时等待即将出狱的父亲。"
         },
         {
           "title": "La lunga notte del '43 (Long Night of 1943)",
@@ -181,8 +2101,7 @@
           "country": "意大利",
           "director": "Florestano Vancini",
           "writer": "Ennio De Concini、Pier Paolo Pasolini、Florestano Vancini",
-          "synopsis": "1943年末的费拉拉，一名瘫痪的药剂师从窗前观察法西斯势力重组、准备报复与清洗的城市。个人生活与历史暴力在雾气笼罩的街道上交织。",
-          "sourceUrl": "https://www.labiennale.org/en/cinema/2026/venice-classics/la-lunga-notte-del-43-long-night-1943"
+          "synopsis": "1943年末的费拉拉，一名瘫痪的药剂师从窗前观察法西斯势力重组、准备报复与清洗的城市。个人生活与历史暴力在雾气笼罩的街道上交织。"
         }
       ]
     }
@@ -190,12 +2109,17 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第83届（2026）",
-    "note": "已录入官方主竞赛及主要平行单元获奖档案；金狮奖与各单元奖项分别记录。",
-    "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival"
+    "note": "已录入官方主竞赛及主要平行单元获奖档案；金狮奖与各单元奖项分别记录。"
   },
-  "archiveStatus": "已有获奖档案",
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
   "section": "电影节展",
-  "sortOrder": 20
+  "sortOrder": 20,
+  "historicalArchiveNote": "已建立1932—2026年年度时间轴：1933、1943—1945年未举办；1940—1942年战时仍举办并颁发Coppa Mussolini；1946—1948年恢复后颁发国际大奖；1953、1956年未颁发金狮奖；1969—1979年未颁发金狮奖。1932—2010历史奖项名称依官方历史页保留，2011—2026补录金狮奖及沃尔庇杯演员奖。",
+  "historyCoverage": {
+    "startYear": 1932,
+    "endYear": 2026,
+    "recordedYears": 95,
+    "source": "La Biennale di Venezia official historical archive"
+  }
 }

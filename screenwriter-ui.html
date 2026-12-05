@@ -639,8 +639,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-detail-facts small{display:block;color:var(--mute);font-size:9px}
 .festival-detail-facts b{display:block;margin-top:5px;color:var(--gold2);font:400 19px var(--serif)}
 .festival-detail-links{display:flex;flex-wrap:wrap;gap:16px}
-.festival-detail-links a,.festival-latest-edition>a,.festival-edition-source{color:var(--gold2);font-size:10px;text-decoration:none;border-bottom:1px solid rgba(207,174,114,.3);padding-bottom:2px}
-.festival-latest-edition{display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 16px;margin:14px 0;border:1px solid var(--line2);border-radius:7px;background:rgba(207,174,114,.035)}
+.festival-detail-links a,.festival-latest-edition>a,.festival-latest-edition{display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:center;gap:14px;padding:13px 16px;margin:14px 0;border:1px solid var(--line2);border-radius:7px;background:rgba(207,174,114,.035)}
 .festival-curation-note{padding:16px 18px;margin:18px 0;border:1px solid var(--line2);border-radius:7px;background:var(--panel)}.festival-curation-note>span{color:var(--gold);font-size:9px;letter-spacing:.14em}.festival-curation-note h3{margin:7px 0;color:var(--gold2);font:500 16px var(--serif)}.festival-curation-note p{margin:0;color:var(--mute);font-size:12px;line-height:1.8}
 .festival-latest-edition>div>span{color:var(--gold);font-size:9px}
 .festival-latest-edition h3{margin:4px 0 0;color:var(--gold2);font:500 15px var(--serif)}
@@ -662,7 +661,12 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-edition-meta>div{padding:11px 12px;border:1px solid var(--line2);border-radius:5px;background:rgba(0,0,0,.08)}
 .festival-edition-meta b{display:block;margin-bottom:5px;color:var(--gold);font-size:10px}
 .festival-edition-meta p{margin:0;color:var(--tx);font-size:10px;line-height:1.85;overflow-wrap:anywhere}
-.festival-film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.festival-film-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.festival-film{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,1.3fr) minmax(190px,2fr);align-items:center;gap:10px;min-width:0;padding:11px 13px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.12)}
+.festival-film-top{grid-column:1;min-width:0}
+.festival-award-tags{grid-column:2;margin:0}
+.festival-film-credits{grid-column:3;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;border:0}
+.festival-film-synopsis{grid-column:1/-1;margin:0;padding-top:7px;border-top:1px solid var(--line2)}
 .festival-film{min-width:0;padding:13px 14px;border:1px solid var(--line2);border-radius:6px;background:rgba(0,0,0,.12)}
 .festival-film-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .festival-film h4{margin:0;color:var(--tx);font:500 13px/1.6 var(--serif);overflow-wrap:anywhere}
@@ -674,10 +678,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-film-credits dt{color:var(--mute);font-size:8px}
 .festival-film-credits dd{margin:3px 0 0;color:var(--tx);font-size:10px;line-height:1.6;overflow-wrap:anywhere}
 .festival-film-synopsis{margin:9px 0 0;color:var(--mute);font-size:10px;line-height:1.8;overflow-wrap:anywhere}
-.festival-edition-source{display:inline-block;margin-top:12px}
-.festival-source-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}
 .revision-item{padding:12px;margin-bottom:10px}.revision-item>b{display:block;color:var(--tx);font-weight:500}.revision-item>small{display:block;margin-top:4px;color:var(--mute);font-size:11px}.revision-actions,.revision-preview-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.revision-actions .btn{padding:5px 9px;font-size:11px}.revision-preview{max-height:min(58vh,620px);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#0a100d;border:1px solid var(--line2);border-radius:5px;color:var(--tx);font:12px/1.9 var(--sans)}.revision-preview-actions{justify-content:flex-end}
-@media(max-width:760px){.festival-source-links{gap:10px}.festival-source-links a{line-height:1.7}}
+
 @media(max-width:1100px){.festival-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-writer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  .library-editorial-intro,.festival-editorial-intro{grid-template-columns:1fr;padding:18px 17px;gap:14px}
@@ -696,7 +698,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .festival-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
  .festival-toolbar{align-items:stretch;flex-direction:column}
  
- .festival-card-grid,.festival-film-grid{grid-template-columns:1fr}
+ .festival-card-grid{grid-template-columns:1fr}
+ .festival-film{grid-template-columns:minmax(110px,.9fr) minmax(130px,1fr) minmax(160px,1.5fr);gap:8px}
  .festival-detail-hero{padding:18px}
  .festival-detail-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
  .festival-latest-edition{grid-template-columns:1fr;gap:6px}
@@ -709,7 +712,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .library-overview-card:last-child{grid-column:1/-1}
  .library-tabs button{font-size:9px}
  .festival-detail-topline{font-size:8px}
- .festival-film{padding:11px}
+ .festival-film{padding:10px;min-width:620px}.festival-film-grid{overflow-x:auto;padding-bottom:5px}
 }
 .submission-status.is-pending{color:var(--gold2);background:rgba(207,174,114,.08);border-color:rgba(207,174,114,.2)}
 .admin-metric{padding:18px;border:1px solid var(--line2);border-radius:6px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
@@ -2404,7 +2407,7 @@ function festivalWorksHtml(edition){
  function visible(value){var text=String(value||"").trim();return text&&!/(待核验|待补录|官方未单列|官方未公开|官方公告未提供)/.test(text)?text:""}
  return'<div class="festival-work-grid">'+(edition.works||[]).map(function(work){
   var author=visible(work.author),publisher=visible(work.publisher),summary=visible(work.summary);
-  return'<article class="festival-work"><div class="festival-work-top"><span>'+esc(work.category||"获奖作品")+'</span><b>'+esc(work.title)+'</b></div>'+(author?'<p><span>作者 / 译者</span>'+esc(author)+'</p>':"")+(publisher?'<p><span>出版信息</span>'+esc(publisher)+'</p>':"")+(summary?'<p class="festival-work-summary">'+esc(summary)+'</p>':"")+(work.sourceUrl?'<a href="'+esc(work.sourceUrl)+'" target="_blank" rel="noopener noreferrer">核验来源 ↗</a>':"")+'</article>';
+  return'<article class="festival-work"><div class="festival-work-top"><span>'+esc(work.category||"获奖作品")+'</span><b>'+esc(work.title)+'</b></div>'+(author?'<p><span>作者 / 译者</span>'+esc(author)+'</p>':"")+(publisher?'<p><span>出版信息</span>'+esc(publisher)+'</p>':"")+(summary?'<p class="festival-work-summary">'+esc(summary)+'</p>':"")+'</article>';
  }).join("")+'</div>';
 }
 function renderFestivalCatalogue(){
@@ -2444,25 +2447,24 @@ function renderFestivalDetailContent(f){
  var back=document.createElement("button");back.className="btn festival-back";back.type="button";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
  var editions=(f.awards||[]).slice().sort(function(a,b){return b.year-a.year}),latest=editions[0],latestInfo=f.latestEdition||null;var nonCompetitive=(f.subcategory||f.category||"").indexOf("非竞赛")>=0;
  var hero=document.createElement("section");hero.className="festival-detail-hero";
- hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(f.intro||"")+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a><a href="'+esc(f.archiveUrl||f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方历史档案 ↗</a></div>';
+ hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(f.intro||"")+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
  root.appendChild(hero);
  if(latestInfo){
   var latestCard=document.createElement("section");latestCard.className="festival-latest-edition";
   var latestNote=latestInfo.note&&!/(待补录|待核验|官方未公开|官方未单列)/.test(latestInfo.note)?latestInfo.note:"";
-  latestCard.innerHTML='<div><span>最新届次资料</span><h3>'+esc(latestInfo.year)+' · '+esc(latestInfo.edition||"届次资料")+'</h3></div>'+(latestNote?'<p>'+esc(latestNote)+'</p>':"")+(latestInfo.sourceUrl?'<a href="'+esc(latestInfo.sourceUrl)+'" target="_blank" rel="noopener noreferrer">查看本届资料来源 ↗</a>':"");
+  latestCard.innerHTML='<div><span>最新届次资料</span><h3>'+esc(latestInfo.year)+' · '+esc(latestInfo.edition||"届次资料")+'</h3></div>'+(latestNote?'<p>'+esc(latestNote)+'</p>':"");
   root.appendChild(latestCard);
  }
  if(nonCompetitive){
   var curation=document.createElement("section");curation.className="festival-curation-note";curation.innerHTML='<span>CURATED NON-COMPETITIVE FESTIVAL</span><h3>策展型展映</h3><p>该节展以策展选片、专题展映及影人交流为主要机制，相关活动与节目资料以官方发布为准。</p>';root.appendChild(curation);
  }
- var heading=document.createElement("header");heading.className="festival-archive-heading";heading.innerHTML='<div><span>OFFICIAL AWARDS / ARCHIVE</span><h3>历届主要荣誉</h3><p>按届次呈现已公开的主要获奖作品及对应来源。</p></div>';root.appendChild(heading);
+ var heading=document.createElement("header");heading.className="festival-archive-heading";heading.innerHTML='<div><span>OFFICIAL AWARDS / ARCHIVE</span><h3>历届主要荣誉</h3><p>按届次呈现已公开的主要获奖作品与荣誉记录。</p></div>';root.appendChild(heading);
  if(editions.length){
   var yearNav=document.createElement("nav");yearNav.className="festival-year-nav";yearNav.setAttribute("aria-label","按届次跳转");editions.forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=String(e.year);b.onclick=function(){var target=$("festival-edition-"+e.year);if(target)target.scrollIntoView({behavior:"smooth",block:"start"})};yearNav.appendChild(b)});root.appendChild(yearNav);
   editions.forEach(function(e){
    var card=document.createElement("section");card.className="festival-edition";card.id="festival-edition-"+e.year;
 
-   var filmSourceUrls=Array.from(new Set([].concat((e.films||[]).map(function(x){return x.sourceUrl}),(e.works||[]).map(function(x){return x.sourceUrl})).filter(Boolean)));var sourceLinks=[["官方获奖公告",e.officialSourceUrl],["官方观众奖公告",e.officialAudienceSourceUrl],["官方节目册/档案",e.officialArchiveUrl],[e.officialSourceUrl?"补充核验来源":"获奖名单来源 / 交叉核验",e.sourceUrl]].filter(function(x){return !!x[1]});filmSourceUrls.forEach(function(url){sourceLinks.push(["作品资料来源",url])});sourceLinks=sourceLinks.filter(function(x,i,a){return a.findIndex(function(y){return y[1]===x[1]})===i});
-   card.innerHTML='<header class="festival-edition-head"><div><span>EDITION / '+esc(e.year)+'</span><h3>'+esc(e.edition||"届次")+'</h3></div><span class="library-policy-tag">VERIFIED ARCHIVE</span></header><div class="festival-edition-meta">'+(e.jury&&!/(待核验|待补录|官方未单列|官方未公开)/.test(e.jury)?'<div><b>评审信息 / 评选机制</b><p>'+esc(e.jury)+'</p></div>':"")+(e.theme&&!/(待核验|待补录|官方未单列|官方未公开)/.test(e.theme)?'<div><b>当届主题 / 档案范围</b><p>'+esc(e.theme)+'</p></div>':"")+'</div>'+(e.films&&e.films.length?'<div class="festival-film-grid">'+festivalFilmsHtml(e)+'</div>':"")+(e.works&&e.works.length?festivalWorksHtml(e):"")+(e.otherAwards&&e.otherAwards.length?'<section class="festival-other-awards"><h4>其他奖项与产业项目</h4>'+e.otherAwards.map(function(a){return '<article><b>'+esc(a.title)+'</b><span>'+esc(a.award)+'</span><small>'+esc([a.director,a.creator].filter(Boolean).join(" · "))+'</small>'+(a.sourceUrl?'<a href="'+esc(a.sourceUrl)+'" target="_blank" rel="noopener noreferrer">来源 ↗</a>':'')+'</article>'}).join("")+'</section>':"")+(sourceLinks.length?'<div class="festival-source-links">'+sourceLinks.map(function(x){return'<a class="festival-edition-source" href="'+esc(x[1])+'" target="_blank" rel="noopener noreferrer">'+esc(x[0])+' ↗</a>'}).join("")+'</div>':"");
+   card.innerHTML='<header class="festival-edition-head"><div><span>EDITION / '+esc(e.year)+'</span><h3>'+esc(e.edition||"届次")+'</h3></div><span class="library-policy-tag">VERIFIED ARCHIVE</span></header><div class="festival-edition-meta">'+(e.jury&&!/(待核验|待补录|官方未单列|官方未公开)/.test(e.jury)?'<div><b>评审信息 / 评选机制</b><p>'+esc(e.jury)+'</p></div>':"")+(e.theme&&!/(待核验|待补录|官方未单列|官方未公开)/.test(e.theme)?'<div><b>当届主题 / 档案范围</b><p>'+esc(e.theme)+'</p></div>':"")+'</div>'+(e.films&&e.films.length?'<div class="festival-film-grid">'+festivalFilmsHtml(e)+'</div>':"")+(e.works&&e.works.length?festivalWorksHtml(e):"")+(e.otherAwards&&e.otherAwards.length?'<section class="festival-other-awards"><h4>其他奖项与产业项目</h4>'+e.otherAwards.map(function(a){return '<article><b>'+esc(a.title)+'</b><span>'+esc(a.award)+'</span><small>'+esc([a.director,a.creator].filter(Boolean).join(" · "))+'</small>'+'</article>'}).join("")+'</section>':"");
    root.appendChild(card);
   });
  }
@@ -2854,26 +2856,27 @@ T.forEach(function(t,i){var b=document.createElement("button");b.dataset.k=t[1];
 var composing=false,docGen=0,HS={};
 var TYPES={s:1,c:1,d:1,b:1,t:1,pb:1},PH={pb:"","":"动作与环境描写",s:"场景标题，例如：内景 · 老屋 · 夜",c:"人物",d:"对白",b:"括号 · 表演提示",t:"转场"};
 var SCRIPT_FORMATS={
- "电影":{unitKey:"s",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电影文学剧本：场景标题、动作描写、人物、对白、表演提示与转场。以可拍摄的行动和场景冲突推进。"},
- "短片":{unitKey:"q",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"短片文学剧本：围绕单一核心事件压缩人物、场景与冲突，正文仍采用场景—行动—对白格式。"},
- "电视剧":{unitKey:"e",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电视剧单集正文：场景标题、动作描写、人物、对白、表演提示与转场；注意本集任务、人物关系推进和集尾钩子。"},
- "网络剧":{unitKey:"n",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
- "网络微短剧":{unitKey:"i",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
- "动画":{unitKey:"g",segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
- "纪录片":{unitKey:"r",segmentLabel:"段落",paged:false,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
- "综艺":{unitKey:"h",segmentLabel:"节目环节",paged:false,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
- "Vlog":{unitKey:"v",segmentLabel:"镜头段落",paged:false,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
- "广告短片":{unitKey:"m",segmentLabel:"镜头段落",paged:false,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
- "话剧":{unitKey:"a",segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","人物","对白","舞台提示","转场/音乐"],hints:["人物行动、舞台调度与可见变化","幕/场标题及时间地点","人物姓名与出入场","舞台对白","灯光、音响、布景、道具及表演提示","幕间、音乐、场景转换与节奏提示"],note:"话剧正文：以幕、场和舞台行动组织；舞台提示需可执行，明确人物出入场、空间调度、灯光音响与对白，不使用影视内外景格式。"},
- "戏曲剧本":{unitKey:"o",segmentLabel:"折场",paged:true,labels:["程式行动","折/场","行当人物","唱词/念白","科介/锣鼓","上下场/过门"],hints:["身段、程式动作和舞台行动","折次、场次、地点与时辰","角色姓名及行当","唱词、念白与韵律","科介、身段、锣鼓点、曲牌和表演提示","上下场、换场、锣鼓/音乐过门"],note:"戏曲剧本正文：按折、场和传统舞台程式组织，区分唱、念、做、打；唱词念白、行当、科介、锣鼓与上下场提示须对应剧种规范。"},
- "音乐剧":{unitKey:"u",segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","角色","对白","歌曲/唱段","音乐/转场"],hints:["人物行动、舞台调度与情境变化","幕/场标题","角色姓名","戏剧对白","歌曲名称、演唱者、唱段正文与戏剧任务","音乐动机、伴奏、转场和舞台变化"],note:"音乐剧正文：明确对白与歌曲/唱段的进入关系；每首歌须承担人物行动或戏剧情境变化，并标注演唱者、音乐风格和舞台调度。"},
- "广播剧":{unitKey:"z",segmentLabel:"声音段落",paged:true,labels:["声音事件","场景/声音段落","人物声部","对白","旁白/内心声","音效/音乐转场"],hints:["拟音、声音事件、空间变化和听觉动作","场景或声音段落标题","人物姓名及声音身份","人物对白与可听见的现场语言","旁白、内心声、广播信息或叙述声音","音乐、音效、声场变化与声音转场"],note:"广播剧正文：以听觉叙事为中心，区分对白、旁白、内心声、环境声、拟音和音乐；用声音事件交代空间、动作与人物关系。"}
+ "电影":{unitKey:"s",fieldKeys:["","s","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电影文学剧本：场景标题、动作描写、人物、对白、表演提示与转场。以可拍摄的行动和场景冲突推进。"},
+ "短片":{unitKey:"q",fieldKeys:["","q","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"短片文学剧本：围绕单一核心事件压缩人物、场景与冲突，正文仍采用场景—行动—对白格式。"},
+ "电视剧":{unitKey:"e",fieldKeys:["","e","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"电视剧单集正文：场景标题、动作描写、人物、对白、表演提示与转场；注意本集任务、人物关系推进和集尾钩子。"},
+ "网络剧":{unitKey:"n",fieldKeys:["","n","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
+ "网络微短剧":{unitKey:"i",fieldKeys:["","i","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
+ "动画":{unitKey:"g",fieldKeys:["","g","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
+ "纪录片":{unitKey:"r",fieldKeys:["","r","c","d","b","t"],segmentLabel:"段落",paged:false,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
+ "综艺":{unitKey:"h",fieldKeys:["","h","c","d","b","t"],segmentLabel:"节目环节",paged:false,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
+ "Vlog":{unitKey:"v",fieldKeys:["","v","c","d","b","t"],segmentLabel:"镜头段落",paged:false,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
+ "广告短片":{unitKey:"m",fieldKeys:["","m","c","d","b","t"],segmentLabel:"镜头段落",paged:false,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
+ "话剧":{unitKey:"a",fieldKeys:["","a","c","d","b","t"],segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","人物","对白","舞台提示","转场/音乐"],hints:["人物行动、舞台调度与可见变化","幕/场标题及时间地点","人物姓名与出入场","舞台对白","灯光、音响、布景、道具及表演提示","幕间、音乐、场景转换与节奏提示"],note:"话剧正文：以幕、场和舞台行动组织；舞台提示需可执行，明确人物出入场、空间调度、灯光音响与对白，不使用影视内外景格式。"},
+ "戏曲剧本":{unitKey:"o",fieldKeys:["","o","c","d","b","t"],segmentLabel:"折场",paged:true,labels:["程式行动","折/场","行当人物","唱词/念白","科介/锣鼓","上下场/过门"],hints:["身段、程式动作和舞台行动","折次、场次、地点与时辰","角色姓名及行当","唱词、念白与韵律","科介、身段、锣鼓点、曲牌和表演提示","上下场、换场、锣鼓/音乐过门"],note:"戏曲剧本正文：按折、场和传统舞台程式组织，区分唱、念、做、打；唱词念白、行当、科介、锣鼓与上下场提示须对应剧种规范。"},
+ "音乐剧":{unitKey:"u",fieldKeys:["","u","c","d","b","t"],segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","角色","对白","歌曲/唱段","音乐/转场"],hints:["人物行动、舞台调度与情境变化","幕/场标题","角色姓名","戏剧对白","歌曲名称、演唱者、唱段正文与戏剧任务","音乐动机、伴奏、转场和舞台变化"],note:"音乐剧正文：明确对白与歌曲/唱段的进入关系；每首歌须承担人物行动或戏剧情境变化，并标注演唱者、音乐风格和舞台调度。"},
+ "广播剧":{unitKey:"z",fieldKeys:["","z","c","d","b","t"],segmentLabel:"声音段落",paged:true,labels:["声音事件","场景/声音段落","人物声部","对白","旁白/内心声","音效/音乐转场"],hints:["拟音、声音事件、空间变化和听觉动作","场景或声音段落标题","人物姓名及声音身份","人物对白与可听见的现场语言","旁白、内心声、广播信息或叙述声音","音乐、音效、声场变化与声音转场"],note:"广播剧正文：以听觉叙事为中心，区分对白、旁白、内心声、环境声、拟音和音乐；用声音事件交代空间、动作与人物关系。"}
 };
 var SCRIPT_ACTIVE=SCRIPT_FORMATS["电影"];
 function configureScriptFormat(type){
  var cfg=SCRIPT_FORMATS[type]||SCRIPT_FORMATS["电影"];SCRIPT_ACTIVE=cfg;pa.dataset.format=type;
- T=cfg.labels.map(function(label,i){return[label,["",cfg.unitKey||"s","c","d","b","t"][i]]});
- PH={pb:"","":cfg.hints[0],c:cfg.hints[2],d:cfg.hints[3],b:cfg.hints[4],t:cfg.hints[5]};PH[cfg.unitKey||"s"]=cfg.hints[1];
+ if(!Array.isArray(cfg.fieldKeys)||cfg.fieldKeys.length!==cfg.labels.length||cfg.hints.length!==cfg.labels.length||new Set(cfg.fieldKeys).size!==cfg.fieldKeys.length)throw new Error("正文格式字段定义不完整："+type);
+ T=cfg.labels.map(function(label,i){return[label,cfg.fieldKeys[i]]});
+ PH={pb:""};cfg.fieldKeys.forEach(function(key,i){PH[key]=cfg.hints[i]});
  TYPES={};T.forEach(function(item){if(item[1])TYPES[item[1]]=1});TYPES.pb=1;
  NEXT={};NEXT[cfg.unitKey||"s"]="";NEXT.c="d";NEXT.d="";NEXT.b="d";NEXT.t=cfg.unitKey||"s";NEXT[""]="";
  tb.textContent="";tb.setAttribute("aria-label",type+"正文格式");
