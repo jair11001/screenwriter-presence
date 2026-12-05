@@ -697,9 +697,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-capacity>div:last-child b{color:var(--gold2);font-size:20px}
 .admin-capacity-note{padding:16px;border:1px dashed var(--line2);color:var(--mute);font-size:12px;line-height:1.8}
 .admin-dashboard-actions{display:flex;gap:10px;margin:18px 0}
-.rail #admin-nav{display:block!important;padding-top:10px;padding-bottom:9px;border-top:1px solid var(--line2)}
-.rail #admin-nav .admin-nav-state{display:block;margin:4px 0 0 18px;color:var(--mute);font-size:9px;letter-spacing:0;white-space:normal;line-height:1.45}
-.rail #admin-nav[data-authorized="false"]{color:#b6a48a}
+.rail #admin-nav:not([hidden]){display:block!important;padding-top:10px;padding-bottom:9px;border-top:1px solid var(--line2)}
 .rail #admin-nav[data-authorized="true"]{color:var(--gold2)}
 .admin-access-steps{margin:14px 0;padding-left:22px;color:var(--tx);font-size:12px;line-height:1.9}
 .admin-access-steps li{padding:3px 0}
