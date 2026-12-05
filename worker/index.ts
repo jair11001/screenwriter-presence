@@ -154,7 +154,12 @@ app.post('/api/auth/login', async c => {
     await sqlFor(c.env)`update users set role='admin',updated_at=now() where id=${user.id}`
     role='admin'
   }
-  const token=await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
+  // Every successful login advances the account session version. All previously issued
+  // tokens (on desktop, mobile, tablet, or another browser) become invalid immediately.
+  const sessionRows=await sqlFor(c.env)`update users set token_version=token_version+1,updated_at=now() where id=${user.id} and status='active' and deleted_at is null returning token_version`
+  if(!sessionRows.length)return c.json({error:'账户状态已变化，请重新登录'},401)
+  const sessionVersion=Number((sessionRows[0] as {token_version:number}).token_version)
+  const token=await sign({sub:user.id,email:user.email,ver:sessionVersion,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
   return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
 })
 app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??6,status:u?.status??'active'}}) })
@@ -265,9 +270,11 @@ app.patch('/api/projects/:id', async c => {
   return c.json({project:rows[0]})
 })
 app.delete('/api/projects/:id', async c => {
-  const rows = await sqlFor(c.env)`update projects set deleted_at=now(),updated_at=now() where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null returning id`
+  // A real DELETE is intentional: project-owned rows reference projects with
+  // ON DELETE CASCADE, including materials, revisions, scenes, episodes and structures.
+  const rows = await sqlFor(c.env)`delete from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} returning id`
   if (!rows.length) return c.json({error:'项目不存在'},404)
-  return c.json({ok:true})
+  return c.json({ok:true,permanentlyDeleted:true})
 })
 
 app.get('/api/projects/:id/materials', async c => {
@@ -310,7 +317,7 @@ app.delete('/api/materials/:id', async c => {
 })
 app.get('/api/materials/:id/revisions', async c => {
   await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
-  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' order by r.created_at desc,r.revision_number desc limit 2`
+  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' order by keep.created_at desc,keep.revision_number desc,keep.id desc limit 2) order by r.created_at desc,r.revision_number desc limit 2`
   return c.json({revisions:rows,retentionDays:30,historyLimit:2})
 })
 app.post('/api/materials/:id/revisions', async c => {
