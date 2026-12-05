@@ -7562,146 +7562,643 @@
         {
           "year": 2013,
           "edition": "第3届（2013）",
-          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "jury": "主席：尼基塔·米哈尔科夫；成员：张一白、艾维尔·本杰明、姜帝圭、顾长卫、杰夫·布朗、卡梅隆·贝利。",
           "theme": "北京国际电影节天坛奖年度获奖记录。",
-          "sourceUrl": "https://www.bjiff.com/da/dsanj/",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "films": [
             {
-              "title": "《一九四二》",
+              "title": "一九四二",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳视觉效果"
               ],
               "country": "中国",
-              "director": "冯小刚",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
-              "sourceUrl": "https://www.bjiff.com/da/dsanj/"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "少女洛荷",
+              "awards": [
+                "天坛奖·最佳导演（凯特·休特兰）",
+                "天坛奖·最佳摄影（亚当·阿卡波）"
+              ],
+              "country": "德国、澳大利亚、英国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "献给爱妻的歌",
+              "awards": [
+                "天坛奖·最佳男演员（特伦斯·斯坦普）",
+                "天坛奖·最佳编剧（保罗·安德鲁·威廉姆斯）"
+              ],
+              "country": "英国、德国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "万箭穿心",
+              "awards": [
+                "天坛奖·最佳女演员（颜丙燕）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "父辈足迹",
+              "awards": [
+                "天坛奖·最佳男配角（瓦哈格·西蒙恩）",
+                "天坛奖·最佳音乐"
+              ],
+              "country": "亚美尼亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "远大前程",
+              "awards": [
+                "天坛奖·最佳女配角（海伦娜·伯翰·卡特）"
+              ],
+              "country": "英国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "求主垂怜",
+              "awards": [
+                "天坛奖·评委会特别奖"
+              ],
+              "country": "加拿大、法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
-          ]
+          ],
+          "officialArchiveUrl": "https://www.bjiff.com/da/"
         },
         {
           "year": 2014,
           "edition": "第4届（2014）",
-          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "jury": "主席：吴宇森；成员：安德鲁斯·文森特·戈麦斯、宁浩、陆川、玛莉亚·格拉琪亚·古奇诺塔、费利普·弥勒、拉库马·希拉尼。",
           "theme": "北京国际电影节天坛奖年度获奖记录。",
-          "sourceUrl": "https://www.bjiff.com/da/dsj/kbms/bms/",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "films": [
             {
-              "title": "《寻子记》",
+              "title": "寻子记",
               "awards": [
                 "天坛奖·最佳影片"
               ],
               "country": "加拿大、印度",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
-              "sourceUrl": "https://www.bjiff.com/da/dsj/kbms/bms/"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "一代宗师",
+              "awards": [
+                "天坛奖·最佳导演（王家卫）",
+                "天坛奖·最佳女主角（章子怡）",
+                "天坛奖·最佳摄影（菲利浦·勒素）"
+              ],
+              "country": "中国、中国香港",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "中国合伙人",
+              "awards": [
+                "天坛奖·最佳编剧（周智勇、张冀、林爱华）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "声梦奇遇",
+              "awards": [
+                "天坛奖·最佳男主角（纪尧姆·古依）",
+                "天坛奖·最佳音乐"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "爱的承诺",
+              "awards": [
+                "天坛奖·最佳男配角（艾伦·里克曼）"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "素媛",
+              "awards": [
+                "天坛奖·最佳女配角（李来）"
+              ],
+              "country": "韩国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "火箭",
+              "awards": [
+                "天坛奖·最佳视觉效果"
+              ],
+              "country": "澳大利亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
-          ]
+          ],
+          "officialArchiveUrl": "https://www.bjiff.com/da/"
         },
         {
           "year": 2015,
           "edition": "第5届（2015）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：吕克·贝松；成员：费多尔·邦达尔丘克、周迅、陈可辛、罗伯特·马克·卡门、金基德、费尔南多·梅里尔斯。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.screendaily.com/festivals/beijing-beginning-of-time-wolf-totem-win-top-awards/5086976.article",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
-              "title": "Beginning of Time",
+              "title": "暮年困境",
               "awards": [
                 "天坛奖·最佳影片"
               ],
               "country": "墨西哥",
-              "director": "Bernardo Arellano",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.screendaily.com/festivals/beijing-beginning-of-time-wolf-totem-win-top-awards/5086976.article"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "狼图腾",
+              "awards": [
+                "天坛奖·最佳导演（让·雅克·阿诺）",
+                "天坛奖·最佳视觉效果"
+              ],
+              "country": "中国、法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "白夜",
+              "awards": [
+                "天坛奖·最佳男主角（阿尔捷米·齐平）"
+              ],
+              "country": "俄罗斯",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "女狙击手",
+              "awards": [
+                "天坛奖·最佳女主角（尤利娅·别列希尔德）"
+              ],
+              "country": "俄罗斯",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "智取威虎山",
+              "awards": [
+                "天坛奖·最佳男配角（梁家辉）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "孩子",
+              "awards": [
+                "天坛奖·最佳女配角（艾娃·班德尔）",
+                "天坛奖·最佳编剧（马雷克·雷斯卡克）",
+                "天坛奖·最佳摄影（托马斯·斯诺内克·阿斯科）"
+              ],
+              "country": "波兰",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "格鲁伯·特蒙特",
+              "awards": [
+                "天坛奖·最佳音乐"
+              ],
+              "country": "奥地利",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
         {
           "year": 2016,
           "edition": "第6届（2016）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：布莱特·拉特纳；成员：陈德森、弗洛里安·亨克尔·冯·多纳斯马尔克、柯内流·波蓝波宇、泷田洋二郎、丹尼斯·塔诺维奇、许晴。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://en.chinaculture.org/2016-04/24/content_764526.htm",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
-              "title": "La Patota (Paulina)",
+              "title": "帮派（La Patota）",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳女主角（多洛莉丝·房兹）",
+                "天坛奖·最佳编剧（桑迪亚哥·米特雷、马利亚诺·林纳斯）"
               ],
               "country": "阿根廷",
-              "director": "Santiago Mitre",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://en.chinaculture.org/2016-04/24/content_764526.htm"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "理想主义者",
+              "awards": [
+                "天坛奖·最佳导演（克里斯蒂娜·罗森达尔）"
+              ],
+              "country": "丹麦",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "地雷区",
+              "awards": [
+                "天坛奖·最佳男主角（路易斯·霍夫曼）",
+                "天坛奖·最佳音乐（苏内·马丁）"
+              ],
+              "country": "丹麦",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "师父",
+              "awards": [
+                "天坛奖·最佳男配角（金士杰）"
+              ],
+              "country": "中国台湾",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "命运女神",
+              "awards": [
+                "天坛奖·最佳女配角（克捷万·特斯克哈卡娅）"
+              ],
+              "country": "格鲁吉亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "喝彩",
+              "awards": [
+                "天坛奖·最佳摄影（马里乌斯·潘度卢）"
+              ],
+              "country": "罗马尼亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "滚蛋吧！肿瘤君",
+              "awards": [
+                "天坛奖·最佳视觉效果"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
         {
           "year": 2017,
           "edition": "第7届（2017）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：比利·奥古斯特；成员：张婉婷、保罗·德尔·布洛科、罗伯·明可夫、让·雷诺、拉杜·裘德、蒋雯丽。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.bjiff.com/Archives/7th/ttj/Awards/",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
-              "title": "Luka",
+              "title": "Luka（卢卡）",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳女配角（莉娅·卡帕纳德泽）"
               ],
               "country": "格鲁吉亚",
-              "director": "Georgy Barabadze",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.bjiff.com/Archives/7th/ttj/Awards/"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "他人之屋",
+              "awards": [
+                "天坛奖·最佳导演（鲁苏丹·格鲁吉泽）",
+                "天坛奖·最佳摄影"
+              ],
+              "country": "格鲁吉亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "不成问题的问题",
+              "awards": [
+                "天坛奖·最佳男主角（范伟）",
+                "天坛奖·最佳编剧（梅峰）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "姐姐",
+              "awards": [
+                "天坛奖·最佳女主角（戈拉布·阿迪娜）"
+              ],
+              "country": "伊朗",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "约翰之子",
+              "awards": [
+                "天坛奖·最佳男配角（加布里埃尔·阿坎德）"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "施毒天使",
+              "awards": [
+                "天坛奖·最佳音乐"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "奥托·布鲁姆的一生",
+              "awards": [
+                "天坛奖·最佳视觉效果"
+              ],
+              "country": "澳大利亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
         {
           "year": 2018,
           "edition": "第8届（2018）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：王家卫；成员：罗伯·科恩、段奕宏、詹恩·凯兹梅利克、卡林·皮特·内策尔、鲁本·奥斯特伦德、舒淇。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.bjiff.com/Archives/8th/ttj/Awards/",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
-              "title": "Scary Mother",
+              "title": "惊慌妈妈（Scary Mother）",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳女主角（娜塔·墨文耐兹）"
+              ],
+              "country": "格鲁吉亚、爱沙尼亚",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "妈妈（Dede）",
+              "awards": [
+                "天坛奖·最佳导演（玛丽安·卡琪瓦尼）",
+                "天坛奖·最佳摄影"
               ],
               "country": "格鲁吉亚",
-              "director": "Ana Urushadze",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.bjiff.com/Archives/8th/ttj/Awards/"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "目视朱丽叶",
+              "awards": [
+                "天坛奖·最佳男主角（乔·科尔）"
+              ],
+              "country": "加拿大",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "旅程尽头",
+              "awards": [
+                "天坛奖·最佳男配角（保罗·贝坦尼）",
+                "天坛奖·最佳音乐"
+              ],
+              "country": "英国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "灼热之夏",
+              "awards": [
+                "天坛奖·最佳女配角（米纳·撒达提）"
+              ],
+              "country": "伊朗",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "证言",
+              "awards": [
+                "天坛奖·最佳编剧"
+              ],
+              "country": "奥地利",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "红海行动",
+              "awards": [
+                "天坛奖·最佳视觉效果"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
         {
           "year": 2019,
           "edition": "第9届（2019）",
-          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "jury": "主席：罗伯·明可夫；成员：西尔维奥·盖约齐、曹保平、谢尔盖·德瓦茨沃伊、刘嘉玲、马基德·马基迪、西蒙·韦斯特。",
           "theme": "北京国际电影节天坛奖年度获奖记录。",
-          "sourceUrl": "https://www.bjiff.com/da/djjda/qita/mrzx/201909/t20190902_76559.html",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "films": [
             {
-              "title": "A Fortunate Man",
+              "title": "幸运儿彼尔（A Fortunate Man）",
               "awards": [
                 "天坛奖·最佳影片"
               ],
               "country": "丹麦",
-              "director": "Bille August",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
-              "sourceUrl": "https://www.bjiff.com/da/djjda/qita/mrzx/201909/t20190902_76559.html"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "日暮",
+              "awards": [
+                "天坛奖·最佳导演（拉斯洛·奈迈施）"
+              ],
+              "country": "匈牙利",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "侍者",
+              "awards": [
+                "天坛奖·最佳男主角（阿里斯·瑟夫塔利斯）",
+                "天坛奖·最佳音乐（科蒂·K）"
+              ],
+              "country": "希腊",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "德黑兰，爱之城",
+              "awards": [
+                "天坛奖·最佳女主角（弗鲁格·凯哲贝格里）"
+              ],
+              "country": "伊朗",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "战火星球",
+              "awards": [
+                "天坛奖·最佳男配角（约翰·亨肖）"
+              ],
+              "country": "德国、英国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "第十一回",
+              "awards": [
+                "天坛奖·最佳女配角（窦靖童）",
+                "天坛奖·最佳编剧"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "恐惧",
+              "awards": [
+                "天坛奖·最佳摄影（尼克·普利文）"
+              ],
+              "country": "印度",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "流浪地球",
+              "awards": [
+                "天坛奖·最佳视觉效果"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
-          ]
+          ],
+          "officialArchiveUrl": "https://www.bjiff.com/da/"
         },
         {
           "year": 2020,
@@ -7714,83 +8211,289 @@
         {
           "year": 2021,
           "edition": "第11届（2021）",
-          "jury": "完整天坛奖国际评委会名单待按届次补录。",
+          "jury": "主席：巩俐；成员：陈坤、陈正道、雷尼·哈林、娜丁·拉巴基、乌尔善、张颂文。",
           "theme": "北京国际电影节天坛奖年度获奖记录。",
-          "sourceUrl": "https://www.bjiff.com/Information/202110/t20211008_118215.html",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "films": [
             {
-              "title": "Beyond the Skies（云霄之上）",
+              "title": "云霄之上",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳男主角（团体男演员）",
+                "天坛奖·最佳摄影（宓鑫君）"
               ],
               "country": "中国",
-              "director": "刘智海",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的天坛奖结果。",
-              "sourceUrl": "https://www.bjiff.com/Information/202110/t20211008_118215.html"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "攻城日记",
+              "awards": [
+                "天坛奖·最佳导演（安德烈·扎伊采夫）"
+              ],
+              "country": "俄罗斯",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "坠雪少女",
+              "awards": [
+                "天坛奖·最佳女主角（诺亚·阿比塔）"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "此时此爱",
+              "awards": [
+                "天坛奖·最佳男配角（沙哈布·侯赛因）",
+                "天坛奖·最佳音乐（图奥马斯·尼基宁、林达·阿恩吉尔）"
+              ],
+              "country": "芬兰",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "信誓",
+              "awards": [
+                "天坛奖·最佳女配角（娜娜·斯卡劳浦·沃斯）",
+                "天坛奖·最佳编剧（克里斯蒂安·托普）"
+              ],
+              "country": "丹麦",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
-          ]
+          ],
+          "officialArchiveUrl": "https://www.bjiff.com/da/"
         },
         {
           "year": 2022,
           "edition": "第12届（2022）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：李雪健；成员：郭帆、柯文思、卢奎西亚·马特尔、米开朗基罗·弗兰马汀诺、秦海璐、吴京。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.bjiff.com/Archives/11th_16936/tf_17120/dsbyw_16426/202302/t20230216_144264.html",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
-              "title": "The Blind Man Who Did Not Want to See Titanic",
+              "title": "一个不愿观看《泰坦尼克号》的盲人",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳男主角（佩特里·波伊科莱宁）"
               ],
               "country": "芬兰",
-              "director": "Teemu Nikki",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.bjiff.com/Archives/11th_16936/tf_17120/dsbyw_16426/202302/t20230216_144264.html"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "真正的家人",
+              "awards": [
+                "天坛奖·最佳导演（法比安·吉尔吉特）"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "妈妈！",
+              "awards": [
+                "天坛奖·最佳女主角（吴彦姝）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "我们的家园",
+              "awards": [
+                "天坛奖·最佳男配角（桑托斯·肖克）"
+              ],
+              "country": "玻利维亚、乌拉圭、法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "珍妮热线",
+              "awards": [
+                "天坛奖·最佳女配角（西格妮·韦弗）"
+              ],
+              "country": "美国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "摆动",
+              "awards": [
+                "天坛奖·最佳艺术贡献",
+                "天坛奖·最佳摄影（西尔万·希尔曼）"
+              ],
+              "country": "瑞士",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "全职",
+              "awards": [
+                "天坛奖·最佳音乐（伊蕾娜·德雷泽尔）"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
         {
           "year": 2023,
           "edition": "第13届（2023）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：张艺谋；成员：费尔南多·胡安·利马、关锦鹏、那达夫·拉皮德、萍帕卡·托维拉、张颂文、周冬雨。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.bjiff.com/Banner/202305/t20230501_167791_ext.html",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
-              "title": "The Punishment",
+              "title": "惩罚",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳女主角（安东尼娅·塞赫尔斯）"
               ],
               "country": "智利",
-              "director": "Matías Bize",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.bjiff.com/Banner/202305/t20230501_167791_ext.html"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "图腾",
+              "awards": [
+                "天坛奖·最佳导演（莉拉·阿维莱斯）",
+                "天坛奖·最佳女配角（蒙特塞拉特·马拉尼翁）",
+                "天坛奖·最佳音乐（托马斯·贝卡）"
+              ],
+              "country": "墨西哥",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "白塔之光",
+              "awards": [
+                "天坛奖·最佳编剧（张律）",
+                "天坛奖·最佳男主角（辛柏青）",
+                "天坛奖·最佳男配角（田壮壮）",
+                "天坛奖·最佳艺术贡献",
+                "天坛奖·最佳摄影（朴松日）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "曼妙之旅",
+              "awards": [
+                "天坛奖·最佳女主角（丽娜·雷诺）"
+              ],
+              "country": "法国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
         {
           "year": 2024,
           "edition": "第14届（2024）",
-          "jury": "天坛奖国际评委会完整名单待按届次补录。",
+          "jury": "主席：埃米尔·库斯图里察；成员：大卫·怀特、费翔、杰茜卡·豪斯纳、卡洛斯·沙尔丹哈、马丽、朱一龙。",
           "theme": "天坛奖主竞赛最佳影片历史记录。",
-          "sourceUrl": "https://www.bjiff.com/oacc/myfj/202405/t20240506_178488.html",
+          "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节",
           "officialArchiveUrl": "https://www.bjiff.com/da/",
           "films": [
             {
               "title": "Gold or Shit",
               "awards": [
-                "天坛奖·最佳影片"
+                "天坛奖·最佳影片",
+                "天坛奖·最佳编剧（黄佳）",
+                "天坛奖·最佳女配角（岳红）"
               ],
               "country": "中国",
-              "director": "Long Fei",
-              "writer": "官方获奖名单未列",
-              "synopsis": "历史获奖名单未提供剧情简介；本条仅记录可核验的获奖结果。",
-              "sourceUrl": "https://www.bjiff.com/oacc/myfj/202405/t20240506_178488.html"
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "Stolen",
+              "awards": [
+                "天坛奖·最佳导演（卡兰·特吉帕尔）",
+                "天坛奖·最佳女主角（米娅·梅尔策）",
+                "天坛奖·最佳摄影（伊沙恩·高希）"
+              ],
+              "country": "印度",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "Strangers When We Meet",
+              "awards": [
+                "天坛奖·最佳男主角（范伟）"
+              ],
+              "country": "中国",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "Death Is a Problem for the Living",
+              "awards": [
+                "天坛奖·最佳男配角（亚里·维尔曼）",
+                "天坛奖·最佳音乐（马尔科·比斯卡里尼）"
+              ],
+              "country": "芬兰",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
+            },
+            {
+              "title": "All the Long Nights",
+              "awards": [
+                "天坛奖·最佳艺术贡献"
+              ],
+              "country": "日本",
+              "director": "官方获奖名单未单列",
+              "writer": "官方获奖名单未单列",
+              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录天坛奖获奖结果。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/北京国际电影节"
             }
           ]
         },
@@ -7905,13 +8608,13 @@
       "subcategory": "综合节展与创投",
       "section": "电影节展",
       "sortOrder": 70,
-      "historicalArchiveNote": "已核正2015—2025年第5—15届天坛奖最佳影片片名、导演及来源：2015《Beginning of Time》、2016《La Patota》、2017《Luka》、2018《Scary Mother》、2019《A Fortunate Man》、2021《Beyond the Skies》、2022《The Blind Man Who Did Not Want to See Titanic》、2023《The Punishment》、2024《Gold or Shit》、2025《Loveable》。2020未评奖；2013、2014及2026保留官方档案。后续继续补全各届其他九项奖与评委名单。",
+      "historicalArchiveNote": "已将2013—2024年第3—14届天坛奖主要竞赛奖项扩展到最佳影片、导演、表演、编剧、摄影、音乐、视觉效果/艺术贡献等类别，并补入历届评委会主席及成员。2020年第10届未评奖；2025—2026年沿用现有记录，后续继续补齐近年完整获奖者及其他单元。",
       "historyCoverage": {
         "startYear": 2011,
         "endYear": 2026,
-        "recordedEditions": 14,
-        "coverage": "2013—2026届次最佳影片记录已建立；2015—2025片名导演已校正，其他奖项继续补录",
-        "officialArchive": "https://www.bjiff.com/da/"
+        "coverage": "2013—2024主要天坛奖竞赛类别已录入；2025—2026现有主要获奖记录，继续补单项与注目未来单元",
+        "officialArchive": "https://www.bjiff.com/da/",
+        "reference": "https://zh.wikipedia.org/wiki/北京国际电影节"
       }
     },
     {
