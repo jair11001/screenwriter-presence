@@ -8,7 +8,7 @@ import { chromium } from 'playwright'
 const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES.projectTypes
 assert.equal(PROJECT_MATERIAL_TEMPLATES.version, 1, 'browser coverage must consume the canonical template registry')
 const projectTemplateCases = Object.entries(projectMaterialTemplates).flatMap(([projectType, titles]) =>
-  titles.map(title => ({ projectType, title })))
+  titles.map(template => ({ projectType, title: template.name, renderer: template.renderer })))
 assert.ok(projectTemplateCases.length >= 100, 'browser QA must cover the complete project template catalogue')
 
 const baseURL = 'http://127.0.0.1:8787'
