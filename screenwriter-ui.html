@@ -1370,6 +1370,9 @@ body.app-boot #skin-switch{display:none}
  #s-production .production-sheet-actions>*{width:100%;min-width:0;max-width:100%;}
  #s-production .production-sheet-actions .wb-save-status{grid-column:1/-1;margin:0;white-space:normal;}
 }
+
+/* Keep the eighth storyboard field in the same horizontal strip as the other seven. */
+#s-storyboard .sb-strip-fields .sb-cell-7{grid-column:auto;}
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
