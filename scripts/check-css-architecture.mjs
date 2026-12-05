@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
+assert.ok(css.trim(), 'the canonical external stylesheet must not be empty')
+
+function parseRules(source, context = 'root') {
+  const rules = []
+  let position = 0
+  let selectorStart = 0
+  while (position < source.length) {
+    if (source.startsWith('/*', position)) {
+      const end = source.indexOf('*/', position + 2)
+      position = end < 0 ? source.length : end + 2
+      continue
+    }
+    if (source[position] !== '{') {
+      position += 1
+      continue
+    }
+    const head = source.slice(selectorStart, position).trim().replace(/\s+/g, ' ')
+    let depth = 1
+    let cursor = position + 1
+    let quote = ''
+    let escaped = false
+    let comment = false
+    while (cursor < source.length && depth > 0) {
+      const char = source[cursor]
+      const next = source[cursor + 1]
+      if (comment) {
+        if (char === '*' && next === '/') {
+          comment = false
+          cursor += 2
+          continue
+        }
+        cursor += 1
+        continue
+      }
+      if (quote) {
+        if (escaped) escaped = false
+        else if (char === '\\') escaped = true
+        else if (char === quote) quote = ''
+        cursor += 1
+        continue
+      }
+      if (char === '/' && next === '*') {
+        comment = true
+        cursor += 2
+        continue
+      }
+      if (char === '"' || char === "'") {
+        quote = char
+        cursor += 1
+        continue
+      }
+      if (char === '{') depth += 1
+      else if (char === '}') depth -= 1
+      cursor += 1
+    }
+    const body = source.slice(position + 1, cursor - 1)
+    if (head.startsWith('@')) {
+      if (body.trim()) rules.push(...parseRules(body, context + ' > ' + head))
+      else rules.push({ selector: head, context, body })
+    } else rules.push({ selector: head, context, body })
+    position = cursor
+    selectorStart = cursor
+  }
+  return rules
+}
+
+function parseDeclarations(body) {
+  const declarations = []
+  let start = 0
+  let depth = 0
+  let quote = ''
+  let escaped = false
+  let comment = false
+  for (let index = 0; index <= body.length; index += 1) {
+    const char = body[index]
+    const next = body[index + 1]
+    if (comment) {
+      if (char === '*' && next === '/') {
+        comment = false
+        index += 1
+      }
+      continue
+    }
+    if (quote) {
+      if (escaped) escaped = false
+      else if (char === '\\') escaped = true
+      else if (char === quote) quote = ''
+      continue
+    }
+    if (char === '/' && next === '*') {
+      comment = true
+      index += 1
+      continue
+    }
+    if (char === '"' || char === "'") {
+      quote = char
+      continue
+    }
+    if (char === '(' || char === '[') depth += 1
+    else if (char === ')' || char === ']') depth -= 1
+    if ((char === ';' && depth === 0) || index === body.length) {
+      const raw = body.slice(start, index)
+      const match = raw.match(/^\s*(--[-\w]+|[-\w]+)\s*:\s*([\s\S]*)$/)
+      if (match) {
+        const value = match[2].trim()
+        declarations.push({
+          property: match[1].toLowerCase(),
+          value: value.replace(/!\s*important\s*$/i, '').trim().replace(/\s+/g, ' '),
+          important: /!\s*important\s*$/i.test(value),
+        })
+      }
+      start = index + 1
+    }
+  }
+  return declarations
+}
+
+const rules = parseRules(css)
+const selectorGroups = new Map()
+for (const rule of rules) {
+  const key = rule.context + '|||' + rule.selector
+  selectorGroups.set(key, (selectorGroups.get(key) || 0) + 1)
+}
+const repeatedSelectors = [...selectorGroups].filter(([, count]) => count > 1)
+assert.equal(repeatedSelectors.length, 0, 'each selector must have one authoritative rule per media/supports scope: ' + repeatedSelectors.map(([key, count]) => count + ' × ' + key).join('; '))
+
+const emptyRules = rules.filter(rule => !rule.body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[;\s]/g, ''))
+assert.equal(emptyRules.length, 0, 'empty and semicolon-only CSS patch rules must be removed')
+
+for (const rule of rules) {
+  const seen = new Set()
+  for (const declaration of parseDeclarations(rule.body)) {
+    const signature = [declaration.property, declaration.value, declaration.important].join('::')
+    assert.ok(!seen.has(signature), 'duplicate declaration in ' + rule.context + ' / ' + rule.selector + ': ' + signature)
+    seen.add(signature)
+  }
+}
+console.log('CSS architecture: ' + rules.length + ' rules; no repeated selectors, empty blocks, or identical declarations.')
