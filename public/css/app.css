@@ -1020,10 +1020,8 @@ body.auth-open #skin-switch,body.auth-open #workspace-rail{display:none!importan
 
 .pitch-general-layout .pitch-material-nav{position:sticky;top:10px}
 .pitch-readonly{padding:14px 16px;border:1px dashed var(--line2);border-radius:5px;color:var(--mute);font-size:12px;line-height:1.8;background:rgba(0,0,0,.08)}
-@media(max-width:760px){
-}
-@media(max-width:420px){
-}
+
+
 
 
 body.app-boot #skin-switch{display:none}
@@ -1138,7 +1136,7 @@ body.app-boot #skin-switch{display:none}
 #s-storyboard .sb-drag-handle{width:32px;height:36px}
 #s-storyboard .sb-delete{min-width:48px;padding:6px 4px}
 #s-storyboard .sb-shot.sb-dragging{min-width:1160px}
-@media(max-width:760px){}
+
 
 @media(min-width:761px){
 /* Production toolbar: one consistent action row */
