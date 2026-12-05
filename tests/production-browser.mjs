@@ -31,8 +31,8 @@ try {
   })
   const registrationBody = await registration.json()
   assert.equal(registration.status, 201, 'the ephemeral QA identity must register against the real production API')
-  assert.equal(registrationBody.user.email, email)
   registered = true
+  assert.equal(registrationBody.user.email, email)
 
   await mkdir('artifacts', { recursive: true })
   browser = await chromium.launch({ headless: true, channel: 'chrome' })
