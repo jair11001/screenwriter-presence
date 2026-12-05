@@ -353,8 +353,8 @@ app.delete('/api/materials/:id', async c => {
 })
 app.get('/api/materials/:id/revisions', async c => {
   await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
-  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end`
-  return c.json({revisions:rows,retentionDays:30,historyLimit:2})
+  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at,m.material_type from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end`
+  return c.json({revisions:rows,retentionDays:30,historyLimit:rows[0]?.material_type==='分镜头创作'?1:2})
 })
 app.post('/api/materials/:id/revisions', async c => {
   const b = await c.req.json<{label?:string;changeNote?:string}>()
@@ -375,7 +375,7 @@ app.post('/api/materials/:id/revisions', async c => {
 
 app.get('/api/revisions/:id', async c => {
   await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
-  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) limit 1`
+  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) limit 1`
   if(!rows.length)return c.json({error:'版本不存在'},404)
   return c.json({revision:rows[0]})
 })
@@ -391,7 +391,7 @@ app.post('/api/revisions/:id/restore', async c => {
     join creative_materials m on m.id=r.material_id
     where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null
       and r.created_at >= now() - interval '30 days'
-      and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' order by keep.created_at desc,keep.revision_number desc,keep.id desc limit 2)
+      and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end)
     limit 1
   ), current_material as (
     select m.id,m.project_id,m.content_json,m.plain_text
