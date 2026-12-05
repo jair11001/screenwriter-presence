@@ -251,8 +251,8 @@ assert.ok(html.includes('templateId:m.material_type||m.title') && html.includes(
 assert.ok(html.includes('"内容主题与叙事视角":"本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点"'), 'Vlog theme material guidance must match its actual fields')
 assert.ok(html.includes('镜号 · 时长 · 景别 · 运动方式 · 画面内容 · 光线 · 现场/同期声 · 补拍备注') && html.includes('镜头编号 · 时长 · 景别与运动 · 画面动作 · 产品露出 · 光线色彩 · 声音音乐 · 字幕备注'), 'Vlog and advertising shot guidance must match the full rendered shot fields')
 const rendererObjectStart = appScript.indexOf('var KIND=')
-const rendererObjectEnd = appScript.indexOf('};\\nfunction meter()',rendererObjectStart)
-const materialRenderers = vm.runInNewContext(appScript.slice(rendererObjectStart,rendererObjectEnd+2)+';KIND')
+const rendererObjectEnd = appScript.indexOf('function meter()',rendererObjectStart)
+const rendererNames = new Set([...appScript.slice(rendererObjectStart,rendererObjectEnd).matchAll(/^\\s*([A-Za-z_$][\\w$]*):function/gm)].map(match=>match[1]))
 const rendererGeneralStart = appScript.indexOf('var MATERIAL_TEMPLATE_RENDERERS=')
 const rendererGeneralEnd = appScript.indexOf(';\\nvar MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT',rendererGeneralStart)
 const rendererGeneralMap = vm.runInNewContext(appScript.slice(rendererGeneralStart,rendererGeneralEnd+1)+';MATERIAL_TEMPLATE_RENDERERS')
@@ -261,7 +261,7 @@ const rendererProjectEnd = appScript.indexOf(';\\nfunction materialRenderer',ren
 const rendererProjectMap = vm.runInNewContext(appScript.slice(rendererProjectStart,rendererProjectEnd+1)+';MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT')
 const missingMaterialRenderers = Object.entries(projectMaterialTemplates).flatMap(([projectType,names]) => names.flatMap(title => {
   const key = rendererProjectMap[projectType]?.[title] || rendererGeneralMap[title] || materialKinds[title] || 'notes'
-  return typeof materialRenderers[key] === 'function' ? [] : [{projectType,title,key}]
+  return rendererNames.has(key) ? [] : [{projectType,title,key}]
 }))
 assert.equal(Object.values(projectMaterialTemplates).reduce((count,names)=>count+names.length,0),158,'the full project template catalogue must be covered by the renderer audit')
 assert.deepEqual(missingMaterialRenderers,[],'every material in every project category must resolve to an existing renderer')
