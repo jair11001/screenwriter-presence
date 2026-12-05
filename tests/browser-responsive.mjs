@@ -154,10 +154,10 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
-  await page.waitForSelector('#skin-switch', { state: 'visible' })
+  assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForSelector('#typ .slate-source', { timeout: 5_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 10, 'login typewriter must randomly select from ten classic-film scene recreations')
-  assert.equal(await page.locator('.cred a').getAttribute('href'), 'https://jszc2023.pages.dev/', 'login production credit must link to 晋师在场')
+  assert.equal(await page.locator(".global-credit").count(), 1, "production credit must be a single global footer link")
 
   assert.equal(await page.locator('#em').count(), 1, 'login email field must exist')
   assert.equal(await page.locator('#pw').count(), 1, 'login password field must exist')
@@ -194,13 +194,16 @@ try {
   await page.locator('[data-m="register"]').click()
   assert.equal(await page.locator('[data-m="register"]').getAttribute('class'), 'on',
     'registration tab must respond to interaction')
+  assert.equal(await page.locator("#professional-identity-field").isVisible(), true, "registration identity must appear only in registration mode")
   await page.locator('[data-m="login"]').click()
+  assert.equal(await page.locator("#professional-identity-field").isVisible(), false, "login must not request the registration identity again")
 
   // Authenticate as the isolated QA identity and exercise the real app shell.
   await page.locator('#em').fill(QA_ACCOUNT.email)
   await page.locator('#pw').fill(QA_ACCOUNT.password)
   await page.locator('#ab').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  await page.waitForSelector("#skin-switch", { state: "visible" })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
   await page.waitForSelector('#np', { state: 'visible' })
 
