@@ -191,14 +191,20 @@ app.get('/api/admin/metrics', async c => {
   const configuredLimit=Number(c.env.ADMIN_STORAGE_LIMIT_BYTES??0)
   const storageLimitBytes=Number.isFinite(configuredLimit)&&configuredLimit>0?Math.floor(configuredLimit):null
   const remainingBytes=storageLimitBytes===null?null:Math.max(0,storageLimitBytes-usedBytes)
+  const totalProjects=Number(row.total_projects??0)
+  const totalProjectQuota=Number(row.total_project_quota??0)
+  const remainingProjectSlots=Math.max(0,totalProjectQuota-totalProjects)
   return c.json({
     totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
-    totalProjects:Number(row.total_projects??0),totalMaterials:Number(row.total_materials??0),
-    totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
+    totalProjects,totalProjectQuota,remainingProjectSlots,
+    totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
     estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/24),
     estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(24*30000)),
-    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。',
+    storageBreakdown:{projectsTableBytes:Number(row.projects_table_bytes??0),materialsTableBytes:Number(row.materials_table_bytes??0),scenesTableBytes:Number(row.scenes_table_bytes??0),workbenchTableBytes:Number(row.workbench_table_bytes??0),workbenchRevisionsTableBytes:Number(row.workbench_revisions_table_bytes??0),materialContentBytes:Number(row.material_content_bytes??0),sceneContentBytes:Number(row.scene_content_bytes??0),workbenchPayloadBytes:Number(row.workbench_payload_bytes??0)},
+    workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。数据库套餐上限只在配置 ADMIN_STORAGE_LIMIT_BYTES 后显示；未配置时不推测供应商套餐余量。',
+    projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；每个账户配额由管理员单独设置，系统上限为6个。',
     latestProjectUpdate:row.latest_project_update
   })
 })
