@@ -14665,6 +14665,14 @@
           ]
         },
         {
+          "year": 1933,
+          "edition": "1933年（未举办）",
+          "jury": "当年未举办电影节。",
+          "theme": "首届影展后未举行当届活动。",
+          "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
+          "films": []
+        },
+        {
           "year": 1934,
           "edition": "第2届（1934）",
           "jury": "评审机制按当届历史规则执行；完整评委名单待补。",
@@ -14931,6 +14939,30 @@
               "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival"
             }
           ]
+        },
+        {
+          "year": 1943,
+          "edition": "1943年（未举办）",
+          "jury": "当年未举办电影节。",
+          "theme": "第二次世界大战期间未举办电影节。",
+          "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
+          "films": []
+        },
+        {
+          "year": 1944,
+          "edition": "1944年（未举办）",
+          "jury": "当年未举办电影节。",
+          "theme": "第二次世界大战期间未举办电影节。",
+          "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
+          "films": []
+        },
+        {
+          "year": 1945,
+          "edition": "1945年（未举办）",
+          "jury": "当年未举办电影节。",
+          "theme": "第二次世界大战期间未举办电影节。",
+          "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival",
+          "films": []
         },
         {
           "year": 1946,
@@ -16939,11 +16971,11 @@
       "subcategory": "国际综合竞赛",
       "section": "电影节展",
       "sortOrder": 20,
-      "historicalArchiveNote": "已补录1932—2010年威尼斯双年展官方历史页可查的金狮奖及其历史前身奖项；1932年观众投票、1934—1942年Coppa Mussolini、1946—1948年威尼斯国际大奖、1949年后主要奖项分别保留历史性质。对官方历史页未提供明确届次编号的1949—2010年条目不再推算届次号。",
+      "historicalArchiveNote": "已建立1932—2026年年度时间轴：1933、1943—1945年未举办；1940—1942年战时仍举办并颁发Coppa Mussolini；1946—1948年恢复后颁发国际大奖；1953、1956年未颁发金狮奖；1969—1979年未颁发金狮奖。1932—2010历史奖项名称依官方历史页保留，2011—2026补录金狮奖及沃尔庇杯演员奖。",
       "historyCoverage": {
         "startYear": 1932,
         "endYear": 2026,
-        "recordedYears": 91,
+        "recordedYears": 95,
         "source": "La Biennale di Venezia official historical archive",
         "sourceUrl": "https://www.labiennale.org/en/history-venice-film-festival"
       }
