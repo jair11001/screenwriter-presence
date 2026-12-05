@@ -2323,8 +2323,8 @@ var ACHIEVEMENT_AWARDS=[
  {id:"magnolia",name:"上海电视节白玉兰奖",symbol:"玉",kind:"magnolia"},
  {id:"golden-eagle",name:"中国电视金鹰奖",symbol:"鹰",kind:"eagle"},
  {id:"feitian",name:"中国电视剧飞天奖",symbol:"天",kind:"feitian"},
- {id:"lu-xun",name:"鲁迅文学奖",symbol:"文",kind:"book"},
- {id:"mao-dun",name:"茅盾文学奖",symbol:"茅",kind:"book"},
+ {id:"lu-xun",name:"鲁迅文学奖",symbol:"文",kind:"lu-xun"},
+ {id:"mao-dun",name:"茅盾文学奖",symbol:"茅",kind:"mao-dun"},
  {id:"five-one",name:"精神文明建设“五个一工程”奖",symbol:"一",kind:"star"}
 ];
 var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null;
@@ -2351,6 +2351,8 @@ function achievementTrophySvg(kind,symbol){
   eagle:'<path d="M60 38 C48 30 39 35 31 47 C44 43 49 51 60 61 C71 51 76 43 89 47 C81 35 72 30 60 38 Z M60 61 L54 73 L66 73 Z"/>',
   feitian:'<path d="M38 63 C52 59 45 45 59 39 C73 33 75 48 62 54 C52 59 59 70 77 65 M42 72 C57 69 62 78 78 72"/>',
   book:'<path d="M39 36 Q49 32 60 40 Q71 32 81 36 V70 Q70 66 60 74 Q50 66 39 70 Z M60 40 V74"/>',
+  'lu-xun':'<path d="M60 28 L60 72 M50 40 L60 30 L70 40 M49 52 L60 42 L71 52 M48 65 H72 M43 77 H77"/>',
+  'mao-dun':'<path d="M39 36 Q49 32 60 40 Q71 32 81 36 V70 Q70 66 60 74 Q50 66 39 70 Z M60 40 V74 M47 50 H55 M65 50 H73 M47 59 H55 M65 59 H73"/>',
   star:'<path d="M60 28 L67 47 L87 48 L71 60 L77 80 L60 68 L43 80 L49 60 L33 48 L53 47 Z"/>',
   cannes:'<path d="M60 78 C49 65 45 53 48 40 C52 46 56 48 60 49 C64 43 69 34 76 27 C76 43 82 53 76 65 C72 73 66 77 60 78 Z M58 48 C50 40 43 35 34 32 C39 44 45 52 56 59 M64 46 C73 39 82 36 91 37 C83 48 75 55 66 60 M60 29 L56 17 L63 22 L69 14 L67 31"/>',
   venice:'<path d="M43 39 C50 28 70 28 77 39 L73 58 C69 69 51 69 47 58 Z M43 42 L30 31 L34 51 L46 55 M77 42 L90 31 L86 51 L74 55 M52 46 L60 52 L68 46 M56 62 V78 H64 V62"/>',
@@ -2363,7 +2365,7 @@ function achievementTrophySvg(kind,symbol){
   cannes:'<path class="trophy-cup" d="M60 100 C43 84 34 67 39 45 C46 57 54 62 60 65 C68 52 76 37 87 24 C86 49 96 66 84 84 C78 94 68 99 60 100 Z M55 62 C42 47 29 40 17 38 C26 57 38 70 53 78 M67 58 C81 45 96 41 108 44 C96 62 82 74 68 80 M60 31 L55 13 L64 22 L72 9 L68 36"/>',
   venice:'<path class="trophy-cup" d="M34 45 L22 25 L42 34 L52 20 L60 33 L70 20 L80 34 L99 25 L87 45 L84 66 C78 84 42 84 36 66 Z M35 48 L13 41 L28 61 L42 63 M85 48 L107 41 L92 61 L78 63 M51 50 L60 57 L69 50 M55 80 V100 H65 V80"/>',
   berlin:'<path class="trophy-cup" d="M44 39 L36 23 L51 30 Q60 25 69 30 L84 23 L76 40 Q87 52 78 70 Q72 83 60 83 Q48 83 42 70 Q33 52 44 39 Z M50 53 H54 M66 53 H70 M55 65 Q60 70 65 65 M50 80 L45 101 H75 L70 80"/>',
-  oscars:'<path class="trophy-cup" d="M60 21 C50 21 46 33 52 41 L48 55 L54 61 L49 91 H71 L66 61 L72 55 L68 41 C74 33 70 21 60 21 Z M54 49 L42 57 L52 66 M66 49 L78 57 L68 66 M48 94 H72 V101 H48 Z"/>',
+  oscar:'<path class="trophy-cup" d="M60 21 C50 21 46 33 52 41 L48 55 L54 61 L49 91 H71 L66 61 L72 55 L68 41 C74 33 70 21 60 21 Z M54 49 L42 57 L52 66 M66 49 L78 57 L68 66 M48 94 H72 V101 H48 Z"/>',
   pingtan:'<path class="trophy-cup" d="M25 44 L60 22 L95 44 V79 H25 Z M37 52 H83 V70 H37 Z M45 59 H75 M60 52 V70 M17 85 H103 V93 H17 Z"/>'
  
   rooster:'<path class="trophy-cup" d="M49 81 C38 72 39 57 50 49 L45 34 L57 40 L67 28 L69 46 C82 53 81 69 68 76 L74 94 H49 Z M68 36 L82 31 L76 45 M47 55 L33 49 L41 64 M49 94 H75 V103 H49 Z"/>',
@@ -2383,10 +2385,12 @@ function achievementTrophySvg(kind,symbol){
   eagle:'<path class="trophy-cup" d="M60 38 C43 20 26 24 12 43 C31 40 42 53 60 72 C78 53 89 40 108 43 C94 24 77 20 60 38 Z M60 72 L48 94 L60 88 L72 94 Z M43 91 H77 V102 H43 Z"/>',
   feitian:'<path class="trophy-cup" d="M28 76 C48 70 40 49 59 39 C77 29 87 45 70 56 C54 67 59 82 91 71 C78 92 56 95 42 84 C36 80 31 78 28 76 Z M42 39 C32 27 37 17 49 14 C46 26 52 31 59 34 M67 58 C81 49 93 48 106 53 C91 59 84 69 72 79 M45 96 H75 V104 H45 Z"/>',
   book:'<path class="trophy-cup" d="M22 28 Q42 20 60 34 Q78 20 98 28 V87 Q77 79 60 94 Q43 79 22 87 Z M60 34 V94 M31 42 Q45 39 54 48 M31 55 Q45 52 54 61 M89 42 Q75 39 66 48 M89 55 Q75 52 66 61 M43 95 H77 V105 H43 Z"/>',
-  star:'<path class="trophy-cup" d="M60 14 L72 43 L104 45 L79 65 L88 98 L60 79 L32 98 L41 65 L16 45 L48 43 Z M51 83 V103 H69 V83 Z"/>'
+  star:'<path class="trophy-cup" d="M60 14 L72 43 L104 45 L79 65 L88 98 L60 79 L32 98 L41 65 L16 45 L48 43 Z M51 83 V103 H69 V83 Z"/>',
+  'lu-xun':'<path class="trophy-cup" d="M59 18 C48 28 47 39 54 49 L48 87 H72 L66 49 C73 39 72 28 61 18 L60 9 Z M43 91 H77 V101 H43 Z"/>',
+  'mao-dun':'<path class="trophy-cup" d="M25 29 Q43 20 60 34 Q77 20 95 29 V83 Q76 77 60 91 Q44 77 25 83 Z M60 34 V91 M34 42 H51 M69 42 H86 M34 56 H51 M69 56 H86 M42 94 H78 V104 H42 Z"/>'
 };
  var defaultCup='<path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/>';
- var mark=["cannes","venice","berlin","oscars","pingtan"].indexOf(kind)>=0?"":'<text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text>';
+ var mark=["cannes","venice","berlin","oscar","pingtan"].indexOf(kind)>=0?"":'<text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text>';
  return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><defs><linearGradient id="trophy-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".28" stop-color="#d5aa56"/><stop offset=".58" stop-color="#fff0bd"/><stop offset="1" stop-color="#8d6128"/></linearGradient></defs><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/>'+(shells[kind]||defaultCup)+'<g class="trophy-motif trophy-motif-'+kind+'">'+(motifs[kind]||'')+'</g>'+mark+'<path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'
 }
 function openAchievementEditor(award,records){
