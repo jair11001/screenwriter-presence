@@ -512,18 +512,22 @@ try {
   // Verify neutral defaults and empty-workspace behavior in both production
   // and pitch workspaces before writing any data.
   await page.locator('[data-view="s-production"]').click()
-  await page.waitForSelector('#s-production:not([hidden]) [data-wb-category]', { timeout: 15_000 })
+  await page.waitForSelector('#s-production:not([hidden]) [data-wb-project]', { timeout: 15_000 })
   assert.equal(await page.locator('[data-wb-active]').count(), 0, 'production must not render a current-sheet selector')
   assert.equal(await page.locator('text=当前工作表').count(), 0, 'production must remove the current-sheet label')
-  assert.equal(await page.locator('[data-wb-category]').inputValue(), '电影', 'production must default to film')
+  const productionProject = await page.locator('[data-wb-project] option').filter({ hasText: '自动化 QA 项目' }).getAttribute('value')
+  assert.ok(productionProject, 'production must load the concrete project before showing forms')
+  await page.locator('[data-wb-project]').selectOption(productionProject)
+  assert.equal(await page.locator('[data-wb-category]').inputValue(), '短视频/Vlog', 'production category must derive from the selected Vlog project')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must wait for a template choice')
-  await page.locator('[data-wb-template]').selectOption('film-budget')
+  await page.locator('[data-wb-template]').selectOption('short-budget')
   await page.waitForSelector('.wb-sheet-editor [data-meta="date"]', { timeout: 5_000 })
   assert.equal(await page.locator('[data-wb-action="create"]').count(), 0, 'production must not expose a separate create worksheet action')
   assert.equal(await page.locator('[data-wb-action="clear"]').count(), 1, 'production must replace delete/create with a clear action')
   assert.equal(await page.locator('[data-wb-name]').count(), 0, 'production must not ask for a worksheet name')
-  assert.equal(await page.locator('.wb-guidance-row').count(), 0, 'production must not render a separate guidance row')
-  assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production table must not show any filling hints')
+  assert.equal(await page.locator('.wb-guidance-row').count(), 1, 'production must render one consolidated field-guidance row')
+  assert.equal(await page.locator('.wb-guidance-row td').count(), 10, 'each worksheet column must have one guidance cell')
+  assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production must not repeat guidance in input placeholders')
   assert.equal(await page.locator('[data-wb-action="export"]').count(), 1, 'production must expose one export action')
   assert.equal(await page.locator('.production-sheet-actions button').count(), 5, 'all five production actions must share one row')
   assert.equal(await page.locator('.production-sheet-actions [data-wb-status="production"]').count(), 1, 'cloud status must share the action row')
@@ -767,7 +771,8 @@ try {
           const meta = Array.from(editor.querySelectorAll('.wb-meta-grid label'))
           const table = editor.querySelector('.wb-data-table')
           const wrap = editor.querySelector('.wb-table-wrap')
-          const rows = Array.from(editor.querySelectorAll('.wb-data-table tbody tr'))
+          const rows = Array.from(editor.querySelectorAll('.wb-data-table tbody tr[data-row]'))
+          const guidanceRow = editor.querySelector('.wb-guidance-row')
           return {
             width: editor.clientWidth,
             scrollWidth: editor.scrollWidth,
@@ -781,6 +786,7 @@ try {
             rowCount: rows.length,
             rowWidths: rows.map(row => row.getBoundingClientRect().width),
             rowDisplay: rows[0] ? getComputedStyle(rows[0]).display : '',
+            guidanceRowDisplay: guidanceRow ? getComputedStyle(guidanceRow).display : '',
             cellCount: rows[0]?.querySelectorAll('td').length || 0,
             cellLabels: rows[0] ? Array.from(rows[0].querySelectorAll('td')).map(cell => getComputedStyle(cell, '::before').content) : [],
           }
@@ -789,7 +795,7 @@ try {
         const sheet = productionLayout[0]
         assert.ok(sheet.headingVisible && sheet.descriptionVisible,
           'production worksheet must retain its title and template explanation at ' + width + 'px')
-        assert.equal(sheet.metaCount, 3, 'production worksheet must retain all three project metadata fields')
+        assert.equal(sheet.metaCount, 4, 'production worksheet must retain project identity, project type, form date and preparer metadata')
         assert.ok(sheet.metaVisible && sheet.tableVisible && sheet.rowCount > 0,
           'production worksheet must retain readable metadata and table rows at ' + width + 'px')
         assert.ok(sheet.width > 0 && sheet.scrollWidth <= sheet.width + 1,
@@ -797,6 +803,8 @@ try {
         assert.ok(sheet.rowWidths.every(rowWidth => rowWidth > 0),
           'production worksheet rows must remain laid out at ' + width + 'px')
         if (width <= 760) {
+          assert.equal(sheet.guidanceRowDisplay, 'flex',
+            'the guidance row must remain a horizontally scrollable hint strip on mobile at ' + width + 'px')
           assert.equal(sheet.rowDisplay, 'grid',
             'production table rows must become compact field cards on mobile at ' + width + 'px')
           assert.ok(sheet.cellLabels.every(label => label && label !== 'none'),

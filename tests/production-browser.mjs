@@ -71,9 +71,18 @@ try {
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 20_000 })
 
   await page.locator('[data-view="s-production"]').click()
-  await page.waitForSelector('#s-production:not([hidden]) [data-wb-category]', { timeout: 20_000 })
-  assert.equal(await page.locator('[data-wb-category]').inputValue(), '电影', 'production must default to film')
-  assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must wait for a template selection')
+  await page.waitForSelector('#s-production:not([hidden]) [data-wb-project]', { timeout: 20_000 })
+  const productionProject = await page.locator('[data-wb-project] option').filter({ hasText: '生产环境隔离 QA 项目' }).getAttribute('value')
+  assert.ok(productionProject, 'production must load the concrete project archive before presenting forms')
+  await page.locator('[data-wb-project]').selectOption(productionProject)
+  assert.equal(await page.locator('[data-wb-category]').inputValue(), '电影', 'production category must derive from the selected project type')
+  assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must wait for a worksheet selection after project selection')
+  await page.locator('[data-wb-template]').selectOption('film-shotlist')
+  await page.waitForSelector('.wb-sheet-editor [data-cell="duration"]', { timeout: 5_000 })
+  assert.equal(await page.locator('.wb-sheet-editor [data-cell="duration"]').getAttribute('type'), 'number', 'shot duration must be a numeric field with its unit in the column heading')
+  await page.locator('[data-wb-template]').selectOption('common-call-sheet')
+  await page.waitForSelector('.wb-sheet-editor [data-cell="callTime"]', { timeout: 5_000 })
+  assert.equal(await page.locator('.wb-sheet-editor [data-cell="callTime"]').getAttribute('type'), 'time', 'call-sheet call times must use time inputs')
   await page.locator('[data-wb-template]').selectOption('film-budget')
   await page.waitForSelector('.wb-sheet-editor [data-meta="date"]', { timeout: 5_000 })
   assert.equal(await page.locator('[data-wb-action="create"]').count(), 0, 'template selection must immediately show the sheet')
@@ -82,13 +91,35 @@ try {
   assert.equal(await page.locator('[data-wb-action="export"]').count(), 1, 'production must expose only one export action')
   assert.equal(await page.locator('.production-sheet-actions button').count(), 5, 'all five production actions must share one row')
   assert.equal(await page.locator('.production-sheet-actions [data-wb-status="production"]').count(), 1, 'cloud status must share the action row')
-  assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production must not show filling hints')
+  assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production must not use repeated placeholder hints')
+  assert.equal(await page.locator('.wb-guidance-row td').count(), 8, 'each production column must have exactly one guidance cell in the first table row')
   assert.equal(await page.locator('.wb-sheet-heading span').count(), 0, 'production sheet must not repeat the category micro-label')
+  await page.locator('[data-cell="quantity"][data-row="0"]').fill('2')
+  await page.locator('[data-cell="unitPrice"][data-row="0"]').fill('1200')
+  assert.match(await page.locator('tbody tr[data-row="0"] .wb-amount').textContent(), /2,400/, 'budget amounts must calculate quantity multiplied by unit price')
+  const exportMatrix = await page.evaluate(() => {
+    const sheet = window.wbData.production.sheets.find(item => item.id === window.wbData.production.activeId)
+    return window.wbExportMatrix(sheet, window.wbTemplate(sheet.category, sheet.templateId)).rows.slice(0, 7)
+  })
+  assert.ok(exportMatrix[0].includes('生产环境隔离 QA 项目'), 'exports must include the selected project identity')
+  assert.deepEqual(exportMatrix[4].slice(0, 3), ['预算科目', '项目/明细', '单位'], 'exports must include the matching template column headers')
+  assert.ok(exportMatrix[5][0].length > 0, 'exports must include per-column filling guidance')
+  assert.equal(exportMatrix[6][5], 2400, 'exported budget rows must include calculated amounts')
+  const csvContent = await page.evaluate(() => {
+    const sheet = window.wbData.production.sheets.find(item => item.id === window.wbData.production.activeId)
+    const original = window.wbDownloadFile
+    window.__capturedExport = null
+    window.wbDownloadFile = (name, mime, data) => { window.__capturedExport = { name, mime, data } }
+    window.wbDownloadCsv(sheet)
+    window.wbDownloadFile = original
+    return window.__capturedExport.data
+  })
+  assert.ok(csvContent.includes('生产环境隔离 QA 项目') && csvContent.includes('预算科目') && csvContent.includes('填写'), 'CSV must include project metadata, table headers and guidance row')
   assert.equal(await page.locator('text=参考规范与使用说明').count(), 0, 'production must remove the reference guidance section')
   const dateRange = await page.locator('[data-meta="date"]').evaluate(node => ({ type: node.type, min: node.min, max: node.max, expected: window.wbDateBounds() }))
   assert.equal(dateRange.type, 'date')
-  assert.equal(dateRange.min, dateRange.expected.min, 'date picker must start at the current local date')
-  assert.equal(dateRange.max, dateRange.expected.max, 'date picker must end thirty years from the current local date')
+  assert.equal(dateRange.min, '1900-01-01', 'production records must allow historical dates')
+  assert.equal(dateRange.max, dateRange.expected.max, 'date picker must allow dates up to thirty years ahead')
   await page.locator('[data-wb-action="export"]').click()
   assert.equal(await page.locator('#wb-export-kind option').count(), 4, 'export must allow the user to choose a format')
   await page.locator('#wb-export-cancel').click()
@@ -122,6 +153,13 @@ try {
     return response.json()
   })
   assert.ok(!JSON.stringify(clearedProduction.payload || {}).includes('生产 API QA 测试费用'), 'clear must persist the emptied worksheet without deleting its template')
+  await page.locator('[data-wb-template]').selectOption('common-cashflow')
+  await page.waitForSelector('.wb-sheet-editor [data-cell="opening"]', { timeout: 5_000 })
+  assert.equal(await page.locator('.wb-sheet-editor [data-cell="opening"]').getAttribute('type'), 'number', 'cash-flow opening balance must be numeric and expressed in RMB')
+  assert.equal(await page.locator('.wb-sheet-editor [data-cell="dueDate"]').getAttribute('type'), 'date', 'cash-flow payment dates must use a date input')
+  const projectCategories = await page.evaluate(() => Object.keys(window.WB_PROJECT_CATEGORY))
+  for (const type of ['电影', '短片', '电视剧', '网络剧', '网络微短剧', '纪录片', '动画', '综艺', 'Vlog', '广告短片', '话剧', '戏曲剧本', '音乐剧', '广播剧']) assert.ok(projectCategories.includes(type), 'production must map project type ' + type)
+  assert.deepEqual(await page.evaluate(() => Object.entries(window.SCRIPT_FORMATS).filter(([, format]) => !format.paged).map(([type]) => type)), [], 'every script category must display A4 pages')
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 20_000 })
@@ -197,6 +235,12 @@ try {
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 20_000 })
+    if (view === 's-festivals') {
+      await page.waitForSelector('.festival-card', { timeout: 20_000 })
+      const descriptions = await page.locator('.festival-card p').allTextContents()
+      assert.ok(descriptions.some(text => text.length > 0), 'festival catalogue must show award-specific definitions')
+      assert.ok(descriptions.every(text => !/可结合奖项设置|历届资料用于了解其定位|参评前请以官网当届章程/.test(text)), 'festival descriptions must remove generic submission disclaimers')
+    }
     for (const width of [390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       const metrics = await page.locator(selector).evaluate(node => {

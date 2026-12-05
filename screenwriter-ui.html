@@ -468,12 +468,12 @@ function openResources(){
 }
 
 /* ---------- 制片专区与创投专区 ---------- */
-var wbData={production:{sheets:[],activeId:"",composerCategory:"电影",composerTemplateId:""},pitch:{target:"",stage:"",track:"",projectTitle:"",fields:{}}};
+var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:""},pitch:{target:"",stage:"",track:"",projectTitle:"",fields:{}}};
 var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbSaveTimers={},wbSaveChains={production:Promise.resolve(),pitch:Promise.resolve()};
 var WB_PRODUCTION_TEMPLATES={
  "电影":[
   {id:"film-budget",name:"电影制作预算表",desc:"按开发、筹备、拍摄、后期、交付与宣发拆分成本中心；金额按数量×单价核算。",cols:[["category","预算科目"],["item","项目/明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["note","备注"]]},
-  {id:"film-stripboard",name:"电影顺场与拍摄计划表",desc:"从剧本场次出发统筹日夜、内外景、页数、演员及拍摄条件；不替代正式通告单。",cols:[["scene","场次号"],["day","日/夜"],["intExt","内/外景"],["location","场景/地点"],["pages","页数/长度"],["cast","主要演员"],["extras","群演/特约"],["props","道具/服化/置景"],["special","特殊拍摄条件"],["shootDay","计划拍摄日"],["note","备注"]]},
+  {id:"film-stripboard",name:"电影顺场与拍摄计划表",desc:"从剧本场次出发统筹日夜、内外景、页数、演员及拍摄条件；不替代正式通告单。",cols:[["scene","场次号"],["day","日/夜"],["intExt","内/外景"],["location","场景/地点"],["pages","页数（按1/8页计）"],["cast","主要演员"],["extras","群演/特约"],["props","道具/服化/置景"],["special","特殊拍摄条件"],["shootDay","计划拍摄日"],["note","备注"]]},
   {id:"film-call",name:"电影拍摄通告单",desc:"按拍摄日向剧组传达集合、场次、演员到场、交通、部门联络与现场安全信息。",cols:[["time","时间"],["scene","场次"],["location","拍摄地点/集合点"],["cast","演员/到场人员"],["action","拍摄内容/工作事项"],["transport","交通/车辆"],["costume","服装化妆"],["props","道具/器材"],["contact","现场联系人"],["note","安全/天气/备注"]]},
   {id:"film-breakdown",name:"电影场景拆分与部门需求表",desc:"逐场拆分演员、群众演员、道具、服装、化妆、特效、车辆及特殊设备，供各部门确认。",cols:[["scene","场次号"],["location","场景"],["cast","演员"],["extras","群众演员"],["props","道具"],["wardrobe","服装"],["makeup","化妆"],["effects","特效/特殊设备"],["vehicle","车辆/动物"],["department","责任部门"],["note","备注"]]}
  ],
@@ -485,7 +485,7 @@ var WB_PRODUCTION_TEMPLATES={
   {id:"doc-commission",name:"纪录片委制需求与创意简报",desc:"面向品牌、企业、电视台和平台委制项目，先锁定委托目标、编辑自主权、交付规格与审看边界，避免后期才出现需求冲突。",cols:[["client","委托方/品牌/平台"],["objective","项目目标/传播任务"],["audience","目标受众/投放场景"],["subject","议题/人物/产品信息"],["facts","必须准确呈现的事实"],["editorial","编辑自主权/审稿边界"],["deliverables","交付形态/集数/时长"],["spec","画幅/语言/字幕/平台"],["rights","版权范围/地域/期限"],["review","审核节点/修改轮次"],["schedule","关键节点/负责人"],["risk","合规与声誉风险"]]},
   {id:"doc-release",name:"纪录片人物与场地授权台账",desc:"区分人物肖像与声音、场地进入、未成年人监护人同意及特殊敏感内容授权；授权范围须与实际发行渠道、地域和期限一致。",cols:[["subject","人物/机构/场地"],["type","授权类型"],["identity","身份/权利主体"],["scope","拍摄与使用范围"],["purpose","使用目的/内容范围"],["media","发行媒介/平台"],["territory","使用地域"],["term","使用期限"],["minor","未成年人/代理授权"],["risk","敏感事项/撤回风险"],["proof","签署文件/存档位置"],["note","限制条件/备注"]]},
   {id:"doc-rights",name:"纪录片档案与第三方素材版权清单",desc:"用于历史影像、照片、报刊、音乐、地图、监控、网络视频和资料库素材；逐项记录权利链、使用范围、期限及证明文件。",cols:[["asset","素材编号/名称"],["source","来源/提供方"],["holder","权利人/授权主体"],["type","素材类型"],["tc","使用时间码/时长"],["scope","授权权利/使用方式"],["media","媒介/发行平台"],["territory","授权地域"],["term","授权期限"],["fee","授权费用（元）"],["proof","合同/授权凭证"],["restriction","署名/修改/限制条件"]]},
-  {id:"doc-production",name:"纪录片制作计划与阶段进度表",desc:"兼顾作者型项目的长期跟拍、商业委制项目的交付节点和系列项目的分集制作；按阶段、成果物和责任人管理。",cols:[["stage","制作阶段"],["window","计划时间/窗口"],["deliverable","阶段成果/交付物"],["owner","责任人/部门"],["location","地点/拍摄区域"],["subject","人物/机构/对象"],["crew","团队/设备资源"],["dependency","前置条件/许可"],["status","当前状态"],["risk","延期风险/预案"],["actual","实际完成时间"],["note","备注"]]},
+  {id:"doc-production",name:"纪录片制作计划与阶段进度表",desc:"兼顾作者型项目的长期跟拍、商业委制项目的交付节点和系列项目的分集制作；按阶段、成果物和责任人管理。",cols:[["stage","制作阶段"],["window","计划时间/窗口"],["deliverable","阶段成果/交付物"],["owner","责任人/部门"],["location","地点/拍摄区域"],["subject","人物/机构/对象"],["crew","团队/设备资源"],["dependency","前置条件/许可"],["status","当前状态"],["risk","延期风险/预案"],["actual","实际完成时间","date"],["note","备注"]]},
   {id:"doc-logging",name:"纪录片拍摄日志与素材卡登记表",desc:"把拍摄日记、摄影机卡号、文件名、时间码、采访对象和备份状态关联起来，支持多机位、异地拍摄和长期项目交接。",cols:[["date","拍摄日期"],["location","地点/场景"],["camera","机位/摄影机"],["card","卡号/卷号"],["file","文件名/片段编号"],["tc","时间码/时长"],["subject","人物/事件"],["summary","内容摘要/采访主题"],["transcript","转写/标注状态"],["backup","主备份位置"],["checksum","校验/双备份状态"],["note","剪辑提示/待补拍"]]},
   {id:"doc-review",name:"纪录片后期审看与事实核查表",desc:"将粗剪、精剪、事实核查、法律审查、委托方意见与编辑边界分开记录；受访者事实核对不等于对影片拥有最终剪辑权。",cols:[["version","剪辑版本/日期"],["tc","时间码"],["claim","待核实表述/画面"],["evidence","证据/原始出处"],["subject","当事人事实核对"],["legal","法律/隐私/名誉审查"],["client","委托方意见/合同范围"],["editorial","编辑判断/最终处理"],["request","修改要求"],["owner","处理责任人"],["result","处理结果/复核"],["note","备注"]]},
   {id:"doc-delivery",name:"纪录片平台与委托方交付验收表",desc:"用于电视台、流媒体、品牌客户及影展多版本交付，逐项检查母版、音轨、字幕、片长、版权文件、元数据和验收记录。",cols:[["deliverable","交付项目/版本"],["platform","接收平台/客户"],["runtime","片长/集数"],["picture","画幅/分辨率/帧率"],["codec","编码/封装格式"],["audio","声道/响度/音轨"],["subtitle","字幕语言/格式"],["rights","音乐/素材/肖像权文件"],["metadata","片名/主创/简介/海报"],["qc","技术质检结果"],["acceptance","验收人/结果/日期"],["archive","母版与工程归档位置"]]}
@@ -495,24 +495,24 @@ var WB_PRODUCTION_TEMPLATES={
   {id:"tv-episode",name:"分集制作进度与交付表",desc:"追踪每集剧本、筹备、拍摄、粗剪、精剪、审看和交付状态，避免只用单一拍摄日程管理整季项目。",cols:[["episode","集数"],["script","剧本版本/状态"],["prep","筹备完成日"],["shoot","拍摄计划/完成日"],["edit","剪辑状态"],["review","审看意见/轮次"],["delivery","交付规格/日期"],["owner","责任人"],["risk","延期风险"]]},
   {id:"tv-breakdown",name:"电视剧分集场景拆分表",desc:"以集数—场次双层索引拆分场景、演员、群演、道具、服化、特效与跨集连续性。",cols:[["episode","集数"],["scene","场次号"],["location","场景/内外景"],["day","日/夜"],["cast","演员"],["extras","群演"],["props","道具/陈设"],["wardrobe","服化要求"],["effects","特效/特殊拍摄"],["continuity","跨集连续性提示"]]},
   {id:"tv-call",name:"电视剧拍摄日通告与演员日程",desc:"面向多集并行拍摄，记录当日场次、演员到离场、妆造、转场、车辆和部门联络。",cols:[["date","拍摄日期"],["time","时间/集合"],["scene","集数/场次"],["cast","演员及到场时间"],["location","地点/转场"],["makeup","妆造安排"],["transport","车辆/交通"],["department","部门任务"],["contact","现场联系人"],["note","备注"]]},
-  {id:"tv-daily",name:"电视剧拍摄日报与成本偏差表",desc:"以拍摄日为单位记录计划与实际完成量、超时、延期、临时支出及安全事项，为整季进度与预算滚动控制提供依据。",cols:[["date","拍摄日期/组别"],["planned","计划集数/场次"],["actual","实际完成场次"],["pages","完成页数/时长"],["cast","到场/缺席演员"],["overtime","加班/超时情况"],["delay","延期原因/影响"],["extraCost","临时增支（元）"],["safety","安全/事故/许可情况"],["nextDay","次日计划/风险"],["producer","制片负责人"],["note","备注"]]}
+  {id:"tv-daily",name:"电视剧拍摄日报与成本偏差表",desc:"以拍摄日为单位记录计划与实际完成量、超时、延期、临时支出及安全事项，为整季进度与预算滚动控制提供依据。",cols:[["date","拍摄日期/组别"],["planned","计划集数/场次"],["actual","实际完成场次"],["pages","完成页数（按1/8页计）"],["cast","到场/缺席演员"],["overtime","加班/超时情况"],["delay","延期原因/影响"],["extraCost","临时增支（元）"],["safety","安全/事故/许可情况"],["nextDay","次日计划/风险"],["producer","制片负责人"],["note","备注"]]}
  ],
  "网络剧/微短剧":[
   {id:"web-budget",name:"网络剧/微短剧项目预算表",desc:"适配多集、短周期、集中拍摄的项目，区分单集可变成本、整季固定成本、平台交付及宣发费用。",cols:[["category","成本中心"],["episode","集数/批次"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["platform","平台/渠道"],["note","备注"]]},
-  {id:"web-episode",name:"微短剧分集节奏与制作矩阵",desc:"将集数、时长、钩子、场景复用、人物出场和拍摄批次放在同一张矩阵中，服务竖屏/横屏连续叙事。",cols:[["episode","集数"],["duration","目标时长"],["hook","开场钩子/结尾钩子"],["plot","本集关键事件"],["location","场景/复用组"],["cast","出场人物"],["batch","拍摄批次"],["status","剧本/拍摄/剪辑状态"],["note","备注"]]},
-  {id:"web-batch",name:"网络剧集中拍摄批次计划",desc:"按场景复用和演员档期组织拍摄批次，同时记录跨集连续性、服化道状态与转场成本。",cols:[["batch","批次"],["date","日期"],["episodeScene","集数/场次范围"],["location","场景组"],["cast","演员/档期"],["set","置景/道具"],["wardrobe","服装连续性"],["crew","执行部门"],["duration","预计工时"],["risk","风险/预案"]]},
+  {id:"web-episode",name:"微短剧分集节奏与制作矩阵",desc:"将集数、时长、钩子、场景复用、人物出场和拍摄批次放在同一张矩阵中，服务竖屏/横屏连续叙事。",cols:[["episode","集数"],["duration","目标时长（分钟）"],["hook","开场钩子/结尾钩子"],["plot","本集关键事件"],["location","场景/复用组"],["cast","出场人物"],["batch","拍摄批次"],["status","剧本/拍摄/剪辑状态"],["note","备注"]]},
+  {id:"web-batch",name:"网络剧集中拍摄批次计划",desc:"按场景复用和演员档期组织拍摄批次，同时记录跨集连续性、服化道状态与转场成本。",cols:[["batch","批次"],["date","日期"],["episodeScene","集数/场次范围"],["location","场景组"],["cast","演员/档期"],["set","置景/道具"],["wardrobe","服装连续性"],["crew","执行部门"],["duration","预计工时（小时）"],["risk","风险/预案"]]},
   {id:"web-delivery",name:"平台成片交付与审核问题表",desc:"逐集管理画幅、分辨率、帧率、字幕、音轨、片头片尾、敏感内容修改及平台反馈。",cols:[["episode","集数/版本"],["aspect","画幅/分辨率"],["frame","帧率/编码"],["subtitle","字幕/语言"],["audio","音轨/响度"],["opening","片头片尾/包装"],["review","平台审核意见"],["revision","修改内容/责任人"],["delivery","提交时间/结果"]]},
   {id:"web-regulatory",name:"微短剧备案公示与发行许可台账",desc:"按2026年《微短剧发展管理办法》管理一类微短剧备案公示、制作机构资质、内容审核和发行许可；其他类别按适用规定及属地细则记录，不把一类流程套用于所有项目。",cols:[["title","剧名/项目编号"],["class","微短剧类别/适用管理类型"],["producer","制作机构/许可证号"],["filing","备案公示主管部门"],["application","申请日期/受理编号"],["synopsis","备案梗概/版本"],["change","人物定位/故事走向变更"],["publicity","备案公示状态/日期"],["review","内容审核状态/意见"],["license","发行许可证编号/日期"],["platform","播出平台/小程序"],["rights","版权/发行授权"],["owner","申报责任人"],["note","备注/属地细则"]]}
  ],
  "动画":[
   {id:"animation-budget",name:"动画项目制作预算表",desc:"区分剧本开发、前期美术、资产制作、动画制作、渲染合成、声音后期及版本交付，适用于二维、三维与定格流程。",cols:[["category","制作环节"],["item","费用项目/资产"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["pipeline","制作方式/外包方"],["note","备注"]]},
   {id:"animation-assets",name:"动画资产制作与验收表",desc:"追踪角色、场景、道具、特效等资产从设计、建模/绘制、绑定到验收的版本与责任人。",cols:[["assetId","资产编号"],["type","角色/场景/道具/特效"],["name","资产名称"],["design","设定稿状态"],["model","建模/绘制状态"],["rig","绑定/材质状态"],["review","审核意见"],["version","版本号"],["owner","负责人"],["file","文件路径/交付物"]]},
-  {id:"animation-schedule",name:"动画镜头制作进度表",desc:"以镜头为最小制作单元，跟踪Layout、Blocking、动画、灯光、渲染、合成与返修，不用真人剧组通告替代动画流水线。",cols:[["sequence","段落/场次"],["shot","镜头号"],["duration","镜头时长"],["layout","Layout"],["animation","动画状态"],["lighting","灯光/材质"],["render","渲染状态"],["composite","合成状态"],["review","审片意见"],["owner","责任人"]]},
+  {id:"animation-schedule",name:"动画镜头制作进度表",desc:"以镜头为最小制作单元，跟踪Layout、Blocking、动画、灯光、渲染、合成与返修，不用真人剧组通告替代动画流水线。",cols:[["sequence","段落/场次"],["shot","镜头号"],["duration","镜头时长（秒）"],["layout","Layout"],["animation","动画状态"],["lighting","灯光/材质"],["render","渲染状态"],["composite","合成状态"],["review","审片意见"],["owner","责任人"]]},
   {id:"animation-qc",name:"动画镜头版本与技术质检表",desc:"记录镜头版本、帧范围、渲染参数、缺帧/穿帮/色彩问题、审片轮次及最终锁定状态。",cols:[["shot","镜头号"],["version","版本"],["frames","帧范围"],["resolution","分辨率/帧率"],["render","渲染参数/机器"],["issue","问题类型"],["description","问题描述"],["reviewer","检查人"],["status","返修/通过/锁定"],["date","检查日期"]]}
  ],
  "综艺":[
   {id:"variety-budget",name:"综艺单期制作预算表",desc:"按节目环节、嘉宾、场地、设备、演职人员、后期与宣发拆分。",cols:[["category","成本中心"],["item","费用项目/环节"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["department","负责部门"],["note","备注"]]},
-  {id:"variety-running",name:"综艺录制流程单",desc:"按时间轴编排节目环节、主持嘉宾任务、舞台提示及转场。",cols:[["time","时间码/时段"],["duration","时长"],["segment","环节名称"],["content","内容与规则"],["host","主持/嘉宾"],["stage","舞美/道具/走位"],["camera","机位/视听提示"],["director","导演/执行提示"],["note","备注"]]},
+  {id:"variety-running",name:"综艺录制流程单",desc:"按时间轴编排节目环节、主持嘉宾任务、舞台提示及转场。",cols:[["time","时间码/时段"],["duration","时长（分钟）"],["segment","环节名称"],["content","内容与规则"],["host","主持/嘉宾"],["stage","舞美/道具/走位"],["camera","机位/视听提示"],["director","导演/执行提示"],["note","备注"]]},
   {id:"variety-call",name:"综艺录制通告单",desc:"供嘉宾、主持人、艺人统筹及各制作部门确认录制日程。",cols:[["time","时间"],["person","嘉宾/主持/部门"],["place","集合/录制地点"],["task","工作内容"],["makeup","妆发/服装"],["transport","交通/接送"],["contact","统筹/联系人"],["note","备注"]]},
   {id:"variety-cue",name:"综艺现场执行提示表",desc:"记录录制流程中的导播口令、灯光音响、视频包装及安全提示。",cols:[["cue","提示编号"],["trigger","触发条件/时间"],["content","提示内容"],["video","视频/大屏"],["audio","音频/音乐"],["light","灯光"],["camera","机位/导播"],["operator","执行岗位"],["note","备注"]]},
   {id:"variety-release",name:"综艺嘉宾/选手肖像与内容授权台账",desc:"适用于嘉宾、选手、观众、表演者及未成年人参与的录制项目；分别核验肖像、声音、表演、个人信息及节目宣传使用范围。",cols:[["person","嘉宾/选手/出镜人"],["identity","身份/经纪或监护关系"],["appearance","肖像/声音/表演授权"],["content","录制内容/剪辑使用范围"],["platform","播出平台/宣传渠道"],["territory","使用地域"],["term","授权期限"],["promotion","节目宣传/二次剪辑范围"],["fee","劳务/权益约定"],["minor","未成年人监护人同意"],["proof","授权文件/存档"],["restriction","特殊限制/备注"]]}
@@ -520,12 +520,12 @@ var WB_PRODUCTION_TEMPLATES={
  "短视频/Vlog":[
   {id:"short-budget",name:"短视频/Vlog系列预算表",desc:"适合轻量团队按条/按期核算，覆盖选题、出镜、拍摄、剪辑、音乐素材、交通与平台运营。",cols:[["category","成本环节"],["episode","视频/期数"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["owner","执行人"],["note","备注"]]},
   {id:"short-calendar",name:"选题排期与发布日历",desc:"将选题审核、脚本、拍摄、剪辑、审校、发布时间与平台账号关联，便于连续内容生产。",cols:[["topicId","选题编号"],["topic","选题/标题"],["platform","发布平台/账号"],["format","时长/横竖屏"],["script","脚本状态"],["shoot","拍摄日期"],["edit","剪辑/审校"],["publish","计划发布时间"],["owner","负责人"],["status","发布状态"]]},
-  {id:"short-shotlist",name:"短视频拍摄脚本与镜头清单",desc:"以镜头、口播段落和素材插入点组织轻量拍摄，不强制套用电影场次拆分。",cols:[["segment","段落/口播"],["shot","镜头号"],["visual","画面/动作"],["dialogue","口播/同期声"],["duration","预计时长"],["location","地点"],["prop","道具/服装"],["asset","补充素材/B-roll"],["subtitle","字幕/屏幕文字"],["note","备注"]]},
+  {id:"short-shotlist",name:"短视频拍摄脚本与镜头清单",desc:"以镜头、口播段落和素材插入点组织轻量拍摄，不强制套用电影场次拆分。",cols:[["segment","段落/口播"],["shot","镜头号"],["visual","画面/动作"],["dialogue","口播/同期声"],["duration","预计时长（分钟）"],["location","地点"],["prop","道具/服装"],["asset","补充素材/B-roll"],["subtitle","字幕/屏幕文字"],["note","备注"]]},
   {id:"short-review",name:"短视频发布复盘与素材授权表",desc:"同时记录发布表现、评论反馈、二次剪辑许可、音乐/图片来源及内容风险，避免只看播放量。",cols:[["video","视频编号/链接"],["publish","发布时间"],["views","播放量"],["completion","完播率"],["interaction","互动数据"],["feedback","有效反馈/问题"],["music","音乐/素材来源"],["release","出镜授权"],["reuse","二次使用范围"],["next","下一步调整"]]}
  ],
  "戏曲":[
   {id:"opera-budget",name:"戏曲演出/制作预算表",desc:"覆盖排练、演出、乐队、舞美、服装砌末、场租与巡演差旅等成本。",cols:[["category","预算板块"],["item","费用项目"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["note","备注"]]},
-  {id:"opera-running",name:"戏曲折子/场次顺场表",desc:"兼顾剧目结构、行当、声腔板式、锣鼓经及舞台调度。",cols:[["sequence","折/场/出"],["title","场次/情节"],["roles","人物及行当"],["aria","唱腔/板式"],["gongs","锣鼓/音乐提示"],["stage","上下场及舞台调度"],["props","砌末/道具"],["duration","预计时长"],["note","备注"]]},
+  {id:"opera-running",name:"戏曲折子/场次顺场表",desc:"兼顾剧目结构、行当、声腔板式、锣鼓经及舞台调度。",cols:[["sequence","折/场/出"],["title","场次/情节"],["roles","人物及行当"],["aria","唱腔/板式"],["gongs","锣鼓/音乐提示"],["stage","上下场及舞台调度"],["props","砌末/道具"],["duration","预计时长（分钟）"],["note","备注"]]},
   {id:"opera-rehearsal",name:"戏曲排练通告表",desc:"用于排练厅、乐队合成、走台及演出前联排。",cols:[["time","时间段"],["place","排练地点"],["sequence","剧目/折子/场次"],["performers","演员/行当"],["music","乐队/音乐"],["director","导演/身段/音乐指导"],["costume","服装/化妆/砌末"],["task","本次排练任务"],["contact","负责人/联系方式"]]},
   {id:"opera-showcall",name:"戏曲演出执行单",desc:"用于演出日舞台监督、演员候场、乐队及舞台技术协同。",cols:[["time","时间"],["cue","场次/提示点"],["performer","演员/乐队"],["stage","舞台动作/调度"],["sound","音响/锣鼓/音乐"],["light","灯光提示"],["props","砌末/道具交接"],["manager","执行负责人"],["note","备注"]]}
  ],
@@ -537,14 +537,137 @@ var WB_PRODUCTION_TEMPLATES={
  ],
  "电影节展":[
   {id:"festival-budget",name:"电影节展项目预算表",desc:"覆盖场地、放映版权、技术设备、嘉宾差旅、评审、活动、传播与志愿者等费用。",cols:[["category","预算板块"],["item","费用项目"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["supplier","供应商/承办方"],["note","备注"]]},
-  {id:"festival-running",name:"电影节展活动运行顺场表",desc:"适用于开闭幕式、论坛、映后交流、市场活动及颁奖典礼。",cols:[["date","日期"],["time","时间"],["venue","场地"],["event","活动/单元"],["film","影片/嘉宾"],["host","主持/对谈人"],["duration","时长"],["tech","放映/灯光/音响"],["owner","现场负责人"],["note","备注"]]},
+  {id:"festival-running",name:"电影节展活动运行顺场表",desc:"适用于开闭幕式、论坛、映后交流、市场活动及颁奖典礼。",cols:[["date","日期"],["time","时间"],["venue","场地"],["event","活动/单元"],["film","影片/嘉宾"],["host","主持/对谈人"],["duration","时长（分钟）"],["tech","放映/灯光/音响"],["owner","现场负责人"],["note","备注"]]},
   {id:"festival-call",name:"电影节展工作人员通告表",desc:"用于岗位排班、嘉宾接待、媒体、放映及场地执行。",cols:[["date","日期"],["time","集合/值守时间"],["venue","场地/岗位"],["staff","工作人员"],["task","职责/任务"],["guest","对接嘉宾/团队"],["contact","联系方式"],["backup","替岗/应急联系人"],["note","备注"]]},
-  {id:"festival-screening",name:"电影节展放映排片表",desc:"用于影片排片、影厅容量、拷贝/字幕、映后交流与场务衔接。",cols:[["date","日期"],["start","开始时间"],["end","结束时间"],["venue","影厅/地点"],["film","影片名称"],["duration","片长"],["format","版本/字幕/放映格式"],["guest","主创/映后嘉宾"],["host","主持人"],["note","技术/版权/场务备注"]]},
+  {id:"festival-screening",name:"电影节展放映排片表",desc:"用于影片排片、影厅容量、拷贝/字幕、映后交流与场务衔接。",cols:[["date","日期"],["start","开始时间"],["end","结束时间"],["venue","影厅/地点"],["film","影片名称"],["duration","片长（分钟）"],["format","版本/字幕/放映格式"],["guest","主创/映后嘉宾"],["host","主持人"],["note","技术/版权/场务备注"]]},
   {id:"festival-rights",name:"电影节展影片放映授权与技术验收表",desc:"逐片核验放映权、授权地域/场次、DCP或文件版本、字幕、声道、帧率、加密KDM、测试放映与故障责任，避免将排片表当作完整版权及技术验收记录。",cols:[["film","影片/版本编号"],["rightHolder","授权方/权利人"],["rightType","放映权/宣传素材授权"],["territory","授权地域/影院范围"],["screenings","授权场次/放映日期"],["term","授权期限"],["format","DCP/文件格式/帧率"],["picture","画幅/分辨率/色彩"],["audio","声道/音轨/响度"],["subtitle","字幕语言/格式/校对"],["kdm","加密/KDM有效期"],["test","测试放映/验收结果"],["contact","技术联系人/故障预案"],["proof","授权合同/验收记录"]]},
   {id:"festival-guests",name:"电影节展嘉宾与媒体证件接待表",desc:"用于主创、评委、嘉宾、媒体与产业代表的邀请、证件、交通、住宿、采访、活动出席及紧急联络管理。",cols:[["name","姓名/机构"],["role","嘉宾类型/职务"],["invite","邀请状态/邀请函"],["credential","证件类别/证件编号"],["arrival","抵离时间/交通"],["hotel","住宿/接待人"],["schedule","活动/采访/放映安排"],["access","证件权限/场馆区域"],["contact","本人/随行联系人"],["emergency","紧急联络/特殊需求"],["consent","肖像/采访/宣传授权"],["status","确认/变更/完成状态"]]}
+ ],
+ "短片":[
+  {id:"shortfilm-budget",name:"短片制作预算表",desc:"按短片开发、集中筹备、拍摄日、后期与影展投递核算；区分固定费用与按拍摄日发生的费用。",cols:[["category","预算科目"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["note","备注"]]},
+  {id:"shortfilm-breakdown",name:"短片场景与制作要素拆分表",desc:"逐场核对演员、场地、道具、服化、器材、特殊拍摄和场景转场，服务小规模团队的集中筹备。",cols:[["scene","场次号"],["location","场景/地点"],["dayNight","日夜/时段"],["cast","演员/出镜者"],["props","道具/陈设"],["wardrobe","服装/造型"],["equipment","摄影/录音器材"],["special","特殊拍摄条件"],["owner","责任部门/人员"],["note","备注"]]},
+  {id:"shortfilm-shotlist",name:"短片镜头执行清单",desc:"按镜头记录景别、机位、运动、画面动作、声音和预计拍摄时长，便于导演与摄影组核对现场工作量。",cols:[["scene","场次/段落"],["shot","镜头号"],["size","景别"],["angle","机位/角度"],["movement","运动方式"],["visual","画面与动作"],["sound","对白/同期声/音乐"],["duration","预计时长（秒）","number"],["priority","优先级"],["status","拍摄状态"]]},
+  {id:"shortfilm-delivery",name:"短片母版与影展交付清单",desc:"统一管理片长、画幅、帧率、编码、字幕、海报、剧照、主创信息和授权文件，避免不同投递版本混用。",cols:[["version","交付版本"],["runtime","片长（分钟）","number"],["picture","画幅/分辨率"],["frameRate","帧率（fps）"],["codec","编码/封装"],["audio","声道/音轨"],["subtitle","字幕语言/格式"],["materials","海报/剧照/简介"],["rights","授权与音乐清单"],["recipient","接收方/影展"],["dueDate","交付截止日","date"],["status","验收状态"]]}
+ ],
+ "广告短片":[
+  {id:"ad-budget",name:"广告片制作与交付预算表",desc:"按创意开发、制作执行、演员/模特、场地、拍摄、后期、版本适配及媒介交付核算成本。",cols:[["category","预算环节"],["item","费用/资源明细"],["unit","计价单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["vendor","供应商/执行方"],["note","备注"]]},
+  {id:"ad-brief",name:"客户需求与创意执行简报",desc:"把客户目标转为可验收的创意与制作要求，锁定受众、传播平台、核心信息、禁用表达和审片流程。",cols:[["client","客户/品牌"],["objective","传播目标"],["audience","目标受众"],["message","核心信息/卖点"],["deliverables","交付版本/数量"],["platform","投放平台/渠道"],["duration","片长要求（秒）","number"],["aspect","画幅/比例"],["mandatory","必须出现内容"],["prohibited","禁用内容/合规限制"],["review","审片轮次/确认人"],["deadline","交付日期","date"]]},
+  {id:"ad-shotplan",name:"广告片分镜与产品露出表",desc:"逐镜头管理产品露出、品牌标识、卖点字幕、演员动作、镜头时长与客户确认状态。",cols:[["shot","镜头号"],["duration","时长（秒）","number"],["visual","画面/动作"],["product","产品/品牌露出"],["logo","Logo/包装位置"],["dialogue","对白/口播"],["supers","字幕/法务标识"],["sound","音乐/音效"],["approval","客户确认状态"],["note","备注"]]},
+  {id:"ad-version",name:"广告片多版本交付矩阵",desc:"管理横竖屏、长短版、平台比例、字幕语言、片尾信息和素材替换，避免版本错发。",cols:[["version","版本编号"],["platform","平台/投放渠道"],["duration","片长（秒）","number"],["aspect","画幅比例"],["resolution","分辨率"],["subtitle","字幕/语言"],["endCard","片尾/行动指引"],["legal","法务标识/免责声明"],["file","文件名/路径"],["qc","质检状态"],["approval","客户终审"],["delivery","交付时间","date"]]},
+  {id:"ad-clearance",name:"广告素材与商业权利核查表",desc:"核查音乐、字体、图片、商标、肖像、场地、产品外观及第三方素材的商业使用授权。",cols:[["asset","素材/权利对象"],["type","素材类型"],["holder","权利人/授权方"],["usage","使用方式/画面位置"],["media","媒介/平台"],["territory","授权地域"],["term","授权期限"],["commercial","商业使用范围"],["fee","授权费用（元）","number"],["proof","授权凭证/合同"],["status","核查状态"],["owner","经办人"]]}
+ ],
+ "音乐剧":[
+  {id:"musical-budget",name:"音乐剧制作与演出预算表",desc:"区分剧本/音乐开发、排练期、演员与乐手、舞美服化、剧场租赁、演出运营及巡演成本。",cols:[["category","预算板块"],["item","费用项目"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["supplier","供应商/部门"],["note","备注"]]},
+  {id:"musical-rehearsal",name:"音乐剧排练与合成计划表",desc:"按歌曲、场次和排练阶段组织围读、唱段排练、舞蹈排练、走台、合成与带妆彩排。",cols:[["date","日期","date"],["time","时间段"],["actScene","幕/场/唱段"],["performer","演员/声部"],["music","音乐/乐队任务"],["dance","舞蹈/调度"],["director","导演/音乐指导"],["room","排练场地"],["goal","本次目标"],["status","完成状态"]]},
+  {id:"musical-cue",name:"音乐剧音乐与舞台提示表",desc:"把音乐起止、唱段进入、灯光、音响、视频、演员走位和舞台机械提示统一到演出时间轴。",cols:[["cue","提示编号"],["trigger","台词/动作/小节触发"],["actScene","幕/场/唱段"],["musicCue","音乐/曲目/小节"],["sound","音响/扩声"],["light","灯光提示"],["video","视频/投影"],["stage","舞台机械/调度"],["operator","执行岗位"],["note","备注"]]},
+  {id:"musical-cast",name:"音乐剧演员与乐手排班表",desc:"按演出场次、角色分配、替补阵容、乐手编制和演出日期核对出勤及替补覆盖。",cols:[["date","演出日期","date"],["show","场次/场别"],["role","角色/乐器"],["performer","演员/乐手"],["cover","替补/替演"],["callTime","集合时间","time"],["warmup","热身/调音时间","time"],["checkIn","签到状态"],["contact","现场联系人"],["note","备注"]]}
+ ],
+ "广播剧":[
+  {id:"radio-budget",name:"广播剧制作预算表",desc:"按剧本开发、配音、录音棚、导演与录音、拟音、声音设计、混音、音乐版权及平台交付核算。",cols:[["category","制作环节"],["item","费用明细"],["unit","单位"],["quantity","数量","number"],["unitPrice","单价（元）","number"],["amount","金额（元）","calc"],["owner","供应商/责任人"],["note","备注"]]},
+  {id:"radio-cast",name:"广播剧配音角色与录音通告表",desc:"记录角色分配、配音演员、场次、台词页数、录音棚、集合时间及补录安排。",cols:[["episode","集数/段落"],["scene","场景/声音段落"],["role","角色/声部"],["actor","配音演员"],["pages","台词页数","number"],["callTime","录音时间","time"],["studio","录音棚/地点"],["director","配音导演"],["pickup","补录要求"],["status","录制状态"]]},
+  {id:"radio-soundlog",name:"广播剧录音与声音素材日志",desc:"追踪录音文件、场次、角色、麦克风/声道、录音版本、噪声问题、备份及补录状态。",cols:[["date","录音日期","date"],["episode","集数/场次"],["file","文件名/素材编号"],["role","角色/声部"],["take","条次/版本"],["mic","麦克风/声道"],["duration","时长（秒）","number"],["issue","噪声/表演问题"],["backup","备份位置"],["pickup","补录/剪辑备注"]]},
+  {id:"radio-cue",name:"广播剧声音提示与音乐Cue表",desc:"按时间码管理对白、旁白、环境声、拟音、音乐进入/退出、声像和混音备注。",cols:[["cue","提示编号"],["tcIn","入点时间码"],["tcOut","出点时间码"],["scene","声音场景"],["source","对白/旁白/环境声/拟音"],["asset","声音文件/曲目"],["level","音量/声像要求"],["transition","淡入淡出/转场"],["rights","版权/授权状态"],["note","混音备注"]]}
  ]
 };
+WB_PRODUCTION_TEMPLATES["其他项目"]=[];
+var WB_COMMON_TEMPLATES=[
+ {id:"common-charter",name:"项目制片总览与执行简报",desc:"建立项目目标、范围、交付物、关键岗位、资源边界、审批链和主要风险，作为各部门共享的项目基准。",cols:[["objective","项目目标/成果"],["scope","工作范围/不包含事项"],["deliverables","核心交付物"],["audience","服务对象/受众"],["owner","项目负责人"],["departments","参与部门/合作方"],["budget","批准预算（元）","number"],["startDate","计划启动日","date"],["endDate","计划完成日","date"],["approval","审批人/版本"],["risk","关键约束/风险"]]},
+ {id:"common-milestones",name:"全周期里程碑与关键路径表",desc:"从立项/签约、开发、筹备、执行、后期、验收到发行归档追踪任务依赖和责任人。",cols:[["phase","阶段"],["task","任务/里程碑"],["deliverable","验收成果"],["owner","责任人/部门"],["startDate","计划开始日","date"],["endDate","计划完成日","date"],["actual","实际完成日","date"],["dependency","前置依赖"],["status","状态"],["progress","完成度（%）","number"],["risk","延期风险/处理"]]},
+ {id:"common-meetings",name:"制片会议纪要与决策追踪表",desc:"记录会议议题、决策结论、行动项、责任人和截止时间，避免口头决定无法追溯。",cols:[["date","会议日期","date"],["meeting","会议名称/阶段"],["attendees","参会人员"],["topic","议题"],["decision","决策/结论"],["action","后续行动项"],["owner","责任人"],["dueDate","完成期限","date"],["status","跟进状态"],["reference","关联文件/版本"]]},
+ {id:"common-contacts",name:"项目人员与合作方通讯录",desc:"集中管理主创、部门负责人、供应商、场地方、客户及应急联系人；个人敏感联系方式按权限控制。",cols:[["department","部门/机构"],["role","岗位/合作角色"],["name","姓名/联系人"],["phone","电话"],["email","电子邮箱"],["company","公司/单位"],["availability","工作时间/档期"],["emergency","紧急联系人"],["owner","内部对接人"],["note","备注"]]},
+ {id:"common-recce",name:"场地勘察与现场条件检查表",desc:"适用于拍摄地、录音棚、排练场、剧场、活动场馆及临时办公点，核对进出、供电、噪声、承载与许可。",cols:[["location","场地名称/地址"],["date","勘察日期","date"],["access","进出/装卸条件"],["power","供电/网络"],["noise","噪声/声学条件"],["light","光线/照明"],["capacity","容量/承载人数","number"],["permission","许可/产权联系人"],["safety","消防/疏散/安全"],["cost","租赁/服务费用（元）","number"],["decision","可用性/限制"],["owner","勘察负责人"]]},
+ {id:"common-risk",name:"项目风险评估与应对登记表",desc:"记录风险事件、发生概率、影响程度、预防措施、应急预案、责任人和复核状态。",cols:[["riskId","风险编号"],["category","风险类别"],["description","风险描述/触发条件"],["likelihood","发生概率（1—5）","number"],["impact","影响程度（1—5）","number"],["prevention","预防措施"],["response","应急/替代方案"],["owner","责任人"],["dueDate","复核日期","date"],["status","状态/剩余风险"]]},
+ {id:"common-equipment",name:"设备器材资产登记与借还表",desc:"适用于摄影录音器材、灯光设备、电脑、舞台设备、乐器及活动物资，追踪领用、归还、损坏和保管责任。",cols:[["assetId","资产编号"],["type","设备类别"],["name","名称/型号"],["serial","序列号"],["quantity","数量","number"],["conditionOut","领用状态"],["borrower","领用人/部门"],["checkout","领用日期","date"],["dueDate","预计归还日","date"],["returnDate","实际归还日","date"],["conditionIn","归还状态/损坏"],["storage","存放位置"]]},
+ {id:"common-procurement",name:"采购申请与供应商比价表",desc:"记录采购需求、规格数量、报价、税费、交期、付款条件和审批结果，保留比价依据。",cols:[["requestId","申请编号"],["item","采购物品/服务"],["spec","规格/技术要求"],["quantity","数量","number"],["unit","单位"],["vendor","供应商"],["quote","报价（元）","number"],["tax","税费口径"],["delivery","交付日期","date"],["payment","付款条件"],["approval","审批状态/审批人"],["note","比价与选用理由"]]},
+ {id:"common-expense",name:"费用报销与支出核销单",desc:"逐笔登记经办人、费用归属、发生日期、金额、票据、预算科目及审批状态，支持项目结算对账。",cols:[["date","发生日期","date"],["claimant","报销人"],["department","部门/岗位"],["category","预算科目"],["description","支出事由"],["amount","报销金额（元）","number"],["invoice","发票/票据编号"],["payment","支付方式"],["project","关联项目/任务"],["approver","审批人"],["status","核销状态"],["proof","票据存档位置"]]},
+ {id:"common-petty-cash",name:"备用金与零用现金流水表",desc:"登记备用金领用、逐笔支出、票据编号、补充款和结余，做到期初余额与期末余额可核对。",cols:[["date","日期","date"],["voucher","凭证/票据号"],["description","用途/事项"],["recipient","经办人/收款方"],["opening","期初余额（元）","number"],["income","收入/补充（元）","number"],["expense","支出（元）","number"],["balance","余额（元）","calc","opening+income-expense"],["category","预算科目"],["approver","审核人"],["proof","票据/附件位置"]]},
+ {id:"common-cashflow",name:"项目现金流预测与到账跟踪表",desc:"按月份或制作阶段预测资金流入、付款节点、应付金额和滚动余额，识别资金缺口与付款风险。",cols:[["period","期间/阶段"],["opening","期初余额（元）","number"],["inflow","预计/实际流入（元）","number"],["outflow","预计/实际流出（元）","number"],["closing","期末余额（元）","calc","opening+inflow-outflow"],["source","资金来源/付款对象"],["dueDate","到账/付款日期","date"],["status","预测/实际/已支付"],["owner","财务责任人"],["note","备注"]]},
+ {id:"common-timesheet",name:"工作人员工时与劳务结算表",desc:"按日或班次记录实际工时、休息、加班、夜班和计酬标准；具体工时规则以合同及适用劳动规定为准。",cols:[["date","工作日期","date"],["person","姓名/工号"],["department","部门/工种"],["role","岗位"],["startTime","开始时间","time"],["endTime","结束时间","time"],["breakHours","休息时长（小时）","number"],["hours","实际工时（小时）","number"],["overtime","加班时长（小时）","number"],["rate","基础时薪（元/小时）","number"],["overtimeRate","加班时薪（元/小时）","number"],["payable","应付劳务费（元）","calc","hours*rate+overtime*overtimeRate"],["approval","本人确认/审批"]]},
+ {id:"common-rights",name:"合同、版权与授权状态台账",desc:"统一索引演员/嘉宾、创作者、场地、设备、音乐、图片、档案、字体及第三方素材的合同和授权边界；不替代法律合同。",cols:[["contractId","合同/授权编号"],["type","合同/权利类型"],["party","签约主体/权利人"],["subject","授权对象/作品/素材"],["scope","权利范围/使用方式"],["territory","授权地域"],["termStart","生效日期","date"],["termEnd","到期日期","date"],["fee","合同金额/授权费（元）","number"],["payment","付款节点"],["file","合同/授权文件位置"],["status","签署/履约/到期状态"]]},
+ {id:"common-incident",name:"事故、伤害与保险理赔记录表",desc:"记录人员伤害、设备损坏、第三方财产损失和突发事件，关联现场处置、证据、保险报案及后续整改。",cols:[["incidentId","事件编号"],["date","发生日期","date"],["time","发生时间","time"],["location","发生地点"],["type","事故/损失类型"],["people","涉及人员/单位"],["description","事件经过与现场情况"],["injury","伤害/损失情况"],["action","现场处置/送医"],["witness","证人/联系方式"],["insurance","保险单号/报案号"],["followup","整改/理赔进度"]]},
+ {id:"common-change",name:"项目变更申请与版本决策记录",desc:"对预算、范围、排期、交付规格、主创、供应商或内容变更进行影响评估、审批和版本追踪。",cols:[["changeId","变更编号"],["date","申请日期","date"],["requester","申请人/部门"],["item","变更事项"],["before","原方案/版本"],["after","拟变更内容"],["reason","变更原因"],["budgetImpact","预算影响（元）","number"],["scheduleImpact","工期影响（天）","number"],["risk","质量/版权/安全影响"],["approver","审批人"],["status","批准/驳回/实施状态"]]},
+ {id:"common-cost-ledger",name:"预算执行与实际成本偏差表",desc:"逐项对照批准预算与实际发生额，记录偏差金额、原因和纠偏措施；金额统一使用人民币元。",cols:[["category","预算科目"],["item","费用项目"],["budget","批准预算（元）","number"],["actual","实际支出（元）","number"],["variance","预算偏差（元）","calc","actual-budget"],["invoice","票据/合同编号"],["owner","责任部门/经办人"],["reason","偏差原因"],["action","纠偏措施"],["status","核对状态"]]},
+ {id:"common-post",name:"后期制作任务与审看进度表",desc:"适用于剪辑、调色、混音、配音、特效、字幕、排版、母版及活动总结等后续制作任务。",cols:[["taskId","任务编号"],["stage","制作阶段"],["task","任务/镜头/集数"],["version","版本号"],["owner","执行人/供应商"],["startDate","计划开始日","date"],["dueDate","计划完成日","date"],["actualDate","实际完成日","date"],["reviewer","审看/验收人"],["status","待处理/制作中/待审/通过/返修"],["feedback","修改意见/问题"],["file","文件路径/链接"]]},
+ {id:"common-music",name:"音乐使用提示与授权Cue表",desc:"逐条登记曲目、作曲/词作者、录音版本、使用时间码、时长、使用方式、权利人及授权范围。",cols:[["cue","Cue编号"],["title","曲目/音乐名称"],["composer","作曲者"],["lyricist","作词者"],["publisher","出版者/版权方"],["recording","录音版本/表演者"],["tcIn","入点时间码"],["tcOut","出点时间码"],["duration","使用时长（秒）","number"],["usage","主题/背景/片头/片尾"],["rights","授权范围/地域/期限"],["status","授权/报酬/署名状态"]]},
+ {id:"common-delivery",name:"最终交付规格与验收签收表",desc:"对成片、节目、演出、活动资料或项目文件逐项确认规格、版本、数量、质量检查、接收方和验收结论。",cols:[["deliverable","交付物名称/版本"],["format","文件/实物格式"],["spec","规格/分辨率/尺寸"],["quantity","数量","number"],["language","语言/字幕/版本"],["dueDate","计划交付日","date"],["actualDate","实际交付日","date"],["recipient","接收方/平台"],["qc","质检结果"],["acceptance","验收人/签收状态"],["issue","问题/整改要求"],["archive","最终归档位置"]]},
+ {id:"common-archive",name:"素材备份、校验与归档清单",desc:"记录原始素材、工程文件、合同、财务凭证、最终母版的存储位置、备份副本、校验值和保管责任。",cols:[["assetId","资料/素材编号"],["type","资料类型"],["filename","文件名/内容"],["version","版本/日期"],["primary","主存储位置"],["backup1","第一备份位置"],["backup2","异地/云端备份"],["checksum","校验值/校验状态"],["access","访问权限/保密级别"],["owner","保管责任人"],["retention","保存期限/销毁规则"],["status","归档状态"]]},
+ {id:"common-release",name:"宣传、发行与渠道执行日历",desc:"管理预告、海报、新闻稿、社交内容、节展投递、平台上线、媒体活动和数据复盘节点。",cols:[["task","传播/发行任务"],["asset","素材/内容版本"],["channel","平台/渠道/地区"],["audience","目标受众"],["owner","负责人/合作方"],["publishDate","计划发布时间","date"],["actualDate","实际上线日期","date"],["budget","预算（元）","number"],["result","触达/销售/报名结果"],["rights","素材授权状态"],["status","计划/执行/完成"],["note","复盘/备注"]]}
+];
+WB_COMMON_TEMPLATES.push(
+ {id:"common-daily-report",name:"每日制作/执行报告",desc:"记录当天计划与实际完成、工时、预算偏差、现场问题、事故和次日安排，适用于拍摄、录制、排练、活动及内容制作。",cols:[["date","执行日期","date"],["phase","项目阶段/拍摄日"],["plan","当日计划"],["actual","实际完成情况"],["progress","累计完成度（%）","number"],["hours","实际工时（小时）","number"],["variance","进度/成本偏差"],["issue","现场问题/异常"],["action","处理措施"],["next","次日计划"],["owner","填报人/负责人"]]},
+ {id:"common-call-sheet",name:"项目现场通告与集合单",desc:"适用于拍摄、录音、排练、活动和外景执行，统一集合、地点、人员、交通、餐饮、天气与安全信息。",cols:[["date","执行日期","date"],["version","通告版本"],["callTime","集合时间","time"],["startTime","预计开始时间","time"],["endTime","预计结束时间","time"],["venue","集合地点/场地"],["address","详细地址/导航"],["participants","到场人员/岗位"],["agenda","当日流程/场次"],["transport","交通/停车/装卸"],["meal","餐饮/休息安排"],["weather","天气/环境条件"],["safety","安全提示/应急联系人"],["next","次日预告"]]},
+ {id:"common-closeout",name:"项目结项与资料移交清单",desc:"项目完成后核对最终交付、预算决算、合同结算、权利清理、资产归还、资料归档和未结事项。",cols:[["item","结项事项"],["standard","完成/验收标准"],["owner","责任人/部门"],["dueDate","计划完成日","date"],["actualDate","实际完成日","date"],["budget","批准预算（元）","number"],["actualCost","最终成本（元）","number"],["rights","合同/版权清理状态"],["asset","设备/资产归还状态"],["archive","档案位置/版本"],["openIssue","未结事项"],["approval","结项确认人"]]},
+ {id:"common-catering",name:"现场餐饮人数与供餐安排表",desc:"按日期、餐次和地点核算工作人员、演员、嘉宾及志愿者用餐数量，记录特殊饮食需求和供应商交付。",cols:[["date","供餐日期","date"],["meal","餐次"],["venue","供餐地点"],["headcount","预计用餐人数（人）","number"],["crew","工作人员人数（人）","number"],["cast","演员/嘉宾人数（人）","number"],["special","特殊饮食/过敏需求"],["delivery","送达时间","time"],["supplier","供餐单位/联系人"],["unitPrice","人均费用（元）","number"],["total","餐费总额（元）","number"],["note","备注"]]},
+ {id:"common-transport",name:"项目交通、车辆与差旅调度表",desc:"记录车辆、司机、乘员、接送路线、出发到达时间、里程及差旅安排，适用于剧组、巡演和活动团队。",cols:[["date","出行日期","date"],["trip","行程/任务"],["departure","出发地点"],["arrival","目的地"],["departTime","出发时间","time"],["arriveTime","预计到达时间","time"],["vehicle","车辆/车次"],["driver","司机/联系人"],["passengers","乘员人数（人）","number"],["mileage","里程（公里）","number"],["cost","交通费用（元）","number"],["owner","调度负责人"]]},
+ {id:"common-event-run",name:"活动运行顺序与技术Cue表",desc:"适用于电影节展、论坛、发布会、演出和品牌活动，按时间顺序组织主持、嘉宾、舞台、灯光、音响、视频与转场。",cols:[["date","活动日期","date"],["startTime","开始时间","time"],["endTime","结束时间","time"],["segment","环节/节目"],["duration","时长（分钟）","number"],["stage","舞台/区域"],["cue","灯光/音响/视频Cue"],["host","主持/出场人员"],["operator","执行岗位/操作员"],["transition","上下场/转场动作"],["fallback","延时/设备故障备用方案"],["status","联排/执行状态"]]},
+ {id:"common-event-safety",name:"活动现场安全与应急预案检查表",desc:"结合活动区域、人员密度、设备搭建、天气和交通条件识别风险，记录控制措施、疏散路径和应急责任人。",cols:[["activity","活动环节/区域"],["hazard","危险源/可能事件"],["likelihood","发生概率（1—5）","number"],["severity","后果严重度（1—5）","number"],["risk","风险等级"],["controls","预防与控制措施"],["evacuation","疏散路线/集合点"],["medical","急救点/医疗联系人"],["emergency","应急响应步骤"],["owner","现场安全负责人"],["reviewDate","复核日期","date"],["status","检查/整改状态"]]},
+ {id:"common-volunteer",name:"工作人员与志愿者排班表",desc:"按岗位、区域和时段分配工作人员及志愿者，记录签到、交接、休息和替岗安排。",cols:[["date","值班日期","date"],["area","岗位区域"],["role","岗位职责"],["person","姓名/工号"],["shiftStart","上岗时间","time"],["shiftEnd","下岗时间","time"],["supervisor","现场主管"],["contact","联络方式"],["break","休息/替岗安排"],["checkIn","签到状态"],["handover","交接事项"],["note","备注"]]},
+ {id:"common-sponsor",name:"赞助商与合作伙伴权益兑现表",desc:"追踪赞助合同中的品牌露出、物料、口播、展位、嘉宾席位、媒体报道及结案证明，便于项目验收和商务结算。",cols:[["partner","合作方/赞助商"],["package","合作级别/权益包"],["deliverable","权益项目"],["placement","露出位置/场景"],["quantity","数量/次数","number"],["dueDate","执行日期","date"],["proof","照片/链接/验收凭证"],["value","权益金额（元）","number"],["owner","对接负责人"],["status","待执行/已完成/待确认"],["issue","缺项/补偿方案"]]},
+ {id:"common-revision",name:"剧本、素材与交付版本变更记录",desc:"记录剧本、分镜、剪辑、设计稿、节目单和交付文件的版本差异、修改来源、批准人及分发范围。",cols:[["asset","文件/素材名称"],["version","当前版本"],["date","变更日期","date"],["change","修改内容/差异"],["reason","修改原因/意见来源"],["requester","提出人/部门"],["approver","批准人"],["distribution","分发对象/部门"],["file","文件路径/版本链接"],["status","待确认/已批准/已发布"]]},
+ {id:"common-debrief",name:"项目复盘与经验教训记录表",desc:"项目或阶段结束后复盘目标、实际结果、资源效率、风险事件、受众反馈和可复用经验，形成下一轮改进事项。",cols:[["date","复盘日期","date"],["phase","复盘阶段"],["goal","原定目标"],["result","实际结果/关键数据"],["success","有效做法"],["problem","问题与根因"],["impact","对成本/工期/质量的影响"],["lesson","经验教训"],["action","改进措施"],["owner","改进责任人"],["dueDate","复核日期","date"],["status","跟进状态"]]}
+);
+
+WB_PRODUCTION_TEMPLATES["电影"].push(
+ {id:"film-shotlist",name:"电影镜头清单与拍摄复杂度评估表",desc:"逐镜头记录景别、机位、运动、演员、特殊器材、特效和预计工时，供导演组与制片组评估拍摄日容量。",cols:[["scene","场次号"],["shot","镜头号"],["size","景别"],["angle","机位/角度"],["movement","镜头运动"],["cast","演员/替身"],["equipment","特殊器材"],["effect","实拍特效/视效"],["duration","预计拍摄时长（分钟）","number"],["priority","优先级"],["status","拍摄状态"]]},
+ {id:"film-continuity",name:"电影服装/道具/化妆连戏记录表",desc:"逐场记录人物造型、服装编号、妆发、道具状态、动作位置和镜头连续性，供服化道与场记共同核对。",cols:[["scene","场次号"],["shot","镜头号/条次"],["character","角色"],["wardrobe","服装编号/状态"],["makeup","妆发/伤妆连续性"],["props","手持道具/摆放位置"],["action","动作/身体状态"],["continuityPhoto","参考照片/文件路径"],["department","确认部门"],["status","确认/待补拍"],["note","备注"]]},
+ {id:"film-edit-usage",name:"电影素材审看与镜头使用记录表",desc:"跟踪拍摄素材是否完成备份、代理、初审、粗剪、精剪和最终使用，记录未使用原因与补拍需求。",cols:[["scene","场次号"],["shot","镜头号/素材编号"],["card","存储卡/卷号"],["file","素材文件名"],["backup","备份校验状态"],["review","审看状态"],["select","选用/备用/弃用"],["timecode","入出点时间码"],["reason","未使用/需补拍原因"],["editor","剪辑师/审核人"],["version","关联剪辑版本"]]},
+ {id:"film-visual-board",name:"电影视觉参考与美术筹备索引表",desc:"将情绪板、场景参考、色彩方向、服化道图像和美术样片纳入可追踪的制作索引；图像本身作为附件或链接管理。",cols:[["scene","场次/空间"],["department","美术/摄影/服化道"],["reference","参考图/情绪板链接"],["direction","视觉方向/色彩"],["material","材质/道具/服装"],["source","参考来源/版权"],["budget","预计费用（元）","number"],["leadTime","制作周期（天）","number"],["approval","导演/美术确认"],["status","筹备状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["纪录片"].push(
+ {id:"doc-interview-consent",name:"纪录片采访对象知情同意与授权记录",desc:"记录采访/拍摄对象对录音录像、肖像、声音、资料使用、剪辑和传播范围的知情确认及授权凭证。",cols:[["person","采访对象姓名/代称"],["relationship","身份/与主题关系"],["date","沟通/签署日期","date"],["recording","录音录像范围"],["portrait","肖像/声音使用"],["distribution","传播平台/地域/期限"],["sensitive","隐私/匿名/撤回约定"],["document","签署文件位置"],["contact","联络方式/中间人"],["owner","授权经办人"],["status","已签/待签/限制使用"]]},
+ {id:"doc-source-log",name:"纪录片事实来源与资料核验台账",desc:"为人物经历、历史事件、统计数据和档案影像记录来源、核验状态、可公开范围及片中引用位置。",cols:[["claim","事实陈述/资料内容"],["source","来源机构/受访者"],["date","获取日期","date"],["evidence","原始证据/档案编号"],["verification","交叉核验方式"],["verifiedBy","核验人"],["usage","片中使用位置/时间码"],["rights","版权/隐私限制"],["status","已核实/待核实/存疑"],["note","备注"]]}
+);
+WB_PRODUCTION_TEMPLATES["电视剧"].push(
+ {id:"tv-continuity",name:"电视剧跨集人物与造型连续性表",desc:"按集、场、故事时间和人物状态追踪服装、妆发、伤情、道具及人物关系变化，控制跨集连戏。",cols:[["episode","集数"],["scene","场次号"],["storyDay","故事时间/顺序"],["character","角色"],["wardrobe","服装/造型编号"],["makeup","妆发/伤情"],["props","关键道具状态"],["relationship","人物关系状态"],["reference","参考剧照/文件"],["status","部门确认状态"]]},
+ {id:"tv-cast-schedule",name:"电视剧演员档期与集场调用表",desc:"汇总演员合同档期、集场分布、拍摄地、通告时间和替补安排，辅助整季排期与集中拍摄。",cols:[["actor","演员姓名"],["role","角色"],["episodes","涉及集数"],["scenes","场次范围"],["availability","可用档期"],["location","拍摄地点"],["callTime","通告时间","time"],["transport","接送/住宿"],["contract","合同/档期确认"],["note","备注"]]}
+);
+WB_PRODUCTION_TEMPLATES["动画"].push(
+ {id:"animation-storyboard",name:"动画分镜与Animatic镜头验收表",desc:"按镜头追踪分镜稿、动态分镜、时长、对白节奏、镜头运动、导演审看和修改轮次。",cols:[["sequence","段落/序列"],["shot","镜头编号"],["storyboard","分镜文件/版本"],["animatic","动态分镜版本"],["duration","镜头时长（秒）","number"],["dialogue","对白/声音"],["camera","机位/运动"],["directorNote","导演意见"],["revision","修改轮次"],["approval","审看状态"]]},
+ {id:"animation-render-log",name:"动画渲染与合成任务日志",desc:"追踪镜头渲染批次、帧范围、分辨率、渲染节点、失败帧、合成版本和最终输出状态。",cols:[["shot","镜头编号"],["task","渲染/合成任务"],["version","工程版本"],["frameRange","帧范围"],["resolution","分辨率"],["frames","帧数","number"],["renderNode","渲染节点/机器"],["startTime","开始时间","time"],["endTime","结束时间","time"],["failed","失败帧/错误"],["output","输出路径"],["status","任务状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["综艺"].push(
+ {id:"variety-daily-report",name:"综艺录制日报与素材交接表",desc:"记录录制完成环节、嘉宾状态、现场异常、机位素材、卡号、备份和次日补录事项。",cols:[["date","录制日期","date"],["episode","期数/集数"],["planned","计划录制环节"],["actual","实际完成环节"],["guest","嘉宾/选手到场情况"],["issue","现场异常/临时调整"],["cards","机位/存储卡编号"],["backup","素材备份状态"],["pickup","补录/补拍事项"],["owner","填报人"]]},
+ {id:"variety-participant-release",name:"综艺嘉宾/选手参与与内容授权表",desc:"记录嘉宾、选手及观众参与环节的肖像、声音、表演、个人信息和宣传使用授权及限制。",cols:[["person","姓名/艺名"],["role","嘉宾/选手/观众"],["episode","参与期数"],["date","录制日期","date"],["appearance","出镜/表演内容"],["portrait","肖像/声音授权"],["personalData","个人信息使用范围"],["promotion","宣传剪辑/二次传播范围"],["document","签署文件"],["status","授权状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["话剧/舞台剧"].push(
+ {id:"stage-rehearsal-report",name:"话剧排练报告与部门行动项",desc:"由舞台监督记录排练内容、演员出勤、文本修改、技术问题和各部门待办，形成每日沟通闭环。",cols:[["date","排练日期","date"],["callTime","排练开始时间","time"],["endTime","排练结束时间","time"],["scenes","排练幕/场"],["attendance","演员/工作人员出勤"],["work","当日排练内容"],["scriptChange","剧本/调度修改"],["department","舞美/灯光/音响/服装/道具问题"],["action","行动项"],["owner","责任人"],["dueDate","完成期限","date"]]},
+ {id:"stage-show-report",name:"话剧演出报告与故障记录表",desc:"逐场记录开演/结束时间、演出时长、观众情况、演员缺席、漏词漏Cue、设备故障和整改安排。",cols:[["date","演出日期","date"],["show","场次/场别"],["startTime","开演时间","time"],["endTime","结束时间","time"],["runtime","演出时长（分钟）","number"],["attendance","观众人数（人）","number"],["incident","事故/异常/漏Cue"],["technical","灯光/音响/舞台故障"],["cast","演员状态/替补"],["action","整改/维护事项"],["manager","舞台监督/填报人"]]},
+ {id:"stage-preset-shift",name:"舞台布景预置与换景Shift Plot",desc:"逐幕场记录布景、家具、道具的预置位置、搬运路线、换景顺序、执行人员和安全检查。",cols:[["actScene","幕/场"],["preset","开场预置状态"],["item","布景/家具/道具"],["from","起始位置"],["to","目标位置"],["trigger","换景触发点/Cue"],["crew","执行人员"],["time","换景耗时（秒）","number"],["safety","通道/承重/防滑检查"],["reset","复位要求"],["status","联排确认"]]},
+ {id:"stage-props-costume",name:"舞台服装、道具与快速换装跟踪表",desc:"按角色和幕场记录服装、配饰、手持道具、交接人、快速换装地点和复位状态。",cols:[["character","角色/演员"],["actScene","幕/场"],["costume","服装/配饰编号"],["quickChange","快速换装时间/地点"],["prop","手持道具"],["preset","预置位置"],["handler","道具/服装管理人"],["handoff","交接动作"],["reset","复位检查"],["status","检查状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["戏曲"].push(
+ {id:"opera-show-report",name:"戏曲演出报告与舞台异常记录",desc:"按场次记录开演时间、折场完成、演员/乐队情况、锣鼓曲牌Cue、舞台设备及观众反馈。",cols:[["date","演出日期","date"],["show","场次/剧目"],["actScene","折/场完成情况"],["startTime","开演时间","time"],["endTime","结束时间","time"],["runtime","演出时长（分钟）","number"],["cast","演员/替补情况"],["music","乐队/锣鼓Cue异常"],["stage","砌末/服装/舞台问题"],["action","整改事项"],["owner","舞台监督"]]},
+ {id:"opera-props-costume",name:"戏曲行头、砌末与服装穿戴清单",desc:"按行当、角色、折场登记盔头、服装、靴鞋、兵器、砌末和上下场交接，避免演出前遗漏。",cols:[["role","角色/行当"],["actScene","折/场"],["costume","行头/服装编号"],["headwear","盔头/头面"],["prop","砌末/兵器"],["shoes","靴鞋/配饰"],["preset","预置位置"],["handler","保管/穿戴责任人"],["handoff","上下场交接"],["status","检查状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["电影节展"].push(
+ {id:"festival-runofshow",name:"电影节展开闭幕式与论坛运行单",desc:"按分钟级时间轴管理主持、领导/嘉宾、颁奖、影片片段、灯光音响、视频播放和现场转场。",cols:[["date","活动日期","date"],["startTime","开始时间","time"],["endTime","结束时间","time"],["segment","环节/奖项/论坛议题"],["speaker","主持/发言嘉宾"],["script","串词/颁奖词版本"],["video","视频/片花文件"],["cue","灯光/音响/屏幕Cue"],["operator","执行岗位"],["stageManager","舞台监督"],["fallback","超时/设备故障预案"],["status","联排确认"]]},
+ {id:"festival-screening-qc",name:"电影节展放映拷贝与字幕技术检查表",desc:"逐场检查DCP/数字文件、帧率、声道、字幕、片头片尾、校验码、备份和影厅试映结果。",cols:[["film","影片名称/版本"],["screening","放映日期/场次"],["venue","影厅/放映设备"],["format","DCP/文件格式"],["resolution","分辨率/帧率"],["audio","声道/音轨"],["subtitle","字幕语言/版本"],["checksum","校验码/文件校验"],["test","试映结果"],["backup","备用拷贝位置"],["tech","技术负责人"],["status","通过/待修复"]]},
+ {id:"festival-attendance",name:"电影节展票务、入场与观众统计表",desc:"按影片、场次和影厅记录票务、预约、媒体/嘉宾席、实际入场、候补及容量使用情况。",cols:[["date","日期","date"],["film","影片/活动"],["screening","场次/影厅"],["capacity","影厅容量（人）","number"],["tickets","售票/预约数（张）","number"],["guestSeats","嘉宾/媒体席（张）","number"],["actual","实际入场人数（人）","number"],["waitlist","候补/未入场"],["issue","票务/入场异常"],["owner","票务负责人"]]},
+ {id:"festival-volunteers",name:"电影节展志愿者岗位与轮班表",desc:"按影厅、接待、媒体、交通、贵宾和现场服务区域安排志愿者班次、负责人及替岗。",cols:[["date","值班日期","date"],["venue","场馆/区域"],["role","岗位"],["person","志愿者姓名/编号"],["startTime","上岗时间","time"],["endTime","下岗时间","time"],["supervisor","岗位负责人"],["uniform","证件/服装/物资"],["handover","交接事项"],["contact","紧急联络"],["status","签到/完成状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["短片"].push(
+ {id:"shortfilm-continuity",name:"短片服化道与场景连续性表",desc:"按场次、镜头和角色核对服装、妆发、道具、动作状态及参考照片，适合小团队快速复核。",cols:[["scene","场次号"],["shot","镜头号"],["character","角色"],["wardrobe","服装编号"],["makeup","妆发/状态"],["props","道具位置/状态"],["action","动作连续性"],["reference","参考照片/路径"],["checker","核对人"],["status","确认状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["广告短片"].push(
+ {id:"ad-production-schedule",name:"广告片筹备、拍摄与审片排期表",desc:"围绕客户确认、创意锁定、演员/场地、拍摄、初剪、修改、终审和多平台交付倒排节点。",cols:[["phase","制作阶段"],["task","任务/确认事项"],["owner","责任人/供应商"],["client","客户确认人"],["startDate","计划开始日","date"],["dueDate","截止日期","date"],["actualDate","实际完成日","date"],["dependency","前置依赖"],["version","当前版本"],["status","待客户/制作中/已确认"],["risk","延期/返工风险"]]},
+ {id:"ad-approval-log",name:"广告片客户审片与修改意见记录",desc:"逐轮记录审片版本、时间码、客户意见、修改责任人、费用/工期影响和最终确认，避免口头反馈遗漏。",cols:[["round","审片轮次"],["version","送审版本"],["date","反馈日期","date"],["timecode","时间码/镜头"],["feedback","客户修改意见"],["priority","必须修改/建议"],["owner","修改责任人"],["costImpact","费用影响（元）","number"],["scheduleImpact","工期影响（天）","number"],["approval","确认人/确认日期"],["status","待改/复审/通过"]]}
+);
+WB_PRODUCTION_TEMPLATES["音乐剧"].push(
+ {id:"musical-show-report",name:"音乐剧演出报告与乐队/舞台异常表",desc:"逐场记录演出时长、演员替补、乐队状态、唱段/音乐Cue、舞台机械和观众反馈。",cols:[["date","演出日期","date"],["show","场次/场别"],["startTime","开演时间","time"],["endTime","结束时间","time"],["runtime","演出时长（分钟）","number"],["cast","演员/替补阵容"],["music","乐队/唱段异常"],["cue","灯光/音响/舞台Cue"],["incident","事故/异常"],["action","整改措施"],["manager","舞台监督/音乐监督"]]},
+ {id:"musical-preset",name:"音乐剧舞台预置与快速换装表",desc:"按幕场、唱段和角色管理服装快速换装、麦克风、乐器、道具、舞台机械及后台交接。",cols:[["actScene","幕/场/唱段"],["character","角色/演员"],["costume","服装/快速换装"],["mic","麦克风编号/交接"],["instrument","乐器/乐手位置"],["props","道具预置"],["cue","换装/机械Cue"],["handler","后台责任人"],["reset","复位要求"],["status","检查状态"]]}
+);
+WB_PRODUCTION_TEMPLATES["广播剧"].push(
+ {id:"radio-episode-brief",name:"广播剧/音频节目单集制作简报",desc:"锁定单集主题、听众、时长、结构、主持/嘉宾、脚本版本、资料来源和发布计划。",cols:[["episode","集数/期数"],["title","单集标题"],["topic","主题/核心问题"],["audience","目标听众"],["runtime","目标时长（分钟）","number"],["host","主持/讲述者"],["guest","嘉宾/采访对象"],["outline","段落结构/提纲"],["sources","资料来源/事实核查"],["script","脚本版本"],["recordDate","录制日期","date"],["publishDate","计划发布日期","date"]]},
+ {id:"radio-guest-release",name:"广播剧/播客嘉宾录音与传播授权表",desc:"记录嘉宾对录音、剪辑、文字转录、短视频切片、宣传和平台传播的知情确认及授权范围。",cols:[["guest","嘉宾姓名/身份"],["episode","集数/期数"],["recordDate","录制日期","date"],["audio","声音录制授权"],["video","视频/肖像授权"],["transcript","文字转录/引用授权"],["clips","片段剪辑/宣传授权"],["platform","发布平台/地域"],["term","授权期限"],["document","签署文件位置"],["status","已签/待签/限制使用"]]},
+ {id:"radio-transcript",name:"音频节目转录、章节与节目说明表",desc:"依据最终锁定音频核对逐字稿、章节时间点、嘉宾姓名、专有名词、节目简介和字幕文件。",cols:[["episode","集数/期数"],["version","音频版本"],["transcript","逐字稿文件"],["reviewer","校对人"],["chapterTime","章节时间码"],["chapterTitle","章节标题"],["nameCheck","人名/术语核对"],["showNotes","节目说明/参考链接"],["subtitle","SRT/VTT字幕文件"],["status","校对/审定状态"]]},
+ {id:"radio-release-qc",name:"音频节目发布与平台质检清单",desc:"检查母版、响度、峰值、时长、封面、标题、简介、章节、RSS/播放器、授权和发布后实际播放。",cols:[["episode","集数/期数"],["master","母版文件/版本"],["format","格式/采样率/位深"],["runtime","时长（分钟）","number"],["loudness","响度/峰值检测"],["artwork","封面尺寸/版本"],["metadata","标题/简介/标签"],["rights","嘉宾/音乐/素材授权"],["platform","平台/RSS地址"],["playback","上线后播放检查"],["publishDate","发布日期","date"],["status","质检/发布状态"]]}
+);
+
+
+
 function wbId(){return"wb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+var WB_PROJECT_CATEGORY={"电影":"电影","短片":"短片","电视剧":"电视剧","网络剧":"网络剧/微短剧","网络微短剧":"网络剧/微短剧","纪录片":"纪录片","动画":"动画","综艺":"综艺","Vlog":"短视频/Vlog","广告短片":"广告短片","话剧":"话剧/舞台剧","戏曲剧本":"戏曲","音乐剧":"音乐剧","广播剧":"广播剧","历史项目":"其他项目"};
+function wbProjectCategory(project){return project?(WB_PROJECT_CATEGORY[project.type]||"其他项目"):""}
 function wbDefaultRows(template){
  var budgets={
   "film-budget":["前期开发与剧本","前期筹备","导演及主创劳务","演员及演职人员","摄影灯光录音器材","美术置景道具服装化妆","场地及拍摄许可","交通与住宿","现场餐饮及后勤","保险与安全保障","后期剪辑声音调色","音乐版权与素材","宣传发行","不可预见费"],
@@ -556,21 +679,26 @@ function wbDefaultRows(template){
   "short-budget":["选题策划与脚本","出镜/采访劳务","摄影录音设备","场地交通与差旅","剪辑包装与字幕","音乐图片与素材版权","账号运营与审校","平台投放与传播","不可预见费"],
   "opera-budget":["剧目开发与改编","导演及主创劳务","演员劳务","乐队及音乐制作","排练场地与排练成本","舞美灯光音响","服装与砌末道具","演出场租及设备","交通住宿与巡演","宣传票务","保险与安全保障","不可预见费"],
   "stage-budget":["剧本开发与版权","导演及主创劳务","演员劳务","排练场地与排练期","舞美制作与装置","灯光音响视频设备","服装化妆道具","剧场租赁与装台拆台","演出运营与票务","巡演交通住宿","保险与安全保障","不可预见费"],
-  "festival-budget":["场地租赁与搭建","影片放映版权","放映设备与技术","嘉宾交通住宿","评审劳务与接待","开闭幕式及论坛活动","映后交流与主持","宣传物料与媒体传播","翻译字幕与同传","工作人员与志愿者","安保医疗与保险","不可预见费"]
+  "festival-budget":["场地租赁与搭建","影片放映版权","放映设备与技术","嘉宾交通住宿","评审劳务与接待","开闭幕式及论坛活动","映后交流与主持","宣传物料与媒体传播","翻译字幕与同传","工作人员与志愿者","安保医疗与保险","不可预见费"],
+  "shortfilm-budget":["剧本开发与版权","导演及主创劳务","演员及临时演职人员","摄影录音与灯光器材","场地及拍摄许可","美术道具服装化妆","交通餐饮与保险","后期剪辑声音调色","音乐与素材授权","影展投递与宣传","不可预见费"],
+  "ad-budget":["创意策划与脚本","客户提案与视觉开发","导演及制作团队劳务","演员/模特与肖像授权","场地、置景与道具","摄影灯光录音器材","产品与品牌美术执行","后期剪辑调色与包装","音乐字体图片及素材授权","多版本适配与平台交付","不可预见费"],
+  "musical-budget":["剧本改编与音乐创作","导演/编舞/音乐指导劳务","演员与替补阵容劳务","乐手与乐队排练","排练场地与排练期","舞美灯光音响视频","服装化妆道具与乐器","剧场租赁与装台拆台","演出运营票务与宣传","巡演交通住宿","保险与安全保障","不可预见费"],
+  "radio-budget":["剧本开发与改编版权","编剧/导演/制作统筹","配音演员与配音导演劳务","录音棚与录音设备","拟音与环境声采集","声音设计与剪辑","原创音乐与音乐授权","混音母带与降噪","平台适配与交付","不可预见费"],
+  "common-cost-ledger":["人员劳务","设备与器材","场地与租赁","交通与差旅","餐饮与住宿","采购与制作","版权与授权","后期与交付","宣传与发行","保险与应急"]
  };
  var list=budgets[template.id];
- if(list)return list.map(function(category){return{category:category,unit:"项",quantity:1}});
+ if(list)return list.map(function(category){var unit=/许可|交通.*住宿|交通.*餐饮|住宿.*餐饮/.test(category)?"项":/演员|劳务|工资|工作人员|嘉宾|主创/.test(category)?"人·天":/设备|器材/.test(category)?"台·天":/车辆/.test(category)?"辆·天":/住宿|酒店/.test(category)?"间·晚":/餐饮|餐/.test(category)?"人·餐":/场地租赁|排练场地|剧场租赁/.test(category)?"天":/交通/.test(category)?"趟":/集数|期数/.test(category)?"集":/镜头/.test(category)?"镜头":"项";return{category:category,unit:unit,quantity:1}});
  return Array.from({length:5},function(){return{}});
 }
-function wbTemplate(category,id){return(WB_PRODUCTION_TEMPLATES[category]||[]).find(function(t){return t.id===id})}
+function wbTemplate(category,id){return(WB_PRODUCTION_TEMPLATES[category]||[]).concat(WB_COMMON_TEMPLATES).find(function(t){return t.id===id})}
 function wbHasContent(key){
  if(key==="production"){
   var state=wbData.production;
   return state.sheets.some(function(sheet){
-   if([sheet.projectName,sheet.date,sheet.preparedBy].some(function(value){return String(value||"").trim()}))return true;
+   if(String(sheet.preparedBy||"").trim())return true;
    var template=wbTemplate(sheet.category,sheet.templateId),defaults=template?wbDefaultRows(template):[];
    return(sheet.rows||[]).some(function(row,index){return Object.keys(row||{}).some(function(field){
-    if(field==="amount")return false;
+    if(template&&template.cols.some(function(column){return column[0]===field&&column[2]==="calc"}))return false;
     var value=String(row[field]||"").trim();if(!value)return false;
     var initial=defaults[index]&&defaults[index][field];
     return value!==String(initial==null?"":initial).trim()
@@ -609,7 +737,7 @@ async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
  var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在读取云端资料…";
  var result=await A().workbench.get(key);var data=result.payload||{};
- if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0];wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||""};}
+ if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0];wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:data.projectId||activeSheet&&activeSheet.projectId||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||""};}
  else{wbData.pitch=Object.assign({target:"",stage:"",track:"",projectTitle:"",fields:{}},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
  wbLoaded[key]=true;wbPersisted[key]=wbHasContent(key);return wbData[key]
 }
@@ -618,74 +746,215 @@ async function wbRestoreHistory(key){try{var history=await A().workbench.history
 function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 function wbCsvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
+function wbCalcValue(row,column){
+ var formula=column&&column[3];
+ if(formula==="actual-budget")return Number(row.actual||0)-Number(row.budget||0);
+ if(formula==="hours*rate+overtime*overtimeRate")return Number(row.hours||0)*Number(row.rate||0)+Number(row.overtime||0)*Number(row.overtimeRate||0);
+ if(formula==="opening+income-expense")return Number(row.opening||0)+Number(row.income||0)-Number(row.expense||0);
+ if(formula==="opening+inflow-outflow")return Number(row.opening||0)+Number(row.inflow||0)-Number(row.outflow||0);
+ return Number(row.quantity||0)*Number(row.unitPrice||0)
+}
+function wbColumnHint(column,template,category){
+ var key=column[0],label=column[1],map={
+  scene:"使用项目内部锁定的场次/段落编号，确保与剧本或执行稿一致",
+  episode:"填写集数或期数，保持整季/系列编号连续",
+  shot:"按场次或段落顺序编号，避免重复镜号",
+  date:"填写实际发生日期；计划日期与实际日期不要混填",
+  time:"使用24小时制，注明时段并与通告时间一致",
+  quantity:"填写可核验数量，并与本列单位对应",
+  unit:"使用统一计量单位，如人·天、台·天、场、次、件或项",
+  unitPrice:"统一使用人民币元，明确含税/不含税口径",
+  amount:"系统按本表数量和单价计算金额；无需手动填写",
+  owner:"填写具体责任人或明确到岗位的负责人",
+  status:"使用待处理、进行中、待审核、已完成、已取消等明确状态",
+  note:"补充异常、限制条件、版本号或关联文件编号",
+  rights:"核对权利主体、媒介、地域、期限及使用方式",
+  tcIn:"填写准确时间码，并与最终锁定版本对应",
+  tcOut:"填写准确出点时间码，时长以出点减入点核对",
+  duration:"严格按表头单位填写，不要混用秒、分钟和小时",
+  budget:"填写已批准预算金额，统一使用人民币元",
+  actual:"填写已实际发生或已核销金额，统一使用人民币元",
+  variance:"系统按实际支出减批准预算计算偏差"
+ };
+ if(map[key])return map[key];
+ if(/金额|费用|报价|预算|成本|单价/.test(label))return"金额统一使用人民币元；备注注明税费口径、报价有效期或结算依据";
+ if(/日期|期限|时间/.test(label))return"填写计划或实际时间，并与本表其他节点保持一致";
+ if(/数量|人数|集数|页数|镜头|时长|容量/.test(label))return"按表头单位填写数值；无此项时留空，不用文字替代数字";
+ if(/负责人|经办人|执行人|审批人|联系人/.test(label))return"填写可追溯的具体姓名/岗位，并明确责任归属";
+ if(/状态|结果|验收/.test(label))return"填写当前可核验状态，并在备注记录未解决问题";
+ if(/备注|说明/.test(label))return"补充必要口径、限制条件、异常情况或关联文件编号";
+ if(category==="动画"&&/镜头|资产/.test(label))return"使用资产库/镜头表中的唯一编号，保持版本关联";
+ if(category==="纪录片"&&/人物|对象|采访/.test(label))return"区分已确认事实、拍摄计划与待核实信息，注意知情同意";
+ if(category==="综艺"&&/嘉宾|选手|主持/.test(label))return"按艺人统筹确认的名单和到场时间填写";
+ if(category==="话剧/舞台剧"||category==="戏曲"||category==="音乐剧")return"按幕、场、排练或演出流程填写，确保与舞台监督提示本一致";
+ return"填写具体、可执行、可核验的信息；必要时注明来源、版本和责任人"
+}
+function wbExportMatrix(sheet,template){
+ var cols=template.cols||[],rows=[
+  ["项目名称",sheet.projectName||"","项目类型",sheet.projectType||sheet.category||""],
+  ["工作表名称",sheet.name||template.name,"项目类别",sheet.category||""],
+  ["填表日期",sheet.date||"","编制人/部门",sheet.preparedBy||""],
+  [],
+  cols.map(function(column){return column[1]}),
+  cols.map(function(column){return wbColumnHint(column,template,sheet.category)})
+ ];
+ var data=(sheet.rows||[]).filter(function(row){return cols.some(function(column){return column[2]==="calc"?wbCalcValue(row,column)!==0:String(row[column[0]]||"").trim()!==""})});
+ data.forEach(function(row){rows.push(cols.map(function(column){return column[2]==="calc"?wbCalcValue(row,column):row[column[0]]==null?"":row[column[0]]}))});
+ if(template.id.indexOf("budget")>=0){
+  var total=data.reduce(function(sum,row){var col=cols.find(function(column){return column[2]==="calc"});return sum+(col?wbCalcValue(row,col):0)},0);
+  rows.push(cols.map(function(column,index){return index===0?"预算合计":column[2]==="calc"?total:""}))
+ }
+ return{rows:rows,dataCount:data.length,headerIndex:4,guidanceIndex:5,dataStart:6}
+}
 function wbDownloadImage(sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
- var columns=template.cols||[],rows=[columns.map(function(col){return col[1]})].concat((sheet.rows||[]).map(function(row){return columns.map(function(col){return String(row[col[0]]==null?"":row[col[0]])})}));
- var cellWidth=190,pad=20,wrapSize=12;
- var wrapped=rows.map(function(row){return row.map(function(value){var chars=Array.from(String(value)),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
- var heights=wrapped.map(function(row){return Math.max(44,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+64+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
- var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="34" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="54" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc(sheet.projectName||"工作表")+'</text>';
- var y=pad+64;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,fill=ri===0?"#26352c":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+20+li*16)+'" fill="'+(ri===0?"#e3c88f":"#e4e8e1")+'" font-size="12" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
- svg+='</svg>';wbDownloadFile((sheet.name||"工作表")+".svg","image/svg+xml;charset=utf-8",svg)
+ var matrix=wbExportMatrix(sheet,template),columns=template.cols||[],rows=matrix.rows,cellWidth=190,pad=20,wrapSize=15;
+ var wrapped=rows.map(function(row){return columns.map(function(col,index){var chars=Array.from(String(row[index]==null?"":row[index])),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
+ var heights=wrapped.map(function(row,ri){return ri<4?34:Math.max(42,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+78+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="30" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="53" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc(sheet.projectName||"未关联项目")+' · '+esc(sheet.projectType||sheet.category||"")+'</text>';
+ var y=pad+68;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,head=ri===matrix.headerIndex,guide=ri===matrix.guidanceIndex,fill=head?"#26382d":guide?"#202a23":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+19+li*16)+'" fill="'+(head?"#e3c88f":guide?"#a8b0a7":"#e4e8e1")+'" font-size="'+(guide?10:12)+'" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
+ svg+='</svg>';wbDownloadFile((sheet.name||template.name)+".svg","image/svg+xml;charset=utf-8",svg)
 }
 function wbDownloadXlsx(sheet){
- var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
- var rows=sheet.rows.filter(function(row){return t.cols.some(function(c){return c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)>0:String(row[c[0]]||"").trim()})});
- if(!rows.length)return toast("当前表格没有可导出的填写内容");
- var all=[t.cols.map(function(c){return c[1]})],body=rows.map(function(row){return t.cols.map(function(c){return c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0):row[c[0]]||""})});
- if(t.id.indexOf("budget")>=0){var total=rows.reduce(function(n,r){return n+Number(r.quantity||0)*Number(r.unitPrice||0)},0);all=all.concat(body,[t.cols.map(function(c,i){return i===0?"预算合计":i===t.cols.findIndex(function(x){return x[2]==="calc"})?total:""})])}else all=all.concat(body);
- var sheetRows=all.map(function(row,ri){var cells=row.map(function(value,ci){var ref=wbExcelColumn(ci)+(ri+1),col=t.cols[ci];if(ri>0&&ri<=body.length&&col&&col[2]==="calc"){var q=wbExcelColumn(t.cols.findIndex(function(x){return x[0]==="quantity"}))+(ri+1),p=wbExcelColumn(t.cols.findIndex(function(x){return x[0]==="unitPrice"}))+(ri+1);return'<c r="'+ref+'"><f>'+q+'*'+p+'</f><v>'+Number(value||0)+'</v></c>'}if(typeof value==="number")return'<c r="'+ref+'"><v>'+value+'</v></c>';return'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</t></is></c>'}).join("");return'<row r="'+(ri+1)+'">'+cells+'</row>'}).join("");
- var colCount=t.cols.length,last=wbExcelColumn(colCount-1)+all.length;
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var matrix=wbExportMatrix(sheet,template),rows=matrix.rows,cols=template.cols;
+ var sheetRows=rows.map(function(row,ri){var cells=row.map(function(value,ci){
+  var ref=wbExcelColumn(ci)+(ri+1),column=cols[ci];
+  if(ri>=matrix.dataStart&&ri<matrix.dataStart+matrix.dataCount&&column&&column[2]==="calc"){
+   var formula=column[3],formulaText;
+   if(formula==="actual-budget")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="actual"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="budget"}))+(ri+1);
+   else if(formula==="hours*rate+overtime*overtimeRate")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="hours"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="rate"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="overtime"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="overtimeRate"}))+(ri+1);
+   else if(formula==="opening+income-expense")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="opening"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="income"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="expense"}))+(ri+1);
+   else if(formula==="opening+inflow-outflow")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="opening"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="inflow"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="outflow"}))+(ri+1);
+   else formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="quantity"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="unitPrice"}))+(ri+1);
+   return'<c r="'+ref+'"><f>'+formulaText+'</f><v>'+Number(value||0)+'</v></c>'
+  }
+  if(ri>=matrix.dataStart&&ri<matrix.dataStart+matrix.dataCount&&column&&(column[2]==="number"||["quantity","unitPrice","pages","duration","runtime","frameRate","progress","budget","cost","quote","capacity","likelihood","hours","breakHours","rate","overtimeRate","inflow","outflow","closing","income","expense","balance","mileage","distance","extraCost","crewCount","castCount","crowdCount","peopleCount"].indexOf(column[0])>=0)&&value!==""&&Number.isFinite(Number(value)))return'<c r="'+ref+'"><v>'+Number(value)+'</v></c>';
+  if(typeof value==="number")return'<c r="'+ref+'"><v>'+value+'</v></c>';
+  return'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</t></is></c>'
+ }).join("");return'<row r="'+(ri+1)+'">'+cells+'</row>'}).join("");
+ var colCount=cols.length,last=wbExcelColumn(colCount-1)+rows.length;
  var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:'+last+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="20"/><sheetData>'+sheetRows+'</sheetData></worksheet>';
  var files={"[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',"_rels/.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',"xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="工作表" sheetId="1" r:id="rId1"/></sheets></workbook>',"xl/_rels/workbook.xml.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',"xl/worksheets/sheet1.xml":xml};
- wbDownloadFile((sheet.name||t.name)+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wbDocxZip(files));toast("已导出 Excel 工作簿")
+ wbDownloadFile((sheet.name||template.name)+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wbDocxZip(files));toast("已导出 Excel 工作簿（含项目资料、表头和填写提示）")
 }
-
 function wbDownloadCsv(sheet){
- var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
- var cols=t.cols,rows=[cols.map(function(c){return c[1]})];
- sheet.rows.forEach(function(row){var values=cols.map(function(c){if(c[2]==="calc")return Number(row.quantity||0)*Number(row.unitPrice||0)||"";return row[c[0]]||""});if(values.some(function(v){return String(v).trim()!==""}))rows.push(values)});
- if(!rows.length)return toast("没有可导出的内容");
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var rows=wbExportMatrix(sheet,template).rows;
  var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(wbCsvCell).join(",")}).join(String.fromCharCode(13,10));
- wbDownloadFile((sheet.name||t.name)+".csv","text/csv;charset=utf-8",csv);toast("已导出 Excel 可打开的 CSV 表格")
+ wbDownloadFile((sheet.name||template.name)+".csv","text/csv;charset=utf-8",csv);toast("已导出 CSV（含项目资料、表头和填写提示）")
 }
 function wbPrintTable(sheet){
- var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
- var rows=sheet.rows.filter(function(row){return Object.keys(row).some(function(k){return String(row[k]||"").trim()})});
- var html='<section class="wb-print-page"><h1>'+esc(sheet.name||t.name)+'</h1><p>'+esc(sheet.projectName||"")+"　"+esc(sheet.date||"")+'</p><table><thead><tr>'+t.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(row){return"<tr>"+t.cols.map(function(c){var v=c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0):row[c[0]]||"";return"<td>"+esc(v)+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></section>';
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var matrix=wbExportMatrix(sheet,template),rows=matrix.rows,meta=rows.slice(0,3),header=rows[matrix.headerIndex],guidance=rows[matrix.guidanceIndex],body=rows.slice(matrix.dataStart);
+ var metaHtml=meta.map(function(row){return'<p>'+row.map(function(value){return'<span>'+esc(value)+'</span>'}).join("　")+'</p>'}).join("");
+ var html='<section class="wb-print-page"><h1>'+esc(sheet.name||template.name)+'</h1><div class="wb-print-meta">'+metaHtml+'</div><table><thead><tr>'+header.map(function(value){return"<th>"+esc(value)+"</th>"}).join("")+'</tr></thead><tbody><tr class="wb-print-guidance">'+guidance.map(function(value){return"<td>"+esc(value)+"</td>"}).join("")+'</tr>'+body.map(function(row){return"<tr>"+template.cols.map(function(col,index){return"<td>"+esc(row[index]==null?"":row[index])+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></section>';
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML=html;document.body.appendChild(box);window.print();box.remove()
 }
-function wbDateBounds(){var today=new Date(),max=new Date(today.getTime()),year=today.getFullYear(),month=today.getMonth();max.setFullYear(year+30);if(max.getMonth()!==month)max=new Date(year+30,month+1,0);function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}return{min:fmt(today),max:fmt(max)}}
+function wbDateBounds(){var today=new Date(),max=new Date(today.getTime()),year=today.getFullYear(),month=today.getMonth();max.setFullYear(year+30);if(max.getMonth()!==month)max=new Date(year+30,month+1,0);function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}return{min:"1900-01-01",max:fmt(max)}}
 function wbChooseExport(sheet){modal('<h3>导出工作表</h3><label for="wb-export-kind">导出类别</label><select class="in" id="wb-export-kind"><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select><div class="revision-preview-actions"><button class="btn" id="wb-export-cancel">取消</button><button class="btn" id="wb-export-confirm">导出</button></div>');$("wb-export-cancel").onclick=closeM;$("wb-export-confirm").onclick=function(){var kind=$("wb-export-kind").value;closeM();if(kind==="image")wbDownloadImage(sheet);if(kind==="xlsx")wbDownloadXlsx(sheet);if(kind==="csv")wbDownloadCsv(sheet);if(kind==="print")wbPrintTable(sheet)}}
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.classList.add("production-workspace");root.replaceChildren();
+ (state.sheets||[]).forEach(function(sheet){
+  if(sheet.projectId)return;
+  var match=(ST.ps||[]).find(function(project){return project.title===sheet.projectName});
+  if(match){var category=wbProjectCategory(match);if(wbTemplate(category,sheet.templateId)){sheet.projectId=match.id;sheet.projectType=match.type;sheet.category=category}}
+ });
+ var activeSheet=state.sheets.find(function(sheet){return sheet.id===state.activeId})||{};
+ if(!state.projectId&&activeSheet.projectId)state.projectId=activeSheet.projectId;
+ var project=(ST.ps||[]).find(function(item){return item.id===state.projectId})||null;
+ if(project){var derivedCategory=wbProjectCategory(project);state.composerCategory=derivedCategory;if(activeSheet.projectId===project.id){activeSheet.projectType=project.type;activeSheet.projectName=project.title;activeSheet.category=derivedCategory}}
+ var orphanSheets=(state.sheets||[]).filter(function(sheet){return !sheet.projectId});
+ var legacyActive=!!(activeSheet.id&&!activeSheet.projectId&&orphanSheets.some(function(sheet){return sheet.id===activeSheet.id}));
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="production-toolbar-fields"><label>项目类型<select class="in" data-wb-category>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(category){return'<option value="'+esc(category)+'">'+esc(category)+'</option>'}).join("")+'</select></label><label>工作表模板<select class="in" data-wb-template><option value="">请选择工作表模板</option></select></label></div>';
+ top.innerHTML='<div class="production-toolbar-fields"><label>第一步 · 选择项目<select class="in" data-wb-project><option value="">请选择已有项目</option>'+(ST.ps||[]).slice().sort(function(x,y){return String(x.title||"").localeCompare(String(y.title||""),"zh-CN")}).map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+(orphanSheets.length?'<option value="__legacy__">未关联的历史工作表</option>':"")+'</select></label><label>项目类型<select class="in" data-wb-category disabled><option value="">选择项目后自动识别</option></select></label><label>第二步 · 选择工作表<select class="in" data-wb-template disabled><option value="">先选择项目</option></select></label>'+(orphanSheets.length?'<label>历史工作表<select class="in" data-wb-legacy><option value="">选择需要恢复的旧表</option>'+orphanSheets.map(function(sheet){return'<option value="'+esc(sheet.id)+'">'+esc(sheet.name||sheet.templateId)+' · '+esc(sheet.projectName||"原项目未匹配")+'</option>'}).join("")+'</select></label>':"")+'</div>';
  root.appendChild(top);
- var category=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]"),activeSheet=state.sheets.find(function(sheet){return sheet.id===state.activeId})||{};
- category.value=state.composerCategory||activeSheet.category||"电影";if(!WB_PRODUCTION_TEMPLATES[category.value])category.value="电影";state.composerCategory=category.value;
- function fillTemplates(preferred){var list=WB_PRODUCTION_TEMPLATES[category.value]||[],chosen=preferred||state.composerTemplateId||(activeSheet.category===category.value?activeSheet.templateId:"");templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+list.map(function(template){return'<option value="'+template.id+'">'+esc(template.name)+'</option>'}).join("");if(!list.some(function(template){return template.id===chosen}))chosen="";templateSelect.value=chosen;state.composerCategory=category.value;state.composerTemplateId=chosen}
- fillTemplates(state.composerTemplateId);
- category.onchange=function(){state.composerCategory=this.value;state.composerTemplateId="";state.activeId="";activeSheet={};fillTemplates("");wbScheduleSave("production");renderProduction()};
- templateSelect.onchange=function(){var selected=wbTemplate(category.value,this.value);state.composerTemplateId=this.value;if(!selected){state.activeId="";renderProduction();return}var existing=state.sheets.find(function(sheet){return sheet.category===category.value&&sheet.templateId===selected.id});if(existing){state.activeId=existing.id;renderProduction();return}var created={id:wbId(),category:category.value,templateId:selected.id,name:selected.name,projectName:"",date:"",preparedBy:"",rows:wbDefaultRows(selected)};state.sheets.push(created);state.activeId=created.id;wbScheduleSave("production");renderProduction()};
+ var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]"),legacySelect=top.querySelector("[data-wb-legacy]");
+ projectSelect.value=state.projectId|| (legacyActive?"__legacy__":"");
+ if(legacySelect&&legacyActive)legacySelect.value=activeSheet.id;
+ function isLegacyMode(){return projectSelect.value==="__legacy__"}
+ function selectedProject(){return isLegacyMode()?null:(ST.ps||[]).find(function(item){return item.id===projectSelect.value})||null}
+ function fillTemplates(preferred){
+  var current=selectedProject(),legacy=isLegacyMode(),legacySheet=legacy&&state.sheets.find(function(sheet){return sheet.id===state.activeId}),category=current?wbProjectCategory(current):legacySheet?legacySheet.category:"",local=category?WB_PRODUCTION_TEMPLATES[category]||[]:[];
+  var chosen=preferred||state.composerTemplateId||(legacySheet?legacySheet.templateId:activeSheet.projectId===state.projectId?activeSheet.templateId:"");
+  categorySelect.innerHTML=category?'<option value="'+esc(category)+'">'+esc(category)+'</option>':'<option value="">选择项目后自动识别</option>';
+  categorySelect.value=category;templateSelect.disabled=(!current&&!legacy)||!category||legacy;
+  templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+(local.length?'<optgroup label="项目专属表单">'+local.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>':'')+'<optgroup label="跨项目通用表单">'+WB_COMMON_TEMPLATES.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>';
+  if(!local.concat(WB_COMMON_TEMPLATES).some(function(template){return template.id===chosen}))chosen="";
+  templateSelect.value=chosen;state.composerCategory=category;state.composerTemplateId=chosen;
+ }
+ fillTemplates(legacyActive?activeSheet.templateId:state.composerTemplateId);
+ if(legacySelect)legacySelect.onchange=function(){var old=state.sheets.find(function(sheet){return sheet.id===this.value});if(!old)return;projectSelect.value="__legacy__";state.projectId="";state.activeId=old.id;activeSheet=old;state.composerCategory=old.category;state.composerTemplateId=old.templateId;fillTemplates(old.templateId);renderProduction()};
+ projectSelect.onchange=function(){
+  if(isLegacyMode()){
+   state.projectId="";var old=legacySelect&&state.sheets.find(function(sheet){return sheet.id===legacySelect.value})||orphanSheets[0];state.activeId=old?old.id:"";activeSheet=old||{};state.composerCategory=old?old.category:"";state.composerTemplateId=old?old.templateId:"";if(legacySelect&&old)legacySelect.value=old.id;fillTemplates(old&&old.templateId||"");renderProduction();return
+  }
+  var chosen=selectedProject();state.projectId=chosen?chosen.id:"";state.composerCategory=chosen?wbProjectCategory(chosen):"";state.composerTemplateId="";
+  var existing=chosen&&state.sheets.find(function(sheet){return sheet.projectId===chosen.id});
+  state.activeId=existing?existing.id:"";activeSheet=existing||{};
+  fillTemplates(existing&&existing.templateId||"");wbScheduleSave("production");renderProduction()
+ };
+ templateSelect.onchange=function(){
+  var chosen=selectedProject(),selected=wbTemplate(state.composerCategory,this.value);state.composerTemplateId=this.value;
+  if(!chosen||!selected){state.activeId="";renderProduction();return}
+  var existing=state.sheets.find(function(sheet){return sheet.projectId===chosen.id&&sheet.templateId===selected.id});
+  if(!existing)existing=state.sheets.find(function(sheet){return !sheet.projectId&&sheet.projectName===chosen.title&&sheet.category===state.composerCategory&&sheet.templateId===selected.id});
+  if(existing){existing.projectId=chosen.id;existing.projectType=chosen.type;existing.projectName=chosen.title;state.activeId=existing.id;renderProduction();return}
+  var now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+  var created={id:wbId(),projectId:chosen.id,projectType:chosen.type,category:state.composerCategory,templateId:selected.id,name:selected.name,projectName:chosen.title,date:today,preparedBy:"",rows:wbDefaultRows(selected)};
+  state.sheets.push(created);state.activeId=created.id;wbScheduleSave("production");renderProduction()
+ };
  var chooser=document.createElement("section");chooser.className="production-sheet-switch";
- chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row">新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export">导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear">清空</button><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
+ chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row" '+(state.activeId?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(state.activeId?"":"disabled")+'>导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(state.activeId?"":"disabled")+'>清空</button><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
  root.appendChild(chooser);
- var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.category===category.value&&item.templateId===templateSelect.value});
- if(sheet){state.activeId=sheet.id;renderProductionSheet(root,sheet)}else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML='<b>选择一份工作表模板</b><p>选择模板后，工作表会立即显示在下方，可直接录入并保存到个人云端工作区。</p>';root.appendChild(empty)}
- chooser.onclick=function(event){var button=event.target.closest("[data-wb-action]");if(!button)return;var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});if(action==="history"){wbOpenHistory("production");return}if(action==="add-row"&&selected){selected.rows.push({});wbScheduleSave("production");renderProductionSheet(root,selected);return}if(action==="save"){wbSave("production",true);return}if(action==="export"&&selected){wbChooseExport(selected);return}if(action==="clear"&&selected&&confirm("确定清空当前工作表的填写内容？工作表模板将保留，清空后可重新填写。")){var template=wbTemplate(selected.category,selected.templateId);selected.projectName="";selected.date="";selected.preparedBy="";selected.rows=wbDefaultRows(template);wbScheduleSave("production");renderProduction()}}
+ var legacyMode=isLegacyMode();
+ var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.templateId===templateSelect.value&&(legacyMode?!item.projectId:item.projectId===state.projectId)});
+ if(sheet){var currentProject=selectedProject();if(currentProject){sheet.projectName=currentProject.title;sheet.projectType=currentProject.type;sheet.category=wbProjectCategory(currentProject)||sheet.category}renderProductionSheet(root,sheet)}
+ else{
+  var empty=document.createElement("div");empty.className="wb-empty";
+  empty.innerHTML=legacyMode?'<b>选择需要恢复的历史工作表</b><p>旧工作表保留原始内容，可继续编辑、保存和导出；关联新项目后再使用项目专属表单。历史数据不会被自动删除。</p>':selectedProject()?'<b>选择一份工作表模板</b><p>已关联项目：'+esc(selectedProject().title)+'。选择项目专属表单或跨项目通用表单，系统会载入对应字段、单位和填写提示。</p>':'<b>先选择一个具体项目</b><p>制片工作表必须归属于项目档案。选择项目后，系统会自动识别项目类型，再呈现适用的专属表单与通用表单。</p>';
+  root.appendChild(empty)
+ }
+ chooser.onclick=function(event){
+  var button=event.target.closest("[data-wb-action]");if(!button||button.disabled)return;
+  var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});
+  if(action==="history"){wbOpenHistory("production");return}
+  if(action==="add-row"&&selected){selected.rows.push({});wbScheduleSave("production");renderProductionSheet(root,selected);return}
+  if(action==="save"){wbSave("production",true);return}
+  if(action==="export"&&selected){wbChooseExport(selected);return}
+  if(action==="clear"&&selected&&confirm("确定清空当前工作表的填写内容？所属项目和工作表模板将保留，清空后可重新填写。")){
+   var template=wbTemplate(selected.category,selected.templateId);selected.date="";selected.preparedBy="";selected.rows=wbDefaultRows(template);wbScheduleSave("production");renderProduction()
+  }
+ }
 }
 function renderProductionSheet(root,sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
  var old=root.querySelector(".wb-sheet-editor");if(old)old.remove();
  var box=document.createElement("section"),dateBounds=wbDateBounds();box.className="wb-sheet-editor";
+ var hints=template.cols.map(function(column){return"<td>"+esc(wbColumnHint(column,template,sheet.category))+"</td>"}).join("");
  var headers=template.cols.map(function(column){return"<th>"+esc(column[1])+"</th>"}).join("");
- var rows=sheet.rows.map(function(row,index){var cells=template.cols.map(function(column){var value=column[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)||"":row[column[0]]||"",isDate=["date","shootDay","planDate","shootDate","startDate","endDate","actual"].indexOf(column[0])>=0;return'<td data-label="'+esc(column[1])+'">'+(column[2]==="calc"?'<output class="wb-amount">'+(value?Number(value).toLocaleString("zh-CN"):"—")+'</output>':'<input class="in" data-cell="'+column[0]+'" data-row="'+index+'" type="'+(column[2]==="number"?"number":isDate?"date":"text")+'" '+(isDate?'min="'+dateBounds.min+'" max="'+dateBounds.max+'"':"")+' value="'+esc(value)+'">')+'</td>'}).join("");return'<tr data-row="'+index+'">'+cells+'<td><button class="wb-remove-row" data-remove-row="'+index+'" title="删除本行">删除</button></td></tr>'}).join("");
- box.innerHTML='<div class="wb-sheet-heading"><div><h2>'+esc(sheet.name)+'</h2><p>'+esc(template.desc)+'</p></div></div><div class="wb-meta-grid"><label>项目名称<input class="in" data-meta="projectName" value="'+esc(sheet.projectName)+'"></label><label>日期/拍摄日<input class="in" type="date" data-meta="date" min="'+dateBounds.min+'" max="'+dateBounds.max+'" value="'+esc(sheet.date)+'"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+headers+'<th>操作</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
- box.addEventListener("input",function(event){var meta=event.target.dataset.meta;if(meta){sheet[meta]=event.target.value;wbScheduleSave("production");return}var key=event.target.dataset.cell,row=Number(event.target.dataset.row);if(!key||!sheet.rows[row])return;sheet.rows[row][key]=event.target.value;var tr=event.target.closest("tr");if(tr&&template.cols.some(function(column){return column[2]==="calc"})){var amount=Number(sheet.rows[row].quantity||0)*Number(sheet.rows[row].unitPrice||0),output=tr.querySelector(".wb-amount");if(output)output.textContent=amount?amount.toLocaleString("zh-CN"):"—";var total=sheet.rows.reduce(function(sum,item){return sum+Number(item.quantity||0)*Number(item.unitPrice||0)},0),totalNode=box.querySelector("[data-budget-total]");if(totalNode)totalNode.textContent="¥"+total.toLocaleString("zh-CN")}wbScheduleSave("production")});
+ var rows=(sheet.rows||[]).map(function(row,index){
+  var cells=template.cols.map(function(column){
+   var value=column[2]==="calc"?wbCalcValue(row,column):row[column[0]]||"",key=column[0],dateKeys=["date","shootDay","planDate","shootDate","startDate","endDate","prep","shoot","edit","publish","delivery","dueDate","termStart","termEnd","checkout","returnDate","arrivalDate","actualDate","publishDate","deliveryDate"],timeKeys=["time","startTime","endTime","callTime","shootTime","arrivalTime","departureTime","mealStart","mealEnd","lunchStart","lunchEnd","recordingTime","warmup"],numberKeys=["quantity","unitPrice","pages","duration","runtime","frameRate","progress","budget","cost","quote","capacity","likelihood","hours","breakHours","rate","overtimeRate","inflow","outflow","closing","income","expense","balance","mileage","distance","extraCost","crewCount","castCount","crowdCount","peopleCount"],type=column[2]==="number"||numberKeys.indexOf(key)>=0?"number":column[2]==="date"||dateKeys.indexOf(key)>=0?"date":column[2]==="time"||timeKeys.indexOf(key)>=0?"time":"text";
+   var control=column[2]==="calc"?'<output class="wb-amount">'+(value?Number(value).toLocaleString("zh-CN"):"—")+'</output>':'<input class="in" data-cell="'+column[0]+'" data-row="'+index+'" type="'+type+'" '+(type==="date"?'min="'+dateBounds.min+'" max="'+dateBounds.max+'"':type==="number"?'min="0" step="any"':"")+' value="'+esc(value)+'">';
+   return'<td data-label="'+esc(column[1])+'">'+control+'</td>'
+  }).join("");
+  return'<tr data-row="'+index+'">'+cells+'<td data-label="操作"><button class="wb-remove-row" data-remove-row="'+index+'" title="删除本行">删除</button></td></tr>'
+ }).join("");
+ var hasCalc=template.cols.some(function(column){return column[2]==="calc"});
+ box.innerHTML='<div class="wb-sheet-heading"><div><h2>'+esc(sheet.name)+'</h2><p>'+esc(template.desc)+'</p></div></div><div class="wb-meta-grid"><label>所属项目<input class="in" data-meta="projectName" readonly value="'+esc(sheet.projectName)+'"></label><label>项目类型<input class="in" data-meta="projectType" readonly value="'+esc(sheet.projectType||sheet.category)+'"></label><label>填表日期<input class="in" type="date" data-meta="date" min="'+dateBounds.min+'" max="'+dateBounds.max+'" value="'+esc(sheet.date)+'"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+headers+'<th>操作</th></tr></thead><tbody><tr class="wb-guidance-row" aria-label="各列填写提示">'+hints+'<td>填写提示</td></tr>'+rows+'</tbody></table></div>'+(hasCalc?'<div class="wb-budget-total"><span>计算合计</span><b data-budget-total>¥0</b></div>':"");
+ box.addEventListener("input",function(event){
+  var meta=event.target.dataset.meta;
+  if(meta){sheet[meta]=event.target.value;wbScheduleSave("production");return}
+  var key=event.target.dataset.cell,row=Number(event.target.dataset.row);if(!key||!sheet.rows[row])return;
+  sheet.rows[row][key]=event.target.value;
+  var tr=event.target.closest("tr");
+  if(tr&&hasCalc){var column=template.cols.find(function(item){return item[2]==="calc"}),amount=wbCalcValue(sheet.rows[row],column),output=tr.querySelector(".wb-amount");if(output)output.textContent=amount?amount.toLocaleString("zh-CN"):"—";var total=sheet.rows.reduce(function(sum,item){return sum+wbCalcValue(item,column)},0),totalNode=box.querySelector("[data-budget-total]");if(totalNode)totalNode.textContent="¥"+total.toLocaleString("zh-CN")}
+  wbScheduleSave("production")
+ });
  box.addEventListener("click",function(event){var button=event.target.closest("[data-remove-row]");if(!button)return;sheet.rows.splice(Number(button.dataset.removeRow),1);wbScheduleSave("production");renderProductionSheet(root,sheet)});
  root.appendChild(box);
- var total=sheet.rows.reduce(function(sum,row){return sum+Number(row.quantity||0)*Number(row.unitPrice||0)},0),totalNode=box.querySelector("[data-budget-total]");if(totalNode)totalNode.textContent="¥"+total.toLocaleString("zh-CN")
+ if(hasCalc){var column=template.cols.find(function(item){return item[2]==="calc"}),total=sheet.rows.reduce(function(sum,row){return sum+wbCalcValue(row,column)},0),totalNode=box.querySelector("[data-budget-total]");if(totalNode)totalNode.textContent="¥"+total.toLocaleString("zh-CN")}
 }
 var PITCH_FIELDS=[
  {id:"oneLine",name:"项目单句介绍",about:"一句话交代人物、目标、冲突与项目辨识度。",limits:{FIRST:60,BJIFF:100,SIFF:40}},
@@ -858,7 +1127,7 @@ function pitchPrint(){
  var state=wbData.pitch;if(state.target&&(!state.stage||!state.track))return toast("请先选择项目阶段和申报类别");var filled=pitchVisibleFields(state).filter(function(f){return String(state.fields[f.id]||"").trim()});if(!filled.length)return toast("请先填写至少一项当前类别材料");
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML='<section class="wb-print-page"><h1>'+esc(state.projectTitle||"创投项目材料")+'</h1><p>申报品牌：'+esc(PITCH_ORGS[state.target]?PITCH_ORGS[state.target].name:"未指定 / 通用")+'　申报类别：'+esc(pitchTrack().value||"通用材料整理")+'　项目阶段：'+esc(state.stage)+'</p>'+filled.map(function(f){return'<h2>'+esc(f.name)+'</h2><p>'+esc(state.fields[f.id]).replace(/\n/g,"<br>")+'</p>'}).join("")+'</section>';document.body.appendChild(box);window.print();box.remove()
 }
-async function openProduction(){go("s-production");$("production-content").textContent="正在读取个人制片工作表…";try{await wbLoad("production");renderProduction()}catch(e){$("production-content").textContent="云端工作表读取失败："+e.message}}
+async function openProduction(){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
 async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");wbData.pitch.target="";wbData.pitch.stage="";wbData.pitch.track="";renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
 
 // 投稿征集维护规则（长期规则）：
@@ -951,6 +1220,58 @@ function festivalWorksHtml(edition){
   return'<article class="festival-work"><div class="festival-work-top"><span>'+esc(work.category||"获奖作品")+'</span><b>'+esc(work.title)+'</b></div>'+(author?'<p><span>作者 / 译者</span>'+esc(author)+'</p>':"")+(publisher?'<p><span>出版信息</span>'+esc(publisher)+'</p>':"")+(summary?'<p class="festival-work-summary">'+esc(summary)+'</p>':"")+'</article>';
  }).join("")+'</div>';
 }
+function festivalDefinition(item){
+ var raw=String(item&&item.intro||"").replace(/\s+/g," ").trim();
+ if(!raw)return"";
+ var markers=["可结合奖项设置","可从竞赛单元","可关注电视剧","应区分文学","历届资料用于了解","参评前请以官网","具体要求可能随届次变化","正式报名时仍应","该类项目涉及多种视听形态"];
+ var cut=raw.length;
+ markers.forEach(function(marker){var index=raw.indexOf(marker);if(index>=0&&index<cut)cut=index});
+ raw=raw.slice(0,cut).replace(/[；，。\s]+$/,"").trim();
+ var id=item.id||"",section=item.section||"",kind=item.subcategory||item.category||"";
+ var awardNotes={
+  "golden-rooster":"评选以电影专业评价为基础，既关注影片整体完成度，也覆盖导演、编剧、表演及摄影、美术、剪辑、声音等幕后创作环节，体现电影工业各工种的年度专业评价。",
+  "huabiao":"该奖项属于中国电影政府奖项体系，重点表彰优秀电影作品及电影创作、制作领域的代表性成果，体现国家层面对电影创作质量与行业建设的评价。",
+  "hundred-flowers":"该奖项以观众投票为重要评选机制，强调电影作品与公众观影经验之间的联系，获奖结果呈现观众对年度影片及电影工作者的认可。",
+  "golden-horse":"奖项面向华语电影作品及电影工作者，专业奖项覆盖影片、导演、编剧、表演与技术部门，是观察华语电影创作及跨地区交流的重要坐标。",
+  "golden-panda":"奖项横跨电影、电视剧、纪录片和动画等视听门类，评选时需区分不同作品形态及其专业标准，体现综合影视评奖的跨媒介特征。",
+  "white-magnolia":"奖项覆盖电视剧、纪录片、动画和综艺等电视内容，并设作品与专业创作类别，能够观察电视内容生产及导演、编剧、表演等工种的评价方向。",
+  "golden-eagle":"奖项围绕电视艺术作品及电视工作者设置，兼顾作品质量、行业专业评价与观众影响力，体现中国电视艺术创作的综合评价体系。",
+  "feitian":"奖项以电视剧创作为核心，关注电视剧作品的思想艺术质量及相关主创贡献，是中国电视剧专业评价体系的重要组成部分。",
+  "lu-xun":"奖项按中短篇小说、报告文学、诗歌、散文杂文、文学理论评论及翻译等文学门类设置，重点评价一定时期内具有代表性的文学创作成果。",
+  "maodun":"奖项以长篇小说为主要评选对象，关注作品的思想深度、艺术成就与现实表达，是中国当代长篇小说创作的重要专业评价。",
+  "five-one-project":"奖项覆盖电影、电视剧、戏剧、歌曲和图书等多种文艺门类，强调作品的社会影响、思想内涵与艺术质量，属于综合性文艺评选。"
+ };
+ if(awardNotes[id])return raw+" "+awardNotes[id];
+ var notes={
+  "国际综合竞赛":"此类节展以国际竞赛和年度展映为重要组成，主竞赛荣誉由评审团从入围作品中评选；竞赛入围、展映入选与最终获奖是不同的档案记录。",
+  "综合节展与创投":"除影片展映外，还通过项目创投、电影市场或行业活动连接开发、融资、制作与发行环节，因而同时具有文化展映和产业服务功能。",
+  "作者电影专项":"策展重点在于具有鲜明作者意识和个人影像语言的作品，关注导演表达、叙事方法与形式探索，并为作者电影和新导演提供国际展示空间。",
+  "青年电影专项":"以青年导演和新锐创作为主要关注对象，通过竞赛、展映或创投活动发现早期作品与创作者，部分活动还连接项目孵化和产业扶持。",
+  "独立电影专项":"关注独立制作路径、创作自主性与新导演作品，常为非主流制作规模和独立电影生态提供展映、交流及产业连接。",
+  "独立与实验电影":"重点呈现独立制作、实验影像与形式探索，评价视角通常关注影像语言、媒介创新和创作自主性。",
+  "纪录片专项":"以非虚构影像为主要对象，关注现实题材、人物观察、社会议题和纪录片形式探索，并连接作品展映、行业交流与市场合作。",
+  "类型电影专项":"围绕奇幻、恐怖、科幻、动作等类型电影展开策展与评选，关注类型叙事、视听完成度、类型创新及其观众文化。",
+  "国际重要展映":"以策展选片和年度作品展示为主要方式，重点在于呈现具有代表性的国际电影作品；展映入选属于节目选择，不等同于竞赛获奖。",
+  "地区综合节展":"以所在地区的电影文化生态为基础，兼顾本土创作与国际影片交流，节目结构、竞赛设置及产业活动随主办方定位而形成。",
+  "国家级电影奖项":"此类荣誉在国家电影评价体系中具有明确的专业定位，通常从年度作品、创作贡献和行业建设等方面记录电影发展成果。",
+  "华语电影奖项与展映":"将华语电影评奖与影展活动结合，既关注作品及主创的专业成就，也通过展映和交流呈现不同地区华语电影的创作面貌。",
+  "国际影视综合奖项":"评选跨越电影、电视剧、纪录片或动画等视听门类，需按作品形态分别理解参评对象和专业评价标准。",
+  "综合节展":"以影片展映、专题策展及影人交流构成年度活动，竞赛、非竞赛单元与产业项目各有不同功能。",
+  "动画专项":"以动画长片、短片或动画创作人才为主要对象，关注动画叙事、视觉设计、技术实现和媒介表达。",
+  "短片专项":"以短片作品为核心，关注有限片长内的叙事组织、影像表达与新锐创作者，具体片长和制作年份要求依单元章程而定。",
+  "纪录片与动画":"同时关注非虚构影像和动画作品，两个门类的创作方法、素材来源与评价维度不同，档案记录应按具体单元区分。",
+  "国际电影奖项":"以国际电影作品及电影工作者为评选对象，奖项类别和评审制度体现主办机构对年度电影创作的专业判断。",
+  "国际综合展映":"以跨地区影片策展和展映为主，重点在于呈现多元电影文化与创作趋势，展映入选本身不等同于竞赛获奖。",
+  "国际电影展映":"通过年度选片呈现不同国家和地区的电影作品，主要价值在于策展视野、作品交流及观众接触不同电影传统的机会。",
+  "亚洲电影专项":"以亚洲地区电影创作为主要范围，关注区域电影文化、跨国合作和不同国家及地区的影像表达。",
+  "电影奖项":"奖项通常从作品整体成就及导演、编剧、表演、摄影、美术、剪辑、声音等专业环节评价年度电影创作，具体奖项类别以主办方公布的评选办法为准。",
+  "电视奖项":"评选对象涉及电视剧、电视节目及相关专业创作，既记录作品层面的年度成果，也反映编剧、导演、表演和制作部门的行业评价。",
+  "文学奖项":"以文学作品及文学评论、翻译等门类为评选对象，评价重点随体裁而异，需结合具体奖项的作品类型和评选周期理解。",
+  "综合文艺奖项":"覆盖多个文艺门类，作品形态和评价标准并不相同，理解其定位时应区分影视、舞台艺术、音乐及出版物等具体门类。",
+  "影视综合奖项":"覆盖电影、电视剧、纪录片、动画等不同视听作品，评选时按作品形态区分专业门类，不能将不同媒介的评价尺度混为一谈。"
+ };
+ return raw+" "+(notes[kind]||notes[section]||"该条目记录这一节展或奖项的核心定位与主要评价对象，具体荣誉类别以对应主办方公布的正式设置为准。")
+}
 function renderFestivalCatalogue(){
  festivalDetailRequest++;activeFestivalId="";saveWorkspaceRoute("s-festivals");
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展目录…";return}
@@ -967,7 +1288,7 @@ function renderFestivalCatalogue(){
    var items=filtered.filter(function(f){return f.region===regionName}).sort(function(x,y){return(x.sortOrder??500)-(y.sortOrder??500)||x.name.localeCompare(y.name,"zh")});if(!items.length)return;
    var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(regionName)+'</span><small>'+items.length+' 项</small>';section.appendChild(head);
    var cards=document.createElement("div");cards.className="festival-card-grid";
-   items.forEach(function(f){var latest=f.latestEdition||null,label=latest?latest.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.section+" "+f.subcategory+" "+f.category+" "+f.tier).toLowerCase();card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(f.intro||"")+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"—")+'</span><span>'+esc(label)+'</span></div>';cards.appendChild(card)});
+   items.forEach(function(f){var latest=f.latestEdition||null,label=latest?latest.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";var card=document.createElement("article");card.className="festival-card";card.dataset.search=(f.name+" "+f.region+" "+f.section+" "+f.subcategory+" "+f.category+" "+f.tier).toLowerCase();card.innerHTML='<div class="festival-card-meta"><span>'+esc(f.section||"电影节展")+'</span><span>'+esc(f.tier||f.subcategory||"")+'</span></div><button class="festival-name" type="button" data-festival-id="'+esc(f.id)+'">'+esc(f.name)+'</button><p>'+esc(festivalDefinition(f))+'</p><div class="festival-card-foot"><span>'+esc(f.region)+' · 创办 '+esc(f.startYear||"—")+'</span><span>'+esc(label)+'</span></div>';cards.appendChild(card)});
    section.appendChild(cards);grid.appendChild(section);
   });
  }
@@ -988,7 +1309,7 @@ function renderFestivalDetailContent(f){
  var back=document.createElement("button");back.className="btn festival-back";back.type="button";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
  var editions=(f.awards||[]).slice().sort(function(a,b){return b.year-a.year}),latest=editions[0],latestInfo=f.latestEdition||null;var nonCompetitive=(f.subcategory||f.category||"").indexOf("非竞赛")>=0;
  var hero=document.createElement("section");hero.className="festival-detail-hero";
- hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(f.intro||"")+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
+ hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(festivalDefinition(f))+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
  root.appendChild(hero);
  if(latestInfo){
   var latestCard=document.createElement("section");latestCard.className="festival-latest-edition";
@@ -1403,10 +1724,10 @@ var SCRIPT_FORMATS={
  "网络剧":{unitKey:"n",fieldKeys:["","n","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络剧单集正文：以场景行动和人物关系推进，兼顾单集叙事闭合、连续主线与段落节奏。"},
  "网络微短剧":{unitKey:"i",fieldKeys:["","i","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["动作与环境描写","场景标题：内/外景 · 地点 · 日/夜","人物姓名","人物对白","括号内表演提示","转场方式"],note:"网络微短剧单集正文：场景、行动、人物和对白格式；强化开场抓力、信息差、反转和集尾钩子，避免只有口号式冲突。"},
  "动画":{unitKey:"g",fieldKeys:["","g","c","d","b","t"],segmentLabel:"场景",paged:true,labels:["动作","场景","人物","对白","括号","转场"],hints:["可视化动作与角色表演","场景标题：内/外景 · 地点 · 日/夜","角色名称","角色对白","表演、情绪与声音提示","转场方式"],note:"动画剧本正文：以可视化动作、角色表演、空间规则和声音节奏为核心；避免写无法转化为画面的抽象心理说明。"},
- "纪录片":{unitKey:"r",fieldKeys:["","r","c","d","b","t"],segmentLabel:"段落",paged:false,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
- "综艺":{unitKey:"h",fieldKeys:["","h","c","d","b","t"],segmentLabel:"节目环节",paged:false,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
- "Vlog":{unitKey:"v",fieldKeys:["","v","c","d","b","t"],segmentLabel:"镜头段落",paged:false,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
- "广告短片":{unitKey:"m",fieldKeys:["","m","c","d","b","t"],segmentLabel:"镜头段落",paged:false,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
+ "纪录片":{unitKey:"r",fieldKeys:["","r","c","d","b","t"],segmentLabel:"段落",paged:true,labels:["现场画面","段落/单元","采访对象","同期声/采访","解说/旁白","资料/声音提示"],hints:["可观察的现场行动、环境变化与镜头信息","段落标题、时间地点或叙事单元","采访对象姓名、身份或关系","同期声/采访原话，保留语境与原意","解说词/旁白：提供必要信息，不重复画面","档案、资料画面、字幕、环境声及段落衔接提示"],note:"纪录片拍摄脚本：按观察段落组织现场行动、采访对象、同期声、解说、资料影像与声音提示。区分已发生事实、拍摄计划和待核实信息，不使用虚构场景对白格式。"},
+ "综艺":{unitKey:"h",fieldKeys:["","h","c","d","b","t"],segmentLabel:"节目环节",paged:true,labels:["流程/调度","节目环节","主持/嘉宾","现场台词/指令","字幕/屏幕包装","音乐/转场"],hints:["现场流程、走位、执行动作和时间控制","环节名称、时长、地点与本环节任务","主持人、嘉宾、选手或参与者","主持串词、嘉宾任务、规则说明或现场指令","字幕、图文包装、计分板和屏幕提示","音乐起落、环节衔接、音效与转场提示"],note:"综艺节目台本：按节目流程和环节组织，明确主持/嘉宾任务、规则、串词、现场调度、屏幕包装与时间节点；不是电影场景对白稿。"},
+ "Vlog":{unitKey:"v",fieldKeys:["","v","c","d","b","t"],segmentLabel:"镜头段落",paged:true,labels:["画面/行动","镜头段落","出镜人物","口播/同期声","字幕/屏显","转场/音乐"],hints:["画面内容、人物行动、环境与镜头观察","镜头段落、地点、时间及段落目的","出镜者、拍摄对象或声音主体","口播、旁白、同期声或现场对话","字幕、地点信息、屏显文字与必要注释","转场、配乐、环境声和剪辑节奏提示"],note:"Vlog正文：以镜头段落组织真实行动和个人视角，区分画面、口播/旁白、同期声、字幕及剪辑提示；不套用内外景—人物—对白的电影场次模板。"},
+ "广告短片":{unitKey:"m",fieldKeys:["","m","c","d","b","t"],segmentLabel:"镜头段落",paged:true,labels:["画面/动作","镜头段落","人物/主体","对白/口播","字幕/品牌信息","声音/转场"],hints:["构图、动作、产品展示和视觉重点","镜头/段落编号、时长及叙事任务","演员、产品、品牌主体或声音主体","对白、口播、旁白或声音表演","品牌露出、产品卖点、字幕及法务信息","音乐、音效、转场与产品露出节点"],note:"广告短片脚本：以镜头和传播任务组织画面、产品/品牌露出、对白/口播、字幕与声音；每个镜头应服务创意主张和传播目标。"},
  "话剧":{unitKey:"a",fieldKeys:["","a","c","d","b","t"],segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","人物","对白","舞台提示","转场/音乐"],hints:["人物行动、舞台调度与可见变化","幕/场标题及时间地点","人物姓名与出入场","舞台对白","灯光、音响、布景、道具及表演提示","幕间、音乐、场景转换与节奏提示"],note:"话剧正文：以幕、场和舞台行动组织；舞台提示需可执行，明确人物出入场、空间调度、灯光音响与对白，不使用影视内外景格式。"},
  "戏曲剧本":{unitKey:"o",fieldKeys:["","o","c","d","b","t"],segmentLabel:"折场",paged:true,labels:["程式行动","折/场","行当人物","唱词/念白","科介/锣鼓","上下场/过门"],hints:["身段、程式动作和舞台行动","折次、场次、地点与时辰","角色姓名及行当","唱词、念白与韵律","科介、身段、锣鼓点、曲牌和表演提示","上下场、换场、锣鼓/音乐过门"],note:"戏曲剧本正文：按折、场和传统舞台程式组织，区分唱、念、做、打；唱词念白、行当、科介、锣鼓与上下场提示须对应剧种规范。"},
  "音乐剧":{unitKey:"u",fieldKeys:["","u","c","d","b","t"],segmentLabel:"幕场",paged:true,labels:["舞台行动","幕/场","角色","对白","歌曲/唱段","音乐/转场"],hints:["人物行动、舞台调度与情境变化","幕/场标题","角色姓名","戏剧对白","歌曲名称、演唱者、唱段正文与戏剧任务","音乐动机、伴奏、转场和舞台变化"],note:"音乐剧正文：明确对白与歌曲/唱段的进入关系；每首歌须承担人物行动或戏剧情境变化，并标注演唱者、音乐风格和舞台调度。"},
@@ -2002,7 +2323,7 @@ function sheets(n){var pg=$("pgs"),g=GEO,Ht=n*g.PH+(n-1)*g.G,ti=ST.proj?ST.proj.
  while(pg.children.length<n){var s=document.createElement("div");s.className="sheet";s.innerHTML='<span class="ph"></span><span class="pn"></span>';pg.appendChild(s)}
  [].forEach.call(pg.children,function(s,k){s.style.top=k*g.step+"px";s.style.height=g.PH+"px";var a=s.firstChild,b=s.lastChild,v=String(k+1);if(a.textContent!==ti)a.textContent=ti;if(b.textContent!==v)b.textContent=v})}
 function doReflow(){rf=0;if(ST.kind!="script"||!ST.cur||$("s-edit").hidden)return;fit();var cp=curP(),act=document.activeElement===pa;renumber();var n=paginate();ST.pages=n;sheets(n);
- $("fp").textContent="共 "+n+" 页 · 约 "+n+" 分钟";
+ var estimateRuntime=["s","q","e","n","i","g"].indexOf(SCRIPT_ACTIVE.unitKey||"s")>=0;$("fp").textContent=estimateRuntime?"共 "+n+" 页 · 约 "+n+" 分钟（剧本页数估算）":"共 "+n+" 页 · A4版式";
  if(cp&&act&&!composing){var r=cp.getBoundingClientRect(),sr=$("sc").getBoundingClientRect();if(r.bottom>sr.bottom-24||r.top<sr.top+8)cp.scrollIntoView({block:"nearest"})}
  mark(cp);clearTimeout(tl);tl=setTimeout(refreshPane,250)}
 function reflow(now){if(now){cancelAnimationFrame(rf);doReflow();return}if(!rf)rf=requestAnimationFrame(doReflow)}
