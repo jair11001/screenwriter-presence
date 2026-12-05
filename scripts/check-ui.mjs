@@ -13,7 +13,8 @@ const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.me
 const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8'))
 const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
-const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
+const productionQaTest = await readFile(new URL('../tests/production-browser.mjs', import.meta.url), 'utf8')
+const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
@@ -47,8 +48,98 @@ assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), '
 assert.ok(!worker.includes('ADMIN_EMAILS'), 'administrator identity must not be a multi-email environment list')
 assert.ok(worker.includes('templatePreserved:true') && worker.includes("content_json='{}'::jsonb"), 'deleting material must clear content while preserving the template')
 assert.ok(worker.includes('workbench_tool_revisions') && worker.includes("interval '30 days'"), 'production and pitch history must expire after 30 days')
-assert.ok(html.includes('创建历史版本') && html.includes('恢复历史版本'), 'production and pitch must expose a single restorable history snapshot')
+assert.ok(html.includes('data-wb-action="history">历史版本</button>') && html.includes('data-pitch-history>历史版本</button>') && html.includes('保存将覆盖上一历史版本内容，是否继续？') && html.includes('function wbOpenHistory(key)') && html.includes('if(createRevision)await A().workbench.createHistory(key)'), 'explicit save must create/replace the single history snapshot and history controls must only view/restore it')
 assert.ok(html.includes('id="sb-version"') && html.includes('id="sb-history"'), 'storyboard must expose one history snapshot and restore controls')
+assert.ok(html.includes('function workspaceHasMeaningfulContent(id)') && html.includes('WORKSPACE_SCROLL_POSITIONS') && html.includes('targetScroller.scrollTop=0'), 'workspace navigation must restore scroll only when meaningful user work exists and reset empty sections');
+assert.ok(html.includes('accept=".txt,.docx"') && html.includes('function docxHasNonTextParts(buffer)') && html.includes('仅支持 Word（DOCX）和纯文本（TXT）文件') && !html.includes('FDX/XML 文件解析失败'), 'script import must accept only plain TXT and text-only DOCX and reject embedded media');
+assert.ok(html.includes('function parsePlainScript(text,formatType)') && html.includes('SCRIPT_FORMATS[formatType]') && html.includes('model.unmappedLines') && html.includes('无法可靠归类，已留空'), 'script import must map text against the active format and leave unrecognized lines unmapped');
+const appScript = scripts[0][1]
+const parserStart = appScript.indexOf('function parsePlainScript(text,formatType){')
+const parserEnd = appScript.indexOf('function docxHasNonTextParts(buffer){', parserStart)
+assert.ok(parserStart >= 0 && parserEnd > parserStart, 'format-aware parser source must be extractable for focused tests')
+const parsePlainScript = vm.runInNewContext(appScript.slice(parserStart, parserEnd) + '\nparsePlainScript', {
+  SCRIPT_FORMATS: {
+    '电影': { unitKey: 's' }, '纪录片': { unitKey: 'r' }, '综艺': { unitKey: 'h' },
+    'Vlog': { unitKey: 'v' }, '广告短片': { unitKey: 'm' }, '话剧': { unitKey: 'a' },
+    '戏曲剧本': { unitKey: 'o' }, '音乐剧': { unitKey: 'u' }, '广播剧': { unitKey: 'z' },
+    '短片': { unitKey: 'q' }, '电视剧': { unitKey: 'e' }, '网络剧': { unitKey: 'n' },
+    '网络微短剧': { unitKey: 'i' }, '动画': { unitKey: 'g' }
+  }
+})
+const documentaryImport = parsePlainScript('段落：矿区旧址\n采访对象：老周\n同期声：这里以前是矿\n解说：生态修复持续推进\n资料/声音提示：旧档案照片\n一段无法判断用途的散文', '纪录片')
+assert.deepEqual(JSON.parse(JSON.stringify(documentaryImport.b)), [['r','矿区旧址'],['c','老周'],['d','这里以前是矿'],['b','生态修复持续推进'],['t','旧档案照片']])
+assert.equal(documentaryImport.unmappedLines, 1, 'unclassified documentary text must be left unmapped rather than dumped into the picture field')
+const varietyImport = parsePlainScript('节目环节：开场\n主持/嘉宾：主持人\n现场台词/指令：欢迎来到现场\n字幕/屏幕包装：第一轮\n音乐/转场：音乐起', '综艺')
+assert.deepEqual(JSON.parse(JSON.stringify(varietyImport.b)), [['h','开场'],['c','主持人'],['d','欢迎来到现场'],['b','第一轮'],['t','音乐起']])
+const screenplayImport = parsePlainScript('内景 · 老屋 · 夜\n张三\n你来了。\n（低声）\n切至 外景', '电影')
+assert.deepEqual(JSON.parse(JSON.stringify(screenplayImport.b)), [['s','内景 · 老屋 · 夜'],['c','张三'],['d','你来了。'],['b','低声'],['t','切至 外景']])
+const actionImport = parsePlainScript('内景 · 老屋 · 夜\n他走向门口\n张三\n你来了。', '电影')
+assert.deepEqual(JSON.parse(JSON.stringify(actionImport.b)), [['s','内景 · 老屋 · 夜'],['','他走向门口'],['c','张三'],['d','你来了。']], 'short action phrases must not be misclassified as character names')
+const stageImport = parsePlainScript('幕/场：第一幕\n舞台行动：演员入场\n人物：甲\n对白：你好\n舞台提示：灯光变暗', '话剧')
+assert.deepEqual(JSON.parse(JSON.stringify(stageImport.b)), [['a','第一幕'],['','演员入场'],['c','甲'],['d','你好'],['b','灯光变暗']])
+const operaImport = parsePlainScript('折/场：第一折\n程式行动：起霸\n行当人物：老生\n唱词/念白：一段唱词\n科介/锣鼓：急急风', '戏曲剧本')
+assert.deepEqual(JSON.parse(JSON.stringify(operaImport.b)), [['o','第一折'],['','起霸'],['c','老生'],['d','一段唱词'],['b','急急风']])
+const musicalImport = parsePlainScript('幕/场：第一幕\n舞台行动：人物相遇\n角色：安娜\n对白：你好\n歌曲/唱段：我想飞\n音乐/转场：主题动机', '音乐剧')
+assert.deepEqual(JSON.parse(JSON.stringify(musicalImport.b)), [['u','第一幕'],['','人物相遇'],['c','安娜'],['d','你好'],['b','我想飞'],['t','主题动机']])
+const radioImport = parsePlainScript('场景/声音段落：车站\n声音事件：列车进站\n人物声部：乘客\n对白：请问几点\n旁白/内心声：他等了很久\n音效/音乐转场：钟声', '广播剧')
+assert.deepEqual(JSON.parse(JSON.stringify(radioImport.b)), [['z','车站'],['','列车进站'],['c','乘客'],['d','请问几点'],['b','他等了很久'],['t','钟声']])
+const adImport = parsePlainScript('镜头段落：产品特写\n画面/动作：瓶身旋转\n人物/主体：产品\n对白/口播：全新上市\n字幕/品牌信息：品牌名\n声音/转场：音乐起', '广告短片')
+assert.deepEqual(JSON.parse(JSON.stringify(adImport.b)), [['m','产品特写'],['','瓶身旋转'],['c','产品'],['d','全新上市'],['b','品牌名'],['t','音乐起']])
+const formatStart = appScript.indexOf('var SCRIPT_FORMATS={')
+const formatEnd = appScript.indexOf('var SCRIPT_ACTIVE=', formatStart)
+const scriptFormatNames = vm.runInNewContext(appScript.slice(formatStart, formatEnd) + '\nObject.keys(SCRIPT_FORMATS)')
+const projectTypesMatch = worker.match(/const allowed = \[([^\]]+)\]/s)
+assert.ok(projectTypesMatch, 'project type allowlist must be available for format coverage')
+const allProjectTypes = [...projectTypesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1])
+const projectFormatNames = allProjectTypes.filter(type => type !== '分镜头创作')
+assert.deepEqual([...scriptFormatNames].sort(), [...projectFormatNames].sort(), 'every script project type must have a dedicated script format; storyboard remains a separate project type')
+const templateStart = worker.indexOf('const PROJECT_MATERIAL_TEMPLATES')
+const templateOpen = worker.indexOf('{', templateStart)
+const templateEnd = worker.indexOf("app.post('/api/projects'", templateOpen)
+const templateSource = worker.slice(templateOpen, worker.lastIndexOf('}', templateEnd) + 1)
+const projectMaterialTemplates = vm.runInNewContext('(' + templateSource + ')')
+const kindsStart = appScript.indexOf('const kinds=')
+const kindsOpen = appScript.indexOf('{', kindsStart)
+const kindsEnd = appScript.indexOf('};', kindsOpen) + 1
+const materialKinds = vm.runInNewContext('(' + appScript.slice(kindsOpen, kindsEnd) + ')')
+const materialKindKeys = [...appScript.slice(kindsOpen, kindsEnd).matchAll(/\"([^\"]+)\"\s*:/g)].map(match => match[1])
+assert.equal(new Set(materialKindKeys).size, materialKindKeys.length, 'material editor map must not contain shadowed duplicate keys')
+assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'every allowed project type must expose its own curated material template list')
+const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !materialKinds[item]).map(item => type + ' / ' + item))
+assert.deepEqual(unmappedMaterialTemplates, [], 'every project material template must resolve to a dedicated editor kind instead of the generic notes fallback')
+const requiredSpecializedKinds = {
+  '拍摄脚本': 'script', '全剧结构': 'stageOutline', '分幕大纲': 'stageOutline',
+  '素材采集清单': 'captureList', '环节设计与游戏规则': 'gameDesign',
+  '单期主题与内容策划': 'programEpisode', '主持人与嘉宾设定': 'hostGuest',
+  '人物/场景设定': 'adScene', '品牌与产品资料': 'brandInfo',
+  '品牌露出与产品信息': 'brandPlacement', '制作执行与交付要求': 'deliveryPlan'
+}
+for (const [template, kind] of Object.entries(requiredSpecializedKinds)) {
+  assert.equal(materialKinds[template], kind, template + ' must use its domain-specific editor')
+  assert.ok(appScript.includes(kind + ':function('), kind + ' editor must be implemented')
+}
+const awardStart = appScript.indexOf('var ACHIEVEMENT_AWARDS=[')
+const awardEnd = appScript.indexOf('];', awardStart)
+const achievementAwards = vm.runInNewContext(appScript.slice(awardStart, awardEnd + 2) + '\nACHIEVEMENT_AWARDS')
+const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol){')
+const trophyEnd = appScript.indexOf('function openAchievementEditor(', trophyStart)
+const trophySvg = vm.runInNewContext(appScript.slice(trophyStart, trophyEnd) + '\nachievementTrophySvg')
+const awardKinds = achievementAwards.map(award => award.kind)
+assert.equal(new Set(awardKinds).size, awardKinds.length, 'each award must have its own trophy design key')
+const trophySilhouettes = achievementAwards.map(award => {
+  const svg = trophySvg(award.kind, award.symbol)
+  const silhouette = svg.match(/<path class="trophy-cup" d="([^"]+)"/)
+  assert.ok(silhouette, award.name + ' must have a dedicated trophy silhouette')
+  assert.ok(svg.includes('class="trophy-motif trophy-motif-' + award.kind + '">') && svg.slice(svg.indexOf('class="trophy-motif trophy-motif-' + award.kind + '">')).split('</g>')[0].length > 90, award.name + ' must have its own award motif')
+  return silhouette[1]
+})
+assert.equal(new Set(trophySilhouettes).size, trophySilhouettes.length, 'no two awards may reuse the same trophy silhouette')
+
+
+
+
+
+assert.ok(html.includes('parsePlainScript(plainText,ST.proj&&ST.proj.type)') && html.includes('parsePlainScript(texts.join("\\n"),ST.proj&&ST.proj.type)'), 'TXT and DOCX import must both use the project-specific script format');
 assert.ok(worker.includes("order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end"), 'storyboard history must be limited to one snapshot and regular project revisions to two')
 assert.ok(!worker.includes('/api/submissions/latest'), 'legacy request-time submission search must be removed')
 assert.ok(!html.includes('id="s-project-materials"'), 'detached project materials page must remain absent')
@@ -61,7 +152,8 @@ assert.ok(html.includes('saveWorkspaceRoute("s-edit")') && html.includes('route.
 assert.ok(html.includes('saveWorkspaceRoute("s-storyboard")') && html.includes('route.storyboardDocId'), 'storyboard document must be restored after refresh')
 assert.ok(html.includes('route.festivalId') && html.includes('renderFestivalDetail(route.festivalId)'), 'festival detail pages must be restorable')
 assert.ok(html.includes('@media(max-width:760px)') && html.includes('height:calc(66px + env(safe-area-inset-bottom))'), 'mobile workspace must use a safe-area-aware bottom navigation')
-assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
+assert.ok(html.includes('#s-storyboard .sb-shot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))'), 'mobile storyboard rows must reflow into cards instead of a desktop-width table')
+assert.ok(html.includes('.project-group-grid{display:flex;flex-wrap:nowrap;') && html.includes('#s-production .production-sheet-actions{display:flex;flex-wrap:nowrap;overflow-x:auto') && html.includes('#s-pitch .pitch-material-card{padding:12px'), 'mobile project and workbench controls must use compact horizontal strips rather than oversized stacked cards');
 assert.ok(html.includes('.rail button.on::before{border-color:#8f2525;background:#8f2525;') && !html.includes('.rail button.on::before{background:var(--gold);border-color:var(--gold);'), 'the active navigation lamp must remain dark red')
 assert.ok(html.includes('<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"') && html.includes('b.hidden=!visible;') && html.includes('isDesktopAdminViewport()'), 'admin console entry must only be exposed to authorized administrators')
 assert.ok(html.includes('.rail #admin-nav:not([hidden]){display:block!important') && !html.includes('.rail #admin-nav{display:block!important'), 'admin navigation CSS must respect the hidden attribute for non-admin accounts')
@@ -170,6 +262,11 @@ assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerC
 assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config')
 assert.ok(workflowFiles[2].includes('ADMIN_USER_LIMIT: ${{ vars.ADMIN_USER_LIMIT }}') && workflowFiles[2].includes('ADMIN_USER_LIMIT:$ADMIN_USER_LIMIT') && workflowFiles[2].includes('ADMIN_USER_LIMIT must be a positive integer'), 'Worker deployment must pass and validate the optional registration account cap')
+const productionQaWorkflow = workflowFiles[4]
+assert.ok(productionQaWorkflow.includes('workflow_dispatch:') && productionQaWorkflow.includes('environment: production-qa') && productionQaWorkflow.includes('secrets.DATABASE_URL') && productionQaWorkflow.includes('tests/production-browser.mjs'), 'real production QA must be manually dispatched in a protected environment with the isolated browser test')
+assert.ok(productionQaWorkflow.includes('cancel-in-progress: false'), 'isolated production QA runs must not cancel each other and strand test identities')
+assert.ok(productionQaTest.includes('randomBytes(32)') && productionQaTest.includes('GITHUB_RUN_ID') && productionQaTest.includes('delete from users where email = ${email} returning id'), 'production QA must use a unique ephemeral identity and always attempt database cleanup')
+
 assert.ok(workflowFiles[1].includes('Object.hasOwn(i,"coverageNote")') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment must reject stale coverage metadata without depending on a deleted coverage note');
 assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
 for (const workflow of workflowFiles) {
@@ -192,11 +289,21 @@ assert.ok(html.includes('.resource-content>section{') && !html.includes('.resour
 assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') && html.includes('form.setAttribute("aria-busy","true")') && html.includes('服务端未返回有效账户信息'), 'mobile login must use an explicit, observable submit lifecycle and validate the returned session');
 
 assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("production-standards-note"), "production workspace must use its own operational layout");
+assert.ok(html.includes('data-wb-action="history"') && html.includes('option value="image">图片（SVG）') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(format==="image")wbDownloadImage(sh)'), 'production worksheet actions must include a single-row history/save/export-image/delete workflow');
+assert.ok(html.includes('var selected=wbTemplate(category.value,this.value)') && html.includes('state.activeId=existing.id;renderProduction()'), 'selecting a worksheet template must immediately display its matching sheet');
+const wbTemplateStart = html.indexOf('var WB_PRODUCTION_TEMPLATES={');
+const wbTemplateEnd = html.indexOf('};', wbTemplateStart);
+const wbTemplateBlock = html.slice(wbTemplateStart, wbTemplateEnd + 2);
+const wbTemplateIds = [...wbTemplateBlock.matchAll(/\{id:"([^"]+)",name:"([^"]+)",desc:"([^"]+)",cols:\[/g)].map(match => match[1]);
+const wbTemplateCategories = [...wbTemplateBlock.matchAll(/^\s*"([^"]+)":\[/gm)].map(match => match[1]);
+assert.ok(wbTemplateCategories.length === 10 && wbTemplateIds.length >= 50 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must remain category-specific with unique IDs across all ten production categories');
+assert.ok(!html.includes('创建历史版本'), 'the UI must not expose a separate create-history action');
 assert.ok(html.includes("pitch-workspace") && html.includes("pitch-eligibility-note") && html.includes("pitch-material-grid"), "pitch workspace must use its own application-material layout");
 assert.ok(html.includes("@media(max-width:1100px)") && html.includes("@media(max-width:760px)") && html.includes(".production-workspace .wb-data-table tr{display:grid"), "production workspace must reflow its editable table for touch screens");
 assert.ok(html.includes('function F(l,ph,c)') && html.includes('label contenteditable="false" spellcheck="false"'), 'template field labels must be immutable inside the contenteditable writing canvas');
 assert.ok(html.includes('ACHIEVEMENT_AWARDS') && html.includes('achievement-trophy-grid') && html.includes('data-ach-extinguish') && html.includes('is-lit'), 'achievements must be an interactive trophy cabinet with editable award records and persistent lighting state')
-assert.ok(html.includes('zhejiang-phoenix') && html.includes('hubei-golden-crane') && html.includes('jiangsu-arts-film') && html.includes('achievement-sources'), 'achievement cabinet must include verified provincial film awards and traceable source links')
+assert.ok(html.includes('zhejiang-phoenix') && html.includes('hubei-golden-crane') && html.includes('jiangsu-arts-film') && html.includes('戛纳国际电影节金棕榈奖') && html.includes('威尼斯国际电影节金狮奖') && html.includes('柏林国际电影节金熊奖') && html.includes('平潭IM两岸青年影展'), 'achievement cabinet must include international, Pingtan and provincial awards');
+assert.ok(html.includes('entries.forEach(makeTrophy)') && html.includes('list.push(entry)') && html.includes('Array.isArray(raw)') && html.includes('button.dataset.awardRecord=String(index)') && !html.includes("'<small>'+award.level"), 'achievement awards must retain multiple wins per trophy and avoid level labels');
 assert.ok(html.includes("phoenix:'<path") && html.includes("crane:'<path") && html.includes("jiangsu:'<path"), 'each newly added provincial award must have its own trophy motif')
 assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
 assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('场景改写') && html.includes('jszc2023.pages.dev/'), 'login must randomize one of ten recreated classic-film scenes and link the production credit');
