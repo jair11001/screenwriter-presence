@@ -1713,7 +1713,7 @@ function renderScreenwritingLibrary(data){
   var grid=document.createElement("div");grid.className="library-policy-grid";
   group.items.forEach(function(doc){
    var card=document.createElement("details");card.className="library-policy-card";card.dataset.search=(doc.title+" "+doc.summary+" "+(doc.keyPoints||[]).join(" ")+" "+doc.issuer+" "+doc.category+" "+doc.date).toLowerCase();
-   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(grid.children.length+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(doc.title)+'</b><small>'+esc(doc.issuer)+' · '+esc(doc.date)+'</small></span><span class="library-card-open">查看</span>';card.appendChild(summary);
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(grid.children.length+1)+'</span><span class="library-card-main"><b>'+esc(doc.title)+'</b><small>'+esc(doc.issuer)+' · '+esc(doc.date)+'</small></span><span class="library-card-open">查看</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-policy-body";
    body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(doc.sourceLabel||"查看官方原文")+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
    card.appendChild(body);grid.appendChild(card);
@@ -1732,7 +1732,7 @@ function renderScreenwritingLibrary(data){
   items.forEach(function(book){
    bookIndex++;
    var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.group+" "+book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
-   var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex)+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-book-body";body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div><a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>';card.appendChild(body);bookGrid.appendChild(card);
   });
   section.appendChild(bookGrid);bookPanel.appendChild(section);
@@ -2129,7 +2129,7 @@ function renderPitch(){
  function makeCard(field,status){
   var val=state.fields[field.id]||"",limit=pitchLimit(field,selectedTrack),count=pitchMeasure(val,field),isRequired=(selectedTrack.required||[]).indexOf(field.id)>=0;
   var card=document.createElement("article");card.className="pitch-material-card";
-  card.innerHTML='<header><span class="pitch-index">'+String(PITCH_FIELDS.indexOf(field)+1).padStart(2,"0")+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired&&!selectedTrack.provisional?"required":"")+'">'+esc(status)+'</b></header><textarea class="in" data-pitch-field="'+field.id+'" rows="'+(["outline","screenplay","projectPlan","projectDeck","documentaryStatement","shortFilmScript","longFeatureOutline","longFeatureScenes"].indexOf(field.id)>=0?8:4)+'" placeholder="在此撰写、粘贴内容或填写材料链接…">'+esc(val)+'</textarea><footer><span>'+esc(limit)+'</span><b data-pitch-count="'+field.id+'">'+count+' '+pitchMeasureUnit(field)+(field.limits&&field.limits[selectedTrack.target]?" / "+esc(limit):"")+'</b></footer>';
+  card.innerHTML='<header><span class="pitch-index">'+String(PITCH_FIELDS.indexOf(field)+1)+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired&&!selectedTrack.provisional?"required":"")+'">'+esc(status)+'</b></header><textarea class="in" data-pitch-field="'+field.id+'" rows="'+(["outline","screenplay","projectPlan","projectDeck","documentaryStatement","shortFilmScript","longFeatureOutline","longFeatureScenes"].indexOf(field.id)>=0?8:4)+'" placeholder="在此撰写、粘贴内容或填写材料链接…">'+esc(val)+'</textarea><footer><span>'+esc(limit)+'</span><b data-pitch-count="'+field.id+'">'+count+' '+pitchMeasureUnit(field)+(field.limits&&field.limits[selectedTrack.target]?" / "+esc(limit):"")+'</b></footer>';
   return card;
  }
  if(commonIds.length){
