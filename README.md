@@ -112,10 +112,9 @@ GitHub Actions 需要配置以下 Secrets：
 
 ## 电影节展档案
 
-- 权威数据源：`data/film-festivals.json`；构建产物：`public/data/film-festivals-index.json`、`public/data/film-festivals/{id}.json` 与 `public/data/film-festivals-pending.json`。目录索引仅保存检索所需字段，节展详情按需独立加载；正式获奖详情不随目录首屏整体下载。档案完整度以各条官方来源及核验状态为准，未公开字段不作推测。
+- 权威数据源：`data/film-festivals.json`；构建产物：`public/data/film-festivals-index.json` 与 `public/data/film-festivals/{id}.json`。目录索引仅保存检索所需字段，节展详情按需独立加载；正式获奖详情不随目录首屏整体下载。
 - 点击节展全称后才读取对应详情文件。目录支持地区、类别和全文检索；索引包含节展名称、影片、作品、作者、导演、奖项和年份等检索词。详情页按届次分组，提供年份跳转、评审机制、官方公告/节目册来源及作品信息。同一影片同届多奖合并；未公开字段明确标注，不以推测补齐。
-- 每周一北京时间09:00由 `.github/workflows/festival-archive-weekly.yml` 调用 `scripts/festival-archive-weekly.mjs` 检索官方获奖公告。自动检索只将官方域名线索写入 `pendingUpdates` 待核验队列，不会把搜索摘要或不完整信息直接发布为获奖事实。 若发现新的待核验线索，周更工作流提交静态 JSON 快照；该提交由唯一的 Pages 工作流负责发布，周更任务本身不再重复部署。
-- **档案覆盖说明：** 当前完成奥斯卡第98届（2026）获奖影片首批数据录入；奥斯卡1929年至2025年及其他节展的历届档案尚需逐届依据官方原始资料回填。目录数量不代表历史获奖档案已全部完成。评委和主题未公开时不推测填充。
+- 每周一北京时间09:00由 `.github/workflows/festival-archive-weekly.yml` 调用 `scripts/festival-archive-weekly.mjs` 检索官方获奖公告；只有经过来源核验的获奖信息才会进入正式档案。周更工作流提交数据更新，由唯一的 Pages 工作流负责发布。
 
 ## 管理者控制台与账号初始化
 
