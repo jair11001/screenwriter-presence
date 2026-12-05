@@ -319,6 +319,10 @@ try {
   }
 
   await page.locator('[data-view="s-achievements"]').click()
+  for (const id of ['zhejiang-phoenix', 'hubei-golden-crane', 'jiangsu-arts-film']) {
+    assert.equal(await page.locator('.achievement-trophy[data-award="' + id + '"]').count(), 1, 'provincial film award trophy must be visible: ' + id)
+  }
+  assert.equal(await page.locator('.achievement-sources a').count(), 3, 'all newly included provincial awards must expose their verification sources')
   await page.locator('.achievement-trophy').first().click()
   await page.locator('[name="edition"]').fill('第三十九届')
   await page.locator('[name="category"]').fill('最佳导演')
@@ -331,6 +335,41 @@ try {
   await page.locator('[data-view="s-achievements"]').click()
   await page.waitForSelector('.achievement-trophy.is-lit', { timeout: 10_000 })
   assert.equal(await page.locator('.achievement-trophy.is-lit .achievement-record').first().textContent().then(text => text.includes('《QA测试作品》')), true, 'achievement record must restore from cloud after clearing local cache')
+
+  // Exercise every high-density workspace at phone, tablet and desktop widths.
+  for (const [view, selector] of [
+    ['s-production', '#s-production'],
+    ['s-pitch', '#s-pitch'],
+    ['s-storyboard', '#s-storyboard'],
+    ['s-festivals', '#s-festivals'],
+    ['s-achievements', '#s-achievements'],
+  ]) {
+    await page.locator('[data-view="' + view + '"]').click()
+    await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
+    for (const width of [390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.waitForTimeout(100)
+      const metrics = await page.locator(selector).evaluate(node => {
+        const rect = node.getBoundingClientRect()
+        return {
+          viewport: document.documentElement.clientWidth,
+          document: document.documentElement.scrollWidth,
+          left: rect.left,
+          right: rect.right,
+          width: rect.width,
+          clientWidth: node.clientWidth,
+          scrollWidth: node.scrollWidth,
+        }
+      })
+      assert.ok(metrics.document <= metrics.viewport + 1,
+        view + ' page overflow at ' + width + 'px: ' + JSON.stringify(metrics))
+      assert.ok(metrics.left >= -1 && metrics.right <= width + 1,
+        view + ' panel is clipped at ' + width + 'px: ' + JSON.stringify(metrics))
+      assert.ok(metrics.scrollWidth <= metrics.clientWidth + 2,
+        view + ' content overflows its panel at ' + width + 'px: ' + JSON.stringify(metrics))
+    }
+    await page.screenshot({ path: 'artifacts/' + view + '-responsive.png', fullPage: true })
+  }
 
   assert.deepEqual(pageErrors, [], 'the authenticated app must not emit uncaught page errors')
   console.log('Browser QA passed: isolated login, lazy templates, first-write persistence, paper skin, mobile spacing, production/pitch defaults and workspace navigation.')

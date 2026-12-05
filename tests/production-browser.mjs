@@ -1,0 +1,161 @@
+import assert from 'node:assert/strict'
+import { randomBytes } from 'node:crypto'
+import { mkdir } from 'node:fs/promises'
+import { neon } from '@neondatabase/serverless'
+import { chromium } from 'playwright'
+
+const baseURL = (process.env.QA_BASE_URL || 'https://screenwriter-presence.pages.dev').replace(/\/$/, '')
+const databaseUrl = process.env.DATABASE_URL
+if (!databaseUrl) throw new Error('DATABASE_URL is required for isolated production QA cleanup.')
+const runId = process.env.GITHUB_RUN_ID || String(Date.now())
+const attempt = process.env.GITHUB_RUN_ATTEMPT || '1'
+const email = 'qa+' + runId + '-' + attempt + '@screenwriter-presence.test'
+const password = randomBytes(32).toString('base64url')
+const sql = neon(databaseUrl)
+let registered = false
+let browser
+let page
+const pageErrors = []
+
+try {
+  const health = await fetch(baseURL + '/api/health', { headers: { 'Cache-Control': 'no-cache' } })
+  assert.equal(health.status, 200, 'production same-origin API health must be available')
+  const healthBody = await health.json()
+  assert.equal(healthBody.ok, true)
+  assert.equal(healthBody.database, 'connected')
+
+  const registration = await fetch(baseURL + '/api/auth/register', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
+  const registrationBody = await registration.json()
+  assert.equal(registration.status, 201, 'the ephemeral QA identity must register against the real production API')
+  registered = true
+  assert.equal(registrationBody.user.email, email)
+
+  await mkdir('artifacts', { recursive: true })
+  browser = await chromium.launch({ headless: true, channel: 'chrome' })
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  page = await context.newPage()
+  page.on('pageerror', error => pageErrors.push(error.message))
+
+  await page.goto(baseURL, { waitUntil: 'networkidle' })
+  await page.waitForSelector('#s-auth:not([hidden])', { timeout: 20_000 })
+  await page.locator('#em').fill(email)
+  await page.locator('#pw').fill(password)
+  await page.locator('#ab').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 20_000 })
+
+  await page.locator('#np').click()
+  await page.waitForSelector('#nt:visible', { timeout: 10_000 })
+  await page.locator('#nt').fill('生产环境隔离 QA 项目')
+  await page.locator('#nc').click()
+  await page.waitForSelector('#s-edit:not([hidden])', { timeout: 20_000 })
+  await page.waitForSelector('#mats .mt', { timeout: 15_000 })
+
+  await page.locator('#mats .mt').filter({ hasText: '选题策划' }).click()
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '核心议题'))
+  const labels = await page.locator('#pa label').evaluateAll(nodes => nodes.filter(node => ['核心议题', '主人公与目标'].includes(node.textContent.trim())).map(node => ({ text: node.textContent.trim(), editable: node.getAttribute('contenteditable') })))
+  assert.deepEqual(labels, [{ text: '核心议题', editable: 'false' }, { text: '主人公与目标', editable: 'false' }])
+
+  await page.locator('#mats .mt').filter({ hasText: '文学剧本' }).click()
+  await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
+  await page.locator('#pa p[data-ph="动作与环境描写"]').fill('真实生产 API 自动化验收写入')
+  await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 20_000 })
+  await page.locator('#bk').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 20_000 })
+
+  await page.locator('[data-view="s-production"]').click()
+  await page.waitForSelector('#s-production:not([hidden]) [data-wb-category]', { timeout: 20_000 })
+  assert.equal(await page.locator('[data-wb-category]').inputValue(), '')
+  assert.equal(await page.locator('[data-wb-template]').inputValue(), '')
+  await page.locator('[data-wb-category]').selectOption('电影')
+  await page.locator('[data-wb-template]').selectOption('film-budget')
+  await page.locator('[data-wb-action="create"]').click()
+  await page.locator('[data-cell="item"]').first().fill('生产 API QA 测试费用')
+  await page.waitForTimeout(1_000)
+  const production = await page.evaluate(async () => {
+    const token = window.SW_STORAGE.getItem('sw_session_token')
+    const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
+    return response.json()
+  })
+  assert.ok(JSON.stringify(production.payload || {}).includes('生产 API QA 测试费用'), 'production workbench must persist to PostgreSQL')
+
+  await page.locator('[data-view="s-pitch"]').click()
+  await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 20_000 })
+  assert.equal(await page.locator('[data-pitch-target]').inputValue(), '')
+  assert.equal(await page.locator('[data-pitch-track]').inputValue(), '')
+  await page.locator('[data-pitch-title]').fill('生产环境通用创投 QA 材料')
+  await page.waitForTimeout(1_000)
+  const pitch = await page.evaluate(async () => {
+    const token = window.SW_STORAGE.getItem('sw_session_token')
+    const response = await fetch('/api/workbench-tools/pitch', { headers: { Authorization: 'Bearer ' + token } })
+    return response.json()
+  })
+  assert.ok(JSON.stringify(pitch.payload || {}).includes('生产环境通用创投 QA 材料'), 'pitch workspace must persist to PostgreSQL')
+
+  await page.locator('[data-view="s-storyboard"]').click()
+  await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 20_000 })
+  await page.locator('#sb-add').click()
+  await page.locator('#sb-rows [aria-label="时长"]').fill('1.5')
+  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 20_000 })
+
+  await page.locator('[data-view="s-achievements"]').click()
+  await page.waitForSelector('#s-achievements:not([hidden]) .achievement-trophy', { timeout: 20_000 })
+  await page.locator('.achievement-trophy[data-award="golden-rooster"]').click()
+  await page.locator('[name="edition"]').fill('生产环境 QA')
+  await page.locator('[name="category"]').fill('最佳故事片')
+  await page.locator('[name="work"]').fill('《隔离测试作品》')
+  await page.locator('#achievement-entry-form button[type="submit"]').click()
+  await page.waitForFunction(async () => {
+    const token = window.SW_STORAGE.getItem('sw_session_token')
+    const response = await fetch('/api/workbench-tools/achievements', { headers: { Authorization: 'Bearer ' + token } })
+    const data = await response.json()
+    return data.payload?.records?.['golden-rooster']?.work === '《隔离测试作品》'
+  }, { timeout: 20_000 })
+  await page.evaluate(() => {
+    const key = 'sw_achievement_cabinet_v1:' + window.ST.user.id
+    window.SW_STORAGE.removeItem(key)
+    window.ACHIEVEMENT_RECORDS_CACHE = null
+    window.ACHIEVEMENT_RECORDS_CACHE_USER = null
+  })
+  await page.locator('[data-view="s-achievements"]').click()
+  await page.waitForFunction(() => document.querySelector('.achievement-trophy.is-lit .achievement-record')?.textContent.includes('《隔离测试作品》'), { timeout: 20_000 })
+
+  for (const [view, selector] of [
+    ['s-production', '#s-production'],
+    ['s-pitch', '#s-pitch'],
+    ['s-storyboard', '#s-storyboard'],
+    ['s-festivals', '#s-festivals'],
+    ['s-achievements', '#s-achievements'],
+  ]) {
+    await page.locator('[data-view="' + view + '"]').click()
+    await page.waitForSelector(selector + ':not([hidden])', { timeout: 20_000 })
+    for (const width of [390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      const metrics = await page.locator(selector).evaluate(node => {
+        const rect = node.getBoundingClientRect()
+        return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, left: rect.left, right: rect.right, width: rect.width, clientWidth: node.clientWidth, scrollWidth: node.scrollWidth }
+      })
+      assert.ok(metrics.document <= metrics.viewport + 1, view + ' document overflow at ' + width + ': ' + JSON.stringify(metrics))
+      assert.ok(metrics.left >= -1 && metrics.right <= width + 1, view + ' panel clipping at ' + width + ': ' + JSON.stringify(metrics))
+      assert.ok(metrics.scrollWidth <= metrics.clientWidth + 2, view + ' inner overflow at ' + width + ': ' + JSON.stringify(metrics))
+    }
+  }
+
+  assert.deepEqual(pageErrors, [], 'production browser QA must not emit uncaught page errors')
+  console.log('Production browser QA passed with ephemeral account ' + email + ': real registration/login, script write, production, pitch, storyboard, cloud achievement persistence and multi-viewport checks.')
+} catch (error) {
+  if (page) {
+    try { await page.screenshot({ path: 'artifacts/production-browser-failure.png', fullPage: true }) } catch {}
+  }
+  throw error
+} finally {
+  if (browser) await browser.close().catch(() => {})
+  if (registered) {
+    const deleted = await sql`delete from users where email = ${email} returning id`
+    if (!deleted.length) throw new Error('Production QA cleanup did not remove the ephemeral test identity.')
+    console.log('Cleaned up ephemeral production QA identity and all cascading test data.')
+  }
+}

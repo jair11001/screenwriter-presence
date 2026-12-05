@@ -83,6 +83,8 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-cabinet-intro{padding:18px 22px;border-left:2px solid var(--gold);background:linear-gradient(100deg,rgba(207,174,114,.08),transparent 75%);margin-bottom:4px}
 .achievement-cabinet-intro p{margin:0 0 6px;color:var(--gold2);font:500 19px var(--serif);letter-spacing:.08em}
 .achievement-cabinet-intro small,.achievement-cabinet-foot{color:var(--mute);font-size:12px}
+.achievement-sources{margin:28px 0 8px;padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}.achievement-sources h3{margin:0 0 7px;color:var(--gold2);font:500 15px var(--serif)}.achievement-sources p{margin:0 0 12px;color:var(--mute);font-size:11px;line-height:1.7}.achievement-sources a{display:inline-flex;margin:4px 14px 4px 0;color:var(--tx2);font-size:11px;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.achievement-sources a:hover{color:var(--gold2)}
+@media(max-width:700px){.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:238px;padding:13px 9px}.achievement-trophy-art{width:106px;height:120px}.achievement-sources{padding:13px}}
 .achievement-group>header{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .achievement-group h2{margin:0;color:var(--gold2);font:500 18px var(--serif);letter-spacing:.08em}
 .achievement-trophy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -957,6 +959,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .production-sheet-actions{justify-content:flex-start}
  .production-toolbar-actions .wb-save-status,.pitch-toolbar-actions .wb-save-status{margin-left:0}
  .pitch-toolbar-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .production-toolbar-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .admin-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .admin-breakdown-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-type-breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -2265,6 +2268,9 @@ var ACHIEVEMENT_AWARDS=[
  {id:"golden-deer",name:"中国长春电影节金鹿奖",level:"中国重要电影节展",symbol:"鹿",kind:"deer"},
  {id:"pingyao",name:"平遥国际电影展荣誉",level:"中国重要作者电影节展",symbol:"平",kind:"pingyao"},
  {id:"first",name:"FIRST青年电影展荣誉",level:"中国重要青年电影节展",symbol:"F",kind:"first"},
+ {id:"zhejiang-phoenix",name:"浙江电影凤凰奖",level:"省级 · 浙江",symbol:"凤",kind:"phoenix",sourceUrl:"https://zjnews.zjol.com.cn/zjnews/202506/t20250627_31079195.shtml?v=1.0"},
+ {id:"hubei-golden-crane",name:"湖北电影金鹤奖",level:"省级 · 湖北",symbol:"鹤",kind:"crane",sourceUrl:"https://www.hbwy.org.cn/c/2021/06/07/44829.shtml"},
+ {id:"jiangsu-arts-film",name:"江苏省文艺大奖·电影类",level:"省级 · 江苏",symbol:"苏",kind:"jiangsu",sourceUrl:"https://www.jswyw.com/gg/202611/t20261110_1371231.shtml"},
  {id:"golden-panda",name:"金熊猫奖",level:"国际影视综合奖项",symbol:"熊",kind:"panda"},
  {id:"golden-horse",name:"台北金马影展",level:"华语电影重要奖项",symbol:"马",kind:"horse"},
  {id:"magnolia",name:"上海电视节白玉兰奖",level:"国际性电视专业奖项",symbol:"玉",kind:"magnolia"},
@@ -2291,6 +2297,9 @@ function achievementTrophySvg(kind,symbol){
   first:'<path d="M46 31 H74 V39 H54 V48 H70 V56 H54 V72 H46 Z M60 31 H76 V39 H60 Z"/>',
   panda:'<circle cx="48" cy="42" r="8"/><circle cx="72" cy="42" r="8"/><ellipse cx="60" cy="55" rx="19" ry="17"/><circle cx="53" cy="53" r="3"/><circle cx="67" cy="53" r="3"/><path d="M57 62 Q60 66 63 62"/>',
   horse:'<path d="M43 67 C42 54 48 43 61 38 L72 29 L79 38 L74 48 L81 57 L72 61 L68 51 L58 53 L54 70 Z M50 43 L44 34 L54 37 M73 30 L81 24 L79 38 M53 70 L50 78 M68 69 L71 78"/>',
+  phoenix:'<path d="M60 76 C45 65 40 50 49 35 C51 46 57 49 60 51 C63 42 70 34 78 28 C75 44 82 51 77 62 C73 70 67 75 60 76 Z M52 54 C42 48 34 48 27 52 C39 57 45 64 52 72 M67 51 C78 43 87 42 96 45 C85 52 78 61 69 73 M60 30 L55 20 L62 24 L68 17 L67 31"/>',
+  crane:'<path d="M56 74 C46 63 47 51 57 45 C63 42 70 46 72 54 C73 62 67 69 60 69 M61 47 C62 34 70 27 81 27 L88 31 L79 35 L73 33 M57 45 L48 31 L50 48 M55 73 L47 83 M64 71 L69 83 M49 31 L43 26"/>',
+  jiangsu:'<path d="M42 31 H78 V70 H42 Z M49 39 H71 V62 H49 Z M54 44 L60 39 L66 44 L60 51 Z M54 56 H66 M60 51 V64 M36 76 H84"/>',
   magnolia:'<path d="M60 35 C48 29 43 42 55 50 C42 51 44 65 59 62 C56 77 69 80 67 64 C81 68 87 55 73 51 C85 41 73 30 64 43 Z"/>',
   eagle:'<path d="M60 38 C48 30 39 35 31 47 C44 43 49 51 60 61 C71 51 76 43 89 47 C81 35 72 30 60 38 Z M60 61 L54 73 L66 73 Z"/>',
   feitian:'<path d="M38 63 C52 59 45 45 59 39 C73 33 75 48 62 54 C52 59 59 70 77 65 M42 72 C57 69 62 78 78 72"/>',
@@ -2309,8 +2318,9 @@ function openAchievementEditor(award,records){
 function renderAchievementCabinet(){
  var root=$("achievement-content"),records=loadAchievementRecords();root.replaceChildren();
  var intro=document.createElement("div");intro.className="achievement-cabinet-intro";intro.innerHTML='<p>把每一次抵达，留在这里。</p><small>选择奖杯，录入对应届次、奖项与作品。已获得的奖项将持续点亮。</small>';root.appendChild(intro);
- var groups=[{title:"电影节展与电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-horse","golden-goblet","tiantan","golden-deer","pingyao","first","golden-panda"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]}];
+ var groups=[{title:"国家级与重要华语电影节展奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-horse","golden-goblet","tiantan","golden-deer","pingyao","first","golden-panda"]},{title:"省级电影奖项",ids:["zhejiang-phoenix","hubei-golden-crane","jiangsu-arts-film"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]}];
  groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
+ var sources=document.createElement("section");sources.className="achievement-sources";sources.innerHTML='<h3>省级奖项核验来源</h3><p>以下奖项的设立单位、级别及评奖信息已依据公开资料核对；具体届次和获奖名单仍以各届正式公告为准。</p>'+ACHIEVEMENT_AWARDS.filter(function(x){return x.sourceUrl}).map(function(x){return'<a href="'+esc(x.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+' · '+esc(x.level)+' ↗</a>'}).join("");root.appendChild(sources);
  var lit=Object.keys(records).filter(function(id){return!!records[id]}).length;var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已点亮 "+lit+" / "+ACHIEVEMENT_AWARDS.length+" 座奖杯";root.appendChild(foot);
 }
 function openAchievements(){var owner=achievementStorageOwner();renderAchievementCabinet();go("s-achievements");A().workbench.get("achievements").then(function(response){if(owner!==achievementStorageOwner())return;var remote=response&&response.payload&&response.payload.records;if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}}).catch(function(error){if(owner!==achievementStorageOwner())return;console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")})}
