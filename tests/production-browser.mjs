@@ -89,7 +89,7 @@ try {
   await page.waitForSelector('#wb-history-restore', { timeout: 10_000 })
   page.once('dialog', dialog => dialog.accept())
   await page.locator('#wb-history-restore').click()
-  await page.waitForFunction(() => document.querySelector('#s-production [data-wb-action="history"]') !== null, { timeout: 10_000 })
+  await page.waitForSelector('#wb-history-restore', { state: 'detached', timeout: 10_000 })
   const production = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
