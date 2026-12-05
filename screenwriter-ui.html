@@ -2920,10 +2920,21 @@ var MATERIAL_TEMPLATE_RENDERERS={
  "节目创意与核心机制":"programConcept",
  "账号/栏目定位":"vlogAccount",
  "传播目标与受众":"adAudience",
- "核心创意与传播主张":"adConcept"
+ "核心创意与传播主张":"adConcept",
+ "项目梗概":"projectSynopsis",
+ "全剧故事大纲":"seriesOutline",
+ "分场大纲":"sceneOutline",
+ "场次大纲":"musicalSceneOutline",
+ "人物小传":"characterBio",
+ "全剧人物小传":"characterBio",
+ "核心人物设定":"coreCharacter",
+ "角色设定":"characterDesign",
+ "人物行当与角色小传":"operaRole"
 };
 var MATERIAL_TEMPLATE_RENDERERS_BY_PROJECT={
- "Vlog":{"选题策划":"vlogTopic"}
+ "Vlog":{"选题策划":"vlogTopic","人物与出镜设定":"vlogAppearance","拍摄地点与行动路线":"vlogRoute","段落结构与节奏":"vlogStructure","发布文案与封面方向":"vlogPublishing"},
+ "综艺":{"常驻/飞行嘉宾关系":"varietyGuestRelation","舞美与视听包装":"varietyStageVisual","拍摄及后期方案":"varietyProductionPlan"},
+ "广告短片":{"创意阐述":"adStatement","分段/分镜脚本":"adStoryboard","画面与动作设计":"adVisual","声音与音乐设计":"adSound"}
 };
 function materialRenderer(d,k){
  var title=d&&d.templateId||d&&d.name||"";
