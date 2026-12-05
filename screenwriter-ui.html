@@ -777,11 +777,10 @@ function wbDateBounds(){var today=new Date(),max=new Date(today.getTime()),year=
 function wbChooseExport(sheet){modal('<h3>导出工作表</h3><label for="wb-export-kind">导出类别</label><select class="in" id="wb-export-kind"><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select><div class="revision-preview-actions"><button class="btn" id="wb-export-cancel">取消</button><button class="btn" id="wb-export-confirm">导出</button></div>');$("wb-export-cancel").onclick=closeM;$("wb-export-confirm").onclick=function(){var kind=$("wb-export-kind").value;closeM();if(kind==="image")wbDownloadImage(sheet);if(kind==="xlsx")wbDownloadXlsx(sheet);if(kind==="csv")wbDownloadCsv(sheet);if(kind==="print")wbPrintTable(sheet)}}
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.classList.add("production-workspace");root.replaceChildren();
- var migrated=false;
  (state.sheets||[]).forEach(function(sheet){
   if(sheet.projectId)return;
   var match=(ST.ps||[]).find(function(project){return project.title===sheet.projectName});
-  if(match){var category=wbProjectCategory(match);if(wbTemplate(category,sheet.templateId)){sheet.projectId=match.id;sheet.projectType=match.type;sheet.category=category;migrated=true}}
+  if(match){var category=wbProjectCategory(match);if(wbTemplate(category,sheet.templateId)){sheet.projectId=match.id;sheet.projectType=match.type;sheet.category=category}}
  });
  var activeSheet=state.sheets.find(function(sheet){return sheet.id===state.activeId})||{};
  if(!state.projectId&&activeSheet.projectId)state.projectId=activeSheet.projectId;
@@ -807,7 +806,7 @@ function renderProduction(){
   templateSelect.value=chosen;state.composerCategory=category;state.composerTemplateId=chosen;
  }
  fillTemplates(legacyActive?activeSheet.templateId:state.composerTemplateId);
- if(legacySelect)legacySelect.onchange=function(){var old=state.sheets.find(function(sheet){return sheet.id===this.value});if(!old)return;state.activeId=old.id;activeSheet=old;state.composerCategory=old.category;state.composerTemplateId=old.templateId;fillTemplates(old.templateId);renderProduction()};
+ if(legacySelect)legacySelect.onchange=function(){var old=state.sheets.find(function(sheet){return sheet.id===this.value});if(!old)return;projectSelect.value="__legacy__";state.projectId="";state.activeId=old.id;activeSheet=old;state.composerCategory=old.category;state.composerTemplateId=old.templateId;fillTemplates(old.templateId);renderProduction()};
  projectSelect.onchange=function(){
   if(isLegacyMode()){
    state.projectId="";var old=legacySelect&&state.sheets.find(function(sheet){return sheet.id===legacySelect.value})||orphanSheets[0];state.activeId=old?old.id:"";activeSheet=old||{};state.composerCategory=old?old.category:"";state.composerTemplateId=old?old.templateId:"";if(legacySelect&&old)legacySelect.value=old.id;fillTemplates(old&&old.templateId||"");renderProduction();return
