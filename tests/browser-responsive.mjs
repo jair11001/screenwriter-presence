@@ -326,7 +326,7 @@ try {
   assert.deepEqual(protectedLabels, [{ text: '本期选题', editable: 'false' }, { text: '选题缘起', editable: 'false' }], 'Vlog topic labels must remain fixed while answer areas stay optional')
   await page.locator('#mats .mt').filter({ hasText: '账号/栏目定位' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '内容边界'))
-  assert.deepEqual(await page.locator('#pa label').allTextContents(), ['账号 / 栏目主题','目标受众','内容边界','个人视角与辨识度','更新节奏与持续机制'], 'Vlog account positioning must not reuse one-episode planning fields')
+  assert.deepEqual(await page.locator('#pa label').allTextContents(), ['账号 / 栏目主题','目标受众','内容边界与长期选题范围','个人视角与辨识度','内容形态与视听风格','更新节奏与发布策略'], 'Vlog account positioning must not reuse one-episode planning fields')
   await page.locator('#mats .mt').filter({ hasText: '内容主题与叙事视角' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '结尾落点'))
   assert.deepEqual(await page.locator('#pa label').allTextContents(), ['本期主题','进入方式','观察视角','情绪线','结尾落点'], 'Vlog theme material must display its five dedicated fields')
