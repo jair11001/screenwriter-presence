@@ -44,7 +44,7 @@ try {
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 20_000 })
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   await page.waitForSelector('#login-auth-panel:visible', { timeout: 5_000 })
-  assert.equal(await page.locator('.login-forgot-row #fg').count(), 1, 'forgot password must be below password input')
+  assert.equal(await page.locator('#fg, .login-forgot-row').count(), 0, 'forgot-password entry point must be removed entirely')
   assert.equal(await page.locator('#phint').count(), 0, 'password hint must be removed')
   await page.locator('#em').fill(email)
   await page.locator('#pw').fill(password)

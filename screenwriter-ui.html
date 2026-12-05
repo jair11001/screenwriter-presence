@@ -47,7 +47,7 @@ body>section{position:absolute;inset:0;min-width:0;min-height:0;padding-top:env(
 label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-spacing:.08em}
 .in{width:100%;padding:11px 14px;background:rgba(0,0,0,.28);border:1px solid var(--line2);border-radius:4px;transition:.3s}.in:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(207,174,114,.12)}
 .pw{position:relative}.pw button{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mute)}
-.err{min-height:20px;margin:12px 0 0;color:var(--bad);font-size:13px}.card .btn.pri{width:100%;padding:12px;margin-top:6px}.lk{font-size:12px;color:var(--mute);float:right;margin-top:-22px}.lk:hover{color:var(--gold)}
+.err{min-height:20px;margin:12px 0 0;color:var(--bad);font-size:13px}.card .btn.pri{width:100%;padding:12px;margin-top:6px}
 .demo{margin-top:16px;font-size:12px;color:var(--mute);text-align:center;opacity:.8}.formside{position:relative}.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 /* HOME */
 #s-home{display:flex;background:radial-gradient(100% 70% at 50% -10%,#16291f,var(--ink) 65%)}.dashboard-brand{position:fixed;right:20px;bottom:14px;z-index:120;margin:0;padding:0;border:0;border-radius:0;background:none;font-size:11px;letter-spacing:.16em;text-align:right;backdrop-filter:none;pointer-events:none}
@@ -196,7 +196,6 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 #s-edit #asl{min-height:42px;padding:6px 8px}
 #s-edit .scroll{min-height:0;overflow:auto;padding:18px 10px 70px;overscroll-behavior:contain;touch-action:pan-y}
 #s-edit .paper{max-width:100%;padding:28px 16px}
-#s-edit .paper.script{width:100%;max-width:100%;padding:2em 1em 3em;font-size:var(--fs,15px)}
 #s-edit .paper.board{padding:24px 8px 80px;min-height:100%;font-size:15px}
 #s-edit .g2,#s-edit .g3{grid-template-columns:1fr;gap:18px}
 #s-edit .g2 .w{grid-column:1}
@@ -220,7 +219,6 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 #s-home .project-group-grid{grid-template-columns:1fr}#s-edit .top{gap:4px}#s-edit .top .btn{padding:6px 7px;font-size:11px}
 #s-edit .top #et{max-width:22vw}#s-edit .top #im{display:inline-block;font-size:0}#s-edit .top #im::after{content:"导入";font-size:11px}#s-edit .top #ex{padding:6px 8px}
 #s-edit .tb{gap:2px}#s-edit .tb button{font-size:12px;padding:6px}
-#s-edit .paper.script{padding-left:12px;padding-right:12px}
 #s-home .project-group-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rail .mk{background:none;color:var(--gold2)}.lb,.beam{display:none}}
@@ -228,8 +226,9 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 
 /* v4 · 场次编号 / 真分页 / 页面管理 */
 .scroll{scrollbar-gutter:stable}
-.paper.script{width:41.82em;max-width:none;min-height:0;padding:5em 5.1em 4.6em;background:none;box-shadow:none;font:300 var(--fs,16.5px)/2.05 var(--serif);z-index:1;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .4s var(--ease)}
+.paper.script{width:min(41.82em,100%);max-width:100%;min-width:0;min-height:0;padding:clamp(24px,5em,80px) clamp(14px,5vw,84px) clamp(28px,4.6em,76px);margin:0 auto;background:none;box-shadow:none;font:300 var(--fs,16.5px)/2.05 var(--serif);overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict;z-index:1;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .4s var(--ease)}
 .paper.script p{position:relative;margin:.36em 0 0}
+@media(max-width:760px){.paper.script{width:100%;max-width:100%;padding:30px clamp(14px,5vw,22px) 42px;font-size:var(--fs,15px);line-height:1.82;letter-spacing:.01em}.paper.script p{max-width:100%;min-width:0;line-height:1.82;overflow-wrap:anywhere;word-break:normal;white-space:pre-wrap}.paper.script p[data-t=s],.paper.script p[data-t=q],.paper.script p[data-t=e],.paper.script p[data-t=n],.paper.script p[data-t=i],.paper.script p[data-t=g],.paper.script p[data-t=r],.paper.script p[data-t=h],.paper.script p[data-t=v],.paper.script p[data-t=m],.paper.script p[data-t=a],.paper.script p[data-t=o],.paper.script p[data-t=u],.paper.script p[data-t=z]{letter-spacing:.045em;margin-top:1.05em}.paper.script p[data-n]::before,.paper.script p[data-n]::after{font-size:.68em;line-height:2.7}.paper.script p[data-n]::before{margin-right:.5em}.paper.script p[data-n]::after{margin-left:.5em}}
 .paper.script p[data-t=s],.paper.script p[data-t=q],.paper.script p[data-t=e],.paper.script p[data-t=n],.paper.script p[data-t=i],.paper.script p[data-t=g],.paper.script p[data-t=r],.paper.script p[data-t=h],.paper.script p[data-t=v],.paper.script p[data-t=m],.paper.script p[data-t=a],.paper.script p[data-t=o],.paper.script p[data-t=u],.paper.script p[data-t=z]{margin-top:1.35em;letter-spacing:.12em}
 .paper.script p[data-t=c]{margin-top:.85em}
 .paper.script p[data-t=t]{margin-top:.6em}
@@ -1097,11 +1096,14 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 .login-brand-copy h1{margin:18px 0 12px;font:500 clamp(34px,4.2vw,58px)/1.25 var(--serif);letter-spacing:.16em;color:#f0d9a6}
 .login-brand-copy>p{margin:0;color:#e8e4d8;font:400 clamp(16px,1.5vw,20px)/1.9 var(--serif);letter-spacing:.08em}
 .login-brand-copy .login-brand-intro{max-width:560px;margin-top:18px;color:rgba(232,228,216,.66);font:400 13px/2 var(--sans);letter-spacing:.04em}
-.login-scene-panel{width:100%;max-width:700px;padding:22px 0 16px;border-top:1px solid rgba(240,222,176,.22);border-bottom:1px solid rgba(240,222,176,.12)}
+.login-scene-panel{width:100%;max-width:700px;max-height:min(56vh,620px);overflow:auto;padding:22px 8px 16px 0;border-top:1px solid rgba(240,222,176,.22);border-bottom:1px solid rgba(240,222,176,.12);overscroll-behavior:contain}
 .login-scene-meta{display:flex;justify-content:space-between;gap:14px;margin-bottom:20px;color:var(--gold2);font-size:10px;letter-spacing:.12em}
 .login-scene-meta span:last-child{color:rgba(232,228,216,.45)}
-.login-screenplay{min-height:140px;width:100%;margin:0;font:400 clamp(16px,1.65vw,21px)/2.05 var(--serif);letter-spacing:.045em;color:#eee9dc;text-align:left;white-space:pre-wrap}
-.login-screenplay p{margin:0 0 12px;min-height:1.8em;overflow-wrap:anywhere}
+.login-screenplay{min-height:100px;width:100%;margin:0;font:400 clamp(14px,1.25vw,18px)/1.85 var(--serif);letter-spacing:.035em;color:#eee9dc;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+.login-screenplay[data-length="short"]{font-size:clamp(17px,1.65vw,21px);line-height:2}
+.login-screenplay[data-length="medium"]{font-size:clamp(15px,1.35vw,18px);line-height:1.9}
+.login-screenplay[data-length="long"]{font-size:clamp(13px,1.05vw,15px);line-height:1.78}
+.login-screenplay p{margin:0 0 10px;min-height:0;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict}
 .login-screenplay-heading{color:#d8c49a}
 .login-screenplay-action{padding-left:2em}
 .login-scene-footer{margin-top:18px;color:rgba(232,228,216,.32);font:10px var(--sans);letter-spacing:.18em}
@@ -1109,26 +1111,19 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 #login-auth-panel .formside{width:min(440px,100%);padding:0}
 #login-auth-panel .card{width:100%;margin:0;padding:clamp(24px,3.5vw,42px);animation:none!important;transform:none!important}
 #login-auth-panel .card h3{margin:0 0 26px;font:500 25px var(--serif);letter-spacing:.08em}
-#login-auth-panel .login-forgot-row{display:flex;justify-content:flex-end;min-height:20px;margin:12px 0 20px;padding-top:2px}
-#login-auth-panel .login-forgot-row .lk{position:static;font-size:12px}
 #login-auth-panel #ab{width:100%;margin-top:8px}
 .login-credit{position:fixed;right:28px;bottom:20px;z-index:260;color:rgba(240,217,166,.66);font:300 11px var(--serif);letter-spacing:.16em;text-decoration:none;transition:color .2s,opacity .2s}
 .login-credit:hover{color:var(--gold2)}
 body.auth-open .lb,body.auth-open #wipe{display:none!important}
 body.auth-open #skin-switch,body.auth-open #workspace-rail{display:none!important}
 @media(max-width:760px){
- .login-layout{grid-template-columns:minmax(0,1fr);min-height:100%;padding-bottom:28px;align-content:start}
- .login-brand{gap:20px;padding:30px 22px 18px;border-right:0;border-bottom:1px solid rgba(240,222,176,.12)}
- .login-brand-copy h1{margin:10px 0 6px;font-size:34px}
- .login-brand-copy>p{font-size:15px}
- .login-scene-panel{padding:14px 0 12px}
- .login-scene-meta{margin-bottom:12px;font-size:10px}
- .login-screenplay{min-height:116px;font-size:14px;line-height:1.85;overflow-wrap:anywhere}
- .login-screenplay p{margin-bottom:8px;line-height:1.85}
- #login-auth-panel{padding:22px 18px 34px;align-items:flex-start}
- #login-auth-panel .card{padding:24px 20px}
+ .login-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:22px 16px calc(22px + env(safe-area-inset-bottom));}
+ .login-brand{display:none!important}
+ #login-auth-panel{width:100%;min-height:calc(100dvh - 44px - env(safe-area-inset-bottom));padding:0;align-items:center;justify-content:center}
+ #login-auth-panel .formside{width:100%;max-width:440px}
+ #login-auth-panel .card{padding:28px 22px}
  #login-auth-panel .card h3{font-size:22px;margin-bottom:18px}
- .login-credit{position:static;display:block;text-align:right;padding:0 18px 16px;font-size:10px}
+ .login-credit{position:fixed;right:14px;bottom:10px;padding:0;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.login-screenplay{scroll-behavior:auto}}
 
@@ -1380,7 +1375,6 @@ body.app-boot #skin-switch{display:none}
     <label for="em">邮箱地址</label><input class="in" id="em" type="email" autocomplete="email" required>
     <label for="pw">密码</label>
     <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
-    <div class="login-forgot-row"><a class="lk" id="fg" href="#" role="button">忘记密码？</a></div>
     <div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div>
     <div class="err" id="ae" role="alert"></div>
     <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
@@ -1800,7 +1794,6 @@ var mode="login",tabs=$("tabs"),ink=tabs.querySelector("i");
 function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续您的创作":"开始您的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("professional-identity-field").hidden=mode!=="register";$("professional-identity").required=mode==="register";$("ae").textContent=""}
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
-$("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
 $("af").addEventListener("submit",async function(e){
  e.preventDefault();var b=$("ab"),er=$("ae"),form=$("af"),label=mode==="login"?"登录并进入创作空间":"创建账号并进入";
  if(b.disabled)return;
@@ -1817,34 +1810,36 @@ $("af").addEventListener("submit",async function(e){
   else{er.textContent=x&&x.message?x.message:"登录失败，请检查网络后重试。";form.classList.remove("shake");void form.offsetWidth;form.classList.add("shake")}
  }finally{b.disabled=false;b.removeAttribute("aria-busy");b.textContent=label;form.removeAttribute("aria-busy")}
 });
-var CLASSIC_SCENES=[
- {title:"《马路天使》 · 1937",heading:"上海弄堂 · 夜 · 外",excerpt:"小红倚在窗口吹奏。雨水沿着屋檐落下，卖报童停住脚步，抬头望向那扇亮着灯的窗。"},
- {title:"《一江春水向东流》 · 1947",heading:"江边渡口 · 黄昏 · 外",excerpt:"母亲牵着孩子站在渡口。江面漂来一块木板，孩子伸手去指，远处的汽笛声被风吹散。"},
- {title:"《小城之春》 · 1948",heading:"戴家院落 · 日 · 内",excerpt:"玉纹穿过斑驳的庭院，在墙根前停下。药碾声从屋里传来，她没有回头。"},
- {title:"《林家铺子》 · 1959",heading:"林家铺子 · 日 · 内",excerpt:"林老板拨动算盘。伙计把货架上的布匹一卷卷收起，街外传来催债的声音，算盘珠停在半空。"},
- {title:"《乌鸦与麻雀》 · 1949",heading:"弄堂公寓 · 日 · 内",excerpt:"房东在门口来回踱步。租客们隔着门缝互相张望，楼梯上的脚步声越来越近。"}
-];
+var CLASSIC_SCENES=[{"title":"《小城之春》","year":"1948","heading":"某小城的城墙上，外，近午","excerpt":"玉纹胸靠在颓败的城垛上，双手在眼睛上方的额头两侧按住一方手绢，风鼓动着这方手绢。风停下的时候，手绢就垂在玉纹的脸上。\n\n玉纹一动不动，看来睡着了。\n\n风终于将手绢吹走，玉纹确实是睡着了。片刻，她在近午的阳光下惊醒愣神，终于明白手绢被吹走了，于是惺忪着寻看手绢飘向何方。\n\n手绢挂在城墙外侧的一棵树上，抖动着。\n\n玉纹不大不小地叹了口气，转身背靠在城垛上，掸着两肘和上衣前身粘到的灰，听不清地自言自语着，揉搓了一下脸，再用手爬梳了吹乱的头发，之后一脸的无聊。\n\n远方传来火车进站的第一下汽笛声，短短的。玉纹“噢”了一下，俯身提起菜篮，用手拂着衣服后身，自言自语着离去。"},{"title":"《霸王别姬》","year":"1993","heading":"1. 序场、场馆 日 内","excerpt":"深暗处传来孩童们的喊嗓声，其声盈盈悠荡，若隐若现。\n\n场馆通廊幽深，京剧扮像的霸王与虞姬悠然现身于时光的隧道中，向前走来。\n\n霸王与虞姬的身影走进现代化的场馆中，被管场人的一声喝问止住脚步。\n\n霸王与虞姬缓缓步入剧院，剧院闲置，没有一个观众。\n\n管场人的声音：“干什么的？”\n\n霸王：“哎，京剧院来走台的。”\n\n管场人的声音热络起来：“哟，是您二位呀！”\n\n霸王：“噢，是是。”\n\n管场人的声音：“我是您两位的戏迷！”\n\n霸王：“是么？哎哟嗬！”\n\n管场人的声音：“您两位，有二十多年没有在一块唱了吧？”\n\n霸王：“呃，有二十一年了。”\n\n虞姬（纠正）：“二十二年了。”\n\n霸王：“……对，二十二年了。……我们哥俩也有十年没见面了。”\n\n虞姬（纠正）：“是十一年。”\n\n霸王：“咳哎，是十一年，”\n\n管场人的声音：“都是四人帮闹的，明白。”\n\n霸王：“……可不，都是四人帮闹的。”\n\n管场人的声音：“现在好了！”\n\n霸王：“可不，现在好了！”\n\n管场人的声音：“您二位等会儿，我去给您开灯去。”\n\n霸王：“哎嗬，您受累了！”\n\n聚光灯将霸王别姬这对千古人物锁定在历史的舞台上面。"},{"title":"《悲情城市》","year":"1989","heading":"序场B，焕雄妾宅，黄昏近夜","excerpt":"妾一脸是汗地挣扎着，产婆和帮忙的中年妇女巨大的影子投在她身上，产婆不断地说“搁ㄉㄚㄝ一下……快，……呀没囡仔是不给你哦……快……”妾用力的呻吟夹杂着疼痛的惨叫。\n\n隔着摇动的烛光，我们看到13岁的阿雪站在门边，好奇却又惊骇地看妾挣扎的样子。\n\n厅中，焕雄、妾兄、妾父三个男人近乎无能地坐在那儿，茶几上也用倒扣的杯子点着蜡烛。当阿雪快步经过时，他们都看着她。\n\n焕雄似乎有种忍不住的烦躁，撩内衣搧着风。\n\n焕雄（喃喃地）：干你娘！找这个时候停电。\n\n妾父（也喃喃地应声，日语）：没办法！\n\n阿雪又端着碗公快步经过他们。\n\n阿雪入房间，妾仍叫着，更起劲地使力，阿雪抓起盐米，洒向火炉，炉里冒出一道青光。\n\n产婆（低声催促着）：搁ㄉㄚㄝ一下……看得见头了……\n\n阿雪探头看了一下，她马上又洒了一把盐米。\n\n灯亮了，客厅里的三个男人惊喜地看着。\n\n这同时，房里也传来婴儿啼哭的声音。\n\n焕雄脸上忽然现出了惊喜的笑容，他本能地起身想走向产房。\n\n妾父（出声拦住他）：查甫人不要进去！产房带煞！呒清洁！"},{"title":"《牯岭街少年杀人事件》","year":"1991","heading":"场：一一一 景：小四家附近街道 时：夜 人：小四父子","excerpt":"小四和父亲推着脚踏车往回家的路上走，都一副神情落寞的样子，沉默了许久。小四鼓起勇气开口。\n\n小四：爸爸不要生气，退学没有关系，我现在开始准备，暑假考插班，一定帮你考上日间部，这个我有把握！不要担心别人讲话，（顿）我有这个志气。\n\n小四父看看小四，拿起烟抽了两口又丢在地上，心里好像也坦然不少。\n\n四父：我如果戒烟的话，每个月的烟钱可以分期付款帮你配一副眼镜。\n\n这时两人心里似乎已达成了某种默契。"},{"title":"《卧虎藏龙》","year":"2000","heading":"（1）外 场景：雄远镖局外大道","excerpt":"俞秀莲的瞳上掠过一丝喜悦，但很快又转为严厉而烦恼的表情。\n\n吴妈：快些啊！\n\n俞秀莲立刻慌慌忙忙的开始整理衣装。"},{"title":"《阳光灿烂的日子》","year":"1994","heading":"镜头1","excerpt":"黑底中，陆续出现影片主创人员名字的白色字幕。\n\n音乐：笛子吹奏的《远飞的大雁》\n\n旁白：（中年马小军）北京变得这么快。20年的工夫它变成了一个现代化城市，我几乎从中找不到任何记忆里的东西。\n\n事实上这种变化，已破坏了我的记忆，使我分不清幻觉和真实，我的故事总是发生在夏天，炎热的气候使人们裸露的更多，也更难掩饰心中的欲望。\n\n那时候好像永远是夏天，太阳总是有空出来伴随着我们，阳光充足，太亮，使得眼前一阵阵发黑……\n\n镜头2\n\n黑底中，出现巨大的红色字体：阳光灿烂的日子。"}];
 var LOGIN_SCENE_TIMER=null;
 function startLoginScene(){
- var box=$("typ");if(!box||!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
+ var box=$("typ"),title=$("login-film-title");
+ if(!box||!title||!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
+ if(matchMedia("(max-width:760px)").matches){if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);LOGIN_SCENE_TIMER=null;box.replaceChildren();return}
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
  var scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
- var title=$("login-film-title");if(title)title.textContent=scene.title;
+ title.textContent=scene.title+" · "+scene.year;
+ var paragraphs=scene.excerpt.split(/\n\s*\n/).filter(Boolean);
+ var total=scene.excerpt.length;
+ box.dataset.length=total>650?"long":total>300?"medium":"short";
  box.replaceChildren();
  var heading=document.createElement("p");heading.className="login-screenplay-heading";box.appendChild(heading);
- var action=document.createElement("p");action.className="login-screenplay-action";box.appendChild(action);
- var lines=[scene.heading,scene.excerpt].filter(Boolean),lineIndex=0,charIndex=0;
+ var bodyNodes=paragraphs.map(function(){var p=document.createElement("p");p.className="login-screenplay-action";box.appendChild(p);return p});
+ var tasks=[{node:heading,text:scene.heading}].concat(paragraphs.map(function(text,index){return{node:bodyNodes[index],text:text}}));
+ var taskIndex=0,charIndex=0,chars=[];
  function typeNext(){
-  if(lineIndex>=lines.length){LOGIN_SCENE_TIMER=null;return}
-  var chars=Array.from(lines[lineIndex]);
+  if(taskIndex>=tasks.length){LOGIN_SCENE_TIMER=null;return}
+  var task=tasks[taskIndex];
+  if(!chars.length)chars=Array.from(task.text);
   if(charIndex<chars.length){
-   var char=chars[charIndex++];(lineIndex===0?heading:action).textContent+=char;
-   var pause=/[。！？；：]/.test(char)?280:/[，、]/.test(char)?150:/[“”‘’（）]/.test(char)?90:32+Math.floor(Math.random()*19);
+   var ch=chars[charIndex++];task.node.textContent+=ch;
+   var pause=/[。！？；：]/.test(ch)?300:/[，、]/.test(ch)?155:/[“”‘’（）]/.test(ch)?95:16+Math.floor(Math.random()*13);
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
-  lineIndex++;charIndex=0;LOGIN_SCENE_TIMER=setTimeout(typeNext,220);
+  taskIndex++;charIndex=0;chars=[];
+  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?280:160);
  }
- LOGIN_SCENE_TIMER=setTimeout(typeNext,160);
+ LOGIN_SCENE_TIMER=setTimeout(typeNext,180);
 }
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
