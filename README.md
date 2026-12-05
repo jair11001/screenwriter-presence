@@ -6,7 +6,7 @@
 
 - **唯一界面源文件：** `screenwriter-ui.html`
 - **静态网站：** Cloudflare Pages，只负责发布唯一 HTML 页面及安全响应头。
-- **业务 API：** Cloudflare Workers + Hono，独立部署，不承载第二套界面。
+- **业务 API：** Cloudflare Workers + Hono，独立部署，不承载第二套界面。生产浏览器请求统一走 Pages 同源 `/api/*` 入口，由 Pages Function 在服务端转发到 Worker，避免手机浏览器直接连接独立的 `workers.dev` 域名；本地开发仍连接本地 Wrangler Worker。
 - **数据：** PostgreSQL（Neon）。
 - **数据库结构：** `db/schema.sql`；增量变更由 `db/migrations/` 管理。
 
@@ -61,7 +61,7 @@ DATABASE_URL="你的 Neon 连接字符串" npm run db:migrate
 
 - 工作流：`.github/workflows/deploy-screenwriter-ui.yml`
 - 触发：修改唯一 HTML、Pages 构建配置或安全头后推送到 `main`。
-- 发布：只构建并发布 Pages，不执行数据库迁移，不部署 Worker。
+- 发布：只构建并发布 Pages，不执行数据库迁移，不部署 Worker。部署包同时包含 `functions/api/[[path]].js` 同源 API 反向代理；发布后对生产页面域名的 `/api/health` 执行真实健康检查，确认浏览器访问账户 API 不再依赖直连 `workers.dev`。
 - 生产地址：<https://screenwriter-presence.pages.dev>
 
 ### Cloudflare Worker API
