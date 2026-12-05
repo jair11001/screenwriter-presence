@@ -1554,7 +1554,7 @@ var SW_STORAGE=(function(){
    "主持串词与嘉宾任务":"主持词 · 嘉宾行动 · 提问/回应 · 转场句 · 现场提示",
    "舞美与视听包装":"舞台空间 · 视觉主题 · 灯光 · 屏幕包装 · 音乐音效",
    "拍摄及后期方案":"机位规划 · 拍摄流程 · 素材管理 · 剪辑结构 · 包装与交付",
-   "账号/栏目定位":"账号主题 · 目标受众 · 内容边界 · 个人视角 · 更新节奏",
+   "账号/栏目定位":"账号主题 · 目标受众 · 内容边界 · 个人视角 · 视听风格 · 更新节奏",
    "内容主题与叙事视角":"本期主题 · 进入方式 · 观察视角 · 情绪线 · 结尾落点",
    "人物与出镜设定":"出镜身份 · 人物关系 · 表达方式 · 拍摄授权 · 隐私边界",
    "拍摄地点与行动路线":"地点 · 行动路线 · 时间安排 · 可拍事件 · 现场限制",
@@ -1583,7 +1583,7 @@ var SW_STORAGE=(function(){
   if(title==="账号/栏目定位")return "账号/栏目主题 · 目标受众 · 内容边界 · 个人视角 · 更新节奏";
   if(title==="传播目标与受众")return "传播目标 · 目标人群 · 使用场景 · 行为期待 · 衡量指标";
   if(title==="核心创意与传播主张")return "创意概念 · 核心主张 · 情绪价值 · 记忆点 · 传播语";
-  if(title==="选题策划"&&ST.proj&&ST.proj.type==="Vlog")return "本期选题 · 选题缘起 · 人物/地点/事件 · 可拍摄行动 · 核心问题 · 观众看点";
+  if(title==="选题策划"&&ST.proj&&ST.proj.type==="Vlog")return "本期选题 · 栏目关联 · 创作者视角 · 拍摄行动与叙事路径 · 视听呈现 · 发布策略";
   if(title==="选题策划"&&ST.proj){
    if(ST.proj.type==="纪录片")return "现实议题 · 观察视角 · 拍摄对象 · 现场事件 · 资料核实 · 伦理边界";
    if(ST.proj.type==="动画")return "核心概念 · 世界规则 · 角色视觉 · 类型体验 · 影像形式 · 制作可行性";
@@ -2905,11 +2905,11 @@ function readModel(k,root){
  if(k=="script"){var b=[];[].forEach.call(root.children,function(p){if(p.tagName!="P"&&p.tagName!="DIV")return;var t=p.getAttribute("data-t")||"";if(t==="s"&&(SCRIPT_ACTIVE.unitKey||"s")!=="s")t=SCRIPT_ACTIVE.unitKey;b.push([TYPES[t]?t:"",rd(p).replace(/\n/g," ")])});return{v:2,k:k,b:b}}
  var f=[].slice.call(root.querySelectorAll("[data-field], [contenteditable='true']")).filter(function(e){return!e.closest(".it")}).map(function(e){return e.matches("select,input,textarea")?e.value:rd(e)});
  var l=[].map.call(root.querySelectorAll(".lst"),function(ls){return[].filter.call(ls.children,function(c){return c.classList.contains("it")&&!c.hasAttribute("data-del")}).map(function(it){return[].slice.call(it.querySelectorAll("[data-field], [contenteditable='true']")).map(function(e){return e.matches("input,select,textarea")?e.value:rd(e)})})});
- return{v:2,k:k,f:f,l:l}}
+ var current=curDoc();return{v:2,k:k,f:f,l:l,templateId:current&&current.templateId||""}}
 function sane(k,c){if(!c||typeof c!="object")return null;
  if(k=="script"){var b=Array.isArray(c.b)?c.b.slice(0,20000):[];return{v:2,k:k,b:b.map(function(x){x=Array.isArray(x)?x:["",""];var t=S(x[0]);if(t==="s"&&(SCRIPT_ACTIVE.unitKey||"s")!=="s")t=SCRIPT_ACTIVE.unitKey;return[TYPES[t]?t:"",S(x[1])]})}}
  var f=Array.isArray(c.f)?c.f.slice(0,100).map(S):[],l=Array.isArray(c.l)?c.l.slice(0,20).map(function(a){return(Array.isArray(a)?a:[]).slice(0,500).map(function(v){return(Array.isArray(v)?v:[]).slice(0,10).map(S)})}):null;
- return{v:k==="storyboard"&&Number(c.v)>=3?3:2,k:k,f:f,l:l}}
+ return{v:k==="storyboard"&&Number(c.v)>=3?3:2,k:k,f:f,l:l,templateId:typeof c.templateId==="string"?S(c.templateId):""}}
 function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text/html");return sane(k,readModel(k,d.body))}
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
@@ -2934,7 +2934,18 @@ function buildDoc(k,m,d){pa.textContent="";
  if(k=="script"){(m&&m.b&&m.b.length?m.b:[[SCRIPT_ACTIVE.unitKey||"s",""],["",""]]).forEach(function(x){pa.appendChild(mkP(x[0],x[1]))});return}
  var h=document.createElement("h2");h.textContent=d.name;var sb=document.createElement("div");sb.className="sub";sb.setAttribute("contenteditable","false");sb.textContent=d.hint;pa.appendChild(h);pa.appendChild(sb);
  var renderer=materialRenderer(d,k);
- if(renderer==="vlogTheme"&&m&&Array.isArray(m.f)&&m.f.length===4&&Number(m.v||2)<3){m={v:3,k:renderer,f:[""].concat(m.f),l:m.l||null}}
+ if(m&&Array.isArray(m.f)&&!m.templateId){
+  var old=m.f.slice(),f=old;
+  if(renderer==="vlogTheme"&&old.length===4)f=[""].concat(old);
+  else if(renderer==="vlogAccount"&&old.length===6)f=[old[0],"",old[2],old[1],[old[3],old[4]].filter(Boolean).join("\\n"),old[5]];
+  else if(renderer==="vlogTopic"&&old.length===6)f=[old[2],old[0],old[1],old[3],old[4],old[5]];
+  else if(renderer==="projectIdea"&&old.length===6)f=[old[0],[old[1],old[2],old[3]].filter(Boolean).join("\\n"),old[4],old[5]];
+  else if(renderer==="programPosition"&&old.length===6)f=[old[0],"",[old[1],old[2]].filter(Boolean).join("\\n"),[old[3],old[4]].filter(Boolean).join("\\n"),old[5]];
+  else if(renderer==="programConcept"&&old.length===6)f=[[old[0],old[1]].filter(Boolean).join("\\n"),old[2],old[3],old[4],old[5]];
+  else if(renderer==="adAudience"&&old.length===6)f=[old[1],old[3],[old[0],old[4]].filter(Boolean).join("\\n"),old[2],old[5]];
+  else if(renderer==="adConcept"&&old.length===6)f=[[old[0],old[2]].filter(Boolean).join("\\n"),old[1],old[3],old[4],old[5]];
+  m={v:3,k:renderer,f:f,l:m.l||null,templateId:d&&d.templateId||d&&d.name||""};
+ }
  var box=document.createElement("div");box.innerHTML=(KIND[renderer]||KIND.notes)();while(box.firstChild)pa.appendChild(box.firstChild);
  if(!m)return;
  [].slice.call(pa.querySelectorAll("[data-field], [contenteditable='true']")).filter(function(e){return!e.closest(".it")}).forEach(function(e,i){if(m.f&&i<m.f.length){if(e.matches("select,input,textarea"))e.value=m.f[i];else put(e,m.f[i])}});
@@ -3248,10 +3259,10 @@ var KIND={pitch:function(){
  },
 vlogTheme:function(){return '<div class="g2">'+F("本期主题","明确本期要呈现的主题、问题或具体内容","w")+F("进入方式","从人物、事件、地点或一个具体动作切入")+F("观察视角","本期持续跟随谁或什么，从什么位置观察")+F("情绪线","开场到结尾，情绪或认知如何发生变化")+F("结尾落点","最终停留在哪个画面、事实或问题","w")+"</div>"},
 projectIdea:function(){return '<div class="g2">'+F("创意来源","从何种观察、经历、素材或问题产生")+F("核心表达","作品最希望传达或追问的内容","w")+F("形式特色","叙事结构、影像形式或表现手法的独特之处")+F("实现路径","人物、场景、素材、制作条件及下一步验证","w")+'</div>'},
-programPosition:function(){return '<div class="g2">'+F("节目类型与定位","节目属于何种类型，以什么内容机制形成辨识度")+F("目标观众","核心观众是谁，具有什么观看需求")+F("播出场景","播出平台、时段、观看场景与时长")+F("核心看点","观众持续观看的主要理由与记忆点","w")+F("差异化定位","与同类节目相比的独特价值和竞争区隔","w")+'</div>'},
+programPosition:function(){return '<div class="g2">'+F("节目类型与定位","节目属于何种类型，以什么内容机制形成辨识度")+F("目标观众与观看场景","核心观众是谁，在什么平台、时段和场景观看")+F("核心机制与单期结构","节目如何产生内容变化，每期如何组织环节","w")+F("主持嘉宾关系与核心看点","参与者如何互动，观众持续观看的主要理由","w")+F("制作可行性与差异化定位","与同类节目的区隔，以及资源、周期和制作条件")+'</div>'},
 programConcept:function(){return '<div class="g2">'+F("核心创意","用一句话说明节目最独特的创意概念","w")+F("节目机制","节目如何持续产生事件、关系与内容变化","w")+F("参与方式","主持人、嘉宾、选手或观众如何参与")+F("情绪体验","观众在每期获得怎样的情绪起伏与观看体验")+F("可持续性","机制如何支撑多期内容，如何迭代而不重复")+'</div>'},
-vlogAccount:function(){return '<div class="g2">'+F("账号 / 栏目主题","账号长期关注的领域、主题与核心内容","w")+F("目标受众","主要面向谁，他们为什么持续观看")+F("内容边界","选题范围、表达尺度及不涉及的内容")+F("个人视角与辨识度","创作者凭借何种经验、观察或表达形成个人特色","w")+F("更新节奏与持续机制","更新频率、单期时长及长期内容来源")+'</div>'},
-vlogTopic:function(){return '<div class="g2">'+F("本期选题","本期具体要拍摄、记录或讨论什么","w")+F("选题缘起","选题来自什么现实触发、个人经验或待回答的问题")+F("人物 / 地点 / 事件","本期进入的具体对象及其关系")+F("可拍摄行动","能够实际发生、跟随和记录的行动与场景","w")+F("核心问题与叙事悬念","拍摄过程中需要观察、验证或等待什么变化")+F("观众看点与表达落点","观众为何愿意看完，最终留下什么信息或画面")+'</div>'},
+vlogAccount:function(){return '<div class="g2">'+F("账号 / 栏目主题","账号长期关注的领域、主题与核心内容","w")+F("目标受众","主要面向谁，他们为什么持续观看")+F("内容边界与长期选题范围","选题范围、表达尺度及不涉及的内容")+F("个人视角与辨识度","创作者凭借何种经验、观察或表达形成个人特色","w")+F("内容形态与视听风格","常用内容形态、镜头语言、声音及视觉识别")+F("更新节奏与发布策略","更新频率、单期时长、平台与长期内容来源")+'</div>'},
+vlogTopic:function(){return '<div class="g2">'+F("本期选题与具体内容","本期具体要拍摄、记录或讨论什么","w")+F("选题与栏目关联","本期内容如何延续账号主题，同时形成独立看点")+F("创作者视角与选题缘起","选题来自什么现实触发、个人经验或待回答的问题")+F("可拍摄行动与叙事路径","能够实际发生、跟随和记录的行动、场景与变化","w")+F("视听呈现方式","镜头距离、现场声、口播、字幕与剪辑节奏")+F("发布策略与观众看点","平台、标题、封面及观众看完后留下的信息")+'</div>'},
 adAudience:function(){return '<div class="g2">'+F("传播目标","本次传播希望实现的具体目标","w")+F("目标人群","核心受众及其真实需求、认知和态度")+F("使用场景","产品 / 服务出现的实际场景与触发时机")+F("行为期待","希望受众看完后理解、记住或采取什么行动","w")+F("衡量指标","播放、互动、转化或认知指标及评估方式")+'</div>'},
 adConcept:function(){return '<div class="g2">'+F("创意概念","以何种故事、人物或视觉概念承载传播内容","w")+F("核心主张","整支短片最重要、可被清楚复述的一句话","w")+F("情绪价值","希望受众获得的情绪感受与品牌联想")+F("记忆点","最具辨识度的画面、动作、声音或叙事设计")+F("传播语","片中 / 片尾的核心文案及不同平台表达")+'</div>'},
 programFlow:function(){return '<div class="g2">'+F("环节顺序","按实际录制顺序排列环节及时间码","w")+F("环节时长","单环节时长与总时长")+F("主持人与参与者","主持人、嘉宾、选手及现场关系")+F("规则与任务","目标、规则、胜负/计分判定","w")+F("现场动作与调度","走位、道具、机位、导播提示","w")+F("屏幕包装与声音","字幕、图文包装、音乐、音效及衔接")+'</div>'+LS("beat",2,"＋ 添加流程节点","rows")},
