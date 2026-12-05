@@ -724,6 +724,78 @@ try {
         if (width > 420) assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use available horizontal space')
         if (width <= 420) assert.equal(filmLayout.creditsColumns, 1, 'festival film credits must stack cleanly on narrow phones')
       }
+      if (view === 's-pitch') {
+        const pitchCards = await page.locator('.pitch-material-card').evaluateAll(cards => cards.map(card => {
+          const cardRect = card.getBoundingClientRect()
+          const parts = Array.from(card.querySelectorAll('header,h3,p,textarea,.pitch-readonly,footer'))
+          const outside = parts.filter(part => {
+            const rect = part.getBoundingClientRect()
+            return rect.width > 0 && (rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1)
+          }).map(part => part.className || part.tagName.toLowerCase())
+          const editor = card.querySelector('textarea')
+          const title = card.querySelector('h3')
+          const description = card.querySelector('header p')
+          const footer = card.querySelector('footer')
+          return {
+            title: !!title && title.getBoundingClientRect().height > 0,
+            description: !!description && description.getBoundingClientRect().height > 0,
+            footer: !!footer && footer.getBoundingClientRect().height > 0,
+            editorHeight: editor?.getBoundingClientRect().height || 0,
+            cardWidth: card.clientWidth,
+            cardScrollWidth: card.scrollWidth,
+            outside,
+          }
+        }))
+        assert.ok(pitchCards.length > 0, 'pitch workspace must render actual material cards')
+        for (const [index, card] of pitchCards.entries()) {
+          assert.ok(card.title && card.description && card.footer,
+            'pitch material card ' + index + ' must preserve title, explanation and requirement/count hierarchy at ' + width + 'px')
+          assert.ok(card.cardWidth > 0 && card.cardScrollWidth <= card.cardWidth + 1,
+            'pitch material card ' + index + ' must not clip its own content at ' + width + 'px')
+          assert.deepEqual(card.outside, [],
+            'pitch material card ' + index + ' child content must stay within its card at ' + width + 'px')
+          if (card.editorHeight) assert.ok(card.editorHeight >= 90,
+            'pitch writing area must remain practically usable at ' + width + 'px')
+        }
+        const navMetrics = await page.locator('.pitch-material-nav').evaluate(node => ({
+          width: node.clientWidth,
+          scrollWidth: node.scrollWidth,
+          itemCount: node.querySelectorAll('.pitch-material-nav-item').length,
+          itemHeight: node.querySelector('.pitch-material-nav-item')?.getBoundingClientRect().height || 0,
+        }))
+        assert.ok(navMetrics.itemCount > 0 && navMetrics.itemHeight >= 30,
+          'pitch material directory must remain readable and touchable at ' + width + 'px')
+        assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1 || width <= 760,
+          'desktop pitch directory must not overflow its column')
+      }
+      if (view === 's-achievements') {
+        const trophyLayout = await page.locator('.achievement-trophy-grid').evaluateAll(grids => grids.map(grid => ({
+          columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+          cards: Array.from(grid.querySelectorAll('.achievement-trophy')).map(card => {
+            const rect = card.getBoundingClientRect()
+            const title = card.querySelector(':scope > b')
+            return {
+              width: rect.width,
+              height: rect.height,
+              titleVisible: !!title && title.getBoundingClientRect().height > 0,
+              scrollWidth: card.scrollWidth,
+              clientWidth: card.clientWidth,
+            }
+          }),
+        })))
+        assert.ok(trophyLayout.length > 0, 'achievement cabinet must render grouped award cards')
+        for (const group of trophyLayout) {
+          assert.equal(group.columns, width <= 700 ? 2 : 4,
+            'achievement cabinet must use the intended responsive column count at ' + width + 'px')
+          assert.ok(group.cards.length > 0, 'each achievement group must contain award cards')
+          for (const [index, card] of group.cards.entries()) {
+            assert.ok(card.width > 0 && card.height >= 200 && card.titleVisible,
+              'achievement card ' + index + ' must retain its trophy and formal title at ' + width + 'px')
+            assert.ok(card.scrollWidth <= card.clientWidth + 1,
+              'achievement card ' + index + ' must not clip long award names at ' + width + 'px')
+          }
+        }
+      }
     }
     await page.screenshot({ path: 'artifacts/' + view + '-responsive.png', fullPage: true })
   }
