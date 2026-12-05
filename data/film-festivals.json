@@ -3129,6 +3129,399 @@
       "archiveUrl": "https://www.pyiffestival.com/",
       "awards": [
         {
+          "year": 2017,
+          "edition": "第1届（2017）",
+          "jury": "完整评审团名单待逐届补录。",
+          "theme": "平遥国际电影展罗伯托·罗西里尼荣誉、费穆荣誉及主要特别荣誉。",
+          "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf",
+          "films": [
+            {
+              "title": "苏莱曼山",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳影片"
+              ],
+              "country": "俄罗斯、吉尔吉斯斯坦、波兰",
+              "director": "官方历史档案未列导演",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "骑士",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳导演（赵婷）"
+              ],
+              "country": "美国",
+              "director": "赵婷",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "嘉年华",
+              "awards": [
+                "费穆荣誉·最佳影片"
+              ],
+              "country": "中国",
+              "director": "文晏",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "大世界",
+              "awards": [
+                "费穆荣誉·最佳导演（刘健）"
+              ],
+              "country": "中国",
+              "director": "刘健",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            }
+          ]
+        },
+        {
+          "year": 2018,
+          "edition": "第2届（2018）",
+          "jury": "完整评审团名单待逐届补录。",
+          "theme": "平遥国际电影展罗伯托·罗西里尼荣誉、费穆荣誉及主要特别荣誉。",
+          "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf",
+          "films": [
+            {
+              "title": "索妮",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳影片"
+              ],
+              "country": "印度",
+              "director": "伊凡·埃尔",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "空间",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳导演（奥格根·格拉夫）"
+              ],
+              "country": "塞尔维亚",
+              "director": "奥格根·格拉夫",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "幻土",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·评审荣誉"
+              ],
+              "country": "新加坡、法国、荷兰",
+              "director": "杨修华",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "过春天",
+              "awards": [
+                "费穆荣誉·最佳影片",
+                "费穆荣誉·最佳女演员（黄尧）"
+              ],
+              "country": "中国",
+              "director": "白雪",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "过昭关",
+              "awards": [
+                "费穆荣誉·最佳导演（霍猛）",
+                "费穆荣誉·最佳男演员（杨太义）"
+              ],
+              "country": "中国",
+              "director": "霍猛",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            }
+          ]
+        },
+        {
+          "year": 2019,
+          "edition": "第3届（2019）",
+          "jury": "完整评审团名单待逐届补录。",
+          "theme": "平遥国际电影展罗伯托·罗西里尼荣誉、费穆荣誉及主要特别荣誉。",
+          "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf",
+          "films": [
+            {
+              "title": "高烧",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳影片"
+              ],
+              "country": "巴西、法国、德国",
+              "director": "玛雅·达-林",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "我们的母亲",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳导演（塞萨尔·迪亚兹）"
+              ],
+              "country": "比利时、法国",
+              "director": "塞萨尔·迪亚兹",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "日光之下",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·评审荣誉",
+                "费穆荣誉·最佳导演（梁鸣）"
+              ],
+              "country": "中国",
+              "director": "梁鸣",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "热带雨",
+              "awards": [
+                "费穆荣誉·最佳影片",
+                "费穆荣誉·最佳女演员（杨雁雁）"
+              ],
+              "country": "新加坡",
+              "director": "陈哲艺",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "海面上漂过的奖杯",
+              "awards": [
+                "费穆荣誉·最佳男演员（王学兵）",
+                "费穆荣誉·特别表扬"
+              ],
+              "country": "中国",
+              "director": "雎安奇",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            }
+          ]
+        },
+        {
+          "year": 2020,
+          "edition": "第4届（2020）",
+          "jury": "完整评审团名单待逐届补录。",
+          "theme": "平遥国际电影展罗伯托·罗西里尼荣誉、费穆荣誉及主要特别荣誉。",
+          "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf",
+          "films": [
+            {
+              "title": "捕鲸男孩",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳影片"
+              ],
+              "country": "俄罗斯、波兰、比利时",
+              "director": "菲利普·尤里耶夫",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "绿洲",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳导演（伊万·伊基奇）"
+              ],
+              "country": "塞尔维亚、斯洛文尼亚、荷兰、法国、波黑",
+              "director": "伊万·伊基奇",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "由宇子的天平",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·评审荣誉"
+              ],
+              "country": "日本",
+              "director": "春本雄二郎",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "爱莎",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·特别表扬"
+              ],
+              "country": "以色列",
+              "director": "露西·普里巴",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "妈妈和七天的时间",
+              "awards": [
+                "费穆荣誉·最佳影片"
+              ],
+              "country": "中国",
+              "director": "李冬梅",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "不止不休",
+              "awards": [
+                "费穆荣誉·最佳导演（王晶）"
+              ],
+              "country": "中国",
+              "director": "王晶",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "荒野咖啡馆",
+              "awards": [
+                "费穆荣誉·最佳女演员（刘雅瑟）"
+              ],
+              "country": "中国",
+              "director": "",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "野马分鬃",
+              "awards": [
+                "费穆荣誉·最佳男演员（周游）"
+              ],
+              "country": "中国",
+              "director": "",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            }
+          ]
+        },
+        {
+          "year": 2021,
+          "edition": "第5届（2021）",
+          "jury": "完整评审团名单待逐届补录。",
+          "theme": "平遥国际电影展罗伯托·罗西里尼荣誉、费穆荣誉及主要特别荣誉。",
+          "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf",
+          "films": [
+            {
+              "title": "羽毛",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳影片"
+              ],
+              "country": "法国、埃及、荷兰、希腊",
+              "director": "奥马尔·埃尔·佐海里",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "佩德罗",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·最佳导演（纳泰什·赫格德）"
+              ],
+              "country": "印度",
+              "director": "纳泰什·赫格德",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "火之夜",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·评审荣誉"
+              ],
+              "country": "墨西哥、德国、巴西、卡塔尔",
+              "director": "塔蒂亚娜·韦佐",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "当我们仰望天空时看见什么？",
+              "awards": [
+                "罗伯托·罗西里尼荣誉·特别表扬"
+              ],
+              "country": "德国、格鲁吉亚",
+              "director": "亚历山大·科贝里泽",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "宇宙探索编辑部",
+              "awards": [
+                "费穆荣誉·最佳影片",
+                "青年评审荣誉·影片"
+              ],
+              "country": "中国",
+              "director": "孔大山",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "永安镇故事集",
+              "awards": [
+                "费穆荣誉·最佳导演（魏书钧）",
+                "青年评审荣誉·导演"
+              ],
+              "country": "中国",
+              "director": "魏书钧",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "街娃儿",
+              "awards": [
+                "费穆荣誉·最佳女演员（黄米依）"
+              ],
+              "country": "中国",
+              "director": "那嘉佐",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "日夜江河",
+              "awards": [
+                "费穆荣誉·最佳男演员（邹涛）"
+              ],
+              "country": "中国",
+              "director": "郑培科",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            },
+            {
+              "title": "水边维纳斯",
+              "awards": [
+                "费穆荣誉·评审荣誉"
+              ],
+              "country": "中国",
+              "director": "王林",
+              "writer": "官方历史档案未列编剧",
+              "synopsis": "官方历史获奖档案未提供剧情简介；本条仅记录可核验的荣誉。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+            }
+          ]
+        },
+        {
           "year": 2026,
           "edition": "第十届（2026）",
           "jury": "费穆荣誉及罗伯托·罗西里尼荣誉分别设立评审团；另设青年评审、亚太电影促进会、全国艺联发行与迷影选择等荣誉。",
@@ -3326,7 +3719,15 @@
       "latestVerifiedAwardYear": 2026,
       "subcategory": "作者电影专项",
       "section": "电影节展",
-      "sortOrder": 90
+      "sortOrder": 90,
+      "historicalArchiveNote": "已依据平遥国际电影展官方影展手册中的往届荣誉得主档案补录2017—2021年第1—5届主要荣誉。第6届及2023—2026届次的完整获奖档案仍需逐届补入；观众票选、短片、创投与产业荣誉尚未全部展开。",
+      "historyCoverage": {
+        "startYear": 2017,
+        "endYear": 2026,
+        "recordedEditions": 6,
+        "source": "平遥国际电影展官方影展手册（PYIFF Award Recipients）",
+        "archiveUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf"
+      }
     },
     {
       "id": "first",
