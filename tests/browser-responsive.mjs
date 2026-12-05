@@ -13,6 +13,7 @@ const qaState = {
   materialCreates: [],
   materialWrites: [],
   workbench: { production: {}, pitch: {} },
+  workbenchHistory: {},
   workbenchWrites: [],
   requests: [],
 }
@@ -133,6 +134,15 @@ try {
     if (path === '/api/materials/qa-material-script' && method === 'PATCH') {
       qaState.materialWrites.push(body)
       return json({ material: { id: 'qa-material-script', updated_at: new Date().toISOString() } })
+    }
+    if (/^\/api\/workbench-tools\/(production|pitch)\/history$/.test(path)) {
+      const key = path.split('/')[3]
+      if (method === 'GET') return json({ revision: qaState.workbenchHistory[key] || null, historyLimit: 1, retentionDays: 30 })
+      if (method === 'POST') {
+        if (!qaState.workbench[key]) return json({ error: '当前没有可保存的工作区内容' }, 404)
+        qaState.workbenchHistory[key] = { created_at: new Date().toISOString() }
+        return json({ revision: qaState.workbenchHistory[key], historyLimit: 1, retentionDays: 30 }, 201)
+      }
     }
     if (path.startsWith('/api/workbench-tools/')) {
       const key = path.split('/').at(-1)
@@ -309,18 +319,25 @@ try {
   await page.waitForSelector('#s-production:not([hidden]) [data-wb-category]', { timeout: 15_000 })
   assert.equal(await page.locator('[data-wb-active]').count(), 0, 'production must not render a current-sheet selector')
   assert.equal(await page.locator('text=当前工作表').count(), 0, 'production must remove the current-sheet label')
-  assert.equal(await page.locator('[data-wb-category]').inputValue(), '', 'production must default to no project type')
-  assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must default to no template')
-  await page.locator('[data-wb-category]').selectOption('电影')
+  assert.equal(await page.locator('[data-wb-category]').inputValue(), '电影', 'production must default to film')
+  assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must wait for a template choice')
   await page.locator('[data-wb-template]').selectOption('film-budget')
   await page.locator('[data-wb-action="create"]').click()
   await page.waitForTimeout(900)
   assert.equal(await page.locator('.wb-guidance-row').count(), 0, 'production must not render a separate guidance row')
-  assert.equal(await page.locator('[data-cell="item"]').first().getAttribute('placeholder'), '填写项目/明细', 'first-row column hints must be displayed without a 提示 prefix')
-  assert.equal(await page.locator('[data-cell="item"]').nth(1).getAttribute('placeholder'), '', 'later rows must not repeat hints')
-  assert.equal(await page.locator('[data-wb-action="image"]').count(), 1, 'production must expose direct image export')
-  assert.equal(await page.locator('.production-sheet-actions-primary button').count(), 2, 'create and history must share the first row')
-  assert.equal(await page.locator('.production-sheet-actions-secondary [data-wb-status="production"]').count(), 1, 'cloud status must share the second row')
+  assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production table must not show any filling hints')
+  assert.equal(await page.locator('[data-wb-action="export"]').count(), 1, 'production must expose one export action')
+  assert.equal(await page.locator('.production-sheet-actions button').count(), 6, 'all six production actions must share one row')
+  assert.equal(await page.locator('.production-sheet-actions [data-wb-status="production"]').count(), 1, 'cloud status must share the action row')
+  assert.equal(await page.locator('.wb-sheet-heading span').count(), 0, 'sheet heading must not repeat the category micro-label')
+  assert.equal(await page.locator('text=参考规范与使用说明').count(), 0, 'production must remove the reference guidance section')
+  const dateRange = await page.locator('[data-meta="date"]').evaluate(node => ({ type: node.type, min: node.min, max: node.max, expected: window.wbDateBounds() }))
+  assert.equal(dateRange.type, 'date', 'production date must use a native date picker')
+  assert.equal(dateRange.min, dateRange.expected.min, 'production date must not allow a date before today')
+  assert.equal(dateRange.max, dateRange.expected.max, 'production date must stop thirty years from today')
+  await page.locator('[data-wb-action="export"]').click()
+  assert.equal(await page.locator('#wb-export-kind option').count(), 4, 'the single export action must offer four export categories')
+  await page.locator('#wb-export-cancel').click()
   assert.equal(qaState.workbenchWrites.filter(x => x.key === 'production').length, 0,
     'selecting a type and creating an empty sheet must not persist a blank workbench')
   await page.locator('[data-cell="item"]').first().fill('QA 自动化测试费用')
@@ -331,18 +348,24 @@ try {
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
   assert.equal(await page.locator('[data-pitch-target]').inputValue(), '', 'pitch must default to no named program')
-  assert.equal(await page.locator('[data-pitch-track]').inputValue(), '', 'pitch must default to no specific track')
-  assert.equal(await page.locator('[data-pitch-track]').isDisabled(), true, 'track selection must remain neutral until a brand is chosen')
-  const materialNav = page.locator('.pitch-material-nav-item').first()
-  assert.ok(await page.locator('.pitch-material-nav-item').count() > 0, 'pitch workspace must expose a navigable material index')
-  await materialNav.click()
-  assert.ok((await materialNav.getAttribute('class')).includes('on'), 'selecting a material must update the active navigation state')
-  await page.locator('[data-pitch-title]').fill('QA 通用创投材料')
-  const pitchMaterialLayout = await page.locator('.pitch-material-grid').first().evaluate(node => getComputedStyle(node).display)
-  assert.equal(pitchMaterialLayout, 'flex', 'pitch material cards must be entered sequentially rather than in parallel columns')
+  assert.equal(await page.locator('[data-pitch-stage]').inputValue(), '', 'pitch stage must default to unspecified')
+  assert.equal(await page.locator('[data-pitch-track]').inputValue(), '', 'pitch category must default to unspecified')
+  assert.equal(await page.locator('[data-pitch-track]').isDisabled(), true, 'category selection must wait for a brand')
+  assert.equal(await page.locator('.pitch-material-card').count(), 0, 'pitch material fields must remain hidden until all selections are made')
+  await page.locator('[data-pitch-target]').selectOption('FIRST')
+  await page.locator('[data-pitch-stage]').selectOption('剧本开发')
+  await page.locator('[data-pitch-track]').selectOption({ label: 'FIRST电影长片创投会' })
+  assert.ok(await page.locator('.pitch-material-card').count() > 0, 'choosing brand, stage and category must reveal matching materials')
+  await page.locator('[data-pitch-field="storyIntro"]').fill('QA 创投材料底稿')
   await page.waitForTimeout(900)
-  assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'),
-    'the first meaningful pitch field must persist the workbench')
+  assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'), 'selected pitch material must persist to the workbench')
+  await page.locator('[data-pitch-action="save"]').click()
+  await page.waitForSelector('#pitch-project-name', { timeout: 5_000 })
+  await page.locator('#pitch-project-name').fill('QA 创投项目命名')
+  await page.locator('#pitch-name-confirm').click()
+  await page.waitForTimeout(900)
+  assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
+    'project naming must appear only after save and persist with the materials')
 
   // The independent storyboard workspace follows the same lazy-persistence rule.
   await page.setViewportSize({ width: 1440, height: 1000 })
@@ -355,24 +378,25 @@ try {
   await page.waitForTimeout(1_200)
   assert.equal(qaState.materialCreates.length, 1, 'an empty storyboard row must not create a cloud material')
   assert.equal(await page.locator('#sb-rows .sb-shot').count(), 1, 'adding a shot must create one independent storyboard card')
-  assert.equal(await page.locator('#sb-rows .sb-frame-heading strong').textContent(), '画面与调度', 'storyboard cards must give the visual action a dedicated editing area')
-  assert.equal(await page.locator('#sb-rows .sb-table-head').count(), 0, 'the old wide spreadsheet header must be removed')
-  const desktopCards = await page.locator('#sb-rows').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
-  assert.equal(desktopCards, 1, 'desktop storyboard cards must use one vertical column')
-  assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'storyboard fields must not repeat small captions above inputs')
-  assert.equal(await page.locator('#sb-rows [aria-label="景别"]').getAttribute('placeholder'), '景别',
-    'field names must remain available as in-field hints and accessible labels')
-  await page.locator('#sb-rows [aria-label="时长"]').fill('1.5')
+  assert.equal(await page.locator('#sb-rows .sb-frame-heading').count(), 0, 'storyboard must not render tall card sections')
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+    ['镜号','景别','运动方式','角度','画面内容','光线','声音备注'], 'storyboard strip must show the seven requested fields in order')
+  const desktopColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
+  assert.equal(desktopColumns, 7, 'each storyboard strip must use seven horizontal fields')
+  assert.equal(await page.locator('#sb-rows [aria-label="镜号"]').first().getAttribute('placeholder'), '镜号', 'only the first strip row may show field hints')
+  await page.locator('#sb-add').click()
+  assert.equal(await page.locator('#sb-rows .sb-shot').nth(1).locator('input,textarea').evaluateAll(nodes => nodes.filter(node => node.getAttribute('placeholder')).length), 0, 'later storyboard rows must not show field hints')
+  await page.locator('#sb-rows [aria-label="画面内容"]').first().fill('镜头内容 QA')
   await page.setViewportSize({ width: 390, height: 844 })
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must also omit repeated captions')
-  const mobileCards = await page.locator('#sb-rows').evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
-  assert.equal(mobileCards, 1, 'mobile storyboard cards must remain in a single column')
+  const mobileColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
+  assert.equal(mobileColumns, 7, 'mobile storyboard strips must retain the same seven horizontal fields')
   const storyboardOverflow = await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth)
   assert.equal(storyboardOverflow, false, 'mobile storyboard workspace must not overflow horizontally')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
   assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
-  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][1], '1.5', 'mobile storyboard field edits must map to the correct shot column')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][4], '镜头内容 QA', 'storyboard content must map to the correct migrated column')
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
