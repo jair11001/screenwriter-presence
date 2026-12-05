@@ -82,6 +82,10 @@ const festivalIndex = parsed['film-festivals-index.json']
 if (festivalIndex.version !== 2 || festivalIndex.festivalCount !== 65 || festivalIndex.festivals?.length !== 65) {
   throw new Error('The public festival index must contain 65 summary records.')
 }
+const totalFestivalRecords = festivalIndex.festivals.reduce((sum, item) => sum + Number(item.recordCount || item.filmRecordCount || 0), 0)
+if (totalFestivalRecords < 679) {
+  throw new Error('The public festival index must expose at least 679 film, television and literary work records.')
+}
 if (festivalIndex.festivals.some(item => Object.hasOwn(item, 'awards'))) {
   throw new Error('Festival award detail must be loaded from per-festival data, not bundled in the directory index.')
 }
