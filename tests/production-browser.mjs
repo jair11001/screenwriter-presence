@@ -88,13 +88,27 @@ try {
   assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production must not use repeated placeholder hints')
   assert.equal(await page.locator('.wb-guidance-row td').count(), 8, 'each production column must have exactly one guidance cell in the first table row')
   assert.equal(await page.locator('.wb-sheet-heading span').count(), 0, 'production sheet must not repeat the category micro-label')
+  await page.locator('[data-cell="quantity"][data-row="0"]').fill('2')
+  await page.locator('[data-cell="unitPrice"][data-row="0"]').fill('1200')
+  assert.match(await page.locator('tbody tr[data-row="0"] .wb-amount').textContent(), /2,400/, 'budget amounts must calculate quantity multiplied by unit price')
   const exportMatrix = await page.evaluate(() => {
     const sheet = window.wbData.production.sheets.find(item => item.id === window.wbData.production.activeId)
-    return window.wbExportMatrix(sheet, window.wbTemplate(sheet.category, sheet.templateId)).rows.slice(0, 6)
+    return window.wbExportMatrix(sheet, window.wbTemplate(sheet.category, sheet.templateId)).rows.slice(0, 7)
   })
   assert.ok(exportMatrix[0].includes('生产环境隔离 QA 项目'), 'exports must include the selected project identity')
   assert.deepEqual(exportMatrix[4].slice(0, 3), ['预算科目', '项目/明细', '单位'], 'exports must include the matching template column headers')
   assert.ok(exportMatrix[5][0].length > 0, 'exports must include per-column filling guidance')
+  assert.equal(exportMatrix[6][5], 2400, 'exported budget rows must include calculated amounts')
+  const csvContent = await page.evaluate(() => {
+    const sheet = window.wbData.production.sheets.find(item => item.id === window.wbData.production.activeId)
+    const original = window.wbDownloadFile
+    window.__capturedExport = null
+    window.wbDownloadFile = (name, mime, data) => { window.__capturedExport = { name, mime, data } }
+    window.wbDownloadCsv(sheet)
+    window.wbDownloadFile = original
+    return window.__capturedExport.data
+  })
+  assert.ok(csvContent.includes('生产环境隔离 QA 项目') && csvContent.includes('预算科目') && csvContent.includes('填写'), 'CSV must include project metadata, table headers and guidance row')
   assert.equal(await page.locator('text=参考规范与使用说明').count(), 0, 'production must remove the reference guidance section')
   const dateRange = await page.locator('[data-meta="date"]').evaluate(node => ({ type: node.type, min: node.min, max: node.max, expected: window.wbDateBounds() }))
   assert.equal(dateRange.type, 'date')
