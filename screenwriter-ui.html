@@ -863,10 +863,14 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
 
 /* 制片与创投工作区的结构化布局重整：统一字段、操作区和窄屏行为 */
-.production-toolbar{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px}
-.production-toolbar .wb-toolbar-left{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
-.production-toolbar .wb-toolbar-left>label,.pitch-toolbar-fields>label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0;margin:0}
-.production-toolbar .wb-toolbar-left>.btn{min-height:40px;align-self:stretch;white-space:nowrap}
+.production-toolbar{display:grid;grid-template-columns:1fr;gap:12px}
+.production-toolbar-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+.production-toolbar-fields>label,.pitch-toolbar-fields>label{display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-width:0;margin:0}
+.production-toolbar-fields .in{width:100%;min-width:0}
+.production-toolbar-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.production-toolbar-actions .wb-actions{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.production-toolbar-actions .btn{min-height:38px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.production-toolbar-actions .wb-save-status{margin-left:auto}
 .pitch-toolbar{display:grid;grid-template-columns:1fr;gap:12px}
 .pitch-toolbar-fields{display:grid;grid-template-columns:minmax(180px,1.3fr) repeat(3,minmax(150px,1fr));gap:10px;align-items:end}
 .pitch-toolbar-fields .in{width:100%;min-width:0}
@@ -884,8 +888,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .pitch-workspace .pitch-material-card footer span{min-width:0;line-height:1.7}
 .production-workspace .wb-table-wrap{overflow-x:auto}
 .production-workspace .wb-data-table td:first-child .in::placeholder{color:var(--mute);opacity:.8}
-@media(max-width:1100px){.production-toolbar{grid-template-columns:1fr}.production-toolbar .wb-toolbar-left{grid-template-columns:repeat(3,minmax(0,1fr))}.pitch-toolbar-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-toolbar-actions{align-items:flex-start}.pitch-toolbar-actions .wb-save-status{margin-left:0}}
-@media(max-width:760px){.production-toolbar .wb-toolbar-left{grid-template-columns:repeat(2,minmax(0,1fr))}.production-toolbar .wb-toolbar-left>.btn{width:100%}.pitch-toolbar-fields{grid-template-columns:1fr}.pitch-toolbar-actions .wb-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.pitch-toolbar-actions .btn{width:100%;min-width:0}.pitch-workspace .pitch-source-strip a{flex-basis:82%;min-width:220px}.pitch-workspace .pitch-material-card header{grid-template-columns:auto minmax(0,1fr)}.pitch-workspace .pitch-material-card .pitch-flag{grid-column:2}.pitch-workspace .pitch-material-card footer{grid-template-columns:1fr}.production-workspace .wb-data-table td:not(:first-child) .in::placeholder{color:transparent}}
+@media(max-width:1100px){.production-toolbar-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.production-toolbar-actions{align-items:flex-start}.production-toolbar-actions .wb-save-status{margin-left:0}.pitch-toolbar-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-toolbar-actions{align-items:flex-start}.pitch-toolbar-actions .wb-save-status{margin-left:0}}
+@media(max-width:760px){.production-toolbar-fields{grid-template-columns:1fr}.production-toolbar-actions .wb-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.production-toolbar-actions .btn{width:100%;min-width:0}.pitch-toolbar-fields{grid-template-columns:1fr}.pitch-toolbar-actions .wb-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.pitch-toolbar-actions .btn{width:100%;min-width:0}.pitch-workspace .pitch-source-strip a{flex-basis:82%;min-width:220px}.pitch-workspace .pitch-material-card header{grid-template-columns:auto minmax(0,1fr)}.pitch-workspace .pitch-material-card .pitch-flag{grid-column:2}.pitch-workspace .pitch-material-card footer{grid-template-columns:1fr}.production-workspace .wb-data-table td:not(:first-child) .in::placeholder{color:transparent}}
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
@@ -937,8 +941,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 </section>
 
 <section id="s-resources" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>REFERENCE LIBRARY</span><h1>资料库</h1></div></header><main id="resource-content" class="resource-content"></main></div></section>
-<section id="s-production" class="workspace-page" hidden><div class="resources-shell production-shell"><header class="resources-top production-page-head"><div><span>PRODUCTION MANAGEMENT</span><h1>制片专区</h1><p>预算、场景拆分与拍摄执行。选择工作表后直接录入，金额自动核算，内容保存至个人云端。</p></div></header><main id="production-content" class="resource-content production-workspace"></main></div></section>
-<section id="s-pitch" class="workspace-page" hidden><div class="resources-shell pitch-shell"><header class="resources-top pitch-page-head"><div><span>PROJECT DEVELOPMENT / FINANCING</span><h1>创投专区</h1><p>围绕申报对象、项目阶段与材料要求组织开发文本；按实际填写内容生成申报材料包。</p></div></header><main id="pitch-content" class="resource-content pitch-workspace"></main></div></section>
+<section id="s-production" class="workspace-page" hidden><div class="resources-shell production-shell"><header class="resources-top production-page-head"><div><span>PRODUCTION MANAGEMENT</span><h1>制片专区</h1><p>按十类项目形态组织预算、开发、拍摄、后期与交付工作表。选择对应模板后直接录入，金额自动核算，内容保存至个人云端。</p></div></header><main id="production-content" class="resource-content production-workspace"></main></div></section>
+<section id="s-pitch" class="workspace-page" hidden><div class="resources-shell pitch-shell"><header class="resources-top pitch-page-head"><div><span>PROJECT DEVELOPMENT / FINANCING</span><h1>创投专区</h1><p>覆盖十个实际申报类别，按项目阶段、材料口径与字数限制组织文本；仅导出已填写的材料。</p></div></header><main id="pitch-content" class="resource-content pitch-workspace"></main></div></section>
 <section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1></div></header><main id="submission-content" class="resource-content"></main></div></section>
 <section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1></div></header><main id="festival-content" class="resource-content"></main></div></section>
 <section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
@@ -1543,7 +1547,7 @@ function wbPrintTable(sheet){
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.classList.add("production-workspace");root.replaceChildren();
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="wb-toolbar-left"><label>项目类型<select class="in" data-wb-category>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select></label><label>表格模板<select class="in" data-wb-template></select></label><label>表格名称<input class="in" data-wb-name placeholder="可自定义表格名称"></label><button class="btn pri" data-wb-action="create">新建工作表</button><button class="btn" data-wb-action="version">创建历史版本</button><button class="btn" data-wb-action="history">恢复历史版本</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span>';
+ top.innerHTML='<div class="production-toolbar-fields"><label>项目类型<select class="in" data-wb-category>'+Object.keys(WB_PRODUCTION_TEMPLATES).map(function(c){return'<option>'+esc(c)+'</option>'}).join("")+'</select></label><label>工作表模板<select class="in" data-wb-template></select></label><label>工作表名称<input class="in" data-wb-name placeholder="可自定义工作表名称"></label></div><div class="production-toolbar-actions"><div class="wb-actions"><button class="btn pri" data-wb-action="create">新建工作表</button><button class="btn" data-wb-action="version">创建历史版本</button><button class="btn" data-wb-action="history">恢复历史版本</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
  root.appendChild(top);
  var sources=document.createElement("div");sources.className="production-source-strip";sources.innerHTML='<a href="https://www.cnsa.cn/art/2022/4/26/art_1955_43759.html" target="_blank" rel="noopener noreferrer">摄制组生产运行规范（试行）↗</a><a href="https://xuanshu.hep.com.cn/front/book/findBookDetails?bookId=5f68ee31b2b2bda7c523d115" target="_blank" rel="noopener noreferrer">《电影制片管理》↗</a><a href="https://www.cucp.com.cn/Book/Details/2279" target="_blank" rel="noopener noreferrer">《影视制片管理基础》↗</a></div>'
  root.appendChild(sources);
