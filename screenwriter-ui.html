@@ -610,7 +610,7 @@ function wbDefaultRows(template){
   "festival-budget":["场地租赁与搭建","影片放映版权","放映设备与技术","嘉宾交通住宿","评审劳务与接待","开闭幕式及论坛活动","映后交流与主持","宣传物料与媒体传播","翻译字幕与同传","工作人员与志愿者","安保医疗与保险","不可预见费"]
  };
  var list=budgets[template.id];
- if(list)return list.map(function(category){var unit=/演员|劳务|工资|工作人员|嘉宾|主创/.test(category)?"人·天":/设备|器材/.test(category)?"台·天":/车辆/.test(category)?"辆·天":/住宿|酒店/.test(category)?"间·晚":/餐饮|餐/.test(category)?"人·餐":/场地|排练|租赁/.test(category)?"天":/交通/.test(category)?"趟":/集数|期数/.test(category)?"集":/镜头/.test(category)?"镜头":"项";return{category:category,unit:unit,quantity:1}});
+ if(list)return list.map(function(category){var unit=/许可|交通.*住宿|交通.*餐饮|住宿.*餐饮/.test(category)?"项":/演员|劳务|工资|工作人员|嘉宾|主创/.test(category)?"人·天":/设备|器材/.test(category)?"台·天":/车辆/.test(category)?"辆·天":/住宿|酒店/.test(category)?"间·晚":/餐饮|餐/.test(category)?"人·餐":/场地租赁|排练场地|剧场租赁/.test(category)?"天":/交通/.test(category)?"趟":/集数|期数/.test(category)?"集":/镜头/.test(category)?"镜头":"项";return{category:category,unit:unit,quantity:1}});
  return Array.from({length:5},function(){return{}});
 }
 function wbTemplate(category,id){return(WB_PRODUCTION_TEMPLATES[category]||[]).concat(WB_COMMON_TEMPLATES).find(function(t){return t.id===id})}
