@@ -668,41 +668,104 @@ async function wbRestoreHistory(key){try{var history=await A().workbench.history
 function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 function wbCsvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
+function wbCalcValue(row,column){
+ var formula=column&&column[3];
+ if(formula==="actual-budget")return Number(row.actual||0)-Number(row.budget||0);
+ if(formula==="opening+inflow-outflow")return Number(row.opening||0)+Number(row.inflow||0)-Number(row.outflow||0);
+ return Number(row.quantity||0)*Number(row.unitPrice||0)
+}
+function wbColumnHint(column,template,category){
+ var key=column[0],label=column[1],map={
+  scene:"使用项目内部锁定的场次/段落编号，确保与剧本或执行稿一致",
+  episode:"填写集数或期数，保持整季/系列编号连续",
+  shot:"按场次或段落顺序编号，避免重复镜号",
+  date:"填写实际发生日期；计划日期与实际日期不要混填",
+  time:"使用24小时制，注明时段并与通告时间一致",
+  quantity:"填写可核验数量，并与本列单位对应",
+  unit:"使用统一计量单位，如人·天、台·天、场、次、件或项",
+  unitPrice:"统一使用人民币元，明确含税/不含税口径",
+  amount:"系统按本表数量和单价计算金额；无需手动填写",
+  owner:"填写具体责任人或明确到岗位的负责人",
+  status:"使用待处理、进行中、待审核、已完成、已取消等明确状态",
+  note:"补充异常、限制条件、版本号或关联文件编号",
+  rights:"核对权利主体、媒介、地域、期限及使用方式",
+  tcIn:"填写准确时间码，并与最终锁定版本对应",
+  tcOut:"填写准确出点时间码，时长以出点减入点核对",
+  duration:"严格按表头单位填写，不要混用秒、分钟和小时",
+  budget:"填写已批准预算金额，统一使用人民币元",
+  actual:"填写已实际发生或已核销金额，统一使用人民币元",
+  variance:"系统按实际支出减批准预算计算偏差"
+ };
+ if(map[key])return map[key];
+ if(/金额|费用|报价|预算|成本|单价/.test(label))return"金额统一使用人民币元；备注注明税费口径、报价有效期或结算依据";
+ if(/日期|期限|时间/.test(label))return"填写计划或实际时间，并与本表其他节点保持一致";
+ if(/数量|人数|集数|页数|镜头|时长|容量/.test(label))return"按表头单位填写数值；无此项时留空，不用文字替代数字";
+ if(/负责人|经办人|执行人|审批人|联系人/.test(label))return"填写可追溯的具体姓名/岗位，并明确责任归属";
+ if(/状态|结果|验收/.test(label))return"填写当前可核验状态，并在备注记录未解决问题";
+ if(/备注|说明/.test(label))return"补充必要口径、限制条件、异常情况或关联文件编号";
+ if(category==="动画"&&/镜头|资产/.test(label))return"使用资产库/镜头表中的唯一编号，保持版本关联";
+ if(category==="纪录片"&&/人物|对象|采访/.test(label))return"区分已确认事实、拍摄计划与待核实信息，注意知情同意";
+ if(category==="综艺"&&/嘉宾|选手|主持/.test(label))return"按艺人统筹确认的名单和到场时间填写";
+ if(category==="话剧/舞台剧"||category==="戏曲"||category==="音乐剧")return"按幕、场、排练或演出流程填写，确保与舞台监督提示本一致";
+ return"填写具体、可执行、可核验的信息；必要时注明来源、版本和责任人"
+}
+function wbExportMatrix(sheet,template){
+ var cols=template.cols||[],rows=[
+  ["项目名称",sheet.projectName||"","项目类型",sheet.projectType||sheet.category||""],
+  ["工作表名称",sheet.name||template.name,"项目类别",sheet.category||""],
+  ["填表日期",sheet.date||"","编制人/部门",sheet.preparedBy||""],
+  [],
+  cols.map(function(column){return column[1]}),
+  cols.map(function(column){return wbColumnHint(column,template,sheet.category)})
+ ];
+ var data=(sheet.rows||[]).filter(function(row){return cols.some(function(column){return column[2]==="calc"?wbCalcValue(row,column)!==0:String(row[column[0]]||"").trim()!==""})});
+ data.forEach(function(row){rows.push(cols.map(function(column){return column[2]==="calc"?wbCalcValue(row,column):row[column[0]]==null?"":row[column[0]]}))});
+ if(template.id.indexOf("budget")>=0){
+  var total=data.reduce(function(sum,row){var col=cols.find(function(column){return column[2]==="calc"});return sum+(col?wbCalcValue(row,col):0)},0);
+  rows.push(cols.map(function(column,index){return index===0?"预算合计":column[2]==="calc"?total:""}))
+ }
+ return{rows:rows,dataCount:data.length,headerIndex:4,guidanceIndex:5,dataStart:6}
+}
 function wbDownloadImage(sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
- var columns=template.cols||[],rows=[columns.map(function(col){return col[1]})].concat((sheet.rows||[]).map(function(row){return columns.map(function(col){return String(row[col[0]]==null?"":row[col[0]])})}));
- var cellWidth=190,pad=20,wrapSize=12;
- var wrapped=rows.map(function(row){return row.map(function(value){var chars=Array.from(String(value)),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
- var heights=wrapped.map(function(row){return Math.max(44,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+64+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
- var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="34" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="54" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc(sheet.projectName||"工作表")+'</text>';
- var y=pad+64;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,fill=ri===0?"#26352c":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+20+li*16)+'" fill="'+(ri===0?"#e3c88f":"#e4e8e1")+'" font-size="12" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
- svg+='</svg>';wbDownloadFile((sheet.name||"工作表")+".svg","image/svg+xml;charset=utf-8",svg)
+ var matrix=wbExportMatrix(sheet,template),columns=template.cols||[],rows=matrix.rows,cellWidth=190,pad=20,wrapSize=15;
+ var wrapped=rows.map(function(row){return columns.map(function(col,index){var chars=Array.from(String(row[index]==null?"":row[index])),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
+ var heights=wrapped.map(function(row,ri){return ri<4?34:Math.max(42,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+78+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="30" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="53" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc(sheet.projectName||"未关联项目")+' · '+esc(sheet.projectType||sheet.category||"")+'</text>';
+ var y=pad+68;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,head=ri===matrix.headerIndex,guide=ri===matrix.guidanceIndex,fill=head?"#26382d":guide?"#202a23":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+19+li*16)+'" fill="'+(head?"#e3c88f":guide?"#a8b0a7":"#e4e8e1")+'" font-size="'+(guide?10:12)+'" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
+ svg+='</svg>';wbDownloadFile((sheet.name||template.name)+".svg","image/svg+xml;charset=utf-8",svg)
 }
 function wbDownloadXlsx(sheet){
- var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
- var rows=sheet.rows.filter(function(row){return t.cols.some(function(c){return c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)>0:String(row[c[0]]||"").trim()})});
- if(!rows.length)return toast("当前表格没有可导出的填写内容");
- var all=[t.cols.map(function(c){return c[1]})],body=rows.map(function(row){return t.cols.map(function(c){return c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0):row[c[0]]||""})});
- if(t.id.indexOf("budget")>=0){var total=rows.reduce(function(n,r){return n+Number(r.quantity||0)*Number(r.unitPrice||0)},0);all=all.concat(body,[t.cols.map(function(c,i){return i===0?"预算合计":i===t.cols.findIndex(function(x){return x[2]==="calc"})?total:""})])}else all=all.concat(body);
- var sheetRows=all.map(function(row,ri){var cells=row.map(function(value,ci){var ref=wbExcelColumn(ci)+(ri+1),col=t.cols[ci];if(ri>0&&ri<=body.length&&col&&col[2]==="calc"){var q=wbExcelColumn(t.cols.findIndex(function(x){return x[0]==="quantity"}))+(ri+1),p=wbExcelColumn(t.cols.findIndex(function(x){return x[0]==="unitPrice"}))+(ri+1);return'<c r="'+ref+'"><f>'+q+'*'+p+'</f><v>'+Number(value||0)+'</v></c>'}if(typeof value==="number")return'<c r="'+ref+'"><v>'+value+'</v></c>';return'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</t></is></c>'}).join("");return'<row r="'+(ri+1)+'">'+cells+'</row>'}).join("");
- var colCount=t.cols.length,last=wbExcelColumn(colCount-1)+all.length;
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var matrix=wbExportMatrix(sheet,template),rows=matrix.rows,cols=template.cols;
+ var sheetRows=rows.map(function(row,ri){var cells=row.map(function(value,ci){
+  var ref=wbExcelColumn(ci)+(ri+1),column=cols[ci];
+  if(ri>=matrix.dataStart&&ri<matrix.dataStart+matrix.dataCount&&column&&column[2]==="calc"){
+   var formula=column[3],formulaText;
+   if(formula==="actual-budget")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="actual"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="budget"}))+(ri+1);
+   else if(formula==="opening+inflow-outflow")formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="opening"}))+(ri+1)+"+"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="inflow"}))+(ri+1)+"-"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="outflow"}))+(ri+1);
+   else formulaText=wbExcelColumn(cols.findIndex(function(c){return c[0]==="quantity"}))+(ri+1)+"*"+wbExcelColumn(cols.findIndex(function(c){return c[0]==="unitPrice"}))+(ri+1);
+   return'<c r="'+ref+'"><f>'+formulaText+'</f><v>'+Number(value||0)+'</v></c>'
+  }
+  if(typeof value==="number")return'<c r="'+ref+'"><v>'+value+'</v></c>';
+  return'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</t></is></c>'
+ }).join("");return'<row r="'+(ri+1)+'">'+cells+'</row>'}).join("");
+ var colCount=cols.length,last=wbExcelColumn(colCount-1)+rows.length;
  var xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:'+last+'"/><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="20"/><sheetData>'+sheetRows+'</sheetData></worksheet>';
  var files={"[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',"_rels/.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',"xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="工作表" sheetId="1" r:id="rId1"/></sheets></workbook>',"xl/_rels/workbook.xml.rels":'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',"xl/worksheets/sheet1.xml":xml};
- wbDownloadFile((sheet.name||t.name)+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wbDocxZip(files));toast("已导出 Excel 工作簿")
+ wbDownloadFile((sheet.name||template.name)+".xlsx","application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",wbDocxZip(files));toast("已导出 Excel 工作簿（含项目资料、表头和填写提示）")
 }
-
 function wbDownloadCsv(sheet){
- var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
- var cols=t.cols,rows=[cols.map(function(c){return c[1]})];
- sheet.rows.forEach(function(row){var values=cols.map(function(c){if(c[2]==="calc")return Number(row.quantity||0)*Number(row.unitPrice||0)||"";return row[c[0]]||""});if(values.some(function(v){return String(v).trim()!==""}))rows.push(values)});
- if(!rows.length)return toast("没有可导出的内容");
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var rows=wbExportMatrix(sheet,template).rows;
  var csv=String.fromCharCode(65279)+rows.map(function(row){return row.map(wbCsvCell).join(",")}).join(String.fromCharCode(13,10));
- wbDownloadFile((sheet.name||t.name)+".csv","text/csv;charset=utf-8",csv);toast("已导出 Excel 可打开的 CSV 表格")
+ wbDownloadFile((sheet.name||template.name)+".csv","text/csv;charset=utf-8",csv);toast("已导出 CSV（含项目资料、表头和填写提示）")
 }
 function wbPrintTable(sheet){
- var t=wbTemplate(sheet.category,sheet.templateId);if(!t)return;
- var rows=sheet.rows.filter(function(row){return Object.keys(row).some(function(k){return String(row[k]||"").trim()})});
- var html='<section class="wb-print-page"><h1>'+esc(sheet.name||t.name)+'</h1><p>'+esc(sheet.projectName||"")+"　"+esc(sheet.date||"")+'</p><table><thead><tr>'+t.cols.map(function(c){return"<th>"+esc(c[1])+"</th>"}).join("")+'</tr></thead><tbody>'+rows.map(function(row){return"<tr>"+t.cols.map(function(c){var v=c[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0):row[c[0]]||"";return"<td>"+esc(v)+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></section>';
+ var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
+ var matrix=wbExportMatrix(sheet,template),rows=matrix.rows,meta=rows.slice(0,3),header=rows[matrix.headerIndex],guidance=rows[matrix.guidanceIndex],body=rows.slice(matrix.dataStart);
+ var metaHtml=meta.map(function(row){return'<p>'+row.map(function(value){return'<span>'+esc(value)+'</span>'}).join("　")+'</p>'}).join("");
+ var html='<section class="wb-print-page"><h1>'+esc(sheet.name||template.name)+'</h1><div class="wb-print-meta">'+metaHtml+'</div><table><thead><tr>'+header.map(function(value){return"<th>"+esc(value)+"</th>"}).join("")+'</tr></thead><tbody><tr class="wb-print-guidance">'+guidance.map(function(value){return"<td>"+esc(value)+"</td>"}).join("")+'</tr>'+body.map(function(row){return"<tr>"+template.cols.map(function(col,index){return"<td>"+esc(row[index]==null?"":row[index])+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></section>';
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML=html;document.body.appendChild(box);window.print();box.remove()
 }
 function wbDateBounds(){var today=new Date(),max=new Date(today.getTime()),year=today.getFullYear(),month=today.getMonth();max.setFullYear(year+30);if(max.getMonth()!==month)max=new Date(year+30,month+1,0);function fmt(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}return{min:"1900-01-01",max:fmt(max)}}
