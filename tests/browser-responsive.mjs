@@ -150,6 +150,10 @@ try {
   await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
   await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
   await mobileEntryPage.waitForSelector('#mobile-entry:not([hidden])', { timeout: 15_000 })
+  assert.equal(await mobileEntryPage.locator('#mobile-entry-login').isVisible(), false,
+    'mobile login action must remain hidden during the screenplay intro')
+  assert.equal(await mobileEntryPage.locator('#mobile-entry .mobile-entry-paper p').first().evaluate(el => getComputedStyle(el).animationName),
+    'mobileScriptTyping', 'screenplay typing animation must start before the login action appears')
   await mobileEntryPage.waitForSelector('#mobile-entry-login:not([hidden])', { timeout: 5_000 })
   await mobileEntryPage.locator('#mobile-entry-login').click()
   await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 5_000 })
@@ -164,6 +168,7 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
+  assert.equal(await page.locator('#mobile-entry').isVisible(), false, 'mobile-only intro must not appear on desktop')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForSelector('#typ .slate-source', { timeout: 5_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 10, 'login typewriter must randomly select from ten classic-film scene recreations')
