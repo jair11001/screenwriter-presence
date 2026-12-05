@@ -66,6 +66,7 @@ assert.ok(!html.includes('project-card[data-kind="电影"] .pj{min-height:180px}
 assert.ok(html.includes('SW_STORAGE=(function') && html.includes('window.localStorage') && html.includes('window.sessionStorage'), 'mobile browsers with blocked persistent storage must fall back safely');
 assert.ok(html.includes('hasPersistentStorage:function(){return stores.length>0}') && html.includes('memory=Object.create(null),stores=[]'), 'mobile session storage must survive individual storage backend failures without throwing');
 assert.ok(html.includes('publicAuth=path==="/api/auth/login"||path==="/api/auth/register"') && html.includes('if(token&&!publicAuth)'), 'login and registration requests must not carry stale bearer tokens');
+assert.ok(html.includes('var headers={};if(opts.headers)') && !html.includes('var headers=new Headers(opts.headers||{})'), 'mobile login must not depend on the Headers constructor');
 assert.ok(html.includes('typeof AbortController==="function"?new AbortController():null') && html.includes('if(controller)requestOptions.signal=controller.signal'), 'mobile browsers without AbortController must still be able to submit auth requests');
 assert.ok(worker.includes('ALLOWED_ORIGINS?: string') && worker.includes('configuredOrigins(context.env).has(origin)'), 'Worker CORS must support an exact allowlist of all attached Pages domains');
 assert.ok(html.includes('showAuthenticatedWorkspace();') && html.includes('await restoreWorkspaceRoute()'), 'successful login must enter the workspace before restoring a prior route');
