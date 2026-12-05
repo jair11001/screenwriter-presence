@@ -51,7 +51,6 @@
     "candidateResults": 0,
     "policy": "Official-host candidates only; award data is not published until film-level facts and edition metadata are verified."
   },
-  "pendingUpdatesCount": 0,
   "festivals": [
     {
       "id": "golden-rooster",
@@ -65,7 +64,6 @@
       "intro": "中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。",
       "officialUrl": "https://www.cfa.org.cn/",
       "archiveUrl": "https://www.cfa.org.cn/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -92,7 +90,6 @@
       "intro": "中国电影重要政府奖项，表彰优秀电影作品及创作、制作领域的电影工作者。",
       "officialUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
       "archiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2025,
@@ -120,7 +117,6 @@
       "intro": "由观众投票评选的中国电影重要奖项，关注年度优秀影片及电影工作者。",
       "officialUrl": "https://www.cgrhfff.com/",
       "archiveUrl": "https://www.cgrhfff.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -148,7 +144,6 @@
       "intro": "华语电影重要奖项与影展平台，金马奖具有重要专业影响力。",
       "officialUrl": "https://www.goldenhorse.org.tw/",
       "archiveUrl": "https://www.goldenhorse.org.tw/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -175,7 +170,6 @@
       "intro": "由中国文联、四川省人民政府主办，每两年举办一届，面向全球评选电影、电视剧、纪录片、动画片作品，兼具国际征集与影视专业评审属性。",
       "officialUrl": "https://www.goldenpanda-awards.com/",
       "archiveUrl": "https://www.goldenpanda-awards.com/",
-      "archiveStatus": "最新届次资料已录入 · 完整获奖档案待补录",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2025,
@@ -202,7 +196,6 @@
       "intro": "中国重要国际电影节，以金爵奖为核心，兼具展映和电影市场功能。",
       "officialUrl": "https://www.siff.com/",
       "archiveUrl": "https://www.siff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -229,7 +222,6 @@
       "intro": "中国重要国际电影节展，涵盖天坛奖、北京展映、项目创投和产业交流。",
       "officialUrl": "https://www.bjiff.com/",
       "archiveUrl": "https://www.bjiff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -256,7 +248,6 @@
       "intro": "中国重要电影节展之一，关注华语电影创作与产业发展。",
       "officialUrl": "https://www.changchun.gov.cn/",
       "archiveUrl": "https://www.changchun.gov.cn/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -283,7 +274,6 @@
       "intro": "贾樟柯发起，重视作者电影、新导演和全球电影文化交流。",
       "officialUrl": "https://www.pyiffestival.com/",
       "archiveUrl": "https://www.pyiffestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -310,7 +300,6 @@
       "intro": "中国青年电影创作的重要发现与扶持平台，关注青年导演和电影产业成长。",
       "officialUrl": "https://www.firstfilm.org.cn/",
       "archiveUrl": "https://www.firstfilm.org.cn/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -337,7 +326,6 @@
       "intro": "全国性综合文艺评奖，覆盖电影、电视剧（片）、戏剧、歌曲和文艺类图书等作品门类。",
       "officialUrl": "https://www.cflac.org.cn/",
       "archiveUrl": "https://www.cflac.org.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -365,7 +353,6 @@
       "intro": "由中国作家协会主办，涵盖中篇小说、短篇小说、报告文学、诗歌、散文杂文、文学理论评论及文学翻译等门类，每四年评选一次。",
       "officialUrl": "https://wyb.chinawriter.com.cn/content/202603/02/content82880.html",
       "archiveUrl": "https://www.chinawriter.com.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -393,7 +380,6 @@
       "intro": "由中国作家协会主办，奖励优秀长篇小说创作，每四年评选一次。",
       "officialUrl": "https://wyb.chinawriter.com.cn/content/202303/15/content69180.html",
       "archiveUrl": "https://www.chinawriter.com.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2023,
       "latestEdition": {
         "year": 2023,
@@ -421,7 +407,6 @@
       "intro": "上海电视节主体评奖，涵盖电视剧、纪录片、动画片及综艺等类别，设有中国电视剧与海外电视剧等单元。",
       "officialUrl": "https://www.stvf.com/",
       "archiveUrl": "https://www.stvf.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -449,7 +434,6 @@
       "intro": "中国电视艺术领域的重要奖项，涵盖电视剧作品与电视艺术工作者等类别。",
       "officialUrl": "https://www.cflac.org.cn/",
       "archiveUrl": "https://www.cflac.org.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -477,7 +461,6 @@
       "intro": "中国电视剧领域的重要专业评奖，表彰优秀电视剧作品及相关创作人员。",
       "officialUrl": "https://www.nrta.gov.cn/",
       "archiveUrl": "https://www.nrta.gov.cn/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -505,7 +488,6 @@
       "intro": "作者电影与世界电影工业的重要交汇点，以金棕榈奖和主竞赛闻名。",
       "officialUrl": "https://www.festival-cannes.com/",
       "archiveUrl": "https://www.festival-cannes.com/en/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -532,7 +514,6 @@
       "intro": "历史悠久的国际电影节，以金狮奖、作者电影与世界首映闻名。",
       "officialUrl": "https://www.labiennale.org/en/cinema",
       "archiveUrl": "https://www.labiennale.org/en/history-venice-film-festival",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -559,7 +540,6 @@
       "intro": "以金熊奖为核心，长期关注社会现实、政治议题与电影语言。",
       "officialUrl": "https://www.berlinale.de/",
       "archiveUrl": "https://www.berlinale.de/en/archive/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -586,7 +566,6 @@
       "intro": "重视电影语言探索、独立制作与新锐作者，金豹奖具有重要影响。",
       "officialUrl": "https://www.locarnofestival.ch/",
       "archiveUrl": "https://www.locarnofestival.ch/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2026,
@@ -613,7 +592,6 @@
       "intro": "西班牙语电影与欧洲作者电影的重要平台，最高奖为金贝壳奖。",
       "officialUrl": "https://www.sansebastianfestival.com/",
       "archiveUrl": "https://www.sansebastianfestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -640,7 +618,6 @@
       "intro": "以创新电影、实验影像和新锐作者为特色，老虎奖是重要竞赛荣誉。",
       "officialUrl": "https://iffr.com/",
       "archiveUrl": "https://iffr.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -667,7 +644,6 @@
       "intro": "中东欧重要国际电影节，以水晶地球仪奖和中欧电影文化交流见长。",
       "officialUrl": "https://www.kviff.com/",
       "archiveUrl": "https://www.kviff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -694,7 +670,6 @@
       "intro": "中东欧重要国际电影节，关注新导演、世界电影与地区电影生态。",
       "officialUrl": "https://wff.pl/",
       "archiveUrl": "https://wff.pl/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -721,7 +696,6 @@
       "intro": "波罗的海地区重要国际电影节，关注国际新片、类型电影与新锐作者。",
       "officialUrl": "https://poff.ee/",
       "archiveUrl": "https://poff.ee/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -748,7 +722,6 @@
       "intro": "英国重要国际电影节，展示全球年度影片与英国本土创作。",
       "officialUrl": "https://www.bfi.org.uk/london-film-festival",
       "archiveUrl": "https://www.bfi.org.uk/london-film-festival",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -775,7 +748,6 @@
       "intro": "波兰重要作者电影节展，关注世界电影、实验创作和新锐导演。",
       "officialUrl": "https://www.nowehoryzonty.pl/",
       "archiveUrl": "https://www.nowehoryzonty.pl/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -802,7 +774,6 @@
       "intro": "意大利重要作者电影节，关注独立电影、新导演与电影语言探索。",
       "officialUrl": "https://www.torinofilmfest.org/",
       "archiveUrl": "https://www.torinofilmfest.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -829,7 +800,6 @@
       "intro": "东南欧重要电影节，支持巴尔干地区电影创作与新锐作者发展。",
       "officialUrl": "https://www.sff.ba/",
       "archiveUrl": "https://www.sff.ba/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -856,7 +826,6 @@
       "intro": "希腊重要国际电影节，关注欧洲及地中海地区电影与新导演。",
       "officialUrl": "https://www.filmfestival.gr/",
       "archiveUrl": "https://www.filmfestival.gr/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -883,7 +852,6 @@
       "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。",
       "officialUrl": "https://sitgesfilmfestival.com/",
       "archiveUrl": "https://sitgesfilmfestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -910,7 +878,6 @@
       "intro": "全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。",
       "officialUrl": "https://www.annecyfestival.com/",
       "archiveUrl": "https://www.annecyfestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -937,7 +904,6 @@
       "intro": "全球短片创作、产业交流与发行的重要枢纽。",
       "officialUrl": "https://www.clermont-filmfest.org/",
       "archiveUrl": "https://www.clermont-filmfest.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -964,7 +930,6 @@
       "intro": "全球纪录片领域重要节展，关注作者纪录片与非虚构影像创新。",
       "officialUrl": "https://www.idfa.nl/",
       "archiveUrl": "https://www.idfa.nl/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -991,7 +956,6 @@
       "intro": "欧洲重要纪录片节展，关注艺术表达、现实议题和跨媒介非虚构作品。",
       "officialUrl": "https://cphdox.dk/",
       "archiveUrl": "https://cphdox.dk/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1018,7 +982,6 @@
       "intro": "历史悠久的纪录片与动画节展，重视非虚构影像和动画纪录片。",
       "officialUrl": "https://www.dok-leipzig.de/",
       "archiveUrl": "https://www.dok-leipzig.de/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1045,7 +1008,6 @@
       "intro": "英国重要纪录片节展与行业市场，聚焦纪录片创作、发行和新形式。",
       "officialUrl": "https://www.sheffdocfest.com/",
       "archiveUrl": "https://www.sheffdocfest.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1072,7 +1034,6 @@
       "intro": "世界重要短片电影节之一，关注短片创作、青年作者与影像实验。",
       "officialUrl": "https://tamperefilmfestival.fi/",
       "archiveUrl": "https://tamperefilmfestival.fi/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1099,7 +1060,6 @@
       "intro": "由美国电影艺术与科学学院主办的年度电影奖项。自1929年首届颁奖以来，奖项覆盖最佳影片、导演、表演、编剧、技术部门、纪录片与动画等类别。奥斯卡并非电影节竞赛，不设单一评审团；获奖结果由学院相应成员依规则投票产生。",
       "officialUrl": "https://www.oscars.org/oscars",
       "archiveUrl": "https://awardsdatabase.oscars.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1126,7 +1086,6 @@
       "intro": "北美重要国际电影节，以观众选择奖、国际首映和发行影响力著称。",
       "officialUrl": "https://www.tiff.net/",
       "archiveUrl": "https://www.tiff.net/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1153,7 +1112,6 @@
       "intro": "美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。",
       "officialUrl": "https://www.sundance.org/festivals/sundance-film-festival/",
       "archiveUrl": "https://www.sundance.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1180,7 +1138,6 @@
       "intro": "林肯中心主办的重要非竞赛电影节，重视电影艺术价值与年度代表作品。",
       "officialUrl": "https://www.filmlinc.org/nyff/",
       "archiveUrl": "https://www.filmlinc.org/nyff/",
-      "archiveStatus": "非竞赛型节展",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1207,7 +1164,6 @@
       "intro": "以策展品质、年度作者电影发现和口碑传播著称，通常不设传统竞赛奖。",
       "officialUrl": "https://www.telluridefilmfestival.org/",
       "archiveUrl": "https://www.telluridefilmfestival.org/",
-      "archiveStatus": "非竞赛型节展",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1234,7 +1190,6 @@
       "intro": "纽约重要综合影像节展，覆盖剧情片、纪录片、短片、电视与沉浸式内容。",
       "officialUrl": "https://tribecafilm.com/",
       "archiveUrl": "https://tribecafilm.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1261,7 +1216,6 @@
       "intro": "融合电影、电视、音乐与科技文化，强调新锐内容和跨媒介创新。",
       "officialUrl": "https://www.sxsw.com/festivals/film/",
       "archiveUrl": "https://www.sxsw.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1288,7 +1242,6 @@
       "intro": "加拿大西海岸重要电影节，覆盖国际剧情片、纪录片与加拿大电影。",
       "officialUrl": "https://viff.org/",
       "archiveUrl": "https://viff.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1315,7 +1268,6 @@
       "intro": "北美重要观众型电影节之一，重视国际影片、独立电影与公众电影教育。",
       "officialUrl": "https://www.siff.net/",
       "archiveUrl": "https://www.siff.net/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1342,7 +1294,6 @@
       "intro": "国际电影与奥斯卡国际影片奖季的重要展映平台。",
       "officialUrl": "https://www.psfilmfest.org/",
       "archiveUrl": "https://www.psfilmfest.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1369,7 +1320,6 @@
       "intro": "北美重要纪录片节展与市场，连接创作者、发行机构和国际观众。",
       "officialUrl": "https://hotdocs.ca/",
       "archiveUrl": "https://hotdocs.ca/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1396,7 +1346,6 @@
       "intro": "北美重要类型电影节展，集中展示奇幻、恐怖、动作与亚洲类型电影。",
       "officialUrl": "https://fantasiafestival.com/",
       "archiveUrl": "https://fantasiafestival.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1423,7 +1372,6 @@
       "intro": "美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。",
       "officialUrl": "https://fantasticfest.com/",
       "archiveUrl": "https://fantasticfest.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1450,7 +1398,6 @@
       "intro": "北美重要亚洲电影展映平台，推动东亚与东南亚类型及作者电影传播。",
       "officialUrl": "https://www.nyaff.org/",
       "archiveUrl": "https://www.nyaff.org/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1478,7 +1425,6 @@
       "intro": "日本重要国际电影节，以东京大奖等竞赛单元推动亚洲与世界电影交流。",
       "officialUrl": "https://www.tiff-jp.net/",
       "archiveUrl": "https://www.tiff-jp.net/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1505,7 +1451,6 @@
       "intro": "亚洲重要电影节与产业平台，重视亚洲电影之窗和新导演发现。",
       "officialUrl": "https://www.biff.kr/",
       "archiveUrl": "https://www.biff.kr/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1532,7 +1477,6 @@
       "intro": "亚洲历史悠久的重要电影节展，关注华语电影、亚洲新作与世界电影经典。",
       "officialUrl": "https://www.hkiff.org.hk/",
       "archiveUrl": "https://www.hkiff.org.hk/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1559,7 +1503,6 @@
       "intro": "韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。",
       "officialUrl": "https://www.jeonjufest.kr/",
       "archiveUrl": "https://www.jeonjufest.kr/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1586,7 +1529,6 @@
       "intro": "东南亚重要国际电影节，支持区域电影、独立创作与亚洲新导演。",
       "officialUrl": "https://sgiff.com/",
       "archiveUrl": "https://sgiff.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1613,7 +1555,6 @@
       "intro": "印度国家级国际电影节，集中展示印度电影与世界电影。",
       "officialUrl": "https://iffigoa.org/",
       "archiveUrl": "https://iffigoa.org/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1640,7 +1581,6 @@
       "intro": "伊朗重要国际电影节，呈现伊朗电影及地区电影创作。",
       "officialUrl": "https://www.fajriff.com/",
       "archiveUrl": "https://www.fajriff.com/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1667,7 +1607,6 @@
       "intro": "印度重要公共电影文化节展，关注世界电影、亚洲电影和独立作者。",
       "officialUrl": "https://www.iffk.in/",
       "archiveUrl": "https://www.iffk.in/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2025,
       "latestEdition": {
         "year": 2025,
@@ -1694,7 +1633,6 @@
       "intro": "印度重要国际电影节，关注印度多语种电影与世界电影。",
       "officialUrl": "https://kiff.in/",
       "archiveUrl": "https://kiff.in/",
-      "archiveStatus": "获奖档案待补录",
       "latestVerifiedAwardYear": null,
       "latestEdition": {
         "year": 2026,
@@ -1722,7 +1660,6 @@
       "intro": "澳大利亚重要电影节，展示本土与国际电影作品。",
       "officialUrl": "https://www.sff.org.au/",
       "archiveUrl": "https://www.sff.org.au/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1749,7 +1686,6 @@
       "intro": "澳大利亚历史悠久的重要电影节，关注世界电影与澳洲本土创作。",
       "officialUrl": "https://miff.com.au/",
       "archiveUrl": "https://miff.com.au/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1776,7 +1712,6 @@
       "intro": "拉丁美洲重要国际电影节，关注世界电影与地区电影创作。",
       "officialUrl": "https://www.mardelplatafilmfest.com/",
       "archiveUrl": "https://www.mardelplatafilmfest.com/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
@@ -1803,7 +1738,6 @@
       "intro": "阿拉伯世界重要国际电影节，连接非洲、中东与全球电影创作。",
       "officialUrl": "https://www.ciff.org.eg/",
       "archiveUrl": "https://www.ciff.org.eg/",
-      "archiveStatus": "已有获奖档案",
       "latestVerifiedAwardYear": 2026,
       "latestEdition": {
         "year": 2026,
