@@ -141,7 +141,7 @@ assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive fe
 assert.ok(html.includes('未公开、官方未单列或尚待核验') && html.includes('影片资料来源'), 'festival editions must label unpublished fields and aggregate source links by type');
 assert.ok(!html.includes('f.archiveStatus') && html.includes('nonCompetitive='), 'festival detail must not display archive status while retaining non-competitive handling');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
-assert.ok(html.includes('./data/film-festivals-index.json') && html.includes('./data/film-festivals/'+encodeURIComponent(id)+'.json'), 'festival directory must load the summary index and fetch a single detail archive on demand')
+assert.ok(html.includes('./data/film-festivals-index.json') && html.includes('encodeURIComponent(id)+".json"'), 'festival directory must load the summary index and fetch a single detail archive on demand')
 assert.ok(html.includes('./data/film-festivals-pending.json') && !html.includes('./data/film-festivals.json'), 'pending-source candidates and the full archive must not be bundled into the directory page')
 for (const path of ['/data/film-festivals-index.json','/data/film-festivals/','/data/film-festivals-pending.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
