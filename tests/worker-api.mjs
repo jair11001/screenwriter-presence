@@ -110,6 +110,8 @@ assert.equal(revisionListBody.historyLimit, 2)
 assert.equal(revisionListBody.revisions.length, 1)
 assert.ok(revisionListQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'history list must exclude expired versions')
 assert.ok(revisionListQuery.query.includes('limit 2'), 'history list must cap results at two')
+assert.ok(revisionListQuery.query.includes('keep.project_id=r.project_id'), 'history list must rank revisions across all materials in the project')
+assert.ok(revisionListQuery.query.includes("keep.created_at >= now() - interval '30 days'"), 'project-wide rank must consider only unexpired revisions')
 assert.ok(revisionExpiryCleanup.query.includes("interval '30 days'"), 'history listing must opportunistically purge expired versions')
 console.log('Worker API test passed: revision history exposes only the newest two versions within 30 days.')
 
@@ -177,6 +179,11 @@ const authSql = async (strings, ...values) => {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
   if (query.includes('select role,status,token_version from users where id=')) return authUser?[{role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
+  if (query.includes('update users set token_version=token_version+1')) {
+    if (!authUser) return []
+    authUser.token_version += 1
+    return [{ token_version: authUser.token_version }]
+  }
   if (query.includes('select role,project_limit,status from users where id=')) return authUser?[{role:authUser.role,project_limit:authUser.project_limit,status:authUser.status}]:[]
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
@@ -207,12 +214,17 @@ const loginSession = await app.request('/api/auth/me', {
 }, authEnv)
 assert.equal(loginSession.status, 200, 'login token must pass /auth/me verification')
 assert.equal((await loginSession.json()).user.email, 'writer@example.com')
+const kickedRegistrationSession = await app.request('/api/auth/me', {
+  headers: { authorization: `Bearer ${registrationBody.token}` },
+}, authEnv)
+assert.equal(kickedRegistrationSession.status, 401, 'a new login must invalidate the previous device session')
 const rejectedLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ email: 'writer@example.com', password: 'incorrect-password' }),
 }, authEnv)
 assert.equal(rejectedLogin.status, 401, 'incorrect credentials must not issue a session')
-console.log('Worker auth round-trip passed: register, login, signed token, /auth/me, email normalization, and bad-password rejection.')
+assert.equal(authUser.token_version, 1, 'successful login must advance the single-session version')
+console.log('Worker auth round-trip passed: register, login, previous-session revocation, signed token, /auth/me, email normalization, and bad-password rejection.')
 
 const invalidBatchResponse = await app.request(`/api/projects/${projectId}/episodes/batch`, {
   method: 'POST', headers: authHeaders, body: JSON.stringify({ count: 2, startNumber: -1 }),
