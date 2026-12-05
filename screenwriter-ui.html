@@ -1089,18 +1089,50 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 #professional-identity-field[hidden]{display:none!important}
 .global-credit{position:fixed;right:22px;bottom:14px;z-index:125;color:var(--mute);font:300 11px var(--serif);letter-spacing:.16em;text-decoration:none;opacity:.72;transition:opacity .2s,color .2s}
 .global-credit:hover{opacity:1;color:var(--gold2)}
-#s-auth{position:fixed;inset:0;z-index:250;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;place-items:center;overflow:hidden;background:radial-gradient(90% 75% at 50% 0%,#20392d,#080d0b 72%);color:#eee9dc}
+#s-auth{position:fixed;inset:0;z-index:250;display:block;overflow-x:hidden;overflow-y:auto;background:radial-gradient(90% 75% at 18% 0%,#20392d,#080d0b 72%);color:#eee9dc}
 #s-auth[hidden]{display:none!important}
-#login-script-entry{position:absolute;inset:0;display:grid;place-items:center;padding:clamp(28px,8vw,110px);cursor:pointer;outline:none}
-#login-script-entry[hidden],#login-auth-panel[hidden]{display:none!important}
-.login-screenplay{width:min(100%,760px);margin:0 auto;font:400 clamp(17px,2vw,23px)/2.15 var(--serif);letter-spacing:.045em;color:#eee9dc;text-align:left;white-space:pre-wrap}
-.login-screenplay p{margin:0 0 14px;min-height:1.8em;overflow-wrap:anywhere}
+.login-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,1fr);width:min(1440px,100%);min-height:100%;margin:0 auto}
+.login-brand{display:flex;flex-direction:column;justify-content:center;gap:clamp(28px,6vh,64px);min-width:0;padding:clamp(36px,6vw,92px);border-right:1px solid rgba(240,222,176,.12)}
+.login-brand-copy{max-width:620px}
+.login-kicker{color:var(--gold2);font-size:10px;letter-spacing:.24em}
+.login-brand-copy h1{margin:18px 0 12px;font:500 clamp(34px,4.2vw,58px)/1.25 var(--serif);letter-spacing:.16em;color:#f0d9a6}
+.login-brand-copy>p{margin:0;color:#e8e4d8;font:400 clamp(16px,1.5vw,20px)/1.9 var(--serif);letter-spacing:.08em}
+.login-brand-copy .login-brand-intro{max-width:560px;margin-top:18px;color:rgba(232,228,216,.66);font:400 13px/2 var(--sans);letter-spacing:.04em}
+.login-scene-panel{width:100%;max-width:700px;padding:22px 0 16px;border-top:1px solid rgba(240,222,176,.22);border-bottom:1px solid rgba(240,222,176,.12)}
+.login-scene-meta{display:flex;justify-content:space-between;gap:14px;margin-bottom:20px;color:var(--gold2);font-size:10px;letter-spacing:.12em}
+.login-scene-meta span:last-child{color:rgba(232,228,216,.45)}
+.login-screenplay{min-height:140px;width:100%;margin:0;font:400 clamp(16px,1.65vw,21px)/2.05 var(--serif);letter-spacing:.045em;color:#eee9dc;text-align:left;white-space:pre-wrap}
+.login-screenplay p{margin:0 0 12px;min-height:1.8em;overflow-wrap:anywhere}
 .login-screenplay-heading{color:#d8c49a}
 .login-screenplay-action{padding-left:2em}
-#login-auth-panel{position:relative;z-index:1;width:min(440px,calc(100vw - 36px));max-height:calc(100dvh - 36px);overflow:auto}
-#login-auth-panel .formside{width:100%;padding:0}
-#login-auth-panel .card{margin:0}
-#s-auth:not([hidden])~.global-credit{display:none!important}
+.login-scene-footer{margin-top:18px;color:rgba(232,228,216,.32);font:10px var(--sans);letter-spacing:.18em}
+#login-auth-panel{display:flex;align-items:center;justify-content:center;min-width:0;max-height:none;overflow:visible;padding:clamp(24px,5vw,76px)}
+#login-auth-panel .formside{width:min(440px,100%);padding:0}
+#login-auth-panel .card{width:100%;margin:0;padding:clamp(24px,3.5vw,42px);animation:none!important;transform:none!important}
+#login-auth-panel .card h3{margin:0 0 26px;font:500 25px var(--serif);letter-spacing:.08em}
+#login-auth-panel .login-forgot-row{display:flex;justify-content:flex-end;margin:7px 0 16px}
+#login-auth-panel .login-forgot-row .lk{position:static;font-size:12px}
+#login-auth-panel #ab{width:100%;margin-top:8px}
+.login-credit{position:fixed;right:28px;bottom:20px;z-index:260;color:rgba(240,217,166,.66);font:300 11px var(--serif);letter-spacing:.16em;text-decoration:none;transition:color .2s,opacity .2s}
+.login-credit:hover{color:var(--gold2)}
+body.auth-open .lb,body.auth-open #wipe{display:none!important}
+body.auth-open #skin-switch,body.auth-open #workspace-rail{display:none!important}
+@media(max-width:760px){
+ .login-layout{grid-template-columns:minmax(0,1fr);min-height:100%;padding-bottom:28px}
+ .login-brand{gap:18px;padding:28px 22px 18px;border-right:0;border-bottom:1px solid rgba(240,222,176,.12)}
+ .login-brand-copy h1{margin:10px 0 6px;font-size:34px}
+ .login-brand-copy>p{font-size:15px}
+ .login-brand-copy .login-brand-intro{margin-top:8px;font-size:12px;line-height:1.7}
+ .login-scene-panel{padding:14px 0 10px}
+ .login-scene-meta{margin-bottom:10px;font-size:9px}
+ .login-screenplay{min-height:88px;font-size:14px;line-height:1.8}
+ .login-screenplay p{margin-bottom:6px}
+ .login-scene-footer{margin-top:8px;font-size:8px}
+ #login-auth-panel{padding:22px 18px 30px}
+ #login-auth-panel .card{padding:22px 20px}
+ #login-auth-panel .card h3{font-size:22px;margin-bottom:18px}
+ .login-credit{position:static;display:block;text-align:right;padding:0 18px 16px;font-size:10px}
+}
 @media(prefers-reduced-motion:reduce){.login-screenplay{scroll-behavior:auto}}
 
 body.app-boot #skin-switch{display:none}
@@ -1230,19 +1262,25 @@ body.app-boot #skin-switch{display:none}
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
 
 <section id="s-auth" hidden>
- <div id="login-script-entry" role="button" tabindex="0" aria-label="继续登录"><div id="typ" class="login-screenplay" aria-live="off"></div></div>
- <div id="login-auth-panel" hidden><div class="formside"><div class="card rise" style="--d:3">
-  <h3 id="at">继续你的创作</h3><div class="mute" id="as">登录后回到项目，接着上一次停下的地方。</div>
-  <div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
-  <form id="af" novalidate>
-   <label for="em">邮箱地址</label><input class="in" id="em" type="email" autocomplete="email" required>
-   <label for="pw">密码</label><a class="lk" id="fg" href="#" role="button">忘记密码？</a><div class="mute" id="phint" style="font-size:11px">登录请输入注册时的密码。</div>
-   <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
-   <div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div>
-   <div class="err" id="ae" role="alert"></div>
-   <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
-  </form><div class="demo">真实账户登录 · 创作内容保存至个人云端空间</div></div></div>
-</div>
+ <div class="login-layout">
+  <section class="login-brand" aria-label="编剧在场介绍">
+   <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>让故事有迹可循，让创作持续发生。</p><p class="login-brand-intro">一个以剧本为中心的创作空间。从灵感、人物与故事，到分镜、制片和项目申报，让每一次写作都能被认真保存。</p></div>
+   <div class="login-scene-panel"><div class="login-scene-meta"><span id="login-film-title">华语经典电影 · 场景选读</span><span>随机选读</span></div><div id="typ" class="login-screenplay" aria-live="off"></div><div class="login-scene-footer">SCREENPLAY EXCERPT / FILM ARCHIVE</div></div>
+  </section>
+  <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
+   <h3 id="at">继续您的创作</h3>
+   <div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
+   <form id="af" novalidate>
+    <label for="em">邮箱地址</label><input class="in" id="em" type="email" autocomplete="email" required>
+    <label for="pw">密码</label>
+    <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
+    <div class="login-forgot-row"><a class="lk" id="fg" href="#" role="button">忘记密码？</a></div>
+    <div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div>
+    <div class="err" id="ae" role="alert"></div>
+    <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
+   </form><div class="demo">真实账户登录 · 创作内容保存至个人云端空间</div></div></div></aside>
+ </div>
+ <a class="login-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
 </section>
 
 <section id="s-home" hidden>
@@ -1653,7 +1691,7 @@ function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function close
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
 /* ---------- 登录 ---------- */
 var mode="login",tabs=$("tabs"),ink=tabs.querySelector("i");
-function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("phint").textContent=mode=="login"?"登录请输入注册时的密码。":"注册密码至少 10 位，请妥善保管。";$("professional-identity-field").hidden=mode!=="register";$("professional-identity").required=mode==="register";$("ae").textContent=""}
+function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续您的创作":"开始您的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("professional-identity-field").hidden=mode!=="register";$("professional-identity").required=mode==="register";$("ae").textContent=""}
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
@@ -1674,16 +1712,18 @@ $("af").addEventListener("submit",async function(e){
  }finally{b.disabled=false;b.removeAttribute("aria-busy");b.textContent=label;form.removeAttribute("aria-busy")}
 });
 var CLASSIC_SCENES=[
- {heading:"胡同拐角的井窝子旁 · 外 · 日",excerpt:"满地是水和冰"},
- {heading:"剧院 · 日 · 内",excerpt:"剧院闲置，没有一个观众。"},
- {heading:"朱家 · 日 · 内",excerpt:"朱家厨房宽敞明亮"},
- {heading:"大院广场 · 日 · 外",excerpt:"天空（摇下）毛主席塑像半身。"}
+ {title:"《马路天使》 · 1937",heading:"上海弄堂 · 夜 · 外",excerpt:"小红倚在窗口吹奏。雨水沿着屋檐落下，卖报童停住脚步，抬头望向那扇亮着灯的窗。"},
+ {title:"《一江春水向东流》 · 1947",heading:"江边渡口 · 黄昏 · 外",excerpt:"母亲牵着孩子站在渡口。江面漂来一块木板，孩子伸手去指，远处的汽笛声被风吹散。"},
+ {title:"《小城之春》 · 1948",heading:"戴家院落 · 日 · 内",excerpt:"玉纹穿过斑驳的庭院，在墙根前停下。药碾声从屋里传来，她没有回头。"},
+ {title:"《林家铺子》 · 1959",heading:"林家铺子 · 日 · 内",excerpt:"林老板拨动算盘。伙计把货架上的布匹一卷卷收起，街外传来催债的声音，算盘珠停在半空。"},
+ {title:"《乌鸦与麻雀》 · 1949",heading:"弄堂公寓 · 日 · 内",excerpt:"房东在门口来回踱步。租客们隔着门缝互相张望，楼梯上的脚步声越来越近。"}
 ];
 var LOGIN_SCENE_TIMER=null;
 function startLoginScene(){
  var box=$("typ");if(!box||!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
  if(LOGIN_SCENE_TIMER!==null)clearInterval(LOGIN_SCENE_TIMER);
  var scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
+ var title=$("login-film-title");if(title)title.textContent=scene.title+" · 场景选读";
  box.replaceChildren();
  var heading=document.createElement("p");heading.className="login-screenplay-heading";box.appendChild(heading);
  var action=document.createElement("p");action.className="login-screenplay-action";box.appendChild(action);
@@ -1691,8 +1731,6 @@ function startLoginScene(){
  function typeNext(){if(lineIndex>=lines.length){clearInterval(LOGIN_SCENE_TIMER);LOGIN_SCENE_TIMER=null;return}var chars=Array.from(lines[lineIndex]);if(charIndex<chars.length){(lineIndex===0?heading:action).textContent+=chars[charIndex++];return}lineIndex++;charIndex=0}
  LOGIN_SCENE_TIMER=setInterval(typeNext,52);
 }
-startLoginScene();
-
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
  var root=$("resource-content");root.replaceChildren();
@@ -3300,18 +3338,12 @@ function showAuthentication(message){
  NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
  stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
- var auth=$("s-auth"),entry=$("login-script-entry"),panel=$("login-auth-panel"),credit=document.querySelector(".global-credit");
- auth.hidden=false;panel.hidden=true;entry.hidden=false;$("ae").textContent=message||"";if(credit)credit.hidden=true;startLoginScene();
- if(message){panel.hidden=false;entry.hidden=true}
+ var auth=$("s-auth"),panel=$("login-auth-panel"),credit=document.querySelector(".global-credit");
+ document.body.classList.add("auth-open");auth.hidden=false;panel.hidden=false;$("ae").textContent=message||"";if(credit)credit.hidden=true;startLoginScene()
 }
-(function initScreenplayLoginGate(){
- var entry=$("login-script-entry"),panel=$("login-auth-panel");if(!entry||!panel)return;
- function reveal(){if(!panel.hidden)return;if(LOGIN_SCENE_TIMER!==null){clearInterval(LOGIN_SCENE_TIMER);LOGIN_SCENE_TIMER=null}entry.hidden=true;panel.hidden=false;var email=$("em");if(email)email.focus()}
- entry.addEventListener("click",reveal);
- entry.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal()}});
-})();
+
 function showAuthenticatedWorkspace(){
- var credit=document.querySelector(".global-credit");if(credit)credit.hidden=false;document.body.classList.remove("app-boot");$("app-boot").hidden=true;
+ var credit=document.querySelector(".global-credit");if(credit)credit.hidden=false;document.body.classList.remove("auth-open","app-boot");$("app-boot").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-home"});
  document.body.classList.add("workspace-open");$("workspace-rail").hidden=false;
  [].forEach.call($("workspace-rail").querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view==="s-home")});
