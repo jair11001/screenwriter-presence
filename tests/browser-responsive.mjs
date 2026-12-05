@@ -153,8 +153,10 @@ try {
   await mobileEntryPage.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), false,
     'mobile entry must initially show only screenplay content')
-  assert.equal(await mobileEntryPage.locator('#login-script-entry').innerText(), await mobileEntryPage.locator('#typ').innerText(),
-    'mobile entry must not add branding, labels, login actions or non-screenplay copy')
+  assert.equal(await mobileEntryPage.locator('#login-script-entry > *').count(), 1,
+    'mobile entry must contain only the screenplay text container')
+  assert.equal(await mobileEntryPage.locator('#typ > p').count(), 2,
+    'mobile entry must render only the screenplay scene heading and excerpt')
   await mobileEntryPage.locator('#login-script-entry').click()
   await mobileEntryPage.waitForSelector('#login-auth-panel:not([hidden])', { timeout: 5_000 })
   assert.equal(await mobileEntryPage.locator('#em').isVisible(), true, 'screenplay entry activation must reveal the real login form')
