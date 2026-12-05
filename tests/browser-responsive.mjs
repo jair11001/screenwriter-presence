@@ -160,22 +160,22 @@ try {
   await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
   await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
   await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
-  await mobileEntryPage.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), true,
-    'mobile login form must be visible immediately beside the screenplay panel')
-  assert.equal(await mobileEntryPage.locator('.login-brand-intro').count(), 0,
-    'mobile login must omit the removed explanatory introduction')
+    'mobile login card must be immediately available')
+  assert.equal(await mobileEntryPage.locator('.login-brand').isVisible(), false,
+    'mobile login must not render the desktop screenplay and brand column')
+  assert.equal(await mobileEntryPage.locator('#typ > p').count(), 0,
+    'mobile login must not create screenplay text or run the typing effect')
+  assert.equal(await mobileEntryPage.locator('#fg').count(), 0,
+    'forgot-password entry point must not exist on mobile or desktop')
   const mobileLoginLayout = await mobileEntryPage.evaluate(() => {
-    const brand = document.querySelector('.login-brand').getBoundingClientRect()
     const auth = document.querySelector('#login-auth-panel').getBoundingClientRect()
-    const scene = document.querySelector('.login-scene-panel').getBoundingClientRect()
-    return { brandBottom: brand.bottom, sceneBottom: scene.bottom, authTop: auth.top }
+    const card = document.querySelector('#login-auth-panel .card').getBoundingClientRect()
+    return { authTop: auth.top, authBottom: auth.bottom, cardTop: card.top, cardBottom: card.bottom }
   })
-  assert.ok(mobileLoginLayout.sceneBottom <= mobileLoginLayout.authTop + 1 &&
-    mobileLoginLayout.brandBottom <= mobileLoginLayout.authTop + 1,
-    'mobile screenplay text and login form must occupy separate non-overlapping rows')
-  assert.equal(await mobileEntryPage.locator('#typ > p').count(), 2,
-    'mobile login must render a typed screenplay scene heading and excerpt')
+  assert.ok(mobileLoginLayout.cardTop >= mobileLoginLayout.authTop - 1 &&
+    mobileLoginLayout.cardBottom <= mobileLoginLayout.authBottom + 1,
+    'mobile login card must fit and center inside its own viewport region')
   assert.equal(await mobileEntryPage.locator('#em').isVisible(), true, 'mobile login email field must be immediately available')
   assert.equal(await mobileEntryPage.locator('.login-credit').getAttribute('href'), 'https://jszc2023.pages.dev/#hero',
     'mobile login must retain the linked production credit')
@@ -191,7 +191,9 @@ try {
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
-  assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 5, 'login must randomly select from five classic Chinese film scene excerpts')
+  assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 6, 'login must randomly select from the six user-supplied classic Chinese film screenplay excerpts')
+  assert.deepEqual(await page.evaluate(() => CLASSIC_SCENES.map(scene => scene.title)), ['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《卧虎藏龙》','《阳光灿烂的日子》'], 'login library must retain all six supplied film titles in order')
+  assert.ok(await page.evaluate(() => CLASSIC_SCENES.every(scene => scene.excerpt.length > 0 && scene.heading.length > 0)), 'each saved film entry must retain its complete scene heading and screenplay excerpt')
   assert.equal(await page.locator('#login-auth-panel').isVisible(), true, 'login controls must be visible immediately')
   assert.equal(await page.locator('#login-auth-panel .demo').isVisible(), true, 'login panel must retain its cloud-save note')
   assert.equal(await page.locator('#login-script-entry').count(), 0, 'the click-to-enter screenplay gate must be removed')
@@ -215,7 +217,7 @@ try {
   assert.notEqual(folioStyle.bottom, 'auto', 'screenplay folio must anchor to the page bottom');
   assert.notEqual(folioStyle.right, 'auto', 'screenplay folio must anchor to the page right edge');
 
-  assert.equal(await page.locator('.login-forgot-row #fg').count(), 1, 'forgot password must be aligned below the password input')
+  assert.equal(await page.locator('#fg, .login-forgot-row').count(), 0, 'forgot-password entry point must be removed entirely')
   assert.equal(await page.locator('#phint').count(), 0, 'the login password hint must be removed')
   assert.equal(await page.locator('#at').textContent(), '继续您的创作', 'login heading must use the requested formal wording')
   assert.equal(await page.locator('.login-credit').getAttribute('href'), 'https://jszc2023.pages.dev/#hero', 'login signature must remain a hyperlink')
@@ -333,6 +335,16 @@ try {
   const paperCanvas = await page.locator('#s-edit .paper').evaluate(node => getComputedStyle(node).backgroundColor)
   assert.equal(paperCanvas, 'rgb(255, 255, 255)', 'paper skin must provide a clean white writing surface')
   await page.setViewportSize({ width: 390, height: 844 })
+  await page.setViewportSize({ width: 390, height: 844 })
+  const mobileScriptLayout = await page.locator('#s-edit .paper.script').evaluate(node => {
+    const style = getComputedStyle(node)
+    const rect = node.getBoundingClientRect()
+    return { width: rect.width, viewport: document.documentElement.clientWidth, paddingLeft: parseFloat(style.paddingLeft), paddingRight: parseFloat(style.paddingRight), lineHeight: parseFloat(style.lineHeight), fontSize: parseFloat(style.fontSize), scrollWidth: node.scrollWidth, clientWidth: node.clientWidth }
+  })
+  assert.ok(mobileScriptLayout.width <= mobileScriptLayout.viewport + 1, 'mobile screenplay paper must fit the viewport width')
+  assert.ok(mobileScriptLayout.paddingLeft <= 24 && mobileScriptLayout.paddingRight <= 24, 'mobile screenplay must use compact page margins')
+  assert.ok(mobileScriptLayout.lineHeight >= mobileScriptLayout.fontSize * 1.7, 'mobile screenplay line height must remain readable and prevent line collisions')
+  assert.ok(mobileScriptLayout.scrollWidth <= mobileScriptLayout.clientWidth + 1, 'mobile screenplay text must not create horizontal overflow')
   const templateSpacing = await page.locator('#mats .mt').first().evaluate(node => ({
     gap: getComputedStyle(node).gap,
     titleLineHeight: getComputedStyle(node.querySelector('b')).lineHeight,
