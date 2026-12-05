@@ -44,7 +44,6 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .rail #skin-switch,.rail #lo{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
 .rail #skin-switch::before,.rail #lo::before{content:none!important;display:none!important}
 @keyframes recordingPulse{0%,100%{opacity:.72;box-shadow:0 0 3px rgba(143,37,37,.35),inset 0 0 2px rgba(255,220,210,.2)}50%{opacity:1;box-shadow:0 0 8px rgba(143,37,37,.8),0 0 14px rgba(143,37,37,.22),inset 0 0 3px rgba(255,220,210,.45)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html,body{scroll-behavior:auto!important}.rail button[data-view].on::before{animation:none}}
 .rail .sp{flex:1}
 body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:142px;view-transition-name:workspace-content}
 .workspace-page{position:absolute;inset:0;display:block;width:auto;height:100%;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
@@ -195,7 +194,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 #s-edit .tb{gap:2px}#s-edit .tb button{font-size:12px;padding:6px}
 #s-home .project-group-grid{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rail .mk{background:none;color:var(--gold2)}.lb,.beam{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html,body{scroll-behavior:auto!important}.rail .mk{background:none;color:var(--gold2)}.lb,.beam{display:none}}
 #toast.act{pointer-events:auto}#toast button{margin-left:14px;padding:0 4px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}.it[data-del]{pointer-events:none}
 
 /* v4 · 场次编号 / 真分页 / 页面管理 */
