@@ -2365,7 +2365,26 @@ function achievementTrophySvg(kind,symbol){
   berlin:'<path class="trophy-cup" d="M44 39 L36 23 L51 30 Q60 25 69 30 L84 23 L76 40 Q87 52 78 70 Q72 83 60 83 Q48 83 42 70 Q33 52 44 39 Z M50 53 H54 M66 53 H70 M55 65 Q60 70 65 65 M50 80 L45 101 H75 L70 80"/>',
   oscars:'<path class="trophy-cup" d="M60 21 C50 21 46 33 52 41 L48 55 L54 61 L49 91 H71 L66 61 L72 55 L68 41 C74 33 70 21 60 21 Z M54 49 L42 57 L52 66 M66 49 L78 57 L68 66 M48 94 H72 V101 H48 Z"/>',
   pingtan:'<path class="trophy-cup" d="M25 44 L60 22 L95 44 V79 H25 Z M37 52 H83 V70 H37 Z M45 59 H75 M60 52 V70 M17 85 H103 V93 H17 Z"/>'
- };
+ 
+  rooster:'<path class="trophy-cup" d="M49 81 C38 72 39 57 50 49 L45 34 L57 40 L67 28 L69 46 C82 53 81 69 68 76 L74 94 H49 Z M68 36 L82 31 L76 45 M47 55 L33 49 L41 64 M49 94 H75 V103 H49 Z"/>',
+  huabiao:'<path class="trophy-cup" d="M52 20 H68 V31 H76 V42 H70 V84 H50 V42 H44 V31 H52 Z M44 48 H76 M44 60 H76 M44 72 H76 M47 84 L60 96 L73 84 M42 100 H78 V106 H42 Z"/>',
+  flower:'<path class="trophy-cup" d="M60 22 C48 12 39 25 49 40 C32 34 25 51 43 59 C29 72 43 86 56 72 C55 91 69 94 68 73 C84 87 98 71 79 58 C96 49 85 33 70 41 C79 25 69 14 60 22 Z M47 77 H73 V91 H47 Z"/>',
+  goblet:'<path class="trophy-cup" d="M39 22 H81 V42 C81 61 72 72 60 72 C48 72 39 61 39 42 Z M39 31 H23 V43 C23 59 33 66 47 65 M81 31 H97 V43 C97 59 87 66 73 65 M55 72 V94 H65 V72 M43 96 H77 V104 H43 Z"/>',
+  tiantan:'<path class="trophy-cup" d="M60 17 L87 34 H33 Z M38 39 H82 V47 H38 Z M43 51 H77 V61 H43 Z M48 65 H72 V76 H48 Z M35 80 H85 V88 H35 Z M55 88 V100 H65 V88 Z"/>',
+  deer:'<path class="trophy-cup" d="M60 53 C45 48 42 60 48 74 L43 92 H77 L72 74 C78 60 75 48 60 53 Z M50 55 L40 34 L44 52 L29 42 L42 61 M70 55 L80 34 L76 52 L91 42 L78 61 M52 91 L48 103 M68 91 L72 103"/>',
+  pingyao:'<path class="trophy-cup" d="M31 39 L60 20 L89 39 V89 H31 Z M39 46 H81 V54 H39 Z M43 58 H77 V80 H43 Z M52 61 V78 M68 61 V78 M25 91 H95 V101 H25 Z"/>',
+  first:'<path class="trophy-cup" d="M34 20 H86 V34 H49 V48 H78 V62 H49 V83 H34 Z M61 20 H86 V34 H61 Z M48 87 H72 V101 H48 Z"/>',
+  phoenix:'<path class="trophy-cup" d="M60 86 C43 75 35 61 39 43 C49 53 55 55 60 58 C67 42 78 29 91 20 C87 43 99 57 87 74 C80 84 70 89 60 86 Z M53 61 C39 51 25 49 13 54 C29 64 39 76 54 91 M67 59 C82 48 97 46 109 50 C95 64 82 78 66 92 M60 25 L53 10 L63 17 L72 7 L68 29"/>',
+  crane:'<path class="trophy-cup" d="M52 88 C40 76 42 62 54 55 C63 50 73 56 74 67 C75 79 67 86 59 85 M58 56 C58 38 66 24 83 21 L97 27 L82 33 L74 30 M53 59 L41 43 L45 63 M51 87 L44 103 M64 86 L72 103 M42 43 L32 34"/>',
+  jiangsu:'<path class="trophy-cup" d="M60 18 L89 39 H31 Z M39 43 H81 V79 H39 Z M48 51 H72 V70 H48 Z M60 51 L69 60 L60 70 L51 60 Z M30 84 H90 V93 H30 Z M42 97 H78 V105 H42 Z"/>',
+  panda:'<path class="trophy-cup" d="M60 28 C44 28 34 41 34 58 C34 76 45 87 60 87 C75 87 86 76 86 58 C86 41 76 28 60 28 Z M43 39 C32 28 25 39 32 52 L44 54 M77 39 C88 28 95 39 88 52 L76 54 M48 56 C54 49 57 57 54 64 C51 69 45 65 48 56 Z M72 56 C66 49 63 57 66 64 C69 69 75 65 72 56 Z M56 72 Q60 77 64 72 M48 88 H72 V101 H48 Z"/>',
+  horse:'<path class="trophy-cup" d="M42 91 C38 70 43 49 58 38 L77 20 L87 31 L80 50 L91 65 L80 74 L72 60 L61 64 L58 93 Z M57 42 L44 27 L55 31 M77 21 L88 13 L86 32 M58 92 L51 105 M74 76 L78 105"/>',
+  magnolia:'<path class="trophy-cup" d="M60 26 C45 13 35 27 49 44 C29 39 25 57 47 63 C34 80 49 91 60 72 C71 91 86 80 73 63 C95 57 91 39 71 44 C85 27 75 13 60 26 Z M55 75 V97 H65 V75 M44 99 H76 V106 H44 Z"/>',
+  eagle:'<path class="trophy-cup" d="M60 38 C43 20 26 24 12 43 C31 40 42 53 60 72 C78 53 89 40 108 43 C94 24 77 20 60 38 Z M60 72 L48 94 L60 88 L72 94 Z M43 91 H77 V102 H43 Z"/>',
+  feitian:'<path class="trophy-cup" d="M28 76 C48 70 40 49 59 39 C77 29 87 45 70 56 C54 67 59 82 91 71 C78 92 56 95 42 84 C36 80 31 78 28 76 Z M42 39 C32 27 37 17 49 14 C46 26 52 31 59 34 M67 58 C81 49 93 48 106 53 C91 59 84 69 72 79 M45 96 H75 V104 H45 Z"/>',
+  book:'<path class="trophy-cup" d="M22 28 Q42 20 60 34 Q78 20 98 28 V87 Q77 79 60 94 Q43 79 22 87 Z M60 34 V94 M31 42 Q45 39 54 48 M31 55 Q45 52 54 61 M89 42 Q75 39 66 48 M89 55 Q75 52 66 61 M43 95 H77 V105 H43 Z"/>',
+  star:'<path class="trophy-cup" d="M60 14 L72 43 L104 45 L79 65 L88 98 L60 79 L32 98 L41 65 L16 45 L48 43 Z M51 83 V103 H69 V83 Z"/>'
+};
  var defaultCup='<path class="trophy-cup" d="M39 35 H81 V51 C81 68 71 78 60 78 C49 78 39 68 39 51 Z M39 42 H25 V48 C25 61 33 67 44 68 M81 42 H95 V48 C95 61 87 67 76 68 M54 78 V96 H66 V78 M43 98 H77 V106 H43 Z"/>';
  var mark=["cannes","venice","berlin","oscars","pingtan"].indexOf(kind)>=0?"":'<text x="60" y="60" text-anchor="middle" class="trophy-symbol">'+symbol+'</text>';
  return'<svg class="achievement-trophy-svg" viewBox="0 0 120 136" aria-hidden="true"><defs><linearGradient id="trophy-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".28" stop-color="#d5aa56"/><stop offset=".58" stop-color="#fff0bd"/><stop offset="1" stop-color="#8d6128"/></linearGradient></defs><path class="trophy-rays" d="M60 4 L66 19 L82 13 L80 30 L98 32 L87 46 L102 58 L83 64 L91 82 L70 80 L60 99 L50 80 L29 82 L37 64 L18 58 L33 46 L22 32 L40 30 L38 13 L54 19 Z"/>'+(shells[kind]||defaultCup)+'<g class="trophy-motif trophy-motif-'+kind+'">'+(motifs[kind]||'')+'</g>'+mark+'<path class="trophy-base" d="M35 110 H85 V117 H35 Z M29 120 H91 V127 H29 Z"/></svg>'
