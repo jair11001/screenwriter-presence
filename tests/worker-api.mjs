@@ -172,11 +172,11 @@ const authSql = async (strings, ...values) => {
   if (query.includes('select id from users where email')) {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
-  if (query.includes('insert into users(email,password_hash,password_salt,role)')) {
-    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], status:'active', project_limit:6, token_version:0, created_at: updatedAt }
-    return [{ id: authUser.id, email: authUser.email, role:authUser.role, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
+  if (query.includes('insert into users(email,password_hash,password_salt,role,professional_identity)')) {
+    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], professional_identity: values[4], status:'active', project_limit:6, token_version:0, created_at: updatedAt }
+    return [{ id: authUser.id, email: authUser.email, role:authUser.role, professional_identity:authUser.professional_identity, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
   }
-  if (query.includes('select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=')) {
+  if (query.includes('select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version from users where email=')) {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
   if (query.includes('select email,role,status,token_version from users where id=')) return authUser?[{email:authUser.email,role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
@@ -185,23 +185,24 @@ const authSql = async (strings, ...values) => {
     authUser.token_version += 1
     return [{ token_version: authUser.token_version }]
   }
-  if (query.includes('select role,project_limit,status from users where id=')) return authUser?[{role:authUser.role,project_limit:authUser.project_limit,status:authUser.status}]:[]
+  if (query.includes('select role,professional_identity,project_limit,status from users where id=')) return authUser?[{role:authUser.role,professional_identity:authUser.professional_identity,project_limit:authUser.project_limit,status:authUser.status}]:[]
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
 const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
 const registrationResponse = await app.request('/api/auth/register', {
   method: 'POST', headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple' }),
+  body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple', professionalIdentity:'在职编剧' }),
 }, authEnv)
 assert.equal(registrationResponse.status, 201, 'registration must create a user and issue a token')
 const registrationBody = await registrationResponse.json()
 assert.ok(registrationBody.token, 'registration must return a signed token')
 assert.equal(registrationBody.user.email, 'writer@example.com', 'registration must normalize email')
+assert.equal(registrationBody.user.professionalIdentity, '在职编剧', 'registration must persist the selected professional identity')
 const registrationSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${registrationBody.token}` },
 }, authEnv)
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
-assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', project_limit:6, status:'active' } })
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', professionalIdentity:'在职编剧', project_limit:6, status:'active' } })
 
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
