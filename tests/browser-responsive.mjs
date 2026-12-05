@@ -26,7 +26,7 @@ async function waitForServer() {
 try {
   await waitForServer()
   await mkdir('artifacts', { recursive: true })
-  browser = await chromium.launch({ headless: true })
+  browser = await chromium.launch({ headless: true, channel: 'chrome' })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
   const page = await context.newPage()
   const pageErrors = []
