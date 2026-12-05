@@ -11,13 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.ref || github.ref }}
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Regenerate lockfile for Wrangler v4
+        if: github.event_name == 'pull_request'
+        run: npm install --package-lock-only --no-audit --no-fund --ignore-scripts
+      - name: Commit regenerated lockfile to same-repository PR branch
         if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         run: |
-          npm install --package-lock-only --no-audit --no-fund --ignore-scripts
           git add package-lock.json
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
