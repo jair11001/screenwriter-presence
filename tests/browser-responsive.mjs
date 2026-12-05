@@ -211,7 +211,7 @@ try {
   await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
   await page.locator('#nc').click()
-  await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(() => {
+  await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(async () => {
     console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
     throw new Error('Project creation did not enter the editor; inspect isolated API and browser diagnostics.')
   })
