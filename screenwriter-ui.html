@@ -1204,6 +1204,18 @@ body.app-boot #skin-switch{display:none}
 }
 @media(prefers-reduced-motion:reduce){#skin-switch{transition:none}#skin-switch:hover{transform:none}}
 
+
+/* Compact storyboard strips */
+#s-storyboard .sb-strip-list{display:flex;flex-direction:column;gap:8px;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0 12px;scrollbar-width:thin}
+#s-storyboard .sb-shot{display:grid;grid-template-columns:34px minmax(0,1fr) 58px;align-items:center;gap:9px;width:100%;min-width:1160px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:linear-gradient(100deg,rgba(25,43,34,.94),rgba(13,22,18,.98));box-shadow:none;animation:none}
+#s-storyboard .sb-strip-fields{display:grid;grid-template-columns:72px 110px 130px 100px minmax(300px,2fr) 100px minmax(190px,1.2fr);align-items:center;gap:8px;min-width:0}
+#s-storyboard .sb-cell{display:block;min-width:0;margin:0;color:var(--mute);font-size:11px}
+#s-storyboard .sb-shot input,#s-storyboard .sb-shot textarea{display:block;width:100%;height:40px;min-height:40px;min-width:0;margin:0;padding:7px 9px;border-radius:4px;font-size:12px;line-height:1.4;resize:none}
+#s-storyboard .sb-shot textarea{overflow:auto}
+#s-storyboard .sb-drag-handle{width:32px;height:36px}
+#s-storyboard .sb-delete{min-width:48px;padding:6px 4px}
+#s-storyboard .sb-shot.sb-dragging{min-width:1160px}
+@media(max-width:760px){#s-storyboard .sb-strip-list{max-width:calc(100vw - 190px)}}
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
@@ -1242,7 +1254,7 @@ body.app-boot #skin-switch{display:none}
   </div>
   <main class="sb-work" id="sb-work" hidden>
    <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-version">保存</button><button class="btn" id="sb-history">历史版本</button><button class="btn" id="sb-export">导出表格</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
-   <div class="sb-sort-hint"><span class="sb-sort-icon">⠿</span><span>镜头以独立卡片呈现。拖动卡片左上角可调整顺序；编辑内容会自动同步至原分镜头文档。</span></div>
+   
    <div id="sb-rows" class="sb-cards" aria-live="polite"></div>
   </main>
   <datalist id="sb-sizes"><option value="大远景"><option value="远景"><option value="全景"><option value="中景"><option value="近景"><option value="特写"><option value="大特写"></datalist>
@@ -2580,44 +2592,22 @@ $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(functi
 $("lo").onclick=function(){stopPresenceHeartbeat();var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],saving:false,dirty:false,inflight:null,timer:0,virtual:false,hasPersistedContent:false};
-var SB_FIELDS=["镜号","时长","景别","运动方式","画面内容","光线","声音","备注"];
+var SB_FIELDS=["镜号","景别","运动方式","角度","画面内容","光线","声音备注"];
+function sbNormalizeShots(rows){return(rows||[]).map(function(row){row=row||[];if(row.length>=8)return[String(row[0]||""),String(row[2]||""),String(row[3]||""),"",String(row[4]||""),String(row[5]||""),[row[6],row[7]].filter(function(v){return String(v||"").trim()}).join(" / ")];return SB_FIELDS.map(function(_,i){return String(row[i]||"")})})}
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
 function sbStatus(t){$("sb-status").textContent=t}
 function sbRender(){
- var root=$("sb-rows");root.textContent="";
- root.className="sb-cards";
+ var root=$("sb-rows");root.textContent="";root.className="sb-strip-list";
  if(!SB.shots.length){root.innerHTML='<div class="sb-empty">还没有镜头。点击“添加镜头”，从第一个可拍摄画面开始。</div>';return}
  SB.shots.forEach(function(vals,i){
-  vals=vals||[];
-  var row=document.createElement("article");row.className="sb-shot";row.dataset.index=i;
-  var head=document.createElement("header");head.className="sb-card-head";
-  var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="⠿";handle.title="按住拖动调整镜头顺序";handle.setAttribute("aria-label","按住拖动调整镜头顺序");head.appendChild(handle);
-  var number=document.createElement("div");number.className="sb-card-number";
-  var indexField=document.createElement("label");indexField.className="sb-cell sb-number-cell";
-  var indexInput=document.createElement("input");indexInput.type="text";indexInput.setAttribute("aria-label","镜号");indexInput.placeholder="镜号";indexInput.value=vals[0]||String(i+1).padStart(2,"0");indexField.appendChild(indexInput);number.appendChild(indexField);head.appendChild(number);
-  var actions=document.createElement("div");actions.className="sb-actions";
-  var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="删除镜头";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
-  del.onclick=function(){if(!confirm("确定删除镜头 "+(vals[0]||String(i+1).padStart(2,"0"))+"？"))return;SB.shots.splice(i,1);sbRenumberShots();sbRender();sbQueueSave()};
-  actions.appendChild(del);head.appendChild(actions);row.appendChild(head);
-  var meta=document.createElement("div");meta.className="sb-card-meta";
-  [1,2,3].forEach(function(j){meta.appendChild(sbField(j,vals[j]))});row.appendChild(meta);
-  var frame=document.createElement("section");frame.className="sb-frame";
-  var frameHead=document.createElement("div");frameHead.className="sb-frame-heading";
-  var frameTitle=document.createElement("strong");frameTitle.textContent="画面与调度";frameHead.appendChild(frameTitle);
-  var frameHint=document.createElement("span");frameHint.textContent="主体动作 · 人物位置 · 镜头内变化";frameHead.appendChild(frameHint);frame.appendChild(frameHead);
-  frame.appendChild(sbField(4,vals[4]));row.appendChild(frame);
-  var craft=document.createElement("div");craft.className="sb-card-craft";
-  [5,6,7].forEach(function(j){craft.appendChild(sbField(j,vals[j]))});row.appendChild(craft);
-  root.appendChild(row);
+  vals=vals||[];var row=document.createElement("article");row.className="sb-shot";row.dataset.index=i;
+  var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="⠿";handle.title="按住拖动调整镜头顺序";handle.setAttribute("aria-label","按住拖动调整镜头顺序");row.appendChild(handle);
+  var fields=document.createElement("div");fields.className="sb-strip-fields";
+  SB_FIELDS.forEach(function(_,j){fields.appendChild(sbField(j,vals[j],i===0))});row.appendChild(fields);
+  var del=document.createElement("button");del.type="button";del.className="sb-delete";del.textContent="删除";del.title="删除镜头";del.setAttribute("aria-label","删除镜头");
+  del.onclick=function(){if(!confirm("确定删除镜头 "+(vals[0]||String(i+1).padStart(2,"0"))+"？"))return;SB.shots.splice(i,1);sbRenumberShots();sbRender();sbQueueSave()};row.appendChild(del);root.appendChild(row);
  });
- function sbField(j,value){
-  var label=SB_FIELDS[j],cell=document.createElement("label");cell.className="sb-cell sb-cell-"+j;
-  var el=(j===4||j===7)?document.createElement("textarea"):document.createElement("input");
-  el.setAttribute("aria-label",label);el.placeholder=j===4?"画面内容：描述可见动作与空间关系":j===1?"时长（秒）":label;el.value=value||"";
-  if(j===1){el.type="number";el.min="0";el.step="0.5"}
-  if(j===2)el.setAttribute("list","sb-sizes");if(j===3)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");if(j===6)el.setAttribute("list","sb-sounds");
-  cell.appendChild(el);return cell;
- }
+ function sbField(j,value,showHint){var cell=document.createElement("label");cell.className="sb-cell sb-cell-"+j;var el=(j===4||j===6)?document.createElement("textarea"):document.createElement("input");el.setAttribute("aria-label",SB_FIELDS[j]);el.placeholder=showHint?SB_FIELDS[j]:"";el.value=value||"";if(j===1)el.setAttribute("list","sb-sizes");if(j===2)el.setAttribute("list","sb-moves");if(j===5)el.setAttribute("list","sb-lights");cell.appendChild(el);return cell}
 }
 function sbRenumberShots(){SB.shots.forEach(function(shot,i){shot[0]=String(i+1).padStart(2,"0")})}
 function sbModel(){return{v:2,k:"storyboard",f:[],l:[SB.shots.map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})})]}}
@@ -2646,7 +2636,7 @@ function sbLoad(project,doc){
  return load.then(function(r){
   SB.rev=r.rev||0;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;SB.hasPersistedContent=!!(!doc.virtual&&m&&m.l&&m.l[0]&&m.l[0].some(function(shot){return(shot||[]).slice(1).some(function(value){return String(value||"").trim()})}));
   try{var draft=JSON.parse(SW_STORAGE.getItem(sbDraftKey())||"null");if(draft&&draft.content&&draft.at>Date.parse(r.updatedAt||0)){m=sane("storyboard",draft.content);SB.dirty=true}}catch(_){}
-  SB.shots=m&&m.l&&m.l[0]?m.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];
+  SB.shots=sbNormalizeShots(m&&m.l&&m.l[0]?m.l[0]:[]);
   $("sb-doc-title").textContent=doc.name;$("sb-project-title").textContent=project.title;
   $("sb-work").hidden=false;sbRender();if(SB.dirty){sbStatus("已恢复本地草稿");sbQueueSave()}else sbStatus("已同步");
  }).catch(function(e){sbStatus("读取失败");toast("分镜头读取失败："+e.message)})
@@ -2686,8 +2676,8 @@ $("sb-open").onclick=function(){
  }).then(function(doc){return sbLoad(project,doc)}).then(function(){b.disabled=false}).catch(function(e){b.disabled=false;sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
 $("sb-version").onclick=async function(){if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}var ok=await sbSave();if(!ok)return;try{var list=await A().versions.listForMaterial(SB.docId);if(list.length&&!confirm("保存将覆盖上一历史版本内容，是否继续？"))return;await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("已保存并生成历史版本")}catch(e){toast("保存分镜头历史版本失败："+e.message)}};
-$("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前暂无分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂无历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-restore">恢复此版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-restore").onclick=async function(){closeM();try{var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=content&&content.l&&content.l[0]?content.l[0].map(function(x){return SB_FIELDS.map(function(_,i){return String(x[i]||"")})}):[];SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}}}catch(e){toast("读取历史版本失败："+e.message)}};
-$("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","","",""]);sbRender();sbQueueSave()};
+$("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前暂无分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂无历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-restore">恢复此版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-restore").onclick=async function(){closeM();try{var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=sbNormalizeShots(content&&content.l&&content.l[0]?content.l[0]:[]);SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}}}catch(e){toast("读取历史版本失败："+e.message)}};
+$("sb-add").onclick=function(){var n=SB.shots.length+1;SB.shots.push([String(n).padStart(2,"0"),"","","","","",""]);sbRender();sbQueueSave()};
 $("sb-export").onclick=function(){
  var shots=SB.shots.map(function(shot){return(shot||[]).map(function(v){return String(v||"").trim()})}).filter(function(shot){return shot.slice(1).some(Boolean)});
  if(!shots.length){toast("当前没有填写可导出的镜头内容");return}
