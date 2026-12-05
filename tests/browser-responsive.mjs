@@ -605,6 +605,33 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must also omit repeated captions')
   const mobileColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
   assert.equal(mobileColumns, 8, 'mobile storyboard strips must retain the same eight horizontal fields')
+  for (const width of [390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const stripLayout = await page.locator('#sb-rows').evaluate(root => {
+      const row = root.querySelector('.sb-shot')
+      const fields = row?.querySelector('.sb-strip-fields')
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        rootWidth: root.clientWidth,
+        rootScrollWidth: root.scrollWidth,
+        rowWidth: row?.getBoundingClientRect().width || 0,
+        rowMinWidth: parseFloat(getComputedStyle(row).minWidth) || 0,
+        fieldCount: fields?.querySelectorAll('.sb-cell').length || 0,
+        columns: fields ? getComputedStyle(fields).gridTemplateColumns.split(' ').length : 0,
+        touchAction: getComputedStyle(root).touchAction,
+      }
+    })
+    assert.ok(stripLayout.document <= stripLayout.viewport + 1,
+      'storyboard horizontal strip must not widen the page at ' + width + 'px')
+    assert.ok(stripLayout.rootScrollWidth > stripLayout.rootWidth,
+      'storyboard must keep its wide eight-field strip inside a dedicated horizontal scroller at ' + width + 'px')
+    assert.ok(stripLayout.rowWidth >= 1160 && stripLayout.fieldCount === 8 && stripLayout.columns === 8,
+      'storyboard strip must preserve all eight usable fields at ' + width + 'px: ' + JSON.stringify(stripLayout))
+    assert.equal(stripLayout.touchAction, 'pan-x',
+      'storyboard strip must advertise horizontal touch scrolling at ' + width + 'px')
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
   const storyboardOverflow = await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth)
   assert.equal(storyboardOverflow, false, 'mobile storyboard workspace must not overflow horizontally')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
@@ -723,6 +750,55 @@ try {
         assert.ok(filmLayout.cardScroll <= filmLayout.cardClient + 1, 'festival film strip content must not overflow')
         if (width > 420) assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use available horizontal space')
         if (width <= 420) assert.equal(filmLayout.creditsColumns, 1, 'festival film credits must stack cleanly on narrow phones')
+      }
+      if (view === 's-production') {
+        const productionLayout = await page.locator('.wb-sheet-editor').evaluateAll(editors => editors.map(editor => {
+          const heading = editor.querySelector('.wb-sheet-heading')
+          const title = heading?.querySelector('h2')
+          const description = heading?.querySelector('p')
+          const meta = Array.from(editor.querySelectorAll('.wb-meta-grid label'))
+          const table = editor.querySelector('.wb-data-table')
+          const wrap = editor.querySelector('.wb-table-wrap')
+          const rows = Array.from(editor.querySelectorAll('.wb-data-table tbody tr'))
+          return {
+            width: editor.clientWidth,
+            scrollWidth: editor.scrollWidth,
+            headingVisible: !!title && title.getBoundingClientRect().height > 0,
+            descriptionVisible: !!description && description.getBoundingClientRect().height > 0,
+            metaCount: meta.length,
+            metaVisible: meta.every(label => label.getBoundingClientRect().height > 0),
+            tableVisible: !!table && table.getBoundingClientRect().height > 0,
+            wrapWidth: wrap?.clientWidth || 0,
+            wrapScrollWidth: wrap?.scrollWidth || 0,
+            rowCount: rows.length,
+            rowWidths: rows.map(row => row.getBoundingClientRect().width),
+            rowDisplay: rows[0] ? getComputedStyle(rows[0]).display : '',
+            cellCount: rows[0]?.querySelectorAll('td').length || 0,
+            cellLabels: rows[0] ? Array.from(rows[0].querySelectorAll('td')).map(cell => getComputedStyle(cell, '::before').content) : [],
+          }
+        }))
+        assert.equal(productionLayout.length, 1, 'production must render exactly one active worksheet editor')
+        const sheet = productionLayout[0]
+        assert.ok(sheet.headingVisible && sheet.descriptionVisible,
+          'production worksheet must retain its title and template explanation at ' + width + 'px')
+        assert.equal(sheet.metaCount, 3, 'production worksheet must retain all three project metadata fields')
+        assert.ok(sheet.metaVisible && sheet.tableVisible && sheet.rowCount > 0,
+          'production worksheet must retain readable metadata and table rows at ' + width + 'px')
+        assert.ok(sheet.width > 0 && sheet.scrollWidth <= sheet.width + 1,
+          'production worksheet shell must not clip its own content at ' + width + 'px')
+        assert.ok(sheet.rowWidths.every(rowWidth => rowWidth > 0),
+          'production worksheet rows must remain laid out at ' + width + 'px')
+        if (width <= 760) {
+          assert.equal(sheet.rowDisplay, 'grid',
+            'production table rows must become compact field cards on mobile at ' + width + 'px')
+          assert.ok(sheet.cellLabels.every(label => label && label !== 'none'),
+            'mobile production fields must expose their column labels at ' + width + 'px')
+          assert.ok(sheet.rowWidths.every(rowWidth => rowWidth <= sheet.width + 1),
+            'mobile production field cards must fit the editor width at ' + width + 'px')
+        } else {
+          assert.ok(sheet.wrapWidth > 0 && sheet.wrapScrollWidth >= sheet.wrapWidth,
+            'desktop production table must remain inside its table viewport at ' + width + 'px')
+        }
       }
       if (view === 's-pitch') {
         const pitchCards = await page.locator('.pitch-material-card').evaluateAll(cards => cards.map(card => {
