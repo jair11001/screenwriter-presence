@@ -204,7 +204,11 @@ try {
   const pageErrors = []
   page.on('pageerror', error => pageErrors.push(error.message))
   page.on('console', message => { if (message.type() === 'error') pageErrors.push('console: ' + message.text()) })
-  page.on('requestfailed', request => pageErrors.push('requestfailed: ' + request.method() + ' ' + request.url() + ' :: ' + (request.failure()?.errorText || 'unknown')))
+  page.on('requestfailed', request => {
+    const failure = request.failure()?.errorText || 'unknown'
+    if (request.url().includes('fonts.gstatic.com') && failure === 'net::ERR_ABORTED') return
+    pageErrors.push('requestfailed: ' + request.method() + ' ' + request.url() + ' :: ' + failure)
+  })
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
