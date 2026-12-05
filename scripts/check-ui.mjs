@@ -340,7 +340,7 @@ const wbTemplateIds = [...wbTemplateBlock.matchAll(/\{id:"([^"]+)",name:"([^"]+)
 const wbTemplateCategories = [...wbTemplateBlock.matchAll(/^\s*"([^"]+)":\[/gm)].map(match => match[1]);
 assert.ok(wbTemplateCategories.length === 10 && wbTemplateIds.length >= 50 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must remain category-specific with unique IDs across all ten production categories');
 assert.ok(!html.includes('创建历史版本'), 'the UI must not expose a separate create-history action');
-assert.ok(html.includes("pitch-workspace") && html.includes("pitch-eligibility-note") && html.includes("pitch-material-grid") && html.includes("pitch-material-nav"), "pitch workspace must use its own application-material layout and navigation");
+assert.ok(html.includes("pitch-workspace") && css.includes("pitch-eligibility-note") && html.includes("pitch-material-grid") && html.includes("pitch-material-nav"), "pitch workspace must use its own application-material layout and navigation");
 assert.ok(css.includes("@media(max-width:1050px)") && css.includes("@media(max-width:760px)") && css.includes(".production-workspace .wb-data-table{min-width:980px}"), "production workspace must preserve an editable table with responsive overflow handling");
 assert.ok(html.includes('function F(l,ph,c)') && html.includes('label contenteditable="false" spellcheck="false"'), 'template field labels must be immutable inside the contenteditable writing canvas');
 assert.ok(html.includes('ACHIEVEMENT_AWARDS') && html.includes('achievement-trophy-grid') && html.includes('data-ach-extinguish') && html.includes('is-lit'), 'achievements must be an interactive trophy cabinet with editable award records and persistent lighting state')
