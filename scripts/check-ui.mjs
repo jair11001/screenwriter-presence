@@ -85,12 +85,12 @@ assert.ok(!html.includes('https://screenwriter-presence-api.shanshifilm.workers.
 assert.ok(apiProxy.includes('https://screenwriter-presence-api.shanshifilm.workers.dev') && apiProxy.includes('new URL(incoming.pathname + incoming.search, API_ORIGIN)'), 'Pages Function must safely proxy the full API path and query to the Worker')
 assert.ok(apiProxy.includes('X-Screenwriter-API-Route') && apiProxy.includes('Cache-Control'), 'same-origin API proxy must expose route diagnostics and disable API caching')
 ;
-assert.ok(html.includes('archiveSelect.addEventListener("change",renderCards)') && html.includes('archive==="noncompetitive"'), 'festival catalogue must filter all three archive states');
+assert.ok(!html.includes('archiveSelect.addEventListener("change",renderCards)') && !html.includes('festival-archive-filter'), 'festival catalogue must not expose archive-status filtering');
 assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-awards'), 'non-film awards such as OTT prizes must render separately');
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
-assert.ok(html.includes('部分获奖记录已核验') && html.includes('archiveStatus==="获奖档案待补录"&&editions.length'), 'partially verified festival results must remain marked pending and visibly explain incomplete coverage');
-assert.ok(html.includes('status=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录")'), 'festival archive filtering must preserve explicit status and fallback state labels');
+assert.ok(html.includes('未公开、官方未单列或尚待核验') && html.includes('影片资料来源'), 'festival editions must label unpublished fields and aggregate source links by type');
+assert.ok(!html.includes('f.archiveStatus') && html.includes('nonCompetitive='), 'festival detail must not display archive status while retaining non-competitive handling');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
 for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)
