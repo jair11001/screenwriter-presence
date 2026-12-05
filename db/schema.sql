@@ -193,3 +193,15 @@ create table if not exists workbench_tool_data (
   primary key (user_id,tool_key)
 );
 create index if not exists workbench_tool_data_updated_idx on workbench_tool_data(updated_at desc);
+
+
+create table if not exists workbench_tool_revisions (
+  user_id uuid not null references users(id) on delete cascade,
+  tool_key varchar(32) not null check (tool_key in ('production','pitch')),
+  payload jsonb not null,
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null default (now() + interval '30 days'),
+  primary key (user_id,tool_key),
+  check (expires_at > created_at)
+);
+create index if not exists workbench_tool_revisions_expiry_idx on workbench_tool_revisions(expires_at);
