@@ -70,7 +70,7 @@ const varietyImport = parsePlainScript('节目环节：开场\n主持/嘉宾：�
 assert.deepEqual(JSON.parse(JSON.stringify(varietyImport.b)), [['h','开场'],['c','主持人'],['d','欢迎来到现场'],['b','第一轮'],['t','音乐起']])
 const screenplayImport = parsePlainScript('内景 · 老屋 · 夜\n张三\n你来了。\n（低声）\n切至 外景', '电影')
 assert.deepEqual(JSON.parse(JSON.stringify(screenplayImport.b)), [['s','内景 · 老屋 · 夜'],['c','张三'],['d','你来了。'],['b','低声'],['t','切至 外景']])
-const actionImport = parsePlainScript('内景 · 老屋 · 夜\\n他走向门口\\n张三\\n你来了。', '电影')
+const actionImport = parsePlainScript('内景 · 老屋 · 夜\n他走向门口\n张三\n你来了。', '电影')
 assert.deepEqual(JSON.parse(JSON.stringify(actionImport.b)), [['s','内景 · 老屋 · 夜'],['','他走向门口'],['c','张三'],['d','你来了。']], 'short action phrases must not be misclassified as character names')
 
 assert.ok(html.includes('parsePlainScript(plainText,ST.proj&&ST.proj.type)') && html.includes('parsePlainScript(texts.join("\\n"),ST.proj&&ST.proj.type)'), 'TXT and DOCX import must both use the project-specific script format');
