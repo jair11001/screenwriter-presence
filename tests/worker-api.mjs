@@ -328,7 +328,7 @@ const workbenchSql=async(strings,...values)=>{
  if(query.includes('delete from workbench_tool_revisions'))return []
  if(query.includes('select payload,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('insert into workbench_tool_revisions'))return [{created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
- if(query.includes('with current as materialized'))return [{payload:{sheets:[{id:'sheet-restored'}]},updated_at:updatedAt}]
+ if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
  if(query.includes('insert into workbench_tool_data')){workbenchWrite={query,values};return [{payload:JSON.parse(values[2]),updated_at:updatedAt}]}
  throw new Error('Unexpected workbench SQL: '+query)
 }
