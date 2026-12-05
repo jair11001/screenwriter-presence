@@ -75,8 +75,25 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
-      - name: Build and verify the sole HTML interface
-        run: npm run check:pages
+      - name: Run the complete source, API and migration regression suite
+        run: npm run check
+
+      - name: Install isolated browser QA runner
+        run: npm install --no-save --no-package-lock playwright@1.56.1
+
+      - name: Verify browser runtime
+        run: google-chrome --version
+
+      - name: Run authenticated end-to-end browser QA
+        run: node tests/browser-responsive.mjs
+
+      - if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: production-predeploy-browser-diagnostics
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Deploy the only supported interface
         id: deploy_pages
