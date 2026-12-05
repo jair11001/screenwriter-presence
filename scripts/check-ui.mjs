@@ -10,6 +10,9 @@ const apiProxy = await readFile(new URL('../functions/api/[[path]].js', import.m
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 const pagesConfig = await readFile(new URL('../wrangler.toml', import.meta.url), 'utf8')
 const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.meta.url), 'utf8')
+const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8'))
+const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
+const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
@@ -116,6 +119,7 @@ assert.ok(html.indexOf('data-view="s-resources"') > html.indexOf('data-view="s-f
 
 assert.ok(html.includes('library-book-reading') && html.includes('library-writer-grid') && html.includes('library-policy-grid'), 'resource library must have distinct policy, book and writer layouts')
 assert.ok(html.includes('function renderFestivalCatalogue()') && html.includes('festival-directory-grid') && html.includes('festival-region-tabs') && !html.includes('按奖项与节展类型分类；同一地区内按行业影响力'), 'festival catalogue must retain useful filters without redundant taxonomy explanation')
+assert.ok(!Object.hasOwn(festivalData,'coverageNote') && !Object.hasOwn(festivalIndex,'coverageNote') && !readme.includes('65项节展') && !readme.includes('694条电影'), 'festival coverage statistics and pending-record summary must be removed from source data, public index and README')
 assert.ok(html.includes('function renderFestivalDetail(id)') && html.includes('festival-detail-facts') && html.includes('festival-year-nav'), 'festival detail pages must have their own editorial hierarchy and year navigation')
 assert.ok(html.includes('root.onclick=function(e){') && html.includes('e.target.closest("[data-festival-id]")') && html.includes('data-festival-pending'), 'festival navigation must use a reusable delegated handler for detail and pending routes')
 assert.ok(html.includes('officialAudienceSourceUrl') && html.includes('officialArchiveUrl') && html.includes('festival-source-links'), 'festival editions must expose primary announcement, audience and programme archive sources')
