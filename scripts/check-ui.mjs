@@ -60,7 +60,9 @@ const parsePlainScript = vm.runInNewContext(appScript.slice(parserStart, parserE
   SCRIPT_FORMATS: {
     '电影': { unitKey: 's' }, '纪录片': { unitKey: 'r' }, '综艺': { unitKey: 'h' },
     'Vlog': { unitKey: 'v' }, '广告短片': { unitKey: 'm' }, '话剧': { unitKey: 'a' },
-    '戏曲剧本': { unitKey: 'o' }, '音乐剧': { unitKey: 'u' }, '广播剧': { unitKey: 'z' }
+    '戏曲剧本': { unitKey: 'o' }, '音乐剧': { unitKey: 'u' }, '广播剧': { unitKey: 'z' },
+    '短片': { unitKey: 'q' }, '电视剧': { unitKey: 'e' }, '网络剧': { unitKey: 'n' },
+    '网络微短剧': { unitKey: 'i' }, '动画': { unitKey: 'g' }
   }
 })
 const documentaryImport = parsePlainScript('段落：矿区旧址\n采访对象：老周\n同期声：这里以前是矿\n解说：生态修复持续推进\n资料/声音提示：旧档案照片\n一段无法判断用途的散文', '纪录片')
@@ -72,6 +74,24 @@ const screenplayImport = parsePlainScript('内景 · 老屋 · 夜\n张三\n你�
 assert.deepEqual(JSON.parse(JSON.stringify(screenplayImport.b)), [['s','内景 · 老屋 · 夜'],['c','张三'],['d','你来了。'],['b','低声'],['t','切至 外景']])
 const actionImport = parsePlainScript('内景 · 老屋 · 夜\n他走向门口\n张三\n你来了。', '电影')
 assert.deepEqual(JSON.parse(JSON.stringify(actionImport.b)), [['s','内景 · 老屋 · 夜'],['','他走向门口'],['c','张三'],['d','你来了。']], 'short action phrases must not be misclassified as character names')
+const stageImport = parsePlainScript('幕/场：第一幕\\n舞台行动：演员入场\\n人物：甲\\n对白：你好\\n舞台提示：灯光变暗', '话剧')
+assert.deepEqual(JSON.parse(JSON.stringify(stageImport.b)), [['a','第一幕'],['','演员入场'],['c','甲'],['d','你好'],['b','灯光变暗']])
+const operaImport = parsePlainScript('折/场：第一折\\n程式行动：起霸\\n行当人物：老生\\n唱词/念白：一段唱词\\n科介/锣鼓：急急风', '戏曲剧本')
+assert.deepEqual(JSON.parse(JSON.stringify(operaImport.b)), [['o','第一折'],['','起霸'],['c','老生'],['d','一段唱词'],['b','急急风']])
+const musicalImport = parsePlainScript('幕/场：第一幕\\n舞台行动：人物相遇\\n角色：安娜\\n对白：你好\\n歌曲/唱段：我想飞\\n音乐/转场：主题动机', '音乐剧')
+assert.deepEqual(JSON.parse(JSON.stringify(musicalImport.b)), [['u','第一幕'],['','人物相遇'],['c','安娜'],['d','你好'],['b','我想飞'],['t','主题动机']])
+const radioImport = parsePlainScript('场景/声音段落：车站\\n声音事件：列车进站\\n人物声部：乘客\\n对白：请问几点\\n旁白/内心声：他等了很久\\n音效/音乐转场：钟声', '广播剧')
+assert.deepEqual(JSON.parse(JSON.stringify(radioImport.b)), [['z','车站'],['','列车进站'],['c','乘客'],['d','请问几点'],['b','他等了很久'],['t','钟声']])
+const adImport = parsePlainScript('镜头段落：产品特写\\n画面/动作：瓶身旋转\\n人物/主体：产品\\n对白/口播：全新上市\\n字幕/品牌信息：品牌名\\n声音/转场：音乐起', '广告短片')
+assert.deepEqual(JSON.parse(JSON.stringify(adImport.b)), [['m','产品特写'],['','瓶身旋转'],['c','产品'],['d','全新上市'],['b','品牌名'],['t','音乐起']])
+const formatStart = appScript.indexOf('var SCRIPT_FORMATS={')
+const formatEnd = appScript.indexOf('var SCRIPT_ACTIVE=', formatStart)
+const scriptFormatNames = vm.runInNewContext(appScript.slice(formatStart, formatEnd) + '\\nObject.keys(SCRIPT_FORMATS)')
+const projectTypesMatch = worker.match(/const allowed = \\[([^\\]]+)\\]/s)
+assert.ok(projectTypesMatch, 'project type allowlist must be available for format coverage')
+const projectFormatNames = [...projectTypesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1]).filter(type => type !== '分镜头创作')
+assert.deepEqual([...scriptFormatNames].sort(), [...projectFormatNames].sort(), 'every script project type must have a dedicated script format; storyboard remains a separate project type')
+
 
 assert.ok(html.includes('parsePlainScript(plainText,ST.proj&&ST.proj.type)') && html.includes('parsePlainScript(texts.join("\\n"),ST.proj&&ST.proj.type)'), 'TXT and DOCX import must both use the project-specific script format');
 assert.ok(worker.includes("order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end"), 'storyboard history must be limited to one snapshot and regular project revisions to two')
