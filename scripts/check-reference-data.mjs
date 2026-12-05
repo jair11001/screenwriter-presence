@@ -78,7 +78,7 @@ assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
-assert.equal(library.books.length, 10, "ten core screenwriting books exist");
+assert.equal(library.books.length, 30, "thirty curated screenwriting books exist");
 assert.equal(library.writers.length, 40, "forty screenwriters exist");
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
   assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
@@ -121,4 +121,4 @@ assert.ok(weekly.includes('item.title + " " + item.description'), "weekly discov
 assert.ok(weekly.includes("!byUrl.has(item.sourceUrl)"), "weekly discovery preserves existing reviewed candidates");
 assert.ok(weekly.includes("candidateResults: found.length"), "weekly discovery reports candidate volume separately from new candidates");
 
-console.log("Reference data checks passed: 14 project formats, 56 festivals, 10 books, and 40 writer profiles.");
+console.log("Reference data checks passed: 14 project formats, 56 festivals, 30 books (10 China + 20 world), and 40 writer profiles.");
