@@ -652,7 +652,13 @@
             },
             {
               "title": "流浪地球2",
-              "awards": "优秀导演",
+              "awards": [
+                "优",
+                "秀",
+                "导",
+                "演",
+                "优秀故事片"
+              ],
               "country": "中国",
               "director": "官方获奖公告未单列",
               "writer": "官方获奖公告未单列",
@@ -661,7 +667,13 @@
             },
             {
               "title": "年会不能停！",
-              "awards": "优秀编剧",
+              "awards": [
+                "优",
+                "秀",
+                "编",
+                "剧",
+                "优秀故事片"
+              ],
               "country": "中国",
               "director": "官方获奖公告未单列",
               "writer": "官方获奖公告未单列",
@@ -670,7 +682,15 @@
             },
             {
               "title": "三大队",
-              "awards": "优秀男演员",
+              "awards": [
+                "优",
+                "秀",
+                "男",
+                "演",
+                "员",
+                "优秀故事片",
+                "优秀电影音乐"
+              ],
               "country": "中国",
               "director": "官方获奖公告未单列",
               "writer": "官方获奖公告未单列",
@@ -679,7 +699,14 @@
             },
             {
               "title": "我爱你！",
-              "awards": "优秀女演员",
+              "awards": [
+                "优",
+                "秀",
+                "女",
+                "演",
+                "员",
+                "优秀故事片"
+              ],
               "country": "中国",
               "director": "官方获奖公告未单列",
               "writer": "官方获奖公告未单列",
@@ -703,6 +730,61 @@
               "writer": "官方获奖公告未单列",
               "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
               "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "封神第一部：朝歌风云",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "志愿军：雄兵出击",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "万里归途",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "觅渡",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+            },
+            {
+              "title": "长安三万里",
+              "awards": [
+                "优秀故事片"
+              ],
+              "country": "中国",
+              "director": "官方获奖公告未单列",
+              "writer": "官方获奖公告未单列",
+              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
             }
           ],
           "otherAwards": []
@@ -716,7 +798,7 @@
       "latestEdition": {
         "year": 2025,
         "edition": "第二十届（2025）",
-        "note": "国家电影局公布第二十届华表奖获奖名单，已录入优秀故事片、题材类影片、个人单项奖及特别贡献影片；十部优秀故事片的完整片目与主创资料仍需进一步补齐。",
+        "note": "国家电影局官方公布获奖名单；已录入10部优秀故事片、农村/少数民族/少儿/青年题材影片、导演/编剧/男女演员/电影音乐/摄影单项奖及《哪吒之魔童闹海》特别贡献荣誉。",
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
         "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       }
