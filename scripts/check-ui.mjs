@@ -101,7 +101,7 @@ const kindsStart = appScript.indexOf('const kinds=')
 const kindsOpen = appScript.indexOf('{', kindsStart)
 const kindsEnd = appScript.indexOf('};', kindsOpen) + 1
 const materialKinds = vm.runInNewContext('(' + appScript.slice(kindsOpen, kindsEnd) + ')')
-const materialKindKeys = [...appScript.slice(kindsOpen, kindsEnd).matchAll(/\"([^\"]+)\"\\s*:/g)].map(match => match[1])
+const materialKindKeys = [...appScript.slice(kindsOpen, kindsEnd).matchAll(/\"([^\"]+)\"\s*:/g)].map(match => match[1])
 assert.equal(new Set(materialKindKeys).size, materialKindKeys.length, 'material editor map must not contain shadowed duplicate keys')
 assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'every allowed project type must expose its own curated material template list')
 const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !materialKinds[item]).map(item => type + ' / ' + item))
