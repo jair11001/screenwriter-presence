@@ -2250,6 +2250,7 @@ var ACHIEVEMENT_AWARDS=[
  {id:"pingyao",name:"平遥国际电影展荣誉",level:"中国重要作者电影节展",symbol:"平",kind:"pingyao"},
  {id:"first",name:"FIRST青年电影展荣誉",level:"中国重要青年电影节展",symbol:"F",kind:"first"},
  {id:"golden-panda",name:"金熊猫奖",level:"国际影视综合奖项",symbol:"熊",kind:"panda"},
+ {id:"golden-horse",name:"台北金马影展",level:"华语电影重要奖项",symbol:"马",kind:"horse"},
  {id:"magnolia",name:"上海电视节白玉兰奖",level:"国际性电视专业奖项",symbol:"玉",kind:"magnolia"},
  {id:"golden-eagle",name:"中国电视金鹰奖",level:"全国性电视艺术奖项",symbol:"鹰",kind:"eagle"},
  {id:"feitian",name:"中国电视剧飞天奖",level:"全国性电视剧专业奖项",symbol:"天",kind:"feitian"},
@@ -2273,6 +2274,7 @@ function achievementTrophySvg(kind,symbol){
   pingyao:'<path d="M43 36 H77 V66 H43 Z M49 43 H71 M49 50 H71 M49 57 H65 M38 70 H82"/>',
   first:'<path d="M46 31 H74 V39 H54 V48 H70 V56 H54 V72 H46 Z M60 31 H76 V39 H60 Z"/>',
   panda:'<circle cx="48" cy="42" r="8"/><circle cx="72" cy="42" r="8"/><ellipse cx="60" cy="55" rx="19" ry="17"/><circle cx="53" cy="53" r="3"/><circle cx="67" cy="53" r="3"/><path d="M57 62 Q60 66 63 62"/>',
+  horse:'<path d="M43 67 C42 54 48 43 61 38 L72 29 L79 38 L74 48 L81 57 L72 61 L68 51 L58 53 L54 70 Z M50 43 L44 34 L54 37 M73 30 L81 24 L79 38 M53 70 L50 78 M68 69 L71 78"/>',
   magnolia:'<path d="M60 35 C48 29 43 42 55 50 C42 51 44 65 59 62 C56 77 69 80 67 64 C81 68 87 55 73 51 C85 41 73 30 64 43 Z"/>',
   eagle:'<path d="M60 38 C48 30 39 35 31 47 C44 43 49 51 60 61 C71 51 76 43 89 47 C81 35 72 30 60 38 Z M60 61 L54 73 L66 73 Z"/>',
   feitian:'<path d="M38 63 C52 59 45 45 59 39 C73 33 75 48 62 54 C52 59 59 70 77 65 M42 72 C57 69 62 78 78 72"/>',
@@ -2291,7 +2293,7 @@ function openAchievementEditor(award,records){
 function renderAchievementCabinet(){
  var root=$("achievement-content"),records=loadAchievementRecords();root.replaceChildren();
  var intro=document.createElement("div");intro.className="achievement-cabinet-intro";intro.innerHTML='<p>把每一次抵达，留在这里。</p><small>选择奖杯，录入对应届次、奖项与作品。已获得的奖项将持续点亮。</small>';root.appendChild(intro);
- var groups=[{title:"电影节展与电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-goblet","tiantan","golden-deer","pingyao","first","golden-panda"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]}];
+ var groups=[{title:"电影节展与电影奖项",ids:["golden-rooster","huabiao","hundred-flowers","golden-horse","golden-goblet","tiantan","golden-deer","pingyao","first","golden-panda"]},{title:"电视奖项",ids:["magnolia","golden-eagle","feitian"]},{title:"文学与综合文艺奖项",ids:["lu-xun","mao-dun","five-one"]}];
  groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),entry=records[id],button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;button.setAttribute("aria-label",award.name+(entry?"，已点亮":"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b><small>'+award.level+'</small>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)});section.appendChild(grid);root.appendChild(section)});
  var lit=Object.keys(records).filter(function(id){return!!records[id]}).length;var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已点亮 "+lit+" / "+ACHIEVEMENT_AWARDS.length+" 座奖杯";root.appendChild(foot);
 }
