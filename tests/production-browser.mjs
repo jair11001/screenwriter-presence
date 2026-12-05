@@ -50,7 +50,7 @@ try {
   await page.locator('#ab').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 20_000 })
 
-  await page.locator('#np').click()
+  await page.locator('#hn').click()
   await page.waitForSelector('#nt:visible', { timeout: 10_000 })
   await page.locator('#nt').fill('生产环境隔离 QA 项目')
   await page.locator('#nc').click()
