@@ -1156,11 +1156,69 @@ body.app-boot #skin-switch{display:none}
  #s-edit .side .hl{left:4px;right:4px}
 }
 @media(prefers-reduced-motion:reduce){#skin-switch{transition:none}#skin-switch:hover{transform:none}}
+
+/* ---------- 2026-12 product refactor: navigation, mobile entry and responsive density ---------- */
+#skin-switch{position:relative;inset:auto;z-index:auto;width:100%;justify-content:center;margin:0;padding:10px 8px;border-radius:5px;box-shadow:none;backdrop-filter:none;background:rgba(255,255,255,.025)}
+.rail #skin-switch{flex:0 0 auto}
+.global-credit{position:fixed;right:22px;bottom:14px;z-index:125;color:var(--mute);font:300 11px var(--serif);letter-spacing:.16em;text-decoration:none;opacity:.72;transition:opacity .2s,color .2s}
+.global-credit:hover{opacity:1;color:var(--gold2)}
+.rail .mk{background:linear-gradient(105deg,var(--gold) 0%,var(--gold2) 42%,var(--gold) 70%,var(--gold2) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:writerPresenceGlow 5s ease-in-out infinite;text-shadow:0 0 18px rgba(207,174,114,.08)}
+@keyframes writerPresenceGlow{0%,100%{background-position:0% 50%;filter:drop-shadow(0 0 1px rgba(207,174,114,.12))}50%{background-position:100% 50%;filter:drop-shadow(0 0 7px rgba(207,174,114,.28))}}
+#professional-identity-field{margin-top:8px}
+#professional-identity-field[hidden]{display:none!important}
+.festival-toolbar-compact{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,190px) minmax(140px,170px);align-items:end;gap:12px}
+.festival-toolbar-compact .festival-filter-wrap{width:auto;min-width:0}
+.festival-toolbar-compact .festival-search-wrap{min-width:0}
+.festival-toolbar-compact .festival-search{width:100%;margin:0}
+#mobile-entry{position:fixed;inset:0;z-index:260;background:radial-gradient(90% 70% at 50% 0%,#20392d,#0a100d 72%);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 22px;text-align:center}
+#mobile-entry[hidden]{display:none!important}
+.mobile-entry-mark{font:500 25px var(--serif);letter-spacing:.34em;color:var(--gold2);text-shadow:0 0 22px rgba(207,174,114,.2)}
+.mobile-entry-paper{width:min(100%,390px);margin:34px auto 28px;padding:25px 22px;border:1px solid rgba(207,174,114,.24);border-left:3px solid var(--gold);background:rgba(0,0,0,.22);text-align:left;font:300 14px/2.1 var(--serif);box-shadow:0 22px 60px rgba(0,0,0,.25)}
+.mobile-entry-paper span{display:block;color:var(--gold2);font:10px var(--sans);letter-spacing:.16em;margin-bottom:12px}
+.mobile-entry-paper p{margin:0;overflow:hidden;white-space:nowrap;width:0;opacity:.35}
+#mobile-entry.ready .mobile-entry-paper p{animation:mobileScriptTyping 1.25s steps(22,end) forwards}
+#mobile-entry.ready .mobile-entry-paper p:nth-of-type(2){animation-delay:.65s}
+#mobile-entry.ready .mobile-entry-paper p:nth-of-type(3){animation-delay:1.3s}
+@keyframes mobileScriptTyping{0%{width:0;opacity:.25}100%{width:100%;opacity:1}}
+#mobile-entry-login{padding:11px 30px;border:1px solid rgba(207,174,114,.5);border-radius:4px;color:var(--gold2);letter-spacing:.18em;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+#mobile-entry.ready #mobile-entry-login:not([hidden]){opacity:1;transform:none}
+@media(max-width:760px){
+ #skin-switch{position:relative;top:auto;right:auto;display:flex;min-width:76px;width:auto;align-self:center;margin:0 2px;padding:6px 8px;border-radius:5px;font-size:9px;white-space:nowrap;box-shadow:none}
+ #s-auth{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-height:100%;padding:18px 14px calc(28px + env(safe-area-inset-bottom));overflow-y:auto}
+ #s-auth .hero{min-height:0;padding:18px 16px;gap:14px;border-radius:7px}
+ #s-auth .word{font-size:12px}
+ #s-auth .hero h2{font-size:clamp(28px,8vw,38px);line-height:1.28}
+ #s-auth .slate{min-height:0;padding:15px 16px;font-size:12px;line-height:1.8}
+ #s-auth .formside{display:block}
+ #s-auth .card{width:100%;padding:20px 18px;border-radius:7px}
+ #s-auth .card h3{font-size:22px}
+ #s-auth .tabs{margin:17px 0 12px}
+ #s-auth label{margin-top:12px}
+ #s-auth .cred{margin:8px 0 0;text-align:center}
+ .festival-toolbar-compact{grid-template-columns:1fr 1fr;gap:8px}
+ .festival-toolbar-compact .festival-search-wrap{grid-column:1/-1}
+ .festival-card-grid{grid-template-columns:1fr}
+ .festival-card{padding:14px 15px}
+ .festival-card p{font-size:12px;line-height:1.65}
+ #s-home .hm{padding:18px 12px calc(88px + env(safe-area-inset-bottom))}
+ #s-home .pj,#s-home .project-card,#s-home .home-card{min-width:0;max-width:100%;padding:13px}
+ #s-home .pj h3,#s-home .project-card h3,#s-home .home-card h3{font-size:15px;overflow-wrap:anywhere}
+ #s-storyboard .sb-work{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .global-credit{display:none}
+}
+@media(max-width:420px){
+ #s-auth{padding-left:10px;padding-right:10px}
+ #s-auth .card{padding:17px 14px}
+ .festival-toolbar-compact{grid-template-columns:1fr}
+ .festival-toolbar-compact .festival-search-wrap{grid-column:auto}
+ .festival-toolbar-compact .festival-filter-wrap{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.rail .mk,#mobile-entry.ready .mobile-entry-paper p{animation:none!important}.rail .mk{background:none;color:var(--gold2)}}
 </style></head><body class="app-boot">
 <div class="lb t" id="l1"></div><div class="lb b" id="l2"></div><div id="wipe"></div>
 <div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
 
-<button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button>
+<div id="mobile-entry" hidden aria-live="polite"><div class="mobile-entry-mark">编剧在场</div><div class="mobile-entry-paper"><span>场景一　内景 · 深夜</span><p>灯光落在摊开的剧本上。</p><p>光标停住，等待下一行。</p><p>一个故事，正要开始。</p></div><button id="mobile-entry-login" type="button" hidden>点击登录</button></div>
 <section id="s-auth" hidden>
  <div class="hero"><div class="beam"></div>
   <div class="word rise" style="--d:0">编剧在场</div>
@@ -1174,6 +1232,7 @@ body.app-boot #skin-switch{display:none}
    <label for="em">邮箱地址</label><input class="in" id="em" type="email" autocomplete="email" required>
    <label for="pw">密码</label><a class="lk" id="fg" href="#" role="button">忘记密码？</a><div class="mute" id="phint" style="font-size:11px">登录请输入注册时的密码。</div>
    <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
+   <div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div>
    <div class="err" id="ae" role="alert"></div>
    <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
   </form><div class="demo">真实账户登录 · 创作内容保存至个人云端空间</div></div><div class="cred rise" style="--d:5"><a href="https://jszc2023.pages.dev/" target="_blank" rel="noopener noreferrer">晋师在场出品 ↗</a></div></div>
@@ -1233,7 +1292,7 @@ body.app-boot #skin-switch{display:none}
 </section>
 
 <input id="script-file" type="file" accept=".txt,.docx" hidden>
-<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><a class="rail-brand" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a><button id="lo">退出</button></nav>
+<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
 <script>
@@ -1587,7 +1646,7 @@ function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function close
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
 /* ---------- 登录 ---------- */
 var mode="login",tabs=$("tabs"),ink=tabs.querySelector("i");
-function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("phint").textContent=mode=="login"?"登录请输入注册时的密码。":"注册密码至少 10 位，请妥善保管。";$("ae").textContent=""}
+function tabTo(b){mode=b.dataset.m;[].forEach.call(tabs.querySelectorAll("button"),function(x){x.classList.toggle("on",x==b)});ink.style.transform="translateX("+b.offsetLeft+"px)";ink.style.width=b.offsetWidth+"px";$("ab").textContent=mode=="login"?"登录并进入创作空间":"创建账号并进入";$("at").textContent=mode=="login"?"继续你的创作":"开始你的创作";$("pw").autocomplete=mode=="login"?"current-password":"new-password";$("phint").textContent=mode=="login"?"登录请输入注册时的密码。":"注册密码至少 10 位，请妥善保管。";$("professional-identity-field").hidden=mode!=="register";$("professional-identity").required=mode==="register";$("ae").textContent=""}
 tabs.onclick=function(e){if(e.target.dataset.m)tabTo(e.target)};
 $("sp").onclick=function(){var p=$("pw"),s=p.type=="password";p.type=s?"text":"password";this.textContent=s?"隐藏":"显示"};
 $("fg").onclick=function(e){e.preventDefault();$("ae").textContent="密码重置邮件服务尚未配置，请联系平台管理员。"};
@@ -1598,7 +1657,7 @@ $("af").addEventListener("submit",async function(e){
  if(!email||!password){er.textContent="请填写邮箱和密码。";return}
  ST.user=null;er.textContent="正在连接账户服务…";b.disabled=true;b.setAttribute("aria-busy","true");b.textContent="正在验证…";form.setAttribute("aria-busy","true");
  try{
-  var u=await A().auth[mode]({email:email,password:password});
+  var payload={email:email,password:password};if(mode==="register"){payload.professionalIdentity=$("professional-identity").value;if(!payload.professionalIdentity){er.textContent="请选择你的身份。";return}}var u=await A().auth[mode](payload);
   if(!u||!u.id)throw new Error("服务端未返回有效账户信息，请重试。");
   ST.user=u;if(!SW_STORAGE.hasPersistentStorage())toast("登录成功，但当前浏览器不允许保存登录状态；关闭页面后需要重新登录，建议使用系统浏览器打开。");showAuthenticatedWorkspace();updateAdminEntry();startPresenceHeartbeat();
   try{await restoreWorkspaceRoute()}catch(x){console.error("Workspace route restore failed after authentication",x);toHome();toast("登录成功，已打开项目档案；上次页面恢复失败。")}
@@ -2210,21 +2269,20 @@ function renderFestivalCatalogue(){
  festivalDetailRequest++;activeFestivalId="";saveWorkspaceRoute("s-festivals");
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展目录…";return}
  var festivals=data.festivals||[];
- var toolbar=document.createElement("div");toolbar.className="festival-toolbar";
- toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、奖项、影片、作品与年份</span><input class="in festival-search" type="search" placeholder="名称、影片、作品、作者、导演、奖项或年份" aria-label="检索电影节展与获奖档案"></label>';
+ var toolbar=document.createElement("div");toolbar.className="festival-toolbar festival-toolbar-compact";
+ toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、奖项、影片、作品与年份</span><input class="in festival-search" type="search" placeholder="输入名称、作品或年份" aria-label="检索电影节展与获奖档案"></label><label class="festival-filter-wrap"><span>类别</span><select class="in festival-category-filter" aria-label="按类别筛选"><option value="">全部类别</option><option value="电影节展">电影节展</option><option value="电影奖项">电影奖项</option><option value="影视综合奖项">影视综合奖项</option><option value="电视奖项">电视奖项</option><option value="文学奖项">文学奖项</option><option value="综合文艺奖项">综合文艺奖项</option></select></label><label class="festival-filter-wrap"><span>地区</span><select class="in festival-region-filter" aria-label="按地区筛选"><option value="">全部地区</option><option>中国</option><option>欧洲</option><option>北美</option><option>亚洲</option><option>大洋洲</option><option>拉丁美洲</option><option>非洲与中东</option></select></label>';
  root.appendChild(toolbar);
- var regions=["全部板块","中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"],regionBar=document.createElement("div");regionBar.className="festival-region-tabs";regions.forEach(function(region,i){var b=document.createElement("button");b.type="button";b.dataset.regionFilter=region;b.className=i===0?"on":"";b.textContent=region;regionBar.appendChild(b)});root.appendChild(regionBar);
- var sectionDefs=[{id:"",label:"全部类型"},{id:"电影奖项",label:"电影奖项"},{id:"影视综合奖项",label:"影视综合奖项"},{id:"电影节展",label:"电影节展"},{id:"电视奖项",label:"电视奖项"},{id:"文学奖项",label:"文学奖项"},{id:"综合文艺奖项",label:"综合文艺奖项"}],typeBar=document.createElement("div");typeBar.className="festival-type-tabs";sectionDefs.forEach(function(item,i){var b=document.createElement("button");b.type="button";b.dataset.sectionFilter=item.id;b.className=i===0?"on":"";b.textContent=item.label;typeBar.appendChild(b)});root.appendChild(typeBar);
  var grid=document.createElement("div");grid.className="festival-directory-grid";root.appendChild(grid);
- var activeRegion="全部板块",activeSection="",search=root.querySelector(".festival-search");
+ var search=root.querySelector(".festival-search"),category=root.querySelector(".festival-category-filter"),region=root.querySelector(".festival-region-filter");
  function renderCards(){
-  var q=search.value.trim().toLowerCase();
-  var filtered=festivals.filter(function(f){var text=[f.searchTerms,f.name,f.region,f.section,f.subcategory,f.category,f.tier].join(" ").toLowerCase();return(activeRegion==="全部板块"||f.region===activeRegion)&&(!activeSection||f.section===activeSection)&&(!q||text.indexOf(q)>=0)});
+  var q=search.value.trim().toLowerCase(),activeSection=category.value,activeRegion=region.value;
+  var filtered=festivals.filter(function(f){var text=[f.searchTerms,f.name,f.region,f.section,f.subcategory,f.category,f.tier].join(" ").toLowerCase();return(!activeRegion||f.region===activeRegion)&&(!activeSection||f.section===activeSection)&&(!q||text.indexOf(q)>=0)});
   grid.replaceChildren();
-  if(!filtered.length){var empty=document.createElement("p");empty.className="festival-empty";empty.textContent="没有找到符合条件的节展，请调整筛选条件。";grid.appendChild(empty);return}
-  regions.slice(1).forEach(function(region){
-   var items=filtered.filter(function(f){return f.region===region}).sort(function(a,b){return(a.sortOrder??500)-(b.sortOrder??500)||a.name.localeCompare(b.name,"zh")});if(!items.length)return;
-   var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(region)+'</span>';section.appendChild(head);
+  if(!filtered.length){var empty=document.createElement("p");empty.className="festival-empty";empty.textContent="没有找到符合条件的节展，请调整检索条件。";grid.appendChild(empty);return}
+  var regions=activeRegion?[activeRegion]:["中国","欧洲","北美","亚洲","大洋洲","拉丁美洲","非洲与中东"];
+  regions.forEach(function(regionName){
+   var items=filtered.filter(function(f){return f.region===regionName}).sort(function(a,b){return(a.sortOrder??500)-(b.sortOrder??500)||a.name.localeCompare(b.name,"zh")});if(!items.length)return;
+   var section=document.createElement("section");section.className="festival-region";var head=document.createElement("header");head.className="festival-region-heading";head.innerHTML='<span>'+esc(regionName)+'</span><small>'+items.length+' 项</small>';section.appendChild(head);
    var cards=document.createElement("div");cards.className="festival-card-grid";
    items.forEach(function(f){
     var latestInfo=f.latestEdition||null,archiveLabel=latestInfo?latestInfo.year+" 年度资料":f.latestVerifiedAwardYear?f.latestVerifiedAwardYear+" 年度获奖资料":"历届资料";
@@ -2234,13 +2292,8 @@ function renderFestivalCatalogue(){
    });section.appendChild(cards);grid.appendChild(section);
   });
  }
- regionBar.addEventListener("click",function(e){var b=e.target.closest("[data-region-filter]");if(!b)return;activeRegion=b.dataset.regionFilter;regionBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});
- typeBar.addEventListener("click",function(e){var b=e.target.closest("[data-section-filter]");if(!b)return;activeSection=b.dataset.sectionFilter;typeBar.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});renderCards()});
- search.addEventListener("input",renderCards);
- root.onclick=function(e){
-  var b=e.target.closest("[data-festival-id]");if(b){renderFestivalDetail(b.dataset.festivalId);return}
-
- };
+ search.addEventListener("input",renderCards);category.addEventListener("change",renderCards);region.addEventListener("change",renderCards);
+ root.onclick=function(e){var b=e.target.closest("[data-festival-id]");if(b)renderFestivalDetail(b.dataset.festivalId)};
  renderCards();
 }
 function renderFestivalDetail(id){
@@ -3262,12 +3315,14 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* ---------- 页面与会话恢复 ---------- */
 function showAuthentication(message){
  NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
- stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;
- document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-auth"});
- $("s-auth").hidden=false;startLoginScene();$("workspace-rail").hidden=true;$("ae").textContent=message||"";
+ stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
+ document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
+ var reveal=function(){$("mobile-entry").hidden=true;$("s-auth").hidden=false;startLoginScene();$("ae").textContent=message||""};
+ if(window.matchMedia&&window.matchMedia("(max-width:760px)").matches){var entry=$("mobile-entry"),login=$("mobile-entry-login");entry.hidden=false;entry.classList.remove("ready");login.hidden=true;window.setTimeout(function(){if(entry.hidden)return;entry.classList.add("ready");login.hidden=false},2000);login.onclick=reveal}
+ else reveal();
 }
 function showAuthenticatedWorkspace(){
- document.body.classList.remove("app-boot");$("app-boot").hidden=true;
+ $("mobile-entry").hidden=true;document.body.classList.remove("app-boot");$("app-boot").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-home"});
  document.body.classList.add("workspace-open");$("workspace-rail").hidden=false;
  [].forEach.call($("workspace-rail").querySelectorAll("[data-view]"),function(b){b.classList.toggle("on",b.dataset.view==="s-home")});
