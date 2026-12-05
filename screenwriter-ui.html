@@ -2852,7 +2852,7 @@ $("script-file").onchange=async function(){
 
 /* ---------- v3：分材料视图 / 格式辅助 / 质感交互 ---------- */
 function hl2(){var a=pa.querySelector("h2"),b=pa.querySelector(".sub");return(a?a.innerText.replace(/\s/g,"").length:0)+(b?b.innerText.replace(/\s/g,"").length:0)}
-function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label>'+l+'</label><div contenteditable="true" data-field data-ph="'+ph+'"></div></div>'}
+function F(l,ph,c){return'<div class="fd '+(c||"")+'"><label contenteditable="false" spellcheck="false">'+l+'</label><div contenteditable="true" data-field data-ph="'+ph+'"></div></div>'}
 function E(ph,c){return'<div contenteditable="true" data-field class="'+(c||"")+'" data-ph="'+ph+'"></div>'}
 function I(l,ph,list,type){return'<div class="fd"><label>'+l+'</label><input class="in" data-field type="'+(type||"text")+'" list="'+list+'" placeholder="'+ph+'"></div>'}
 var X='<button class="x" data-x aria-label="删除" title="删除">×</button>';
