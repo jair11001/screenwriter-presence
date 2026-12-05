@@ -343,6 +343,7 @@ try {
       buildDoc(ScreenwriterAPI.materialKind(title),null,{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
       return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim())}
     })
+    ST.proj.type = 'Vlog'
   })
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
@@ -596,6 +597,32 @@ try {
         view + ' panel is clipped at ' + width + 'px: ' + JSON.stringify(metrics))
       assert.ok(metrics.scrollWidth <= metrics.clientWidth + 2,
         view + ' content overflows its panel at ' + width + 'px: ' + JSON.stringify(metrics))
+      if (view === 's-festivals') {
+        const filmLayout = await page.evaluate(() => {
+          const grid = document.querySelector('#festival-content .festival-film-grid')
+          const card = grid?.querySelector('.festival-film')
+          if (!grid || !card) return null
+          const gridRect = grid.getBoundingClientRect()
+          const cardRect = card.getBoundingClientRect()
+          const credits = card.querySelector('.festival-film-credits')
+          return {
+            ratio: cardRect.width / gridRect.width,
+            awardTags: card.querySelectorAll('.festival-award-tags span').length,
+            creditsColumns: credits ? getComputedStyle(credits).gridTemplateColumns.split(' ').length : 0,
+            synopsis: !!card.querySelector('.festival-film-synopsis'),
+            cardScroll: card.scrollWidth,
+            cardClient: card.clientWidth,
+          }
+        })
+        assert.ok(filmLayout, 'festival archive must render long-strip film records')
+        const expectedRatio = width <= 420 ? 1 : width <= 760 ? 0.82 : 2/3
+        assert.ok(Math.abs(filmLayout.ratio - expectedRatio) < 0.035,
+          'festival film strip width must match its responsive density at ' + width + 'px: ' + JSON.stringify(filmLayout))
+        assert.ok(filmLayout.awardTags > 0, 'festival film strip must show its award information')
+        assert.ok(filmLayout.cardScroll <= filmLayout.cardClient + 1, 'festival film strip content must not overflow')
+        if (width > 420) assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use available horizontal space')
+        if (width <= 420) assert.equal(filmLayout.creditsColumns, 1, 'festival film credits must stack cleanly on narrow phones')
+      }
     }
     await page.screenshot({ path: 'artifacts/' + view + '-responsive.png', fullPage: true })
   }
