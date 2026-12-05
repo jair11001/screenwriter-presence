@@ -240,7 +240,14 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
-  await page.waitForSelector('#np', { state: 'visible' })
+  assert.equal(await page.locator('#lastw').count(), 0, 'home must remove recent creation')
+  assert.equal(await page.locator('#np').count(), 0, 'home must remove secondary new-story action')
+  assert.equal(await page.locator('#hr').count(), 0, 'home must remove refresh action')
+  await page.locator('#home-history').click()
+  await page.waitForSelector('#project-version-list', { timeout: 5_000 })
+  assert.match(await page.locator('#project-version-list').textContent(), /没有已保存的历史版本/)
+  await page.evaluate(() => closeM())
+  await page.waitForSelector('#hn', { state: 'visible' })
 
   // A newly opened project exposes virtual templates only. Merely opening and
   // leaving an empty template must not create a database row or local draft.
@@ -248,7 +255,7 @@ try {
   await page.waitForTimeout(700)
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
   await page.evaluate(() => { window.__qaNavigationCalls = []; const originalGo = window.go; window.go = function(id, cb) { window.__qaNavigationCalls.push(id); return originalGo.apply(this, arguments) } })
-  await page.locator('#np').click()
+  await page.locator('#hn').click()
   await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
   await page.locator('#nc').click()
@@ -309,8 +316,11 @@ try {
   await page.locator('[data-wb-action="create"]').click()
   await page.waitForTimeout(900)
   assert.equal(await page.locator('.wb-guidance-row').count(), 0, 'production must not render a separate guidance row')
-  assert.match(await page.locator('[data-cell="item"]').first().getAttribute('placeholder'), /^提示：/,
-    'production guidance must appear inside the first editable row as a concise 提示 placeholder')
+  assert.equal(await page.locator('[data-cell="item"]').first().getAttribute('placeholder'), '填写项目/明细', 'first-row column hints must be displayed without a 提示 prefix')
+  assert.equal(await page.locator('[data-cell="item"]').nth(1).getAttribute('placeholder'), '', 'later rows must not repeat hints')
+  assert.equal(await page.locator('[data-wb-action="image"]').count(), 1, 'production must expose direct image export')
+  assert.equal(await page.locator('.production-sheet-actions-primary button').count(), 2, 'create and history must share the first row')
+  assert.equal(await page.locator('.production-sheet-actions-secondary [data-wb-status="production"]').count(), 1, 'cloud status must share the second row')
   assert.equal(qaState.workbenchWrites.filter(x => x.key === 'production').length, 0,
     'selecting a type and creating an empty sheet must not persist a blank workbench')
   await page.locator('[data-cell="item"]').first().fill('QA 自动化测试费用')
@@ -374,7 +384,15 @@ try {
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
-  }
+  }  await page.locator('[data-view="s-festivals"]').click()
+  await page.waitForSelector('#festival-content .festival-region-tabs', { timeout: 15_000 })
+  assert.equal(await page.locator('.festival-category-filter, .festival-region-filter').count(), 0, 'festival catalogue must remove category and region selects')
+  assert.equal(await page.locator('.festival-region-tab').count(), 8, 'festival catalogue must show all plus seven region tabs')
+  await page.locator('.festival-region-tab[data-region="欧洲"]').click()
+  assert.ok(await page.locator('#festival-content .festival-region').count() <= 1, 'selecting a region must show only that region')
+  assert.equal(await page.locator('.festival-region-tab[data-region="欧洲"]').getAttribute('aria-pressed'), 'true')
+  await page.locator('.festival-region-tab[data-region=""]').click()
+  assert.ok(await page.locator('#festival-content .festival-region').count() > 1, 'the all tab must restore the full festival directory')
 
   await page.locator('[data-view="s-achievements"]').click()
   for (const id of ['zhejiang-phoenix', 'hubei-golden-crane', 'jiangsu-arts-film']) {
