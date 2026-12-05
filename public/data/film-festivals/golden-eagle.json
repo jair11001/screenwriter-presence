@@ -21,7 +21,8 @@
           "title": "生命树",
           "awards": [
             "最佳电视剧",
-            "最佳电视剧编剧"
+            "最佳电视剧编剧",
+            "最佳女配角"
           ],
           "country": "中国",
           "director": "官方获奖公告未单列",
@@ -176,6 +177,12 @@
           "title": "非遗里的中国",
           "award": "最佳电视综艺（文艺）节目",
           "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
+        },
+        {
+          "title": "2024中国广播电视精品盛典",
+          "award": "最佳电视节目主持人",
+          "creator": "李杨薇",
+          "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html"
         }
       ]
     }
@@ -188,7 +195,7 @@
   "latestEdition": {
     "year": 2026,
     "edition": "第33届（2026）",
-    "note": "中国文联官方公布第33届中国电视金鹰奖结果，已录入电视剧、纪录片、综艺和动画主要获奖作品；个人奖项与作品主创信息仍按完整官方名单继续细化。",
+    "note": "中国文艺网官方公布第33届金鹰奖完整结果，已录入最佳电视剧、8部优秀电视剧、导演、编剧、男女演员、纪录片、综艺、主持人与动画奖项。",
     "sourceUrl": "https://m.cflac.org.cn/wl/wlhd/202609/t20260930_1371018.html",
     "officialArchiveUrl": "https://www.cflac.org.cn/"
   }
