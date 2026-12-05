@@ -16,6 +16,10 @@ const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.j
 const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 const productionQaTest = await readFile(new URL('../tests/production-browser.mjs', import.meta.url), 'utf8')
+const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
+assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
+const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
+
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
 assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
@@ -55,9 +59,9 @@ assert.ok(html.includes('String(grid.children.length+1)') && html.includes('Stri
 assert.ok(html.includes('String(index+1)'), 'pitch field numbering must restart from one in each active template')
 assert.ok(html.includes('>晋师在场出品</a>'), 'workbench signature must only read 晋师在场出品')
 assert.ok(!html.includes('class="cred dashboard-brand"'), 'workbench signature must not float independently from the navigation rail')
-assert.ok(!worker.includes("'短片':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','分镜头脚本']"), 'short-film templates must not include storyboard')
-assert.ok(!worker.includes("'动画':['选题策划','项目创意','世界观设定','角色设定','人物关系表','故事大纲','分场大纲','文学剧本','视觉风格设定','分镜头脚本']"), 'animation templates must not include storyboard')
-assert.ok(worker.includes("'纪录片':['选题策划','核心议题','拍摄对象','采访提纲','资料与史料','事实核查记录','叙事大纲','场景规划','解说词','拍摄脚本','分镜头脚本','剪辑结构']"), 'documentary templates must retain storyboard')
+assert.ok(!projectMaterialTemplates['短片'].some(template => template.name === '分镜头脚本'), 'short-film templates must not include storyboard')
+assert.ok(!projectMaterialTemplates['动画'].some(template => template.name === '分镜头脚本'), 'animation templates must not include storyboard')
+assert.ok(projectMaterialTemplates['纪录片'].some(template => template.name === '分镜头脚本' && template.renderer === 'storyboard'), 'documentary templates must retain storyboard')
 assert.ok(html.includes('type:"分镜头创作"'), 'custom storyboard projects must use the canonical project type')
 assert.ok(worker.includes('least(u.project_limit,6)'), 'project creation must enforce the six-project ceiling')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
@@ -113,9 +117,6 @@ assert.ok(projectTypesMatch, 'project type allowlist must be available for forma
 const allProjectTypes = [...projectTypesMatch[1].matchAll(/'([^']+)'/g)].map(match => match[1])
 const projectFormatNames = allProjectTypes.filter(type => type !== '分镜头创作')
 assert.deepEqual([...scriptFormatNames].sort(), [...projectFormatNames].sort(), 'every script project type must have a dedicated script format; storyboard remains a separate project type')
-const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
-assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
-const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
 assert.deepEqual(Object.keys(projectMaterialTemplates).sort(), [...allProjectTypes].sort(), 'the canonical registry must cover every allowed project type')
 const unmappedMaterialTemplates = Object.entries(projectMaterialTemplates).flatMap(([type, items]) => items.filter(item => !item.renderer || !item.hint).map(item => type + ' / ' + item.name))
 assert.deepEqual(unmappedMaterialTemplates, [], 'every template must declare one hint and one renderer in the canonical registry')
