@@ -192,7 +192,7 @@ app.get('/api/admin/metrics', async c => {
   const configuredLimitRaw=(c.env.ADMIN_STORAGE_LIMIT_BYTES??'').trim().toLowerCase()
   const storageLimitMode=configuredLimitRaw==='unlimited'
     ? 'unlimited'
-    : (/^\\d+$/.test(configuredLimitRaw)&&Number.isSafeInteger(Number(configuredLimitRaw))&&Number(configuredLimitRaw)>0 ? 'fixed' : 'unconfigured')
+    : (/^\d+$/.test(configuredLimitRaw)&&Number.isSafeInteger(Number(configuredLimitRaw))&&Number(configuredLimitRaw)>0 ? 'fixed' : 'unconfigured')
   const storageLimitBytes=storageLimitMode==='fixed'?Number(configuredLimitRaw):null
   const remainingBytes=storageLimitMode==='fixed'?Math.max(0,storageLimitBytes!-usedBytes):null
   const totalProjects=Number(row.total_projects??0)
