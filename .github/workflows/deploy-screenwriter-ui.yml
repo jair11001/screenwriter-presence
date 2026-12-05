@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - screenwriter-ui.html
+      - functions/**
       - public/**
       - scripts/build-static.mjs
       - package.json
@@ -96,10 +97,13 @@ jobs:
             grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
             grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
             grep -q 'controller.abort()' /tmp/screenwriter-ui.html
+            grep -q 'const BASE=(location.hostname===' /tmp/screenwriter-ui.html
             grep -q 'project-archive-shell' /tmp/screenwriter-ui.html
             grep -q 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html
             grep -q 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html
             grep -q 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html
+            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/api/health?verify=$GITHUB_SHA" -o /tmp/api-health.json
+            node -e 'const h=JSON.parse(require("node:fs").readFileSync("/tmp/api-health.json","utf8"));if(!h.ok||h.database!=="connected"||h.users_table!=="ready"||!h.jwt_secret_configured||!h.jwt_round_trip)throw Error("Same-origin Pages API proxy health check failed: "+JSON.stringify(h));console.log("Same-origin Pages API proxy is healthy: "+h.service)'
             curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/film-festivals.json?verify=$GITHUB_SHA" -o /tmp/film-festivals.json
             curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/screenwriting-library.json?verify=$GITHUB_SHA" -o /tmp/screenwriting-library.json
             node -e 'const fs=require("node:fs");const f=JSON.parse(fs.readFileSync("/tmp/film-festivals.json","utf8"));const y=f.festivals.filter(x=>(x.awards||[]).some(e=>e.year===2026)).length;const n=f.festivals.reduce((a,x)=>a+(x.awards||[]).reduce((b,e)=>b+(e.films||[]).length,0),0);const latest=f.festivals.filter(x=>x.latestEdition&&x.archiveStatus).length;const status=f.festivals.reduce((a,x)=>(a[x.archiveStatus]=(a[x.archiveStatus]||0)+1,a),{});const iffi=f.festivals.find(x=>x.id==="iffi");const toronto=f.festivals.find(x=>x.id==="toronto");const fantastic=f.festivals.find(x=>x.id==="fantastic-fest");if(f.festivals.length!==56||latest!==56||y<49||n<580||status["已有获奖档案"]!==49||status["获奖档案待补录"]!==5||status["非竞赛型节展"]!==2||!iffi||!iffi.awards.some(e=>e.year===2026&&(e.otherAwards||[]).some(a=>a.title==="Made in India: A Titan Story"))||!toronto||toronto.archiveStatus!=="获奖档案待补录"||!toronto.awards.some(e=>e.year===2026&&e.films.some(x=>x.title==="La Bola Negra"))||!fantastic||fantastic.archiveStatus!=="获奖档案待补录"||!fantastic.awards.some(e=>e.year===2026&&e.films.length===16&&e.otherAwards.length===2))throw Error("Festival archive mismatch: "+f.festivals.length+" festivals, "+latest+" latest-edition records, "+y+" 2026 award layers, "+n+" film records, "+JSON.stringify(status));const l=JSON.parse(fs.readFileSync("/tmp/screenwriting-library.json","utf8"));if((l.policyDocs||[]).length<10)throw Error("Policy library is incomplete");console.log("Production archive verified: "+y+" 2026 award layers, "+n+" film records, status counts "+JSON.stringify(status)+".");'
