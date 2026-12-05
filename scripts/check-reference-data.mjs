@@ -17,7 +17,7 @@ function hasPublicSourceFields(value) {
   return Object.entries(value).some(([key, child]) => ["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key) || hasPublicSourceFields(child))
 }
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
-const templateRegistryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\\s\\S]+) as const/)
+const templateRegistryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
 assert.ok(templateRegistryMatch, "canonical project material template registry exists")
 const projectTemplates = JSON.parse(templateRegistryMatch[1]).projectTypes
 const createStart = ui.indexOf("function newP()");
