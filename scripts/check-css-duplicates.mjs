@@ -65,7 +65,7 @@ for (let i = 0; i < css.length; i += 1) {
   if (css[i] === '"' || css[i] === "'") { quote = css[i]; continue }
   if (css[i] === '{') {
     const head = css.slice(boundary, i).replace(/\/\*[\s\S]*?\*\//g, '').trim()
-    stack.push({ head, atRule: head.startsWith('@') })
+    stack.push({ head, atRule: head.startsWith('@'), open: i })
     boundary = i + 1
     continue
   }
