@@ -1,4 +1,5 @@
 import { PROJECT_MATERIAL_TEMPLATES } from '../shared/project-material-templates.ts'
+const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES.projectTypes as Record<string, readonly {name:string;hint:string;renderer:string}[]>
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
@@ -338,7 +339,7 @@ app.get('/api/projects/:id/materials', async c => {
   if(!projectRows.length)return c.json({error:'项目不存在'},404)
   const projectType=String((projectRows[0] as {project_type:string}).project_type||'')
   const rows = await sqlFor(c.env)`select m.id,m.material_type,m.title,'{}'::jsonb as content_json,left(m.plain_text,120) as plain_text,m.target_min_words,m.target_max_words,m.status,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from creative_materials m join projects p on p.id=m.project_id where m.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null order by m.sort_order,m.created_at`
-  return c.json({materials:rows,templates:PROJECT_MATERIAL_TEMPLATES.projectTypes[projectType]??PROJECT_MATERIAL_TEMPLATES.projectTypes['电影']})
+  return c.json({materials:rows,templates:projectMaterialTemplates[projectType]??projectMaterialTemplates['电影']})
 })
 app.post('/api/projects/:id/materials', async c => {
   const b = await c.req.json<{materialType?:string;title?:string;contentJson?:Record<string,unknown>;plainText?:string}>()
