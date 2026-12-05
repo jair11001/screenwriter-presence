@@ -97,10 +97,9 @@ try {
       return json({ project }, 201)
     }
     if (path === '/api/projects/qa-project/materials' && method === 'GET') {
-      return json({
-        materials: [],
-        templates: ['选题策划', '一句话故事', '故事梗概', '文学剧本'],
-      })
+      const projectType = qaState.projects[0]?.project_type
+      const vlogTemplates = ['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向']
+      return json({ materials: [], templates: projectType === 'Vlog' ? vlogTemplates : ['选题策划', '一句话故事', '故事梗概', '文学剧本'] })
     }
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
@@ -314,6 +313,7 @@ try {
   await page.locator('#hn').click()
   await page.waitForSelector('#nt:visible', { timeout: 5_000 })
   await page.locator('#nt').fill('自动化 QA 项目')
+  await page.locator('#ot button').filter({ hasText: 'Vlog' }).click()
   await page.locator('#nc').click()
   await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(async () => {
     console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
