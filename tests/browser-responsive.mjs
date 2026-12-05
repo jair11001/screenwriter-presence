@@ -2,18 +2,13 @@ import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
 import { readFile } from 'node:fs/promises'
-import { runInNewContext } from 'node:vm'
+import { PROJECT_MATERIAL_TEMPLATES } from '../shared/project-material-templates.ts'
 import { chromium } from 'playwright'
 
-const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
-const templateStart = workerSource.indexOf('const PROJECT_MATERIAL_TEMPLATES')
-const templateOpen = workerSource.indexOf('{', templateStart)
-const templateEnd = workerSource.indexOf("\n}", templateOpen)
-assert.ok(templateStart >= 0 && templateOpen >= 0 && templateEnd > templateOpen,
-  'worker project material template catalogue must be readable for browser coverage')
-const projectMaterialTemplates = runInNewContext('({' + workerSource.slice(templateOpen + 1, templateEnd) + '})')
+const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES.projectTypes
+assert.equal(PROJECT_MATERIAL_TEMPLATES.version, 1, 'browser coverage must consume the canonical template registry')
 const projectTemplateCases = Object.entries(projectMaterialTemplates).flatMap(([projectType, titles]) =>
-  titles.map(title => ({ projectType, title })))
+  titles.map(template => ({ projectType, title: template.name, renderer: template.renderer })))
 assert.ok(projectTemplateCases.length >= 100, 'browser QA must cover the complete project template catalogue')
 
 const baseURL = 'http://127.0.0.1:8787'
@@ -111,8 +106,8 @@ try {
     }
     if (path === '/api/projects/qa-project/materials' && method === 'GET') {
       const projectType = qaState.projects[0]?.project_type
-      const vlogTemplates = ['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向']
-      return json({ materials: [], templates: projectType === 'Vlog' ? vlogTemplates : ['选题策划', '一句话故事', '故事梗概', '文学剧本'] })
+      const templates = projectMaterialTemplates[projectType] || projectMaterialTemplates['电影']
+      return json({ materials: [], templates })
     }
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
@@ -343,14 +338,14 @@ try {
   await page.locator('#mats .mt').filter({ hasText: '内容主题与叙事视角' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '结尾落点'))
   assert.deepEqual(await page.locator('#pa label').allTextContents(), ['本期主题','进入方式','观察视角','情绪线','结尾落点'], 'Vlog theme material must display its five dedicated fields')
-  const specializedFields = await page.evaluate(() => {
+  const specializedFields = await page.evaluate(templateCases => {
     const cases = [
       ['短片','项目创意',['创意来源','核心表达','形式特色','实现路径']],
       ['综艺','节目定位与受众',['节目类型与定位','目标观众与观看场景','核心机制与单期结构','主持嘉宾关系与核心看点','制作可行性与差异化定位']],
       ['综艺','节目创意与核心机制',['核心创意','节目机制','参与方式','情绪体验','可持续性']],
       ['广告短片','传播目标与受众',['传播目标','目标人群','使用场景','行为期待','衡量指标']],
       ['广告短片','核心创意与传播主张',['创意概念','核心主张','情绪价值','记忆点','传播语']],
-      ['电影','项目梗概',['核心设定','主要人物','核心矛盾','故事走向']],
+      ['网络微短剧','项目梗概',['核心设定','主要人物','核心矛盾','故事走向']],
       ['电视剧','全剧故事大纲',['全剧主线','副线与关系线','阶段划分','人物成长','终局与主题回响']],
       ['电影','分场大纲',['场景时空','出场人物','场景任务','人物行动','戏剧变化']],
       ['音乐剧','场次大纲',['场次与戏剧情境','人物行动','歌曲位置','音乐与戏剧任务','场次转折']],
@@ -372,21 +367,22 @@ try {
     ]
     const results = cases.map(([projectType,title,expected]) => {
       ST.proj.type = projectType
-      buildDoc(ScreenwriterAPI.materialKind(title),null,{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
+      if (!meta) throw new Error('Specialized template missing from canonical registry: ' + projectType + ' / ' + title)
+      buildDoc(meta.renderer,null,{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim()).slice(0,expected.length)}
     })
     ST.proj.type = 'Vlog'
     return results
-  })
+  }, projectTemplateCases)
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
   const completeTemplateAudit = await page.evaluate(cases => {
-    const results = cases.map(({projectType,title}) => {
+    const results = cases.map(({projectType,title,renderer,hint}) => {
       ST.proj.type = projectType
-      const kind = ScreenwriterAPI.materialKind(title)
-      buildDoc(kind, null, {name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      buildDoc(renderer, null, {name:title,hint,templateId:title,renderer})
       const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
         .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
-      return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
+      return {projectType,title,kind:renderer,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || renderer==='script'}
     })
     ST.proj.type = 'Vlog'
     return results
@@ -396,7 +392,7 @@ try {
     'every server-catalogued project template must render editable fields under its own title: '+JSON.stringify(emptyTemplateRenderings))
   assert.equal(new Set(completeTemplateAudit.map(item=>item.projectType+' / '+item.title)).size,
     projectTemplateCases.length, 'every project template must be exercised exactly once')
-  const legacyMigration = await page.evaluate(() => {
+  const legacyMigration = await page.evaluate(templateCases => {
     const cases = [
       ['Vlog','账号/栏目定位','vlogAccount'],
       ['Vlog','选题策划','vlogTopic'],
@@ -406,19 +402,21 @@ try {
       ['广告短片','传播目标与受众','adAudience'],
       ['广告短片','核心创意与传播主张','adConcept'],
     ]
-    return cases.map(([projectType,title,renderer]) => {
+    return cases.map(([projectType,title]) => {
       ST.proj.type = projectType
       const old = ['legacy-field-0','legacy-field-1','legacy-field-2','legacy-field-3','legacy-field-4','legacy-field-5']
-      const kind = ScreenwriterAPI.materialKind(title)
-      buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
+      if (!meta) throw new Error('Legacy template missing from canonical registry: ' + projectType + ' / ' + title)
+      const kind = meta.renderer
+      buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       const visible = Array.from(pa.querySelectorAll('[data-field], [contenteditable="true"]'))
         .filter(node => !node.closest('.it')).map(node => node.innerText || node.value || '')
         .join('\\n')
       return {title,missing:old.filter(value => !visible.includes(value))}
     })
-  })
+  }, projectTemplateCases)
   for (const item of legacyMigration) assert.deepEqual(item.missing,[],item.title+' must retain every legacy field value after template migration')
-  const legacyListMigration = await page.evaluate(() => {
+  const legacyListMigration = await page.evaluate(templateCases => {
     const old7 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4','old-list-5','old-list-6']
     const old5 = ['old-list-0','old-list-1','old-list-2','old-list-3','old-list-4']
     const old3 = ['old-list-0','old-list-1','old-list-2']
@@ -437,11 +435,13 @@ try {
     ]
     return cases.map(([projectType,title,kind,rows]) => {
       ST.proj.type = projectType
-      buildDoc(ScreenwriterAPI.materialKind(title),{v:2,k:kind,f:[],l:rows},{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      const meta = templateCases.find(item => item.projectType === projectType && item.title === title)
+      if (!meta) throw new Error('Legacy list template missing from canonical registry: ' + projectType + ' / ' + title)
+      buildDoc(meta.renderer,{v:2,k:kind,f:[],l:rows},{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       const visible = pa.innerText
       return {title,missing:rows.flat(2).filter(value => !visible.includes(value))}
     })
-  })
+  }, projectTemplateCases)
   for (const item of legacyListMigration) assert.deepEqual(item.missing,[],item.title+' must retain all existing list-row values after changing renderer')
   await page.evaluate(() => { ST.proj.type = 'Vlog' })
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
@@ -605,6 +605,37 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must also omit repeated captions')
   const mobileColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
   assert.equal(mobileColumns, 8, 'mobile storyboard strips must retain the same eight horizontal fields')
+  for (const width of [390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const stripLayout = await page.locator('#sb-rows').evaluate(root => {
+      const row = root.querySelector('.sb-shot')
+      const fields = row?.querySelector('.sb-strip-fields')
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        rootWidth: root.clientWidth,
+        rootScrollWidth: root.scrollWidth,
+        rowWidth: row?.getBoundingClientRect().width || 0,
+        rowMinWidth: parseFloat(getComputedStyle(row).minWidth) || 0,
+        fieldCount: fields?.querySelectorAll('.sb-cell').length || 0,
+        columns: fields ? getComputedStyle(fields).gridTemplateColumns.split(' ').length : 0,
+        fieldRows: fields ? Array.from(new Set(Array.from(fields.querySelectorAll('.sb-cell')).map(cell => { const rect = cell.getBoundingClientRect(); return Math.round(rect.top + rect.height / 2) }))) : [],
+        touchAction: getComputedStyle(root).touchAction,
+      }
+    })
+    assert.ok(stripLayout.document <= stripLayout.viewport + 1,
+      'storyboard horizontal strip must not widen the page at ' + width + 'px')
+    if (width <= 1024) assert.ok(stripLayout.rootScrollWidth > stripLayout.rootWidth,
+      'storyboard must keep its wide eight-field strip inside a dedicated horizontal scroller at ' + width + 'px')
+    assert.ok(stripLayout.rowWidth >= 1160 && stripLayout.fieldCount === 8 && stripLayout.columns === 8,
+      'storyboard strip must preserve all eight usable fields at ' + width + 'px: ' + JSON.stringify(stripLayout))
+    assert.equal(stripLayout.fieldRows.length, 1,
+      'all eight storyboard fields, including notes, must stay on one horizontal row at ' + width + 'px')
+    if (width <= 760) assert.equal(stripLayout.touchAction, 'pan-x',
+      'storyboard strip must advertise horizontal touch scrolling at ' + width + 'px')
+    await page.screenshot({ path: 'artifacts/storyboard-work-' + width + '.png', fullPage: true })
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
   const storyboardOverflow = await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth)
   assert.equal(storyboardOverflow, false, 'mobile storyboard workspace must not overflow horizontally')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
@@ -723,6 +754,185 @@ try {
         assert.ok(filmLayout.cardScroll <= filmLayout.cardClient + 1, 'festival film strip content must not overflow')
         if (width > 420) assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use available horizontal space')
         if (width <= 420) assert.equal(filmLayout.creditsColumns, 1, 'festival film credits must stack cleanly on narrow phones')
+      }
+      if (view === 's-production') {
+        const productionLayout = await page.locator('.wb-sheet-editor').evaluateAll(editors => editors.map(editor => {
+          const heading = editor.querySelector('.wb-sheet-heading')
+          const title = heading?.querySelector('h2')
+          const description = heading?.querySelector('p')
+          const meta = Array.from(editor.querySelectorAll('.wb-meta-grid label'))
+          const table = editor.querySelector('.wb-data-table')
+          const wrap = editor.querySelector('.wb-table-wrap')
+          const rows = Array.from(editor.querySelectorAll('.wb-data-table tbody tr'))
+          return {
+            width: editor.clientWidth,
+            scrollWidth: editor.scrollWidth,
+            headingVisible: !!title && title.getBoundingClientRect().height > 0,
+            descriptionVisible: !!description && description.getBoundingClientRect().height > 0,
+            metaCount: meta.length,
+            metaVisible: meta.every(label => label.getBoundingClientRect().height > 0),
+            tableVisible: !!table && table.getBoundingClientRect().height > 0,
+            wrapWidth: wrap?.clientWidth || 0,
+            wrapScrollWidth: wrap?.scrollWidth || 0,
+            rowCount: rows.length,
+            rowWidths: rows.map(row => row.getBoundingClientRect().width),
+            rowDisplay: rows[0] ? getComputedStyle(rows[0]).display : '',
+            cellCount: rows[0]?.querySelectorAll('td').length || 0,
+            cellLabels: rows[0] ? Array.from(rows[0].querySelectorAll('td')).map(cell => getComputedStyle(cell, '::before').content) : [],
+          }
+        }))
+        assert.equal(productionLayout.length, 1, 'production must render exactly one active worksheet editor')
+        const sheet = productionLayout[0]
+        assert.ok(sheet.headingVisible && sheet.descriptionVisible,
+          'production worksheet must retain its title and template explanation at ' + width + 'px')
+        assert.equal(sheet.metaCount, 3, 'production worksheet must retain all three project metadata fields')
+        assert.ok(sheet.metaVisible && sheet.tableVisible && sheet.rowCount > 0,
+          'production worksheet must retain readable metadata and table rows at ' + width + 'px')
+        assert.ok(sheet.width > 0 && sheet.scrollWidth <= sheet.width + 1,
+          'production worksheet shell must not clip its own content at ' + width + 'px')
+        assert.ok(sheet.rowWidths.every(rowWidth => rowWidth > 0),
+          'production worksheet rows must remain laid out at ' + width + 'px')
+        if (width <= 760) {
+          assert.equal(sheet.rowDisplay, 'grid',
+            'production table rows must become compact field cards on mobile at ' + width + 'px')
+          assert.ok(sheet.cellLabels.every(label => label && label !== 'none'),
+            'mobile production fields must expose their column labels at ' + width + 'px')
+          assert.ok(sheet.rowWidths.every(rowWidth => rowWidth <= sheet.width + 1),
+            'mobile production field cards must fit the editor width at ' + width + 'px')
+          const actionMetrics = await page.locator('#s-production .production-sheet-actions').evaluate(node => {
+            const rect = node.getBoundingClientRect()
+            const buttons = Array.from(node.querySelectorAll('button'))
+            return {
+              display: getComputedStyle(node).display,
+              width: node.clientWidth,
+              scrollWidth: node.scrollWidth,
+              buttons: buttons.map(button => {
+                const box = button.getBoundingClientRect()
+                return { visible: box.width > 0 && box.height > 0, left: box.left, right: box.right }
+              }),
+              statusVisible: !!node.querySelector('.wb-save-status') && node.querySelector('.wb-save-status').getBoundingClientRect().height > 0,
+              left: rect.left,
+              right: rect.right,
+            }
+          })
+          assert.equal(actionMetrics.display, 'grid',
+            'mobile production actions must use a visible grid instead of a clipped horizontal strip')
+          assert.equal(actionMetrics.buttons.length, 5, 'all five production actions must remain present')
+          assert.ok(actionMetrics.buttons.every(button => button.visible &&
+            button.left >= actionMetrics.left - 1 && button.right <= actionMetrics.right + 1),
+            'all production actions must be visible inside the mobile action area')
+          assert.ok(actionMetrics.scrollWidth <= actionMetrics.width + 1 && actionMetrics.statusVisible,
+            'mobile production action area and cloud status must fit without horizontal scrolling')
+        } else {
+          assert.ok(sheet.wrapWidth > 0 && sheet.wrapScrollWidth >= sheet.wrapWidth,
+            'desktop production table must remain inside its table viewport at ' + width + 'px')
+        }
+      }
+      if (view === 's-pitch' && width <= 760) {
+        const toolbarMetrics = await page.locator('#s-pitch .pitch-toolbar').evaluate(toolbar => {
+          const fields = toolbar.querySelector('.pitch-toolbar-fields')
+          const actions = toolbar.querySelector('.pitch-toolbar-actions')
+          const bounds = node => {
+            const rect = node.getBoundingClientRect()
+            return { left: rect.left, right: rect.right, width: rect.width, height: rect.height }
+          }
+          return {
+            fieldDisplay: getComputedStyle(fields).display,
+            fieldColumns: getComputedStyle(fields).gridTemplateColumns.split(' ').length,
+            labels: Array.from(fields.querySelectorAll(':scope > label')).map(bounds),
+            fields: bounds(fields),
+            actionWidth: actions.clientWidth,
+            actionScrollWidth: actions.scrollWidth,
+            buttons: Array.from(actions.querySelectorAll('button')).map(button => ({ ...bounds(button), visible: button.getBoundingClientRect().height > 0 })),
+            actionBounds: bounds(actions),
+          }
+        })
+        assert.equal(toolbarMetrics.fieldDisplay, 'grid',
+          'mobile pitch filters must stack vertically instead of becoming a clipped horizontal strip')
+        assert.equal(toolbarMetrics.fieldColumns, 1, 'mobile pitch filters must use one column')
+        assert.equal(toolbarMetrics.labels.length, 3, 'all three pitch filters must remain present')
+        assert.ok(toolbarMetrics.labels.every(label => label.width > 0 &&
+          label.left >= toolbarMetrics.fields.left - 1 && label.right <= toolbarMetrics.fields.right + 1),
+          'all pitch filters must fit inside the mobile toolbar')
+        assert.equal(toolbarMetrics.buttons.length, 4, 'mobile pitch toolbar must show save, Word export, print and history actions')
+        assert.ok(toolbarMetrics.buttons.every(button => button.visible &&
+          button.left >= toolbarMetrics.actionBounds.left - 1 && button.right <= toolbarMetrics.actionBounds.right + 1),
+          'all pitch actions must be visible inside the mobile toolbar')
+        assert.ok(toolbarMetrics.actionScrollWidth <= toolbarMetrics.actionWidth + 1,
+          'mobile pitch actions must not require horizontal scrolling')
+      }
+      if (view === 's-pitch') {
+        const pitchCards = await page.locator('.pitch-material-card').evaluateAll(cards => cards.map(card => {
+          const cardRect = card.getBoundingClientRect()
+          const parts = Array.from(card.querySelectorAll('header,h3,p,textarea,.pitch-readonly,footer'))
+          const outside = parts.filter(part => {
+            const rect = part.getBoundingClientRect()
+            return rect.width > 0 && (rect.left < cardRect.left - 1 || rect.right > cardRect.right + 1)
+          }).map(part => part.className || part.tagName.toLowerCase())
+          const editor = card.querySelector('textarea')
+          const title = card.querySelector('h3')
+          const description = card.querySelector('header p')
+          const footer = card.querySelector('footer')
+          return {
+            title: !!title && title.getBoundingClientRect().height > 0,
+            description: !!description && description.getBoundingClientRect().height > 0,
+            footer: !!footer && footer.getBoundingClientRect().height > 0,
+            editorHeight: editor?.getBoundingClientRect().height || 0,
+            cardWidth: card.clientWidth,
+            cardScrollWidth: card.scrollWidth,
+            outside,
+          }
+        }))
+        assert.ok(pitchCards.length > 0, 'pitch workspace must render actual material cards')
+        for (const [index, card] of pitchCards.entries()) {
+          assert.ok(card.title && card.description && card.footer,
+            'pitch material card ' + index + ' must preserve title, explanation and requirement/count hierarchy at ' + width + 'px')
+          assert.ok(card.cardWidth > 0 && card.cardScrollWidth <= card.cardWidth + 1,
+            'pitch material card ' + index + ' must not clip its own content at ' + width + 'px')
+          assert.deepEqual(card.outside, [],
+            'pitch material card ' + index + ' child content must stay within its card at ' + width + 'px')
+          if (card.editorHeight) assert.ok(card.editorHeight >= 90,
+            'pitch writing area must remain practically usable at ' + width + 'px')
+        }
+        const navMetrics = await page.locator('.pitch-material-nav').evaluate(node => ({
+          width: node.clientWidth,
+          scrollWidth: node.scrollWidth,
+          itemCount: node.querySelectorAll('.pitch-material-nav-item').length,
+          itemHeight: node.querySelector('.pitch-material-nav-item')?.getBoundingClientRect().height || 0,
+        }))
+        assert.ok(navMetrics.itemCount > 0 && navMetrics.itemHeight >= 30,
+          'pitch material directory must remain readable and touchable at ' + width + 'px')
+        assert.ok(navMetrics.scrollWidth <= navMetrics.width + 1 || width <= 760,
+          'desktop pitch directory must not overflow its column')
+      }
+      await page.screenshot({ path: 'artifacts/' + view + '-' + width + '-responsive.png', fullPage: true })
+      if (view === 's-achievements') {
+        const trophyLayout = await page.locator('.achievement-trophy-grid').evaluateAll(grids => grids.map(grid => ({
+          columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+          cards: Array.from(grid.querySelectorAll('.achievement-trophy')).map(card => {
+            const rect = card.getBoundingClientRect()
+            const title = card.querySelector(':scope > b')
+            return {
+              width: rect.width,
+              height: rect.height,
+              titleVisible: !!title && title.getBoundingClientRect().height > 0,
+              scrollWidth: card.scrollWidth,
+              clientWidth: card.clientWidth,
+            }
+          }),
+        })))
+        assert.ok(trophyLayout.length > 0, 'achievement cabinet must render grouped award cards')
+        for (const group of trophyLayout) {
+          assert.equal(group.columns, width <= 380 ? 1 : width <= 700 ? 2 : width <= 1000 ? 3 : 4,
+            'achievement cabinet must use the intended responsive column count at ' + width + 'px')
+          assert.ok(group.cards.length > 0, 'each achievement group must contain award cards')
+          for (const [index, card] of group.cards.entries()) {
+            assert.ok(card.width > 0 && card.height >= 200 && card.titleVisible,
+              'achievement card ' + index + ' must retain its trophy and formal title at ' + width + 'px')
+            assert.ok(card.scrollWidth <= card.clientWidth + 1,
+              'achievement card ' + index + ' must not clip long award names at ' + width + 'px')
+          }
+        }
       }
     }
     await page.screenshot({ path: 'artifacts/' + view + '-responsive.png', fullPage: true })

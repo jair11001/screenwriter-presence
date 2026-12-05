@@ -29,10 +29,10 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: google-chrome --version
       - run: node tests/browser-responsive.mjs
-      - if: failure()
+      - if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: browser-responsive-diagnostics
+          name: browser-responsive-screenshots
           path: artifacts/
           if-no-files-found: ignore
           retention-days: 7

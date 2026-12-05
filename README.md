@@ -4,7 +4,7 @@
 
 ## 产品架构
 
-- **唯一前端源文件：** `screenwriter-ui.html`。
+- **唯一界面文档：** `screenwriter-ui.html`；唯一权威样式表：`public/css/app.css`。模板元数据由 `shared/project-material-templates.ts` 统一维护，Worker API 返回模板名称、字段提示和渲染器标识。
 - **静态站点：** Cloudflare Pages，发布唯一 HTML 页面及 `public/**` 静态资源。
 - **业务 API：** Cloudflare Workers + Hono；生产浏览器统一通过 Pages 同源 `/api/*` 入口访问。
 - **数据：** Neon PostgreSQL。
@@ -96,7 +96,7 @@ DATABASE_URL="你的 Neon 连接字符串" npm run db:migrate
 5. 制片、创投、分镜头和成就专区必须保持多端功能一致，并按各端特点重排。
 6. 保存与历史版本语义统一；保存生成历史版本，“历史版本”入口用于查看和恢复。
 7. 用户数据、草稿、缓存和历史版本必须按账户隔离。
-8. 不以 CSS 覆盖或重复逻辑打补丁；重构权威实现并清理确认无用的死代码。
+8. 不以 CSS 覆盖或重复逻辑打补丁；`public/css/app.css` 是唯一权威样式表，`shared/project-material-templates.ts` 是唯一项目材料模板元数据源，展示组件只消费渲染器标识。
 9. 每次修改检查中文断行、孤行孤字、溢出、空状态、错误状态和交互可用性。
 10. 使用隔离自动化身份逐项验证；清理测试数据；未完成的生产验证不得宣称完成。
 

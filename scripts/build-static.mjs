@@ -13,6 +13,10 @@ const [html, headerTemplate, redirects] = await Promise.all([
 ])
 
 const markup = html.replace(/<!--[\s\S]*?-->/g, '')
+const stylesheet = await readFile(resolve(root, 'public/css/app.css'), 'utf8')
+if (!html.includes('<link rel="stylesheet" href="/css/app.css">') || /<style\b/i.test(html) || !stylesheet.trim()) {
+  throw new Error('The product must use one non-empty external canonical stylesheet.')
+}
 const hashes = new Set()
 const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter((match) => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
@@ -70,6 +74,7 @@ await Promise.all([
   writeFile(resolve(output, '_redirects'), redirects),
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
+await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 
 const publicFestivalIndexPath = resolve(output, 'data/film-festivals-index.json')
 const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, 'utf8'))
