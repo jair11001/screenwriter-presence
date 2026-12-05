@@ -182,7 +182,7 @@ try {
         viewport: document.documentElement.clientWidth,
         document: document.documentElement.scrollWidth,
         authVisible: !document.querySelector('#s-auth').hidden,
-        switchVisible: getComputedStyle(document.querySelector('#skin-switch')).display !== 'none',
+        switchVisible: document.querySelector('#skin-switch').getClientRects().length > 0,
       }
     })
         assert.ok(metrics.authVisible, 'authentication view must remain visible at ' + width + 'px')
