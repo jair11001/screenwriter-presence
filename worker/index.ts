@@ -59,7 +59,7 @@ async function verify(token: string, secret: string) {
   }
 }
 app.use('/api/*', async (c,next) => {
-  if (['/api/health','/api/auth/register','/api/auth/login','/api/submissions/latest'].includes(new URL(c.req.url).pathname)) return next()
+  if (['/api/health','/api/auth/register','/api/auth/login'].includes(new URL(c.req.url).pathname)) return next()
   const token = c.req.header('Authorization')?.replace(/^Bearer\s+/i,'')
   if (!token) return c.json({error:'需要登录'},401)
   const payload = await verify(token,c.env.JWT_SECRET)
@@ -156,7 +156,7 @@ app.post('/api/auth/login', async c => {
   const token=await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
   return c.json({user:{id:user.id,email:user.email,role,status:user.status,project_limit:user.project_limit},token})
 })
-app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??10,status:u?.status??'active'}}) })
+app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',project_limit:u?.project_limit??6,status:u?.status??'active'}}) })
 app.post('/api/presence/heartbeat', async c => {
   await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
   return c.json({ok:true,recordedAt:new Date().toISOString()})
@@ -182,9 +182,9 @@ app.get('/api/admin/metrics', async c => {
     totalProjects:Number(row.total_projects??0),totalMaterials:Number(row.total_materials??0),
     totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitBytes,remainingBytes,
-    estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/3),
-    estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(3*30000)),
-    storageEstimateBasis:'数据库实际占用来自 pg_database_size；剩余字数按每个中文字符约3字节估算，包含数据库索引与结构开销，属于容量估算而非可写入字数承诺。',
+    estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/24),
+    estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(24*30000)),
+    storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。',
     latestProjectUpdate:row.latest_project_update
   })
 })
@@ -197,7 +197,7 @@ app.patch('/api/admin/users/:id', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const id=c.req.param('id'),body=await c.req.json<{status?:string;projectLimit?:number;revokeSessions?:boolean}>()
   if(body.status!==undefined&&!['active','disabled'].includes(body.status))return c.json({error:'账户状态不正确'},400)
-  if(body.projectLimit!==undefined&&(!Number.isInteger(body.projectLimit)||body.projectLimit<1||body.projectLimit>500))return c.json({error:'项目配额须为 1–500 的整数'},400)
+  if(body.projectLimit!==undefined&&(!Number.isInteger(body.projectLimit)||body.projectLimit<1||body.projectLimit>6))return c.json({error:'项目配额须为 1–6 的整数'},400)
   if(id===c.get('userId')&&body.status==='disabled')return c.json({error:'不能停用当前管理员账户'},400)
   const rows=await sqlFor(c.env)`update users set status=coalesce(${body.status??null},status),project_limit=coalesce(${body.projectLimit??null},project_limit),token_version=token_version+case when ${Boolean(body.revokeSessions)||body.status==='disabled'} then 1 else 0 end,updated_at=now() where id=${id} and deleted_at is null returning id,email,role,status,project_limit,token_version`
   if(!rows.length)return c.json({error:'用户不存在'},404)
@@ -211,15 +211,21 @@ app.get('/api/projects', async c => {
 app.post('/api/projects', async c => {
   const b = await c.req.json<{title?:string;projectType?:string;targetWords?:number}>()
   const title = b.title?.trim()
-  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','分镜头项目']
+  const allowed = ['电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','分镜头创作']
   if (!title || title.length > 120 || !allowed.includes(b.projectType ?? '')) return c.json({error:'项目名称或项目类型不正确'},400)
-  if(c.get('role')!=='admin'){
-    const accountRows=await sqlFor(c.env)`select project_limit from users where id=${c.get('userId')} limit 1`
-    const limit=Number((accountRows[0] as {project_limit?:number}|undefined)?.project_limit??10)
-    const countRows=await sqlFor(c.env)`select count(*)::int as count from projects where owner_id=${c.get('userId')} and deleted_at is null`
-    if(Number((countRows[0] as {count?:number}|undefined)?.count??0)>=limit)return c.json({error:'已达到账户项目数量上限（'+limit+' 个），请联系平台管理员调整配额',code:'PROJECT_LIMIT'},403)
-  }
-  const rows = await sqlFor(c.env)`insert into projects(owner_id,title,project_type,target_words) values(${c.get('userId')},${title},${b.projectType},${Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))}) returning id,title,project_type,status,target_words,created_at,updated_at`
+  const targetWords=Math.max(0,Math.min(10000000,Math.floor(b.targetWords ?? 0)))
+  const rows = await sqlFor(c.env)`with locked_user as (
+    select id,project_limit from users where id=${c.get('userId')} and deleted_at is null for update
+  ), current_count as (
+    select count(*)::int as count from projects where owner_id=(select id from locked_user) and deleted_at is null
+  ), inserted as (
+    insert into projects(owner_id,title,project_type,target_words)
+    select u.id,${title},${b.projectType},${targetWords}
+    from locked_user u cross join current_count n
+    where n.count < least(u.project_limit,6)
+    returning id,title,project_type,status,target_words,created_at,updated_at
+  ) select * from inserted`
+  if(!rows.length)return c.json({error:'每个账户最多创建6个项目，删除已有项目后可继续创建',code:'PROJECT_LIMIT'},403)
   const project=rows[0] as {id:string}
   const templates:Record<string,string[]> = {
     '电影':['选题策划','一句话故事','故事梗概','投稿梗概（300—500字）','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','创作阐述'],
@@ -236,7 +242,7 @@ app.post('/api/projects', async c => {
     '综艺':['节目定位与受众','节目创意与核心机制','节目规则与流程','主持人与嘉宾设定','常驻/飞行嘉宾关系','单期主题与内容策划','环节设计与游戏规则','现场执行台本','主持串词与嘉宾任务','舞美与视听包装','拍摄及后期方案','创作阐述'],
     'Vlog':['账号/栏目定位','选题策划','内容主题与叙事视角','人物与出镜设定','拍摄地点与行动路线','素材采集清单','段落结构与节奏','Vlog正文脚本','口播与旁白','镜头及现场声提示','剪辑与字幕设计','发布文案与封面方向'],
     '广告短片':['品牌与产品资料','传播目标与受众','核心创意与传播主张','创意阐述','人物/场景设定','故事梗概','分段/分镜脚本','画面与动作设计','对白/旁白/字幕','品牌露出与产品信息','声音与音乐设计','制作执行与交付要求'],
-    '分镜头项目':['分镜头创作'],
+    '分镜头创作':['分镜头创作'],
   }
   const defaults=templates[b.projectType??'']??['选题策划','项目创意','一句话故事','故事梗概','人物小传','故事大纲','文学剧本']
   const materialRows=defaults.map((name,index)=>({material_type:name,title:name,sort_order:index}))
@@ -302,7 +308,7 @@ app.delete('/api/materials/:id', async c => {
   return c.json({ok:true})
 })
 app.get('/api/materials/:id/revisions', async c => {
-  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by r.revision_number desc limit 100`
+  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by r.created_at desc,r.revision_number desc limit 2`
   return c.json({revisions:rows})
 })
 app.post('/api/materials/:id/revisions', async c => {
@@ -315,6 +321,7 @@ app.post('/api/materials/:id/revisions', async c => {
   const next = await sqlFor(c.env)`select coalesce(max(revision_number),0)+1 as next from document_revisions where material_id=${material.id}`
   const number = Number((next[0] as {next:number}).next)
   const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${material.project_id},${material.id},${label},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')}) returning id,version_label,revision_number,plain_text,change_note,created_at`
+  await sqlFor(c.env)`delete from document_revisions where project_id=${material.project_id} and id not in (select id from document_revisions where project_id=${material.project_id} order by created_at desc,revision_number desc limit 2)`
   return c.json({revision:rows[0]},201)
 })
 
@@ -364,8 +371,10 @@ app.post('/api/revisions/:id/restore', async c => {
     const exists=await sqlFor(c.env)`select r.id from document_revisions r join projects p on p.id=r.project_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
     return exists.length?c.json({error:'材料已在其他位置更新，请刷新后重新确认恢复'},409):c.json({error:'版本不存在或材料已删除'},404)
   }
-  const revision=await sqlFor(c.env)`select version_label from document_revisions where id=${c.req.param('id')} limit 1`
-  return c.json({material:restored[0],restoredFrom:String((revision[0] as {version_label:string}).version_label),snapshotCreated:true})
+  const revision=await sqlFor(c.env)`select project_id,version_label from document_revisions where id=${c.req.param('id')} limit 1`
+  const revisionMeta=revision[0] as {project_id:string;version_label:string}
+  await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and id not in (select id from document_revisions where project_id=${revisionMeta.project_id} order by created_at desc,revision_number desc limit 2)`
+  return c.json({material:restored[0],restoredFrom:revisionMeta.version_label,snapshotCreated:true,historyLimit:2})
 })
 
 
@@ -579,145 +588,6 @@ app.delete('/api/plot-threads/:id', async c => {
   return c.json({ok:true})
 })
 
-
-const SUBMISSION_CATEGORIES = [
-  { key:'电影', query:'电影剧本征集 OR 短片剧本征集 OR 电影创作项目申报 OR 青年编剧征集 OR 青年导演创作扶持 OR 山海计划林芝' },
-  { key:'电视剧', query:'电视剧剧本征集 OR 电视剧项目申报 OR 电视剧编剧征集 OR 剧美中国 OR 科学家精神剧本征集' },
-  { key:'网络剧', query:'网络剧剧本征集 OR 微短剧剧本征集 OR 网络视听剧本征集 OR 剧美中国 OR 科学家精神剧本征集' },
-  { key:'纪录片', query:'纪录片剧本征集 OR 纪录片创作项目申报 OR 纪录片项目征集 OR 驻地影像创作征集 OR 山海计划林芝' },
-  { key:'动画', query:'动画剧本征集 OR 动画片创作项目申报 OR 动画作品征集 OR 动画项目申报' },
-  { key:'戏剧', query:'话剧剧本征集 OR 戏曲剧本征集 OR 戏剧创作项目征集 OR 舞台剧剧本征集 OR 科学家精神剧本征集' }
-] as const
-
-// 仅接受中央主管部门及已核验的省级主管部门、文联/文艺家协会官网。
-// 新增来源必须先人工核验主办单位层级，再加入白名单；不接收商业赛事、培训机构或个人公众号。
-const OFFICIAL_HOSTS = new Set([
-  'nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn',
-  'ahwl.org.cn','bjwl.org.cn','shwl.org.cn','jswyw.com',
-  'gdj.ln.gov.cn','gdj.beijing.gov.cn','gdj.fujian.gov.cn','gdj.fj.gov.cn','whlyj.sh.gov.cn',
-  'jsgd.jiangsu.gov.cn','gdj.gd.gov.cn','gdj.zj.gov.cn','gdj.hunan.gov.cn',
-  'gdj.hubei.gov.cn','gdj.shaanxi.gov.cn','gdj.sichuan.gov.cn','gdj.hebei.gov.cn',
-  'gdj.shandong.gov.cn','gdj.henan.gov.cn','gdj.anhui.gov.cn','gdj.jiangxi.gov.cn',
-  'gdj.jilin.gov.cn','gdj.hainan.gov.cn','gdj.gansu.gov.cn','gdj.qinghai.gov.cn',
-  'gdj.nmg.gov.cn','gdj.xizang.gov.cn','gdj.xinjiang.gov.cn','gdj.yunnan.gov.cn',
-  'gdj.guizhou.gov.cn','gdj.chongqing.gov.cn','gdj.tj.gov.cn','gdj.sh.gov.cn',
-  'gdj.gansu.gov.cn','whlyj.beijing.gov.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn',
-  'sta.edu.cn','xiaoxiangfilm.com','hunantoday.cn','cctv.cn','cast.org.cn','nwu.edu.cn','ycwb.com','bjiff.com','cnr.cn','bjd.com.cn','tidenews.com.cn'
-])
-const CENTRAL_HOSTS = new Set(['nrta.gov.cn','chinafilm.gov.cn','cflac.org.cn','chinawriters.com.cn','cccst.org.cn','cnsa.cn','nlc.cn','ntcc.com.cn','cctv.cn','cast.org.cn','cnr.cn'])
-function officialHost(host: string) {
-  const h=host.toLowerCase().replace(/^www\./,''); return [...OFFICIAL_HOSTS].some(domain=>h===domain||h.endsWith('.'+domain))
-}
-function cleanXml(value: string) {
-  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,' ')
-    .replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>')
-    .replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim()
-}
-function xmlTag(xml: string, tag: string) {
-  const match=xml.match(new RegExp('<'+tag+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+tag+'>','i'))
-  return match?cleanXml(match[1]):''
-}
-function parseRss(xml: string) {
-  return Array.from(xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)).map(match=>{
-    const raw=match[1], source=raw.match(/<source\b[^>]*url=["']([^"']+)["'][^>]*>([\s\S]*?)<\/source>/i)
-    let sourceHost=''
-    try{sourceHost=new URL(source?.[1]||'').hostname.replace(/^www\./,'')}catch{}
-    return {title:xmlTag(raw,'title'),link:xmlTag(raw,'link'),publishedAt:xmlTag(raw,'pubDate'),sourceName:source?cleanXml(source[2]):'',sourceHost}
-  })
-}
-function makeSeriesKey(title: string) {
-  return title.toLowerCase().replace(/20\d{2}/g,'').replace(/第[一二三四五六七八九十百零〇\d]+届/g,'')
-    .replace(/[（(][^）)]*[）)]/g,'').replace(/[“”‘’「」『』《》【】\[\]·：:，,。；;！!？?\s]/g,'').slice(0,100)
-}
-function isSolicitationTitle(title: string) {
-  return /(征集|征稿|征选|申报|报名|投稿|项目申报|作品征集|剧本征集)/.test(title)
-    && !/(备案公示|获奖名单|入选名单|拟扶持项目公示|结果公示|名单公示)/.test(title)
-}
-async function searchSubmissionCategory(category: typeof SUBMISSION_CATEGORIES[number], diagnostics?: Record<string,any>) {
-  const since=Date.now()-120*86400000
-  const q=encodeURIComponent('('+category.query+')')
-  const headers={'Accept':'application/rss+xml, application/xml, text/xml','User-Agent':'Mozilla/5.0 (compatible; ScreenwriterPresenceBot/1.0; +https://screenwriter-presence.pages.dev)'}
-  const discover=async(url:string,engine:string)=>{
-    const response=await fetch(url,{headers,signal:AbortSignal.timeout(7000)})
-    if(!response.ok)throw new Error('RSS search unavailable: HTTP '+response.status)
-    const body=await response.text()
-    const parsed=parseRss(body).filter(x=>{const date=new Date(x.publishedAt);return !Number.isNaN(date.getTime())&&date.getTime()>=since})
-    const candidates=parsed.filter(x=>x.title&&x.link&&isSolicitationTitle(x.title)&&(!x.sourceHost||officialHost(x.sourceHost)))
-    if(diagnostics){
-      const detail=diagnostics[category.key]??(diagnostics[category.key]={})
-      detail[engine]={httpStatus:response.status,rssCount:parsed.length,candidateCount:candidates.length,bodySample:body.slice(0,420),sample:parsed.slice(0,5).map(x=>({title:x.title,sourceHost:x.sourceHost,linkHost:(()=>{try{return new URL(x.link).hostname}catch{return ''}})()}))}
-    }
-    return candidates
-  }
-  const verify=async(candidates:ReturnType<typeof parseRss>)=>{
-    const checked=await Promise.all(candidates.slice(0,12).map(async candidate=>{
-      try{
-        const discoveryUrl=new URL(candidate.link)
-        if(!officialHost(discoveryUrl.hostname)&&!['news.google.com','www.google.com','google.com','www.bing.com','bing.com','www.baidu.com','baidu.com'].includes(discoveryUrl.hostname))return null
-        let targetUrl=candidate.link
-        const embedded=discoveryUrl.searchParams.get('url')||discoveryUrl.searchParams.get('q')
-        if(embedded){try{if(officialHost(new URL(embedded).hostname))targetUrl=embedded}catch{}}
-        const page=await fetch(targetUrl,{redirect:'follow',headers:{'Accept':'text/html,application/xhtml+xml'},signal:AbortSignal.timeout(7000)})
-        const finalUrl=new URL(page.url||targetUrl),host=finalUrl.hostname.replace(/^www\./,'')
-        if(!page.ok||!officialHost(host))return null
-        const html=await page.text()
-        const plain=cleanXml(html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi,' '))
-        const deadlineContexts=plain.match(/(?:征集时间|投稿时间|申报时间|报名时间|截止时间|截稿时间|截止日期|申报截止|投稿截止)[^。；;]{0,90}/g)||[]
-        let deadline=''
-        for(const context of deadlineContexts){
-          const dates=context.match(/20\d{2}[年./-]\d{1,2}[月./-]\d{1,2}日?/g)||[]
-          if(dates.length&&(/截止|至|—|–|~/.test(context)||dates.length>1)){
-            const d=dates[dates.length-1].replace(/[年月]/g,'-').replace(/日/g,'').replace(/\//g,'-').replace(/--+/g,'-')
-            const parsed=new Date(d)
-            if(!Number.isNaN(parsed.getTime()))deadline=parsed.toISOString().slice(0,10)
-          }
-        }
-        const published=new Date(candidate.publishedAt)
-        const publishedAt=Number.isNaN(published.getTime())?new Date().toISOString().slice(0,10):published.toISOString().slice(0,10)
-        const today=new Date().toISOString().slice(0,10)
-        if(deadline&&deadline<today)return null
-        const statusLabel=deadline?'正在征集 · 截止 '+deadline:'截止时间见公告'
-        return {category:category.key,title:candidate.title.replace(/\s+-\s+[^-]+$/,'').trim(),
-          url:finalUrl.toString(),publishedAt,deadline,statusLabel,seriesKey:makeSeriesKey(candidate.title),
-          sourceName:candidate.sourceName||host,sourceHost:host,
-          sourceLevel:CENTRAL_HOSTS.has(host)?'国家级':'省级',
-          linkText:(candidate.sourceName||host)+' · '+publishedAt+' · '+statusLabel}
-      }catch{return null}
-    }))
-    const latest=new Map<string,any>()
-    for(const item of checked.filter(Boolean) as any[]){
-      const old=latest.get(item.seriesKey)
-      if(!old||item.publishedAt>old.publishedAt)latest.set(item.seriesKey,item)
-    }
-    return [...latest.values()].sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)).slice(0,5)
-  }
-  let candidates:ReturnType<typeof parseRss>=[]
-  try{candidates=await discover('https://news.google.com/rss/search?q='+q+'&hl=zh-CN&gl=CN&ceid=CN:zh-Hans','google')}catch(error){if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.googleError=String(error)}}
-  let results=candidates.length?await verify(candidates):[]
-  if(diagnostics){const detail=diagnostics[category.key]??(diagnostics[category.key]={});detail.verifiedCount=results.length}
-  return results
-}
-app.get('/api/submissions/latest', async c => {
-  const cache=(globalThis as any).caches?.default
-  const cacheKey=new Request(new URL(c.req.url).toString(),{method:'GET'})
-  if(cache){const hit=await cache.match(cacheKey);if(hit)return hit}
-  const diagnostics:Record<string,any>={}
-  const groups:any[]=[]
-  for(let i=0;i<SUBMISSION_CATEGORIES.length;i+=3){
-    const batch=await Promise.all(SUBMISSION_CATEGORIES.slice(i,i+3).map(async category=>{
-      try{return {category:category.key,items:await searchSubmissionCategory(category,diagnostics),searchStatus:'ok'}}
-      catch(error){console.error('Submission search failed: '+category.key,error);return {category:category.key,items:[],searchStatus:'unavailable'}}
-    }))
-    groups.push(...batch)
-  }
-  const payload:any={groups,checkedAt:new Date().toISOString(),
-    sourcePolicy:'仅收录中央主管部门及已核验省级主管部门、文联/文艺家协会官网；不收录商业赛事和个人公众号。',
-    cacheTtlSeconds:900}
-  if(c.req.query('debug')==='1')payload.diagnostics=diagnostics
-  const response=c.json(payload,200,{'Cache-Control':'public, max-age=0, s-maxage=900'})
-  if(cache)await cache.put(cacheKey,response.clone())
-  return response
-})
 
 app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
 export default app

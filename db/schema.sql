@@ -8,7 +8,7 @@ create table if not exists users (
   role varchar(16) not null default 'user' check (role in ('user','admin')),
   status varchar(16) not null default 'active' check (status in ('active','disabled')),
   token_version integer not null default 0,
-  project_limit integer not null default 10 check (project_limit between 1 and 500),
+  project_limit integer not null default 6 check (project_limit between 1 and 6),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
@@ -18,7 +18,7 @@ create table if not exists projects (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null references users(id) on delete cascade,
   title varchar(120) not null,
-  project_type varchar(40) not null check (project_type in ('电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','话剧','戏曲剧本','音乐剧','广播剧','其他视听项目','分镜头创作')),
+  project_type varchar(40) not null check (project_type in ('电影','电视剧','网络剧','网络微短剧','纪录片','短片','动画','综艺','Vlog','广告短片','话剧','戏曲剧本','音乐剧','广播剧','其他视听项目','分镜头创作','分镜头项目')),
   status varchar(24) not null default '创作中',
   target_words integer not null default 0 check (target_words >= 0),
   settings jsonb not null default '{}'::jsonb,

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { splitSqlStatements } from '../scripts/sql-splitter.mjs'
 
 const source = `
@@ -27,3 +28,11 @@ assert.ok(statements[4].startsWith("select 'plain\\"))
 assert.throws(() => splitSqlStatements("select 'unterminated"), /Unterminated/)
 assert.throws(() => splitSqlStatements('do $$ begin'), /Unterminated/)
 console.log('Migration checks passed: quoted strings, nested comments, and dollar-quoted blocks are split safely.')
+
+const projectRevisionMigration = await readFile(new URL('../db/migrations/0009_project_and_revision_limits.sql', import.meta.url), 'utf8')
+const projectRevisionStatements = splitSqlStatements(projectRevisionMigration)
+assert.equal(projectRevisionStatements.length, 7)
+assert.ok(projectRevisionMigration.includes('project_limit BETWEEN 1 AND 6'))
+assert.ok(projectRevisionMigration.includes('PARTITION BY project_id'))
+assert.ok(projectRevisionMigration.includes('WHERE version_rank > 2'))
+console.log('Migration checks passed: six-project ceiling and two-revision project retention migration parses.')

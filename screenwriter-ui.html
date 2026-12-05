@@ -850,9 +850,9 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  </div>
 </section>
 
-<section id="s-resources" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>REFERENCE LIBRARY</span><h1>资料库</h1><p>编剧大师、创作理论与剧作方法的长期知识档案。</p></div></header><main id="resource-content" class="resource-content"></main></div></section>
+<section id="s-resources" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>REFERENCE LIBRARY</span><h1>资料库</h1></div></header><main id="resource-content" class="resource-content"></main></div></section>
 <section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1><p>固定展示重点年度赛事，并每周更新仍在征集期内的官方项目与剧本征集。</p></div></header><main id="submission-content" class="resource-content"></main></div></section>
-<section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1><p>追踪全球重要电影节展的最新获奖名单、评审结果与年度动态。</p></div></header><main id="festival-content" class="resource-content"></main></div></section>
+<section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1></div></header><main id="festival-content" class="resource-content"></main></div></section>
 <section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1><p>只呈现作者本人实际获得的奖项与入选、评审等专业成果。获得的成就将逐一被点亮。</p></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
 
 <section id="s-admin" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PLATFORM ADMINISTRATION</span><h1>管理者控制台</h1><p>平台运行状态、云端容量、在线用户与账户管理。数据来自服务端实时统计。</p></div></header><main id="admin-dashboard" class="resource-content"><p class="library-note">正在读取平台数据…</p></main></div></section>
@@ -1129,7 +1129,6 @@ var SW_STORAGE=(function(){
    forgot:async function(){error("密码重置邮件服务尚未配置，请联系平台管理员")},
    logout:async function(){token="";SW_STORAGE.removeItem(KEY);return true}
   },
-  submissions:{latest:async function(){return req("/api/submissions/latest")}},
   projects:{
    list:async function(){return(await req("/api/projects")).projects.map(project)},
    create:async function(v){return project((await req("/api/projects",{method:"POST",body:JSON.stringify({title:v.title,projectType:v.type})})).project)},
@@ -1216,18 +1215,12 @@ var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
  var root=$("resource-content");root.replaceChildren();
  var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[];
- var intro=document.createElement("div");intro.className="library-editorial-intro";
- intro.innerHTML='<div><span class="library-eyebrow">THE WRITER’S REFERENCE ROOM</span><h2>资料库</h2><p>从行业规则、剧作理论到编剧创作谱系。按用途分区，查找、阅读与回看不再挤在同一条长页面里。</p></div><div class="library-intro-aside"><b>REFERENCE / 2026</b><small>政策文件以主管部门最新正式文本为准；人物与著作条目为研究索引。</small></div>';
- root.appendChild(intro);
- var overview=document.createElement("div");overview.className="library-overview-grid";
- [[String(policies.length).padStart(2,"0"),"政策与备案文件","POLICY"],[String(books.length).padStart(2,"0"),"剧作与编剧著作","BOOKS"],[String(writers.length).padStart(2,"0"),"代表性编剧人物","WRITERS"]].forEach(function(x){var card=document.createElement("article");card.className="library-overview-card";card.innerHTML='<span>'+esc(x[2])+'</span><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small>';overview.appendChild(card)});root.appendChild(overview);
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
  toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>'+policies.length+'</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>'+books.length+'</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>'+writers.length+'</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);
- var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.textContent="显示全部 "+policies.length+" 项政策资料";root.appendChild(resultCount);
+ var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
- var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><span>00 / POLICY &amp; FILM FILING</span><h3>备案、审查与行业政策</h3><p>剧本备案、特殊题材审查、公映许可证、国家电影规划与申报操作资料</p></div>';policyPanel.appendChild(pHead);
- var note=document.createElement("div");note.className="library-policy-note";note.textContent=data.policyStatusNote||"政策文件以主管部门最新正式发布版本为准。";policyPanel.appendChild(note);
+ var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>备案、审查与行业政策</h3></div>';policyPanel.appendChild(pHead);
  var policyGroups=[];policies.forEach(function(doc){var group=policyGroups.find(function(x){return x.name===doc.category});if(!group){group={name:doc.category,items:[]};policyGroups.push(group)}group.items.push(doc)});
  policyGroups.forEach(function(group,index){
   var section=document.createElement("section");section.className="library-category-block";
@@ -1242,7 +1235,7 @@ function renderScreenwritingLibrary(data){
   });section.appendChild(grid);policyPanel.appendChild(section);
  });root.appendChild(policyPanel);
  var bookPanel=document.createElement("section");bookPanel.className="library-panel";bookPanel.dataset.panel="books";bookPanel.hidden=true;
- var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><span>01 / SCREENWRITING BOOKS</span><h3>剧作与编剧著作</h3><p>核心概念、写作方法、适用场景与阅读边界，展开单本阅读</p></div>';bookPanel.appendChild(bHead);
+ var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作与编剧著作</h3></div>';bookPanel.appendChild(bHead);
  var bookGrid=document.createElement("div");bookGrid.className="library-book-grid";
  books.forEach(function(book,i){
   var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
@@ -1250,7 +1243,7 @@ function renderScreenwritingLibrary(data){
   var body=document.createElement("div");body.className="library-book-body";body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div><a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>';card.appendChild(body);bookGrid.appendChild(card);
  });bookPanel.appendChild(bookGrid);root.appendChild(bookPanel);
  var writerPanel=document.createElement("section");writerPanel.className="library-panel";writerPanel.dataset.panel="writers";writerPanel.hidden=true;
- var wHead=document.createElement("header");wHead.className="library-section-head";wHead.innerHTML='<div><span>02 / SCREENWRITERS</span><h3>代表性编剧人物</h3><p>按创作语境分组，收录人物经历、方法特征、代表作品与创作节点</p></div>';writerPanel.appendChild(wHead);
+ var wHead=document.createElement("header");wHead.className="library-section-head";wHead.innerHTML='<div><h3>代表性编剧人物</h3></div>';writerPanel.appendChild(wHead);
  var writerGroups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
  writerGroups.forEach(function(group,index){
   var people=writers.filter(function(w){return w.group===group});if(!people.length)return;
@@ -1265,13 +1258,12 @@ function renderScreenwritingLibrary(data){
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);writerPanel.appendChild(section);
  });root.appendChild(writerPanel);
- var sourceDetails=document.createElement("details");sourceDetails.className="library-sources";sourceDetails.innerHTML='<summary>资料来源与使用说明 <span>展开</span></summary><div class="library-sources-body">'+(data.sources||[]).map(function(x){return'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+' ↗</a></p>'}).join("")+'<p class="library-note">政策文件与备案要求以主管部门当前有效文本为准。编剧署名、作品年表及方法论条目为研究索引，正式引用时应回到影片片尾字幕、出版信息、原始访谈或权威机构资料核验。</p></div>';root.appendChild(sourceDetails);
  var panels={policy:policyPanel,books:bookPanel,writers:writerPanel},active="policy";
  function applySearch(){
   var q=search.value.trim().toLowerCase(),panel=panels[active],items=panel.querySelectorAll("[data-search]"),shown=0;
   items.forEach(function(item){var match=!q||item.dataset.search.indexOf(q)>=0;item.hidden=!match;if(match&&item.matches(".library-policy-card,.library-book,.library-writer"))shown++});
   panel.querySelectorAll(".library-category-block,.library-writer-group").forEach(function(group){var visible=group.querySelectorAll(".library-policy-card:not([hidden]),.library-writer:not([hidden])").length;group.hidden=!!q&&!visible});
-  resultCount.textContent=q?"找到 "+shown+" 项匹配资料":"显示全部 "+(active==="policy"?policies.length:active==="books"?books.length:writers.length)+" 项"+(active==="policy"?"政策资料":active==="books"?"著作":"人物资料");
+  resultCount.hidden=!q;resultCount.textContent=q?"找到 "+shown+" 项匹配资料":"";
   var empty=panel.querySelector(".library-empty");if(!shown){if(!empty){empty=document.createElement("p");empty.className="library-empty";empty.textContent="没有找到匹配资料，请调整关键词。";panel.appendChild(empty)}}else if(empty)empty.remove();
  }
  root.querySelector(".library-tabs").addEventListener("click",function(e){
@@ -1374,18 +1366,6 @@ function renderFestivalCatalogue(){
  activeFestivalId="";saveWorkspaceRoute("s-festivals");
  var root=$("festival-content");root.replaceChildren();var data=festivalArchiveData;if(!data){root.textContent="正在读取电影节展档案…";return}
  var festivals=data.festivals||[];
- var totalFilms=festivals.reduce(function(n,f){return n+(f.awards||[]).reduce(function(m,e){return m+(e.films||[]).length},0)},0);
- var withArchive=festivals.filter(function(f){return f.archiveStatus==="已有获奖档案"}).length;
- var pendingAwards=festivals.filter(function(f){return f.archiveStatus==="获奖档案待补录"}).length;
- var nonCompetitive=festivals.filter(function(f){return f.archiveStatus==="非竞赛型节展"}).length;
- var intro=document.createElement("section");intro.className="festival-editorial-intro";
- intro.innerHTML='<div><span class="festival-eyebrow">WORLD CINEMA / FESTIVAL ARCHIVE</span><h2>电影节展档案</h2><p>以官方公告、届次档案及可交叉核验的行业资料为依据。先按地区与类型筛选，再进入具体节展查看年度评审和影片记录。</p></div><div class="festival-intro-index"><b>'+String(festivals.length).padStart(2,"0")+'</b><span>节展与奖项索引</span><small>STATIC ARCHIVE · WEEKLY REVIEW</small></div>';root.appendChild(intro);
- var stats=document.createElement("div");stats.className="festival-overview-grid";
- [[festivals.length,"节展与奖项"],[withArchive,"已有获奖档案"],[pendingAwards,"待补录获奖名单"],[nonCompetitive,"非竞赛型策展展映"],[totalFilms,"影片获奖记录"]].forEach(function(x){var card=document.createElement("article");card.className="festival-overview-card";card.innerHTML='<b>'+Number(x[0]).toLocaleString("zh-CN")+'</b><span>'+esc(x[1])+'</span>';stats.appendChild(card)});root.appendChild(stats);
- var scope=document.createElement("details");scope.className="festival-scope-note";scope.innerHTML='<summary>档案范围与核验说明 <span>查看</span></summary><p>'+esc(data.editionBasis||"节展目录按公开认证与行业影响力整理。")+'</p><p>'+esc(data.coverageNote||"获奖记录只收录可核验的官方信息；尚未核验的届次不以推测填充。")+'</p><p>另有 '+nonCompetitive+' 项为非竞赛型策展展映，不以虚构奖项补齐；待补录项目会显示最新届次资料与核验状态。</p>';root.appendChild(scope);
- if(data.discoverySummary||data.pendingUpdates&&data.pendingUpdates.length){
-  var updates=document.createElement("details");updates.className="festival-weekly-note";updates.innerHTML='<summary>每周档案核查 <span>查看本周线索</span></summary><div><p>'+(data.discoverySummary?("最近核查："+esc(data.discoverySummary.checkedAt)+" · 检查 "+esc(data.discoverySummary.festivalsChecked)+"/"+esc(data.discoverySummary.festivalsTotal)+" 项 · 发现 "+esc(data.discoverySummary.newOfficialCandidates)+" 条待人工核验线索"):"当前没有周更核查摘要")+'</p>'+(data.pendingUpdates||[]).slice(0,20).map(function(item){return'<p><b>'+esc(item.festivalName)+'</b> · '+esc(item.title)+'　<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">官方来源 ↗</a></p>'}).join("")+'</div>';root.appendChild(updates);
- }
  var toolbar=document.createElement("div");toolbar.className="festival-toolbar";
  toolbar.innerHTML='<label class="festival-search-wrap"><span>检索节展、获奖影片与年份</span><input class="in festival-search" type="search" placeholder="节展、影片、导演、奖项或年份" aria-label="检索电影节展与获奖档案"></label><label class="festival-filter-wrap"><span>节展类别</span><select class="in festival-category-filter" aria-label="按节展类别筛选"><option value="">全部类别</option></select></label><label class="festival-filter-wrap"><span>档案状态</span><select class="in festival-archive-filter" aria-label="按档案状态筛选"><option value="">全部档案</option><option value="has">已有获奖档案</option><option value="pending">待补录获奖名单</option><option value="noncompetitive">非竞赛型策展展映</option></select></label>';
  root.appendChild(toolbar);
@@ -1502,10 +1482,10 @@ function openAdminDashboard(){
  })
 }
 function openAdmin(){
- modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。项目数量按账户单独设置。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
+ modal('<h3>账户管理</h3><p class="mute">停用账户会阻断其后续 API 请求；踢出登录会立即使现有会话失效。每个账户最多可创建6个项目。</p><div id="admin-users" class="admin-users">正在读取账户…</div>');
  A().admin.users().then(function(users){
   var root=$("admin-users");if(!root)return;
-  root.innerHTML=users.map(function(u){return '<div class="admin-user" data-user="'+esc(u.id)+'"><b>'+esc(u.email)+'</b><small>'+esc(u.role)+' · '+u.project_count+' 个项目 · '+(u.status==="active"?"正常":"已停用")+'</small><label>项目上限<input class="in" data-limit type="number" min="1" max="500" value="'+u.project_limit+'"></label><div class="admin-actions"><button class="btn" data-act="limit">保存上限</button><button class="btn" data-act="kick">踢出登录</button><button class="btn" data-act="status">'+(u.status==="active"?"封禁":"解除封禁")+'</button></div></div>'}).join("")||'<p class="mute">暂无账户。</p>';
+  root.innerHTML=users.map(function(u){return '<div class="admin-user" data-user="'+esc(u.id)+'"><b>'+esc(u.email)+'</b><small>'+esc(u.role)+' · '+u.project_count+' 个项目 · '+(u.status==="active"?"正常":"已停用")+'</small><label>项目上限<input class="in" data-limit type="number" min="1" max="6" value="'+u.project_limit+'"></label><div class="admin-actions"><button class="btn" data-act="limit">保存上限</button><button class="btn" data-act="kick">踢出登录</button><button class="btn" data-act="status">'+(u.status==="active"?"封禁":"解除封禁")+'</button></div></div>'}).join("")||'<p class="mute">暂无账户。</p>';
   root.onclick=function(e){var b=e.target.closest("[data-act]");if(!b)return;var row=b.closest(".admin-user"),u=users.find(function(x){return x.id===row.dataset.user}),body={};
    if(b.dataset.act==="limit")body.projectLimit=Number(row.querySelector("[data-limit]").value);
    if(b.dataset.act==="kick")body.revokeSessions=true;
@@ -1630,7 +1610,7 @@ $("sb-open").onclick=function(){
  if(!custom&&!project){sbStatus("请先选择一个项目");$("sb-project").focus();return}
  if(custom&&!customName){sbStatus("请填写自命名项目名称");$("sb-custom-name").focus();return}
  b.disabled=true;clearTimeout(SB.timer);sbStatus("正在准备分镜头…");
- var prepare=custom?A().projects.create({title:customName,type:"其他视听项目"}):Promise.resolve(project);
+ var prepare=custom?A().projects.create({title:customName,type:"分镜头创作"}):Promise.resolve(project);
  prepare.then(function(p){project=p;return A().docs.list(project.id)}).then(function(ds){
   var existing=ds.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||b.createdAt||0)-Date.parse(a.updatedAt||a.createdAt||0)})[0];
   if(existing)return existing;

@@ -30,6 +30,10 @@ assert.ok(!html.includes('class="cred dashboard-brand"'), 'workbench signature m
 assert.ok(!worker.includes("'短片':['选题策划','项目创意','一句话故事','故事梗概','人物小传','人物关系表','故事大纲','分场大纲','文学剧本','分镜头脚本']"), 'short-film templates must not include storyboard')
 assert.ok(!worker.includes("'动画':['选题策划','项目创意','世界观设定','角色设定','人物关系表','故事大纲','分场大纲','文学剧本','视觉风格设定','分镜头脚本']"), 'animation templates must not include storyboard')
 assert.ok(worker.includes("'纪录片':['选题策划','核心议题','拍摄对象','采访提纲','资料与史料','事实核查记录','叙事大纲','场景规划','解说词','拍摄脚本','分镜头脚本','剪辑结构']"), 'documentary templates must retain storyboard')
+assert.ok(html.includes('type:"分镜头创作"'), 'custom storyboard projects must use the canonical project type')
+assert.ok(worker.includes('least(u.project_limit,6)'), 'project creation must enforce the six-project ceiling')
+assert.ok(worker.includes('order by r.created_at desc,r.revision_number desc limit 2'), 'revision reads must be limited to two retained versions')
+assert.ok(!worker.includes('/api/submissions/latest'), 'legacy request-time submission search must be removed')
 assert.ok(!html.includes('id="s-project-materials"'), 'detached project materials page must remain absent')
 assert.ok(html.includes('<body class="app-boot">') && html.includes('id="app-boot"'), 'session validation must complete behind a neutral boot screen')
 assert.ok(html.includes('<section id="s-auth" hidden>') && html.includes('#s-auth[hidden]{display:none!important}'), 'login must not flash before session validation')
@@ -68,7 +72,7 @@ assert.ok(html.includes('e.otherAwards.map') && html.includes('festival-other-aw
 assert.ok(html.includes('其他奖项与产业项目'), 'OTT awards and festival project prizes must be labeled separately from film award records');
 assert.ok(html.includes('CURATED NON-COMPETITIVE FESTIVAL'), 'non-competitive festival detail must explain its curation model');
 assert.ok(html.includes('部分获奖记录已核验') && html.includes('archiveStatus==="获奖档案待补录"&&editions.length'), 'partially verified festival results must remain marked pending and visibly explain incomplete coverage');
-assert.ok(html.includes('f.archiveStatus==="已有获奖档案"'), 'complete archive counts must use explicit status rather than any non-empty partial awards array');
+assert.ok(html.includes('status=f.archiveStatus||(editions.length?"已有获奖档案":"获奖档案待补录")'), 'festival archive filtering must preserve explicit status and fallback state labels');
 assert.ok(!html.includes('function renderWorkspaceSections(') && !html.includes('function latestSubmissionItems('), 'confirmed unused legacy helpers must remain removed');
 for (const path of ['/data/film-festivals.json','/data/screenwriting-library.json','/data/submissions-weekly.json']) {
   assert.ok(headers.includes(path + '\n  Cache-Control:'), 'active Pages headers must cache ' + path)

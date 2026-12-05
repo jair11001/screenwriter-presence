@@ -48,7 +48,7 @@ assert.ok(plotQueries.every(({ query }) => !query.includes('${c.req.param')))
 console.log('Worker API test passed: plot-thread creation binds project, owner, and title values.')
 
 // Exercise the atomic restore route: snapshot and update must share one SQL statement.
-let restoreQuery
+let restoreQuery, cleanupQuery
 const restoreSql = async (strings, ...values) => {
   const query = strings.join('?')
   if (query.includes('select role,status,token_version from users')) return [{role:'user',status:'active',token_version:0}]
@@ -60,7 +60,8 @@ const restoreSql = async (strings, ...values) => {
       target_min_words: null, target_max_words: null, status: '进行中', updated_at: '2026-12-04T01:03:00.000Z',
     }]
   }
-  if (query.includes('select version_label from document_revisions')) return [{ version_label: '第一稿' }]
+  if (query.includes('select project_id,version_label from document_revisions')) return [{ project_id: projectId, version_label: '第一稿' }]
+  if (query.includes('delete from document_revisions')) { cleanupQuery = { query, values }; return [] }
   throw new Error(`Unexpected restore SQL: ${query}`)
 }
 const restoreResponse = await app.request('/api/revisions/revision-id/restore', {
@@ -70,6 +71,8 @@ assert.equal(restoreResponse.status, 200)
 const restoreBody = await restoreResponse.json()
 assert.equal(restoreBody.snapshotCreated, true)
 assert.equal(restoreBody.restoredFrom, '第一稿')
+assert.equal(restoreBody.historyLimit, 2)
+assert.ok(cleanupQuery.query.includes('limit 2'), 'restore must retain only two project revisions')
 assert.ok(restoreQuery.query.includes('恢复前自动快照'))
 assert.ok(restoreQuery.query.includes('for update of m'))
 assert.ok(restoreQuery.query.includes('updated_at=?::timestamptz'))
@@ -120,7 +123,7 @@ const authSql = async (strings, ...values) => {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
   if (query.includes('insert into users(email,password_hash,password_salt,role)')) {
-    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], status:'active', project_limit:10, token_version:0, created_at: updatedAt }
+    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], status:'active', project_limit:6, token_version:0, created_at: updatedAt }
     return [{ id: authUser.id, email: authUser.email, role:authUser.role, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
   }
   if (query.includes('select id,email,password_hash,password_salt,role,status,project_limit,token_version from users where email=')) {
@@ -143,7 +146,7 @@ const registrationSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${registrationBody.token}` },
 }, authEnv)
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
-assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', project_limit:10, status:'active' } })
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', project_limit:6, status:'active' } })
 
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
@@ -205,8 +208,8 @@ const metricsBody=await metricsResponse.json()
 assert.equal(metricsBody.onlineUsers,3)
 assert.equal(metricsBody.databaseUsedBytes,104857600)
 assert.equal(metricsBody.remainingBytes,968884224)
-assert.equal(metricsBody.estimatedRemainingChars,Math.floor(968884224/3))
-assert.equal(metricsBody.estimatedRemainingScripts,Math.floor(968884224/(3*30000)))
+assert.equal(metricsBody.estimatedRemainingChars,Math.floor(968884224/24))
+assert.equal(metricsBody.estimatedRemainingScripts,Math.floor(968884224/(24*30000)))
 const heartbeatResponse=await app.request('/api/presence/heartbeat',{method:'POST',headers:adminHeaders,body:'{}'},{...envBase,__testSql:adminSql})
 assert.equal(heartbeatResponse.status,200,'authenticated user can publish a presence heartbeat')
 const noLimitResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,__testSql:adminSql})
@@ -218,8 +221,7 @@ assert.equal(nonAdminResponse.status,403,'ordinary accounts cannot access admini
 const quotaSql=async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select role,status,token_version from users'))return [{role:'user',status:'active',token_version:0}]
-  if(query.includes('select project_limit from users'))return [{project_limit:1}]
-  if(query.includes('select count(*)::int as count from projects'))return [{count:1}]
+  if(query.includes('with locked_user as'))return []
   throw new Error('Unexpected quota SQL: '+query)
 }
 const quotaResponse=await app.request('/api/projects',{method:'POST',headers:authHeaders,body:JSON.stringify({title:'超额项目',projectType:'电影'})},{...envBase,__testSql:quotaSql})
@@ -231,4 +233,4 @@ const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders
   throw new Error('Unexpected kicked-session SQL: '+query)
 }})
 assert.equal(kickedTokenResponse.status,401,'incrementing token_version must invalidate existing sessions immediately')
-console.log('Admin controls passed: role-gated user list, ban, session kick and per-account project quota.')
+console.log('Admin controls passed: role-gated user list, ban, session kick and six-project quota.')
