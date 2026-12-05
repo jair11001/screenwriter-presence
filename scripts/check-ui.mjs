@@ -90,7 +90,7 @@ assert.ok(html.includes('尚无填写内容，不保存空白模板') && html.in
 assert.ok(html.includes('PITCH_GENERAL_TRACK') && html.includes('target:"",stage:"剧本开发",track:""') && html.includes('<option value="">不指定 / 通用</option>'), 'pitch must open in neutral reusable-material mode instead of a named market')
 assert.ok(html.includes('<option value="">请选择工作表模板</option>') && html.includes('composerCategory:"",composerTemplateId:""'), 'production must open with no forced project category or template')
 assert.ok(html.includes('if(!wbHasContent(key)&&!wbPersisted[key])') && html.includes('if(!sbHasContent()&&!SB.hasPersistedContent)'), 'empty workbench and storyboard state must not be persisted')
-assert.ok(browserTest.includes('qa@screenwriter-presence.test') && browserTest.includes('qa-only-fixture-password') && browserTest.includes('isolated QA identity'), 'browser QA must log in through a dedicated isolated test identity')
+assert.ok(browserTest.includes('qa@screenwriter-presence.test') && browserTest.includes('qa-only-fixture-password') && browserTest.includes('isolated browser fixture'), 'browser QA must log in through a dedicated isolated test identity')
 assert.ok(browserTest.includes('empty template must not create a database material') && browserTest.includes('paper skin must provide a clean white writing surface') && browserTest.includes('mobile template title and hint'), 'browser QA must verify lazy saving, paper skin and mobile template spacing')
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
