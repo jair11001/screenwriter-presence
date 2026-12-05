@@ -2108,10 +2108,11 @@ function openAdminDashboard(){
  go("s-admin",function(){
   if(sequence!==ADMIN_DASHBOARD_SEQUENCE)return;
   var root=$("admin-dashboard");
+  if(!root){toast("管理员控制台容器未加载，请刷新页面后重试。");return}
   root.innerHTML='<div class="admin-load-error"><b>正在读取平台数据…</b><p>正在统计账户、项目配额、创作内容与数据库占用。</p></div>';
   var timeoutId;
   var timeout=new Promise(function(_,reject){timeoutId=setTimeout(function(){reject(new Error("统计请求超过15秒，已停止等待。请检查 Worker 与数据库连接后重试。"))},15000)});
-  Promise.race([A().admin.metrics(),timeout]).then(function(m){
+  Promise.race([Promise.resolve().then(function(){return A().admin.metrics()}),timeout]).then(function(m){
    if(sequence!==ADMIN_DASHBOARD_SEQUENCE||!root.isConnected)return;
    var projectQuota=Number(m.totalProjectQuota||0),projects=Number(m.totalProjects||0),quotaProjects=Number(m.activeAccountProjects??m.totalProjects??0),remainingProjects=Number(m.remainingProjectSlots||0),projectUse=projectQuota?Math.min(100,Math.round(quotaProjects/projectQuota*100)):0;
    var storage=m.storageBreakdown||{},typeRows=Object.entries(m.projectTypeBreakdown||{}).sort(function(a,b){return b[1]-a[1]});
