@@ -109,6 +109,7 @@ try {
     return response.json()
   })
   assert.ok(JSON.stringify(production.payload || {}).includes('生产 API QA 测试费用'), 'production workbench must persist to PostgreSQL')
+  page.once('dialog', dialog => dialog.accept())
   await page.locator('[data-wb-action="clear"]').click()
   assert.equal(await page.locator('.wb-sheet-editor [data-meta="date"]').count(), 1, 'clearing must preserve the selected worksheet and its template')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), 'film-budget', 'clearing must keep the selected template')
