@@ -163,7 +163,7 @@ assert.ok(worker.includes("order by r.created_at desc,r.revision_number desc lim
 assert.ok(!worker.includes('/api/submissions/latest'), 'legacy request-time submission search must be removed')
 assert.ok(!html.includes('id="s-project-materials"'), 'detached project materials page must remain absent')
 assert.ok(html.includes('<body class="app-boot">') && html.includes('id="app-boot"'), 'session validation must complete behind a neutral boot screen')
-assert.ok(html.includes('<section id="s-auth" hidden>') && /#s-auth\\[hidden\\]\\s*\\{\\s*display:none!important/.test(html), 'login must not flash before session validation')
+assert.ok(html.includes('<section id="s-auth" hidden>') && /#s-auth\[hidden\]\s*\{\s*display:none!important/.test(html), 'login must not flash before session validation')
 assert.ok(html.includes('WORKSPACE_ROUTE_KEY="sw_route_state_v1"') && html.includes('sessionStorage.getItem(WORKSPACE_ROUTE_KEY)'), 'the current workspace route must survive a page refresh')
 assert.ok(html.includes('async function restoreWorkspaceRoute()') && html.includes('await restoreWorkspaceRoute()'), 'a validated session must reopen the last page after login or refresh')
 assert.ok(!html.includes('A().auth.me().then(function(u){if(u){ST.user=u;$("s-auth").hidden=true;toHome()}else{go("s-auth")}})'), 'legacy startup must not force every refresh to the home page')
