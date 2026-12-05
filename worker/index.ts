@@ -168,11 +168,23 @@ app.get('/api/admin/metrics', async c => {
   const rows=await sqlFor(c.env)`select
     (select count(*)::int from users where deleted_at is null) as total_users,
     (select count(*)::int from users where deleted_at is null and status='active') as active_users,
+    (select coalesce(sum(project_limit),0)::int from users where deleted_at is null and status='active') as total_project_quota,
     (select count(*)::int from projects where deleted_at is null) as total_projects,
     (select count(*)::int from creative_materials where deleted_at is null) as total_materials,
     (select count(*)::int from document_revisions) as total_revisions,
     (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
     pg_database_size(current_database())::text as database_bytes,
+    pg_total_relation_size('projects')::text as projects_table_bytes,
+    pg_total_relation_size('creative_materials')::text as materials_table_bytes,
+    pg_total_relation_size('scenes')::text as scenes_table_bytes,
+    pg_total_relation_size('workbench_tool_data')::text as workbench_table_bytes,
+    pg_total_relation_size('workbench_tool_revisions')::text as workbench_revisions_table_bytes,
+    (select coalesce(sum(pg_column_size(content_json)+pg_column_size(plain_text)),0)::text from creative_materials where deleted_at is null) as material_content_bytes,
+    (select coalesce(sum(pg_column_size(content_json)+pg_column_size(plain_text)),0)::text from scenes) as scene_content_bytes,
+    (select coalesce(sum(pg_column_size(payload)),0)::text from workbench_tool_data) as workbench_payload_bytes,
+    (select count(*)::int from workbench_tool_data) as workbench_count,
+    (select count(*)::int from workbench_tool_revisions where expires_at>now()) as workbench_history_count,
+    (select coalesce(jsonb_object_agg(project_type,project_count),'{}'::jsonb) from (select project_type,count(*)::int as project_count from projects where deleted_at is null group by project_type) type_counts) as project_type_breakdown,
     (select max(updated_at) from projects where deleted_at is null) as latest_project_update`
   const row=rows[0] as Record<string,unknown>
   const usedBytes=Number(row.database_bytes??0)
