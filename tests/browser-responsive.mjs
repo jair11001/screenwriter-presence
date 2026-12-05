@@ -1,7 +1,20 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdir } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { runInNewContext } from 'node:vm'
 import { chromium } from 'playwright'
+
+const workerSource = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
+const templateStart = workerSource.indexOf('const PROJECT_MATERIAL_TEMPLATES')
+const templateOpen = workerSource.indexOf('{', templateStart)
+const templateEnd = workerSource.indexOf("\n}", templateOpen)
+assert.ok(templateStart >= 0 && templateOpen >= 0 && templateEnd > templateOpen,
+  'worker project material template catalogue must be readable for browser coverage')
+const projectMaterialTemplates = runInNewContext('({' + workerSource.slice(templateOpen + 1, templateEnd) + '})')
+const projectTemplateCases = Object.entries(projectMaterialTemplates).flatMap(([projectType, titles]) =>
+  titles.map(title => ({ projectType, title })))
+assert.ok(projectTemplateCases.length >= 100, 'browser QA must cover the complete project template catalogue')
 
 const baseURL = 'http://127.0.0.1:8787'
 const QA_ACCOUNT = Object.freeze({
@@ -366,6 +379,20 @@ try {
     return results
   })
   for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
+  const completeTemplateAudit = await page.evaluate(cases => cases.map(({projectType,title}) => {
+    ST.proj.type = projectType
+    const kind = ScreenwriterAPI.materialKind(title)
+    buildDoc(kind, null, {name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+    const fields = Array.from(pa.querySelectorAll('[data-field],p[data-t]'))
+      .filter(node => !node.closest('.it') || node.closest('.it').querySelector('[data-field]'))
+    return {projectType,title,kind,fieldCount:fields.length,hasTemplateHeading:pa.querySelector('h2')?.textContent===title || kind==='script'}
+  }), projectTemplateCases)
+  const emptyTemplateRenderings = completeTemplateAudit.filter(item => item.fieldCount===0 || !item.hasTemplateHeading)
+  assert.deepEqual(emptyTemplateRenderings, [],
+    'every server-catalogued project template must render editable fields under its own title: '+JSON.stringify(emptyTemplateRenderings))
+  assert.equal(new Set(completeTemplateAudit.map(item=>item.projectType+' / '+item.title)).size,
+    projectTemplateCases.length, 'every project template must be exercised exactly once')
+  ST.proj.type = 'Vlog'
   const legacyMigration = await page.evaluate(() => {
     const cases = [
       ['Vlog','账号/栏目定位','vlogAccount'],
