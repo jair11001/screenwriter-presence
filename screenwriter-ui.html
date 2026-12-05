@@ -802,59 +802,50 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .festival-partial-note span{color:var(--mute);font-size:12px;line-height:1.8}
 @media(max-width:760px){.festival-partial-note{display:grid;gap:5px}}
 
-/* 专区采用各自的信息架构；断点分别针对桌面、平板与手机 */
+/* 制片与创投专区基础布局：按各自工作流组织，不共享旧版通用工具栏 */
 .production-workspace{max-width:1480px;margin:0 auto}
-.production-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px;padding:18px 0 20px;border-bottom:1px solid var(--line2)}
-.production-toolbar .wb-toolbar-left{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(180px,1fr) minmax(180px,1fr) auto;align-items:end;gap:10px}
-.production-toolbar .wb-toolbar-left label{min-width:0}.production-toolbar .wb-toolbar-left .in{width:100%;min-width:0}
-.production-toolbar [data-wb-action=create]{min-height:38px;white-space:nowrap}
 .production-source-strip{display:flex;align-items:center;gap:12px;margin:14px 0 20px;padding:10px 13px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.018)}
 .production-source-strip a{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--gold2);font-size:11px;text-decoration:none}
 .production-source-strip a:hover{text-decoration:underline;text-underline-offset:3px}
 .production-standards-note{margin:0 0 18px;color:var(--mute);font-size:11px;line-height:1.65}
 .production-sheet-switch{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:14px 16px;margin:0 0 14px;border:1px solid var(--line2);border-radius:6px;background:var(--panel)}
-.production-sheet-switch>label{flex:0 1 300px;min-width:180px;margin:0}.production-sheet-switch .in{width:100%;margin-top:6px}
-.production-sheet-switch .wb-actions{justify-content:flex-end}.production-sheet-switch .wb-actions .btn{white-space:nowrap}
+.production-sheet-switch>label{flex:0 1 300px;min-width:180px;margin:0}
+.production-sheet-switch .in{width:100%;margin-top:6px}
+.production-sheet-switch .wb-actions{justify-content:flex-end}
+.production-sheet-switch .wb-actions .btn{white-space:nowrap}
 .production-workspace .wb-sheet-editor{padding:22px;border-radius:7px;background:var(--panel)}
 .production-workspace .wb-sheet-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:15px;border-bottom:1px solid var(--line2)}
 .production-workspace .wb-sheet-heading p{max-width:760px;margin:7px 0 0}
 .production-workspace .wb-meta-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 20px}
-.production-workspace .wb-table-wrap{border-radius:5px}.production-workspace .wb-data-table{min-width:980px}
+.production-workspace .wb-table-wrap{border-radius:5px;overflow-x:auto}
+.production-workspace .wb-data-table{min-width:980px}
 .pitch-workspace{max-width:1320px;margin:0 auto}
-.pitch-toolbar{display:grid;grid-template-columns:1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line2)}
-.pitch-toolbar .wb-toolbar-left{display:grid;grid-template-columns:minmax(180px,1.3fr) repeat(3,minmax(150px,1fr));gap:10px;align-items:end}
-.pitch-toolbar .wb-toolbar-left label{min-width:0}.pitch-toolbar .wb-toolbar-left .in{width:100%;min-width:0}
-.pitch-toolbar .wb-save-status{justify-self:end}
-.pitch-workspace .pitch-source-strip{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0 10px}
-.pitch-workspace .pitch-source-strip a{min-height:90px;padding:14px}
 .pitch-workspace .pitch-material-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
-.pitch-workspace .pitch-material-card{padding:18px;background:var(--panel)}.pitch-workspace .pitch-material-card textarea{min-height:132px}
+.pitch-workspace .pitch-material-card{padding:18px;background:var(--panel)}
+.pitch-workspace .pitch-material-card textarea{min-height:132px}
 .pitch-workspace .pitch-material-card:has([data-pitch-field="screenplay"]),.pitch-workspace .pitch-material-card:has([data-pitch-field="outline"]),.pitch-workspace .pitch-material-card:has([data-pitch-field="projectPlan"]){grid-column:1/-1}
 .pitch-eligibility-note{margin:14px 0 0;padding:11px 14px;border-left:2px solid var(--gold);background:rgba(207,174,114,.045);color:var(--mute);font-size:11px;line-height:1.75}
 @media(max-width:1100px){
- .production-toolbar{grid-template-columns:1fr}.production-toolbar .wb-toolbar-left{grid-template-columns:repeat(2,minmax(0,1fr))}
- .production-toolbar .wb-save-status{justify-self:end}.production-sheet-switch{align-items:stretch;flex-direction:column}
- .production-sheet-switch>label{max-width:none}.production-sheet-switch .wb-actions{justify-content:flex-start}
- .pitch-toolbar .wb-toolbar-left{grid-template-columns:repeat(2,minmax(0,1fr))}.pitch-workspace .pitch-source-strip{grid-template-columns:1fr}
+ .production-sheet-switch{align-items:stretch;flex-direction:column}
+ .production-sheet-switch>label{max-width:none}
+ .production-sheet-switch .wb-actions{justify-content:flex-start}
 }
 @media(max-width:760px){
- .production-toolbar{padding:12px 0 15px}.production-toolbar .wb-toolbar-left{grid-template-columns:1fr}
- .production-toolbar .wb-toolbar-left .btn{width:100%}
  .production-source-strip{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0;padding:11px}
- .production-sheet-switch{padding:12px}.production-sheet-switch .wb-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .production-sheet-switch{padding:12px}
+ .production-sheet-switch .wb-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  .production-sheet-switch .wb-actions .btn{width:100%;min-width:0}
- .production-workspace .wb-sheet-editor{padding:13px}.production-workspace .wb-sheet-heading{display:block}
+ .production-workspace .wb-sheet-editor{padding:13px}
+ .production-workspace .wb-sheet-heading{display:block}
  .production-workspace .wb-meta-grid{grid-template-columns:1fr;gap:9px}
  .production-workspace .wb-table-wrap{overflow:visible;border:0}
  .production-workspace .wb-data-table{display:block;min-width:0}
- .production-workspace .wb-data-table thead{display:none}.production-workspace .wb-data-table tbody{display:grid;gap:10px}
+ .production-workspace .wb-data-table thead{display:none}
+ .production-workspace .wb-data-table tbody{display:grid;gap:10px}
  .production-workspace .wb-data-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:11px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.018)}
  .production-workspace .wb-data-table td{display:grid;gap:4px;min-width:0;padding:0;border:0}
  .production-workspace .wb-data-table .in{width:100%;min-width:0}
  .production-workspace .wb-data-table td:last-child{grid-column:1/-1;display:flex;justify-content:flex-end}
- .pitch-toolbar{padding:12px 0}.pitch-toolbar .wb-toolbar-left{grid-template-columns:1fr}
- .pitch-toolbar .wb-toolbar-left .btn{width:100%}
- .pitch-workspace .pitch-source-strip{margin:12px 0}.pitch-workspace .pitch-source-strip a{min-height:0;padding:11px}
  .pitch-workspace .pitch-material-grid{grid-template-columns:1fr;gap:10px}
  .pitch-workspace .pitch-material-card,.pitch-workspace .pitch-material-card:has([data-pitch-field]){grid-column:auto;padding:13px}
  .pitch-workspace .pitch-material-card textarea{min-height:110px}
