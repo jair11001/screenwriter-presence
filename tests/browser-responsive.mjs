@@ -321,16 +321,38 @@ try {
   })
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
   await page.locator('#mats .mt').filter({ hasText: '选题策划' }).click()
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '核心议题'))
-  const protectedLabels = await page.locator('#pa label').evaluateAll(nodes => nodes.filter(node => ['核心议题', '主人公与目标'].includes(node.textContent.trim())).map(node => ({ text: node.textContent.trim(), editable: node.getAttribute('contenteditable') })))
-  assert.deepEqual(protectedLabels, [{ text: '核心议题', editable: 'false' }, { text: '主人公与目标', editable: 'false' }], 'template labels must remain fixed while their answer areas stay optional')
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '本期选题'))
+  const protectedLabels = await page.locator('#pa label').evaluateAll(nodes => nodes.filter(node => ['本期选题', '选题缘起'].includes(node.textContent.trim())).map(node => ({ text: node.textContent.trim(), editable: node.getAttribute('contenteditable') })))
+  assert.deepEqual(protectedLabels, [{ text: '本期选题', editable: 'false' }, { text: '选题缘起', editable: 'false' }], 'Vlog topic labels must remain fixed while answer areas stay optional')
+  await page.locator('#mats .mt').filter({ hasText: '账号/栏目定位' }).click()
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '内容边界'))
+  assert.deepEqual(await page.locator('#pa label').allTextContents(), ['账号 / 栏目主题','目标受众','内容边界','个人视角与辨识度','更新节奏与持续机制'], 'Vlog account positioning must not reuse one-episode planning fields')
+  await page.locator('#mats .mt').filter({ hasText: '内容主题与叙事视角' }).click()
+  await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '结尾落点'))
+  assert.deepEqual(await page.locator('#pa label').allTextContents(), ['本期主题','进入方式','观察视角','情绪线','结尾落点'], 'Vlog theme material must display its five dedicated fields')
+  const specializedFields = await page.evaluate(() => {
+    const cases = [
+      ['短片','项目创意',['创意来源','核心表达','形式特色','实现路径']],
+      ['综艺','节目定位与受众',['节目类型与定位','目标观众','播出场景','核心看点','差异化定位']],
+      ['综艺','节目创意与核心机制',['核心创意','节目机制','参与方式','情绪体验','可持续性']],
+      ['广告短片','传播目标与受众',['传播目标','目标人群','使用场景','行为期待','衡量指标']],
+      ['广告短片','核心创意与传播主张',['创意概念','核心主张','情绪价值','记忆点','传播语']],
+    ]
+    return cases.map(([projectType,title,expected]) => {
+      ST.proj.type = projectType
+      buildDoc(ScreenwriterAPI.materialKind(title),null,{name:title,hint:ScreenwriterAPI.materialHint(title,title),templateId:title})
+      return {title,expected,actual:Array.from(pa.querySelectorAll('label')).map(node => node.textContent.trim())}
+    })
+  })
+  for (const item of specializedFields) assert.deepEqual(item.actual,item.expected,item.title+' must render its dedicated fields')
+  await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForTimeout(1_500)
   assert.equal(qaState.materialCreates.length, 0, 'opening an empty template must not create a database material')
   assert.equal(qaState.materialWrites.length, 0, 'opening an empty template must not send an empty document update')
   assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
     'an untouched template must not allocate a local draft')
 
-  await page.locator('#mats .mt').filter({ hasText: '文学剧本' }).click()
+  await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
   await page.waitForTimeout(800)
   await page.locator('#pa p[data-ph="动作与环境描写"]').fill('自动化 QA 写入的剧本正文')
