@@ -1667,15 +1667,12 @@ body.app-boot #skin-switch{display:none}
 #s-production .production-sheet-switch{display:block;margin:4px 0 14px;padding:0;border:0;background:none}
 #s-production .wb-sheet-heading span{display:none}
 #s-production .wb-meta-grid input[type=date],#s-production .wb-data-table input[type=date]{color-scheme:dark}
-@media(max-width:760px){#s-production .production-sheet-actions{
-
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:100%;overflow:visible;flex-wrap:initial;padding:4px 0 8px;justify-content:stretch;
-
- #s-production .production-sheet-actions>*{width:100%;max-width:100%}
- #s-production .production-sheet-actions .btn{width:100%;min-width:0;padding:7px 9px;font-size:11px}
- #s-production .production-sheet-actions .wb-save-status{grid-column:1/-1;margin:0;white-space:normal}
-
-}}
+@media(max-width:760px){
+#s-production .production-sheet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:100%;overflow:visible;flex-wrap:initial;padding:4px 0 8px;justify-content:stretch}
+#s-production .production-sheet-actions>*{width:100%;min-width:0;max-width:100%}
+#s-production .production-sheet-actions .btn{width:100%;min-width:0;padding:7px 9px;font-size:11px}
+#s-production .production-sheet-actions .wb-save-status{grid-column:1/-1;margin:0;white-space:normal}
+}
 /* Final storyboard field sizing. */
 #s-storyboard .sb-strip-fields{
 grid-template-columns:72px 110px 130px 100px minmax(300px,2fr) 100px minmax(190px,1.2fr);align-items:center;gap:8px;
