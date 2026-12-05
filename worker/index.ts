@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
 
-type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
+type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; ADMIN_USER_LIMIT?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
 const app = new Hono<{ Bindings: Env; Variables: Vars }>()
 
@@ -199,8 +199,12 @@ app.get('/api/admin/metrics', async c => {
   const totalProjectQuota=Number(row.total_project_quota??0)
   const activeAccountProjects=Number(row.active_account_projects??0)
   const remainingProjectSlots=Math.max(0,totalProjectQuota-activeAccountProjects)
+  const configuredUserLimit=(c.env.ADMIN_USER_LIMIT??'').trim()
+  const registrationLimit=/^\\d+$/.test(configuredUserLimit)&&Number.isSafeInteger(Number(configuredUserLimit))&&Number(configuredUserLimit)>0?Number(configuredUserLimit):null
+  const remainingRegistrationSlots=registrationLimit===null?null:Math.max(0,registrationLimit-Number(row.total_users??0))
+  const registrationUsePercent=registrationLimit===null?null:Math.min(100,Math.round(Number(row.total_users??0)/registrationLimit*100))
   return c.json({
-    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),
+    totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),registrationLimit,remainingRegistrationSlots,registrationUsePercent,
     totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
     totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
     databaseUsedBytes:usedBytes,storageLimitMode,storageLimitBytes,remainingBytes,
