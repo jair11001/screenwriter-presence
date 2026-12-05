@@ -619,7 +619,7 @@ try {
         rowMinWidth: parseFloat(getComputedStyle(row).minWidth) || 0,
         fieldCount: fields?.querySelectorAll('.sb-cell').length || 0,
         columns: fields ? getComputedStyle(fields).gridTemplateColumns.split(' ').length : 0,
-        fieldRows: fields ? Array.from(new Set(Array.from(fields.querySelectorAll('.sb-cell')).map(cell => Math.round(cell.getBoundingClientRect().top)))) : [],
+        fieldRows: fields ? Array.from(new Set(Array.from(fields.querySelectorAll('.sb-cell')).map(cell => { const rect = cell.getBoundingClientRect(); return Math.round(rect.top + rect.height / 2) }))) : [],
         touchAction: getComputedStyle(root).touchAction,
       }
     })
