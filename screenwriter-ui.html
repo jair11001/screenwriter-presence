@@ -414,8 +414,8 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-drop-placeholder{transition:height .16s ease,background .16s ease,border-color .16s ease}
 .sb-drop-placeholder:after{content:"放置到这里";font-weight:600;background:rgba(15,23,19,.82);padding:4px 9px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.22)}
 .sb-drop-placeholder.sb-drop-active{border-style:solid;background:linear-gradient(90deg,rgba(207,174,114,.24),rgba(207,174,114,.08));box-shadow:inset 3px 0 0 var(--gold)}
-.sb-sort-hint{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:9px 12px;border:1px solid rgba(207,174,114,.18);border-radius:4px;background:rgba(207,174,114,.045);font-size:12px;color:var(--mute)}
-.sb-sort-icon{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid rgba(207,174,114,.4);border-radius:4px;color:var(--gold2);font-size:16px}
+
+
 .sb-cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 .sb-shot{display:flex;min-width:0;flex-direction:column;gap:15px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(155deg,rgba(25,43,34,.94),rgba(13,22,18,.98));box-shadow:0 12px 30px rgba(0,0,0,.14);transition:border-color .2s,box-shadow .2s,transform .2s;animation:sbRowIn .28s var(--ease) both}
 .sb-shot:hover{border-color:rgba(207,174,114,.38);box-shadow:0 16px 36px rgba(0,0,0,.22)}
@@ -1978,7 +1978,7 @@ function renderProduction(){
 function renderProductionSheet(root,sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
  var old=root.querySelector(".wb-sheet-editor");if(old)old.remove();
- var box=document.createElement("section");box.className="wb-sheet-editor",dateBounds=wbDateBounds();
+ var box=document.createElement("section"),dateBounds=wbDateBounds();box.className="wb-sheet-editor";
  var headers=template.cols.map(function(column){return"<th>"+esc(column[1])+"</th>"}).join("");
  var rows=sheet.rows.map(function(row,index){var cells=template.cols.map(function(column){var value=column[2]==="calc"?Number(row.quantity||0)*Number(row.unitPrice||0)||"":row[column[0]]||"",isDate=["date","shootDay","planDate","shootDate","startDate","endDate","actual"].indexOf(column[0])>=0;return'<td data-label="'+esc(column[1])+'">'+(column[2]==="calc"?'<output class="wb-amount">'+(value?Number(value).toLocaleString("zh-CN"):"—")+'</output>':'<input class="in" data-cell="'+column[0]+'" data-row="'+index+'" type="'+(column[2]==="number"?"number":isDate?"date":"text")+'" '+(isDate?'min="'+dateBounds.min+'" max="'+dateBounds.max+'"':"")+' value="'+esc(value)+'">')+'</td>'}).join("");return'<tr data-row="'+index+'">'+cells+'<td><button class="wb-remove-row" data-remove-row="'+index+'" title="删除本行">删除</button></td></tr>'}).join("");
  box.innerHTML='<div class="wb-sheet-heading"><div><h2>'+esc(sheet.name)+'</h2><p>'+esc(template.desc)+'</p></div></div><div class="wb-meta-grid"><label>项目名称<input class="in" data-meta="projectName" value="'+esc(sheet.projectName)+'"></label><label>日期/拍摄日<input class="in" type="date" data-meta="date" min="'+dateBounds.min+'" max="'+dateBounds.max+'" value="'+esc(sheet.date)+'"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+headers+'<th>操作</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
