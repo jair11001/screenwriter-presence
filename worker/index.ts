@@ -238,11 +238,12 @@ app.get('/api/admin/users', async c => {
 })
 app.patch('/api/admin/users/:id', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
-  const id=c.req.param('id'),body=await c.req.json<{status?:string;projectLimit?:number;revokeSessions?:boolean}>()
+  const id=c.req.param('id'),body=await c.req.json<{status?:string;projectLimit?:number;professionalIdentity?:string;revokeSessions?:boolean}>()
   if(body.status!==undefined&&!['active','disabled'].includes(body.status))return c.json({error:'账户状态不正确'},400)
   if(body.projectLimit!==undefined&&(!Number.isInteger(body.projectLimit)||body.projectLimit<1||body.projectLimit>6))return c.json({error:'项目配额须为 1–6 的整数'},400)
+  if(body.professionalIdentity!==undefined&&!['在职编剧','老师','学生'].includes(body.professionalIdentity))return c.json({error:'身份必须为在职编剧、老师或学生'},400)
   if(id===c.get('userId')&&body.status==='disabled')return c.json({error:'不能停用当前管理员账户'},400)
-  const rows=await sqlFor(c.env)`update users set status=coalesce(${body.status??null},status),project_limit=coalesce(${body.projectLimit??null},project_limit),token_version=token_version+case when ${Boolean(body.revokeSessions)||body.status==='disabled'} then 1 else 0 end,updated_at=now() where id=${id} and deleted_at is null returning id,email,role,status,project_limit,token_version`
+  const rows=await sqlFor(c.env)`update users set status=coalesce(${body.status??null},status),project_limit=coalesce(${body.projectLimit??null},project_limit),professional_identity=coalesce(${body.professionalIdentity??null},professional_identity),token_version=token_version+case when ${Boolean(body.revokeSessions)||body.status==='disabled'} then 1 else 0 end,updated_at=now() where id=${id} and deleted_at is null returning id,email,role,professional_identity,status,project_limit,token_version`
   if(!rows.length)return c.json({error:'用户不存在'},404)
   return c.json({user:rows[0]})
 })
