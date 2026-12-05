@@ -608,6 +608,8 @@ try {
   assert.equal(await page.locator('.festival-region-tab[data-region="欧洲"]').getAttribute('aria-pressed'), 'true')
   await page.locator('.festival-region-tab[data-region=""]').click()
   assert.ok(await page.locator('#festival-content .festival-region').count() > 1, 'the all tab must restore the full festival directory')
+  await page.locator('.festival-name[data-festival-id="golden-rooster"]').click()
+  await page.waitForSelector('#festival-content .festival-film-grid .festival-film', { timeout: 15_000 })
 
   await page.locator('[data-view="s-achievements"]').click()
   for (const id of ['zhejiang-phoenix', 'hubei-golden-crane', 'jiangsu-arts-film']) {
