@@ -76,7 +76,7 @@ const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, '
 delete publicFestivalIndex.coverageNote
 delete publicFestivalIndex.pendingUpdatesCount
 for (const festival of publicFestivalIndex.festivals || []) delete festival.archiveStatus
-await writeFile(publicFestivalIndexPath, JSON.stringify(publicFestivalIndex, null, 2) + '\\n')
+await writeFile(publicFestivalIndexPath, JSON.stringify(publicFestivalIndex, null, 2) + '\n')
 const publicFestivalDetails = resolve(output, 'data/film-festivals')
 for (const name of await readdir(publicFestivalDetails)) {
   if (!name.endsWith('.json')) continue
@@ -84,7 +84,7 @@ for (const name of await readdir(publicFestivalDetails)) {
   const detail = JSON.parse(await readFile(path, 'utf8'))
   delete detail.archiveStatus
   delete detail.coverageNote
-  await writeFile(path, JSON.stringify(detail, null, 2) + '\\n')
+  await writeFile(path, JSON.stringify(detail, null, 2) + '\n')
 }
 
 const dataFiles = ['film-festivals-index.json', 'screenwriting-library.json', 'submissions-weekly.json']
