@@ -13,7 +13,8 @@
     "check": "npm run check:worker && npm run check:pages",
     "build": "node scripts/build-static.mjs",
     "db:migrate": "node scripts/migrate.mjs",
-    "test:worker": "node --experimental-strip-types tests/worker-api.mjs"
+    "test:worker": "node --experimental-strip-types tests/worker-api.mjs",
+    "test:production-browser": "node tests/production-browser.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.0.1",
