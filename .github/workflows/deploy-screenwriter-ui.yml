@@ -93,7 +93,7 @@ jobs:
             grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
             grep -q 'contenteditable' /tmp/screenwriter-ui.html
             grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
-            grep -q '@media(max-width:760px){#admin-nav' /tmp/screenwriter-ui.html
+            grep -q '@media(max-width:1000px){.rail #admin-nav{display:none!important}}' /tmp/screenwriter-ui.html
             grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
             grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
             grep -q 'controller.abort()' /tmp/screenwriter-ui.html
