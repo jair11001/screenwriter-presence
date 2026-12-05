@@ -232,8 +232,7 @@ try {
   await page.locator('#mats .mt').filter({ hasText: '文学剧本' }).click()
   await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
   await page.waitForTimeout(800)
-  await page.locator('#pa [data-field]').first().evaluate(node => node.focus())
-  await page.keyboard.type('自动化 QA 写入的剧本正文')
+  await page.locator('#pa p[data-ph="动作与环境描写"]').fill('自动化 QA 写入的剧本正文')
   await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 1, 'first meaningful edit must create exactly one material')
   assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的剧本正文'),
