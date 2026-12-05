@@ -71,6 +71,22 @@ await Promise.all([
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 
+const publicFestivalIndexPath = resolve(output, 'data/film-festivals-index.json')
+const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, 'utf8'))
+delete publicFestivalIndex.coverageNote
+delete publicFestivalIndex.pendingUpdatesCount
+for (const festival of publicFestivalIndex.festivals || []) delete festival.archiveStatus
+await writeFile(publicFestivalIndexPath, JSON.stringify(publicFestivalIndex, null, 2) + '\\n')
+const publicFestivalDetails = resolve(output, 'data/film-festivals')
+for (const name of await readdir(publicFestivalDetails)) {
+  if (!name.endsWith('.json')) continue
+  const path = resolve(publicFestivalDetails, name)
+  const detail = JSON.parse(await readFile(path, 'utf8'))
+  delete detail.archiveStatus
+  delete detail.coverageNote
+  await writeFile(path, JSON.stringify(detail, null, 2) + '\\n')
+}
+
 const dataFiles = ['film-festivals-index.json', 'screenwriting-library.json', 'submissions-weekly.json']
 const parsed = {}
 for (const file of dataFiles) {
@@ -80,6 +96,16 @@ for (const file of dataFiles) {
 const festivalIndex = parsed['film-festivals-index.json']
 if (festivalIndex.version !== 2 || festivalIndex.festivalCount !== 65 || festivalIndex.festivals?.length !== 65) {
   throw new Error('The public festival index must contain 65 summary records.')
+}
+if (Object.hasOwn(festivalIndex, 'coverageNote') || Object.hasOwn(festivalIndex, 'pendingUpdatesCount') || festivalIndex.festivals.some(item => Object.hasOwn(item, 'archiveStatus'))) {
+  throw new Error('The public festival index must not expose archive coverage or pending-status metadata.')
+}
+const publicDetailFiles = await readdir(resolve(output, 'data/film-festivals'))
+for (const name of publicDetailFiles.filter(name => name.endsWith('.json'))) {
+  const detail = JSON.parse(await readFile(resolve(output, 'data/film-festivals', name), 'utf8'))
+  if (Object.hasOwn(detail, 'archiveStatus') || Object.hasOwn(detail, 'coverageNote')) {
+    throw new Error('The public festival detail must not expose archive status metadata: ' + name)
+  }
 }
 const totalFestivalRecords = festivalIndex.festivals.reduce((sum, item) => sum + Number(item.recordCount || item.filmRecordCount || 0), 0)
 if (totalFestivalRecords < 679) {
