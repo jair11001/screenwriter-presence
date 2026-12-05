@@ -2911,7 +2911,7 @@ function readModel(k,root){
 function sane(k,c){if(!c||typeof c!="object")return null;
  if(k=="script"){var b=Array.isArray(c.b)?c.b.slice(0,20000):[];return{v:2,k:k,b:b.map(function(x){x=Array.isArray(x)?x:["",""];var t=S(x[0]);if(t==="s"&&(SCRIPT_ACTIVE.unitKey||"s")!=="s")t=SCRIPT_ACTIVE.unitKey;return[TYPES[t]?t:"",S(x[1])]})}}
  var f=Array.isArray(c.f)?c.f.slice(0,100).map(S):[],l=Array.isArray(c.l)?c.l.slice(0,20).map(function(a){return(Array.isArray(a)?a:[]).slice(0,500).map(function(v){return(Array.isArray(v)?v:[]).slice(0,10).map(S)})}):null;
- return{v:2,k:k,f:f,l:l}}
+ return{v:k==="storyboard"&&Number(c.v)>=3?3:2,k:k,f:f,l:l}}
 function legacy(k,html){var d=new DOMParser().parseFromString(String(html),"text/html");return sane(k,readModel(k,d.body))}
 function mkP(t,x){var p=document.createElement("p");if(t)p.dataset.t=t;p.dataset.ph=PH[t||""];if(t=="pb")p.setAttribute("contenteditable","false");if(x)p.textContent=x;return p}
 function put(e,x){e.textContent="";String(x||"").split("\n").forEach(function(ln,i){if(i)e.appendChild(document.createElement("br"));if(ln)e.appendChild(document.createTextNode(ln))})}
