@@ -19,9 +19,6 @@ app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && con
 
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
-// Cloudflare Workers WebCrypto rejects PBKDF2 iteration counts above 100,000.
-// Keep registration and login on the same runtime-supported work factor.
-const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
 // Neon Free currently includes 1 GB of Postgres storage per project.
 // This provider default can be overridden for a different plan with ADMIN_STORAGE_LIMIT_BYTES.
 const NEON_FREE_DATABASE_LIMIT_BYTES = 1_000_000_000
@@ -75,7 +72,7 @@ app.use('/api/*', async (c,next) => {
   const account=accountRows[0] as {email:string;role:string;status:string;token_version:number}|undefined
   if(!account||account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   if(Number(account.token_version??0)!==Number(payload.ver??0))return c.json({error:'登录已在其他位置终止，请重新登录'},401)
-  c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role==='admin'&&account.email===PLATFORM_ADMIN_EMAIL?'admin':'user')
+  c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role)
   await next()
 })
 app.get('/api/health', async c => {
@@ -116,7 +113,7 @@ app.post('/api/auth/register', async c => {
     const pw = await passwordHash(password, salt)
     stage = 'password_hash_encode'
     stage = 'database_insert'
-    const role=email===PLATFORM_ADMIN_EMAIL?'admin':'user'
+    const role='user'
     const rows = await sql`insert into users(email,password_hash,password_salt,role,professional_identity) values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity}) returning id,email,role,professional_identity,status,project_limit,token_version,created_at`
     const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number}
     if (!user?.id) throw new Error('User insert returned no row')
@@ -156,7 +153,7 @@ app.post('/api/auth/login', async c => {
   const check=await passwordHash(password,unb64(user.password_salt))
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
-  const role=email===PLATFORM_ADMIN_EMAIL?'admin':'user'
+  const role=user.role
   if(role!==user.role) await sqlFor(c.env)`update users set role=${role},updated_at=now() where id=${user.id}`
   // Every successful login advances the account session version. All previously issued
   // tokens (on desktop, mobile, tablet, or another browser) become invalid immediately.
