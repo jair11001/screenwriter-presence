@@ -1,8 +1,9 @@
 import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 const root = new URL("../", import.meta.url);
-const [ui, worker, templateRegistrySource, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
+const [ui, css, worker, templateRegistrySource, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
+  readFile(new URL("public/css/app.css", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
   readFile(new URL("shared/project-material-templates.ts", root), "utf8"),
   readFile(new URL("data/film-festivals.json", root), "utf8").then(JSON.parse),
@@ -136,7 +137,7 @@ assert.ok(ui.includes('id="admin-nav" data-view="s-admin"'), "admin navigation e
 assert.ok(ui.includes("function openAdminDashboard()"), "admin dashboard UI exists");
 assert.ok(ui.includes("function startPresenceHeartbeat()"), "online presence heartbeat is enabled");
 assert.ok(ui.includes("festival-edition-meta") && ui.includes("festival-film-grid"), "festival detail uses responsive edition and film cards");
-assert.ok(ui.includes("library-policy-grid") && ui.includes("library-overview-grid"), "library uses grouped policy and overview layouts");
+assert.ok(css.includes("library-policy-grid") && css.includes("library-overview-grid"), "library uses grouped policy and overview layouts");
 
 for (const id of ["cannes","berlin","venice"]) {
   const festival = festivals.festivals.find(f => f.id === id);
