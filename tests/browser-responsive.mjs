@@ -771,7 +771,8 @@ try {
           const meta = Array.from(editor.querySelectorAll('.wb-meta-grid label'))
           const table = editor.querySelector('.wb-data-table')
           const wrap = editor.querySelector('.wb-table-wrap')
-          const rows = Array.from(editor.querySelectorAll('.wb-data-table tbody tr'))
+          const rows = Array.from(editor.querySelectorAll('.wb-data-table tbody tr[data-row]'))
+          const guidanceRow = editor.querySelector('.wb-guidance-row')
           return {
             width: editor.clientWidth,
             scrollWidth: editor.scrollWidth,
@@ -785,6 +786,7 @@ try {
             rowCount: rows.length,
             rowWidths: rows.map(row => row.getBoundingClientRect().width),
             rowDisplay: rows[0] ? getComputedStyle(rows[0]).display : '',
+            guidanceRowDisplay: guidanceRow ? getComputedStyle(guidanceRow).display : '',
             cellCount: rows[0]?.querySelectorAll('td').length || 0,
             cellLabels: rows[0] ? Array.from(rows[0].querySelectorAll('td')).map(cell => getComputedStyle(cell, '::before').content) : [],
           }
@@ -801,6 +803,8 @@ try {
         assert.ok(sheet.rowWidths.every(rowWidth => rowWidth > 0),
           'production worksheet rows must remain laid out at ' + width + 'px')
         if (width <= 760) {
+          assert.equal(sheet.guidanceRowDisplay, 'flex',
+            'the guidance row must remain a horizontally scrollable hint strip on mobile at ' + width + 'px')
           assert.equal(sheet.rowDisplay, 'grid',
             'production table rows must become compact field cards on mobile at ' + width + 'px')
           assert.ok(sheet.cellLabels.every(label => label && label !== 'none'),
