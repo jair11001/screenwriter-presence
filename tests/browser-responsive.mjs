@@ -80,7 +80,7 @@ try {
         body: JSON.stringify(payload),
       })
     }
-    const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 6 }
+    const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 3, referralCode: 'QA1234567890', referralRewardCount: 0 }
 
     if (path === '/api/auth/login' && method === 'POST') {
       if (body.email !== QA_ACCOUNT.email || body.password !== QA_ACCOUNT.password) {
@@ -360,6 +360,17 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
+  assert.equal(await page.locator('#copy-invite-link').count(), 0, 'project archive must not contain referral actions')
+  assert.doesNotMatch(await page.locator('#hc').textContent(), /邀请奖励|邀请码/, 'project archive summary must not show referral information')
+  await page.locator('#my-account-nav').click()
+  await page.waitForSelector('#s-account:not([hidden])', { timeout: 5_000 })
+  assert.equal(await page.locator('#account-content').getByText(QA_ACCOUNT.email).count(), 1, 'my page must display the signed-in email')
+  assert.equal(await page.locator('#account-content').getByText('QA1234567890').count(), 1, 'my page must display the personal referral code')
+  assert.match(await page.locator('#account-content').textContent(), /0\s*\/\s*3/, 'my page must display referral reward progress')
+  assert.ok(await page.locator('#account-copy-invite').isVisible(), 'my page must expose a copy-invite-link action')
+  assert.equal(await page.locator('#my-account-nav').getAttribute('class'), 'on', 'my navigation item must show its active state')
+  await page.locator('[data-view="s-home"]').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
   assert.equal(await page.locator('#lastw').count(), 0, 'home must remove recent creation')
   assert.equal(await page.locator('#np').count(), 0, 'home must remove secondary new-story action')
   assert.equal(await page.locator('#hr').count(), 0, 'home must remove refresh action')
@@ -932,6 +943,7 @@ try {
     ['s-storyboard', '#s-storyboard'],
     ['s-festivals', '#s-festivals'],
     ['s-achievements', '#s-achievements'],
+    ['s-account', '#s-account'],
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
