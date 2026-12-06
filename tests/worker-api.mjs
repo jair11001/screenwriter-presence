@@ -250,7 +250,10 @@ assert.equal(accountDeletion.status,200,'an authenticated ordinary user can perm
 assert.deepEqual(await accountDeletion.json(),{ok:true,permanentlyDeleted:true})
 const deletedAccountSession = await app.request('/api/auth/me',{headers:{authorization:'Bearer '+successfulLoginBody.token}},authEnv)
 assert.equal(deletedAccountSession.status,401,'account deletion immediately invalidates the active session')
-console.log('Worker auth round-trip passed: register, login, session revocation, account deletion, signed token, /auth/me, email normalization, and bad-password rejection.')
+const reRegistrationResponse=await app.request('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'writer@example.com',password:'correct-horse-battery-staple',professionalIdentity:'在职编剧',termsAccepted:true,privacyAccepted:true,termsVersion:'2026-12-06-v1',privacyVersion:'2026-12-06-v1'})},authEnv)
+assert.equal(reRegistrationResponse.status,201,'the same email must be available for registration after permanent account deletion')
+assert.equal((await reRegistrationResponse.json()).user.email,'writer@example.com')
+console.log('Worker auth round-trip passed: register, login, session revocation, account deletion, same-email re-registration, signed token, /auth/me, and bad-password rejection.')
 
 
 authUser = null
