@@ -81,6 +81,11 @@ await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: tru
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 
+const achievementCatalogue = JSON.parse(await readFile(resolve(output, 'data/achievement-awards.json'), 'utf8'))
+if (achievementCatalogue.schemaVersion !== 1 || achievementCatalogue.awards?.length !== 24 || new Set(achievementCatalogue.awards.map(item => item.id)).size !== 24 || new Set(achievementCatalogue.awards.map(item => item.kind)).size !== 24) {
+  throw new Error('The on-demand achievement award catalogue is incomplete or contains duplicate identifiers.')
+}
+
 const publicFestivalIndexPath = resolve(output, 'data/film-festivals-index.json')
 const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, 'utf8'))
 delete publicFestivalIndex.coverageNote
