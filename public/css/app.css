@@ -1297,7 +1297,8 @@ body.app-boot #skin-switch{display:none}
 }
 @media(max-width:760px){
  #s-auth .login-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:stretch;min-height:100dvh;padding:18px 14px calc(20px + env(safe-area-inset-bottom))}
- #s-auth .login-brand{display:none!important}
+ #s-auth .login-scene-left,#s-auth .login-brand-copy{display:none!important}
+ #s-auth .login-brand{display:flex!important;grid-column:1;grid-row:1;width:100%;min-height:calc(100dvh - 38px - env(safe-area-inset-bottom));padding:0;border:0;justify-content:center;gap:0}
  #s-auth #login-auth-panel{grid-column:1;grid-row:1;width:100%;min-height:calc(100dvh - 38px - env(safe-area-inset-bottom));padding:0;align-items:center;justify-content:center}
  #s-auth #login-auth-panel .formside{width:100%;max-width:460px}
  #s-auth #login-auth-panel .card{padding:24px 20px}
