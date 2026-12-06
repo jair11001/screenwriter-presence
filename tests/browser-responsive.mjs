@@ -382,6 +382,21 @@ try {
   await page.locator('[data-special="pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden])', { timeout: 5_000 })
   await page.waitForFunction(() => wbData.pitch.projectTitle === '创投归档测试')
+  // Restore the isolated fixture to its clean baseline so subsequent tests can
+  // independently verify autosave and empty-workspace behavior.
+  qaState.workbench = { production: {}, pitch: {} }
+  qaState.workbenchHistory = {}
+  qaState.workbenchWrites.length = 0
+  await page.evaluate(() => {
+    wbLoaded.production = false
+    wbLoaded.pitch = false
+    wbPersisted.production = false
+    wbPersisted.pitch = false
+    wbData.production = { sheets: [], activeId: '', projectId: '', composerCategory: '电影',
+      composerTemplateId: '', mode: 'platform', customCategory: '电影', customProjectName: '',
+      archiveSavedAt: '', archiveTitle: '' }
+    wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
+  })
 
   // A storyboard project opens directly in the storyboard workspace.
   qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
