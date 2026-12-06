@@ -378,6 +378,10 @@ try {
   assert.equal(await page.locator('#my-account-nav').textContent(), '我的账户', 'account navigation must use the updated label')
   assert.match(await page.locator('#s-account h1').textContent(), /我的账户/, 'account page heading must use the updated label')
   assert.ok(await page.locator('#account-delete').isVisible(), 'ordinary account must expose self-service deletion')
+  let accountDeletionWarning = ''
+  page.once('dialog', async dialog => { accountDeletionWarning = dialog.message(); await dialog.dismiss() })
+  await page.locator('#account-delete').click()
+  assert.match(accountDeletionWarning, /^请您检查并导出所有项目内容，本邮箱在注销后仍旧可以重新注册，但当下内容无法恢复，祝您工作顺利！/, 'account deletion must show the exact irreversible warning before deleting data')
   assert.match(await page.locator('#account-content').textContent(), /如您有对平台的建议或内容合作，请联系/, 'account footer must use the new collaboration contact copy')
   assert.equal(await page.locator('#my-account-nav').getAttribute('class'), 'on', 'my navigation item must show its active state')
   await page.locator('[data-view="s-home"]').click()
