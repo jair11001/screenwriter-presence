@@ -391,7 +391,7 @@ function renderScreenwritingLibrary(data){
  var root=$("resource-content");root.replaceChildren();
  var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[];
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
- toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>'+policies.length+'</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>'+books.length+'</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>'+writers.length+'</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
+ toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>'+policies.length+'</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>'+books.length+'</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>'+writers.length+'</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">剧本原文 <small>5</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">格式规范 <small>7</small></button><button type="button" data-library-tab="processArchives" role="tab" aria-selected="false">创作档案 <small>4</small></button><button type="button" data-library-tab="rightsResources" role="tab" aria-selected="false">法律权益 <small>5</small></button><button type="button" data-library-tab="industryLinks" role="tab" aria-selected="false">行业对接 <small>3</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">叙事工具 <small>4</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);
  var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
@@ -443,10 +443,24 @@ function renderScreenwritingLibrary(data){
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);writerPanel.appendChild(section);
  });root.appendChild(writerPanel);
- var panels={policy:policyPanel,books:bookPanel,writers:writerPanel},active="policy";
+ var modulePanels={};
+ (data.modules||[]).forEach(function(module){
+  var panel=document.createElement("section");panel.className="library-panel library-module-panel";panel.dataset.panel=module.id;panel.hidden=true;
+  var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3><p>'+esc(module.description||"")+'</p></div>';panel.appendChild(head);
+  (module.items||[]).forEach(function(item,index){
+   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")).toLowerCase();
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(index+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
+   var body=document.createElement("div");body.className="library-module-body";body.innerHTML='<p>'+esc(item.summary||"")+'</p>'+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"")+(item.sourceUrl?'<a href="'+esc(item.sourceUrl)+'" target="_blank" rel="noopener noreferrer">资料来源 ↗</a>':"");
+   card.appendChild(body);panel.appendChild(card);
+  });
+  root.appendChild(panel);modulePanels[module.id]=panel;
+ });
+ var panels={policy:policyPanel,books:bookPanel,writers:writerPanel};
+ Object.keys(modulePanels).forEach(function(key){panels[key]=modulePanels[key]});
+ var active="policy";
  function applySearch(){
   var q=search.value.trim().toLowerCase(),panel=panels[active],items=panel.querySelectorAll("[data-search]"),shown=0;
-  items.forEach(function(item){var match=!q||item.dataset.search.indexOf(q)>=0;item.hidden=!match;if(match&&item.matches(".library-policy-card,.library-book,.library-writer"))shown++});
+  items.forEach(function(item){var match=!q||item.dataset.search.indexOf(q)>=0;item.hidden=!match;if(match&&item.matches(".library-policy-card,.library-book,.library-writer,.library-module-card"))shown++});
   panel.querySelectorAll(".library-category-block,.library-writer-group").forEach(function(group){var visible=group.querySelectorAll(".library-policy-card:not([hidden]),.library-writer:not([hidden])").length;group.hidden=!!q&&!visible});
   resultCount.hidden=!q;resultCount.textContent=q?"找到 "+shown+" 项匹配资料":"";
   var empty=panel.querySelector(".library-empty");if(!shown){if(!empty){empty=document.createElement("p");empty.className="library-empty";empty.textContent="没有找到匹配资料，请调整关键词。";panel.appendChild(empty)}}else if(empty)empty.remove();
@@ -455,7 +469,7 @@ function renderScreenwritingLibrary(data){
   var button=e.target.closest("[data-library-tab]");if(!button)return;active=button.dataset.libraryTab;
   Object.keys(panels).forEach(function(key){panels[key].hidden=key!==active});
   this.querySelectorAll("[data-library-tab]").forEach(function(b){var on=b.dataset.libraryTab===active;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
-  search.value="";applySearch();search.placeholder=active==="policy"?"检索政策名称、主管部门或关键词":active==="books"?"检索著作、作者或写作方法":"检索编剧姓名、作品或创作方法";
+  search.value="";applySearch();search.placeholder=active==="policy"?"检索政策名称、主管部门或关键词":active==="books"?"检索著作、作者或写作方法":active==="writers"?"检索编剧姓名、作品或创作方法":"检索本模块标题、类型、字段或说明";
  });
  var search=root.querySelector("#library-search");search.addEventListener("input",applySearch);
 }
