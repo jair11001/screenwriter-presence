@@ -273,7 +273,7 @@ try {
    assert.ok(loginPoster.src.startsWith('/fengmian/'), 'login must load a real WebP poster from the fengmian asset directory')
    assert.notEqual(loginPoster.display, 'none', 'desktop login poster must not be hidden by CSS')
    assert.equal(loginPoster.visibility, 'visible', 'desktop login poster must remain visible')
-   assert.ok(loginPoster.opacity >= 0.5, 'desktop login poster must be visually distinct from the paper')
+   assert.ok(loginPoster.opacity >= 0.4 && loginPoster.opacity <= 0.5, 'desktop login poster must remain subdued like an aged film print')
    assert.ok(loginPoster.width > 100 && loginPoster.height >= loginPoster.panelHeight * 0.95, 'desktop login poster must cover the A4 page so the full poster composition can fade downward')
    assert.match(loginPoster.mask, /gradient/i, 'login poster must fade smoothly into the A4 paper')
   assert.deepEqual(await page.evaluate(() => [...new Set(CLASSIC_SCENES.map(scene => scene.title))]), ['《阳光灿烂的日子》','《牯岭街少年杀人事件》','《悲情城市》','《霸王别姬》','《小城之春》','《立春》','《白鹿原》','《孔雀》','《大象席地而坐》','《诗》','《寄生虫》','《任逍遥》','《夜宴》'], 'unified library must contain all thirteen film titles and exclude 《卧虎藏龙》')
