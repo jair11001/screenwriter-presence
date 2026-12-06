@@ -861,7 +861,7 @@ try {
         assert.equal(toolbarMetrics.fieldDisplay, 'grid',
           'mobile pitch filters must stack vertically instead of becoming a clipped horizontal strip')
         assert.equal(toolbarMetrics.fieldColumns, 1, 'mobile pitch filters must use one column')
-        assert.equal(toolbarMetrics.labels.length, 3, 'all three pitch filters must remain present')
+        assert.equal(toolbarMetrics.labels.length, 2, 'only the brand and category pitch filters must remain present')
         assert.ok(toolbarMetrics.labels.every(label => label.width > 0 &&
           label.left >= toolbarMetrics.fields.left - 1 && label.right <= toolbarMetrics.fields.right + 1),
           'all pitch filters must fit inside the mobile toolbar')
