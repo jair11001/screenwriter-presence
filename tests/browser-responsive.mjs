@@ -803,7 +803,7 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].type, 'scene')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[2], '旧矿区外沿', 'scene details must persist with the scene bar')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][1].values[5], '镜头内容 QA', 'shot content must map to the correct normal field')
-  assert.deepEqual(await page.locator('#sb-export-format option').evaluateAll(nodes => nodes.map(node => node.value)), ['csv','pdf','docx'], 'storyboard export must offer table, PDF and Word formats')
+  assert.deepEqual(await page.locator('#sb-export-format option').evaluateAll(nodes => nodes.map(node => node.value)), ['xlsx','pdf','docx'], 'storyboard export must offer table, PDF and Word formats')
   let storyboardSavePrompt = ''
   page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sb-version').click()
