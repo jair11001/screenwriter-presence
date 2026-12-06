@@ -2262,7 +2262,7 @@ pa.addEventListener("click",function(e){
   if(a.handle.hasPointerCapture&&a.handle.hasPointerCapture(e.pointerId))try{a.handle.releasePointerCapture(e.pointerId)}catch(_){}
   if(a.changed){
    SB.shots=[].slice.call(root.querySelectorAll(".sb-row")).map(function(row){return{type:row.dataset.kind,values:[].slice.call(row.querySelectorAll("input,textarea")).map(function(el){return el.value})}});
-   sbRenumberShots();sbRender();sbQueueSave();sbStatus("镜头顺序与镜号已更新，正在保存…");
+   sbRenumberShots();sbRender();sbQueueSave();sbStatus("场次与镜头顺序已更新，正在保存…");
   }
  }
  root.addEventListener("pointerdown",function(e){
