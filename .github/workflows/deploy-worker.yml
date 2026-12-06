@@ -29,7 +29,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          # Deploy the current main branch so post-merge QA/deployment fixes are included.
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v5
