@@ -172,7 +172,7 @@ const achievementCatalogue = JSON.parse(await readFile(new URL('../public/data/a
 assert.equal(achievementCatalogue.schemaVersion, 1, 'the external achievement catalogue must have a supported schema')
 const achievementAwards = achievementCatalogue.awards
 assert.equal(achievementAwards.length, 24, 'the achievement catalogue must retain all 24 award entries')
-assert.ok(html.includes('loadAchievementAwards()') && html.includes('./data/achievement-awards.json') && !html.includes('var ACHIEVEMENT_AWARDS=['), 'award catalogue must load on demand rather than remain embedded in HTML')
+assert.ok(html.includes('loadAchievementAwards()') && html.includes('./data/achievement-awards.json') && !html.includes('{id:"cannes",name:'), 'award catalogue must load on demand rather than remain embedded in HTML')
 const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol){')
 const trophyEnd = appScript.indexOf('function openAchievementEditor(', trophyStart)
 const trophySvg = vm.runInNewContext(appScript.slice(trophyStart, trophyEnd) + '\nachievementTrophySvg')
