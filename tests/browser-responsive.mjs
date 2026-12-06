@@ -751,20 +751,24 @@ try {
   await page.locator('#sb-layout-mode').selectOption('normal')
   await page.locator('#sb-open').click()
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
-  assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场次','内外景','地点','时间','画幅','帧率'], 'first storyboard row must be the six-field scene bar')
+  assert.deepEqual(await page.locator('#sb-rows .sb-scene [aria-label="内外景"] option').evaluateAll(nodes => nodes.map(node => node.value)), ['', '内景', '外景'], 'scene interior/exterior must be a compact dropdown')
+  assert.deepEqual(await page.locator('#sb-rows .sb-scene [aria-label="帧率"] option').evaluateAll(nodes => nodes.map(node => node.textContent)), ['帧率','12 fps','16 / 18 fps','23.976 fps / 24 fps','25 fps','29.97 fps / 30 fps','48 fps','50 fps','59.94 fps / 60 fps','120 fps','240 fps'], 'frame-rate dropdown must use concise numeric labels')
   await page.locator('#sb-add').click()
   await page.waitForTimeout(1_200)
   assert.equal(qaState.materialCreates.length, 1, 'empty storyboard rows must not create a cloud material')
   assert.equal(await page.locator('#sb-rows .sb-scene').count(), 1, 'a new storyboard must begin with one scene bar')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').count(), 1, 'adding a shot must create one normal storyboard row')
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','景别','运动方式','角度','画面内容','光线','声音','备注'], 'normal storyboard must include scene number before shot number')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="场号"]').inputValue(), '1')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="镜号"]').inputValue(), '01')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="镜号"]').getAttribute('placeholder'), '镜号', 'first shot row must show its field hint')
   await page.locator('#sb-add').click()
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').nth(1).locator('input,textarea').evaluateAll(nodes => nodes.filter(node => node.getAttribute('placeholder')).length), 0, 'later shot rows must not show field hints')
+  await page.locator('#sb-rows .sb-scene [aria-label="内外景"]').selectOption('外景')
+  await page.locator('#sb-rows .sb-scene [aria-label="帧率"]').selectOption('25 fps')
   await page.locator('#sb-rows .sb-scene [aria-label="地点"]').fill('旧矿区外沿')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="画面内容"]').first().fill('镜头内容 QA')
   await page.locator('#sb-add-scene').click()
@@ -801,9 +805,15 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.v, 4, 'storyboard must persist the scene-aware schema version')
   assert.equal(qaState.materialCreates[1].body.contentJson.mode, 'normal')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].type, 'scene')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[1], '外景', 'scene type must persist from its dropdown')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[5], '25 fps', 'frame rate must persist from its dropdown')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[2], '旧矿区外沿', 'scene details must persist with the scene bar')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][1].values[5], '镜头内容 QA', 'shot content must map to the correct normal field')
-  assert.deepEqual(await page.locator('#sb-export-format option').evaluateAll(nodes => nodes.map(node => node.value)), ['xlsx','pdf','docx'], 'storyboard export must offer table, PDF and Word formats')
+  await page.locator('#sb-export').click()
+  assert.equal(await page.locator('#sb-export-xlsx').isVisible(), true, 'export menu must expose the Excel table action')
+  assert.equal(await page.locator('#sb-export-docx').isVisible(), true, 'export menu must expose the Word action')
+  assert.equal(await page.locator('#sb-export-pdf').isVisible(), true, 'export menu must expose the PDF/print action')
+  await page.locator('#sb-export-cancel').click()
   let storyboardSavePrompt = ''
   page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sb-version').click()
@@ -821,7 +831,9 @@ try {
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
   await page.locator('#sb-add').click()
   assert.equal(await page.locator('#sb-rows .sb-shot-entry .sb-cell').count(), 23, 'industrial storyboard must expose all 23 specified shot fields, including scene number and shot number')
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="画面草图"]').isEditable(), false, 'industrial storyboard sketch field must remain visible but read-only')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="画面草图"]').getAttribute('placeholder'), '画面草图，可导出后上传', 'industrial storyboard sketch field must show the export/upload instruction')
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
@@ -846,10 +858,12 @@ try {
   assert.notEqual(openCallGlow.shadow,'none','currently open submissions must retain a restrained green halo')
   assert.equal(openCallGlow.textShadow,'none','open status must avoid fluorescent text glow')
   assert.equal(openCallGlow.animation,'none','open status must remain constantly lit without blinking')
-  assert.equal(openCallGlow.color,'rgb(197, 214, 200)','open status must use a muted jade-green text color')
+  assert.equal(openCallGlow.color,'rgb(224, 238, 226)','open status must use the brighter, low-saturation green text color')
   await page.locator('[data-view="s-resources"]').click()
   await page.waitForSelector('#resource-content .library-tabs', { timeout: 15_000 })
-  const resourceSites = await page.locator('.library-module-resources a').evaluateAll(nodes=>nodes.map(node=>new URL(node.href).hostname))
+  const resourceSites = await page.locator('.library-inline-source').evaluateAll(nodes=>nodes.map(node=>new URL(node.href).hostname))
+  assert.ok(await page.locator('.library-module-card .library-module-body .library-inline-source').count()>0,'module website links must appear inside the corresponding resource cards')
+  assert.equal(await page.locator('.library-card-index,.library-index,.library-category-heading>span').count(),0,'library tabs, category headings and cards must not display serial numbers')
   assert.equal(new Set(resourceSites).size,resourceSites.length,'each reference website must appear only once in the library')
   assert.ok(resourceSites.filter(host=>/\.cn$/.test(host)).length>resourceSites.filter(host=>!/\.cn$/.test(host)).length,'Chinese professional and official sources must outnumber foreign websites')
   await page.locator('[data-library-tab="formatTools"]').click()
@@ -1064,7 +1078,8 @@ try {
             fields: bounds(fields),
             actionWidth: actions.clientWidth,
             actionScrollWidth: actions.scrollWidth,
-            buttons: Array.from(actions.querySelectorAll('button')).map(button => ({ ...bounds(button), visible: button.getBoundingClientRect().height > 0 })),
+            buttons: Array.from(actions.querySelectorAll('button')).map(button => ({ ...bounds(button), top: button.getBoundingClientRect().top, visible: button.getBoundingClientRect().height > 0 })),
+            actionColumns: getComputedStyle(actions).gridTemplateColumns.split(' ').length,
             actionBounds: bounds(actions),
           }
         })
@@ -1076,6 +1091,8 @@ try {
           label.left >= toolbarMetrics.fields.left - 1 && label.right <= toolbarMetrics.fields.right + 1),
           'all pitch filters must fit inside the mobile toolbar')
         assert.equal(toolbarMetrics.buttons.length, 4, 'mobile pitch toolbar must show save, Word export, print and history actions')
+        assert.equal(toolbarMetrics.actionColumns, 2, 'pitch actions must use two columns')
+        assert.equal(new Set(toolbarMetrics.buttons.map(button => Math.round(button.top))).size, 2, 'pitch actions must occupy exactly two rows')
         assert.ok(toolbarMetrics.buttons.every(button => button.visible &&
           button.left >= toolbarMetrics.actionBounds.left - 1 && button.right <= toolbarMetrics.actionBounds.right + 1),
           'all pitch actions must be visible inside the mobile toolbar')
