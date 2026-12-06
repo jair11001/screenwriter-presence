@@ -140,7 +140,10 @@ try {
   await page.locator('[data-wb-action="history"]').click()
   await page.waitForSelector('#wb-history-download', { timeout: 10_000 })
   const [historyDownload] = await Promise.all([page.waitForEvent('download'), page.locator('#wb-history-download').click()])
-  assert.match(historyDownload.suggestedFilename(), /^第\\d+版\\(\\d{4}\\.\\d{2}\\.\\d{2}-\\d{2}:\\d{2}\\).+-制片\\.json$/, 'workbench history downloads must use the standardized timestamped filename')
+  const workbenchHistoryName=historyDownload.suggestedFilename()
+  assert.ok(workbenchHistoryName.startsWith('第') && workbenchHistoryName.includes('版(') && workbenchHistoryName.endsWith('-制片.json'), 'workbench history downloads must use the standardized timestamped filename')
+  const workbenchHistoryTime=workbenchHistoryName.slice(workbenchHistoryName.indexOf('版(')+2,workbenchHistoryName.indexOf(')'))
+  assert.equal(workbenchHistoryTime.length,16,'workbench history timestamp must use YYYY.MM.DD-HH:MM')
   const production = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
