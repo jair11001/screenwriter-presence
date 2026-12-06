@@ -380,7 +380,7 @@
       "category": "国家级电影奖项",
       "tier": "中国重要奖项",
       "startYear": 1981,
-      "intro": "中国电影专业奖项之一，覆盖故事片、纪录片、科教片、美术片及创作部门。可结合奖项设置、评审机制、参评范围和获奖作品类型，观察其对年度创作及幕后工种的评价尺度。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+      "intro": "中国电影金鸡奖创办于1981年，由中国文联和中国电影家协会主办，是全国性电影专业评奖。它以专家评审为主要机制，名称来自创办年份为农历鸡年，奖项覆盖故事片、中小成本故事片、儿童片、纪录／科教片、戏曲片、动画片，以及导演、编剧、表演、摄影、美术、音乐、录音和剪辑等工种。金鸡奖的特点是把影片整体成就与幕后专业贡献并置，记录中国电影创作和工业分工的变化。谢晋、张艺谋、陈凯歌、贾樟柯等导演及鲁彦周、芦苇、王兴东等编剧的作品曾进入其重要获奖与评审史。它与百花奖共同构成中国电影评价体系中专业判断和观众反馈的两条重要线索。",
       "officialUrl": "https://www.cfa.org.cn/",
       "awards": [
         {
@@ -396,10 +396,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "谢晋",
+              "writer": "鲁彦周",
+              "synopsis": "1978年，宋薇从周瑜贞口中得知，昔日恋人罗群仍因错划右派而困顿。她顶住丈夫吴遥的阻挠追查旧案；与罗群患难相守的冯晴岚，却在平反消息到来前后病逝。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+              "status": "winner"
             },
             {
               "title": "巴山夜雨",
@@ -407,10 +408,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "吴永刚、吴贻弓",
+              "writer": "叶楠",
+              "synopsis": "被关押多年的诗人秋石遭押解登上一艘驶向武汉的客轮。船舱里身份各异的旅客在一昼夜相处中逐渐理解彼此，秋石救下投江的杏花，也让押解他的女干部重新审视自己的信念。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+              "status": "winner"
             }
           ]
         },
@@ -419,7 +421,7 @@
           "edition": "第2届（1982）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1982/02/19/4/",
           "films": [
             {
               "title": "邻居",
@@ -427,10 +429,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "郑洞天、徐谷明",
+              "writer": "马林、朱枚、达江复",
+              "synopsis": "影片以建工学院职工宿舍楼的日常生活为中心，呈现老干部、知识分子、工人和青年等六户人家的处境，围绕住房紧张、公共厨房和干部作风等问题展开。",
+              "sourceUrl": "https://rmrb.zhouenlai.info/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%881946-2003%EF%BC%89/1982/01/1982-01-03.htm",
+              "status": "winner"
             }
           ]
         },
@@ -439,7 +442,7 @@
           "edition": "第3届（1983）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1983/03/15/1/",
           "films": [
             {
               "title": "人到中年",
@@ -447,10 +450,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "王启民、孙羽",
+              "writer": "谌容",
+              "synopsis": "眼科医生陆文婷长期承担繁重的医疗工作与家庭责任，在工作和生活的双重压力下突发心肌梗塞。丈夫傅家杰和同事守在病床前，影片由此呈现中年知识分子的劳动、家庭负担与现实处境。",
+              "sourceUrl": "https://cn.govopendata.com/renminribao/1983/02/14/4/",
+              "status": "winner"
             },
             {
               "title": "骆驼祥子",
@@ -458,10 +462,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "凌子风",
+              "writer": "老舍、凌子风",
+              "synopsis": "旧北京车夫祥子靠拉车攒钱买下自己的车，却接连遭遇兵乱、敲诈与生活变故。婚姻和接踵而来的失去逐渐击垮他的希望，他从勤劳自立走向沉沦。",
+              "sourceUrl": "https://www.cfa.org.cn/cfa/gz/dymlcx/dy/2023060216162140383/index.html",
+              "status": "winner"
             }
           ]
         },
@@ -478,10 +483,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "胡炳榴",
+              "writer": "王一民",
+              "synopsis": "乡村船工余木生与妻子陶春过着俭朴平静的生活。陶春习惯把钱和心思都留给丈夫、孩子，直到她因腹痛住院并被确诊患癌，木生才意识到自己长期忽略了妻子的愿望。陶春想去山那边看火车，影片以她坐上独轮车、远处传来汽笛声作结。",
+              "sourceUrl": "https://cn.govopendata.com/renminribao/1984/02/20/7/",
+              "status": "winner"
             }
           ]
         },
@@ -498,10 +504,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "陆小雅",
+              "writer": "陆小雅",
+              "synopsis": "中学生安然个性直率，常因不肯随波逐流而与班主任、班干部发生摩擦。姐姐安静试图理解她，也介入她与老师之间的误会；围绕评选“三好学生”和一件红衬衫，家庭成员对成长、规训与诚实产生不同看法。",
+              "sourceUrl": "https://ent.sina.com.cn/x/2005-03-10/1511673714.html",
+              "status": "winner"
             }
           ]
         },
@@ -510,7 +517,7 @@
           "edition": "第6届（1986）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://rmrb.zhouenlai.info/人民日报（1946-2003）/1986/1986-06-17.htm",
           "films": [
             {
               "title": "野山",
@@ -518,10 +525,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "颜学恕",
+              "writer": "颜学恕、竹子、贾平凹",
+              "synopsis": "秦岭深处的鸡窝洼村里，复员军人禾禾不断尝试烧砖、养鱼等新营生，希望改变生活；灰灰安于现状，妻子桂兰却盼着日子有变化。两户人家的婚姻与生计在农村改革的背景下发生转折。",
+              "sourceUrl": "https://ent.sina.com.cn/m/2008-12-09/16372287909.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -530,7 +538,7 @@
           "edition": "第7届（1987）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1988/01/15/3/",
           "films": [
             {
               "title": "孙中山",
@@ -538,10 +546,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "丁荫楠",
+              "writer": "贺梦凡、张磊",
+              "synopsis": "影片以孙中山的革命活动为主线，从兴中会成立、广州起义和惠州起义，写到辛亥革命、民国建立及其此后为革命理想奔走的一生。",
+              "sourceUrl": "https://www.1905.com/mdb/film/62155/",
+              "status": "winner"
             },
             {
               "title": "芙蓉镇",
@@ -549,10 +558,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "谢晋",
+              "writer": "阿城、谢晋",
+              "synopsis": "湘西小镇上，靠卖米豆腐谋生的胡玉音因时代运动遭受打击，与被下放的秦书田相识相爱。两人在多年苦难中相互扶持，直到社会环境改变后重新开始生活。",
+              "sourceUrl": "https://ent.sina.com.cn/x/2005-03-10/1511673714.html",
+              "status": "winner"
             }
           ]
         },
@@ -561,7 +571,7 @@
           "edition": "第8届（1988）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1988/07/04/1/",
           "films": [
             {
               "title": "老井",
@@ -569,10 +579,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "吴天明",
+              "writer": "郑义",
+              "synopsis": "黄土高原老井村长期缺水，青年孙旺泉在家庭责任、个人感情与村庄生计之间作出选择，带领村民寻找科学打井的方法。井下事故带来伤亡，村民仍筹钱继续施工，最终打出水井。",
+              "sourceUrl": "https://ent.sina.com.cn/x/2005-03-10/1511673714.html",
+              "status": "winner"
             },
             {
               "title": "红高粱",
@@ -580,10 +591,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "张艺谋",
+              "writer": "陈剑雨、朱伟、莫言",
+              "synopsis": "影片以孙辈的回忆展开，讲述抗战时期高密东北乡里“我奶奶”与“我爷爷”的相遇，以及他们经营酒坊、面对日军侵略并投身抵抗的经历。",
+              "sourceUrl": "https://ent.sina.com.cn/x/2005-03-10/1511673714.html",
+              "status": "winner"
             }
           ]
         },
@@ -600,7 +612,7 @@
           "edition": "第10届（1990）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1990/11/04/1/",
           "films": [
             {
               "title": "开国大典",
@@ -608,10 +620,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "李前宽、肖桂云",
+              "writer": "张天民、张笑天、刘星、郭晨",
+              "synopsis": "影片以1949年中国政治与军事局势的变化为背景，从三大战役结束、北平和平解放和渡江战役，推进到南京解放及中华人民共和国开国大典，呈现新政权建立前后的历史进程。",
+              "sourceUrl": "https://www.firstfilm.org.cn/movies/film-library/%E5%BC%80%E5%9B%BD%E5%A4%A7%E5%85%B8/",
+              "status": "winner"
             }
           ]
         },
@@ -620,7 +633,7 @@
           "edition": "第11届（1991）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1991/09/09/4/",
           "films": [
             {
               "title": "焦裕禄",
@@ -628,10 +641,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "王冀邢",
+              "writer": "方义华",
+              "synopsis": "1962年冬，焦裕禄到河南兰考任职，面对风沙、水涝和盐碱等灾害，深入基层调查并组织群众治理“三害”。在工作压力和病痛加重的情况下，他仍坚持在抗灾一线，直至生命最后时刻。",
+              "sourceUrl": "https://www.firstfilm.org.cn/movies/film-library/%E7%84%A6%E8%A3%95%E7%A6%84/",
+              "status": "winner"
             }
           ]
         },
@@ -640,7 +654,7 @@
           "edition": "第12届（1992）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://www.cflac.org.cn/new_zt/ku/2021/jd100/mtzl/bnfh/202107/t20210701_551637.html",
           "films": [
             {
               "title": "大决战",
@@ -648,10 +662,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "李俊（总导演）、杨光远、蔡继渭、韦廉、景慕逵、翟俊杰",
+              "writer": "李平分、史超、王军",
+              "synopsis": "《大决战》是由《辽沈战役》《淮海战役》《平津战役》组成的系列影片，以1948年至1949年解放战争中的三大战略决战为叙事主体，交织呈现双方统帅部的决策、战役进程与前线官兵的经历。",
+              "sourceUrl": "https://www.cflac.org.cn/new_zt/ku/2021/jd100/mtzl/bnfh/202107/t20210701_551637.html",
+              "status": "winner"
             }
           ]
         },
@@ -660,7 +675,7 @@
           "edition": "第13届（1993）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1993/11/24/1/",
           "films": [
             {
               "title": "秋菊打官司",
@@ -668,10 +683,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "张艺谋",
+              "writer": "刘恒",
+              "synopsis": "西北山村里，秋菊的丈夫因与村长争执被踢伤。秋菊不满足于赔偿，只想讨一句说法，于是挺着孕肚从乡里一路告到县、市和法院。事情在年关前后出现转折，判决送到时，她面对的结果却与最初的诉求并不相同。",
+              "sourceUrl": "https://www.1905.com/mdb/film/62978/",
+              "status": "winner"
             }
           ]
         },
@@ -680,7 +696,7 @@
           "edition": "第14届（1994）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1994/11/10/1/",
           "films": [
             {
               "title": "凤凰琴",
@@ -688,10 +704,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "何群",
+              "writer": "桔生、刘醒龙、卜炎贵",
+              "synopsis": "高考落榜的张英子来到大山深处的界岭小学任教，逐渐认识余校长和几位民办教师的处境。学校条件简陋、教师待遇微薄，孩子们的求学需要与教师们的生活困境交织在一起。",
+              "sourceUrl": "https://www.1905.com/mdb/film/49565/",
+              "status": "winner"
             }
           ]
         },
@@ -700,7 +717,7 @@
           "edition": "第15届（1995）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1995/10/23/4/",
           "films": [
             {
               "title": "被告山杠爷",
@@ -708,10 +725,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "范元",
+              "writer": "毕必成、范元",
+              "synopsis": "四川堆堆坪村的山杠爷办事强硬、深受村民拥戴，却以村规代替法律，私拆信件、捆绑和惩罚村民。一起死亡事件引来检察机关调查，村民对他的拥护与法律对其行为的追究形成冲突，最终山杠爷被带走。",
+              "sourceUrl": "https://www.1905.com/mdb/film/58492/",
+              "status": "winner"
             }
           ]
         },
@@ -728,10 +746,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "叶大鹰",
+              "writer": "芦苇、叶大鹰、张黎",
+              "synopsis": "1940年冬，楚楚和罗小蛮被送到莫斯科近郊的国际儿童院。苏德战争爆发后，两人在夏令营期间失散：楚楚被德军俘获，罗小蛮则在后方辗转求生。战争把两个孩子的命运推向不同方向。",
+              "sourceUrl": "https://www.firstfilm.org.cn/movies/film-library/%E7%BA%A2%E6%A8%B1%E6%A1%83/",
+              "status": "winner"
             }
           ]
         },
@@ -748,10 +767,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "谢晋",
+              "writer": "许鞍华、朱苏进、倪震、宗福先、麦天枢",
+              "synopsis": "清道光年间，鸦片贸易危及清朝财政与社会秩序。林则徐奉命赴广东禁烟，在虎门销烟后，英国发动战争；影片沿着禁烟、交涉、战事和《南京条约》的签订，呈现鸦片战争的历史进程。",
+              "sourceUrl": "https://www.1905.com/mdb/film/50300/",
+              "status": "winner"
             }
           ]
         },
@@ -768,10 +788,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "胡炳榴",
+              "writer": "马卫军",
+              "synopsis": "广州西关，独居老人阿喜婆与外来打工妹珊妹在共同生活中逐渐建立感情。两代人的生活习惯、现实处境和彼此需要在日常相处中慢慢显露，影片以一段邻里关系呈现城市变迁中的人情与归属。",
+              "sourceUrl": "https://action.gzlib.gov.cn/action/web/integral.do?actionCmd=viewSP&id=29386",
+              "status": "winner"
             }
           ]
         },
@@ -780,7 +801,7 @@
           "edition": "第19届（1999）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/1999/10/21/4/",
           "films": [
             {
               "title": "那山那人那狗",
@@ -788,10 +809,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "霍建起",
+              "writer": "思芜",
+              "synopsis": "在大山里做了一辈子乡邮员的父亲即将退休，儿子接过他的邮路。父亲仍不放心，带着老狗陪儿子走完一趟送信路。三天两夜的山路上，父子与沿途村民相遇，长期不善表达的两人逐渐理解了彼此。",
+              "sourceUrl": "https://www.cfa.org.cn/cfa/gz/dymlcx/dy/2023060209593893557/index.html",
+              "status": "winner"
             }
           ]
         },
@@ -800,7 +822,7 @@
           "edition": "第20届（2000）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/2000/11/22/4/",
           "films": [
             {
               "title": "生死抉择",
@@ -808,10 +830,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "于本正",
+              "writer": "贺子壮、宋继高",
+              "synopsis": "北方某省会城市市长李高成回到岗位后，发现曾经任职的中阳纺织厂濒临破产，工人准备请愿。调查逐步揭开企业领导班子的集体腐败，妻子、弟弟和自己尊敬的老上级也牵涉其中，李高成必须在亲情关系与职责之间作出选择。",
+              "sourceUrl": "https://www.1905.com/mdb/film/58493/",
+              "status": "winner"
             },
             {
               "title": "我的父亲母亲",
@@ -819,10 +842,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "张艺谋",
+              "writer": "鲍十",
+              "synopsis": "父亲去世后，儿子回到家乡，听年迈的母亲讲述她与父亲年轻时的相识。村里新来的小学教师骆长余与招娣相爱，招娣以送饭、织红布和远远守候表达心意；当骆长余遭遇变故被带走，她仍沿路追寻，等待多年。",
+              "sourceUrl": "https://www.1905.com/mdb/film/1925396/",
+              "status": "winner"
             },
             {
               "title": "横空出世",
@@ -830,10 +854,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "陈国星",
+              "writer": "陈怀国、彭继超",
+              "synopsis": "抗美援朝战争结束后，冯石将军受命带领部队奔赴西北荒漠，归国科学家陆光达也加入原子弹研制工作。面对苏联专家撤走、技术经验不足和物资匮乏等困难，军人和科研人员在戈壁滩上白手起家，建设核试验基地。",
+              "sourceUrl": "https://m.1905.com/m/film/info/58704.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -842,7 +867,7 @@
           "edition": "第21届（2001）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/2001/10/23/6/",
           "films": [
             {
               "title": "毛泽东在1925",
@@ -850,10 +875,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "张今标",
+              "writer": "颜梅魁",
+              "synopsis": "1925年，毛泽东与杨开慧、毛泽民从长沙回到韶山，开展农民运动。为启发乡亲、组织群众，他们创办农民夜校，并逐步建立农村基层组织，在地方势力的阻挠中推动农民运动。",
+              "sourceUrl": "https://www.bcu.edu.cn/bcujd2021/info/1015/1091.htm",
+              "status": "winner"
             }
           ]
         },
@@ -862,7 +888,7 @@
           "edition": "第22届（2002）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/2002/10/23/4/",
           "films": [
             {
               "title": "美丽的大脚",
@@ -870,10 +896,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "杨亚洲",
+              "writer": "李唯",
+              "synopsis": "西部山村女教师张美丽失去丈夫和孩子后，把心力放在村里的孩子身上。来自北京的志愿者教师夏雨起初难以适应缺水、贫困的乡村生活，在与张美丽和孩子们相处的过程中逐渐改变，也开始重新理解教育与生活。",
+              "sourceUrl": "https://www.cctss.org/task/television/897",
+              "status": "winner"
             },
             {
               "title": "冲出亚马逊",
@@ -881,10 +908,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "宋业明",
+              "writer": "赵峻防、王戈洪",
+              "synopsis": "中国特种兵王晖、胡小龙赴南美洲亚马逊河畔的“猎人学校”接受高强度训练。面对严苛的淘汰规则和不同国家学员的竞争，两人坚持完成训练；当贩毒集团绑架校长女儿、威胁学校时，他们又与各国学员协力营救。",
+              "sourceUrl": "https://www.1905.com/mdb/film/54969/",
+              "status": "winner"
             }
           ]
         },
@@ -893,7 +921,7 @@
           "edition": "第23届（2003）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://cn.govopendata.com/renminribao/2003/11/06/2/",
           "films": [
             {
               "title": "惊涛骇浪",
@@ -901,10 +929,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "翟俊杰",
+              "writer": "柳建伟",
+              "synopsis": "1998年夏天，长江流域遭遇特大洪水。某集团军奉命投入荆江抗洪，军长张子明、团长周尚武以及普通官兵在洪水、堤坝险情和人员转移中面临各自的考验，影片以军民协力抗洪为主线展开。",
+              "sourceUrl": "https://www.1905.com/mdb/film/55160/",
+              "status": "winner"
             },
             {
               "title": "暖",
@@ -912,10 +941,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "霍建起",
+              "writer": "秋实（苏小卫）",
+              "synopsis": "在北京工作的林井河回到阔别十年的乡村，偶遇初恋暖。往事随之展开：暖曾等待剧团小武生进城，也曾相信井河大学毕业后会回来接她；一次秋千意外和两次失约改变了她的人生。如今暖与哑巴丈夫和女儿生活在村里，井河只能面对迟来的歉疚。",
+              "sourceUrl": "https://www.1905.com/mdb/film/55229/info/",
+              "status": "winner"
             }
           ]
         },
@@ -924,7 +954,7 @@
           "edition": "第24届（2004）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://news.sina.com.cn/c/2004-09-20/09243715948s.shtml",
           "films": [
             {
               "title": "美丽上海",
@@ -932,10 +962,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "彭小莲",
+              "writer": "彭小莲、林良忠",
+              "synopsis": "文革中父亲蒙冤去世后，四个子女被迫走上不同的人生道路。多年后，母亲病重，分散在各地的兄妹重新回到上海老宅。旧日家庭创伤、各自的生活困境和彼此间的怨怼，在照料母亲的过程中重新浮现。",
+              "sourceUrl": "https://www.1905.com/mdb/film/46308/",
+              "status": "winner"
             }
           ]
         },
@@ -952,10 +983,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "陆川",
+              "writer": "陆川",
+              "synopsis": "记者尕玉随巡山队进入可可西里，调查藏羚羊盗猎事件。队长日泰带领队员在高寒无人区追踪盗猎者，既要面对恶劣自然环境，也要承受装备、补给和生存压力。随着追捕深入，巡山队不断付出代价。",
+              "sourceUrl": "https://www.1905.com/mdb/film/56111/",
+              "status": "winner"
             },
             {
               "title": "太行山上",
@@ -963,10 +995,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "韦廉、陈健、沈东",
+              "writer": "陆柱国",
+              "synopsis": "全面抗战爆发后，朱德率八路军主力师东渡黄河，挺进太行山一带开辟抗日根据地。影片以平型关大捷、夜袭阳明堡等战役为叙事线索，呈现八路军在敌后作战和根据地建设中的历史进程。",
+              "sourceUrl": "https://www.1905.com/mdb/film/56503/",
+              "status": "winner"
             }
           ]
         },
@@ -975,7 +1008,7 @@
           "edition": "第26届（2007）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://www.cflac.org.cn/wywzt/dywn/dyj/201110/t20111027_14723.htm",
           "films": [
             {
               "title": "云水谣",
@@ -983,10 +1016,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "尹力",
+              "writer": "刘恒",
+              "synopsis": "上世纪四十年代，台湾青年陈秋水到王家做家庭教师，与王碧云相爱。政治局势变化使两人分隔海峡两岸，陈秋水辗转来到大陆，后来成为军医并赴西藏；王碧云则留在台湾，长年等待。战乱、迁徙与时代变局将三个人的命运交织在一起。",
+              "sourceUrl": "https://www.1905.com/mdb/film/57298/",
+              "status": "winner"
             }
           ]
         },
@@ -995,7 +1029,7 @@
           "edition": "第27届（2009）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://www.cflac.org.cn/wywzt/dywn/dyj/201110/t20111027_14723.htm",
           "films": [
             {
               "title": "集结号",
@@ -1003,10 +1037,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "冯小刚",
+              "writer": "刘恒",
+              "synopsis": "1948年淮海战场，九连连长谷子地奉命带领部队阻击敌军，以集结号作为撤退信号。战斗结束后，九连几乎全员阵亡，谷子地却始终无法确认号声是否吹响。此后多年，他四处寻找战友的下落与证明，试图为牺牲的弟兄恢复荣誉。",
+              "sourceUrl": "https://www.1905.com/mdb/film/57203/",
+              "status": "winner"
             },
             {
               "title": "梅兰芳",
@@ -1014,10 +1049,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "陈凯歌",
+              "writer": "严歌苓、陈国富、张家鲁",
+              "synopsis": "影片以京剧艺术家梅兰芳的舞台生涯与个人生活为主线，从少年学艺、与十三燕同台较量，到与邱如白相识、赴美演出及与孟小冬的情感纠葛，呈现他在艺术革新、公众期待与个人选择之间的处境。抗战时期，梅兰芳蓄须停演，以不登台表达立场。",
+              "sourceUrl": "https://www.cctss.org/task/television/873",
+              "status": "winner"
             }
           ]
         },
@@ -1026,7 +1062,7 @@
           "edition": "第28届（2011）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://www.cflac.org.cn/wywzt/dywn/dyj/201110/t20111027_14723.htm",
           "films": [
             {
               "title": "飞天",
@@ -1034,10 +1070,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "王珈、沈东",
+              "writer": "柳建伟、刘宏伟、王强、赵峻防、梁水宝",
+              "synopsis": "中国第一代航天员张天聪在神舟七号选拔中失利后，选择留在航天员大队，担任新一代航天员的训练教官。随着中国空间站任务推进，他既是年轻航天员的教练，也是竞争者；数轮选拔和突发的太空险情，让他重新面对自己的飞天梦想。",
+              "sourceUrl": "https://ent.sina.com.cn/m/2011-06-03/21573325730.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -1046,7 +1083,7 @@
           "edition": "第29届（2013）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://www.cflac.org.cn/gn/201309/t20130929_224102.htm",
           "films": [
             {
               "title": "中国合伙人",
@@ -1054,10 +1091,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "陈可辛",
+              "writer": "周智勇、张冀、林爱华",
+              "synopsis": "上世纪八十年代，成东青、孟晓骏和王阳在大学相识，三人怀抱赴美梦想，却因不同的选择走上各自道路。成东青在国内创办英语培训学校，孟晓骏从美国归来加入，事业发展逐渐改变三人的关系，友情也在利益、理想和经营分歧中经受考验。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2212160/info/",
+              "status": "winner"
             },
             {
               "title": "周恩来的四个昼夜",
@@ -1065,10 +1103,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "陈力",
+              "writer": "田运章、江月",
+              "synopsis": "1961年，周恩来到河北武安伯延村调研，在村里停留四个昼夜。他走访农户、倾听村民讲述饥荒和生活困难，逐步了解大食堂等政策在基层执行中的问题，并将真实情况带回北京。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2220471/",
+              "status": "winner"
             }
           ]
         },
@@ -1077,7 +1116,7 @@
           "edition": "第30届（2015）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://www.zgwypl.com/content/details1286_50665.html",
           "films": [
             {
               "title": "狼图腾",
@@ -1085,10 +1124,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "让-雅克·阿诺",
+              "writer": "阿兰·高德、让-雅克·阿诺、芦苇、约翰·科里",
+              "synopsis": "1967年，北京知青陈阵和杨克来到内蒙古额仑草原插队，逐渐接触并了解草原狼群。一次外来者掠夺狼群食物打破了狼群与牧民之间的生态平衡，生产队随后发起灭狼行动，人与狼、草原与生产生活之间的冲突不断升级。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2209883/",
+              "status": "winner"
             }
           ]
         },
@@ -1097,7 +1137,7 @@
           "edition": "第31届（2017）",
           "jury": "金鸡奖由电影界专家评审投票产生；本条仅录入最佳故事片结果，评委名单待逐届补录。",
           "theme": "最佳故事片历史获奖档案；同届并列获奖与空缺按历史记录保留。",
-          "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504",
+          "sourceUrl": "https://zhuanti.artnchina.com/wlzl/wypj/wyjx/jxxw/39db1f6c7f554cdf8d91a0bdfda87fc8.html",
           "films": [
             {
               "title": "湄公河行动",
@@ -1105,10 +1145,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://bkso.baidu.com/item/%E4%B8%AD%E5%9B%BD%E7%94%B5%E5%BD%B1%E9%87%91%E9%B8%A1%E5%A5%96%E6%9C%80%E4%BD%B3%E6%95%85%E7%89%87/66204504"
+              "director": "林超贤",
+              "writer": "林超贤、朱镜祺、刘小群、谭惠贞、林明杰、麦天枢",
+              "synopsis": "2011年湄公河惨案发生后，中国警方派出缉毒小组，由高刚带队深入金三角调查案件。队员与当地情报人员合作，在毒贩控制的复杂环境中追查真相、寻找证据，并试图将幕后主使绳之以法。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2222960/info/",
+              "status": "winner"
             }
           ]
         },
@@ -1117,7 +1158,7 @@
           "edition": "第32届（2019）",
           "jury": "完整评审团名单待逐届补录。",
           "theme": "官方未公布统一年度主题。",
-          "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2019/",
+          "sourceUrl": "https://wyb.chinawriter.com.cn/content/201911/27/content52382.html",
           "films": [
             {
               "title": "流浪地球",
@@ -1125,10 +1166,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2019/"
+              "director": "郭帆",
+              "writer": "龚格尔、严东旭、郭帆、叶俊策、杨治学、吴荑、沈晶晶、叶濡畅",
+              "synopsis": "太阳即将衰亡，人类启动“流浪地球”计划，试图推动地球离开太阳系寻找新家园。多年后，地表冰封、人口迁入地下城，年轻的刘启与妹妹离开地下城时，遭遇全球发动机停摆、地球即将坠入木星的危机。刘启与父亲刘培强及各地救援力量共同展开营救。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2228651/info/",
+              "status": "winner"
             },
             {
               "title": "红花绿叶",
@@ -1136,10 +1178,11 @@
                 "最佳中小成本故事片"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2019/"
+              "director": "刘苗苗、胡维捷",
+              "writer": "刘苗苗、石舒清",
+              "synopsis": "宁夏西海固的回族村落里，古柏因病自卑，不愿成家；阿西燕则因前一段感情留下伤痛。两人在家人的安排下结为夫妻，起初彼此疏离，各自隐瞒着过往。随着共同生活展开，他们逐渐理解对方，也必须面对婚姻中迟早浮出的秘密。",
+              "sourceUrl": "https://www.youtube.com/watch?v=W7TT47YQiXA",
+              "status": "winner"
             },
             {
               "title": "地久天长",
@@ -1149,10 +1192,11 @@
                 "最佳女主角（咏梅）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2019/"
+              "director": "王小帅",
+              "writer": "阿美、王小帅",
+              "synopsis": "两个家庭因一场意外而疏远。刘耀军、王丽云失去独子后离开故乡，另一家庭的沈英明、李海燕也在岁月中各自承受生活变化。多年后，孩子们长大，旧日隐情重新浮现，几个人在时代变迁与个人创伤中重新面对彼此。",
+              "sourceUrl": "https://m.1905.com/m/film/info/2233824.shtml",
+              "status": "winner"
             },
             {
               "title": "红海行动",
@@ -1160,10 +1204,11 @@
                 "最佳导演（林超贤）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2019/"
+              "director": "林超贤",
+              "writer": "冯骥、陈珠珠、林明杰",
+              "synopsis": "中国商船在索马里海域遭劫持，海军蛟龙突击队奉命营救船员。任务结束后，伊维亚共和国发生政变，突击队转赴当地执行撤侨行动，在战火中护送中国侨民撤离，并营救被恐怖组织劫持的人质。",
+              "sourceUrl": "https://www.bcu.edu.cn/bcujd2021/info/1015/1091.htm",
+              "status": "winner"
             }
           ]
         },
@@ -1172,7 +1217,7 @@
           "edition": "第33届（2020）",
           "jury": "完整评审团名单待逐届补录。",
           "theme": "官方未公布统一年度主题。",
-          "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2020/",
+          "sourceUrl": "https://www.cgrhfff.com/golden-rooster-award/winners-list/winners-list-2020/",
           "films": [
             {
               "title": "夺冠",
@@ -1180,10 +1225,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2020/"
+              "director": "陈可辛",
+              "writer": "张冀",
+              "synopsis": "影片从2008年北京奥运会女排中美之战切入，回望中国女排数十年的起伏。郎平从运动员成长为教练，几代队员在训练、伤病、人员更替和国际赛事中不断调整，围绕几场关键比赛展开中国女排的集体记忆。",
+              "sourceUrl": "https://www.cgrhfff.com/golden-rooster-award/13331/",
+              "status": "winner"
             },
             {
               "title": "我的喜马拉雅",
@@ -1191,10 +1237,11 @@
                 "最佳中小成本故事片"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2020/"
+              "director": "张馨",
+              "writer": "吴孟璋、畅游",
+              "synopsis": "西藏玉麦乡，桑杰曲巴与女儿卓嘎、央宗长期生活在边境高原，在交通不便、气候严酷和生活物资匮乏的条件下放牧守边。父女三人几十年坚守在这片土地上，直到新时代的变化逐渐抵达山谷。",
+              "sourceUrl": "https://www.xinhuanet.com/politics/2019-10/06/c_1125074588.htm",
+              "status": "winner"
             },
             {
               "title": "烈火英雄",
@@ -1203,10 +1250,11 @@
                 "最佳男配角（印小天）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2020/"
+              "director": "陈国辉",
+              "writer": "于勇敢、陈国辉",
+              "synopsis": "滨海市港口输油管线发生爆炸，原油泄漏引发连环火灾，火势威胁整个罐区和城市安全。消防队伍赶赴现场，队长江立伟与不同岗位的消防员在断电、爆燃和设备失效等险情中坚守，试图阻止火势蔓延。",
+              "sourceUrl": "https://www.bcu.edu.cn/bcujd2021/info/1015/1091.htm",
+              "status": "winner"
             },
             {
               "title": "少年的你",
@@ -1214,10 +1262,11 @@
                 "最佳女主角（周冬雨）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2020/"
+              "director": "曾国祥",
+              "writer": "林咏琛、李媛、许伊萌",
+              "synopsis": "高三学生陈念因同学胡小蝶遭受校园欺凌后自杀而成为新的霸凌目标。她与街头少年小北相识，两人在各自的困境中相互保护。一次冲突造成魏莱死亡，小北为让陈念继续参加高考而承担罪责，陈念最终选择面对真相。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2245990/info/",
+              "status": "winner"
             },
             {
               "title": "白云之下",
@@ -1225,10 +1274,11 @@
                 "最佳导演（王瑞）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2020/"
+              "director": "王瑞",
+              "writer": "陈枰",
+              "synopsis": "草原牧民夫妻朝克图和萨茹拉结婚多年，始终没有孩子。萨茹拉愿意留在草原，延续日出而作、日落而息的生活；朝克图却厌倦牧区的单调，向往远方和现代生活。两人对未来的不同想象，使平静的家庭关系不断出现裂缝。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2250295/info/",
+              "status": "winner"
             }
           ]
         },
@@ -1245,10 +1295,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2021/"
+              "director": "陈力",
+              "writer": "陈力、丁涵、赵哲恩",
+              "synopsis": "根据王继才、王仕花夫妇的真实事迹改编。王继才受命登上开山岛，与妻子王仕花在孤岛上守护国土三十二年。影片以两人的日常生活为线索，呈现岛上值守、物资补给、家庭责任和漫长岁月中的相互扶持。",
+              "sourceUrl": "https://www.81.mil.cn/2021zt/2021-06/07/content_10059284.htm",
+              "status": "winner"
             },
             {
               "title": "我和我的家乡",
@@ -1256,10 +1307,11 @@
                 "评委会特别奖"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2021/"
+              "director": "宁浩、徐峥、陈思诚、闫非、彭大魔、邓超、俞白眉",
+              "writer": "刘吾驷、王昂、何玥妮、俞白眉、邢文雄",
+              "synopsis": "影片由五个发生在中国不同地区的故事组成，分别围绕返乡就医、乡村教育、乡村奇遇、乡村爱情和治沙展开。不同人物在回到家乡或重新认识家乡的过程中，面对亲情、乡情与生活变化。",
+              "sourceUrl": "https://www.cnfilmrank.com/zh/movies/1174",
+              "status": "winner"
             },
             {
               "title": "悬崖之上",
@@ -1268,10 +1320,11 @@
                 "最佳男主角（张译）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2021/"
+              "director": "张艺谋",
+              "writer": "全勇先、张艺谋、潘依然",
+              "synopsis": "上世纪三十年代，四名在苏联接受特训的共产党特工回到哈尔滨，执行代号“乌特拉”的秘密行动。叛徒出卖使小组从落地之初便陷入敌人布下的监视与追捕，行动成员在身份暴露、接头失联和内部猜疑中寻找完成任务的机会。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2248479/",
+              "status": "winner"
             },
             {
               "title": "你好，李焕英",
@@ -1279,10 +1332,11 @@
                 "最佳女主角（张小斐）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2021/"
+              "director": "贾玲",
+              "writer": "贾玲、孙集斌、王宇、刘宏禄、卜钰、郭宇鹏",
+              "synopsis": "大学生贾晓玲在母亲李焕英遭遇意外后，意外回到1981年，遇见年轻时的母亲。她试图用自己对未来的了解让母亲过得更好，也在与母亲及周围人的相处中重新认识母亲的选择与爱。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2239556/",
+              "status": "winner"
             }
           ]
         },
@@ -1300,10 +1354,11 @@
                 "最佳导演（陈凯歌、徐克、林超贤）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2022/"
+              "director": "陈凯歌、徐克、林超贤",
+              "writer": "兰晓龙、黄建新",
+              "synopsis": "影片以抗美援朝战争第二次战役中的长津湖战役为背景，跟随志愿军第九兵团部队进入朝鲜东线战场。面对极寒天气、补给困难和强大对手，七连官兵在连续作战中承担阻击、追击与掩护任务。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2251111/",
+              "status": "winner"
             },
             {
               "title": "我和我的父辈",
@@ -1311,10 +1366,11 @@
                 "评委会特别奖"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2022/"
+              "director": "吴京、章子怡、徐峥、沈腾",
+              "writer": "俞白眉、张彦、李媛、何可可、徐峥、华玮琳、林培宝",
+              "synopsis": "影片由四个单元组成，从不同年代普通人的生活切入，讲述骑兵队伍、航天家庭、乡村发明者和未来少年等人物的经历，呈现父辈在各自时代中的选择、责任与情感。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/126c28f21319412187219170de7eef2a.pdf",
+              "status": "winner"
             },
             {
               "title": "人生大事",
@@ -1323,10 +1379,11 @@
                 "最佳导演处女作（刘江江）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2022/"
+              "director": "刘江江",
+              "writer": "刘江江、宇敏",
+              "synopsis": "刑满释放不久的殡葬师莫三妹在一次出殡中遇到孤儿武小文。小文此后不断闯入他的生活，给殡葬店和家庭带来一连串麻烦。两人在相处中逐渐建立起特殊的父女般关系，也让莫三妹重新理解自己的职业与生活。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2254887/info/",
+              "status": "winner"
             },
             {
               "title": "妈妈！",
@@ -1334,10 +1391,11 @@
                 "最佳女主角（奚美娟）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2022/"
+              "director": "杨荔钠",
+              "writer": "杨荔钠",
+              "synopsis": "八十五岁的母亲与六十五岁的女儿共同生活。女儿患上阿尔茨海默病后，记忆和生活能力逐渐衰退，母亲开始承担照护责任。母女在疾病、衰老与家庭旧事中重新面对彼此，维系日常生活和亲情。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2255118/",
+              "status": "winner"
             }
           ]
         },
@@ -1346,7 +1404,7 @@
           "edition": "第36届（2023）",
           "jury": "完整评审团名单待逐届补录。",
           "theme": "官方未公布统一年度主题。",
-          "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2023/",
+          "sourceUrl": "https://ent.people.com.cn/n1/2023/1105/c1012-40110605.html",
           "films": [
             {
               "title": "封神第一部：朝歌风云",
@@ -1354,10 +1412,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2023/"
+              "director": "乌尔善",
+              "writer": "冉平、冉甲男、乌尔善、曹升",
+              "synopsis": "影片从冀州侯苏护反叛、质子军团征讨冀州展开，商王殷寿与妲己的关系逐渐显露出异变。西伯侯之子姬发在朝歌经历征战与宫廷生活，逐步看清殷寿的暴虐本性，最终选择离开朝歌，天下局势由此走向新的冲突。",
+              "sourceUrl": "https://www.cgrhfff.com/golden-rooster-award/15369/",
+              "status": "winner"
             },
             {
               "title": "流浪地球2",
@@ -1365,10 +1424,11 @@
                 "评委会特别奖"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2023/"
+              "director": "郭帆",
+              "writer": "郭帆、龚格尔、杨治学、叶濡畅",
+              "synopsis": "太阳急速衰老，人类启动“移山计划”，在地球表面建造行星发动机，试图带着地球逃离太阳系。航天员刘培强、数字生命研究者图恒宇和联合政府代表周喆直分别置身于计划推进中的危机，个人选择与人类存续的难题交织在一起。",
+              "sourceUrl": "https://www.cgrhfff.com/golden-rooster-award/films/15534/",
+              "status": "winner"
             },
             {
               "title": "无名",
@@ -1376,10 +1436,11 @@
                 "最佳导演（程耳）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2023/"
+              "director": "程耳",
+              "writer": "程耳",
+              "synopsis": "太平洋战争爆发前后，上海成为多方势力交错的隐蔽战场。中共地下工作者周旋于汪伪政权、日本情报机构和其他政治力量之间，通过传递情报、策反与行动保护地下组织。人物真实身份在多重叙事中逐渐显露。",
+              "sourceUrl": "https://m.1905.com/m/film/info/2254552.shtml",
+              "status": "winner"
             },
             {
               "title": "追月",
@@ -1387,10 +1448,11 @@
                 "最佳女主角（何赛飞）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2023/"
+              "director": "乔梁",
+              "writer": "乔梁",
+              "synopsis": "曾经红极一时的越剧名伶戚老师晚年身患重病，回到家乡，希望与多年疏远的儿女重聚。大儿子秋生拒绝接纳她，小儿子夏生也与她保持距离。一次突发事件牵出家庭旧事，戚老师的舞台人生与母亲身份之间的裂缝逐渐显现。",
+              "sourceUrl": "https://www.bjiff.com/da/dag_dsyjbjgjdyj12/ttj/dsejttjrwyp/zhy/",
+              "status": "winner"
             },
             {
               "title": "宇宙探索编辑部",
@@ -1398,10 +1460,11 @@
                 "最佳编剧（孔大山、王一通）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2023/"
+              "director": "孔大山",
+              "writer": "孔大山、王一通",
+              "synopsis": "科幻杂志《宇宙探索》的主编唐志军多年执着于寻找地外文明。一次偶然的线索让他带着几位同行者离开编辑部，前往偏远地区寻找外星人踪迹。一路上的遭遇既荒诞又具体，也让他逐渐接近困扰自己多年的问题。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2250745/info/",
+              "status": "winner"
             }
           ]
         },
@@ -1419,10 +1482,11 @@
                 "最佳男主角（雷佳音）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2024/"
+              "director": "张艺谋",
+              "writer": "李萌、张艺谋",
+              "synopsis": "检察官韩明在家庭与工作中接连遭遇纠纷：儿子因校园冲突被要求道歉，妻子为此与对方家长争执；与此同时，他参与办理的一起案件牵涉到长期受害却难以求助的女性。韩明在调查和办案过程中重新理解刑法第二十条关于正当防卫的规定，并面对情理与法律之间的现实难题。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2257241/",
+              "status": "winner"
             },
             {
               "title": "志愿军：雄兵出击",
@@ -1431,10 +1495,11 @@
                 "最佳导演（陈凯歌）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2024/"
+              "director": "陈凯歌",
+              "writer": "张珂",
+              "synopsis": "影片以1950年中国决定出兵朝鲜为起点，交织呈现新中国领导层的决策、外交斡旋和志愿军入朝后的早期战事。故事围绕第一次战役中的两水洞战斗、第二次战役中的清川江战役及松骨峰阻击战，展现军队与国家在重大历史关头的选择。",
+              "sourceUrl": "https://www.cgrhfff.com/golden-rooster-award/31078/",
+              "status": "winner"
             },
             {
               "title": "我们一起摇太阳",
@@ -1443,10 +1508,11 @@
                 "最佳编剧（韩延、李弗）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2024/"
+              "director": "韩延",
+              "writer": "韩延、李亮文、王小艾、杨富芝",
+              "synopsis": "脑癌患者吕途与尿毒症患者凌敏因一场生命接力的约定相识。两人性格迥异，在误会、波折和治疗压力中逐渐靠近，结伴面对疾病与生活的不确定，也在彼此陪伴中重新获得继续生活的勇气。",
+              "sourceUrl": "https://www.cgrhfff.com/golden-rooster-award/filmmaker/filmmaker-2024/31029/",
+              "status": "winner"
             }
           ]
         },
@@ -1465,10 +1531,11 @@
                 "最佳女配角（钟楚曦）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2025/"
+              "director": "邵艺辉",
+              "writer": "邵艺辉",
+              "synopsis": "单亲妈妈王铁梅带着女儿王茉莉搬进新家，结识了邻居小叶。两位性格不同的女性在工作、育儿和情感关系中彼此扶持；围绕铁梅的前夫和女儿的鼓手老师，也让几个人的生活不断发生新的碰撞。",
+              "sourceUrl": "https://www.cgrhfff.com/cgrhfff-film-festival/31576/",
+              "status": "winner"
             },
             {
               "title": "志愿军：存亡之战",
@@ -1476,10 +1543,11 @@
                 "评委会特别奖"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2025/"
+              "director": "陈凯歌",
+              "writer": "陈凯歌、张珂",
+              "synopsis": "1951年5月，志愿军第63军奉命进驻铁原战场，面对联合国军优势兵力的进攻。影片以李家三口及前线官兵的经历为线索，呈现铁原阻击战中阵地争夺、部队部署和普通战士的坚守。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2258064/",
+              "status": "winner"
             },
             {
               "title": "唐探1900",
@@ -1487,10 +1555,11 @@
                 "最佳导演（陈思诚、戴墨）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2025/"
+              "director": "陈思诚、戴墨",
+              "writer": "陈思诚",
+              "synopsis": "1900年的旧金山唐人街发生白人女子被害案，华人男子成为嫌疑人，舆论要求取缔唐人街。中医秦福与华裔部落猎人阿鬼卷入案件，两人一边寻找真凶，一边面对城市中的种族偏见和各方势力。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2257971/",
+              "status": "winner"
             },
             {
               "title": "破·地狱",
@@ -1498,10 +1567,11 @@
                 "最佳编剧（陈茂贤、郑纬机）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2025/"
+              "director": "陈茂贤",
+              "writer": "陈茂贤、郑纬机",
+              "synopsis": "婚礼策划师道生因行业萧条负债累累，转行成为葬礼经纪人，与坚持传统仪式的喃呒师傅文哥屡屡发生冲突。随着两人共同处理葬礼，道生逐渐了解文哥与女儿文玥之间的隔阂，也重新理解“破地狱”对生者的意义。",
+              "sourceUrl": "https://www.cgrhfff.com/cgrhfff-film-festival/32016/",
+              "status": "winner"
             },
             {
               "title": "小小的我",
@@ -1509,10 +1579,11 @@
                 "最佳男主角（易烊千玺）"
               ],
               "country": "中国",
-              "director": "官方获奖名单未单列",
-              "writer": "官方档案未列",
-              "synopsis": "官方获奖档案未提供剧情简介；本条仅记录可核验的获奖信息。",
-              "sourceUrl": "https://www.cgrhfff.com/goldenroosteraward/winners-list/winners-list-2025/"
+              "director": "杨荔钠",
+              "writer": "游晓颖",
+              "synopsis": "脑瘫青年刘春和希望摆脱家人过度保护，寻找学习、工作和独立生活的可能。外婆陈素群鼓励他走出家门、追求自己的目标，母亲陈露却更担心他的安全。一个夏天里，春和在与外婆、母亲及周围人的相处中逐渐找到人生方向。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2257202/info/",
+              "status": "winner"
             }
           ]
         },
@@ -1531,9 +1602,10 @@
               ],
               "country": "中国",
               "director": "申奥",
-              "writer": "申奥",
-              "synopsis": "以南京大屠杀期间的照相馆为叙事空间，讲述普通人在战争暴力中保存影像与守护真相的故事。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "许渌洋、张珂、申奥",
+              "synopsis": "1937年南京，照相馆学徒阿昌为求自保冒充冲洗工，却在日军胶卷中发现暴行影像。他与店内避难的普通人冒险保存底片、转移同胞，让罪证得以留存。",
+              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html",
+              "status": "winner"
             },
             {
               "title": "给阿嬷的情书",
@@ -1545,7 +1617,8 @@
               "director": "蓝鸿春",
               "writer": "蓝鸿春、郑萱轩、杨冷、朱丽云",
               "synopsis": "围绕一封跨越海峡与年代的家书展开，呈现潮汕家庭记忆、亲情与时代变迁。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html",
+              "status": "winner"
             },
             {
               "title": "密档",
@@ -1554,9 +1627,10 @@
               ],
               "country": "中国",
               "director": "郑大圣",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "张琪、贺子壮",
+              "synopsis": "上海一处石库门里弄中，地下工作者夫妇徐书亭、沈玉琳受命守护一批关系重大的秘密档案。周围住户身份复杂，日伪势力不断搜查，夫妻二人必须把档案分散藏匿，在日常生活的掩护下守住文件。",
+              "sourceUrl": "https://www.popscr.com/movie/1496",
+              "status": "winner"
             },
             {
               "title": "捕风追影",
@@ -1565,9 +1639,10 @@
               ],
               "country": "中国",
               "director": "杨子",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "杨子",
+              "synopsis": "澳门警方遭遇一伙手法老练的盗贼，多次跟踪和抓捕均告失败。警方请回退休多年的跟踪专家黄德忠，与年轻刑侦人员组成小组，在传统跟踪技术与高科技侦查之间寻找突破口，逐步接近盗贼团伙的真实身份。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2258303/info/",
+              "status": "winner"
             },
             {
               "title": "万桐书",
@@ -1576,10 +1651,11 @@
                 "最佳音乐（高小阳）"
               ],
               "country": "中国",
-              "director": "获奖公告未单列",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "director": "西尔扎提·牙合甫",
+              "writer": "姜宏",
+              "synopsis": "上世纪五十年代初，万桐书与妻子连晓梅受命前往新疆，和民间艺人吐尔迪·阿洪合作，抢救、整理濒临失传的维吾尔族十二木卡姆。面对语言、乐律和资料整理上的困难，几代文化工作者接力完成曲谱记录与传承。",
+              "sourceUrl": "https://www.chinafilmnews.cn/UploadFiles/file/20260415/202604150204311539.pdf",
+              "status": "winner"
             },
             {
               "title": "震耳欲聋",
@@ -1589,9 +1665,10 @@
               ],
               "country": "中国",
               "director": "万力",
-              "writer": "获奖公告未单列",
+              "writer": "汤禹辰",
               "synopsis": "影片关注听障群体与法律援助议题，呈现普通人在现实困境中争取权利与尊严的过程。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html",
+              "status": "winner"
             },
             {
               "title": "菜肉馄饨",
@@ -1599,10 +1676,11 @@
                 "最佳中小成本故事片"
               ],
               "country": "中国",
-              "director": "获奖公告未单列",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "director": "吴天戈",
+              "writer": "金莹",
+              "synopsis": "退休工程师老汪在妻子去世后仍常常看见她的身影。儿子每周回家吃一碗父亲包的菜肉馄饨，老汪总催他成家。为了替儿子物色对象，老汪走进人民公园相亲角，结识了老金、阿芳和同样丧偶的美琴，也在新的交往中逐渐走出丧偶阴影。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2258692/",
+              "status": "winner"
             },
             {
               "title": "镖人：风起大漠",
@@ -1611,9 +1689,10 @@
               ],
               "country": "中国",
               "director": "袁和平",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "杨子",
+              "synopsis": "大漠镖客刀马受莫族长所托，护送神秘人知世郎从西域前往长安。途中，胡商势力、官府与各路江湖人物纷纷介入，押镖队伍遭遇连续围剿；随着莫族长遇害，刀马多年前救下的孩子小七与这趟押镖之间的关联也逐渐显露。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2256931/info/",
+              "status": "winner"
             },
             {
               "title": "飞行家",
@@ -1622,9 +1701,10 @@
               ],
               "country": "中国",
               "director": "鹏飞",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "鹏飞、双雪涛、徐逸洲、高临阳、雷声、隋贺",
+              "synopsis": "东北男子李明奇一辈子惦记着飞上天，遇到同样不按常理出牌的高雅风后，两人结为夫妻。为了实现飞行梦想，他们不断尝试制造飞行器，经历各种奇遇，也把一场看似不可能的飞天计划变成生活中的执念。",
+              "sourceUrl": "https://m.1905.com/m/film/info/2258259.shtml",
+              "status": "winner"
             },
             {
               "title": "得闲谨制",
@@ -1633,9 +1713,10 @@
               ],
               "country": "中国",
               "director": "孔笙",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "兰晓龙",
+              "synopsis": "1943年，机械厂钳工莫得闲带着家人随逃难队伍躲进鄂西山区的戈止镇。镇上百姓原本只想在战乱中求得安稳，几名日军侦察兵的误入却打破了平静。面对装备悬殊的敌人，莫得闲与镇民、被遗忘的防空炮长肖衍等人组织抵抗，守住家园。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2258367/info/",
+              "status": "winner"
             },
             {
               "title": "狂野时代",
@@ -1645,8 +1726,9 @@
               "country": "中国",
               "director": "毕赣",
               "writer": "毕赣",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "synopsis": "在人类失去做梦能力的未来，一个仍沉迷梦境的“迷魂者”进入六段彼此独立的感官幻境。影片借由视觉、听觉、味觉、嗅觉、触觉与幻觉的转换，让人物穿越不同年代和身份，在梦境与现实的交错中追索记忆、时间和人的存在。",
+              "sourceUrl": "https://www.zgdypw.cn/zzxm/gcpxfxm/xfxmzzxq/202610/27/t20261027_7406273.shtml",
+              "status": "winner"
             },
             {
               "title": "浪浪山小妖怪",
@@ -1656,8 +1738,9 @@
               "country": "中国",
               "director": "於水",
               "writer": "於水",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "synopsis": "浪浪山的小猪妖因一次意外离开原来的生活，与蛤蟆精、黄鼠狼精和猩猩怪结伴上路，冒充取经团队踏上西行之旅。一路上，他们遇到不同的人和事，也在一次次选择中重新理解勇气、伙伴与自己的位置。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2258389/info/",
+              "status": "winner"
             },
             {
               "title": "窗外是蓝星",
@@ -1666,9 +1749,10 @@
               ],
               "country": "中国",
               "director": "朱翌冉",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "writer": "朱翌冉",
+              "synopsis": "纪录电影以神舟十三号航天员在中国空间站执行长期驻留任务为主线，主要影像由航天员在轨拍摄。影片记录火箭发射、空间站交会对接、舱外活动和日常生活，也从太空视角呈现地球的景象与航天员对家园的牵挂。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2258030/",
+              "status": "winner"
             },
             {
               "title": "马兰花开的声音",
@@ -1676,10 +1760,11 @@
                 "最佳儿童片"
               ],
               "country": "中国",
-              "director": "获奖公告未单列",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "director": "马晓静",
+              "writer": "马晓静、张艺凡、陈仕忠",
+              "synopsis": "影片以河北阜平马兰花儿童声合唱团的真实经历为原型，讲述来自太行山深处的孩子们在冬奥团队和乡村教师帮助下，从几乎没有合唱基础开始学习希腊语，克服语言、训练和生活环境的困难，最终登上北京冬奥会开闭幕式舞台，演唱《奥林匹克颂》。",
+              "sourceUrl": "https://www.cgrhfff.com/cgrhfff-film-festival/46580/",
+              "status": "winner"
             },
             {
               "title": "顾炎武",
@@ -1687,10 +1772,11 @@
                 "最佳戏曲片"
               ],
               "country": "中国",
-              "director": "获奖公告未单列",
-              "writer": "获奖公告未单列",
-              "synopsis": "获奖公告未提供剧情简介。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "director": "袁俊平",
+              "writer": "罗周",
+              "synopsis": "昆剧电影以顾炎武晚年回望一生为叙事线索，通过别母、别友、别妻等人生节点，回溯他在明清易代之际拒绝仕清、坚持著述、守护文脉的经历。影片以六幕结构呈现其家国抉择与“天下兴亡，匹夫有责”的思想。",
+              "sourceUrl": "https://www.yzwb.net/news/yysp/202611/t20261111_411299.html",
+              "status": "winner"
             },
             {
               "title": "情感价值 Sentimental Value",
@@ -1701,7 +1787,8 @@
               "director": "Joachim Trier",
               "writer": "Eskil Vogt、Joachim Trier",
               "synopsis": "一对姐妹与她们疏离的导演父亲重新相遇，家庭记忆与创作关系逐渐交织。",
-              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
+              "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html",
+              "status": "winner"
             }
           ]
         }
@@ -1709,7 +1796,6 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第39届（2026）",
-        "note": "已录入本届主要荣誉；来源类型与未公开字段均明确标注。",
         "sourceUrl": "https://www2.xinhuanet.com/politics/20261110/39c6b1d22a984c25af9213eed5307421/c.html"
       },
       "latestVerifiedAwardYear": 2026,
@@ -1733,7 +1819,7 @@
       "category": "电影奖项",
       "tier": "全国性电影政府奖项",
       "startYear": 1994,
-      "intro": "中国电影重要政府奖项，表彰优秀电影作品及创作、制作领域的电影工作者。可结合奖项设置、评审机制、参评范围和获奖作品类型，观察其对年度创作及幕后工种的评价尺度。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+      "intro": "中国电影华表奖从文化部优秀影片奖发展而来，1995年正式以“中国电影华表奖”命名，属于中国电影政府奖项体系。其评选周期和奖项数量曾多次调整，2005年与夏衍电影文学奖、中国电影童牛奖等整合，后逐渐形成作品荣誉与创作单项并行的设置。奖项主要表彰优秀故事片、纪录片、动画片及导演、编剧、表演和技术创作人员，强调电影作品的思想艺术质量、社会影响和产业贡献。与金鸡奖的专业评审传统不同，华表奖的制度背景和政策性评价属性更突出。冯小刚、陈可辛、张艺谋、陈凯歌等导演及多代电影编剧、制片人都曾在其获奖档案中留下记录。",
       "officialUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html",
       "awards": [
         {
@@ -1752,10 +1838,11 @@
                 "优秀剧作（周智勇、张冀）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "陈可辛",
+              "writer": "周智勇、张冀、林爱华",
+              "synopsis": "上世纪八十年代，成东青、孟晓骏和王阳在大学相识，三人怀抱赴美梦想，却因不同的选择走上各自道路。成东青在国内创办英语培训学校，孟晓骏从美国归来加入，事业发展逐渐改变三人的关系，友情也在利益、理想和经营分歧中经受考验。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html",
+              "status": "winner"
             },
             {
               "title": "一九四二",
@@ -1766,10 +1853,11 @@
                 "优秀剧作（刘震云）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "冯小刚",
+              "writer": "刘震云",
+              "synopsis": "1942年河南遭遇严重旱灾，饥荒迫使农民老东家带领家人逃荒。一路上，灾民在饥饿、战乱和人祸中艰难求生；地方官员、国民政府与普通百姓面对灾情作出不同选择。",
+              "sourceUrl": "https://ent.sina.com.cn/m/c/2012-11-23/13343794848.shtml",
+              "status": "winner"
             },
             {
               "title": "周恩来的四个昼夜",
@@ -1778,10 +1866,11 @@
                 "优秀导演（陈力）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "陈力",
+              "writer": "田运章、江月",
+              "synopsis": "1961年，周恩来到河北武安伯延村调研，在村里停留四个昼夜。他走访农户、倾听村民讲述饥荒和生活困难，逐步了解大食堂等政策在基层执行中的问题，并将真实情况带回北京。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html",
+              "status": "winner"
             },
             {
               "title": "万箭穿心",
@@ -1790,10 +1879,11 @@
                 "优秀女演员（颜丙燕）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "王竞",
+              "writer": "吴楠",
+              "synopsis": "武汉工人马学武与妻子李宝莉的婚姻因家庭矛盾逐渐破裂。丈夫意外死亡后，李宝莉独自抚养儿子，生活压力和家庭关系不断变化，母子之间也在多年相处中积累出难以化解的隔阂。",
+              "sourceUrl": "https://ent.cnr.cn/ylzt/2013jj/director/20130927/t20130927_513702272.shtml",
+              "status": "winner"
             },
             {
               "title": "忠诚与背叛",
@@ -1802,10 +1892,11 @@
                 "优秀男演员（刘之冰）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "张玉中",
+              "writer": "赵峻防、邵均林、沈悦、宋健",
+              "synopsis": "影片以1927年中共五大在武汉召开为背景，讲述中央监察委员会的创建过程，展现早期共产党人在革命危局中建立党内监督机构、维护组织纪律的历史。",
+              "sourceUrl": "https://weinan.qinfeng.gov.cn/info/1096/36517.htm",
+              "status": "winner"
             },
             {
               "title": "桃姐",
@@ -1814,10 +1905,11 @@
                 "优秀境外华裔女演员（叶德娴）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "许鞍华",
+              "writer": "陈淑贤、李恩霖",
+              "synopsis": "桃姐在李家做佣人几十年，将少爷罗杰抚养成人。一次中风后，她住进老人院，罗杰在工作之余持续探望和照料她。两人以近似母子的方式相处，也在日常探访与告别中重新确认彼此的情感。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2207072/info/",
+              "status": "winner"
             },
             {
               "title": "百鸟朝凤",
@@ -1826,10 +1918,11 @@
                 "优秀电影音乐（张大龙）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "吴天明",
+              "writer": "吴天明、罗雪莹",
+              "synopsis": "唢呐艺人焦三爷收徒游天鸣，将技艺与规矩传给年轻一代。随着乡村生活方式变化，红白事上的唢呐班逐渐失去位置，师徒二人在坚守传统与面对现实之间经历考验。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2225486/performer/",
+              "status": "winner"
             },
             {
               "title": "滚蛋吧！肿瘤君",
@@ -1838,10 +1931,11 @@
                 "优秀女演员（白百何）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1321.html"
+              "director": "韩延",
+              "writer": "袁媛、张维重、熊顿",
+              "synopsis": "漫画家熊顿在工作、感情接连受挫后被确诊患癌。治疗期间，她以乐观和幽默面对病痛，并与家人、朋友及医生建立起新的关系，在生活的意外变化中努力保持对生命的热情。",
+              "sourceUrl": "https://www.ccc-paris.org/zh/evenement/cinema-go-away-mr-tumor/",
+              "status": "winner"
             }
           ]
         },
@@ -1858,10 +1952,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "让-雅克·阿诺",
+              "writer": "阿兰·高德、让-雅克·阿诺、芦苇、约翰·科里",
+              "synopsis": "1967年，北京知青陈阵和杨克来到内蒙古额仑草原插队，逐渐接触并了解草原狼群。一次外来者掠夺狼群食物打破了狼群与牧民之间的生态平衡，生产队随后发起灭狼行动，人与狼、草原与生产生活之间的冲突不断升级。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html",
+              "status": "winner"
             },
             {
               "title": "智取威虎山",
@@ -1870,10 +1965,11 @@
                 "优秀导演（徐克）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "徐克",
+              "writer": "黄欣、李杨、徐克、吴兵、董哲、林启安",
+              "synopsis": "1947年冬，解放军侦察员杨子荣深入威虎山匪巢，假意投靠座山雕。面对多疑的匪首和险恶的山寨环境，他与山下小分队里应外合，寻找机会剿灭匪帮。",
+              "sourceUrl": "https://www.filmarchive.gov.hk/sc/web/hkfa/pe-event-2022-tat2pt2-fs-film12.html",
+              "status": "winner"
             },
             {
               "title": "战狼",
@@ -1881,10 +1977,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "吴京",
+              "writer": "吴京、刘毅、董群、高岩",
+              "synopsis": "特种兵冷锋在一次边境行动中违抗命令，受到处分后加入“战狼”中队。随后，雇佣兵为替同伙报仇袭击部队，冷锋与队友在演习中遭遇突袭并展开反击。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2225261/",
+              "status": "winner"
             },
             {
               "title": "捉妖记",
@@ -1892,10 +1989,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "许诚毅",
+              "writer": "袁锦麟",
+              "synopsis": "妖界因人妖冲突而动荡，意外怀上小妖王的天荫被迫与捉妖师霍小岚同行。两人一路躲避各方追捕，在相处中逐渐建立信任，并试图保护尚未出生的小妖王。",
+              "sourceUrl": "https://m.1905.com/m/film/starlist/2225261.shtml",
+              "status": "winner"
             },
             {
               "title": "破风",
@@ -1903,10 +2001,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "林超贤",
+              "writer": "林逢、林超贤",
+              "synopsis": "年轻车手加入职业自行车队，在公路赛中承担主攻、冲刺等不同任务。队员们在训练与比赛中既要争取个人成绩，也要服从团队战术，友情、竞争和情感关系随赛事推进不断变化。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2225486/",
+              "status": "winner"
             },
             {
               "title": "失孤",
@@ -1915,10 +2014,11 @@
                 "优秀男演员（刘德华）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "彭三源",
+              "writer": "彭三源",
+              "synopsis": "雷泽宽的儿子幼年被拐后，他骑着摩托车踏上漫长寻子之路。途中，他遇到同样被拐卖、后来成为修车工的青年曾帅，两人结伴寻找亲人，也在旅途中逐渐建立起父子般的情感。",
+              "sourceUrl": "https://www.focusgroup.cc/zh-hans/major_company/shows_projects_details/210/",
+              "status": "winner"
             },
             {
               "title": "真爱",
@@ -1926,10 +2026,11 @@
                 "优秀农村题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "西尔扎提·亚合甫",
+              "writer": "尹俭、高黄刚",
+              "synopsis": "流浪女孩王彩霞为寻找失散的哥哥来到新疆阿勒泰，途中病倒，被善良的阿尼帕带回家照料。阿尼帕家境并不宽裕，却不断收留和抚养遭遇困境的孩子，逐渐形成一个跨越血缘与民族的大家庭。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2225486/performer/",
+              "status": "winner"
             },
             {
               "title": "天上的菊美",
@@ -1938,10 +2039,11 @@
                 "优秀电影音乐（陈其钢）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "苗月",
+              "writer": "卓玛达娃",
+              "synopsis": "影片讲述藏族基层干部菊美多吉短暂而忙碌的一生。他把牧民家的牛丢失、修桥补路等基层琐事都放在心上，长期奔走于牧区，为群众解决实际困难，最终在一次深入牧区走访后突发疾病去世。",
+              "sourceUrl": "https://www.cctss.org/task/television?page=37",
+              "status": "winner"
             },
             {
               "title": "家在水草丰茂的地方",
@@ -1949,10 +2051,11 @@
                 "优秀少儿题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "李睿珺",
+              "writer": "李睿珺",
+              "synopsis": "裕固族少年阿迪克尔与哥哥巴特尔因成长经历不同而心存隔阂。暑假里，弟弟决定和哥哥骑骆驼寻找父亲与家乡，两人在穿越草原和荒漠的旅途中面对困境，也逐渐理解彼此。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2227922/feature/",
+              "status": "winner"
             },
             {
               "title": "滚蛋吧！肿瘤君",
@@ -1961,10 +2064,11 @@
                 "优秀女演员（白百何）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "韩延",
+              "writer": "袁媛、张维重、熊顿",
+              "synopsis": "漫画家熊顿在工作、感情接连受挫后被确诊患癌。治疗期间，她以乐观和幽默面对病痛，并与家人、朋友及医生建立起新的关系，在生活的意外变化中努力保持对生命的热情。",
+              "sourceUrl": "https://www.ccc-paris.org/zh/evenement/cinema-go-away-mr-tumor/",
+              "status": "winner"
             },
             {
               "title": "土地志",
@@ -1972,10 +2076,11 @@
                 "优秀编剧（邢原平、贾茹）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html"
+              "director": "高峰、冷风文",
+              "writer": "邢原平、贾茹",
+              "synopsis": "凤凰台村支书马天贵与身为开发商的弟弟试图以发展现代农业为名推动土地流转，村民担心土地被转作房地产开发而反对。围绕土地权属、基层权力和乡村发展道路，村庄内部出现持续争执。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1319.html",
+              "status": "winner"
             }
           ]
         },
@@ -1993,10 +2098,11 @@
                 "优秀男演员（吴京）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "吴京",
+              "writer": "吴京",
+              "synopsis": "退役特种兵冷锋在非洲遭遇当地武装冲突，原本只想寻找失踪的爱人，却在战火蔓延后加入撤离行动，协助营救被困的中国同胞和当地民众。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2232669/guided/",
+              "status": "winner"
             },
             {
               "title": "十八洞村",
@@ -2005,10 +2111,11 @@
                 "优秀编剧（苗月）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "苗月",
+              "writer": "苗月",
+              "synopsis": "湘西十八洞村开展精准扶贫工作，退伍老兵杨英俊与几位堂兄弟面对贫困和观念差异，在扶贫工作队帮助下尝试改变生产生活方式，逐步找到脱贫的路径。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2243460/info/",
+              "status": "winner"
             },
             {
               "title": "大唐玄奘",
@@ -2017,10 +2124,11 @@
                 "优秀电影音乐（王晓锋）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "霍建起",
+              "writer": "邹静之",
+              "synopsis": "唐代高僧玄奘为求佛法真经，毅然踏上西行之路。途中他穿越荒漠、雪山和异域城邦，经历自然险阻与人事考验，最终抵达印度求取经书。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2230911/info/",
+              "status": "winner"
             },
             {
               "title": "湄公河行动",
@@ -2028,10 +2136,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "林超贤",
+              "writer": "林超贤、朱镜祺、刘小群、谭惠贞、林明杰、麦天枢",
+              "synopsis": "2011年湄公河惨案发生后，中国警方派出缉毒小组，由高刚带队深入金三角调查案件。队员与当地情报人员合作，在毒贩控制的复杂环境中追查真相、寻找证据，并试图将幕后主使绳之以法。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html",
+              "status": "winner"
             },
             {
               "title": "红海行动",
@@ -2040,10 +2149,11 @@
                 "优秀导演（林超贤）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "林超贤",
+              "writer": "冯骥、陈珠珠、林明杰",
+              "synopsis": "中国商船在索马里海域遭劫持，海军蛟龙突击队奉命营救船员。任务结束后，伊维亚共和国发生政变，突击队转赴当地执行撤侨行动，在战火中护送中国侨民撤离，并营救被恐怖组织劫持的人质。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html",
+              "status": "winner"
             },
             {
               "title": "龙之战",
@@ -2051,10 +2161,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "高峰",
+              "writer": "邢原平、陈文贵",
+              "synopsis": "1885年中法战争期间，老将冯子材奉命赴镇南关抵御法军。他在军心不稳、装备悬殊的处境下整顿军队、组织防线，带领广西军民迎战来犯之敌。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2238615/info/",
+              "status": "winner"
             },
             {
               "title": "老阿姨",
@@ -2062,10 +2173,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "雷献禾、王菁",
+              "writer": "郭中束、史建全、王强",
+              "synopsis": "影片根据龚全珍的真实经历改编，讲述她与开国将军甘祖昌相识、结婚，随丈夫回到江西农村生活，并在数十年间扎根基层、帮助乡亲的故事。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2236108/",
+              "status": "winner"
             },
             {
               "title": "建军大业",
@@ -2073,10 +2185,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "刘伟强",
+              "writer": "董哲、赵宁宇、韩三平、黄建新",
+              "synopsis": "1927年国民党发动清共行动后，中国共产党面临严峻危机。周恩来、毛泽东、朱德、贺龙、叶挺等人先后组织南昌起义和秋收起义，一支人民军队由此诞生。",
+              "sourceUrl": "https://www.bonafilm.cn/product/19.html",
+              "status": "winner"
             },
             {
               "title": "明月几时有",
@@ -2084,10 +2197,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "许鞍华",
+              "writer": "何冀平、吕筱华",
+              "synopsis": "抗战时期的香港，少女方兰在日军占领下逐渐卷入地下抗日活动。她与刘黑仔、李锦荣等人协力营救文化人士，在战火与日常生活的夹缝中承担起自己的选择。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2231165/performer/",
+              "status": "winner"
             },
             {
               "title": "大鱼海棠",
@@ -2095,10 +2209,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "梁旋、张春",
+              "writer": "梁旋",
+              "synopsis": "在与人类世界平行的海底世界，少女椿为报答人类少年鲲的救命之恩，试图让他的灵魂重返人间。她与伙伴湫因此卷入一场关乎生命、规则与牺牲的冒险。",
+              "sourceUrl": "https://www.artmuseum.tsinghua.edu.cn/ggjy/ztjz_910/jzyy/202111/t20211119_16960.shtml",
+              "status": "winner"
             },
             {
               "title": "丢羊",
@@ -2106,10 +2221,11 @@
                 "优秀农村题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "汪小平",
+              "writer": "汪小平、张园",
+              "synopsis": "西北山村羊倌张永宏一夜之间丢失四只准备出售的公羊，随后踏上寻羊之路。原本看似简单的失窃事件牵出村庄里的人情、利益和现实变化，呈现普通农民的生活处境。",
+              "sourceUrl": "https://gansu.gscn.com.cn/system/2016/07/22/011433662.shtml",
+              "status": "winner"
             },
             {
               "title": "塔克拉玛干的鼓声",
@@ -2117,10 +2233,11 @@
                 "优秀少数民族题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "西尔扎提·牙合甫",
+              "writer": "李牧时、高黄刚",
+              "synopsis": "维吾尔族女孩阿依古丽热爱舞蹈，却因家庭受到极端思想影响而早早出嫁，失去追求梦想的机会。基层工作者何健将等人帮助她重新面对生活，影片围绕女性成长、乡村变化与民族团结展开。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2242038/",
+              "status": "winner"
             },
             {
               "title": "旋风女队",
@@ -2128,10 +2245,11 @@
                 "优秀少儿影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "钟海",
+              "writer": "张延纪、康静",
+              "synopsis": "一位处于低谷的足球教练来到海南琼中，带领一群来自山村、此前很少接触足球的女孩组建球队。女孩们在训练和比赛中克服困难，逐渐找到自信与共同目标。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2243580/guided/",
+              "status": "winner"
             },
             {
               "title": "超时空同居",
@@ -2140,10 +2258,11 @@
                 "优秀女演员（佟丽娅）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "苏伦",
+              "writer": "苏伦、刘迟",
+              "synopsis": "生活在1999年的陆鸣与2018年的谷小焦因时空错位住进同一间公寓。两人从彼此防备到相互帮助，在共同生活中改变各自的处境，也面对跨越时间的情感选择。",
+              "sourceUrl": "https://www.ccc-paris.org/zh/evenement/cinema-how-long-will-i-love-u/",
+              "status": "winner"
             },
             {
               "title": "妖猫传",
@@ -2151,10 +2270,11 @@
                 "优秀电影摄影（曹郁）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1317.html"
+              "director": "陈凯歌",
+              "writer": "王蕙玲、陈凯歌",
+              "synopsis": "唐代长安出现一只会说人话的妖猫，接连引发诡异事件。诗人白乐天与日本僧人空海追查妖猫踪迹，逐步揭开一段被宫廷和历史掩埋的往事。",
+              "sourceUrl": "https://www.emp.hk/cs/production/all/legend-of-the-demon-cat",
+              "status": "winner"
             }
           ]
         },
@@ -2174,10 +2294,11 @@
                 "优秀女演员（任素汐）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "陈凯歌（总导演）、张一白、管虎、薛晓路、徐峥、宁浩、文牧野",
+              "writer": "文宁、修梦迪、薛晓路、何可可、徐峥、管虎、张冀",
+              "synopsis": "影片由七个短片组成，分别围绕开国大典、第一颗原子弹爆炸、女排夺冠、香港回归、北京奥运会、神舟飞船返回和阅兵等历史瞬间展开。七组普通人物在各自的生活中与国家大事相遇，构成新中国成立七十年来的集体记忆。",
+              "sourceUrl": "https://mt.nua.edu.cn/2023/1211/c753a103904/page.htm",
+              "status": "winner"
             },
             {
               "title": "流浪地球",
@@ -2186,10 +2307,11 @@
                 "优秀编剧（龚格尔等）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "郭帆",
+              "writer": "龚格尔、严东旭、郭帆、叶俊策、杨治学、吴荑、沈晶晶、叶濡畅",
+              "synopsis": "太阳即将衰亡，人类启动“流浪地球”计划，试图推动地球离开太阳系寻找新家园。多年后，地表冰封、人口迁入地下城，年轻的刘启与妹妹离开地下城时，遭遇全球发动机停摆、地球即将坠入木星的危机。刘启与父亲刘培强及各地救援力量共同展开营救。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html",
+              "status": "winner"
             },
             {
               "title": "攀登者",
@@ -2197,10 +2319,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "李仁港",
+              "writer": "阿来、李仁港",
+              "synopsis": "影片以1960年中国登山队首次从北坡登顶珠峰和1975年再次冲顶的历史为基础。方五洲、曲松林等老队员与年轻队员在气象学家徐缨的协助下重新集结，面对冰雪、缺氧和突发险情，继续挑战世界之巅。",
+              "sourceUrl": "https://www.thepaper.cn/newsDetail_forward_4576372",
+              "status": "winner"
             },
             {
               "title": "中国机长",
@@ -2208,10 +2331,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "刘伟强",
+              "writer": "于勇敢",
+              "synopsis": "根据2018年川航3U8633航班成功备降的真实事件改编。机组执行航班任务时，在万米高空遭遇驾驶舱风挡玻璃爆裂和座舱释压，机长刘传健与机组成员在极端危险中保持冷静、协同处置，最终确保机上人员安全。",
+              "sourceUrl": "https://www.bcu.edu.cn/bcujd2021/info/1015/1091.htm",
+              "status": "winner"
             },
             {
               "title": "古田军号",
@@ -2220,10 +2344,11 @@
                 "优秀电影音乐（居文沛）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "陈力",
+              "writer": "田运章、徐宝琦、陈力",
+              "synopsis": "1929年，红四军从井冈山转战闽西，队伍内部在建军方向和思想原则上出现分歧。影片以一位红军小号手后代的视角，回望毛泽东、朱德、陈毅等人在古田会议前后的探索与争论，呈现思想建党、政治建军原则形成的过程。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2244921/",
+              "status": "winner"
             },
             {
               "title": "音乐家",
@@ -2231,10 +2356,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "西尔扎提·亚合甫",
+              "writer": "张遂遂、哈依夏·塔巴热克",
+              "synopsis": "苏联卫国战争爆发后，音乐家冼星海辗转流落到哈萨克斯坦阿拉木图，在当地音乐家拜卡达莫夫的帮助下度过困境，并继续创作音乐、修改《黄河大合唱》，以艺术回应战争与流亡。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2240398/info/",
+              "status": "winner"
             },
             {
               "title": "黄大年",
@@ -2242,10 +2368,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "成科",
+              "writer": "成孝湜",
+              "synopsis": "影片根据战略科学家黄大年的真实经历创作，讲述他放弃海外优越条件回国，投身地球物理科研，带领团队攻克技术难题，在科研岗位上以争分夺秒的工作状态践行科技报国理想。",
+              "sourceUrl": "https://culture.people.com.cn/n1/2018/1201/c1013-30435916.html",
+              "status": "winner"
             },
             {
               "title": "信仰者",
@@ -2253,10 +2380,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "杨虎",
+              "writer": "李海江",
+              "synopsis": "1935年，为配合中央红军长征，方志敏率领红十军团深入国民党统治区作战。面对围追堵截和部队伤亡，他坚持革命信念，直至被俘入狱，仍以坚定意志面对生死考验。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2246074/",
+              "status": "winner"
             },
             {
               "title": "烈火英雄",
@@ -2264,10 +2392,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "陈国辉",
+              "writer": "于勇敢、陈国辉",
+              "synopsis": "滨海市港口输油管线发生爆炸，原油泄漏引发连环火灾，火势威胁整个罐区和城市安全。消防队伍赶赴现场，队长江立伟与不同岗位的消防员在断电、爆燃和设备失效等险情中坚守，试图阻止火势蔓延。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html",
+              "status": "winner"
             },
             {
               "title": "哪吒之魔童降世",
@@ -2275,10 +2404,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "饺子",
+              "writer": "饺子",
+              "synopsis": "灵珠和魔丸被意外调换后，哪吒以魔丸之身降生，被陈塘关百姓视为妖怪。他在父母的保护和陪伴中成长，却仍被天劫命运追逼；当天雷降临，他必须决定如何面对自己的身份和命运。",
+              "sourceUrl": "https://www.1905.com/mdb/star/3143036/works/",
+              "status": "winner"
             },
             {
               "title": "远去的牧歌",
@@ -2287,10 +2417,11 @@
                 "优秀电影摄影（格日图）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "阿迪夏·夏热合曼、周军",
+              "writer": "高黄刚、哈依夏·塔巴热克、周军",
+              "synopsis": "影片以哈萨克族牧民胡玛尔和哈迪夏两家为主角，跨越数十年展现牧民逐水草而居的迁徙生活，以及改革开放后从游牧到定居的生活变化。",
+              "sourceUrl": "https://www.xinhuanet.com/politics/2019-03/27/c_1124291107.htm",
+              "status": "winner"
             },
             {
               "title": "片警宝音",
@@ -2298,10 +2429,11 @@
                 "优秀少数民族题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "杨瑾",
+              "writer": "曹宽",
+              "synopsis": "基层民警宝音长期坚守在辽阔的内蒙古牧区，辖区地域广阔、交通不便。一次寻找失联亲人的行动让他与当地牧民共同经历暴雪和沙尘，也让外来者逐渐理解边地生活与基层警务的艰难。",
+              "sourceUrl": "https://static.pyiffestival.com/upload/file/20230530/b12228b4741c4189b203adfe5d66fa8c.pdf",
+              "status": "winner"
             },
             {
               "title": "动物出击",
@@ -2309,10 +2441,11 @@
                 "优秀少儿题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "冯小宁",
+              "writer": "冯小宁",
+              "synopsis": "一艘装载剧毒原料的外籍巨轮遭海盗劫持，船上人员离奇遇险。幸存的鹦鹉和一群动物成为解救危机的关键，孩子们也卷入这场围绕海洋生态与动物能力展开的冒险。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2247224/",
+              "status": "winner"
             },
             {
               "title": "老师·好",
@@ -2320,10 +2453,11 @@
                 "优秀青年电影创作"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "director": "张栾",
+              "writer": "张栾、徐伟",
+              "synopsis": "1985年，高中教师苗宛秋成为高一三班班主任，与洛小乙、安静、关婷婷等学生共同度过三年校园生活。师生之间从误解、冲突到彼此理解，留下关于成长、教育与时代的记忆。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2246999/",
+              "status": "winner"
             }
           ]
         },
@@ -2342,10 +2476,10 @@
                 "优秀电影音乐（王之一、梁皓一、李野）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "陈凯歌、徐克、林超贤",
+              "writer": "兰晓龙、黄建新",
+              "synopsis": "影片以抗美援朝战争第二次战役中的长津湖战役为背景，跟随志愿军第九兵团部队进入朝鲜东线战场。面对极寒天气、补给困难和强大对手，七连官兵在连续作战中承担阻击、追击与掩护任务。"
             },
             {
               "title": "穿过寒冬拥抱你",
@@ -2353,10 +2487,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "薛晓路",
+              "writer": "薛晓路、柳青、张铂雷、郝哲、王越",
+              "synopsis": "2020年武汉封城期间，快递员阿勇、骑手武哥、钢琴老师叶子扬、退休医生谢咏琴等普通市民被困在城市中。他们在配送、照护、救助和等待中彼此帮助，几段爱情与亲情故事在特殊时期交织。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2255327/"
             },
             {
               "title": "邓小平小道",
@@ -2364,10 +2499,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "雷献禾、卢奇",
+              "writer": "王兴东",
+              "synopsis": "1969年，邓小平被下放到江西新建拖拉机修配厂劳动。在三年零四个月里，他一边坚持劳动，一边照顾瘫痪在床的大儿子邓朴方，并沿着工人们开辟的小道往返厂区，在与基层群众的接触中思考国家和人民的生活。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2249375/info/"
             },
             {
               "title": "奇迹·笨小孩",
@@ -2375,10 +2511,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "文牧野",
+              "writer": "周楚岑、修梦迪、文牧野、韩晓邯、钟伟",
+              "synopsis": "二十岁的景浩独自带着年幼的妹妹在深圳生活，妹妹患有先天性心脏病，急需手术。为了筹集手术费，景浩接下一笔拆解手机零件的订单，召集一群生活处境各异的工人组成小团队，在资金、场地和交货期限的压力下寻找出路。",
+              "sourceUrl": "https://m.maigoo.com/citiao/953715.html"
             },
             {
               "title": "你好，李焕英",
@@ -2386,10 +2523,10 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "贾玲",
+              "writer": "贾玲、孙集斌、王宇、刘宏禄、卜钰、郭宇鹏",
+              "synopsis": "大学生贾晓玲在母亲李焕英遭遇意外后，意外回到1981年，遇见年轻时的母亲。她试图用自己对未来的了解让母亲过得更好，也在与母亲及周围人的相处中重新认识母亲的选择与爱。"
             },
             {
               "title": "守岛人",
@@ -2398,10 +2535,10 @@
                 "优秀男演员（刘烨）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "陈力",
+              "writer": "陈力、丁涵、赵哲恩",
+              "synopsis": "根据王继才、王仕花夫妇的真实事迹改编。王继才受命登上开山岛，与妻子王仕花在孤岛上守护国土三十二年。影片以两人的日常生活为线索，呈现岛上值守、物资补给、家庭责任和漫长岁月中的相互扶持。"
             },
             {
               "title": "我和我的父辈",
@@ -2409,10 +2546,10 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "吴京、章子怡、徐峥、沈腾",
+              "writer": "俞白眉、张彦、李媛、何可可、徐峥、华玮琳、林培宝",
+              "synopsis": "影片由四个单元组成，从不同年代普通人的生活切入，讲述骑兵队伍、航天家庭、乡村发明者和未来少年等人物的经历，呈现父辈在各自时代中的选择、责任与情感。"
             },
             {
               "title": "白蛇传·情",
@@ -2420,10 +2557,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "张险峰",
+              "writer": "莫非",
+              "synopsis": "粤剧电影取材于民间传说《白蛇传》。白素贞修炼千年后化作人形来到人间，与许仙相识成婚，却因法海和世俗阻碍而历经磨难。白素贞为救许仙盗取仙草，最终被镇于雷峰塔下，许仙则守候着两人的孩子，等待她归来。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2250250/info/"
             },
             {
               "title": "送你一朵小红花",
@@ -2431,10 +2569,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "韩延",
+              "writer": "韩延、韩今谅、贾佳薇、于勇敢、李晗",
+              "synopsis": "患癌青年韦一航在手术后仍封闭自己，直到遇见同样患癌、却乐观开朗的马小远。两人从争执到相互靠近，也让两个家庭在治疗、照护和对未来的担忧中重新面对生活。",
+              "sourceUrl": "https://m.1905.com/m/film/info/2253125.shtml"
             },
             {
               "title": "姜子牙",
@@ -2442,10 +2581,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "程腾、李炜",
+              "writer": "关皓天",
+              "synopsis": "封神大战结束后，姜子牙因放走狐妖而被贬下凡间，失去神力并遭到世人唾弃。为了重回昆仑，他踏上寻找真相的旅途，逐渐发现当年的大战与狐族少女小九之间隐藏着更复杂的因果，也必须重新判断所谓天命与苍生。",
+              "sourceUrl": "https://news.sina.com.cn/c/2020-10-03/doc-iivhvpwz0186190.shtml"
             },
             {
               "title": "一点就到家",
@@ -2453,10 +2593,11 @@
                 "优秀农村题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "许宏宇",
+              "writer": "张冀、周运海",
+              "synopsis": "魏晋北、彭秀兵和李绍群三个性格迥异的年轻人从大城市回到云南古寨，偶然结成创业伙伴，尝试通过电商销售家乡咖啡。创业过程中，他们与村民发生磨合，也逐渐理解乡村产业、地方传统和年轻人的选择。",
+              "sourceUrl": "https://wapbaike.baidu.com/item/%E4%B8%80%E7%82%B9%E5%B0%B1%E5%88%B0%E5%AE%B6/50736547"
             },
             {
               "title": "守望相思树",
@@ -2464,10 +2605,11 @@
                 "优秀少数民族题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "丁震、温馨",
+              "writer": "胡金岚",
+              "synopsis": "影片根据内蒙古三角山哨所的真实故事改编。上世纪八十年代，边防连长李相恩为救战友牺牲，妻子郭凤荣在哨所旁种下一棵樟子松，独自抚养孩子长大。影片以近四十年的时间跨度，讲述边防军人家庭的等待、坚守与传承。",
+              "sourceUrl": "https://www.mod.gov.cn/gfbw/gfjy_index/zyhd/4873907.html"
             },
             {
               "title": "树上有个好地方",
@@ -2475,10 +2617,11 @@
                 "优秀少儿题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "张忠华",
+              "writer": "张忠华",
+              "synopsis": "上世纪九十年代末的陕西关中农村，小学生巴王超过因成绩差、不受老师和家长认可，常把田野里一棵大树当作自己的秘密天地。临时代课的彭老师给予他信任和鼓励，让他逐渐发现自己的长处，也重新看待学习和成长。",
+              "sourceUrl": "https://www.chinawriter.com.cn/n1/2020/0909/c404076-31855456.html"
             },
             {
               "title": "人生大事",
@@ -2486,10 +2629,10 @@
                 "优秀青年电影创作"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "刘江江",
+              "writer": "刘江江、宇敏",
+              "synopsis": "刑满释放不久的殡葬师莫三妹在一次出殡中遇到孤儿武小文。小文此后不断闯入他的生活，给殡葬店和家庭带来一连串麻烦。两人在相处中逐渐建立起特殊的父女般关系，也让莫三妹重新理解自己的职业与生活。"
             },
             {
               "title": "我的姐姐",
@@ -2497,10 +2640,11 @@
                 "优秀女演员（张子枫）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "殷若昕",
+              "writer": "游晓颖",
+              "synopsis": "父母车祸去世后，姐姐安然突然要照顾年幼的弟弟。原本计划去北京继续学医的她，在亲戚要求她承担抚养责任、弟弟又不断闯入她生活的情况下，被迫在个人前途与家庭责任之间作出选择。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2253715/"
             },
             {
               "title": "夺冠",
@@ -2508,10 +2652,10 @@
                 "优秀编剧（张冀）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "陈可辛",
+              "writer": "张冀",
+              "synopsis": "影片从2008年北京奥运会女排中美之战切入，回望中国女排数十年的起伏。郎平从运动员成长为教练，几代队员在训练、伤病、人员更替和国际赛事中不断调整，围绕几场关键比赛展开中国女排的集体记忆。"
             },
             {
               "title": "刺杀小说家",
@@ -2519,10 +2663,11 @@
                 "优秀电影摄影（韩淇名）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录华表奖获奖类别。",
-              "sourceUrl": "https://www.xinhuanet.com/ent/20230524/79d2013c-4b65-4ac5-aec6-1adc3bf768a7/c.html"
+              "status": "winner",
+              "director": "路阳",
+              "writer": "陈舒、禹扬、秦海燕、路阳",
+              "synopsis": "关宁为了寻找失踪多年的女儿，接受屠灵提出的任务，刺杀一名陷入创作瓶颈的小说家。小说家笔下的少年空文正在异世界追寻仇人，而这个虚构世界竟逐渐影响现实人物的命运，两个世界的行动彼此牵连。",
+              "sourceUrl": "https://www.huacemedia.com/mobile/index.php/movie/info/183.html"
             }
           ]
         },
@@ -2540,10 +2685,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "张艺谋",
+              "writer": "李萌、张艺谋、倪圣雄、王天毅、郗昱辰",
+              "synopsis": "检察官韩明在家庭与工作中接连遭遇纠纷：儿子因校园冲突被要求道歉，妻子为此与对方家长争执；与此同时，他参与办理的一起案件牵涉到长期受害却难以求助的女性。韩明在调查和办案过程中重新理解刑法第二十条关于正当防卫的规定，并面对情理与法律之间的现实难题。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2257241/",
+              "status": "winner"
             },
             {
               "title": "我本是高山",
@@ -2551,10 +2697,11 @@
                 "优秀农村题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "郑大圣、杨瑾",
+              "writer": "袁媛、陈麒凌",
+              "synopsis": "影片根据张桂梅的真实事迹改编。张校长在云南山区创办免费女子高中，面对办学条件、家庭阻力和学生对未来的迷茫，带领年轻教师和一百多名女孩坚持完成学业。",
+              "sourceUrl": "https://www.chinafilmnews.cn/UploadFiles/file/20231121/202311210911479129.pdf",
+              "status": "winner"
             },
             {
               "title": "雪豹",
@@ -2562,10 +2709,11 @@
                 "优秀少数民族题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "万玛才旦",
+              "writer": "万玛才旦",
+              "synopsis": "一头雪豹闯入牧民金巴的羊圈，咬死九只羊后被困在围栏内。金巴要求赔偿，记者和警察介入后，牧民父子对如何处置雪豹产生分歧，保护野生动物的制度要求与牧民的现实损失发生冲突。",
+              "sourceUrl": "https://www.greatluckfilms.com/uncategorized/3768.html",
+              "status": "winner"
             },
             {
               "title": "小马鞭",
@@ -2573,10 +2721,11 @@
                 "优秀少儿题材影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "董新文、夏普卡提·木拉提",
+              "writer": "董新文、高黄刚",
+              "synopsis": "新疆草原上的少年阿迪力梦想成为一名骑手，父亲却希望他把心思放在学业上。阿迪力在训练、家庭和伙伴关系中经历挫折，逐渐理解骑马不仅是个人愿望，也与家乡的生活传统和责任相连。",
+              "sourceUrl": "https://xn--fiqs8sr9gzmd215a.com/UploadFiles/file/20231017/202310170910066916.pdf",
+              "status": "winner"
             },
             {
               "title": "独行月球",
@@ -2584,10 +2733,11 @@
                 "优秀青年电影创作"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "张吃鱼",
+              "writer": "张吃鱼、钱晨光、沈雨悦、戴思奥",
+              "synopsis": "人类为抵御小行星撞击，在月球部署月盾计划。维修工独孤月在撤离时被意外留在月球，误以为自己是宇宙中最后一个人，只能依靠有限物资独自生活；他与地球指挥中心的联系以及月球上的意外状况，让这场孤独生活不断发生变化。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2254229/",
+              "status": "winner"
             },
             {
               "title": "流浪地球2",
@@ -2595,10 +2745,11 @@
                 "优秀导演（郭帆）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "郭帆",
+              "writer": "郭帆、杨治学、龚格尔、叶濡畅、王红卫",
+              "synopsis": "太阳急速衰老，人类启动“移山计划”，在地球表面建造行星发动机，试图带着地球逃离太阳系。航天员刘培强、数字生命研究者图恒宇和联合政府代表周喆直分别置身于计划推进中的危机，个人选择与人类存续的难题交织在一起。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2254191/",
+              "status": "winner"
             },
             {
               "title": "年会不能停！",
@@ -2606,10 +2757,11 @@
                 "优秀编剧（董润年、应萝佳）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "董润年",
+              "writer": "董润年、应萝佳",
+              "synopsis": "工厂钳工胡建林因阴差阳错被调入集团总部，误打误撞进入公司年会筹备团队。面对复杂的职场规则、裁员压力和部门间的利益博弈，他与人事经理马杰等人逐渐发现公司内部的问题，年会也因此变成一场意外的风波。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2255510/",
+              "status": "winner"
             },
             {
               "title": "三大队",
@@ -2618,10 +2770,11 @@
                 "优秀电影音乐（彭飞）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "戴墨",
+              "writer": "张冀",
+              "synopsis": "刑侦大队队长程兵带领三大队办理一起恶性案件时，嫌犯意外死亡，队员因此被判入狱。出狱后，程兵仍以普通人的身份追踪在逃嫌犯，昔日队友因家庭、工作和身体状况陆续退出，他独自踏上漫长的追凶路。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2257036/",
+              "status": "winner"
             },
             {
               "title": "我爱你！",
@@ -2629,10 +2782,11 @@
                 "优秀女演员（惠英红）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "韩延",
+              "writer": "韩延、韩今谅、李亮文、陈文杰、胡泽尘",
+              "synopsis": "空巢老人常为戒与拾废品的李慧如因争执相识，逐渐走近；另一对年迈夫妻谢定山与赵欢欣则在疾病和衰老中相互扶持。四位老人各自面对身体变化、孤独和家庭关系，在生命晚年重新确认爱与陪伴。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2255843/",
+              "status": "winner"
             },
             {
               "title": "无名",
@@ -2640,10 +2794,11 @@
                 "优秀电影摄影（蔡涛、廖拟）"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "程耳",
+              "writer": "程耳",
+              "synopsis": "太平洋战争爆发前后，上海成为多方势力交错的隐蔽战场。中共地下工作者周旋于汪伪政权、日本情报机构和其他政治力量之间，通过传递情报、策反与行动保护地下组织。人物真实身份在多重叙事中逐渐显露。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2254552/",
+              "status": "winner"
             },
             {
               "title": "哪吒之魔童闹海",
@@ -2651,10 +2806,11 @@
                 "特别贡献影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "饺子",
+              "writer": "杨宇",
+              "synopsis": "天劫之后，哪吒与敖丙的灵魂得以保全，但肉身即将消散。太乙真人试图用七色宝莲为二人重塑肉身，过程中困难重重；与此同时，申公豹释放被囚的四海龙王，哪吒为守卫陈塘关迎来新的战斗。",
+              "sourceUrl": "https://www.xinhuanet.com/ent/20250126/02df00caf53e47518a1abf3cffd37068/c.html",
+              "status": "winner"
             },
             {
               "title": "封神第一部：朝歌风云",
@@ -2662,10 +2818,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "乌尔善",
+              "writer": "冉平、冉甲男、乌尔善、曹升",
+              "synopsis": "影片从冀州侯苏护反叛、质子军团征讨冀州展开，商王殷寿与妲己的关系逐渐显露出异变。西伯侯之子姬发在朝歌经历征战与宫廷生活，逐步看清殷寿的暴虐本性，最终选择离开朝歌，天下局势由此走向新的冲突。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2234183/",
+              "status": "winner"
             },
             {
               "title": "志愿军：雄兵出击",
@@ -2673,10 +2830,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "陈凯歌",
+              "writer": "张珂",
+              "synopsis": "影片以1950年中国决定出兵朝鲜为起点，交织呈现新中国领导层的决策、外交斡旋和志愿军入朝后的早期战事。故事围绕第一次战役中的两水洞战斗、第二次战役中的清川江战役及松骨峰阻击战，展现军队与国家在重大历史关头的选择。",
+              "sourceUrl": "https://m.1905.com/m/star/workslist/833/",
+              "status": "winner"
             },
             {
               "title": "万里归途",
@@ -2684,10 +2842,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "饶晓志",
+              "writer": "秦海燕、史册、雷志龙、步京委",
+              "synopsis": "努米亚共和国爆发战乱，前驻地外交官宗大伟与外交部新人成朗受命协助撤侨。任务即将结束时，两人得知仍有同胞被困，决定放弃回家机会，逆行进入战区，在反叛军威胁和复杂地形中带领同胞前往边境撤离点。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2255814/",
+              "status": "winner"
             },
             {
               "title": "觅渡",
@@ -2695,10 +2854,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "宁敬武",
+              "writer": "宁敬武",
+              "synopsis": "影片以瞿秋白、张太雷、恽代英三位中国共产党早期领导人的人生经历为主线，呈现他们从青年求索到投身革命的成长历程，以及在时代变局中对理想、信仰和个人命运的选择。",
+              "sourceUrl": "https://www.dianyingjie.com.cn/2023/0829/370332.shtml",
+              "status": "winner"
             },
             {
               "title": "长安三万里",
@@ -2706,10 +2866,11 @@
                 "优秀故事片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html"
+              "director": "谢君伟、邹靖",
+              "writer": "红泥小火炉",
+              "synopsis": "安史之乱后，吐蕃大军进逼西南，唐军节度使高适困守孤城，向监军讲述自己与李白相识相知的一生。影片以高适的回忆串联两人从青年游历长安、各自求取功名，到在盛唐文坛与时代变局中走向不同人生的经历。",
+              "sourceUrl": "https://www.youtube.com/watch?v=oiGu0nqtau8",
+              "status": "winner"
             }
           ],
           "otherAwards": []
@@ -2722,7 +2883,6 @@
       "latestEdition": {
         "year": 2025,
         "edition": "第二十届（2025）",
-        "note": "国家电影局官方公布获奖名单；已录入10部优秀故事片、农村/少数民族/少儿/青年题材影片、导演/编剧/男女演员/电影音乐/摄影单项奖及《哪吒之魔童闹海》特别贡献荣誉。",
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/ywxx/202504/t20250427_893119.html",
         "officialArchiveUrl": "https://www.chinafilm.gov.cn/xwzx/ztzl/zgdyhbj/201909/t20190905_1316.html"
       },
@@ -2742,7 +2902,7 @@
       "category": "电影奖项",
       "tier": "全国性电影观众评选奖项",
       "startYear": 1962,
-      "intro": "由观众投票评选的中国电影重要奖项，关注年度优秀影片及电影工作者。可结合奖项设置、评审机制、参评范围和获奖作品类型，观察其对年度创作及幕后工种的评价尺度。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+      "intro": "大众电影百花奖1962年创办，是新中国第一个由观众投票产生的全国性电影奖项。它以“人民评奖、观众做主”为核心原则，最初通过《大众电影》杂志向读者征集选票，后来逐步形成提名与大众评委终评相结合的机制。奖项涵盖最佳影片、导演、编剧、男女演员、男女配角和新人等类别，设置随时代变化而调整。百花奖的独特价值在于记录观众与电影之间的情感关系，获奖结果常能反映不同时期的公众审美和大众传播。谢晋、崔嵬、张艺谋、冯小刚等导演及夏衍、王兴东等编剧的作品曾获得其认可，它也是观察中国电影市场与观众文化的重要档案。",
       "officialUrl": "https://www.cgrhfff.com/",
       "awards": [
         {
@@ -2758,10 +2918,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢晋",
+              "writer": "梁信",
+              "synopsis": "海南岛女奴琼花多次逃离南霸天的压迫未果，后在洪常青帮助下加入红色娘子军。她在战斗和纪律考验中逐渐成长，并在洪常青牺牲后接过队伍的责任。",
+              "sourceUrl": "https://www.cfa.org.cn/cfa/gz/dymlcx/dy/2023060214561810239/index.html",
+              "status": "winner"
             }
           ]
         },
@@ -2778,10 +2939,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "鲁韧",
+              "writer": "李准",
+              "synopsis": "农村妇女李双双性格直爽，常为集体事务打抱不平。她与丈夫孙喜旺在生产队工作和家庭生活中不断发生争执，也以自己的方式推动乡村公共事务的改变。",
+              "sourceUrl": "https://m.hswh.org.cn/wzzx/hsyx/2014-03-05/25128.html",
+              "status": "winner"
             }
           ]
         },
@@ -2798,10 +2960,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "李光惠、齐兴家",
+              "writer": "陈立德",
+              "synopsis": "影片讲述吉鸿昌从西北军将领转向抗日救国的经历。他在考察苏区、认识共产党主张后投身抗日，组织抗日救国同盟军，最终遭国民党当局逮捕并英勇就义。",
+              "sourceUrl": "https://m.hswh.org.cn/index.php/wzzx/hsyx/2014-03-01/25046.html",
+              "status": "winner"
             },
             {
               "title": "泪痕",
@@ -2809,10 +2972,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "李文化",
+              "writer": "马烽、孙谦",
+              "synopsis": "“四人帮”被打倒后，新任县委书记朱克实到金县工作，发现当地干部中存在把持权力、阻挠工作的旧势力。他在群众支持下调查旧案、纠正错误，最终为蒙冤者平反。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E6%B3%AA%E7%97%95/9052413",
+              "status": "winner"
             },
             {
               "title": "小花",
@@ -2820,10 +2984,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张铮、黄健中",
+              "writer": "前涉",
+              "synopsis": "桐柏山区一户贫苦人家将亲生女儿卖掉，又收养了革命者留下的女婴并取名小花。多年后，解放战争中兄妹离散，真假小花与赵永生在战火中寻找亲人，最终揭开身世并团聚。",
+              "sourceUrl": "https://www.cfa.org.cn/cfa/gz/dymlcx/dy/2023060211303851657/index.html",
+              "status": "winner"
             }
           ]
         },
@@ -2840,10 +3005,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "黄祖模",
+              "writer": "毕必成",
+              "synopsis": "海外归来的周筠与国内青年耿桦在庐山相识相恋。两人因家庭背景和时代环境产生隔阂，又在共同游览和相处中逐渐理解彼此，展开一段带有时代气息的爱情故事。",
+              "sourceUrl": "https://www.1905.com/mdb/film/359532/feature/",
+              "status": "winner"
             },
             {
               "title": "天云山传奇",
@@ -2851,10 +3017,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢晋",
+              "writer": "鲁彦周",
+              "synopsis": "1978年，宋薇从周瑜贞口中得知，昔日恋人罗群仍因错划右派而困顿。她顶住丈夫吴遥的阻挠追查旧案；与罗群患难相守的冯晴岚，却在平反消息到来前后病逝。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "七品芝麻官",
@@ -2862,10 +3029,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢添",
+              "writer": "牛得草",
+              "synopsis": "明代县官唐成面对权贵欺压百姓的案件，不畏强势，依法为民伸冤。围绕严氏家族仗势横行引发的冤案，他与地方势力斗智斗勇，最终揭开真相。",
+              "sourceUrl": "https://m.1905.com/m/film/info/2215077.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -2882,10 +3050,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "赵焕章",
+              "writer": "辛显令",
+              "synopsis": "山东农村陈家在分家、婚姻和日常开销等琐事中不断发生矛盾。善良的母亲和朴实的家庭成员努力化解误会，影片通过一连串生活冲突展现乡村家庭伦理与邻里关系。",
+              "sourceUrl": "https://www.mifang.org/yl/cr/p22.html",
+              "status": "winner"
             },
             {
               "title": "乡情",
@@ -2893,10 +3062,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "胡炳榴、王进",
+              "writer": "王一民",
+              "synopsis": "农村妇女田秋月收养革命干部寄养的孩子田桂，并将他与养女翠翠抚养成人。田桂的亲生父母多年后寻来，田秋月面对骨肉分离与亲情归属，选择尊重孩子的未来。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E4%B9%A1%E6%83%85/63945",
+              "status": "winner"
             },
             {
               "title": "白蛇传",
@@ -2904,10 +3074,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "傅超武",
+              "writer": "田汉",
+              "synopsis": "京剧艺术片取材于传统民间传说，讲述白素贞与许仙相识相恋、结为夫妻，后因法海干预而被迫分离的故事。影片以京剧舞台表演和电影镜头结合呈现经典剧目。",
+              "sourceUrl": "https://www.sohu.com/a/115574930_488214",
+              "status": "winner"
             }
           ]
         },
@@ -2924,10 +3095,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "王启民、孙羽",
+              "writer": "谌容",
+              "synopsis": "眼科医生陆文婷长期承担繁重的医疗工作与家庭责任，在工作和生活的双重压力下突发心肌梗塞。丈夫傅家杰和同事守在病床前，影片由此呈现中年知识分子的劳动、家庭负担与现实处境。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "牧马人",
@@ -2935,10 +3107,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢晋",
+              "writer": "李准",
+              "synopsis": "许灵均因家庭出身问题被划为右派，下放到草原牧场劳动。当地牧民帮助他重新生活，他与逃荒而来的李秀芝结为夫妻；平反后，面对父亲邀请他赴美继承家业，他作出自己的选择。",
+              "sourceUrl": "https://www.filmarchive.gov.hk/sc/web/hkfa/2025/sh/pe-event-2025-sh-fs-film02.html",
+              "status": "winner"
             },
             {
               "title": "骆驼祥子",
@@ -2946,10 +3119,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "凌子风",
+              "writer": "老舍、凌子风",
+              "synopsis": "旧北京车夫祥子靠拉车攒钱买下自己的车，却接连遭遇兵乱、敲诈与生活变故。婚姻和接踵而来的失去逐渐击垮他的希望，他从勤劳自立走向沉沦。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             }
           ]
         },
@@ -2966,10 +3140,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "赵焕章",
+              "writer": "袁学强",
+              "synopsis": "农村实行家庭联产承包责任制后，支部委员牛百岁主动接下其他作业组不愿接纳的几名社员，组成被人称作“懒汉组”的小组。他以耐心和实际行动帮助组员改变生活状态，带领大家共同劳动。",
+              "sourceUrl": "https://www.1905.com/mdb/film/1989506/",
+              "status": "winner"
             },
             {
               "title": "十六号病房",
@@ -2977,10 +3152,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张园、于彦夫",
+              "writer": "乔雪竹、姜思慎",
+              "synopsis": "结核病院十六号病房住着几位性格和经历各异的女患者。身患绝症的乡村教师刘春桦住进病房后，以乐观坚韧的态度影响常琳、桑青青和田进军，让她们重新面对疾病与生活。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%8D%81%E5%85%AD%E5%8F%B7%E7%97%85%E6%88%BF",
+              "status": "winner"
             },
             {
               "title": "不该发生的故事",
@@ -2988,10 +3164,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张辉",
+              "writer": "万捷、乔迈",
+              "synopsis": "东北明月沟生产队在组织作业组时，几名党员被各组拒绝接纳。事件使党员们反思自身作风和与群众的关系，他们重新振作、以实际行动服务社员，逐渐赢回信任。",
+              "sourceUrl": "https://cn.govopendata.com/renminribao/1983/10/30/8/",
+              "status": "winner"
             }
           ]
         },
@@ -3008,10 +3185,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢晋",
+              "writer": "李存葆、李准",
+              "synopsis": "对越自卫反击战前夕，指导员赵蒙生为调回城市而逃避前线，受到九连官兵批评后随部队参战。战斗中，梁三喜、靳开来等战友牺牲，赵蒙生在血与火的考验中理解军人的责任。",
+              "sourceUrl": "https://www.cctss.org/task/television/446",
+              "status": "winner"
             },
             {
               "title": "人生",
@@ -3019,10 +3197,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "吴天明",
+              "writer": "路遥",
+              "synopsis": "农村青年高加林失去教师岗位后，一度进入县城工作，并在巧珍与黄亚萍之间作出感情选择。身份和机会的变化让他逐渐远离乡村生活，最终又因工作问题回到家乡，重新面对人生选择。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2148595/",
+              "status": "winner"
             },
             {
               "title": "红衣少女",
@@ -3030,10 +3209,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "陆小雅",
+              "writer": "陆小雅",
+              "synopsis": "中学生安然个性直率，常因不肯随波逐流而与班主任、班干部发生摩擦。姐姐安静试图理解她，也介入她与老师之间的误会；围绕评选“三好学生”和一件红衬衫，家庭成员对成长、规训与诚实产生不同看法。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             }
           ]
         },
@@ -3050,10 +3230,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张良",
+              "writer": "张良、王静珠",
+              "synopsis": "记者谢洁心走进少年犯管教所，接触方刚、萧佛、沈金明等失足少年。她与管教人员帮助他们面对家庭缺失、犯罪经历和重新生活的困难，也在采访中反思社会对失足青年的责任。",
+              "sourceUrl": "https://www.cctss.org/task/television/420",
+              "status": "winner"
             },
             {
               "title": "日出",
@@ -3061,10 +3242,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "于本正",
+              "writer": "曹禺、万方",
+              "synopsis": "20世纪30年代的天津，交际花陈白露周旋于纸醉金迷的上流社会。她同情底层女性“小东西”，却无力改变身边人的命运；当经济支柱崩塌、生活希望破灭，她最终走向悲剧。",
+              "sourceUrl": "https://www.filmarchive.gov.hk/sc/web/hkfa/pe-event-2021-sh-fs-film07.html",
+              "status": "winner"
             },
             {
               "title": "咱们的退伍兵",
@@ -3072,10 +3254,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "赵焕章",
+              "writer": "马烽、孙谦",
+              "synopsis": "汽车兵方二虎复员回到家乡，看到村里贫富差距，放弃个人运输致富机会，带领乡亲创办炼焦厂、克服技术困难，探索共同致富的道路。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2209795/",
+              "status": "winner"
             }
           ]
         },
@@ -3092,10 +3275,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢晋",
+              "writer": "阿城、谢晋",
+              "synopsis": "湘西小镇上，靠卖米豆腐谋生的胡玉音因时代运动遭受打击，与被下放的秦书田相识相爱。两人在多年苦难中相互扶持，直到社会环境改变后重新开始生活。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "血战台儿庄",
@@ -3103,10 +3287,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "杨光远、翟俊杰",
+              "writer": "田军利、费林军",
+              "synopsis": "1938年春，日军进攻台儿庄，中国军队在李宗仁等将领指挥下组织防御。影片以多条战线和不同将领的经历再现台儿庄战役，呈现守军在危局中的抵抗。",
+              "sourceUrl": "https://search.worldcat.org/title/xue-zhan-taierzhuang/oclc/55958622",
+              "status": "winner"
             },
             {
               "title": "孙中山",
@@ -3114,10 +3299,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "丁荫楠",
+              "writer": "贺梦凡、张磊",
+              "synopsis": "影片以孙中山的革命活动为主线，从兴中会成立、广州起义和惠州起义，写到辛亥革命、民国建立及其此后为革命理想奔走的一生。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             }
           ]
         },
@@ -3134,10 +3320,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张艺谋",
+              "writer": "陈剑雨、朱伟、莫言",
+              "synopsis": "影片以孙辈的回忆展开，讲述抗战时期高密东北乡里“我奶奶”与“我爷爷”的相遇，以及他们经营酒坊、面对日军侵略并投身抵抗的经历。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "老井",
@@ -3145,10 +3332,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "吴天明",
+              "writer": "郑义",
+              "synopsis": "黄土高原老井村长期缺水，青年孙旺泉在家庭责任、个人感情与村庄生计之间作出选择，带领村民寻找科学打井的方法。井下事故带来伤亡，村民仍筹钱继续施工，最终打出水井。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "原野",
@@ -3156,10 +3344,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "凌子",
+              "writer": "凌子、吉思",
+              "synopsis": "民国初年，农民仇虎从监狱逃回故乡，发现恶霸焦阎王夺走土地、害死父亲并抢走未婚妻金子。他在复仇与情感纠葛中重新面对故乡的人际秩序，悲剧由此展开。",
+              "sourceUrl": "https://www.chinanews.com/kong/news/2009/06-17/1738406.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -3176,10 +3365,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "凌子风",
+              "writer": "韩兰芳",
+              "synopsis": "春桃新婚之夜与丈夫李茂失散，逃到北京靠拾荒生活，并与刘向高相依为命。多年后，残疾的李茂重新出现，三人不得不面对情感、伦理与生存的困境。",
+              "sourceUrl": "https://www.cctss.org/task/television/593",
+              "status": "winner"
             },
             {
               "title": "寡妇村",
@@ -3187,10 +3377,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "王进",
+              "writer": "陈立洲、王雁",
+              "synopsis": "闽南沿海渔村因多年前的海难留下许多寡妇，村中保留着严苛而古怪的婚俗。婷姐、多妹、阿来等女性在传统规矩、婚姻压迫和个人情感之间挣扎，试图改变自己的命运。",
+              "sourceUrl": "https://mifang.org/yl/cr/p82.html",
+              "status": "winner"
             },
             {
               "title": "共和国不会忘记",
@@ -3198,10 +3389,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "翟俊杰",
+              "writer": "田军利、翟俊杰",
+              "synopsis": "改革开放时期，华江钢铁公司在市场变化和企业转型中遭遇经营困境。公司负责人田耕与工程师、职工面对发展道路和管理方式的分歧，在改革压力下寻找企业出路。",
+              "sourceUrl": "https://zh.wikipedia.org/wiki/%E5%85%B1%E5%92%8C%E5%9B%BD%E4%B8%8D%E4%BC%9A%E5%BF%98%E8%AE%B0_%28%E7%94%B5%E5%BD%B1%29",
+              "status": "winner"
             }
           ]
         },
@@ -3218,10 +3410,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "李前宽、肖桂云",
+              "writer": "张天民、张笑天、刘星、郭晨",
+              "synopsis": "影片以1949年中国政治与军事局势的变化为背景，从三大战役结束、北平和平解放和渡江战役，推进到南京解放及中华人民共和国开国大典，呈现新政权建立前后的历史进程。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "本命年",
@@ -3229,10 +3422,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢飞",
+              "writer": "刘恒",
+              "synopsis": "无业青年李慧泉因哥们义气伤人入狱，出狱后回到空荡的家中，在邻居帮助下重新谋生。他与歌手赵雅秋产生感情，又因旧友越狱投奔而陷入两难，最终在城市生活的冷漠中遭遇悲剧。",
+              "sourceUrl": "https://www.cfa.org.cn/cfa/gz/dymlcx/dy/2023060211174731336/index.html",
+              "status": "winner"
             },
             {
               "title": "巍巍昆仑",
@@ -3240,10 +3434,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "景慕逵、郝光",
+              "writer": "东生",
+              "synopsis": "影片以解放战争时期为背景，讲述中共中央和人民解放军在战略转折关头作出的决策，展现革命队伍克服困难、推动战局走向胜利的历程。",
+              "sourceUrl": "https://m.1905.com/m/film/starlist/58503.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -3260,10 +3455,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "王冀邢",
+              "writer": "方义华",
+              "synopsis": "1962年冬，焦裕禄到河南兰考任职，面对风沙、水涝和盐碱等灾害，深入基层调查并组织群众治理“三害”。在工作压力和病痛加重的情况下，他仍坚持在抗灾一线，直至生命最后时刻。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "龙年警官",
@@ -3271,10 +3467,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "黄健中、李子羽",
+              "writer": "魏人",
+              "synopsis": "刑警队长傅冬在日常办案中面对逃犯越狱寻仇，同时承受婚姻危机和家庭压力。他与同事追捕逃犯，在职业责任与个人情感之间经历考验。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E9%BE%99%E5%B9%B4%E8%AD%A6%E5%AE%98/4902927?fromModule=lemma_inlink",
+              "status": "winner"
             },
             {
               "title": "老店",
@@ -3282,10 +3479,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "古榕",
+              "writer": "古榕",
+              "synopsis": "明末清初，北京烤鸭店掌柜杨明全改名经营全聚德，与前店长少东家结下恩怨。店铺生意兴盛的同时，内部经营和情感关系不断出现冲突，最终在权势陷害中遭遇毁灭。",
+              "sourceUrl": "https://www.1905.com/mdb/film/1929711/info/",
+              "status": "winner"
             }
           ]
         },
@@ -3302,10 +3500,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "丁荫楠",
+              "writer": "丁荫楠、刘斯民",
+              "synopsis": "影片以周恩来晚年的工作和生活为主线，展现他在复杂政治局势中保护干部、恢复经济秩序、推动中美建交，并在身患重病时仍坚持处理国家事务的经历。",
+              "sourceUrl": "https://www.1905.com/mdb/film/58494/",
+              "status": "winner"
             },
             {
               "title": "大决战",
@@ -3313,10 +3512,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "李俊（总导演）、杨光远、蔡继渭、韦廉、景慕逵、翟俊杰",
+              "writer": "李平分、史超、王军",
+              "synopsis": "《大决战》是由《辽沈战役》《淮海战役》《平津战役》组成的系列影片，以1948年至1949年解放战争中的三大战略决战为叙事主体，交织呈现双方统帅部的决策、战役进程与前线官兵的经历。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "过年",
@@ -3324,10 +3524,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "黄健中",
+              "writer": "姜一",
+              "synopsis": "北方小城程家在除夕迎来十三口人团聚。子女们各自带着不同生活经历和观念回家，原本热闹的团圆饭逐渐演变为家庭成员之间的争吵与冲突。",
+              "sourceUrl": "https://www.1905.com/mdb/film/359667/",
+              "status": "winner"
             }
           ]
         },
@@ -3344,10 +3545,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张艺谋",
+              "writer": "倪震",
+              "synopsis": "民国年间，女大学生颂莲因家庭变故嫁入陈府成为四姨太。陈府以点灯、封灯控制姨太太的生活，颂莲逐渐卷入几房太太的争斗，最终在压抑的家族秩序中精神崩溃。",
+              "sourceUrl": "https://www.1905.com/mdb/film/61444/",
+              "status": "winner"
             },
             {
               "title": "秋菊打官司",
@@ -3355,10 +3557,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张艺谋",
+              "writer": "刘恒",
+              "synopsis": "西北山村里，秋菊的丈夫因与村长争执被踢伤。秋菊不满足于赔偿，只想讨一句说法，于是挺着孕肚从乡里一路告到县、市和法院。事情在年关前后出现转折，判决送到时，她面对的结果却与最初的诉求并不相同。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "杨贵妃",
@@ -3366,10 +3569,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "陈家林",
+              "writer": "白桦、田青、张弦、国弘威雄",
+              "synopsis": "影片讲述杨玉环从洛阳少女进入唐代宫廷，成为寿王妃后与唐玄宗相识，逐渐卷入宫廷情感与权力关系，最终经历安史之乱与马嵬之变的故事。",
+              "sourceUrl": "https://m.1905.com/Mdb/mdbDetail/filmid/2208917/",
+              "status": "winner"
             }
           ]
         },
@@ -3386,10 +3590,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "何群",
+              "writer": "桔生、刘醒龙、卜炎贵",
+              "synopsis": "高考落榜的张英子来到大山深处的界岭小学任教，逐渐认识余校长和几位民办教师的处境。学校条件简陋、教师待遇微薄，孩子们的求学需要与教师们的生活困境交织在一起。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "重庆谈判",
@@ -3397,10 +3602,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "李前宽、肖桂云、张夷非",
+              "writer": "张笑天",
+              "synopsis": "1945年抗战胜利后，毛泽东赴重庆与蒋介石进行谈判。影片围绕国共双方在政治原则、国家前途和和平问题上的交锋，呈现重庆谈判的历史过程。",
+              "sourceUrl": "https://www.hbwy.org.cn/c/2021/06/02/45973.shtml",
+              "status": "winner"
             },
             {
               "title": "炮兵少校",
@@ -3408,10 +3614,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "赵为恒",
+              "writer": "郝仲术、杜守林",
+              "synopsis": "影片根据炮兵英雄苏宁的事迹改编，讲述楚宁从年轻炮兵战士成长为炮兵少校，在长期训练和国防建设中坚守职责，最终为军队现代化事业献身的经历。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E7%82%AE%E5%85%B5%E5%B0%91%E6%A0%A1%20/0?fromModule=lemma_inlink",
+              "status": "winner"
             }
           ]
         },
@@ -3428,10 +3635,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "范元",
+              "writer": "毕必成、范元",
+              "synopsis": "四川堆堆坪村的山杠爷办事强硬、深受村民拥戴，却以村规代替法律，私拆信件、捆绑和惩罚村民。一起死亡事件引来检察机关调查，村民对他的拥护与法律对其行为的追究形成冲突，最终山杠爷被带走。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "留村察看",
@@ -3439,10 +3647,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "雷献禾、王兴东",
+              "writer": "王兴东、王浙滨",
+              "synopsis": "县长简正因妻子受贿案受到牵连，被免职后到偏远村庄扶贫。他发现村民因饮水缺碘而患病，便带领大家修建引水工程，在解决实际问题的过程中重新理解基层干部的责任。",
+              "sourceUrl": "https://bkso.baidu.com/item/%E7%95%99%E6%9D%91%E5%AF%9F%E7%9C%8B/0?fromModule=lemma_inlink",
+              "status": "winner"
             },
             {
               "title": "一个独生女的故事",
@@ -3450,10 +3659,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "郭林",
+              "writer": "赵俊梅、郭林",
+              "synopsis": "十岁女孩张鸣鸣在父亲去世后，独自承担照顾病重母亲和料理家务的责任。母亲住院后，她每天往返于学校、医院和家中，在生活压力中努力维持学业并照料母亲。",
+              "sourceUrl": "https://www.cctss.org/task/television/1100",
+              "status": "winner"
             }
           ]
         },
@@ -3470,10 +3680,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "叶大鹰",
+              "writer": "芦苇、叶大鹰、张黎",
+              "synopsis": "1940年冬，楚楚和罗小蛮被送到莫斯科近郊的国际儿童院。苏德战争爆发后，两人在夏令营期间失散：楚楚被德军俘获，罗小蛮则在后方辗转求生。战争把两个孩子的命运推向不同方向。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "七七事变",
@@ -3481,10 +3692,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "李前宽、肖桂云",
+              "writer": "尤建华",
+              "synopsis": "影片再现1937年卢沟桥事变前后中国军队守卫华北、抵抗日军进攻的历史，围绕宋哲元、佟麟阁、赵登禹等人物，呈现中国军民在民族危亡时刻的抗战选择。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2209835/",
+              "status": "winner"
             },
             {
               "title": "混在北京",
@@ -3492,10 +3704,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "何群",
+              "writer": "索飞",
+              "synopsis": "来自各地的年轻知识分子在北京一家出版社工作并共同生活在筒子楼里。住房、工作、婚姻和个人前途交织在一起，普通人的生活摩擦折射出改革时期城市青年的不同选择。",
+              "sourceUrl": "https://cn.govopendata.com/renminribao/1995/10/24/12/",
+              "status": "winner"
             }
           ]
         },
@@ -3512,10 +3725,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小宁",
+              "writer": "冯小宁",
+              "synopsis": "19世纪末，英国势力进入西藏，藏族青年格桑与汉族女子丹珠等人在外来侵略和民族危机中经历爱情、牺牲与抗争。影片以西藏高原为背景，呈现普通人的命运与民族抵抗。",
+              "sourceUrl": "https://m.1905.com/m/film/info/62979.shtml",
+              "status": "winner"
             },
             {
               "title": "大转折",
@@ -3523,10 +3737,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "韦廉",
+              "writer": "姚远、王玉彬、王苏红、韦廉、李宝林",
+              "synopsis": "1947年解放战争进入关键阶段，刘邓大军南渡黄河、挺进大别山，在敌军围追堵截和复杂战局中建立根据地，推动战争形势发生转折。",
+              "sourceUrl": "https://www.hswh.org.cn/e/DoPrint/index.php?classid=5&id=23550",
+              "status": "winner"
             },
             {
               "title": "离开雷锋的日子",
@@ -3534,10 +3749,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "雷献禾、康宁",
+              "writer": "王兴东",
+              "synopsis": "乔安山因一次意外导致战友雷锋牺牲，此后长期背负愧疚。退伍后，他在工作和生活中继续践行雷锋精神，并将助人为乐的信念传递给下一代。",
+              "sourceUrl": "https://www.cfa.org.cn/cfa/ljwm/dt/2021050716001911653/index.html",
+              "status": "winner"
             }
           ]
         },
@@ -3554,10 +3770,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小刚",
+              "writer": "冯小刚、王刚",
+              "synopsis": "四个年轻人创办“好梦一日游”公司，承诺帮助顾客实现一天的梦想。富人体验贫穷、普通人扮演英雄，接连发生的荒诞委托让他们在角色扮演中体会他人的处境。",
+              "sourceUrl": "https://www.1905.com/mdb/film/50406/",
+              "status": "winner"
             },
             {
               "title": "鸦片战争",
@@ -3565,10 +3782,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "谢晋",
+              "writer": "许鞍华、朱苏进、倪震、宗福先、麦天枢",
+              "synopsis": "清道光年间，鸦片贸易危及清朝财政与社会秩序。林则徐奉命赴广东禁烟，在虎门销烟后，英国发动战争；影片沿着禁烟、交涉、战事和《南京条约》的签订，呈现鸦片战争的历史进程。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "长征",
@@ -3576,10 +3794,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "翟俊杰",
+              "writer": "王朝柱、翟俊杰、黎汝清",
+              "synopsis": "中央红军在第五次反“围剿”失败后开始战略转移，突破封锁线、召开遵义会议，继而四渡赤水、翻越雪山草地，最终与红军其他部队胜利会师。",
+              "sourceUrl": "https://www.1905.com/mdb/film/46895/",
+              "status": "winner"
             }
           ]
         },
@@ -3596,10 +3815,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张惠中",
+              "writer": "何庆魁、赵德平",
+              "synopsis": "东北农村妇女主任职位空缺，村民刘一本被临时推举担任代理主任。为了兑现自己在乡里会议上的发言，他开始组织村里的妇女活动，原本为应付检查的工作逐渐变成实实在在的公共事务。",
+              "sourceUrl": "https://m.1905.com/m/film/starlist/59870.shtml",
+              "status": "winner"
             },
             {
               "title": "红娘",
@@ -3607,10 +3827,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "黄健中",
+              "writer": "徐棻",
+              "synopsis": "唐代相国之女崔莺莺随母亲前往普救寺，在寺中结识书生张生。丫鬟红娘察觉两人的情意，帮助他们冲破礼法阻隔，促成一段姻缘。",
+              "sourceUrl": "https://vip.1905.com/huayi/play/815375.shtml",
+              "status": "winner"
             },
             {
               "title": "一个都不能少",
@@ -3618,10 +3839,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张艺谋",
+              "writer": "施祥生",
+              "synopsis": "乡村教师高老师因事离校，年仅十三岁的魏敏芝临时代课。得知学生张慧科进城打工后，她独自前往县城寻找，坚持履行老师临行前“一个都不能少”的嘱托。",
+              "sourceUrl": "https://www.1905.com/mdb/film/51121/info/",
+              "status": "winner"
             }
           ]
         },
@@ -3638,10 +3860,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张艺谋",
+              "writer": "鲍十",
+              "synopsis": "父亲去世后，儿子回到家乡，听年迈的母亲讲述她与父亲年轻时的相识。村里新来的小学教师骆长余与招娣相爱，招娣以送饭、织红布和远远守候表达心意；当骆长余遭遇变故被带走，她仍沿路追寻，等待多年。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "黄河绝恋",
@@ -3649,10 +3872,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小宁",
+              "writer": "冯小宁",
+              "synopsis": "抗战期间，美国飞行员欧文坠落在中国境内，被中国军人和女军医安洁救起。护送他渡过黄河的途中，几人面对日军追击、地方势力冲突和个人牺牲，在共同经历中建立起信任与情感。",
+              "sourceUrl": "https://www.1905.com/mdb/film/401434/info/",
+              "status": "winner"
             },
             {
               "title": "国歌",
@@ -3660,10 +3884,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "吴子牛",
+              "writer": "范正明、苏叔阳、张冀平",
+              "synopsis": "九一八事变后，东北沦陷，大批青年学生流亡关内。田汉、聂耳等文化工作者在民族危亡中创作《义勇军进行曲》，歌曲逐渐成为鼓舞民众抗战的精神力量。",
+              "sourceUrl": "https://www.1905.com/mdb/film/391787/",
+              "status": "winner"
             }
           ]
         },
@@ -3680,10 +3905,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "于本正",
+              "writer": "贺子壮、宋继高",
+              "synopsis": "北方某省会城市市长李高成回到岗位后，发现曾经任职的中阳纺织厂濒临破产，工人准备请愿。调查逐步揭开企业领导班子的集体腐败，妻子、弟弟和自己尊敬的老上级也牵涉其中，李高成必须在亲情关系与职责之间作出选择。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "漂亮妈妈",
@@ -3691,10 +3917,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "孙周",
+              "writer": "刘恒、孙周、邵晓黎",
+              "synopsis": "下岗工人孙丽英独自抚养先天失聪的儿子郑大。为了让孩子接受教育、融入社会，她四处奔波，在经济压力和现实偏见中寻找适合儿子的成长道路。",
+              "sourceUrl": "https://www.1905.com/mdb/film/",
+              "status": "winner"
             },
             {
               "title": "芬芳誓言",
@@ -3702,10 +3929,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "王晓棠",
+              "writer": "王晓棠、王宸",
+              "synopsis": "阔别大陆五十二年的台商丁嘉尧回到重庆投资办厂，并沿长江寻找当年的未婚妻黄一兰和救过自己的“小兵”。家人和友人帮助他重访旧地，一段跨越半个世纪的约定逐渐浮现。",
+              "sourceUrl": "https://www.cctss.org/task/television/258",
+              "status": "winner"
             }
           ]
         },
@@ -3722,10 +3950,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小刚",
+              "writer": "冯小刚、李小萌",
+              "synopsis": "美国导演泰勒在北京拍片时突然病重，摄影师尤优和助理露茜决定为他举办一场盛大的告别仪式。为了满足商业赞助和媒体需求，葬礼逐渐演变成一场荒诞的消费秀。",
+              "sourceUrl": "https://www.1905.com/mdb/film/53058/",
+              "status": "winner"
             },
             {
               "title": "二十五个孩子一个爹",
@@ -3733,10 +3962,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "黄宏",
+              "writer": "黄宏",
+              "synopsis": "养鸡致富的农民赵光在县里表彰会上把相亲钱捐给福利院，并冲动地承诺愿为所有孤儿当爹。随后二十五个孩子涌到村里，他只得临时办学、照料孩子，在混乱与磨合中承担起责任。",
+              "sourceUrl": "https://www.1905.com/mdb/film/61392/",
+              "status": "winner"
             },
             {
               "title": "法官妈妈",
@@ -3744,10 +3974,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "穆德远",
+              "writer": "王兴东",
+              "synopsis": "少年张帅因抢劫入狱，出狱后误以为曾关心自己的女法官安慧收受贿赂，因而怀恨在心并企图报复。一封被遗忘的信揭开真相，安慧以耐心和关怀帮助他重新面对生活。",
+              "sourceUrl": "https://en.chinaculture.org/sgfw/2004-06/28/content_256066.htm",
+              "status": "winner"
             }
           ]
         },
@@ -3764,10 +3995,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "宋业明",
+              "writer": "赵峻防、王戈洪",
+              "synopsis": "中国特种兵王晖、胡小龙赴南美洲亚马逊河畔的“猎人学校”接受高强度训练。面对严苛的淘汰规则和不同国家学员的竞争，两人坚持完成训练；当贩毒集团绑架校长女儿、威胁学校时，他们又与各国学员协力营救。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             },
             {
               "title": "邓小平",
@@ -3775,10 +4007,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "丁荫楠",
+              "writer": "龙平平、高屹、丁荫楠",
+              "synopsis": "影片以纪实与写意结合的方式回顾邓小平的重要人生阶段，呈现他在国家发展关键时期推动改革开放、处理中英香港问题及推进现代化建设的历史经历。",
+              "sourceUrl": "https://action.gzlib.gov.cn/action/web/integral.do?actionCmd=viewSP&id=29386",
+              "status": "winner"
             },
             {
               "title": "英雄",
@@ -3786,10 +4019,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "张艺谋",
+              "writer": "李冯、张艺谋、王斌",
+              "synopsis": "战国末年，刺客无名入秦宫向秦王讲述自己击败长空、残剑、飞雪的经过。随着叙述层层展开，秦王逐渐辨认出故事背后的真实动机，以及刺客对天下与统一的不同理解。",
+              "sourceUrl": "https://m.1905.com/m/film/starlist/2092218.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -3806,10 +4040,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小刚",
+              "writer": "刘震云",
+              "synopsis": "电视节目主持人严守一遗落手机后，婚外情秘密被妻子发现。他试图用谎言维持多段关系，却因手机带来的信息往来不断陷入新的谎言和尴尬。",
+              "sourceUrl": "https://www.1905.com/mdb/film/55262/",
+              "status": "winner"
             }
           ]
         },
@@ -3826,10 +4061,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "尹力",
+              "writer": "刘恒",
+              "synopsis": "抗战后期，张思德在延安担任警卫员，默默承担照顾战友、帮助群众等工作。后来他被调往陕北烧炭，在炭窑坍塌事故中牺牲，毛泽东在追悼会上发表《为人民服务》。",
+              "sourceUrl": "https://www.cfa.org.cn/eportal/ui?articleKey=62852c69457a41eeb37b5363aa673906&columnId=bab0d753635c4d0bb869bc752c3b4e8e&pageId=37a0783c76bd4611b82235402ea26f03",
+              "status": "winner"
             }
           ]
         },
@@ -3846,10 +4082,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小刚",
+              "writer": "刘恒",
+              "synopsis": "1948年淮海战场，九连连长谷子地奉命带领部队阻击敌军，以集结号作为撤退信号。战斗结束后，九连几乎全员阵亡，谷子地却始终无法确认号声是否吹响。此后多年，他四处寻找战友的下落与证明，试图为牺牲的弟兄恢复荣誉。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             }
           ]
         },
@@ -3866,10 +4103,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "韩三平、黄建新",
+              "writer": "王兴东、陈宝光",
+              "synopsis": "影片围绕1945年抗战胜利至1949年中华人民共和国成立前夕的历史进程展开，呈现中国共产党与各民主党派、各界人士为建立新中国而进行的政治协商和社会动员。",
+              "sourceUrl": "https://www.1905.com/mdb/film/64027/info/",
+              "status": "winner"
             }
           ]
         },
@@ -3886,10 +4124,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "冯小刚",
+              "writer": "苏小卫",
+              "synopsis": "1976年唐山大地震中，母亲李元妮只能在一双儿女中选择救出一个，女儿方登因此被认定遇难。多年后，母子三人的人生各自延续，地震留下的创伤在重逢时再次显现。",
+              "sourceUrl": "https://www.1905.com/mdb/film/308682/",
+              "status": "winner"
             }
           ]
         },
@@ -3906,10 +4145,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "王家卫",
+              "writer": "邹静之、徐皓峰、王家卫",
+              "synopsis": "民国武林风云变幻，佛山武师叶问与东北八卦掌宗师宫宝森相遇。宫家女儿宫二、马三及各门派人物在时代动荡中作出不同选择，武学传承与个人命运交织。",
+              "sourceUrl": "https://www.filmarchive.gov.hk/documents/5.-Exhibition-and-Screening/ProFolio/Profolio%20109-E.pdf",
+              "status": "winner"
             }
           ]
         },
@@ -3926,10 +4166,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "曹保平",
+              "writer": "曹保平、焦华静",
+              "synopsis": "三个男子共同抚养一个女孩，努力隐藏多年前的罪行。刑警伊谷春在办案过程中逐渐怀疑他们，追查使几人的日常生活和彼此关系走向失控，也迫使他们面对罪责与赎罪。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2222954/",
+              "status": "winner"
             }
           ]
         },
@@ -3946,10 +4187,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "林超贤",
+              "writer": "冯骥、陈珠珠、林明杰",
+              "synopsis": "中国商船在索马里海域遭劫持，海军蛟龙突击队奉命营救船员。任务结束后，伊维亚共和国发生政变，突击队转赴当地执行撤侨行动，在战火中护送中国侨民撤离，并营救被恐怖组织劫持的人质。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             }
           ]
         },
@@ -3966,10 +4208,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "陈凯歌、张一白、管虎、薛晓路、徐峥、宁浩、文牧野",
+              "writer": "文宁、修梦迪、薛晓路、何可可、徐峥、葛瑞",
+              "synopsis": "影片由七个短片组成，以新中国成立以来的重要历史时刻为背景，讲述普通人在国旗升起、原子弹试验、女排夺冠、香港回归、北京奥运等事件中的个人经历与时代记忆。",
+              "sourceUrl": "https://m.1905.com/m/film/starlist/2248468.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -3986,10 +4229,11 @@
                 "最佳故事片"
               ],
               "country": "中国",
-              "director": "历史获奖名单未列导演",
-              "writer": "历史获奖名单未列编剧",
-              "synopsis": "本条依据历史最佳故事片获奖名单录入，影片制作资料待另行核验。",
-              "sourceUrl": "https://m.maigoo.com/news/517264.html"
+              "director": "陈凯歌、徐克、林超贤",
+              "writer": "兰晓龙、黄建新",
+              "synopsis": "影片以抗美援朝战争第二次战役中的长津湖战役为背景，跟随志愿军第九兵团部队进入朝鲜东线战场。面对极寒天气、补给困难和强大对手，七连官兵在连续作战中承担阻击、追击与掩护任务。",
+              "sourceUrl": "https://m.maigoo.com/news/517264.html",
+              "status": "winner"
             }
           ]
         },
@@ -4008,8 +4252,9 @@
               "country": "中国",
               "director": "陈凯歌",
               "writer": "兰晓龙",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
-              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+              "synopsis": "影片以1950年中国决定出兵朝鲜为起点，交织呈现新中国领导层的决策、外交斡旋和志愿军入朝后的早期战事。故事围绕第一次战役中的两水洞战斗、第二次战役中的清川江战役及松骨峰阻击战，展现军队与国家在重大历史关头的选择。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml",
+              "status": "winner"
             },
             {
               "title": "长安三万里",
@@ -4019,8 +4264,9 @@
               "country": "中国",
               "director": "谢君伟、邹靖",
               "writer": "红泥小火炉、王微",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
-              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+              "synopsis": "影片以盛唐为背景，以高适与李白的交往为主线，串联杜甫等诗人的人生经历和唐代历史变迁，通过诗歌与人物命运交织展现大唐气象。",
+              "sourceUrl": "https://www.performing-arts.gov.hk/sc/02550000000/0255000000001043.html",
+              "status": "winner"
             },
             {
               "title": "第二十条",
@@ -4032,8 +4278,9 @@
               "country": "中国",
               "director": "张艺谋",
               "writer": "张艺谋、陈宇",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
-              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+              "synopsis": "检察官韩明在家庭与工作中接连遭遇纠纷：儿子因校园冲突被要求道歉，妻子为此与对方家长争执；与此同时，他参与办理的一起案件牵涉到长期受害却难以求助的女性。韩明在调查和办案过程中重新理解刑法第二十条关于正当防卫的规定，并面对情理与法律之间的现实难题。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml",
+              "status": "winner"
             },
             {
               "title": "年会不能停！",
@@ -4043,8 +4290,9 @@
               "country": "中国",
               "director": "董润年",
               "writer": "董润年、应萝佳",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
-              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+              "synopsis": "钳工胡建林因阴差阳错被调入集团总部，凭着朴实作风一路升职，却逐渐发现工厂面临被裁撤、管理层存在问题。他在年会上揭开真相，试图保住工厂和同事的工作。",
+              "sourceUrl": "https://www.1905.com/mdb/film/2255510/info/",
+              "status": "winner"
             },
             {
               "title": "人生大事",
@@ -4054,8 +4302,9 @@
               "country": "中国",
               "director": "刘江江",
               "writer": "刘江江",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
-              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+              "synopsis": "刑满释放不久的殡葬师莫三妹在一次出殡中遇到孤儿武小文。小文此后不断闯入他的生活，给殡葬店和家庭带来一连串麻烦。两人在相处中逐渐建立起特殊的父女般关系，也让莫三妹重新理解自己的职业与生活。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml",
+              "status": "winner"
             },
             {
               "title": "封神第一部：朝歌风云",
@@ -4066,8 +4315,9 @@
               "country": "中国",
               "director": "乌尔善",
               "writer": "冉平、冉甲男、乌尔善",
-              "synopsis": "官方获奖名单未提供剧情简介；本条仅记录百花奖获奖结果。",
-              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml"
+              "synopsis": "影片从冀州侯苏护反叛、质子军团征讨冀州展开，商王殷寿与妲己的关系逐渐显露出异变。西伯侯之子姬发在朝歌经历征战与宫廷生活，逐步看清殷寿的暴虐本性，最终选择离开朝歌，天下局势由此走向新的冲突。",
+              "sourceUrl": "https://news.cnr.cn/native/gd/kx/20240804/t20240804_526833269.shtml",
+              "status": "winner"
             }
           ]
         },
@@ -4085,10 +4335,11 @@
                 "最佳影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "饺子",
+              "writer": "杨宇",
+              "synopsis": "天劫之后，哪吒与敖丙虽保住魂魄，肉身却将消散。太乙真人试图以七色宝莲为二人重塑肉身，哪吒也必须面对新的劫难与四海龙王的追击。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "惊蛰无声",
@@ -4096,10 +4347,11 @@
                 "优秀影片"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "张艺谋",
+              "writer": "张艺谋、陈宇",
+              "synopsis": "我国军工情报外泄，国安部门的抓捕行动接连受挫。年轻干警严迪在潜伏调查中发现线索指向行动小组内部，必须在信任与职责之间辨认真相。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "南京照相馆",
@@ -4107,10 +4359,11 @@
                 "最佳编剧"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "申奥",
+              "writer": "许渌洋、张珂、申奥",
+              "synopsis": "1937年南京，照相馆学徒阿昌为求自保冒充冲洗工，却在日军胶卷中发现暴行影像。他与店内避难的普通人冒险保存底片、转移同胞，让罪证得以留存。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "长安的荔枝",
@@ -4118,10 +4371,11 @@
                 "最佳导演"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "大鹏",
+              "writer": "大鹏、沈雨悦",
+              "synopsis": "唐代小吏李善德接下将鲜荔枝从岭南运往长安的差事，期限短、路途远、成本难以估算。他在层层官僚规制与现实困境中寻找完成任务的办法。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "小小的我",
@@ -4129,10 +4383,11 @@
                 "最佳男主角"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "杨荔钠",
+              "writer": "游晓颖",
+              "synopsis": "脑瘫青年刘春和在外婆的陪伴下努力走出家庭保护，尝试登上舞台并重新理解母亲。一个盛夏里，他在与他人的相遇中寻找独立生活的坐标。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "破·地狱",
@@ -4140,10 +4395,11 @@
                 "最佳女主角"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "陈茂贤",
+              "writer": "陈茂贤、郑纬机",
+              "synopsis": "婚礼策划师道生转行成为葬礼经纪人，与坚持传统仪式的师傅文哥屡生冲突。随着他接触不同家庭的告别现场，也逐渐理解破地狱仪式背后对生者的关怀。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "抓娃娃",
@@ -4151,10 +4407,11 @@
                 "最佳女配角"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "闫非、彭大魔",
+              "writer": "闫非、彭大魔",
+              "synopsis": "一对富裕父母为了让儿子体验艰苦生活，刻意安排一场看似普通的成长环境。随着儿子逐渐长大，家庭教育中的控制与亲情之间的矛盾不断显露。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             },
             {
               "title": "镖人：风起大漠",
@@ -4162,10 +4419,11 @@
                 "最佳新人"
               ],
               "country": "中国",
-              "director": "官方获奖公告未单列",
-              "writer": "官方获奖公告未单列",
-              "synopsis": "官方获奖公告未提供剧情简介；影片内容资料待独立核验补充。",
-              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html"
+              "director": "袁和平",
+              "writer": "杨子",
+              "synopsis": "隋末乱世，镖客刀马受托护送知世郎前往长安，途中遭多方势力围追堵截。他从只为生存护镖，逐渐转向守护承诺与公义。",
+              "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
+              "status": "winner"
             }
           ],
           "otherAwards": []
@@ -4178,7 +4436,6 @@
       "latestEdition": {
         "year": 2026,
         "edition": "第38届（2026）",
-        "note": "国家电影局公布第38届完整获奖名单，已录入最佳影片、优秀影片及个人主要奖项；后续补充作品主创、影片简介和完整奖项分项。",
         "sourceUrl": "https://www.chinafilm.gov.cn/xwzx/gzdt/202608/t20260812_1003062.html",
         "officialArchiveUrl": "https://www.cgrhfff.com/"
       },
