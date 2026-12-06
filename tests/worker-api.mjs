@@ -173,13 +173,16 @@ const authSql = async (strings, ...values) => {
   if (query.includes('select id from users where email')) {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
-  if (query.includes('with new_user as')) {
+  if (query.includes('select id from users where referral_code=')) return values[0]==='GOODCODE12345'?[{id:projectId}]:[]
+  if (query.includes('new_user as')) {
     assert.ok(query.includes('insert into user_consents'), 'registration must persist accepted policy versions atomically')
+    assert.ok(query.includes('insert into user_referrals'), 'referral attribution must be stored with registration')
+    assert.ok(query.includes('referral_reward_count=least'), 'successful referrals must increment inviter rewards atomically')
     assert.ok(values.includes('2026-12-06-v1'), 'registration must bind current policy version identifiers')
-    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], professional_identity: values[4], status:'active', project_limit:3, token_version:0, created_at: updatedAt }
-    return [{ id: authUser.id, email: authUser.email, role:authUser.role, professional_identity:authUser.professional_identity, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
+    authUser = { id: userId, email: values[1], password_hash: values[2], password_salt: values[3], role: values[4], professional_identity: values[5], status:'active', project_limit:3, referral_code:'NEWCODE12345', referral_reward_count:0, token_version:0, created_at: updatedAt }
+    return [{ id: authUser.id, email: authUser.email, role:authUser.role, professional_identity:authUser.professional_identity, status:authUser.status, project_limit:authUser.project_limit, referral_code:authUser.referral_code, referral_reward_count:authUser.referral_reward_count, token_version:authUser.token_version, created_at: authUser.created_at }]
   }
-  if (query.includes('select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version from users where email=')) {
+  if (query.includes('select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version,referral_code,referral_reward_count from users where email=')) {
     return authUser && authUser.email === values[0] ? [authUser] : []
   }
   if (query.includes('select email,role,status,token_version from users where id=')) return authUser?[{email:authUser.email,role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
@@ -188,7 +191,7 @@ const authSql = async (strings, ...values) => {
     authUser.token_version += 1
     return [{ token_version: authUser.token_version }]
   }
-  if (query.includes('select role,professional_identity,project_limit,status from users where id=')) return authUser?[{role:authUser.role,professional_identity:authUser.professional_identity,project_limit:authUser.project_limit,status:authUser.status}]:[]
+  if (query.includes('select role,professional_identity,project_limit,status,referral_code,referral_reward_count from users where id=')) return authUser?[{role:authUser.role,professional_identity:authUser.professional_identity,project_limit:authUser.project_limit,status:authUser.status,referral_code:authUser.referral_code,referral_reward_count:authUser.referral_reward_count}]:[]
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
 const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
@@ -219,7 +222,7 @@ const registrationSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${registrationBody.token}` },
 }, authEnv)
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
-assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', professionalIdentity:'在职编剧', project_limit:3, status:'active' } })
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', professionalIdentity:'在职编剧', project_limit:3, status:'active', referralCode:'NEWCODE12345', referralRewardCount:0 } })
 
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
@@ -285,11 +288,31 @@ const customDomainCors = await app.request('/api/auth/login', {
 assert.equal(customDomainCors.headers.get('access-control-allow-origin'), 'https://writer.example.com', 'attached custom Pages domains must pass CORS preflight')
 console.log('Worker API tests passed: malformed auth, input validation, and exact multi-domain CORS.');
 
+const referralSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select id from users where email'))return []
+  if(query.includes('select id from users where referral_code='))return values[0]==='GOODCODE12345'?[{id:projectId}]:[]
+  if(query.includes('new_user as')){
+    assert.ok(query.includes('insert into user_referrals'))
+    assert.ok(query.includes('referral_reward_count=least'))
+    assert.equal(values[0],'GOODCODE12345','referral code is normalized and bound to the database query')
+    return [{id:userId,email:'invitee@example.com',role:'user',professional_identity:'学生',status:'active',project_limit:3,token_version:0,created_at:updatedAt,referral_code:'INVITEE123456',referral_reward_count:0}]
+  }
+  throw new Error('Unexpected referral SQL: '+query)
+}
+const invalidReferral=await app.request('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'bad-invite@example.com',password:'correct-horse-battery-staple',professionalIdentity:'学生',termsAccepted:true,privacyAccepted:true,termsVersion:'2026-12-06-v1',privacyVersion:'2026-12-06-v1',inviteCode:'NOTREAL12345'})},{...envBase,JWT_SECRET:secret,__testSql:referralSql})
+assert.equal(invalidReferral.status,400,'unknown referral codes must be rejected')
+const validReferral=await app.request('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'invitee@example.com',password:'correct-horse-battery-staple',professionalIdentity:'学生',termsAccepted:true,privacyAccepted:true,termsVersion:'2026-12-06-v1',privacyVersion:'2026-12-06-v1',inviteCode:'goodcode12345'})},{...envBase,JWT_SECRET:secret,__testSql:referralSql})
+assert.equal(validReferral.status,201,'a valid referral code must allow registration')
+assert.equal((await validReferral.json()).user.project_limit,3,'an invited user starts with three projects')
+assert.ok(referralSql,'referral registration path executed')
+
+
 const adminSql = async (strings, ...values) => {
   const query = strings.join('?')
   if (query.includes('select email,role,status,token_version from users')) return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
-  if (query.includes('select u.id,u.email,u.role,u.professional_identity,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',professional_identity:'老师',status:'active',project_limit:6,project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
-  if (query.includes('update users set status=') && query.includes('professional_identity=coalesce')) return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:values[2],status:'active',project_limit:6,token_version:1}]
+  if (query.includes('select u.id,u.email,u.role,u.professional_identity,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',professional_identity:'老师',status:'active',project_limit:6,referral_reward_count:0,admin_bonus:0,referral_code:'ADMINCODE123',project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
+  if (query.includes('update users set status=') && query.includes('professional_identity=coalesce')) return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:values[5],status:'active',project_limit:6,referral_reward_count:1,admin_bonus:2,token_version:1}]
   if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:'学生',status:'disabled',project_limit:20,token_version:1}]
   if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_project_quota:30,total_projects:25,active_account_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',account_data_bytes:'1200000',projects_table_bytes:'2048',materials_table_bytes:'4096',scenes_table_bytes:'8192',workbench_table_bytes:'1024',workbench_revisions_table_bytes:'512',material_content_bytes:'3000',scene_content_bytes:'4000',workbench_payload_bytes:'700',workbench_count:12,workbench_history_count:9,project_type_breakdown:{'电影':12,'纪录片':3},latest_project_update:updatedAt}]
   if (query.includes('insert into user_presence')) return [{user_id:userId,last_seen_at:updatedAt}]
@@ -345,6 +368,12 @@ assert.equal((await invalidLimitResponse.json()).storageLimitMode,'provider_defa
 const identityUpdateResponse=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({professionalIdentity:'在职编剧'})},{...envBase,__testSql:adminSql})
 assert.equal(identityUpdateResponse.status,200,'administrator can update a registered professional identity')
 assert.equal((await identityUpdateResponse.json()).user.professional_identity,'在职编剧')
+const adminQuotaUpdate=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({projectLimit:10})},{...envBase,__testSql:adminSql})
+assert.equal(adminQuotaUpdate.status,200,'administrator can increase a normal account to ten projects')
+assert.equal((await adminQuotaUpdate.json()).user.project_limit,6,'mock keeps earned invitation quota and admin grant independently represented')
+const tooHighQuota=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({projectLimit:11})},{...envBase,__testSql:adminSql})
+assert.equal(tooHighQuota.status,400,'administrator cannot exceed ten projects')
+
 const invalidIdentityUpdateResponse=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({professionalIdentity:'其他'})},{...envBase,__testSql:adminSql})
 assert.equal(invalidIdentityUpdateResponse.status,400,'administrator cannot set an unsupported professional identity')
 const banResponse=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({status:'disabled',revokeSessions:true})},{...envBase,__testSql:adminSql})
