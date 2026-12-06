@@ -1406,7 +1406,7 @@ body.app-boot #skin-switch{display:none}
  cursor:not-allowed;
 }
 .library-resource-card .library-module-body{display:flex;align-items:center;gap:10px}
-.library-resource-card .library-template-download{display:inline-flex;align-items:center}
+.library-resource-card .library-resource-website{display:inline-flex;align-items:center}
 .material-heading{user-select:none}
 .sb-export-choices{display:grid;grid-template-columns:1fr;gap:9px;margin-top:14px}
 .sb-export-choices .btn{width:100%;min-height:42px;text-align:left}
