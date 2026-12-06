@@ -745,7 +745,7 @@ function wbSave(key,createRevision){
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
   try{if(createRevision){wbData[key].archiveSavedAt=new Date().toISOString();wbData[key].archiveTitle=wbArchiveTitle(key)}await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存，历史备份已更新":"内容已同步"):"内容已清空，空白工作区不再计入使用量"}
-  catch(e){if(status)status.textContent="同步失败："+e.message;toast("保存失败："+e.message)}
+  catch(e){if(status)status.textContent="同步失败："+e.message;if(e&&e.message&&/PROJECT_LIMIT|项目名额已用完/.test(e.message))showQuotaNotice();else toast("暂时没有保存成功，请检查网络后重试。")}
   finally{wbSaving[key]=false}
  });return wbSaveChains[key]
 }
