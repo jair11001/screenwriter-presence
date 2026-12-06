@@ -21,6 +21,37 @@ const token = await makeToken()
 const envBase = { DATABASE_URL: 'unused-in-tests', JWT_SECRET: secret }
 const authHeaders = { authorization: `Bearer ${token}`, 'content-type': 'application/json' }
 
+// Registration must require both current policy versions and persist consent atomically
+// with the account. New accounts receive the baseline three-project quota.
+let registrationInsert = null
+const registrationSql = async (strings, ...values) => {
+  const query = strings.join('?')
+  if (query.includes('select id from users where email =')) return []
+  if (query.includes('with new_user as')) {
+    registrationInsert = { query, values }
+    return [{ id: userId, email: 'new-writer@example.com', role: 'user', professional_identity: '在职编剧', status: 'active', project_limit: 3, token_version: 0, created_at: updatedAt }]
+  }
+  throw new Error(`Unexpected registration SQL: ${query}`)
+}
+const registrationBody = {
+  email: 'new-writer@example.com', password: 'long-enough-password', professionalIdentity: '在职编剧',
+  termsAccepted: true, privacyAccepted: true, termsVersion: '2026-12-06-v1', privacyVersion: '2026-12-06-v1',
+}
+const missingConsent = await app.request('/api/auth/register', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ ...registrationBody, termsAccepted: false }),
+}, { ...envBase, __testSql: registrationSql })
+assert.equal(missingConsent.status, 400, 'registration must reject missing policy consent')
+const registrationResponse = await app.request('/api/auth/register', {
+  method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(registrationBody),
+}, { ...envBase, __testSql: registrationSql })
+assert.equal(registrationResponse.status, 201)
+assert.equal((await registrationResponse.json()).user.project_limit, 3)
+assert.ok(registrationInsert.query.includes('insert into user_consents'), 'registration must persist accepted policy versions')
+assert.ok(registrationInsert.query.includes('project_limit'), 'registration must set the new-account quota explicitly')
+assert.ok(registrationInsert.values.includes('2026-12-06-v1'), 'registration must bind policy version identifiers')
+console.log('Registration policy tests passed: required consent is persisted and new accounts receive three projects.')
+
 // Exercise the actual Hono Worker route and capture bound SQL parameters.
 const plotQueries = []
 const plotSql = async (strings, ...values) => {
