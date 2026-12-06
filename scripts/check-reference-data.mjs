@@ -77,13 +77,13 @@ assert.ok(library.books.every(book => book.title && book.author && book.coreConc
 assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
 assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
 assert.equal(new Set(library.books.map(book => book.title + "|" + book.author)).size, library.books.length, "book title/author pairs must be unique");
-assert.equal(library.writers.length, 40, "screenwriting library must contain 40 curated writer profiles");
+assert.equal(library.writers.length, 50, "screenwriting library must contain 50 curated writer profiles");
 assert.equal(new Set(library.writers.map(writer => writer.name)).size, library.writers.length, "writer names must be unique");
 assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields without repeated profile disclaimers");
 assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\//.test(source.url)), "library source index must contain titled HTTPS references");
 
-assert.equal(library.modules.length, 4, "library contains four practical resource modules after process records are consolidated into script texts");
-assert.equal(library.modules.find(module => module.id === "scriptTexts").items.length, 9, "script texts include all four former process-archive records");
+assert.equal(library.modules.length, 2, "library retains only the two active practical resource modules");
+assert.equal(library.modules.some(module => ["scriptTexts","narrativeTools"].includes(module.id)), false, "retired script archive and narrative analysis modules must be removed");
 assert.equal(library.modules.some(module => module.id === "processArchives"), false, "process archives must not remain as a separate library module");
 assert.equal(library.modules.find(module => module.id === "formatTools").name, "剧本写作示范", "format tools are presented as screenplay-writing examples");
 assert.ok(!library.modules.some(module => module.id === "industryLinks"), "industry-link module is removed");
@@ -142,9 +142,10 @@ const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
 assert.equal(library.books.length, 30, "thirty curated screenwriting books exist");
-assert.equal(library.writers.length, 40, "forty screenwriters exist");
+assert.equal(library.writers.length, 50, "fifty screenwriters exist");
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
-  assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
+  const expected = group === "中国与华语" ? 20 : 10;
+  assert.equal(library.writers.filter(w => w.group === group).length, expected, expected + " writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
 assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
