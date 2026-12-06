@@ -197,6 +197,7 @@ create table if not exists workbench_tool_data (
   user_id uuid not null references users(id) on delete cascade,
   tool_key varchar(32) not null check (tool_key in ('production','pitch','achievements')),
   payload jsonb not null default '{}'::jsonb,
+  history_counter integer not null default 0,
   updated_at timestamptz not null default now(),
   primary key (user_id,tool_key)
 );
