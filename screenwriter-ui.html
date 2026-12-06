@@ -1710,7 +1710,6 @@ $("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前
 $("sb-add-scene").onclick=function(){SB.shots.push({type:"scene",values:["","","","","",""]});sbRenumberShots();sbRender();sbQueueSave()};
 $("sb-add").onclick=function(){if(!SB.shots.some(function(x){return x.type==="scene"}))SB.shots.unshift({type:"scene",values:["1","","","","",""]});SB.shots.push({type:"shot",values:new Array(sbShotFields().length).fill("")});sbRenumberShots();sbRender();sbQueueSave()};
 function sbExportRows(){sbRenumberShots();var sf=sbShotFields(),rows=[["条目类型","场次","内外景","地点","时间","画幅","帧率"].concat(sf.slice(1))];SB.shots.forEach(function(x){var v=x.values||[];rows.push(x.type==="scene"?["场条","第"+v[0]+"场"].concat(v.slice(1,6),new Array(sf.length-1).fill("")):["镜头","第"+v[0]+"场"].concat(new Array(5).fill(""),v.slice(1)))});return rows}
-function sbExportCsv(rows,name){function q(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}download(name+"_分镜头表.csv","text/csv;charset=utf-8",rows.map(function(r){return r.map(q).join(",")}).join("\r\n"))}
 function sbExportXlsx(rows,name){
  function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function col(n){var out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
