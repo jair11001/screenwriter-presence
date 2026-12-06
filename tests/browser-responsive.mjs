@@ -972,6 +972,7 @@ try {
             headingVisible: !!title && title.getBoundingClientRect().height > 0,
             descriptionVisible: !!description && description.getBoundingClientRect().height > 0,
             metaCount: meta.length,
+            metaFields: Array.from(editor.querySelectorAll('.wb-meta-grid [data-meta]')).map(input => input.dataset.meta),
             metaVisible: meta.every(label => label.getBoundingClientRect().height > 0),
             tableVisible: !!table && table.getBoundingClientRect().height > 0,
             wrapWidth: wrap?.clientWidth || 0,
@@ -988,7 +989,8 @@ try {
         const sheet = productionLayout[0]
         assert.ok(sheet.headingVisible && sheet.descriptionVisible,
           'production worksheet must retain its title and template explanation at ' + width + 'px')
-        assert.equal(sheet.metaCount, 4, 'production worksheet must retain project identity, project type, form date and preparer metadata')
+        assert.equal(sheet.metaCount, 2, 'production worksheet must retain only form date and preparer metadata')
+        assert.deepEqual(sheet.metaFields, ['date', 'preparedBy'], 'production worksheet metadata must expose only the date and compiler fields')
         assert.ok(sheet.metaVisible && sheet.tableVisible && sheet.rowCount > 0,
           'production worksheet must retain readable metadata and table rows at ' + width + 'px')
         assert.ok(sheet.width > 0 && sheet.scrollWidth <= sheet.width + 1,
