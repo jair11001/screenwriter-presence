@@ -93,7 +93,8 @@ app.use('/api/*', async (c,next) => {
   if (!payload) return c.json({error:'登录状态已失效，请重新登录'},401)
   const accountRows=await sqlFor(c.env)`select email,role,status,token_version from users where id=${payload.sub} and deleted_at is null limit 1`
   const account=accountRows[0] as {email:string;role:string;status:string;token_version:number}|undefined
-  if(!account||account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
+  if(!account)return c.json({error:'账户已注销，登录状态已失效'},401)
+  if(account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   if(Number(account.token_version??0)!==Number(payload.ver??0))return c.json({error:'登录已在其他位置终止，请重新登录'},401)
   c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role==='admin'&&account.email===PLATFORM_ADMIN_EMAIL?'admin':'user')
   await next()
