@@ -95,6 +95,11 @@ try {
     }
     if (path === '/api/presence/heartbeat' && method === 'POST') return json({ ok: true })
     if (path === '/api/projects' && method === 'GET') return json({ projects: qaState.projects })
+    if (path === '/api/projects/qa-project' && method === 'PATCH') {
+      qaState.projects[0].title = body.title
+      qaState.projects[0].updated_at = new Date().toISOString()
+      return json({ project: qaState.projects[0] })
+    }
     if (path === '/api/projects' && method === 'POST') {
       const project = {
         id: 'qa-project',
