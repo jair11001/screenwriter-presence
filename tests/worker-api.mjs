@@ -324,6 +324,8 @@ const adminSql = async (strings, ...values) => {
 }
 const adminToken=await makeToken()
 const adminHeaders={authorization:'Bearer '+adminToken,'content-type':'application/json'}
+const protectedAdminDeletion=await app.request('/api/auth/account',{method:'DELETE',headers:adminHeaders},{...envBase,__testSql:adminSql})
+assert.equal(protectedAdminDeletion.status,403,'the fixed platform administrator account must be protected from self-service deletion')
 const adminUsersResponse=await app.request('/api/admin/users',{headers:adminHeaders},{...envBase,__testSql:adminSql})
 assert.equal(adminUsersResponse.status,200,'administrator can list accounts')
 const adminUsersBody=await adminUsersResponse.json()
