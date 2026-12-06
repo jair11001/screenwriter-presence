@@ -1,6 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>编剧在场</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>编剧在场｜影视创作者的创作与项目管理平台</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="编剧在场，面向影视编剧、导演与制片创作者的专业工作平台，提供剧本创作、分镜头、制片管理、创投申报、资料检索与电影节展档案。">
+<meta name="theme-color" content="#101713">
+<link rel="canonical" href="https://screenwriter-presence.pages.dev/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="编剧在场">
+<meta property="og:title" content="编剧在场｜影视创作者的创作与项目管理平台">
+<meta property="og:description" content="从剧本开发到分镜、制片与创投申报，为影视创作者提供一处持续工作的专业空间。">
+<meta property="og:url" content="https://screenwriter-presence.pages.dev/">
+<meta property="og:image" content="https://screenwriter-presence.pages.dev/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="编剧在场：剧本、分镜、制片、创投">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="编剧在场｜影视创作者的创作与项目管理平台">
+<meta name="twitter:description" content="从剧本开发到分镜、制片与创投申报，为影视创作者提供一处持续工作的专业空间。">
+<meta name="twitter:image" content="https://screenwriter-presence.pages.dev/og-image.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
@@ -67,12 +85,12 @@
 <section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
 <section id="s-account" class="workspace-page" hidden><div class="resources-shell account-shell"><header class="resources-top"><div><span>PERSONAL ACCOUNT</span><h1>我的账户</h1><p>账户信息、项目额度与邀请奖励。</p></div></header><main id="account-content" class="account-content"><p class="library-note">正在读取账户信息…</p></main></div></section>
 
-<section id="s-admin" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PLATFORM ADMINISTRATION</span><h1>管理者控制台</h1><p>平台运行状态、云端容量、在线用户与账户管理。数据来自服务端实时统计。</p></div></header><main id="admin-dashboard" class="resource-content"><p class="library-note">正在读取平台数据…</p></main></div></section>
+<section id="s-admin" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PLATFORM ADMINISTRATION</span><h1>管理者控制台</h1><p>平台运行状态、云端容量、近期登录用户与账户管理。统计数据来自服务端。</p></div></header><main id="admin-dashboard" class="resource-content"><p class="library-note">正在读取平台数据…</p></main></div></section>
 
 <section id="s-edit" hidden>
  <header class="top">
   <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
-  <div class="st" id="st" data-s="synced"><i></i><span>已同步</span></div>
+  <div class="st" id="st" data-s="synced" role="status" aria-live="polite" aria-atomic="true"><i></i><span>已同步</span></div>
   <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存</button><button class="btn" id="hv">历史版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出</button>
  </header>
  <aside class="side" id="mats" aria-label="材料目录"></aside>
@@ -86,7 +104,18 @@
 </section>
 
 <input id="script-file" type="file" accept=".txt,.docx" hidden>
-<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="my-account-nav" data-view="s-account">我的账户</button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
+<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div>
+<button data-view="s-home" class="on"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8M8 12h8M8 15h5"/></svg><span>创建剧本</span></button>
+<button id="workbench-storyboard" data-view="s-storyboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M8 4v16M16 4v16M3.5 10h17M3.5 15h17"/></svg><span>分镜头创作</span></button>
+<button data-view="s-production"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3M4 11h16M10 11v3h4v-3"/></svg><span>制片专区</span></button>
+<button data-view="s-pitch"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5h14v14zM8 15l3-3 2 2 4-5M8 8h2"/></svg><span>创投专区</span></button>
+<button data-view="s-submissions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M15 16l2 2 3-4"/></svg><span>投稿征集</span></button>
+<button data-view="s-festivals"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4l-2 5M15 4l-2 5M8 14h8M8 17h5"/></svg><span>电影节展</span></button>
+<button data-view="s-resources"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 6h16M8 10h8M8 13h8"/></svg><span>资料库</span></button>
+<button data-view="s-achievements"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v5M8 20h8M9 17h6M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/></svg><span>成就</span></button>
+<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button>
+<div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button>
+<button id="my-account-nav" data-view="s-account"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>我的账户</span></button><button id="lo"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg><span>退出</span></button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
 <script>
@@ -271,7 +300,6 @@ var SW_STORAGE=(function(){
    get:async function(revision){return(await req("/api/revisions/"+encodeURIComponent(revision))).revision}
   },
   export:exportDoc,
-  presence:{heartbeat:async function(){return req("/api/presence/heartbeat",{method:"POST",body:"{}"})}},
   admin:{
    metrics:async function(){return req("/api/admin/metrics")},
    details:async function(section){return req("/api/admin/metrics/"+encodeURIComponent(section))},
@@ -1251,14 +1279,6 @@ function openAchievements(){
   var retry=document.createElement("button");retry.type="button";retry.className="btn";retry.textContent="重新加载奖项目录";retry.onclick=openAchievements;root.appendChild(retry);
  });
 }
-var presenceTimer=null;
-function startPresenceHeartbeat(){
- stopPresenceHeartbeat();
- if(!ST.user)return;
- var beat=function(){A().presence.heartbeat().catch(function(){})};
- beat();presenceTimer=window.setInterval(beat,60000);
-}
-function stopPresenceHeartbeat(){if(presenceTimer){window.clearInterval(presenceTimer);presenceTimer=null}}
 window.addEventListener("sw-session-invalid",function(){
  if(!ST.user)return;
  stopPresenceHeartbeat();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];
@@ -1276,7 +1296,7 @@ function updateAdminEntry(){
  b.dataset.authorized=authorized?"true":"false";
  b.dataset.desktop=visible?"true":"false";
  if(!visible){b.removeAttribute("title");return}
- b.innerHTML='<span>管理者控制台</span>';
+ b.innerHTML='<svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>管理者控制台</span>';
  b.title="进入平台管理者控制台";
 }
 window.addEventListener("resize",updateAdminEntry,{passive:true});
@@ -1356,7 +1376,7 @@ function openAdminDashboard(){
    ];
    root.innerHTML='<header class="admin-dashboard-heading"><div><span>PLATFORM CONTROL / LIVE METRICS</span><h2>平台运行总览</h2><p>统计时间：'+new Date().toLocaleString("zh-CN")+'</p></div><span class="admin-status-live">服务端实时统计</span></header>'+
    '<div class="admin-metric-grid">'+[
-    {key:"online",label:"当前在线",value:Number(m.onlineUsers||0)+" 人",desc:"最近5分钟内有心跳的登录账户"},
+    {key:"online",label:"近10分钟登录用户",value:Number(m.recentLoginUsers||0)+" 人",desc:"最近10分钟内成功登录的账户，不代表实时在线"},
     {key:"users",label:"注册账户",value:Number(m.totalUsers||0)+" 人",desc:"正常账户 "+Number(m.activeUsers||0)+" 人"},
     {key:"projects",label:"项目总量",value:projects+" 个",desc:"当前未删除项目"},
     {key:"materials",label:"创作材料",value:Number(m.totalMaterials||0)+" 份",desc:"当前未删除材料"},
@@ -1370,7 +1390,7 @@ function openAdminDashboard(){
    '<section class="admin-storage-panel"><header><div><span>STORAGE BREAKDOWN</span><h2>数据分项占用</h2></div><small>表占用含索引；正文净估算为字段内容体积，不应与表占用重复相加</small></header><div class="admin-breakdown-grid">'+storageRows.map(function(x){return'<div><span>'+x[0]+'</span><b>'+formatBytes(x[1])+'</b></div>'}).join("")+'</div></section>'+
    '<section class="admin-storage-panel"><header><div><span>PROJECT TYPES</span><h2>项目类型分布</h2></div></header><div class="admin-type-breakdown">'+(typeRows.length?typeRows.map(function(x){return'<div><span>'+esc(x[0])+'</span><b>'+Number(x[1]).toLocaleString("zh-CN")+' 个</b></div>'}).join(""):'<p class="library-note">尚无项目数据。</p>')+'</div></section>'+
    '<div class="admin-dashboard-actions"><button class="btn pri" id="admin-manage-users">账户与配额管理</button><button class="btn" id="admin-refresh">刷新统计</button></div>'+
-   '<p class="library-note">在线人数以最近5分钟心跳计数；注册人数余量是按当前账户数据占用和数据库套餐存储额度推算的保守参考，并非固定承诺或注册硬性限制。Cloudflare Workers 的请求额度另行受每日调用量影响。表占用含索引，正文净估算与表占用有包含关系，不可直接求和。</p>';
+   '<p class="library-note">近期登录人数按最近10分钟内成功登录的账户统计，不代表实时在线。平台不再持续发送在线心跳；注册人数余量按当前账户数据占用和1GB数据库容量口径估算，仅作保守参考，并非注册硬性限制。Cloudflare Workers 的请求额度另行受每日调用量影响。表占用含索引，正文净估算与表占用有包含关系，不可直接求和。</p>';
    root.querySelectorAll("[data-admin-detail]").forEach(function(button){button.addEventListener("click",function(){openAdminMetricDetail(button.dataset.adminDetail)})});
    $("admin-manage-users").onclick=openAdmin;$("admin-refresh").onclick=openAdminDashboard;
   }).catch(function(error){renderAdminDashboardError(root,error,sequence)}).finally(function(){clearTimeout(timeoutId)});
@@ -2318,7 +2338,7 @@ function bootWorkspace(){
   try{
    var user=await A().auth.me();
    if(!user){showAuthentication();return}
-   ST.user=user;startPresenceHeartbeat();updateAdminEntry();
+   ST.user=user;updateAdminEntry();
    document.body.classList.remove("app-boot");boot.hidden=true;
    await restoreWorkspaceRoute();
   }catch(e){
