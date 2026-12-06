@@ -281,15 +281,15 @@ var SW_STORAGE=(function(){
   },
   workbench:{
    get:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key))},
-   save:async function(key,payload,options){var body=JSON.stringify({payload:payload});return req("/api/workbench-tools/"+encodeURIComponent(key),{method:"PUT",body:body,keepalive:!!(options&&options.keepalive)&&body.length<=60000})},
+   save:async function(key,payload,options){var body=JSON.stringify({payload:payload});return req("/api/workbench-tools/"+encodeURIComponent(key),{method:"PUT",body:body,keepalive:!!(options&&options.keepalive)&&keepaliveSafe(body)})},
    history:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/history")},
    createHistory:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/history",{method:"POST",body:"{}"})},
   },
   docs:{
    list:async function(id){var response=await req("/api/projects/"+encodeURIComponent(id)+"/materials"),rows=response.materials||[],templates=Array.isArray(response.templates)?response.templates:[];times.clear();var docs=rows.map(function(m){times.set(m.id,m.updated_at);var meta=materialTemplate(m.material_type||m.title,templates);return{id:m.id,name:m.title,hint:meta&&meta.hint||"核心内容 · 关键细节 · 依据来源 · 待解决问题",group:group(m.title),kind:meta&&meta.renderer||"notes",renderer:meta&&meta.renderer||"notes",templateId:m.material_type||m.title,status:m.plain_text?1:0,materialType:m.material_type,updatedAt:m.updated_at}});docs.availableTemplates=templates;return docs},
    get:async function(projectId,id){var m=(await req("/api/materials/"+encodeURIComponent(id))).material;times.set(id,m.updated_at);return{content:m.content_json&&Object.keys(m.content_json).length?m.content_json:null,rev:Date.parse(m.updated_at)||0,updatedAt:m.updated_at}},
-   create:async function(projectId,v,options){var payload={materialType:v.materialType,title:v.title};if(v.content){payload.contentJson=v.content;payload.plainText=plain(v.content)}var body=JSON.stringify(payload);var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:body,keepalive:!!(options&&options.keepalive)&&body.length<=60000})).material;times.set(m.id,m.updated_at);var meta=materialTemplate(m.material_type||m.title,ST.docs&&ST.docs.availableTemplates);return{id:m.id,name:m.title,hint:meta&&meta.hint||"核心内容 · 关键细节 · 依据来源 · 待解决问题",group:group(m.title),kind:meta&&meta.renderer||"notes",renderer:meta&&meta.renderer||"notes",templateId:m.material_type||m.title,materialType:m.material_type,updatedAt:m.updated_at,status:m.plain_text?1:0}},
-   save:async function(projectId,id,v,options){var body=JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null});var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:body,keepalive:!!(options&&options.keepalive)&&body.length<=60000})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}},
+   create:async function(projectId,v,options){var payload={materialType:v.materialType,title:v.title};if(v.content){payload.contentJson=v.content;payload.plainText=plain(v.content)}var body=JSON.stringify(payload);var m=(await req("/api/projects/"+encodeURIComponent(projectId)+"/materials",{method:"POST",body:body,keepalive:!!(options&&options.keepalive)&&keepaliveSafe(body)})).material;times.set(m.id,m.updated_at);var meta=materialTemplate(m.material_type||m.title,ST.docs&&ST.docs.availableTemplates);return{id:m.id,name:m.title,hint:meta&&meta.hint||"核心内容 · 关键细节 · 依据来源 · 待解决问题",group:group(m.title),kind:meta&&meta.renderer||"notes",renderer:meta&&meta.renderer||"notes",templateId:m.material_type||m.title,materialType:m.material_type,updatedAt:m.updated_at,status:m.plain_text?1:0}},
+   save:async function(projectId,id,v,options){var body=JSON.stringify({contentJson:v.content,plainText:plain(v.content),expectedUpdatedAt:times.get(id)||null});var m=(await req("/api/materials/"+encodeURIComponent(id),{method:"PATCH",body:body,keepalive:!!(options&&options.keepalive)&&keepaliveSafe(body)})).material;times.set(id,m.updated_at);return{rev:Date.parse(m.updated_at)||Date.now(),updatedAt:m.updated_at}},
    delete:async function(id){return req("/api/materials/"+encodeURIComponent(id),{method:"DELETE"})}
   },
   versions:{
@@ -310,6 +310,7 @@ var SW_STORAGE=(function(){
  };
 })();
 var CLOUD_SAVE_DEBOUNCE_MS=1200;
+function keepaliveSafe(body){try{return typeof TextEncoder==="function"&&new TextEncoder().encode(body).byteLength<=60000}catch(_){return body.length<=12000}}
 var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0,user:null,ps:[]};
 /* ---------- 通用 ---------- */
 function toast(t,act){var e=$("toast");e.textContent=t;e.classList.toggle("act",!!act);if(act){var b=document.createElement("button");b.textContent=act.label;b.onclick=function(){e.classList.remove("on");act.fn()};e.appendChild(b)}e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},act?6000:2400)}
@@ -640,7 +641,7 @@ function wbSave(key,createRevision,options){
   try{
    if(createRevision){wbData[key].archiveSavedAt=new Date().toISOString();wbData[key].archiveTitle=wbArchiveTitle(key)}
    snapshot=JSON.stringify(wbData[key]);
-   await A().workbench.save(key,JSON.parse(snapshot),{keepalive:!!options.keepalive&&snapshot.length<=60000});
+   await A().workbench.save(key,JSON.parse(snapshot),{keepalive:!!options.keepalive&&keepaliveSafe(snapshot)});
    if(createRevision)await A().workbench.createHistory(key);
    wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);
    if(JSON.stringify(wbData[key])===snapshot){
@@ -1570,7 +1571,7 @@ function sbSave(options){
  if(SB.saving)return SB.inflight||Promise.resolve(false);
  SB.saving=true;SB.dirty=false;sbStatus("正在同步…");
  var current=sbModel(),virtualId=SB.docId;
- var keepalive=!!options.keepalive&&JSON.stringify(current).length<=60000;
+ var keepalive=!!options.keepalive&&keepaliveSafe(JSON.stringify(current));
  var request=SB.virtual?A().docs.create(SB.projectId,{materialType:"分镜头创作",title:"分镜头",content:current},{keepalive:keepalive}).then(function(doc){
   SB.docId=doc.id;SB.virtual=false;SB.hasPersistedContent=true;SB.updatedAt=doc.updatedAt;SB.rev=Date.parse(doc.updatedAt)||Date.now();SW_STORAGE.removeItem("sw_storyboard_draft_"+SB.projectId+":"+virtualId);saveWorkspaceRoute("s-storyboard");return{rev:SB.rev,updatedAt:SB.updatedAt}
  }):A().docs.save(SB.projectId,SB.docId,{content:current,rev:SB.rev},{keepalive:keepalive});
@@ -1865,7 +1866,7 @@ function flush(options){
  if(!modelHasContent(current)&&!ST.hasPersistedContent){SW_STORAGE.removeItem("sw_draft_"+projectId+":"+materialId);setS("synced","尚无填写内容，不保存空白模板");return Promise.resolve(false)}
  setS("syncing","正在同步云端…");
  if(isVirtual&&quotaIsFull()){showQuotaNotice();setS("error","项目名额已用完");return Promise.resolve(false)}
- var keepalive=!!options.keepalive&&currentJson.length<=60000;
+ var keepalive=!!options.keepalive&&keepaliveSafe(currentJson);
  var persist=isVirtual?A().docs.create(projectId,{materialType:curDoc().materialType,title:curDoc().name,content:current},{keepalive:keepalive}).then(function(created){
   var doc=curDoc(),oldKey="sw_draft_"+projectId+":"+virtualId;
   if(doc){doc.id=created.id;doc.virtual=false;doc.updatedAt=created.updatedAt;doc.status=1}
