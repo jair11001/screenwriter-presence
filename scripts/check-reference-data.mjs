@@ -163,7 +163,7 @@ const importantEnd = ui.indexOf("function submissionIsOpen", importantStart);
 assert.ok(importantStart >= 0 && importantEnd > importantStart, "featured competitions data exists");
 const importantBlock = ui.slice(importantStart, importantEnd);
 assert.equal((importantBlock.match(/\{category:/g) || []).length, 10, "exactly ten featured programs are displayed");
-assert.ok(ui.includes('<title>编剧在场</title>'), "browser tab title is Screenwriter Presence");
+assert.ok(ui.includes('<title>编剧在场｜影视创作者的创作与项目管理平台</title>'), "browser tab title must include the product name and service description");
 assert.ok(ui.includes('href="https://jszc2023.pages.dev/#hero"'), "Jinshi brand links to the requested homepage");
 assert.ok(ui.includes('id="admin-nav" data-view="s-admin"'), "admin navigation entry exists");
 assert.ok(ui.includes("function openAdminDashboard()"), "admin dashboard UI exists");
