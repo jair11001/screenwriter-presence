@@ -38,7 +38,7 @@ try {
     }),
   })
   const registrationBody = await registration.json()
-  assert.equal(registration.status, 201, 'the ephemeral QA identity must register against the real production API')
+  assert.equal(registration.status, 201, 'the ephemeral QA identity must register against the real production API; response=' + JSON.stringify(registrationBody))
   registered = true
   assert.equal(registrationBody.user.email, email)
 
