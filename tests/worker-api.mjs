@@ -165,6 +165,7 @@ const malformedEmailLogin = await app.request('/api/auth/login', {
 assert.equal(malformedEmailLogin.status, 400, 'malformed email must be rejected before database lookup')
 // Exercise a complete registration -> login -> authenticated-session round trip.
 let authUser = null
+let presenceRecorded = false
 const authSql = async (strings, ...values) => {
   const query = strings.join('?')
   if (query.includes('select id from users where email')) {
@@ -172,8 +173,10 @@ const authSql = async (strings, ...values) => {
   }
   if (query.includes('select id from users where referral_code=')) return values[0]==='GOODCODE12345'?[{id:projectId}]:[]
   if (query.includes('new_user as')) {
+    presenceRecorded = true
     assert.ok(query.includes('insert into user_consents'), 'registration must persist accepted policy versions atomically')
     assert.ok(query.includes('insert into user_referrals'), 'referral attribution must be stored with registration')
+    assert.ok(query.includes('insert into user_presence'), 'successful registration must record its initial login activity')
     assert.ok(query.includes('referral_reward_count=least'), 'successful referrals must increment inviter rewards atomically')
     assert.ok(query.includes('admin_bonus=least'), 'referral rewards must preserve the ten-project overall cap')
     assert.ok(values.includes('2026-12-06-v1'), 'registration must bind current policy version identifiers')
@@ -185,6 +188,8 @@ const authSql = async (strings, ...values) => {
   }
   if (query.includes('select email,role,status,token_version from users where id=')) return authUser?[{email:authUser.email,role:authUser.role,status:authUser.status,token_version:authUser.token_version}]:[]
   if (query.includes('update users set token_version=token_version+1')) {
+    assert.ok(query.includes('insert into user_presence'), 'successful login must update last-login activity in the same database query')
+    presenceRecorded = true
     if (!authUser) return []
     authUser.token_version += 1
     return [{ token_version: authUser.token_version }]
@@ -223,6 +228,7 @@ const registrationSession = await app.request('/api/auth/me', {
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
 assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', professionalIdentity:'在职编剧', project_limit:3, status:'active', referralCode:'NEWCODE12345', referralRewardCount:0 } })
 
+presenceRecorded = false
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
   body: JSON.stringify({ email: 'WRITER@example.com', password: 'correct-horse-battery-staple' }),
@@ -230,6 +236,7 @@ const successfulLogin = await app.request('/api/auth/login', {
 assert.equal(successfulLogin.status, 200, 'valid credentials must return a login token')
 const successfulLoginBody = await successfulLogin.json()
 assert.ok(successfulLoginBody.token, 'login must return a signed token')
+assert.equal(presenceRecorded, true, 'successful login must record last-login activity without a separate heartbeat request')
 const loginSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${successfulLoginBody.token}` },
 }, authEnv)
@@ -321,7 +328,7 @@ const adminSql = async (strings, ...values) => {
   if (query.includes('select u.id,u.email,u.role,u.professional_identity,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',professional_identity:'老师',status:'active',project_limit:6,referral_reward_count:0,admin_bonus:0,referral_code:'ADMINCODE123',project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
   if (query.includes('update users set status=') && query.includes('professional_identity=coalesce')) { const limit=values[1]==null?6:Number(values[1]); return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:values[5]??'学生',status:values[0]==='disabled'?'disabled':'active',project_limit:Math.max(4,limit),referral_reward_count:1,admin_bonus:Math.max(0,limit-4),token_version:1}] }
   if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:'学生',status:'disabled',project_limit:20,token_version:1}]
-  if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_project_quota:30,total_projects:25,active_account_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',account_data_bytes:'1200000',projects_table_bytes:'2048',materials_table_bytes:'4096',scenes_table_bytes:'8192',workbench_table_bytes:'1024',workbench_revisions_table_bytes:'512',material_content_bytes:'3000',scene_content_bytes:'4000',workbench_payload_bytes:'700',workbench_count:12,workbench_history_count:9,project_type_breakdown:{'电影':12,'纪录片':3},latest_project_update:updatedAt}]
+  if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_project_quota:30,total_projects:25,active_account_projects:25,total_materials:80,total_revisions:140,recent_login_users:3,database_bytes:'104857600',account_data_bytes:'1200000',projects_table_bytes:'2048',materials_table_bytes:'4096',scenes_table_bytes:'8192',workbench_table_bytes:'1024',workbench_revisions_table_bytes:'512',material_content_bytes:'3000',scene_content_bytes:'4000',workbench_payload_bytes:'700',workbench_count:12,workbench_history_count:9,project_type_breakdown:{'电影':12,'纪录片':3},latest_project_update:updatedAt}]
   if (query.includes('insert into user_presence')) return [{user_id:userId,last_seen_at:updatedAt}]
   throw new Error('Unexpected admin SQL: '+query)
 }
@@ -339,7 +346,7 @@ assert.equal(Number(adminUsersBody.users[0].workbench_bytes),2048)
 const metricsResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,ADMIN_STORAGE_LIMIT_BYTES:'1000000000',__testSql:adminSql})
 assert.equal(metricsResponse.status,200,'administrator can read platform metrics')
 const metricsBody=await metricsResponse.json()
-assert.equal(metricsBody.onlineUsers,3)
+assert.equal(metricsBody.recentLoginUsers,3)
 assert.equal(metricsBody.totalUsers,12)
 assert.equal(metricsBody.estimatedBytesPerUser,150000)
 assert.equal(metricsBody.estimatedMaxUsers,5979)
@@ -360,7 +367,7 @@ assert.equal(metricsBody.estimatedRemainingScripts,Math.floor(895142400/(24*3000
 const onlineDetailsResponse=await app.request('/api/admin/metrics/online',{headers:adminHeaders},{...envBase,__testSql:async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
-  if(query.includes('select u.email,u.professional_identity,u.role,p.last_seen_at'))return [{email:'writer@example.com',professional_identity:'在职编剧',role:'user',last_seen_at:updatedAt}]
+  if(query.includes('select u.email,u.professional_identity,u.role,p.last_seen_at as last_login_at')&&query.includes("interval '10 minutes'"))return [{email:'writer@example.com',professional_identity:'在职编剧',role:'user',last_login_at:updatedAt}]
   if(query.includes('select count(*)::int as total from user_presence'))return [{total:3}]
   throw new Error('Unexpected online detail SQL: '+query)
 }})
@@ -371,8 +378,8 @@ assert.equal(onlineDetailsBody.total,3)
 assert.equal(onlineDetailsBody.items[0].email,'writer@example.com')
 const forbiddenDetailsResponse=await app.request('/api/admin/metrics/online',{headers:{authorization:'Bearer '+protectedEmailBody.token}},{...authEnv})
 assert.equal(forbiddenDetailsResponse.status,403,'read-only metric details must remain protected by administrator authorization')
-const heartbeatResponse=await app.request('/api/presence/heartbeat',{method:'POST',headers:adminHeaders,body:'{}'},{...envBase,__testSql:adminSql})
-assert.equal(heartbeatResponse.status,200,'authenticated user can publish a presence heartbeat')
+const removedHeartbeatResponse=await app.request('/api/presence/heartbeat',{method:'POST',headers:adminHeaders,body:'{}'},{...envBase,__testSql:adminSql})
+assert.equal(removedHeartbeatResponse.status,404,'periodic presence heartbeat endpoint must be removed')
 const noLimitResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,__testSql:adminSql})
 const noLimitMetrics=await noLimitResponse.json()
 assert.equal(noLimitMetrics.storageLimitMode,'provider_default','missing storage configuration must use the documented Neon Free provider default')

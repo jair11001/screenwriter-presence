@@ -161,6 +161,11 @@ app.post('/api/auth/register', async c => {
       insert into user_consents(user_id,terms_version,privacy_version,source)
       select id,${TERMS_POLICY_VERSION},${PRIVACY_POLICY_VERSION},'registration' from new_user
       returning user_id
+    ), presence as (
+      insert into user_presence(user_id,last_seen_at)
+      select id,now() from new_user
+      on conflict(user_id) do update set last_seen_at=excluded.last_seen_at
+      returning user_id
     ), rewarded as (
       update users u
       set referral_reward_count=least(u.referral_reward_count+1,3),
@@ -177,7 +182,7 @@ app.post('/api/auth/register', async c => {
       on conflict(invitee_id) do nothing
       returning invitee_id
     )
-    select u.* from new_user u join accepted_policy a on a.user_id=u.id`
+    select u.* from new_user u join accepted_policy a on a.user_id=u.id join presence p on p.user_id=u.id`
     const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number;referral_code:string;referral_reward_count:number}
     if (!user?.id) { if(inviteCode)return c.json({error:'邀请码已失效，请重新获取后再注册'},400); throw new Error('User insert or consent record returned no row') }
     stage = 'token_sign'
@@ -219,7 +224,17 @@ app.post('/api/auth/login', async c => {
   const role=user.role==='admin'&&user.email===PLATFORM_ADMIN_EMAIL?'admin':'user'
   // Every successful login advances the account session version. All previously issued
   // tokens (on desktop, mobile, tablet, or another browser) become invalid immediately.
-  const sessionRows=await sqlFor(c.env)`update users set token_version=token_version+1,updated_at=now() where id=${user.id} and status='active' and deleted_at is null returning token_version`
+  const sessionRows=await sqlFor(c.env)`with session as (
+    update users set token_version=token_version+1,updated_at=now()
+    where id=${user.id} and status='active' and deleted_at is null
+    returning id,token_version
+  ), presence as (
+    insert into user_presence(user_id,last_seen_at)
+    select id,now() from session
+    on conflict(user_id) do update set last_seen_at=excluded.last_seen_at
+    returning user_id
+  )
+  select s.token_version from session s join presence p on p.user_id=s.id`
   if(!sessionRows.length)return c.json({error:'账户状态已变化，请重新登录'},401)
   const sessionVersion=Number((sessionRows[0] as {token_version:number}).token_version)
   const token=await sign({sub:user.id,email:user.email,ver:sessionVersion,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
@@ -235,10 +250,6 @@ app.delete('/api/auth/account', async c => {
   if(!rows.length)return c.json({error:'账户不存在或已注销'},404)
   return c.json({ok:true,permanentlyDeleted:true})
 })
-app.post('/api/presence/heartbeat', async c => {
-  await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
-  return c.json({ok:true,recordedAt:new Date().toISOString()})
-})
 app.get('/api/admin/metrics', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const rows=await sqlFor(c.env)`select
@@ -249,7 +260,7 @@ app.get('/api/admin/metrics', async c => {
     (select count(*)::int from projects p join users u on u.id=p.owner_id where p.deleted_at is null and u.deleted_at is null and u.status='active') as active_account_projects,
     (select count(*)::int from creative_materials where deleted_at is null) as total_materials,
     (select count(*)::int from document_revisions) as total_revisions,
-    (select count(*)::int from user_presence where last_seen_at >= now()-interval '5 minutes') as online_users,
+    (select count(*)::int from user_presence where last_seen_at >= now()-interval '10 minutes') as recent_login_users,
     pg_database_size(current_database())::text as database_bytes,
     (pg_total_relation_size('users') + pg_total_relation_size('projects') + pg_total_relation_size('creative_materials') + pg_total_relation_size('episodes') + pg_total_relation_size('scenes') + pg_total_relation_size('characters') + pg_total_relation_size('character_relations') + pg_total_relation_size('plot_threads') + pg_total_relation_size('story_structures') + pg_total_relation_size('document_revisions') + pg_total_relation_size('user_presence') + pg_total_relation_size('workbench_tool_data') + pg_total_relation_size('workbench_tool_revisions'))::text as account_data_bytes,
     pg_total_relation_size('projects')::text as projects_table_bytes,
@@ -287,7 +298,7 @@ app.get('/api/admin/metrics', async c => {
   return c.json({
     totalUsers:Number(row.total_users??0),activeUsers:Number(row.active_users??0),estimatedMaxUsers,estimatedRemainingUsers,estimatedBytesPerUser,accountDataBytes,registrationUsePercent,
     totalProjects,activeAccountProjects,totalProjectQuota,remainingProjectSlots,
-    totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),onlineUsers:Number(row.online_users??0),
+    totalMaterials:Number(row.total_materials??0),totalRevisions:Number(row.total_revisions??0),recentLoginUsers:Number(row.recent_login_users??0),
     databaseUsedBytes:usedBytes,storageLimitMode,storageLimitBytes,remainingBytes,
     estimatedRemainingChars:remainingBytes===null?null:Math.floor(remainingBytes/24),
     estimatedRemainingScripts:remainingBytes===null?null:Math.floor(remainingBytes/(24*30000)),
@@ -306,8 +317,8 @@ app.get('/api/admin/metrics/:section', async c => {
   let items:Record<string,unknown>[]=[]
   let total=0
   if(section==='online'){
-    items=await sqlFor(c.env)`select u.email,u.professional_identity,u.role,p.last_seen_at from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '5 minutes' and u.deleted_at is null order by p.last_seen_at desc limit ${limit}`
-    const count=await sqlFor(c.env)`select count(*)::int as total from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '5 minutes' and u.deleted_at is null`
+    items=await sqlFor(c.env)`select u.email,u.professional_identity,u.role,p.last_seen_at as last_login_at from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '10 minutes' and u.deleted_at is null order by p.last_seen_at desc limit ${limit}`
+    const count=await sqlFor(c.env)`select count(*)::int as total from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '10 minutes' and u.deleted_at is null`
     total=Number(count[0]?.total??0)
   }else if(section==='users'){
     items=await sqlFor(c.env)`select email,professional_identity,role,status,created_at from users where deleted_at is null order by created_at desc limit 100`

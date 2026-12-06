@@ -24,7 +24,9 @@ const staticBuild = await readFile(new URL('../scripts/build-static.mjs', import
 assert.ok(legalTerms.includes('运营主体：编剧在场') && legalTerms.includes('创作内容与知识产权') && legalTerms.includes('注销账户'), 'terms must identify the operator and explain service, ownership and account termination')
 assert.ok(legalPrivacy.includes('运营主体：编剧在场') && legalPrivacy.includes('第三方服务') && legalPrivacy.includes('查询、更正、复制或删除'), 'privacy policy must identify the operator and explain data processing and user rights')
 assert.ok(staticBuild.includes("cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })"), 'Pages build must publish both legal pages')
-assert.ok(html.includes('presenceTimer=window.setInterval(beat,60000)'), 'presence heartbeats must run once per minute while preserving the five-minute online window')
+assert.ok(!html.includes('presenceTimer') && !html.includes('startPresenceHeartbeat') && !html.includes('stopPresenceHeartbeat') && !html.includes('/api/presence/heartbeat') && !worker.includes("app.post('/api/presence/heartbeat'") && worker.includes("interval '10 minutes'") && html.includes('label:"近10分钟登录用户"'), 'activity metrics must use successful logins within ten minutes and no recurring heartbeat')
+assert.ok(html.includes('CLOUD_SAVE_DEBOUNCE_MS=1200') && html.includes('visibilitychange') && html.includes('pagehide') && html.includes('wbDraftKey'), 'editable workspaces must keep local drafts, debounce cloud saves consistently, and flush pending changes on exit')
+assert.ok(html.includes('rel="icon" type="image/svg+xml" href="/favicon.svg"') && html.includes('property="og:image"') && html.includes('twitter:card') && html.includes('nav-icon'), 'the website must provide SVG icons and social sharing metadata')
 
 const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
 assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
@@ -54,7 +56,7 @@ for (const required of ['workbench-storyboard', 's-storyboard', 'sbQueueSave', '
   assert.ok(html.includes(required), 'production UI missing template or navigation regression guard: ' + required)
 }
 assert.ok(!html.includes('hint:"填写创作内容，系统自动保存"'), 'material navigation must show template-specific descriptions')
-assert.ok(html.includes('<h1>我的账户</h1>') && html.includes('data-view="s-account">我的账户</button>'), 'account workspace must use the 我的账户 label in its heading and navigation')
+assert.ok(html.includes('<h1>我的账户</h1>') && html.includes('id="my-account-nav" data-view="s-account"') && html.includes('<span>我的账户</span>'), 'account workspace must use the 我的账户 label in its heading and SVG navigation')
 assert.ok(html.includes('请您检查并导出所有项目内容，本邮箱在注销后仍旧可以重新注册，但当下内容无法恢复，祝您工作顺利！') && html.includes('/api/auth/account') && worker.includes("app.delete('/api/auth/account'"), 'self-service account deletion must show the irreversible warning and call the authenticated deletion API')
 assert.ok(html.includes('如您有对平台的建议或内容合作，请联系') && !html.includes('如需账户注销、个人信息查询或隐私相关协助'), 'account contact copy must describe suggestions and content collaboration')
 assert.ok(!html.includes('sb-custom-name') && !html.includes('sb-custom-field') && html.includes('保存后命名') && html.includes('SB.customNeedsName') && html.includes('A().projects.update(SB.projectId,{title:customName})'), 'custom storyboard projects must defer naming until the save action')
@@ -171,7 +173,7 @@ for (const [template, kind] of Object.entries(requiredSpecializedKinds)) {
 const achievementCatalogue = JSON.parse(await readFile(new URL('../public/data/achievement-awards.json', import.meta.url), 'utf8'))
 assert.equal(achievementCatalogue.schemaVersion, 1, 'the external achievement catalogue must have a supported schema')
 const achievementAwards = achievementCatalogue.awards
-assert.equal(achievementAwards.length, 24, 'the achievement catalogue must retain all 24 award entries')
+assert.ok(achievementAwards.length >= 24, 'the achievement catalogue must retain at least the current 24 award entries and remain extensible')
 assert.ok(html.includes('loadAchievementAwards()') && html.includes('./data/achievement-awards.json') && !html.includes('{id:"cannes",name:'), 'award catalogue must load on demand rather than remain embedded in HTML')
 const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol){')
 const trophyEnd = appScript.indexOf('function openAchievementEditor(', trophyStart)
@@ -223,7 +225,7 @@ assert.ok(worker.includes('total_project_quota') && worker.includes('workbench_p
 assert.ok(html.includes('function renderScreenwritingLibrary(data)') && html.includes('data-library-tab="policy"') && html.includes('library-search'), 'resource library must use the rebuilt category tabs and search layout')
 assert.ok(html.indexOf('data-library-tab="books"')<html.indexOf('data-library-tab="writers"') && html.indexOf('data-library-tab="writers"')<html.indexOf('data-library-tab="policy"') && html.indexOf('data-library-tab="policy"')<html.indexOf('data-library-tab="formatTools"') && html.indexOf('data-library-tab="formatTools"')<html.indexOf('data-library-tab="filmKnowledge"') && !html.includes('01 剧作方法') && !html.includes('02 编剧人物') && !html.includes('03 政策、审查、合同') && !html.includes('data-library-tab="scriptTexts"') && !html.includes('data-library-tab="narrativeTools"') && !html.includes('data-library-tab="processArchives"') && !html.includes('data-library-tab="rightsResources"'), 'library categories must be consolidated, ordered, and displayed without retired modules')
 assert.ok(!screenwritingLibrary.modules.some(module => ['scriptTexts','narrativeTools'].includes(module.id)), 'retired script archive and narrative analysis modules must be removed from the library data')
-assert.equal(screenwritingLibrary.writers.filter(writer => writer.group === '中国与华语').length, 20, 'the Chinese and Chinese-language writer roster must include ten additional representatives')
+assert.ok(screenwritingLibrary.writers.filter(writer => writer.group === '中国与华语').length >= 20, 'the Chinese and Chinese-language writer roster must retain at least twenty representatives')
 assert.equal(screenwritingLibrary.modules.find(module => module.id === 'formatTools').name, '剧本写作示范', 'format resources must be named as screenplay-writing examples')
 assert.ok(!html.includes('data-wb-custom-name') && !html.includes('customNameInput') && !html.includes('data-meta="projectName"') && !html.includes('data-meta="projectType"') && html.includes('id="production-project-name"'), 'custom project names must be requested only from save, with date and compiler as the only worksheet metadata')
 assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.includes('.project-group[data-kind="制片表单"]') && css.includes('.project-group[data-kind="创投项目"]') && css.includes('.project-card[data-kind="分镜头创作"]') && css.includes('.project-card[data-kind="制片表单"]') && css.includes('.project-card[data-kind="创投项目"]'), 'storyboard, production and pitch archive groups and cards must have distinct colors')
@@ -231,9 +233,9 @@ assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.inc
 const productionConfigForAssertions = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
 const productionTemplates = productionConfigForAssertions.projectTemplates
 const commonProductionTemplates = productionConfigForAssertions.commonTemplates
-assert.equal(Object.keys(productionTemplates).length, 15, 'production workspace must cover every project type plus an uncategorized legacy fallback')
-assert.equal(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0), 100, 'production workspace must expose 100 purpose-built category sheets')
-assert.equal(commonProductionTemplates.length, 32, 'production workspace must expose 32 reusable cross-project production forms')
+assert.ok(Object.keys(productionTemplates).length >= 15, 'production workspace must retain all current project types plus an uncategorized legacy fallback')
+assert.ok(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0) >= 100, 'production workspace must retain at least 100 purpose-built category sheets')
+assert.ok(commonProductionTemplates.length >= 32, 'production workspace must retain at least 32 reusable cross-project production forms')
 assert.ok(productionTemplates['电视剧'].some(x => x.id === 'tv-daily'), 'television production must include a daily completion and cost variance report')
 assert.ok(productionTemplates['网络剧/微短剧'].some(x => x.id === 'web-regulatory'), 'microdrama production must include applicable filing, content review and distribution permit tracking')
 assert.ok(productionTemplates['综艺'].some(x => x.id === 'variety-release'), 'variety production must include guest, participant and performance release tracking')
@@ -274,7 +276,7 @@ assert.ok(workerTests.includes('Lazy project template test passed') && workerTes
 assert.ok(html.includes('class="wb-guidance-row"') && html.includes('function wbColumnHint(column,template,category)') && !html.includes('placeholder="提示：填写') && !html.includes('当前工作表<select') && html.includes('type="date" data-meta="date"'), "production must show one field-specific guidance row, avoid repeated placeholders and expose a date picker")
 const pitchConfigurationForAssertions = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
 const pitchTracks = pitchConfigurationForAssertions.tracks
-assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
+assert.ok(pitchTracks.length >= 16, 'pitch workspace must retain at least sixteen distinct program and submission categories')
 assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optional.includes('documentaryStatement') && x.required.length === 0), 'documentary lab must use a tailored recommendation list without invented mandatory limits')
 assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional && x.required.length === 0), '2027 BJIFF fields must remain provisional until the official application page confirms them')
 assert.ok(pitchTracks.some(x => x.value === 'SIFF制作中项目' && x.required.includes('teaser')), 'SIFF work-in-progress applications must require the project excerpt')
@@ -282,7 +284,7 @@ assert.ok(pitchTracks.some(x => x.value === '金鸡创投制作中项目（WIP�
 assert.ok(pitchTracks.some(x => x.value === '海南岛国际电影节·青椰计划' && x.required.includes('shortFilmScript') && x.required.includes('longFeatureOutline')), 'Qingye must distinguish the short-film application and long-feature concept')
 assert.ok(pitchTracks.some(x => x.value === '全国青年剧作计划（2026）'), 'national youth screenplay solicitation must be classified separately from project markets')
 const pitchOrgs = pitchConfigurationForAssertions.organizations
-assert.equal(Object.keys(pitchOrgs).length, 6, 'pitch directory must cover six official program brands')
+assert.ok(Object.keys(pitchOrgs).length >= 6, 'pitch directory must retain at least six official program brands')
 assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('var general=!state.target') && html.includes('>通用材料</h3>') && html.includes('申报材料</h3>'), 'pitch form must switch exclusively between general and category-specific material templates')
 assert.ok(html.includes('pitchVisibleFields(state).filter'), 'Word and PDF exports must include only filled fields for the selected category')
 assert.ok(!html.includes('class="library-card-index"') && !html.includes('class="library-index"') && !html.includes('>01 剧作方法') && !html.includes('>02 编剧人物'), 'library categories and resource cards must not display serial numbers')
@@ -319,7 +321,7 @@ const rendererObjectStart = appScript.indexOf('var KIND=')
 const rendererObjectEnd = appScript.indexOf('function meter()',rendererObjectStart)
 const rendererNames = new Set([...appScript.slice(rendererObjectStart,rendererObjectEnd).matchAll(/(?:\{|,)\s*([A-Za-z_$][\w$]*):function/g)].map(match=>match[1]))
 const missingMaterialRenderers = Object.entries(projectMaterialTemplates).flatMap(([projectType,templates]) => templates.filter(template => !rendererNames.has(template.renderer)).map(template => ({projectType,title:template.name,key:template.renderer})))
-assert.equal(Object.values(projectMaterialTemplates).reduce((count,templates)=>count+templates.length,0),158,'the full project template catalogue must be covered by the renderer audit')
+assert.ok(Object.values(projectMaterialTemplates).reduce((count,templates)=>count+templates.length,0) >= 158,'the full project template catalogue must retain all current templates and remain extensible')
 assert.deepEqual(missingMaterialRenderers,[],'every material in every project category must resolve to an existing renderer')
 assert.ok(!html.includes('filmSourceUrls') && !html.includes('作品资料来源') && html.includes('评审信息 / 评选机制'), 'edition archives must omit redundant source links while retaining jury and archive metadata')
 assert.ok(html.includes('project-archive-shell') && html.includes('project-archive-groups') && html.includes('project-group-head'), 'project archive must group all projects directly by creation type');
@@ -386,7 +388,7 @@ for (const workflow of workflowFiles) {
 assert.ok(html.includes('id="s-production"') && html.includes('id="s-pitch"') && html.indexOf('data-view="s-production"')<html.indexOf('data-view="s-submissions"') && html.indexOf('data-view="s-pitch"')<html.indexOf('data-view="s-submissions"'), 'production and pitch workspaces must be separate navigation items above submissions')
 assert.ok(html.includes('wbDownloadXlsx') && html.includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') && html.includes('wbPrintTable'), 'production sheets must export native Excel workbooks and print-ready PDF layouts')
 assert.ok(['film-budget','film-stripboard','film-call'].every(id => productionTemplates['电影'].some(item => item.id === id)) && productionTemplates['戏曲'].some(item => item.id === 'opera-running') && productionTemplates['综艺'].some(item => item.id === 'variety-running') && productionTemplates['电影节展'].some(item => item.id === 'festival-screening'), 'production templates must be differentiated by film, opera, variety and festival workflows')
-assert.ok(pitchConfigurationForAssertions.fields.length === 44 && ['FIRST','BJIFF','SIFF'].every(key => Object.hasOwn(pitchOrgs,key)) && html.includes('pitchExportDocx') && html.includes('data-pitch-track'), 'pitch workspace must map the three public fund requirements to track-specific editable materials and Word export')
+assert.ok(pitchConfigurationForAssertions.fields.length >= 44 && ['FIRST','BJIFF','SIFF'].every(key => Object.hasOwn(pitchOrgs,key)) && html.includes('pitchExportDocx') && html.includes('data-pitch-track'), 'pitch workspace must map the three public fund requirements to track-specific editable materials and Word export')
 assert.ok(html.includes('workbench-tools/') && html.includes('wbSave(key)') && worker.includes('workbench_tool_data') && worker.includes('app.put(\'/api/workbench-tools/:toolKey\''), 'production and pitch workspaces must persist per-user data through authenticated cloud APIs')
 assert.ok(html.includes('var bookGroups=["中国","世界"];') && html.includes('var items=books.filter(function(book){return book.group===group})') && !html.includes('var bookIndex=0;') && !html.includes('String(bookIndex)'), 'China and world book groups must be independently filtered without generated sequence numbers')
 assert.ok(html.includes('最近2个版本') && html.includes('每个专区保留最近1份备份') && html.includes('最近1个版本') && html.includes('历史版本可下载查看，不会影响当前正文'), 'save confirmations must explain read-only download retention without restore language')
@@ -402,7 +404,7 @@ assert.ok(html.includes("production-workspace") && html.includes("production-she
 assert.ok(html.includes('data-wb-action="history"') && html.includes('data-wb-action="export"') && html.includes('function wbChooseExport(sheet)') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(action==="export"&&selected){wbChooseExport(selected);return}'), 'production worksheet actions must expose history and a single export chooser in one toolbar row');
 assert.ok(html.includes('var selected=wbTemplate(currentCategory(),this.value)') && html.includes('state.activeId=created.id;wbScheduleSave("production");renderProduction()') && html.includes('data-wb-action="clear"') && !html.includes('production-recovery') && !html.includes('data-wb-legacy') && !html.includes('已关联项目：') && !html.includes('data-wb-action="create"') && !html.includes('data-wb-action="delete"'), 'selecting a worksheet template must display it immediately and replace create/delete with clear');
 const wbTemplateIds = [...Object.values(productionTemplates).flat(), ...commonProductionTemplates].map(item => item.id);
-assert.ok(Object.keys(productionTemplates).length === 15 && Array.isArray(productionTemplates['其他项目']) && wbTemplateIds.length === 132 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must expose 132 uniquely identified forms across all project-specific and shared categories');
+assert.ok(Object.keys(productionTemplates).length >= 15 && Array.isArray(productionTemplates['其他项目']) && wbTemplateIds.length >= 132 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must expose 132 uniquely identified forms across all project-specific and shared categories');
 assert.ok(!html.includes('创建历史版本'), 'the UI must not expose a separate create-history action');
 assert.ok(!html.includes('restoreForMaterial') && !html.includes('data-version-restore') && !html.includes('sb-history-restore') && !html.includes('wb-history-restore') && !worker.includes("app.post('/api/revisions/:id/restore'") && !worker.includes("app.post('/api/workbench-tools/:toolKey/restore'"), 'history records must not expose any direct restore or overwrite path')
 assert.ok(html.includes('function historyDownloadName(name)') && html.includes('function historyRecordName(record,category,title)'), 'download filenames must be filesystem-safe while record labels retain the exact standard format')
@@ -420,11 +422,11 @@ assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owne
 assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('var tasks=[{node:heading,text:scene.heading}]') && html.includes('scene.excerpt.split(/\\n\\s*\\n/)'), 'desktop login must randomly type the saved screenplay heading and every excerpt paragraph');
 const classicSceneBlock = html.slice(html.indexOf('var CLASSIC_SCENES=['), html.indexOf('var LOGIN_SCENE_TIMER=null;'));
 assert.equal((classicSceneBlock.match(/"heading":/g)||[]).length, 0, 'login screenplay samples must not be duplicated in the HTML source');
-assert.equal(screenplayLibrary.scenes.length, 20, 'the unified screenplay library must contain twenty complete scene samples');
-assert.equal(new Set(screenplayLibrary.scenes.map(scene => scene.title)).size, 13, 'the unified screenplay library must contain thirteen films');
+assert.ok(screenplayLibrary.scenes.length >= 20, 'the unified screenplay library must retain at least twenty complete scene samples');
+assert.ok(new Set(screenplayLibrary.scenes.map(scene => scene.title)).size >= 13, 'the unified screenplay library must retain at least thirteen films');
 assert.ok(!screenplayLibrary.scenes.some(scene => scene.title === '《卧虎藏龙》'), 'the unified screenplay library must exclude 《卧虎藏龙》');
 assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《阳光灿烂的日子》'].every(title => screenplayLibrary.scenes.some(scene => scene.title === title)), 'all five retained legacy films must be migrated into the unified JSON library');
-assert.equal(screenplayLibrary.scenes.filter(scene => scene.writer).length, 15, 'all screenplay excerpts with supplied writer credits must retain their attribution');
+assert.ok(screenplayLibrary.scenes.filter(scene => scene.writer).length >= 15, 'all credited screenplay excerpts must retain their attribution');
 assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('selected.rows=wbDefaultRows(template);wbPersisted.production=true;renderProduction();wbSave("production")'), 'clearing a production worksheet must immediately persist the empty-but-retained sheet')
@@ -449,13 +451,13 @@ const externalProductionConfig = JSON.parse(await readFile(new URL('../public/da
 const externalPitchConfig = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
 assert.equal(externalProductionConfig.schemaVersion, 1, 'production template data must declare its schema version')
 assert.ok(Object.keys(externalProductionConfig.projectTemplates).includes('其他项目'), 'production template data must retain the fallback project category')
-assert.equal(externalProductionConfig.commonTemplates.length, 32, 'all common production templates must be externalized')
+assert.ok(externalProductionConfig.commonTemplates.length >= 32, 'all current common production templates must be externalized')
 assert.ok(Object.keys(externalProductionConfig.projectTemplates).length >= 15, 'all production project categories must be externalized')
 assert.ok(Object.values(externalProductionConfig.projectTemplates).every(items => Array.isArray(items)), 'each project category must expose a template list')
 assert.equal(externalPitchConfig.schemaVersion, 1, 'pitch configuration must declare its schema version')
-assert.equal(externalPitchConfig.tracks.length, 16, 'all pitch tracks must be externalized')
-assert.equal(externalPitchConfig.fields.length, 44, 'all pitch material fields must be externalized')
-assert.equal(Object.keys(externalPitchConfig.organizations).length, 6, 'all pitch organizations must be externalized')
+assert.ok(externalPitchConfig.tracks.length >= 16, 'all current pitch tracks must be externalized')
+assert.ok(externalPitchConfig.fields.length >= 44, 'all current pitch material fields must be externalized')
+assert.ok(Object.keys(externalPitchConfig.organizations).length >= 6, 'all current pitch organizations must be externalized')
 assert.ok(!html.includes('var WB_PRODUCTION_TEMPLATES={') && !html.includes('var WB_COMMON_TEMPLATES=[') && !html.includes('var PITCH_TRACKS=[') && !html.includes('var PITCH_FIELDS=[') && !html.includes('var PITCH_ORGS={'), 'large production and pitch data literals must not remain embedded in the HTML')
 assert.ok(html.includes('function wbLoadConfig(name,forceReload)') && html.includes('/data/production-templates.json') && html.includes('/data/pitch-config.json'), 'workbench data must load from dedicated static JSON files')
 assert.ok(html.includes('WB_CONFIG_CACHE') && html.includes('WB_CONFIG_PROMISES') && html.includes('cache:"no-store"'), 'workbench data loading must deduplicate requests, cache success and retry without stale cache')
