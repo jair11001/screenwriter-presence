@@ -178,6 +178,7 @@ const authSql = async (strings, ...values) => {
     assert.ok(query.includes('insert into user_consents'), 'registration must persist accepted policy versions atomically')
     assert.ok(query.includes('insert into user_referrals'), 'referral attribution must be stored with registration')
     assert.ok(query.includes('referral_reward_count=least'), 'successful referrals must increment inviter rewards atomically')
+    assert.ok(query.includes('admin_bonus=least'), 'referral rewards must preserve the ten-project overall cap')
     assert.ok(values.includes('2026-12-06-v1'), 'registration must bind current policy version identifiers')
     authUser = { id: userId, email: values[1], password_hash: values[2], password_salt: values[3], role: values[4], professional_identity: values[5], status:'active', project_limit:3, referral_code:'NEWCODE12345', referral_reward_count:0, token_version:0, created_at: updatedAt }
     return [{ id: authUser.id, email: authUser.email, role:authUser.role, professional_identity:authUser.professional_identity, status:authUser.status, project_limit:authUser.project_limit, referral_code:authUser.referral_code, referral_reward_count:authUser.referral_reward_count, token_version:authUser.token_version, created_at: authUser.created_at }]
