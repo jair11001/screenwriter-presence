@@ -175,7 +175,7 @@ assert.equal(achievementCatalogue.schemaVersion, 1, 'the external achievement ca
 const achievementAwards = achievementCatalogue.awards
 assert.ok(achievementAwards.length >= 24, 'the achievement catalogue must retain at least the current 24 award entries and remain extensible')
 assert.ok(html.includes('loadAchievementAwards()') && html.includes('./data/achievement-awards.json') && !html.includes('{id:"cannes",name:'), 'award catalogue must load on demand rather than remain embedded in HTML')
-const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol){')
+const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol,isLit){')
 const trophyEnd = appScript.indexOf('function openAchievementEditor(', trophyStart)
 const trophySvg = vm.runInNewContext(appScript.slice(trophyStart, trophyEnd) + '\nachievementTrophySvg')
 const awardKinds = achievementAwards.map(award => award.kind)
@@ -184,11 +184,16 @@ const trophySilhouettes = achievementAwards.map(award => {
   const svg = trophySvg(award.kind, award.symbol)
   const silhouette = svg.match(/<path class="metal-body" d="([^"]+)"/)
   assert.ok(silhouette, award.name + ' must have a dedicated trophy silhouette')
-  assert.ok(svg.includes('linearGradient id="award-metal-') && svg.includes('<feTurbulence') && svg.includes('feComposite in="grainAlpha" in2="SourceAlpha" operator="in"') && svg.includes('<feSpecularLighting') && svg.includes('class="metal-polish"'), award.name + ' must use the shared physically based gold-metal treatment')
+  assert.ok(svg.includes('linearGradient id="award-metal-') && svg.includes('<feTurbulence') && svg.includes('brushedBump') && svg.includes('<feDistantLight') && svg.includes('<feSpecularLighting') && svg.includes('class="metal-polish"') && svg.includes('mix-blend-mode:screen'), award.name + ' must use the refined brushed, reflective gold-metal treatment')
   assert.ok(svg.includes('class="metal-plinth"') || svg.includes('metal-body'), award.name + ' must retain a complete trophy form and base')
   return silhouette[1]
 })
 assert.equal(new Set(trophySilhouettes).size, trophySilhouettes.length, 'no two awards may reuse the same trophy silhouette')
+const litTrophy = trophySvg(achievementAwards[0].kind, achievementAwards[0].symbol, true)
+const unlitTrophy = trophySvg(achievementAwards[0].kind, achievementAwards[0].symbol, false)
+assert.ok(litTrophy.includes('data-state="lit"') && unlitTrophy.includes('data-state="unlit"'), 'every trophy must render explicit earned and unearned material states')
+assert.ok(html.includes('achievementTrophySvg(award.kind,award.symbol,!!entry)') && html.includes('is-lit":"is-unlit') && html.includes('已点亮":"未点亮'), 'achievement cards must map saved records to the lit state and empty awards to the unlit state')
+assert.ok(css.includes('.achievement-trophy-svg[data-state="lit"]') && css.includes('.achievement-trophy-svg[data-state="unlit"]') && css.includes('.achievement-trophy.is-unlit'), 'lit and unlit trophies must have separate visual treatments')
 
 
 
