@@ -55,7 +55,7 @@ assert.ok(html.includes('admin-account-identity') && html.includes('admin-accoun
 assert.ok(html.includes('data-act="identity"') && html.includes('data-identity') && worker.includes('professionalIdentity?:string'), 'administrator editor must be able to change the constrained professional identity')
 assert.ok(html.includes("pa.querySelectorAll('.fd [contenteditable=\"true\"]')") && html.includes("pa.querySelectorAll('.sy [contenteditable=\"true\"]')") && html.includes("input[data-field],textarea[data-field],select[data-field]"), 'word counts must include only editable values and exclude fixed labels across material types')
 assert.ok(html.includes('id="sv">保存</button>') && html.includes('id="ex">导出</button>') && !html.includes('导出与交付'), 'editor actions must use the concise 保存 / 导出 labels')
-assert.ok(html.includes('libraryResourceUrls=new Set()') && html.includes('module.resources||[]'), 'library reference links must be rendered once from module-level source lists')
+assert.ok(html.includes('librarySourceHosts=new Set()') && html.includes('claimLibrarySource(resource.url)'), 'library reference websites must be deduplicated across all sections')
 assert.ok(css.includes('.login-typing-caret{display:inline-block') && !css.includes('.login-screenplay.is-typing:after'), 'login typing caret must follow the current text inline')
 assert.ok(css.includes('#s-storyboard #sb-back{display:none!important}') && css.includes('@keyframes submissionOpenGlow'), 'mobile storyboard must hide the duplicate return action and open calls must glow')
 assert.ok(!screenwritingLibrary.selectionNote && !screenwritingLibrary.policyStatusNote, 'library must not retain generic editorial selection disclaimers')
