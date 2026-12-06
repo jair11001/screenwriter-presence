@@ -142,9 +142,10 @@ const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
 assert.equal(library.books.length, 30, "thirty curated screenwriting books exist");
-assert.equal(library.writers.length, 40, "forty screenwriters exist");
+assert.equal(library.writers.length, 50, "fifty screenwriters exist");
 for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
-  assert.equal(library.writers.filter(w => w.group === group).length, 10, "ten writers in " + group);
+  const expected = group === "中国与华语" ? 20 : 10;
+  assert.equal(library.writers.filter(w => w.group === group).length, expected, expected + " writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
 assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
