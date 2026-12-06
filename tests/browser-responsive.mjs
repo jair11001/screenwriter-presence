@@ -181,9 +181,12 @@ try {
   await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
   assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), true,
     'mobile login card must be immediately available')
-  assert.equal(await mobileEntryPage.locator('.login-brand').isVisible(), false,
-    'mobile login must not render the desktop screenplay and brand column')
+  assert.equal(await mobileEntryPage.locator('.login-scene-left').isVisible(), false,
+    'mobile login must hide the desktop screenplay column')
+  assert.equal(await mobileEntryPage.locator('.login-brand').isVisible(), true,
+    'mobile login must retain the brand container around the login card')
   assert.equal(await mobileEntryPage.locator('.login-mobile-brand h1').textContent(), '编剧在场', 'mobile login must show the compact brand identity');
+  assert.equal(await mobileEntryPage.locator('.login-mobile-brand').isVisible(), true, 'mobile login must display the compact brand identity');
   assert.equal(await mobileEntryPage.locator('.login-mobile-brand p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'mobile login must retain the two-line platform description');
   assert.equal(await mobileEntryPage.locator('#typ > p').count(), 0,
     'mobile login must not create screenplay text or run the typing effect')
@@ -523,7 +526,7 @@ try {
   const productionProject = await page.locator('[data-wb-project] option').filter({ hasText: '自动化 QA 项目' }).getAttribute('value')
   assert.ok(productionProject, 'production must load the concrete project before showing forms')
   await page.locator('[data-wb-project]').selectOption(productionProject)
-  assert.equal(await page.locator('[data-wb-category]').count(), 0, 'production category must be derived internally, not exposed as a redundant selector')
+  assert.equal(await page.locator('[data-wb-category]').isVisible(), false, 'platform projects must derive category internally and hide the custom category selector')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must wait for a template choice')
   await page.locator('[data-wb-template]').selectOption('short-budget')
   await page.waitForSelector('.wb-sheet-editor [data-meta="date"]', { timeout: 5_000 })
@@ -534,8 +537,7 @@ try {
   assert.equal(await page.locator('.wb-guidance-row td').count(), 10, 'each worksheet column must have one guidance cell')
   assert.equal(await page.locator('[data-cell]').evaluateAll(nodes => nodes.filter(node => node.hasAttribute('placeholder')).length), 0, 'production must not repeat guidance in input placeholders')
   assert.equal(await page.locator('[data-wb-action="export"]').count(), 1, 'production must expose one export action')
-  assert.equal(await page.locator('.production-actions-edit button').count(), 3, 'production editing actions must be grouped')
-  assert.equal(await page.locator('.production-actions-manage button').count(), 2, 'history and clear must be grouped as management actions')
+  assert.equal(await page.locator('.production-sheet-actions button').count(), 5, 'production must place all five worksheet actions in one row')
   assert.equal(await page.locator('.production-sheet-actions [data-wb-status="production"]').count(), 1, 'cloud status must share the action row')
   assert.equal(await page.locator('.wb-sheet-heading span').count(), 0, 'sheet heading must not repeat the category micro-label')
   assert.equal(await page.locator('text=参考规范与使用说明').count(), 0, 'production must remove the reference guidance section')
@@ -560,6 +562,24 @@ try {
   assert.match(productionSavePrompt, /正式数据会持续保存/)
   await page.waitForTimeout(300)
   assert.ok(qaState.workbenchHistory.production, 'manual production save must create one restorable snapshot')
+
+  await page.locator('[data-production-mode="custom"]').click()
+  assert.equal(await page.locator('[data-wb-project]').isVisible(), false, 'custom mode must hide platform projects')
+  assert.equal(await page.locator('[data-wb-category]').isVisible(), true, 'custom mode must expose a custom category selector')
+  await page.locator('[data-wb-category]').selectOption('电影')
+  await page.locator('[data-wb-template]').selectOption('film-budget')
+  await page.waitForSelector('.wb-sheet-editor [data-meta="date"]', { timeout: 5_000 })
+  await page.locator('[data-cell="item"]').first().fill('自定义项目测试费用')
+  await page.waitForTimeout(900)
+  await page.locator('[data-wb-action="save"]').click()
+  await page.waitForSelector('#production-project-name', { timeout: 5_000 })
+  await page.locator('#production-project-name').fill('QA 自定义项目')
+  let customSavePrompt = ''
+  page.once('dialog', async dialog => { customSavePrompt = dialog.message(); await dialog.accept() })
+  await page.locator('#production-name-confirm').click()
+  assert.match(customSavePrompt, /最近1份恢复快照/)
+  await page.waitForTimeout(500)
+  assert.ok(qaState.workbenchWrites.some(x => x.key === 'production' && x.payload.sheets.some(sh => sh.projectName === 'QA 自定义项目' && sh.name.startsWith('QA 自定义项目-'))), 'custom worksheet must persist with project name plus worksheet name')
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
