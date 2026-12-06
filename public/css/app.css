@@ -1466,4 +1466,4 @@ body.app-boot #skin-switch{display:none}
 #s-account .account-delete-button:hover{border-color:#c67d82;color:#efc1c1}
 
 
-@keyframes loginPosterReveal{from{opacity:0;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(.94) brightness(1.12)}to{opacity:.52;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(1.02) brightness(1.02)}}
+@keyframes loginPosterReveal{from{opacity:0;filter:grayscale(.48) sepia(.24) saturate(.62) contrast(.98) brightness(1.08)}to{opacity:.52;filter:grayscale(.48) sepia(.24) saturate(.62) contrast(1.08) brightness(.98)}}
