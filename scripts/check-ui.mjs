@@ -213,10 +213,9 @@ assert.equal(screenwritingLibrary.modules.find(module => module.id === 'formatTo
 assert.ok(!html.includes('data-wb-custom-name') && !html.includes('customNameInput') && !html.includes('data-meta="projectName"') && !html.includes('data-meta="projectType"') && html.includes('id="production-project-name"'), 'custom project names must be requested only from save, with date and compiler as the only worksheet metadata')
 assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.includes('.project-group[data-kind="制片表单"]') && css.includes('.project-group[data-kind="创投项目"]') && css.includes('.project-card[data-kind="分镜头创作"]') && css.includes('.project-card[data-kind="制片表单"]') && css.includes('.project-card[data-kind="创投项目"]'), 'storyboard, production and pitch archive groups and cards must have distinct colors')
 
-const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
-const productionCatalog = vm.runInNewContext(productionTemplateSource + ';({types:WB_PRODUCTION_TEMPLATES,common:WB_COMMON_TEMPLATES})')
-const productionTemplates = productionCatalog.types
-const commonProductionTemplates = productionCatalog.common
+const productionConfigForAssertions = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
+const productionTemplates = productionConfigForAssertions.projectTemplates
+const commonProductionTemplates = productionConfigForAssertions.commonTemplates
 assert.equal(Object.keys(productionTemplates).length, 15, 'production workspace must cover every project type plus an uncategorized legacy fallback')
 assert.equal(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0), 100, 'production workspace must expose 100 purpose-built category sheets')
 assert.equal(commonProductionTemplates.length, 32, 'production workspace must expose 32 reusable cross-project production forms')
@@ -258,8 +257,8 @@ assert.ok(browserTest.includes('empty template must not create a database materi
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
 assert.ok(html.includes('class="wb-guidance-row"') && html.includes('function wbColumnHint(column,template,category)') && !html.includes('placeholder="提示：填写') && !html.includes('当前工作表<select') && html.includes('type="date" data-meta="date"'), "production must show one field-specific guidance row, avoid repeated placeholders and expose a date picker")
-const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('function pitchTrack()', html.indexOf('var PITCH_TRACKS=')))
-const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
+const pitchConfigurationForAssertions = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
+const pitchTracks = pitchConfigurationForAssertions.tracks
 assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
 assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optional.includes('documentaryStatement') && x.required.length === 0), 'documentary lab must use a tailored recommendation list without invented mandatory limits')
 assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional && x.required.length === 0), '2027 BJIFF fields must remain provisional until the official application page confirms them')
@@ -267,8 +266,7 @@ assert.ok(pitchTracks.some(x => x.value === 'SIFF制作中项目' && x.required.
 assert.ok(pitchTracks.some(x => x.value === '金鸡创投制作中项目（WIP）' && x.required.includes('filing') && x.required.includes('progress')), 'Golden Rooster WIP must include clip, progress and permit materials')
 assert.ok(pitchTracks.some(x => x.value === '海南岛国际电影节·青椰计划' && x.required.includes('shortFilmScript') && x.required.includes('longFeatureOutline')), 'Qingye must distinguish the short-film application and long-feature concept')
 assert.ok(pitchTracks.some(x => x.value === '全国青年剧作计划（2026）'), 'national youth screenplay solicitation must be classified separately from project markets')
-const pitchOrgSource = html.slice(html.indexOf('var PITCH_ORGS='), html.indexOf('var PITCH_TRACKS='))
-const pitchOrgs = vm.runInNewContext(pitchOrgSource + ';PITCH_ORGS')
+const pitchOrgs = pitchConfigurationForAssertions.organizations
 assert.equal(Object.keys(pitchOrgs).length, 6, 'pitch directory must cover six official program brands')
 assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('var general=!state.target') && html.includes('>通用材料</h3>') && html.includes('申报材料</h3>'), 'pitch form must switch exclusively between general and category-specific material templates')
 assert.ok(html.includes('pitchVisibleFields(state).filter'), 'Word and PDF exports must include only filled fields for the selected category')
@@ -372,8 +370,8 @@ for (const workflow of workflowFiles) {
 
 assert.ok(html.includes('id="s-production"') && html.includes('id="s-pitch"') && html.indexOf('data-view="s-production"')<html.indexOf('data-view="s-submissions"') && html.indexOf('data-view="s-pitch"')<html.indexOf('data-view="s-submissions"'), 'production and pitch workspaces must be separate navigation items above submissions')
 assert.ok(html.includes('wbDownloadXlsx') && html.includes('application/vnd.openxmlformats-officedocument.spreadsheetml.sheet') && html.includes('wbPrintTable'), 'production sheets must export native Excel workbooks and print-ready PDF layouts')
-assert.ok(html.includes('film-budget') && html.includes('film-stripboard') && html.includes('film-call') && html.includes('opera-running') && html.includes('variety-running') && html.includes('festival-screening'), 'production templates must be differentiated by film, opera, variety and festival workflows')
-assert.ok(html.includes('PITCH_FIELDS') && html.includes('FIRST') && html.includes('BJIFF') && html.includes('SIFF') && html.includes('pitchExportDocx') && html.includes('data-pitch-track'), 'pitch workspace must map the three public fund requirements to track-specific editable materials and Word export')
+assert.ok(['film-budget','film-stripboard','film-call'].every(id => productionTemplates['电影'].some(item => item.id === id)) && productionTemplates['戏曲'].some(item => item.id === 'opera-running') && productionTemplates['综艺'].some(item => item.id === 'variety-running') && productionTemplates['电影节展'].some(item => item.id === 'festival-screening'), 'production templates must be differentiated by film, opera, variety and festival workflows')
+assert.ok(pitchConfigurationForAssertions.fields.length === 44 && ['FIRST','BJIFF','SIFF'].every(key => Object.hasOwn(pitchOrgs,key)) && html.includes('pitchExportDocx') && html.includes('data-pitch-track'), 'pitch workspace must map the three public fund requirements to track-specific editable materials and Word export')
 assert.ok(html.includes('workbench-tools/') && html.includes('wbSave(key)') && worker.includes('workbench_tool_data') && worker.includes('app.put(\'/api/workbench-tools/:toolKey\''), 'production and pitch workspaces must persist per-user data through authenticated cloud APIs')
 assert.ok(html.includes('var bookGroups=["中国","世界"];') && html.includes('var items=books.filter(function(book){return book.group===group})') && !html.includes('var bookIndex=0;') && !html.includes('String(bookIndex)'), 'China and world book groups must be independently filtered without generated sequence numbers')
 assert.ok(html.includes('最近2个版本') && html.includes('每个专区保留最近1份备份') && html.includes('最近1个版本') && html.includes('历史版本可下载查看，不会影响当前正文'), 'save confirmations must explain read-only download retention without restore language')
@@ -388,12 +386,8 @@ assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') 
 assert.ok(html.includes("production-workspace") && html.includes("production-sheet-switch") && html.includes("function wbDateBounds()"), "production workspace must use its own operational layout and bounded date pickers");
 assert.ok(html.includes('data-wb-action="history"') && html.includes('data-wb-action="export"') && html.includes('function wbChooseExport(sheet)') && html.includes('function wbDownloadImage(sheet)') && html.includes('if(action==="export"&&selected){wbChooseExport(selected);return}'), 'production worksheet actions must expose history and a single export chooser in one toolbar row');
 assert.ok(html.includes('var selected=wbTemplate(currentCategory(),this.value)') && html.includes('state.activeId=created.id;wbScheduleSave("production");renderProduction()') && html.includes('data-wb-action="clear"') && !html.includes('production-recovery') && !html.includes('data-wb-legacy') && !html.includes('已关联项目：') && !html.includes('data-wb-action="create"') && !html.includes('data-wb-action="delete"'), 'selecting a worksheet template must display it immediately and replace create/delete with clear');
-const wbTemplateStart = html.indexOf('var WB_PRODUCTION_TEMPLATES={');
-const wbTemplateEnd = html.indexOf('function wbId()', wbTemplateStart);
-const wbTemplateBlock = html.slice(wbTemplateStart, wbTemplateEnd);
-const wbTemplateIds = [...wbTemplateBlock.matchAll(/\{id:"([^"]+)",name:"([^"]+)",desc:"([^"]+)",cols:\[/g)].map(match => match[1]);
-const wbTemplateCategories = [...wbTemplateBlock.matchAll(/^\s*"([^"]+)":\[/gm)].map(match => match[1]);
-assert.ok(wbTemplateCategories.length === 14 && html.includes('WB_PRODUCTION_TEMPLATES["其他项目"]=[]') && wbTemplateIds.length === 132 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must expose 132 uniquely identified forms across all project-specific and shared categories');
+const wbTemplateIds = [...Object.values(productionTemplates).flat(), ...commonProductionTemplates].map(item => item.id);
+assert.ok(Object.keys(productionTemplates).length === 15 && Array.isArray(productionTemplates['其他项目']) && wbTemplateIds.length === 132 && new Set(wbTemplateIds).size === wbTemplateIds.length, 'production templates must expose 132 uniquely identified forms across all project-specific and shared categories');
 assert.ok(!html.includes('创建历史版本'), 'the UI must not expose a separate create-history action');
 assert.ok(!html.includes('restoreForMaterial') && !html.includes('data-version-restore') && !html.includes('sb-history-restore') && !html.includes('wb-history-restore') && !worker.includes("app.post('/api/revisions/:id/restore'") && !worker.includes("app.post('/api/workbench-tools/:toolKey/restore'"), 'history records must not expose any direct restore or overwrite path')
 assert.ok(html.includes('function historyDownloadName(name)') && html.includes('function historyRecordName(record,category,title)'), 'download filenames must be filesystem-safe while record labels retain the exact standard format')
@@ -430,3 +424,20 @@ assert.ok(css.includes('grid-template-columns:64px 132px minmax(130px,1fr) 100px
 assert.ok(css.includes('#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:14px;line-height:1.4;white-space:nowrap}'), 'storyboard version selector text must fit without clipping');
 assert.ok(css.includes('.registration-consent-label span{font-size:10px;white-space:nowrap;letter-spacing:-.35px}'), 'mobile registration consent must remain on one compact line');
 assert.ok(css.includes(".pitch-material-nav") && css.includes(".pitch-layout") && css.includes(".pitch-material-grid{display:flex;flex-direction:column;") && css.includes(".pitch-material-card textarea{width:100%"), "pitch materials must use a navigable two-column workspace with full-width editable fields");
+
+const externalProductionConfig = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
+const externalPitchConfig = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
+assert.equal(externalProductionConfig.schemaVersion, 1, 'production template data must declare its schema version')
+assert.ok(Object.keys(externalProductionConfig.projectTemplates).includes('其他项目'), 'production template data must retain the fallback project category')
+assert.equal(externalProductionConfig.commonTemplates.length, 32, 'all common production templates must be externalized')
+assert.ok(Object.keys(externalProductionConfig.projectTemplates).length >= 15, 'all production project categories must be externalized')
+assert.ok(Object.values(externalProductionConfig.projectTemplates).every(items => Array.isArray(items)), 'each project category must expose a template list')
+assert.equal(externalPitchConfig.schemaVersion, 1, 'pitch configuration must declare its schema version')
+assert.equal(externalPitchConfig.tracks.length, 16, 'all pitch tracks must be externalized')
+assert.equal(externalPitchConfig.fields.length, 44, 'all pitch material fields must be externalized')
+assert.equal(Object.keys(externalPitchConfig.organizations).length, 6, 'all pitch organizations must be externalized')
+assert.ok(!html.includes('var WB_PRODUCTION_TEMPLATES={') && !html.includes('var WB_COMMON_TEMPLATES=[') && !html.includes('var PITCH_TRACKS=[') && !html.includes('var PITCH_FIELDS=[') && !html.includes('var PITCH_ORGS={'), 'large production and pitch data literals must not remain embedded in the HTML')
+assert.ok(html.includes('function wbLoadConfig(name,forceReload)') && html.includes('/data/production-templates.json') && html.includes('/data/pitch-config.json'), 'workbench data must load from dedicated static JSON files')
+assert.ok(html.includes('WB_CONFIG_CACHE') && html.includes('WB_CONFIG_PROMISES') && html.includes('cache:"no-store"'), 'workbench data loading must deduplicate requests, cache success and retry without stale cache')
+assert.ok(html.includes('function wbRenderLoadError(root,message,retry)') && html.includes('textContent="重新加载"'), 'workbench data failures must provide a safe visible retry action')
+assert.ok(html.indexOf('await wbLoadConfig("production")') < html.indexOf('await wbLoad("production")') && html.indexOf('await wbLoadConfig("pitch")') < html.indexOf('await wbLoad("pitch")'), 'workbench configuration must load before cloud payloads that depend on it')

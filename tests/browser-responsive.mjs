@@ -667,6 +667,13 @@ try {
   // and pitch workspaces before writing any data.
   await page.locator('[data-view="s-production"]').click()
   await page.waitForSelector('#s-production:not([hidden]) [data-wb-project]', { timeout: 15_000 })
+  await page.waitForFunction(() => !!WB_CONFIG_CACHE.production && Object.keys(WB_CONFIG_CACHE.production.projectTemplates).length >= 15,
+    { timeout: 5_000 })
+  assert.equal(await page.evaluate(() => WB_COMMON_TEMPLATES.length), 32, 'production must load the complete external common template library')
+  await page.setViewportSize({ width: 390, height: 844 })
+  const productionMobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }))
+  assert.ok(productionMobileWidth.page <= productionMobileWidth.viewport + 1, 'production workspace must not create page-level horizontal overflow on mobile')
+  await page.setViewportSize({ width: 1440, height: 1000 })
   assert.equal(await page.locator('[data-wb-active]').count(), 0, 'production must not render a current-sheet selector')
   assert.equal(await page.locator('text=当前工作表').count(), 0, 'production must remove the current-sheet label')
   const productionProject = await page.locator('[data-wb-project] option').filter({ hasText: '自动化 QA 项目' }).getAttribute('value')
@@ -732,6 +739,14 @@ try {
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
+  await page.waitForFunction(() => !!WB_CONFIG_CACHE.pitch && WB_CONFIG_CACHE.pitch.tracks.length === 16,
+    { timeout: 5_000 })
+  assert.equal(await page.evaluate(() => PITCH_FIELDS.length), 44, 'pitch workspace must load all external material fields')
+  assert.equal(await page.evaluate(() => Object.keys(PITCH_ORGS).length), 6, 'pitch workspace must load all external organization records')
+  await page.setViewportSize({ width: 390, height: 844 })
+  const pitchMobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }))
+  assert.ok(pitchMobileWidth.page <= pitchMobileWidth.viewport + 1, 'pitch workspace must not create page-level horizontal overflow on mobile')
+  await page.setViewportSize({ width: 1440, height: 1000 })
   assert.equal(await page.locator('[data-pitch-target]').inputValue(), '', 'pitch must default to the general brand option')
   assert.equal(await page.locator('[data-pitch-target] option').first().textContent(), '通用', 'brand dropdown must name the general option')
   assert.equal(await page.locator('[data-pitch-track]').inputValue(), '', 'pitch category must default to general')
