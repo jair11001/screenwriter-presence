@@ -81,6 +81,11 @@ assert.equal(library.writers.length, 40, "screenwriting library must contain 40 
 assert.equal(new Set(library.writers.map(writer => writer.name)).size, library.writers.length, "writer names must be unique");
 assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && writer.note && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields");
 assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\//.test(source.url)), "library source index must contain titled HTTPS references");
+
+assert.equal(library.modules.length, 5, "library contains five practical resource modules and no industry-link filler");
+assert.ok(!library.modules.some(module => module.id === "industryLinks"), "industry-link module is removed");
+assert.ok(library.modules.every(module => module.items.length && module.items.every(item => item.resources?.length && item.sample)), "every practical module entry contains source links and a usable sample");
+assert.ok(library.modules.find(module => module.id === "formatTools").items.every(item => item.sample && item.resources?.length), "format resources provide concrete examples and source links");
 assert.equal(library.policyDocs.length, 10, "screenwriting library must contain 10 policy documents");
 assert.equal(new Set(library.policyDocs.map(policy => policy.title)).size, library.policyDocs.length, "policy document titles must be unique");
 assert.ok(library.policyDocs.every(policy => policy.category && policy.title && policy.issuer && policy.date && policy.summary && policy.keyPoints?.length && /^https:\/\//.test(policy.sourceUrl) && policy.sourceLabel), "every policy document must include issuer, key points and an official source");
