@@ -37,7 +37,7 @@
 
 <section id="s-auth" hidden>
  <div class="login-layout">
-  <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><img id="login-film-poster" class="login-scene-poster" alt="" aria-hidden="true" hidden><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
+  <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><img id="login-film-poster" class="login-scene-poster" src="/fengmian/bailuyuan-01.webp" alt="" aria-hidden="true" fetchpriority="high" decoding="async"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
   <section class="login-brand" aria-label="编剧在场专业创作平台">
    <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
    <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
@@ -422,13 +422,16 @@ function loadLoginScriptLibrary(){
 var LOGIN_SCENE_TIMER=null;
 function startLoginScene(){
  var box=$("typ"),title=$("login-film-title"),poster=$("login-film-poster");
- if(!LOGIN_SCRIPT_LIBRARY_READY)loadLoginScriptLibrary();
- if(!box||!title||!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
+ if(!box||!title)return;
  if(matchMedia("(max-width:760px)").matches){if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);LOGIN_SCENE_TIMER=null;box.replaceChildren();return}
+ /* 海报先行显示：即使剧本库请求尚未完成或失败，A4 纸上也不会只剩空白底色。 */
+ if(poster){poster.hidden=false;if(!poster.getAttribute("src"))poster.src="/fengmian/bailuyuan-01.webp";}
+ if(!LOGIN_SCRIPT_LIBRARY_READY)loadLoginScriptLibrary();
+ if(!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
  var scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
  var posterFiles=LOGIN_FILM_POSTERS[scene.title]||[];
- if(poster){poster.hidden=!posterFiles.length;if(posterFiles.length){poster.onerror=function(){poster.hidden=true};poster.src="/fengmian/"+posterFiles[Math.floor(Math.random()*posterFiles.length)];}}
+ if(poster){poster.hidden=false;poster.onerror=function(){poster.hidden=true};if(posterFiles.length)poster.src="/fengmian/"+posterFiles[Math.floor(Math.random()*posterFiles.length)];}
  title.textContent=scene.title+" · "+[scene.year,scene.writer||LOGIN_FILM_WRITERS[scene.title]].filter(Boolean).join(" · ");
  var paragraphs=scene.excerpt.split(/\n\s*\n/).filter(Boolean);
  var total=scene.excerpt.length;
