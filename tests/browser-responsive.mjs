@@ -742,78 +742,92 @@ try {
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
     'project naming must appear only after save and persist with the materials')
 
-  // The independent storyboard workspace follows the same lazy-persistence rule.
+  // The independent storyboard workspace stores mixed scene and shot rows in both layouts.
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.locator('[data-view="s-storyboard"]').click()
   await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 15_000 })
   assert.notEqual(await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display), 'none', 'desktop storyboard may retain the return action')
   await page.locator('#sb-project').selectOption('qa-project')
+  await page.locator('#sb-layout-mode').selectOption('normal')
   await page.locator('#sb-open').click()
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
+  assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+    ['场次','内外景','地点','时间','画幅','帧率'], 'first storyboard row must be the six-field scene bar')
   await page.locator('#sb-add').click()
   await page.waitForTimeout(1_200)
-  assert.equal(qaState.materialCreates.length, 1, 'an empty storyboard row must not create a cloud material')
-  assert.equal(await page.locator('#sb-rows .sb-shot').count(), 1, 'adding a shot must create one independent storyboard card')
-  assert.equal(await page.locator('#sb-rows .sb-frame-heading').count(), 0, 'storyboard must not render tall card sections')
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
-    ['镜号','景别','运动方式','角度','画面内容','光线','声音','备注'], 'storyboard strip must show the eight requested fields in order')
-  const desktopColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
-  assert.equal(desktopColumns, 8, 'each storyboard strip must use eight horizontal fields')
-  assert.equal(await page.locator('#sb-rows [aria-label="镜号"]').first().getAttribute('placeholder'), '镜号', 'only the first strip row may show field hints')
+  assert.equal(qaState.materialCreates.length, 1, 'empty storyboard rows must not create a cloud material')
+  assert.equal(await page.locator('#sb-rows .sb-scene').count(), 1, 'a new storyboard must begin with one scene bar')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry').count(), 1, 'adding a shot must create one normal storyboard row')
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+    ['场号','镜号','景别','运动方式','角度','画面内容','光线','声音','备注'], 'normal storyboard must include scene number before shot number')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="场号"]').inputValue(), '1')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="镜号"]').inputValue(), '01')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="镜号"]').getAttribute('placeholder'), '镜号', 'first shot row must show its field hint')
   await page.locator('#sb-add').click()
-  assert.equal(await page.locator('#sb-rows .sb-shot').nth(1).locator('input,textarea').evaluateAll(nodes => nodes.filter(node => node.getAttribute('placeholder')).length), 0, 'later storyboard rows must not show field hints')
-  await page.locator('#sb-rows [aria-label="画面内容"]').first().fill('镜头内容 QA')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry').nth(1).locator('input,textarea').evaluateAll(nodes => nodes.filter(node => node.getAttribute('placeholder')).length), 0, 'later shot rows must not show field hints')
+  await page.locator('#sb-rows .sb-scene [aria-label="地点"]').fill('旧矿区外沿')
+  await page.locator('#sb-rows .sb-shot-entry [aria-label="画面内容"]').first().fill('镜头内容 QA')
+  await page.locator('#sb-add-scene').click()
+  await page.locator('#sb-add').click()
+  assert.equal(await page.locator('#sb-rows .sb-scene').count(), 2, 'adding a scene must append a second red scene bar')
+  assert.equal(await page.locator('#sb-rows .sb-scene').nth(1).locator('[aria-label="场次"]').inputValue(), '第2场', 'scene bars must be renumbered in their current order')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry').last().locator('[aria-label="场号"]').inputValue(), '2', 'shots below a new scene must inherit its scene number')
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry').last().locator('[aria-label="镜号"]').inputValue(), '01', 'shot numbering must restart at 01 for each scene')
   await page.setViewportSize({ width: 390, height: 844 })
-  assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must also omit repeated captions')
-  const mobileColumns = await page.locator('#sb-rows .sb-strip-fields').first().evaluate(node => getComputedStyle(node).gridTemplateColumns.split(' ').length)
-  assert.equal(mobileColumns, 8, 'mobile storyboard strips must retain the same eight horizontal fields')
+  assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must omit repeated captions')
   for (const width of [390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     const backDisplay = await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display)
     if(width<=760) assert.equal(backDisplay,'none','mobile storyboard must remove the redundant return-to-workbench control')
     else assert.notEqual(backDisplay,'none','tablet and desktop storyboard may retain the return control')
     const stripLayout = await page.locator('#sb-rows').evaluate(root => {
-      const row = root.querySelector('.sb-shot')
+      const row = root.querySelector('.sb-shot-entry')
       const fields = row?.querySelector('.sb-strip-fields')
-      return {
-        viewport: document.documentElement.clientWidth,
-        document: document.documentElement.scrollWidth,
-        rootWidth: root.clientWidth,
-        rootScrollWidth: root.scrollWidth,
-        rowWidth: row?.getBoundingClientRect().width || 0,
-        rowMinWidth: parseFloat(getComputedStyle(row).minWidth) || 0,
-        fieldCount: fields?.querySelectorAll('.sb-cell').length || 0,
-        columns: fields ? getComputedStyle(fields).gridTemplateColumns.split(' ').length : 0,
-        fieldRows: fields ? Array.from(new Set(Array.from(fields.querySelectorAll('.sb-cell')).map(cell => { const rect = cell.getBoundingClientRect(); return Math.round(rect.top + rect.height / 2) }))) : [],
-        touchAction: getComputedStyle(root).touchAction,
-      }
+      const cells = Array.from(fields?.querySelectorAll('.sb-cell') || [])
+      const tops = cells.map(cell => Math.round(cell.getBoundingClientRect().top))
+      return {viewport:document.documentElement.clientWidth,document:document.documentElement.scrollWidth,rootWidth:root.clientWidth,rootScrollWidth:root.scrollWidth,rowWidth:row?.getBoundingClientRect().width||0,fieldCount:cells.length,fieldRows:new Set(tops).size,innerScroll:!!fields&&fields.scrollWidth>fields.clientWidth}
     })
-    assert.ok(stripLayout.document <= stripLayout.viewport + 1,
-      'storyboard horizontal strip must not widen the page at ' + width + 'px')
-    if (width <= 1024) assert.ok(stripLayout.rootScrollWidth > stripLayout.rootWidth,
-      'storyboard must keep its wide eight-field strip inside a dedicated horizontal scroller at ' + width + 'px')
-    assert.ok(stripLayout.rowWidth >= 1160 && stripLayout.fieldCount === 8 && stripLayout.columns === 8,
-      'storyboard strip must preserve all eight usable fields at ' + width + 'px: ' + JSON.stringify(stripLayout))
-    assert.equal(stripLayout.fieldRows.length, 1,
-      'all eight storyboard fields, including notes, must stay on one horizontal row at ' + width + 'px')
-    if (width <= 760) assert.equal(stripLayout.touchAction, 'pan-x',
-      'storyboard strip must advertise horizontal touch scrolling at ' + width + 'px')
+    assert.ok(stripLayout.document <= stripLayout.viewport + 1, 'storyboard strips must not widen the page at '+width+'px')
+    assert.equal(stripLayout.fieldCount,9,'normal storyboard must preserve all nine columns at '+width+'px')
+    assert.equal(stripLayout.fieldRows,1,'normal storyboard fields must remain on one horizontal line at '+width+'px')
+    if(width<=1024)assert.equal(stripLayout.innerScroll,true,'storyboard fields must scroll horizontally inside each row at '+width+'px')
     await page.screenshot({ path: 'artifacts/storyboard-work-' + width + '.png', fullPage: true })
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
-  const storyboardOverflow = await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth)
-  assert.equal(storyboardOverflow, false, 'mobile storyboard workspace must not overflow horizontally')
+  assert.equal(await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth), false, 'storyboard workspace must not overflow horizontally')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
   assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
-  assert.equal(qaState.materialCreates[1].body.contentJson.v, 3, 'storyboard must persist the new eight-field schema version')
-  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].length, 8, 'storyboard persistence must retain all eight fields')
-  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0][4], '镜头内容 QA', 'storyboard content must map to the correct migrated column')
+  assert.equal(qaState.materialCreates[1].body.contentJson.v, 4, 'storyboard must persist the scene-aware schema version')
+  assert.equal(qaState.materialCreates[1].body.contentJson.mode, 'normal')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].type, 'scene')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[2], '旧矿区外沿', 'scene details must persist with the scene bar')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][1].values[5], '镜头内容 QA', 'shot content must map to the correct normal field')
+  assert.deepEqual(await page.locator('#sb-export-format option').evaluateAll(nodes => nodes.map(node => node.value)), ['xlsx','pdf','docx'], 'storyboard export must offer table, PDF and Word formats')
   let storyboardSavePrompt = ''
   page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sb-version').click()
   assert.match(storyboardSavePrompt, /最近1个历史版本/)
   assert.match(storyboardSavePrompt, /30天/)
+  await page.locator('#sb-back').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+
+  await page.locator('[data-view="s-storyboard"]').click()
+  await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 15_000 })
+  await page.locator('#sb-project').selectOption('__custom__')
+  await page.locator('#sb-custom-name').fill('QA 工业版分镜项目')
+  await page.locator('#sb-layout-mode').selectOption('industrial')
+  await page.locator('#sb-open').click()
+  await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
+  await page.locator('#sb-add').click()
+  assert.equal(await page.locator('#sb-rows .sb-shot-entry .sb-cell').count(), 23, 'industrial storyboard must expose all 23 specified shot fields, including scene number and shot number')
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+    ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
+  await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
+  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
+  assert.equal(qaState.materialCreates.length, 3, 'industrial storyboard must persist on its first meaningful edit')
+  assert.equal(qaState.materialCreates[2].body.contentJson.mode, 'industrial')
+  assert.equal(qaState.materialCreates[2].body.contentJson.l[0][1].values[14], '演员从门口走到窗边')
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
