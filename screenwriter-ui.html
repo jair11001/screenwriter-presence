@@ -1641,7 +1641,7 @@ function sbRender(){
 }
 function sbModel(){return{v:4,k:"storyboard",mode:SB.mode,f:[],l:[SB.shots.map(function(x){return{type:x.type,values:(x.values||[]).map(function(v){return String(v||"")})}})]}}
 function sbDraftKey(){return "sw_storyboard_draft_"+SB.projectId+":"+SB.docId}
-function sbHasContent(){return SB.shots.some(function(x){return(x.values||[]).slice(x.type==="scene"?1:2).some(function(v){return String(v||"").trim().length>0})})}
+function sbHasContent(){return SB.shots.length>1||SB.shots.some(function(x){return(x.values||[]).slice(x.type==="scene"?1:2).some(function(v){return String(v||"").trim().length>0})})}
 function sbQueueSave(){
  clearTimeout(SB.timer);
  if(!sbHasContent()&&!SB.hasPersistedContent){SB.dirty=false;SW_STORAGE.removeItem(sbDraftKey());sbStatus("尚无填写内容，不保存空白分镜头");return}
@@ -1672,7 +1672,7 @@ function sbLoad(project,doc){
 }
 function openStoryboardHome(restore,route){
  clearTimeout(SB.timer);
- if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.updatedAt=null;SB.shots=[];SB.saving=false;SB.dirty=false;SB.inflight=null}
+ if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.updatedAt=null;SB.shots=[];SB.mode="normal";SB.saving=false;SB.dirty=false;SB.inflight=null}
  var select=$("sb-project");select.innerHTML='<option value="">选择已有项目，或新建自命名项目</option><option value="__custom__">＋ 自命名项目</option>';
  (ST.ps||[]).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.title+" · "+p.type;select.insertBefore(o,select.querySelector('option[value="__custom__"]'))});
  $("sb-custom-name").value="";$("sb-custom-field").hidden=true;$("sb-work").hidden=true;$("sb-layout-mode").value="normal";sbStatus("选择项目后开始创作，或输入一个新项目名称");
