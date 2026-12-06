@@ -109,6 +109,9 @@ try {
       const templates = projectMaterialTemplates[projectType] || projectMaterialTemplates['电影']
       return json({ materials: [], templates })
     }
+    if (path === '/api/projects/qa-storyboard-project/materials' && method === 'GET') {
+      return json({ materials: [], templates: [] })
+    }
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
       const material = {
@@ -225,6 +228,11 @@ try {
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 6, 'login must randomly select from the six user-supplied classic Chinese film screenplay excerpts')
   assert.deepEqual(await page.evaluate(() => CLASSIC_SCENES.map(scene => scene.title)), ['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《卧虎藏龙》','《阳光灿烂的日子》'], 'login library must retain all six supplied film titles in order')
   assert.ok(await page.evaluate(() => CLASSIC_SCENES.every(scene => scene.excerpt.length > 0 && scene.heading.length > 0)), 'each saved film entry must retain its complete scene heading and screenplay excerpt')
+  const screenplayLineSpacing = await page.locator('#typ .login-screenplay-action').first().evaluate(node => getComputedStyle(node).marginBottom)
+  assert.equal(screenplayLineSpacing, '0px', 'screenplay sample paragraphs must not insert an extra blank line')
+  const formatLibrary = await page.evaluate(async () => (await fetch('./data/screenwriting-library.json')).json())
+  assert.ok(formatLibrary.modules.find(module => module.id === 'formatTools').items.every(item => !/\\n[ \\t]*\\n/.test(item.sample)),
+    'format-library screenplay examples must use consecutive lines without blank spacer lines')
   assert.equal(await page.locator('#login-auth-panel').isVisible(), true, 'login controls must be visible immediately')
   assert.equal(await page.locator('#login-auth-panel .demo').isVisible(), true, 'login panel must retain its cloud-save note')
   assert.equal(await page.locator('#login-script-entry').count(), 0, 'the click-to-enter screenplay gate must be removed')
@@ -340,6 +348,70 @@ try {
   await page.evaluate(() => closeM())
   await page.waitForSelector('#hn', { state: 'visible' })
 
+  // Saved production and pitch workspaces must become typed project-archive
+  // entries and route back to their own work areas, not the screenplay editor.
+  await page.evaluate(async () => {
+    const originalConfirm = window.confirm
+    window.confirm = () => true
+    wbData.production = {
+      sheets: [{ id: 'qa-production-sheet', projectName: '制片归档测试', category: '电影',
+        templateId: 'film-budget', preparedBy: 'QA', rows: [{ item: '预算条目' }] }],
+      activeId: 'qa-production-sheet', projectId: '', mode: 'custom',
+      customCategory: '电影', customProjectName: '制片归档测试',
+      composerCategory: '电影', composerTemplateId: 'film-budget',
+      archiveSavedAt: '', archiveTitle: ''
+    }
+    await wbSave('production', true)
+    wbData.pitch = { target: '', track: '', projectTitle: '创投归档测试',
+      fields: { synopsis: 'QA synopsis' }, archiveSavedAt: '', archiveTitle: '' }
+    await wbSave('pitch', true)
+    window.confirm = originalConfirm
+  })
+  await page.evaluate(() => loadHome())
+  await page.waitForSelector('[data-special="production"]', { timeout: 5_000 })
+  await page.waitForSelector('[data-special="pitch"]', { timeout: 5_000 })
+  assert.equal(await page.locator('[data-special="production"] b').textContent(), '制片归档测试',
+    'saved production work must appear in the archive under the production form category')
+  assert.equal(await page.locator('[data-special="pitch"] b').textContent(), '创投归档测试',
+    'saved pitch work must appear in the archive under the pitch project category')
+  await page.locator('[data-special="production"]').click()
+  await page.waitForSelector('#s-production:not([hidden])', { timeout: 5_000 })
+  await page.waitForSelector('#production-content .wb-sheet-editor', { timeout: 5_000 })
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])')
+  await page.locator('[data-special="pitch"]').click()
+  await page.waitForSelector('#s-pitch:not([hidden])', { timeout: 5_000 })
+  await page.waitForFunction(() => wbData.pitch.projectTitle === '创投归档测试')
+  // Restore the isolated fixture to its clean baseline so subsequent tests can
+  // independently verify autosave and empty-workspace behavior.
+  qaState.workbench = { production: {}, pitch: {} }
+  qaState.workbenchHistory = {}
+  qaState.workbenchWrites.length = 0
+  await page.evaluate(() => {
+    wbLoaded.production = false
+    wbLoaded.pitch = false
+    wbPersisted.production = false
+    wbPersisted.pitch = false
+    wbData.production = { sheets: [], activeId: '', projectId: '', composerCategory: '电影',
+      composerTemplateId: '', mode: 'platform', customCategory: '电影', customProjectName: '',
+      archiveSavedAt: '', archiveTitle: '' }
+    wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
+  })
+
+  // A storyboard project opens directly in the storyboard workspace.
+  qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
+    project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString() })
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])')
+  await page.waitForSelector('[data-o="qa-storyboard-project"]', { timeout: 5_000 })
+  await page.locator('[data-o="qa-storyboard-project"]').click()
+  await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 5_000 })
+  assert.equal(await page.locator('#sb-project').inputValue(), 'qa-storyboard-project',
+    'archived storyboard project must be selected on direct entry')
+  await page.waitForFunction(() => document.querySelector('#sb-project-title')?.textContent === '归档分镜项目')
+  await page.evaluate(() => toHome())
+
   // A newly opened project exposes virtual templates only. Merely opening and
   // leaving an empty template must not create a database row or local draft.
   // Let the login-time route restoration finish before starting a second navigation.
@@ -355,6 +427,12 @@ try {
     console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
     throw new Error('Project creation did not enter the editor; inspect isolated API and browser diagnostics.')
   })
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])')
+  await page.locator('[data-o="qa-project"]').click()
+  await page.waitForSelector('#s-edit:not([hidden])', { timeout: 5_000 })
+  assert.equal(await page.locator('#s-storyboard').isVisible(), false,
+    'ordinary script project archive entries must remain in the screenplay editor')
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
   await page.locator('#mats .mt').filter({ hasText: '选题策划' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '本期选题与具体内容'))

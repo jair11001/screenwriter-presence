@@ -485,7 +485,7 @@ function openResources(){
 }
 
 /* ---------- 制片专区与创投专区 ---------- */
-var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:"",mode:"platform",customCategory:"电影",customProjectName:""},pitch:{target:"",track:"",projectTitle:"",fields:{}}};
+var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:"",mode:"platform",customCategory:"电影",customProjectName:"",archiveSavedAt:"",archiveTitle:""},pitch:{target:"",track:"",projectTitle:"",fields:{},archiveSavedAt:"",archiveTitle:""}};
 var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbSaveTimers={},wbSaveChains={production:Promise.resolve(),pitch:Promise.resolve()};
 var WB_PRODUCTION_TEMPLATES={
  "电影":[
@@ -731,6 +731,7 @@ function wbConfirmSave(key){
  if(!confirm(message)){var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="已取消保存";return false}
  return true
 }
+function wbArchiveTitle(key){if(key==="pitch")return String(wbData.pitch.projectTitle||"创投项目").trim();var state=wbData.production,sheet=state.sheets.find(function(item){return item.id===state.activeId})||state.sheets[0];if(sheet&&sheet.projectName)return String(sheet.projectName).trim();var project=(ST.ps||[]).find(function(item){return item.id===state.projectId});return String(project&&project.title||state.customProjectName||"制片工作表").trim()}
 function wbSave(key,createRevision){
  clearTimeout(wbSaveTimers[key]);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var tpl=document.querySelector("[data-wb-template]");if(tpl)wbData.production.composerTemplateId=tpl.value}
@@ -738,7 +739,7 @@ function wbSave(key,createRevision){
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
-  try{await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
+  try{if(createRevision){wbData[key].archiveSavedAt=new Date().toISOString();wbData[key].archiveTitle=wbArchiveTitle(key)}await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
   catch(e){if(status)status.textContent="同步失败："+e.message;toast("保存失败："+e.message)}
   finally{wbSaving[key]=false}
  });return wbSaveChains[key]
@@ -754,8 +755,8 @@ async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
  var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在读取云端资料…";
  var result=await A().workbench.get(key);var data=result.payload||{};
- if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0],hasProjects=!!(ST.ps&&ST.ps.length),savedProjectId=data.projectId||activeSheet&&activeSheet.projectId||"",savedMode=data.mode||(savedProjectId?"platform":hasProjects?"platform":"custom");if(savedMode==="platform"&&!hasProjects)savedMode="custom";wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:savedProjectId||(hasProjects?ST.ps[0].id:""),mode:savedMode,customCategory:data.customCategory||data.composerCategory||activeSheet&&activeSheet.category||"电影",customProjectName:data.customProjectName||(!activeSheet?.projectId&&activeSheet?.projectName)||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||""};}
- else{wbData.pitch=Object.assign({target:"",track:"",projectTitle:"",fields:{}},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
+ if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0],hasProjects=!!(ST.ps&&ST.ps.length),savedProjectId=data.projectId||activeSheet&&activeSheet.projectId||"",savedMode=data.mode||(savedProjectId?"platform":hasProjects?"platform":"custom");if(savedMode==="platform"&&!hasProjects)savedMode="custom";wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:savedProjectId||(hasProjects?ST.ps[0].id:""),mode:savedMode,customCategory:data.customCategory||data.composerCategory||activeSheet&&activeSheet.category||"电影",customProjectName:data.customProjectName||(!activeSheet?.projectId&&activeSheet?.projectName)||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||"",archiveSavedAt:data.archiveSavedAt||"",archiveTitle:data.archiveTitle||""};}
+ else{wbData.pitch=Object.assign({target:"",track:"",projectTitle:"",fields:{},archiveSavedAt:"",archiveTitle:""},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
  wbLoaded[key]=true;wbPersisted[key]=wbHasContent(key);return wbData[key]
 }
 async function wbOpenHistory(key){try{var history=await A().workbench.history(key);if(!history.revision){toast("暂无历史版本");return}var at=new Date(history.revision.created_at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">WORKSPACE HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="wb-history-close">关闭</button><button class="btn pri" id="wb-history-restore">恢复此版本</button></div>');$("wb-history-close").onclick=closeM;$("wb-history-restore").onclick=function(){closeM();wbRestoreHistory(key)}}catch(e){toast("读取历史版本失败："+e.message)}}
@@ -1094,8 +1095,8 @@ function pitchPrint(){
  var state=wbData.pitch;if(state.target&&!state.track)return toast("请先选择申报类别");var filled=pitchVisibleFields(state).filter(function(f){return String(state.fields[f.id]||"").trim()});if(!filled.length)return toast("请先填写至少一项当前类别材料");
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML='<section class="wb-print-page"><h1>'+esc(state.projectTitle||"创投项目材料")+'</h1><p>申报品牌：'+esc(PITCH_ORGS[state.target]?PITCH_ORGS[state.target].name:"未指定 / 通用")+'　申报类别：'+esc(pitchTrack().value||"通用材料整理")+'</p>'+filled.map(function(f){return'<h2>'+esc(f.name)+'</h2><p>'+esc(state.fields[f.id]).replace(/\n/g,"<br>")+'</p>'}).join("")+'</section>';document.body.appendChild(box);window.print();box.remove()
 }
-async function openProduction(){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");wbData.production.mode=ST.ps.length?"platform":"custom";if(ST.ps.length&&!ST.ps.some(function(p){return p.id===wbData.production.projectId}))wbData.production.projectId=ST.ps[0].id;renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
-async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");wbData.pitch.target="";wbData.pitch.track="";wbScheduleSave("pitch");renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
+async function openProduction(restoreSaved){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");if(!restoreSaved){wbData.production.mode=ST.ps.length?"platform":"custom";if(ST.ps.length&&!ST.ps.some(function(p){return p.id===wbData.production.projectId}))wbData.production.projectId=ST.ps[0].id}renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
+async function openPitch(restoreSaved){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");if(!restoreSaved){wbData.pitch.target="";wbData.pitch.track="";wbScheduleSave("pitch")}renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
 
 // 投稿征集维护规则（长期规则）：
  // 1. 固定六类：电影、电视剧、网络剧、纪录片、动画、戏剧。
@@ -1564,18 +1565,20 @@ function openAdmin(){
 function toHome(){go("s-home",loadHome)}
 function loadHome(){
  $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
- A().projects.list().then(function(ps){
+ A().projects.list().then(async function(ps){
   ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
-  var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","分镜头创作","历史项目"];
+  var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","分镜头创作","制片表单","创投项目","历史项目"];
   $("pg").innerHTML='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2></div></header><div class="project-archive-groups" id="project-archive-groups"></div></div>';
   var groupsRoot=$("project-archive-groups");
   function displayType(p){return order.indexOf(p.type)>=0&&p.type!=="历史项目"?p.type:"历史项目"}
-  if(!ps.length){groupsRoot.innerHTML='<div class="archive-empty"><span>YOUR STORY STARTS HERE</span><h3>还没有项目档案</h3><p>新建一个项目，开始保存你的创作材料。</p></div>'}
+  var workspaces=await Promise.all(["production","pitch"].map(async function(key){try{var result=await A().workbench.get(key),payload=result.payload||{};if(!payload.archiveSavedAt)return null;if(key==="production"){var sheet=(payload.sheets||[]).find(function(item){return item.id===payload.activeId})||(payload.sheets||[])[0];if(!sheet)return null;return{id:"__workbench_production__",title:payload.archiveTitle||sheet.projectName||sheet.name||"制片工作表",type:"制片表单",updatedAt:payload.archiveSavedAt,special:"production"}}if(!payload.archiveSavedAt)return null;return{id:"__workbench_pitch__",title:payload.archiveTitle||payload.projectTitle||"创投项目",type:"创投项目",updatedAt:payload.archiveSavedAt,special:"pitch"}}catch(error){console.warn("读取"+key+"项目档案入口失败",error);return null}}));
+  var archiveItems=ps.slice().concat(workspaces.filter(Boolean));
+  if(!archiveItems.length){groupsRoot.innerHTML='<div class="archive-empty"><span>YOUR STORY STARTS HERE</span><h3>还没有项目档案</h3><p>新建一个项目，开始保存你的创作材料。</p></div>'}
   else{
    var groups=[];
-   ps.slice().sort(function(x,y){var xi=order.indexOf(displayType(x)),yi=order.indexOf(displayType(y));return(xi<0?99:xi)-(yi<0?99:yi)||new Date(y.updatedAt)-new Date(x.updatedAt)}).forEach(function(p){var type=displayType(p),group=groups.find(function(item){return item.type===type});if(!group){group={type:type,items:[]};groups.push(group)}group.items.push(p)});
+   archiveItems.sort(function(x,y){var xi=order.indexOf(displayType(x)),yi=order.indexOf(displayType(y));return(xi<0?99:xi)-(yi<0?99:yi)||new Date(y.updatedAt)-new Date(x.updatedAt)}).forEach(function(p){var type=displayType(p),group=groups.find(function(item){return item.type===type});if(!group){group={type:type,items:[]};groups.push(group)}group.items.push(p)});
    var output="";
-   groups.forEach(function(group,index){output+='<section class="project-group" data-kind="'+esc(group.type)+'"><div class="project-group-head"><span class="group-index">'+("0"+(index+1)).slice(-2)+'</span><b>'+esc(group.type)+'</b><span class="group-count">'+group.items.length+' 个项目</span></div><div class="project-group-grid">';group.items.forEach(function(project){var kind=project.type||"其他视听项目";output+='<article class="project-card" data-kind="'+esc(kind)+'"><button class="pj" data-type="'+esc(kind)+'" data-g="'+esc((project.title||"项目").charAt(0))+'" data-o="'+esc(project.id)+'"><span class="tag">'+esc(project.status||"创作中")+'</span><b>'+esc(project.title||"未命名项目")+'</b><span class="mute">更新于 '+fmt(project.updatedAt)+'</span></button><button class="project-delete" data-delete="'+esc(project.id)+'" title="删除项目" aria-label="删除项目">×</button></article>'})+'</div></section>'});
+   groups.forEach(function(group,index){output+='<section class="project-group" data-kind="'+esc(group.type)+'"><div class="project-group-head"><span class="group-index">'+("0"+(index+1)).slice(-2)+'</span><b>'+esc(group.type)+'</b><span class="group-count">'+group.items.length+' 个项目</span></div><div class="project-group-grid">';group.items.forEach(function(project){var kind=project.type||"其他视听项目",special=project.special||"";output+='<article class="project-card" data-kind="'+esc(kind)+'"><button class="pj" data-type="'+esc(kind)+'" data-special="'+esc(special)+'" data-g="'+esc((project.title||"项目").charAt(0))+'" data-o="'+esc(project.id)+'"><span class="tag">'+esc(project.status||"已保存")+'</span><b>'+esc(project.title||"未命名项目")+'</b><span class="mute">更新于 '+fmt(project.updatedAt)+'</span></button>'+(special?'':'<button class="project-delete" data-delete="'+esc(project.id)+'" title="删除项目" aria-label="删除项目">×</button>')+'</article>'})+'</div></section>'});
    groupsRoot.innerHTML=output;
   }
  }).catch(function(error){$("pg").innerHTML='<div class="mute">项目加载失败：'+esc(error.message)+'　<button class="btn" id="retry-home">重试</button></div>';var retry=$("retry-home");if(retry)retry.onclick=loadHome})
@@ -1603,7 +1606,7 @@ $("hn").onclick=newP;
 $("s-home").onclick=function(e){
  var del=e.target.closest("[data-delete]");
  if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("确定删除项目“"+name+"”吗？项目中的材料、剧本、分集、人物、分镜头及历史版本都将被删除。")&&confirm("请再次确认：删除后所有项目内容将从平台数据库永久删除，无法恢复。是否继续？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
- var o=e.target.closest("[data-o]");if(o){var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p)openP(p)}
+ var o=e.target.closest("[data-o]");if(o){if(o.dataset.special==="production"){openProduction(true);return}if(o.dataset.special==="pitch"){openPitch(true);return}var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p){if(p.type==="分镜头创作")openStoryboardProject(p);else openP(p)}}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
@@ -1678,6 +1681,7 @@ function openStoryboardHome(restore,route){
   }).catch(function(e){sbStatus("恢复失败："+e.message);toast("分镜头页面恢复失败："+e.message)})
  }
 }
+function openStoryboardProject(project){if(!project)return;openStoryboardHome();var select=$("sb-project");select.value=project.id;$("sb-work").hidden=true;sbStatus("正在读取项目分镜头…");A().docs.list(project.id).then(function(docs){var doc=docs.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0)})[0]||{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};$("sb-work").hidden=false;return sbLoad(project,doc)}).catch(function(error){sbStatus("读取失败："+error.message);toast("项目分镜头打开失败："+error.message)})}
 $("sb-project").onchange=function(){$("sb-custom-field").hidden=this.value!=="__custom__";if(this.value==="__custom__")$("sb-custom-name").focus()};
 $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-production")openProduction();else if(v==="s-pitch")openPitch();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-admin"){if(ST.user&&ST.user.role==="admin")openAdminDashboard();else openAdminAccessHelp()}});
 $("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
