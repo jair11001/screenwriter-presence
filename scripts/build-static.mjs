@@ -56,8 +56,8 @@ const headers = headerTemplate.replace(policies[0], 'script-src ' + scriptSource
 if (!headers.includes('Content-Security-Policy:')) {
   throw new Error('Content-Security-Policy header is missing.')
 }
-if (!redirects.trim().split(/\r?\n/).includes('/ /index.html 200')) {
-  throw new Error('The Pages root route must resolve to /index.html without a catch-all redirect loop.')
+if (redirects.trim().split(/\r?\n/).some(rule => /^\s*\/\*\s+\/index\.html\s+200\s*$/.test(rule))) {
+  throw new Error('The Pages root route must not use a catch-all redirect that loops through /index.html.')
 }
 if (!html.trimStart().startsWith('<!DOCTYPE html>') || !inlineScripts.length) {
   throw new Error('The sole HTML application source is invalid or has no inline application script.')
