@@ -18,7 +18,7 @@ set project_limit=case when role='admin' then 6 else 3 end,
     referral_reward_count=0,
     admin_bonus=0,
     updated_at=now()
-where deleted_at is null;
+;
 
 alter table users drop constraint if exists users_project_limit_check;
 alter table users drop constraint if exists users_referral_reward_count_check;
