@@ -100,11 +100,12 @@ app.get('/api/health', async c => {
 app.post('/api/auth/register', async c => {
   let stage = 'parse_request'
   try {
-    const body = await c.req.json<{email?:string;password?:string;professionalIdentity?:string;termsAccepted?:boolean;privacyAccepted?:boolean;termsVersion?:string;privacyVersion?:string}>()
+    const body = await c.req.json<{email?:string;password?:string;professionalIdentity?:string;termsAccepted?:boolean;privacyAccepted?:boolean;termsVersion?:string;privacyVersion?:string;inviteCode?:string}>()
     const email = body.email?.trim().toLowerCase() ?? ''
     const password = body.password ?? ''
     const professionalIdentity = body.professionalIdentity ?? ''
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || password.length > 200)
+    const inviteCode = typeof body.inviteCode==='string' ? body.inviteCode.trim().toUpperCase() : ''
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 10 || password.length > 200)
       return c.json({error:'请输入有效邮箱，密码长度须为 10–200 位'},400)
     if (!['在职编剧','老师','学生'].includes(professionalIdentity))
       return c.json({error:'请选择身份：在职编剧、老师或学生'},400)
@@ -112,32 +113,55 @@ app.post('/api/auth/register', async c => {
       return c.json({error:'注册前请阅读并同意《用户服务协议》和《隐私政策》'},400)
     if (body.termsVersion !== TERMS_POLICY_VERSION || body.privacyVersion !== PRIVACY_POLICY_VERSION)
       return c.json({error:'协议版本已更新，请刷新页面后重新阅读并确认'},409)
+    if (inviteCode && !/^[A-Z0-9]{8,20}$/.test(inviteCode))
+      return c.json({error:'邀请码格式不正确'},400)
     stage = 'database_lookup'
     const sql = sqlFor(c.env)
     const exists = await sql`select id from users where email = ${email} limit 1`
     if (exists.length) return c.json({error:'该邮箱已注册'},409)
+    if(inviteCode){
+      const inviter=await sql`select id from users where referral_code=${inviteCode} and role='user' and status='active' and deleted_at is null limit 1`
+      if(!inviter.length)return c.json({error:'邀请码不存在或已失效'},400)
+    }
     stage = 'password_hash_random_salt'
     const salt = crypto.getRandomValues(new Uint8Array(16))
     stage = 'password_hash_derive_bits'
     const pw = await passwordHash(password, salt)
-    stage = 'password_hash_encode'
     stage = 'database_insert'
     const role='user'
-    const rows = await sql`with new_user as (
-      insert into users(email,password_hash,password_salt,role,professional_identity,project_limit)
-      values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity},3)
-      returning id,email,role,professional_identity,status,project_limit,token_version,created_at
+    const rows = await sql`with inviter as (
+      select id,role,referral_reward_count from users
+      where referral_code=${inviteCode||null} and role='user' and status='active' and deleted_at is null
+      for update
+    ), new_user as (
+      insert into users(email,password_hash,password_salt,role,professional_identity,project_limit,referred_by_user_id)
+      values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity},3,(select id from inviter))
+      returning id,email,role,professional_identity,status,project_limit,token_version,created_at,referral_code,referral_reward_count
     ), accepted_policy as (
       insert into user_consents(user_id,terms_version,privacy_version,source)
       select id,${TERMS_POLICY_VERSION},${PRIVACY_POLICY_VERSION},'registration' from new_user
       returning user_id
+    ), rewarded as (
+      update users u
+      set referral_reward_count=least(u.referral_reward_count+1,3),
+          project_limit=least(10,3+least(u.referral_reward_count+1,3)+u.admin_bonus),
+          updated_at=now()
+      from inviter i,new_user n
+      where u.id=i.id and i.role='user' and i.referral_reward_count<3
+      returning u.id
+    ), referral_record as (
+      insert into user_referrals(inviter_id,invitee_id,reward_granted)
+      select i.id,n.id,exists(select 1 from rewarded)
+      from inviter i cross join new_user n
+      on conflict(invitee_id) do nothing
+      returning invitee_id
     )
     select u.* from new_user u join accepted_policy a on a.user_id=u.id`
-    const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number}
+    const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number;referral_code:string;referral_reward_count:number}
     if (!user?.id) throw new Error('User insert or consent record returned no row')
     stage = 'token_sign'
     const token = await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
-    return c.json({user:{...user,professionalIdentity:user.professional_identity},token},201)
+    return c.json({user:{...user,professionalIdentity:user.professional_identity,referralCode:user.referral_code,referralRewardCount:user.referral_reward_count},token},201)
   } catch (error) {
     console.error('Registration failed at stage: '+stage, error)
     const code = 'REGISTER_'+stage.toUpperCase()
@@ -162,12 +186,12 @@ app.post('/api/auth/login', async c => {
   const password=typeof body.password==='string'?body.password:''
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||password.length<1||password.length>200)
     return c.json({error:'邮箱或密码不正确'},400)
-  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version from users where email=${email} and deleted_at is null limit 1`
+  const rows=await sqlFor(c.env)`select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version,referral_code,referral_reward_count from users where email=${email} and deleted_at is null limit 1`
   if(!rows.length){
     await passwordHash(password,new Uint8Array(16))
     return c.json({error:'邮箱或密码不正确'},401)
   }
-  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string;role:string;professional_identity:string|null;status:string;project_limit:number;token_version:number}
+  const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string;role:string;professional_identity:string|null;status:string;project_limit:number;token_version:number;referral_code:string;referral_reward_count:number}
   const check=await passwordHash(password,unb64(user.password_salt))
   if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
@@ -178,9 +202,9 @@ app.post('/api/auth/login', async c => {
   if(!sessionRows.length)return c.json({error:'账户状态已变化，请重新登录'},401)
   const sessionVersion=Number((sessionRows[0] as {token_version:number}).token_version)
   const token=await sign({sub:user.id,email:user.email,ver:sessionVersion,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
-  return c.json({user:{id:user.id,email:user.email,role,professionalIdentity:user.professional_identity??null,status:user.status,project_limit:user.project_limit},token})
+  return c.json({user:{id:user.id,email:user.email,role,professionalIdentity:user.professional_identity??null,status:user.status,project_limit:user.project_limit,referralCode:user.referral_code,referralRewardCount:user.referral_reward_count},token})
 })
-app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,professional_identity,project_limit,status from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;professional_identity:string|null;project_limit:number;status:string}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',professionalIdentity:u?.professional_identity??null,project_limit:u?.project_limit??6,status:u?.status??'active'}}) })
+app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,professional_identity,project_limit,status,referral_code,referral_reward_count from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;professional_identity:string|null;project_limit:number;status:string;referral_code:string;referral_reward_count:number}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',professionalIdentity:u?.professional_identity??null,project_limit:u?.project_limit??3,status:u?.status??'active',referralCode:u?.referral_code??null,referralRewardCount:u?.referral_reward_count??0}}) })
 app.post('/api/presence/heartbeat', async c => {
   await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
   return c.json({ok:true,recordedAt:new Date().toISOString()})
@@ -241,24 +265,24 @@ app.get('/api/admin/metrics', async c => {
     workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
     storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。ADMIN_STORAGE_LIMIT_BYTES 可用正整数覆盖套餐容量，unlimited 表示无固定存储上限；未配置时按 Neon Free 当前 1 GB / 项目的免费额度估算。',
     registrationCapacityBasis:'预计注册容量按 Neon 数据库存储额度计算：统计用户及其项目、材料、场次、人物、历史版本、工作区等账户数据表（含索引）占用，除以当前注册人数得到人均占用，再增加 50% 安全余量且每人最低预留 64 KiB。该数字是基于当前使用习惯的保守存储估算，不是供应商承诺的并发人数，也不代表注册接口会自动关闭。Cloudflare Workers 免费版另有每日请求额度，需结合实际访问量观察。',
-    projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；新注册账户默认3个项目，历史账户保留原有配额，管理员可在1至6个范围内单独调整。',
+    projectQuotaBasis:'普通账户基础额度为3个项目；每成功邀请1名新用户增加1个，邀请奖励累计最多3个（总额度最多6个）；管理员可另行增加额度，普通账户总上限10个。平台管理员固定6个项目。历史普通账户按迁移统一调整为3个。',
     latestProjectUpdate:row.latest_project_update
   })
 })
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
-  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.professional_identity,u.status,u.project_limit,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
+  const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.professional_identity,u.status,u.project_limit,u.referral_reward_count,u.admin_bonus,u.referral_code,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
   return c.json({users:rows})
 })
 app.patch('/api/admin/users/:id', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const id=c.req.param('id'),body=await c.req.json<{status?:string;projectLimit?:number;professionalIdentity?:string;revokeSessions?:boolean}>()
   if(body.status!==undefined&&!['active','disabled'].includes(body.status))return c.json({error:'账户状态不正确'},400)
-  if(body.projectLimit!==undefined&&(!Number.isInteger(body.projectLimit)||body.projectLimit<1||body.projectLimit>6))return c.json({error:'项目配额须为 1–6 的整数'},400)
+  if(body.projectLimit!==undefined&&(!Number.isInteger(body.projectLimit)||body.projectLimit<3||body.projectLimit>10))return c.json({error:'普通账户项目配额须为 3–10 的整数'},400)
   if(body.professionalIdentity!==undefined&&!['在职编剧','老师','学生'].includes(body.professionalIdentity))return c.json({error:'身份必须为在职编剧、老师或学生'},400)
   if(id===c.get('userId')&&body.status==='disabled')return c.json({error:'不能停用当前管理员账户'},400)
-  const rows=await sqlFor(c.env)`update users set status=coalesce(${body.status??null},status),project_limit=coalesce(${body.projectLimit??null},project_limit),professional_identity=coalesce(${body.professionalIdentity??null},professional_identity),token_version=token_version+case when ${Boolean(body.revokeSessions)||body.status==='disabled'} then 1 else 0 end,updated_at=now() where id=${id} and deleted_at is null returning id,email,role,professional_identity,status,project_limit,token_version`
-  if(!rows.length)return c.json({error:'用户不存在'},404)
+  const rows=await sqlFor(c.env)`update users set status=coalesce(${body.status??null},status),admin_bonus=case when ${body.projectLimit??null} is null then admin_bonus else greatest(0,${body.projectLimit??3}-3-referral_reward_count) end,project_limit=case when ${body.projectLimit??null} is null then project_limit else least(10,greatest(3+referral_reward_count,${body.projectLimit??3})) end,professional_identity=coalesce(${body.professionalIdentity??null},professional_identity),token_version=token_version+case when ${Boolean(body.revokeSessions)||body.status==='disabled'} then 1 else 0 end,updated_at=now() where id=${id} and role='user' and deleted_at is null returning id,email,role,professional_identity,status,project_limit,referral_reward_count,admin_bonus,token_version`
+  if(!rows.length)return c.json({error:'普通用户不存在；管理员账户固定为6个项目额度'},404)
   return c.json({user:rows[0]})
 })
 
