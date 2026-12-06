@@ -427,6 +427,7 @@ assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《�
 assert.equal(screenplayLibrary.scenes.filter(scene => scene.writer).length, 15, 'all screenplay excerpts with supplied writer credits must retain their attribution');
 assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
+assert.ok(html.includes('label:"工作区数据"') && html.includes('成就专区的云端记录'), 'workbench summary must include production, pitch and achievement data')
 assert.ok(['online','users','projects','materials','revisions','workbench','snapshots','database'].every(key => html.includes('key:"' + key + '"')), 'all eight administrator metric cards must open read-only details')
 assert.ok(html.includes('function openAdminMetricDetail(section)') && html.includes('只读数据明细') && html.includes('A().admin.details(section)'), 'administrator metric details must be view-only and loaded from the protected API')
 assert.ok(worker.includes("app.get('/api/admin/metrics/:section'") && worker.includes("section==='database'") && worker.includes("section==='snapshots'"), 'administrator detail API must expose all eight read-only metric sections')
