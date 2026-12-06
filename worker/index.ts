@@ -445,8 +445,6 @@ app.get('/api/materials/:id/revisions', async c => {
 })
 app.post('/api/materials/:id/revisions', async c => {
   const b = await c.req.json<{label?:string;changeNote?:string}>()
-  const label = b.label?.trim() || '手动版本'
-  if (label.length > 80) return c.json({error:'版本名称不能超过 80 个字符'},400)
   const owned = await sqlFor(c.env)`select m.id,m.project_id,m.material_type,m.title,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'材料不存在'},404)
   const material = owned[0] as {id:string;project_id:string;material_type:string;title:string;content_json:Record<string,unknown>;plain_text:string}
