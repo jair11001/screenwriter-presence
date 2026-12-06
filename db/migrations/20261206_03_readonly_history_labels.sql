@@ -22,3 +22,15 @@ ALTER TABLE workbench_tool_revisions
 -- Standardized names include a material title and category, so allow the full display name.
 ALTER TABLE document_revisions
   ALTER COLUMN version_label TYPE varchar(320);
+
+-- Preserve workbench version numbering after an expired backup is cleaned up.
+ALTER TABLE workbench_tool_data
+  ADD COLUMN IF NOT EXISTS history_counter integer NOT NULL DEFAULT 0;
+
+UPDATE workbench_tool_data d
+SET history_counter = COALESCE((
+  SELECT MAX(r.revision_number)
+  FROM workbench_tool_revisions r
+  WHERE r.user_id = d.user_id AND r.tool_key = d.tool_key
+), 0)
+WHERE history_counter = 0;
