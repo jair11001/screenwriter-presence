@@ -85,6 +85,7 @@ assert.ok(worker.includes('referral_reward_count=least(u.referral_reward_count+1
 assert.ok(worker.includes('project_limit=least(10,3+least(u.referral_reward_count+1,3)+least(u.admin_bonus'), 'referral and administrator quota bonuses must compose without exceeding ten')
 assert.ok(worker.includes('projectLimit>10'), 'administrator quota adjustments must reject values above ten')
 assert.ok(html.includes('max="10"') && html.includes('邀请码（选填）'), 'registration and account controls must expose the referral and quota workflow')
+assert.ok(html.includes('rel="preconnect" href="https://fonts.googleapis.com"') && html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'), 'font origins must be preconnected before the external stylesheet request')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
 assert.ok(!worker.includes('ADMIN_EMAILS'), 'administrator identity must not be a multi-email environment list')
 assert.ok(worker.includes('templatePreserved:true') && worker.includes("content_json='{}'::jsonb"), 'deleting material must clear content while preserving the template')
