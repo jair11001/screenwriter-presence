@@ -190,6 +190,7 @@ const authSql = async (strings, ...values) => {
     return [{ token_version: authUser.token_version }]
   }
   if (query.includes('select role,professional_identity,project_limit,status,referral_code,referral_reward_count from users where id=')) return authUser?[{role:authUser.role,professional_identity:authUser.professional_identity,project_limit:authUser.project_limit,status:authUser.status,referral_code:authUser.referral_code,referral_reward_count:authUser.referral_reward_count}]:[]
+  if (query.includes('delete from users where id=')) { if(!authUser)return []; const deleted={id:authUser.id}; authUser=null; return [deleted] }
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
 const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
@@ -244,7 +245,12 @@ const rejectedLogin = await app.request('/api/auth/login', {
 }, authEnv)
 assert.equal(rejectedLogin.status, 401, 'incorrect credentials must not issue a session')
 assert.equal(authUser.token_version, 1, 'successful login must advance the single-session version')
-console.log('Worker auth round-trip passed: register, login, previous-session revocation, signed token, /auth/me, email normalization, and bad-password rejection.')
+const accountDeletion = await app.request('/api/auth/account', { method:'DELETE', headers:{authorization:'Bearer '+successfulLoginBody.token} }, authEnv)
+assert.equal(accountDeletion.status,200,'an authenticated ordinary user can permanently delete their own account')
+assert.deepEqual(await accountDeletion.json(),{ok:true,permanentlyDeleted:true})
+const deletedAccountSession = await app.request('/api/auth/me',{headers:{authorization:'Bearer '+successfulLoginBody.token}},authEnv)
+assert.equal(deletedAccountSession.status,401,'account deletion immediately invalidates the active session')
+console.log('Worker auth round-trip passed: register, login, session revocation, account deletion, signed token, /auth/me, email normalization, and bad-password rejection.')
 
 
 authUser = null
