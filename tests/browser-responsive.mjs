@@ -188,6 +188,9 @@ try {
   assert.equal(await mobileEntryPage.locator('.login-mobile-brand h1').textContent(), '编剧在场', 'mobile login must show the compact brand identity');
   assert.equal(await mobileEntryPage.locator('.login-mobile-brand').isVisible(), true, 'mobile login must display the compact brand identity');
   assert.equal(await mobileEntryPage.locator('.login-mobile-brand p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'mobile login must retain the two-line platform description');
+  const mobileBrandLine = await mobileEntryPage.locator('.login-mobile-brand .login-brand-line').evaluate(node => ({display:getComputedStyle(node).display,title:getComputedStyle(node.querySelector('h1')).fontSize,tagline:getComputedStyle(node.querySelector('p')).fontSize}));
+  assert.equal(mobileBrandLine.display, 'flex', 'mobile brand and platform promise must sit on one horizontal line');
+  assert.ok(parseFloat(mobileBrandLine.tagline) < parseFloat(mobileBrandLine.title), 'mobile platform promise must be smaller than the brand name');
   assert.equal(await mobileEntryPage.locator('#typ > p').count(), 0,
     'mobile login must not create screenplay text or run the typing effect')
   assert.equal(await mobileEntryPage.locator('#fg').count(), 0,
@@ -230,7 +233,13 @@ try {
   assert.equal(await page.locator('.login-scene-meta span').count(), 2, 'login screenplay panel must show the film title and typing label');
   assert.equal(await page.locator('.login-brand-copy h1').textContent(), '编剧在场', 'desktop brand copy must sit in the right screenplay panel');
   assert.equal(await page.locator('.login-brand-copy p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'desktop brand promise must use the requested two-line platform description');
+  const desktopBrandLine = await page.locator('.login-brand-line').first().evaluate(node => ({display:getComputedStyle(node).display,title:getComputedStyle(node.querySelector('h1')).fontSize,tagline:getComputedStyle(node.querySelector('p')).fontSize}));
+  assert.equal(desktopBrandLine.display, 'flex', 'desktop brand name and platform promise must sit side by side');
+  assert.ok(parseFloat(desktopBrandLine.tagline) < parseFloat(desktopBrandLine.title), 'desktop platform promise must be smaller than the brand name');
   assert.equal(await page.locator('#typ.is-typing').count(), 1, 'screenplay typing must expose a dedicated live caret state');
+  const typingCaret = await page.locator('#typ .login-typing-caret').evaluate(node => ({parent:node.parentElement.className,display:getComputedStyle(node).display}));
+  assert.ok(/login-screenplay-(heading|action)/.test(typingCaret.parent), 'typing caret must remain inline at the current text position, not on a separate line');
+  assert.equal(typingCaret.display, 'inline-block', 'typing caret must be an inline text cursor');
   assert.equal(await page.locator('.login-scene-footer').count(), 0, 'login scene footer label must be removed');
   assert.equal(await page.locator('#login-film-title').textContent().then(text => /场景选读|随机选读/.test(text)), false, 'login scene title must not include selection labels');
   const folioStyle = await page.evaluate(() => {
@@ -465,6 +474,24 @@ try {
 
   await page.locator('#mats .mt').filter({ hasText: 'Vlog正文脚本' }).click()
   await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
+  const wordCountRegression = await page.evaluate(() => {
+    const originalHtml=pa.innerHTML,originalKind=ST.kind,results={}
+    for (const kind of ['logline','submission','synopsis']) {
+      ST.kind=kind;pa.innerHTML=KIND[kind]();stats()
+      const initial={meter:pa.querySelector('.meter b').textContent,footer:$('fw').textContent}
+      const field=pa.querySelector(kind==='synopsis'?'.sy [contenteditable="true"]':'.fd [contenteditable="true"]')
+      field.textContent='测试';stats()
+      results[kind]={initial,after:{meter:pa.querySelector('.meter b').textContent,footer:$('fw').textContent}}
+    }
+    pa.innerHTML=originalHtml;ST.kind=originalKind;stats();return results
+  })
+  for (const kind of ['logline','submission','synopsis']) {
+    assert.equal(wordCountRegression[kind].initial.meter, '0', kind+' fixed labels must not consume the initial word allowance')
+    assert.equal(wordCountRegression[kind].after.meter, '2', kind+' meter must count only the two user-entered characters')
+    assert.equal(wordCountRegression[kind].after.footer, '2 字', kind+' editor footer must exclude fixed labels and template copy')
+  }
+  assert.equal(await page.locator('#sv').textContent(), '保存', 'screenplay save action must use the concise label')
+  assert.equal(await page.locator('#ex').textContent(), '导出', 'screenplay export action must use the concise label')
   await page.waitForTimeout(800)
   await page.locator('#pa p[data-ph="画面内容、人物行动、环境与镜头观察"]').fill('自动化 QA 写入的 Vlog 正文')
   await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 10_000 })
@@ -617,6 +644,7 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.locator('[data-view="s-storyboard"]').click()
   await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 15_000 })
+  assert.notEqual(await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display), 'none', 'desktop storyboard may retain the return action')
   await page.locator('#sb-project').selectOption('qa-project')
   await page.locator('#sb-open').click()
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
@@ -639,6 +667,9 @@ try {
   assert.equal(mobileColumns, 8, 'mobile storyboard strips must retain the same eight horizontal fields')
   for (const width of [390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
+    const backDisplay = await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display)
+    if(width<=760) assert.equal(backDisplay,'none','mobile storyboard must remove the redundant return-to-workbench control')
+    else assert.notEqual(backDisplay,'none','tablet and desktop storyboard may retain the return control')
     const stripLayout = await page.locator('#sb-rows').evaluate(root => {
       const row = root.querySelector('.sb-shot')
       const fields = row?.querySelector('.sb-strip-fields')
@@ -692,7 +723,24 @@ try {
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
-  }  await page.locator('[data-view="s-festivals"]').click()
+  }  await page.locator('[data-view="s-submissions"]').click()
+  const openCallBadge = page.locator('.submission-status.is-open').first()
+  await openCallBadge.waitFor({state:'visible',timeout:5_000})
+  const openCallGlow = await openCallBadge.evaluate(node=>({shadow:getComputedStyle(node).boxShadow,textShadow:getComputedStyle(node).textShadow}))
+  assert.notEqual(openCallGlow.shadow,'none','currently open submissions must have a visible green glow')
+  assert.notEqual(openCallGlow.textShadow,'none','currently open submissions must have a luminous green text cue')
+  await page.locator('[data-view="s-resources"]').click()
+  await page.waitForSelector('#resource-content .library-tabs', { timeout: 15_000 })
+  const resourceSites = await page.locator('.library-module-resources a').evaluateAll(nodes=>nodes.map(node=>new URL(node.href).hostname))
+  assert.equal(new Set(resourceSites).size,resourceSites.length,'each reference website must appear only once in the library')
+  assert.ok(resourceSites.filter(host=>/\\.cn$/.test(host)).length>resourceSites.filter(host=>!/\\.cn$/.test(host)).length,'Chinese professional and official sources must outnumber foreign websites')
+  await page.locator('[data-library-tab="formatTools"]').click()
+  assert.equal(await page.locator('#resource-content [data-panel="formatTools"] .library-module-card').count(),4,'format library must contain the four real screenplay forms supplied by the user')
+  const realFormatText = await page.locator('#resource-content [data-panel="formatTools"]').innerText()
+  for (const title of ['散文化 / 文学化的文学剧本','要素化的文学剧本（详列式）','场记式 / 分场标注格式','简洁 / 简明的对白本倾向','《小城之春》','《霸王别姬》','《牯岭街少年杀人事件》','《小武》']) assert.ok(realFormatText.includes(title),'format library must retain supplied source excerpt: '+title)
+  assert.equal(realFormatText.includes('原创格式演示文本'),false,'format library must not display invented screenplay examples')
+  assert.equal(await page.locator('#resource-content [data-panel="formatTools"] .library-template-download').count(),0,'real screenplay samples must not be replaced by invented downloadable templates')
+  await page.locator('[data-view="s-festivals"]').click()
   await page.waitForSelector('#festival-content .festival-region-tabs', { timeout: 15_000 })
   assert.equal(await page.locator('.festival-category-filter, .festival-region-filter').count(), 0, 'festival catalogue must remove category and region selects')
   assert.equal(await page.locator('.festival-region-tab').count(), 8, 'festival catalogue must show all plus seven region tabs')
