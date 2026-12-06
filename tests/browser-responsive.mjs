@@ -188,10 +188,11 @@ try {
     'mobile login must hide the desktop screenplay column')
   assert.equal(await mobileEntryPage.locator('.login-brand').isVisible(), true,
     'mobile login must retain the brand container around the login card')
-  assert.equal(await mobileEntryPage.locator('.login-mobile-brand h1').textContent(), '编剧在场', 'mobile login must show the compact brand identity');
-  assert.equal(await mobileEntryPage.locator('.login-mobile-brand').isVisible(), true, 'mobile login must display the compact brand identity');
-  assert.equal(await mobileEntryPage.locator('.login-mobile-brand p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'mobile login must retain the two-line platform description');
-  const mobileBrandLine = await mobileEntryPage.locator('.login-mobile-brand .login-brand-line').evaluate(node => ({display:getComputedStyle(node).display,title:getComputedStyle(node.querySelector('h1')).fontSize,tagline:getComputedStyle(node.querySelector('p')).fontSize}));
+  assert.equal(await mobileEntryPage.locator('.login-brand-copy h1').textContent(), '编剧在场', 'mobile login must show the single brand identity above the card');
+  assert.equal(await mobileEntryPage.locator('.login-brand-copy').isVisible(), true, 'mobile login must display the same brand block above the card');
+  assert.equal(await mobileEntryPage.locator('.login-brand-copy p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'mobile login must retain the two-line platform description');
+  assert.equal(await mobileEntryPage.locator('.login-mobile-brand').count(), 0, 'mobile login must not duplicate the brand inside the card');
+  const mobileBrandLine = await mobileEntryPage.locator('.login-brand-copy .login-brand-line').evaluate(node => ({display:getComputedStyle(node).display,title:getComputedStyle(node.querySelector('h1')).fontSize,tagline:getComputedStyle(node.querySelector('p')).fontSize}));
   assert.equal(mobileBrandLine.display, 'flex', 'mobile brand and platform promise must sit on one horizontal line');
   assert.ok(parseFloat(mobileBrandLine.tagline) < parseFloat(mobileBrandLine.title), 'mobile platform promise must be smaller than the brand name');
   assert.equal(await mobileEntryPage.locator('#typ > p').count(), 0,
@@ -201,11 +202,14 @@ try {
   const mobileLoginLayout = await mobileEntryPage.evaluate(() => {
     const auth = document.querySelector('#login-auth-panel').getBoundingClientRect()
     const card = document.querySelector('#login-auth-panel .card').getBoundingClientRect()
-    return { authTop: auth.top, authBottom: auth.bottom, cardTop: card.top, cardBottom: card.bottom }
+    const brand = document.querySelector('.login-brand-copy').getBoundingClientRect()
+    return { authTop: auth.top, authBottom: auth.bottom, cardTop: card.top, cardBottom: card.bottom, brandLeft:brand.left, brandRight:brand.right, cardLeft:card.left, cardRight:card.right }
   })
   assert.ok(mobileLoginLayout.cardTop >= mobileLoginLayout.authTop - 1 &&
     mobileLoginLayout.cardBottom <= mobileLoginLayout.authBottom + 1,
     'mobile login card must fit and center inside its own viewport region')
+  assert.ok(Math.abs(mobileLoginLayout.brandLeft-mobileLoginLayout.cardLeft)<2 && Math.abs(mobileLoginLayout.brandRight-mobileLoginLayout.cardRight)<2,
+    'mobile brand block and login card must share the same width and horizontal alignment')
   assert.equal(await mobileEntryPage.locator('#em').isVisible(), true, 'mobile login email field must be immediately available')
   assert.equal(await mobileEntryPage.locator('.login-credit').getAttribute('href'), 'https://jszc2023.pages.dev/#hero',
     'mobile login must retain the linked production credit')
@@ -243,6 +247,16 @@ try {
   assert.equal(await page.locator('.login-brand-copy p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'desktop brand promise must use the requested two-line platform description');
   const desktopBrandLine = await page.locator('.login-brand-line').first().evaluate(node => ({display:getComputedStyle(node).display,title:getComputedStyle(node.querySelector('h1')).fontSize,tagline:getComputedStyle(node.querySelector('p')).fontSize}));
   assert.equal(desktopBrandLine.display, 'flex', 'desktop brand name and platform promise must sit side by side');
+  const desktopLoginAlignment = await page.evaluate(() => {
+    const brand = document.querySelector('.login-brand-copy').getBoundingClientRect()
+    const card = document.querySelector('#login-auth-panel .card').getBoundingClientRect()
+    const scene = document.querySelector('.login-scene-panel').getBoundingClientRect()
+    return {brandLeft:brand.left,brandRight:brand.right,cardLeft:card.left,cardRight:card.right,sceneCenter:(scene.top+scene.bottom)/2,viewportCenter:innerHeight/2}
+  })
+  assert.ok(Math.abs(desktopLoginAlignment.brandLeft-desktopLoginAlignment.cardLeft)<2 && Math.abs(desktopLoginAlignment.brandRight-desktopLoginAlignment.cardRight)<2,
+    'desktop brand heading and login card must share the same width and horizontal alignment')
+  assert.ok(Math.abs(desktopLoginAlignment.sceneCenter-desktopLoginAlignment.viewportCenter)<30,
+    'desktop screenplay typing panel must be centered vertically in the viewport')
   assert.ok(parseFloat(desktopBrandLine.tagline) < parseFloat(desktopBrandLine.title), 'desktop platform promise must be smaller than the brand name');
   assert.equal(await page.locator('#typ.is-typing').count(), 1, 'screenplay typing must expose a dedicated live caret state');
   // Return a snapshot from the same browser task that waits for the moving
@@ -681,6 +695,9 @@ try {
   await page.locator('[data-wb-category]').selectOption('电影')
   await page.locator('[data-wb-template]').selectOption('film-budget')
   await page.waitForSelector('.wb-sheet-editor [data-meta="date"]', { timeout: 5_000 })
+  assert.equal(await page.locator('.wb-sheet-editor [data-meta]').count(), 2, 'production worksheet metadata must contain only date and compiler')
+  assert.equal(await page.locator('[data-wb-custom-name]').count(), 0, 'custom project name must not appear between category and worksheet template')
+  assert.equal(await page.locator('.wb-sheet-editor [data-meta="projectName"],.wb-sheet-editor [data-meta="projectType"]').count(), 0, 'project and project type metadata must be removed from the selected worksheet')
   await page.locator('[data-cell="item"]').first().fill('自定义项目测试费用')
   await page.waitForTimeout(900)
   await page.locator('[data-wb-action="save"]').click()

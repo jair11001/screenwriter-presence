@@ -21,7 +21,6 @@
   <section class="login-brand" aria-label="编剧在场专业创作平台">
    <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
    <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
-    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
     <h3 id="at">继续您的创作</h3><div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
     <form id="af" novalidate><label for="em">邮箱</label><input class="in" id="em" type="email" autocomplete="email" required><label for="pw">密码</label><div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div><div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div><div class="err" id="ae" role="alert"></div><button class="btn pri" id="ab" type="submit">登录并进入创作空间</button></form><div class="demo">建议PC端登录·创作内容加密至个人云端·请及时导出保存</div>
    </div></div></aside>
@@ -389,12 +388,28 @@ function renderScreenwritingLibrary(data){
  var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[],librarySourceHosts=new Set();
  function librarySourceHost(url){var match=String(url||"").match(/^https?:\/\/([^/]+)/i);return match?match[1].toLowerCase():""}
  function claimLibrarySource(url){var host=librarySourceHost(url);if(!host||librarySourceHosts.has(host))return false;librarySourceHosts.add(host);return true}
+ var modules=data.modules||[],modulesById={};modules.forEach(function(module){modulesById[module.id]=module});
+ var rightsModule=modulesById.rightsResources||null;
+ function appendLibraryModuleContent(panel,module){
+  var moduleLinks=(module.resources||[]).filter(function(resource){return claimLibrarySource(resource.url)});
+  if(moduleLinks.length){var links=document.createElement("div");links.className="library-resource-links library-module-resources";moduleLinks.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});panel.appendChild(links)}
+  (module.items||[]).forEach(function(item,index){
+   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(index+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
+   var body=document.createElement("div");body.className="library-module-body";body.innerHTML=(item.summary?'<p>'+esc(item.summary)+'</p>':"")+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");
+   if(item.sample){var sample=document.createElement("section");sample.className="library-sample";var sampleHead=document.createElement("div");sampleHead.className="library-sample-head";sampleHead.innerHTML='<b>'+esc(item.sampleTitle||"实用示例")+'</b>';sample.appendChild(sampleHead);var pre=document.createElement("pre");pre.textContent=item.sample;sample.appendChild(pre);body.appendChild(sample)}
+   if(item.downloadUrl){var download=document.createElement("a");download.className="library-template-download";download.href=item.downloadUrl;download.download="";download.textContent="下载可编辑模板 ↓";body.appendChild(download)}
+   card.appendChild(body);panel.appendChild(card);
+  });
+ }
+ var moduleCount=function(id){var module=modulesById[id];return module?(module.items||[]).length:0};
+ var policyCount=policies.length+(rightsModule?(rightsModule.items||[]).length:0);
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
- toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>10</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>30</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>40</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">剧本原文与档案 <small>5</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">格式规范与模板 <small>4</small></button><button type="button" data-library-tab="processArchives" role="tab" aria-selected="false">创作过程档案 <small>4</small></button><button type="button" data-library-tab="rightsResources" role="tab" aria-selected="false">合同与法律权益 <small>5</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">叙事分析工具 <small>4</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
+ toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" data-library-tab="books" role="tab" aria-selected="false">01 剧作方法 <small>'+books.length+'</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">02 编剧人物 <small>'+writers.length+'</small></button><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">03 政策、审查、合同 <small>'+policyCount+'</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">04 剧本原文与档案 <small>'+moduleCount("scriptTexts")+'</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">05 剧本写作示范 <small>'+moduleCount("formatTools")+'</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">06 叙事分析工具 <small>'+moduleCount("narrativeTools")+'</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>'
  root.appendChild(toolbar);
  var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
- var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>备案、审查与行业政策</h3></div>';policyPanel.appendChild(pHead);
+ var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>政策、审查、合同</h3></div>';policyPanel.appendChild(pHead);
  var policyGroups=[];policies.forEach(function(doc){var group=policyGroups.find(function(x){return x.name===doc.category});if(!group){group={name:doc.category,items:[]};policyGroups.push(group)}group.items.push(doc)});
  policyGroups.forEach(function(group,index){
   var section=document.createElement("section");section.className="library-category-block";
@@ -408,15 +423,21 @@ function renderScreenwritingLibrary(data){
    body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(policySourceLabel)+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);policyPanel.appendChild(section);
- });root.appendChild(policyPanel);
+ });
+ if(rightsModule){
+  var contractSection=document.createElement("section");contractSection.className="library-category-block library-contract-category";
+  var contractHeading=document.createElement("div");contractHeading.className="library-category-heading";contractHeading.innerHTML='<span>03</span><h4>合同与法律权益</h4><small>'+(rightsModule.items||[]).length+' 项资料</small>';contractSection.appendChild(contractHeading);
+  appendLibraryModuleContent(contractSection,rightsModule);policyPanel.appendChild(contractSection);
+ }
+ root.appendChild(policyPanel);
  var bookPanel=document.createElement("section");bookPanel.className="library-panel";bookPanel.dataset.panel="books";bookPanel.hidden=true;
- var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作与编剧著作</h3></div>';bookPanel.appendChild(bHead);
+ var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作方法</h3></div>';bookPanel.appendChild(bHead);
  var bookGroups=["中国","世界"];
  bookGroups.forEach(function(group,index){
   var bookIndex=0;var items=books.filter(function(book){return book.group===group});
   if(!items.length)return;
   var section=document.createElement("section");section.className="library-book-group";section.dataset.search=group;
-  var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<span>'+String(index+1).padStart(2,"0")+'</span><h4>'+group+'剧作著作</h4><small>'+items.length+' 本</small>';section.appendChild(heading);
+  var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<span>'+String(index+1).padStart(2,"0")+'</span><h4>'+group+'剧作方法</h4><small>'+items.length+' 本</small>';section.appendChild(heading);
   var bookGrid=document.createElement("div");bookGrid.className="library-book-grid";
   items.forEach(function(book){
    bookIndex++;
@@ -443,19 +464,11 @@ function renderScreenwritingLibrary(data){
   });section.appendChild(grid);writerPanel.appendChild(section);
  });root.appendChild(writerPanel);
  var modulePanels={};
- (data.modules||[]).forEach(function(module){
+ modules.forEach(function(module){
+  if(module.id==="rightsResources"||module.id==="processArchives")return;
   var panel=document.createElement("section");panel.className="library-panel library-module-panel";panel.dataset.panel=module.id;panel.hidden=true;
   var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3>'+(module.description?'<p>'+esc(module.description)+'</p>':"")+'</div>';panel.appendChild(head);
-  var moduleLinks=(module.resources||[]).filter(function(resource){return claimLibrarySource(resource.url)});
-  if(moduleLinks.length){var links=document.createElement("div");links.className="library-resource-links library-module-resources";moduleLinks.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});panel.appendChild(links)}
-  (module.items||[]).forEach(function(item,index){
-   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
-   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(index+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
-   var body=document.createElement("div");body.className="library-module-body";body.innerHTML=(item.summary?'<p>'+esc(item.summary)+'</p>':"")+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");
-   if(item.sample){var sample=document.createElement("section");sample.className="library-sample";var sampleHead=document.createElement("div");sampleHead.className="library-sample-head";sampleHead.innerHTML='<b>'+esc(item.sampleTitle||"实用示例")+'</b>';sample.appendChild(sampleHead);var pre=document.createElement("pre");pre.textContent=item.sample;sample.appendChild(pre);body.appendChild(sample)}
-   if(item.downloadUrl){var download=document.createElement("a");download.className="library-template-download";download.href=item.downloadUrl;download.download="";download.textContent="下载可编辑模板 ↓";body.appendChild(download)}
-   card.appendChild(body);panel.appendChild(card);
-  });
+  appendLibraryModuleContent(panel,module);
   root.appendChild(panel);modulePanels[module.id]=panel;
  });
  var panels={policy:policyPanel,books:bookPanel,writers:writerPanel};
@@ -464,7 +477,7 @@ function renderScreenwritingLibrary(data){
  function applySearch(){
   var q=search.value.trim().toLowerCase(),panel=panels[active],items=panel.querySelectorAll("[data-search]"),shown=0;
   items.forEach(function(item){var match=!q||item.dataset.search.indexOf(q)>=0;item.hidden=!match;if(match&&item.matches(".library-policy-card,.library-book,.library-writer,.library-module-card"))shown++});
-  panel.querySelectorAll(".library-category-block,.library-writer-group").forEach(function(group){var visible=group.querySelectorAll(".library-policy-card:not([hidden]),.library-writer:not([hidden])").length;group.hidden=!!q&&!visible});
+  panel.querySelectorAll(".library-category-block,.library-writer-group").forEach(function(group){var visible=group.querySelectorAll(".library-policy-card:not([hidden]),.library-writer:not([hidden]),.library-module-card:not([hidden])").length;group.hidden=!!q&&!visible});
   resultCount.hidden=!q;resultCount.textContent=q?"找到 "+shown+" 项匹配资料":"";
   var empty=panel.querySelector(".library-empty");if(!shown){if(!empty){empty=document.createElement("p");empty.className="library-empty";empty.textContent="没有找到匹配资料，请调整关键词。";panel.appendChild(empty)}}else if(empty)empty.remove();
  }
@@ -472,7 +485,7 @@ function renderScreenwritingLibrary(data){
   var button=e.target.closest("[data-library-tab]");if(!button)return;active=button.dataset.libraryTab;
   Object.keys(panels).forEach(function(key){panels[key].hidden=key!==active});
   this.querySelectorAll("[data-library-tab]").forEach(function(b){var on=b.dataset.libraryTab===active;b.classList.toggle("on",on);b.setAttribute("aria-selected",on?"true":"false")});
-  search.value="";applySearch();search.placeholder=active==="policy"?"检索政策名称、主管部门或关键词":active==="books"?"检索著作、作者或写作方法":active==="writers"?"检索编剧姓名、作品或创作方法":"检索本模块标题、类型、字段或说明";
+  search.value="";applySearch();search.placeholder=active==="policy"?"检索政策、审查、合同或权利条款":active==="books"?"检索剧作方法、著作或作者":active==="writers"?"检索编剧姓名、作品或创作方法":"检索本模块标题、类型、字段或说明";
  });
  var search=root.querySelector("#library-search");search.addEventListener("input",applySearch);
 }
@@ -809,8 +822,6 @@ function wbColumnHint(column,template,category){
 }
 function wbExportMatrix(sheet,template){
  var cols=template.cols||[],rows=[
-  ["项目名称",sheet.projectName||"","项目类型",sheet.projectType||sheet.category||""],
-  ["工作表名称",sheet.name||template.name,"项目类别",sheet.category||""],
   ["填表日期",sheet.date||"","编制人/部门",sheet.preparedBy||""],
   [],
   cols.map(function(column){return column[1]}),
@@ -822,14 +833,14 @@ function wbExportMatrix(sheet,template){
   var total=data.reduce(function(sum,row){var col=cols.find(function(column){return column[2]==="calc"});return sum+(col?wbCalcValue(row,col):0)},0);
   rows.push(cols.map(function(column,index){return index===0?"预算合计":column[2]==="calc"?total:""}))
  }
- return{rows:rows,dataCount:data.length,headerIndex:4,guidanceIndex:5,dataStart:6}
+ return{rows:rows,dataCount:data.length,headerIndex:2,guidanceIndex:3,dataStart:4}
 }
 function wbDownloadImage(sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
  var matrix=wbExportMatrix(sheet,template),columns=template.cols||[],rows=matrix.rows,cellWidth=190,pad=20,wrapSize=15;
  var wrapped=rows.map(function(row){return columns.map(function(col,index){var chars=Array.from(String(row[index]==null?"":row[index])),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
  var heights=wrapped.map(function(row,ri){return ri<4?34:Math.max(42,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+78+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
- var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="30" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="53" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc(sheet.projectName||"未关联项目")+' · '+esc(sheet.projectType||sheet.category||"")+'</text>';
+ var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="30" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="53" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc("填表日期："+(sheet.date||"未填写")+" · 编制人/部门："+(sheet.preparedBy||"未填写"))+'</text>';
  var y=pad+68;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,head=ri===matrix.headerIndex,guide=ri===matrix.guidanceIndex,fill=head?"#26382d":guide?"#202a23":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+19+li*16)+'" fill="'+(head?"#e3c88f":guide?"#a8b0a7":"#e4e8e1")+'" font-size="'+(guide?10:12)+'" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
  svg+='</svg>';wbDownloadFile((sheet.name||template.name)+".svg","image/svg+xml;charset=utf-8",svg)
 }
@@ -879,8 +890,8 @@ function renderProduction(){
  var project=state.mode==="platform"?projects.find(function(p){return p.id===state.projectId})||null:null,category=project?wbProjectCategory(project):state.customCategory;state.composerCategory=category||"";
  var activeSheet=state.sheets.find(function(sh){return sh.id===state.activeId})||null;if(activeSheet&&(state.mode==="platform"?activeSheet.projectId!==state.projectId:!!activeSheet.projectId||activeSheet.category!==category))activeSheet=null;if(!activeSheet){state.activeId="";state.composerTemplateId=""}
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="production-mode-switch" role="group" aria-label="项目来源"><button type="button" class="btn '+(state.mode==="platform"?"pri":"")+'" data-production-mode="platform" '+(!projects.length?'disabled':'')+'>平台项目</button><button type="button" class="btn '+(state.mode==="custom"?"pri":"")+'" data-production-mode="custom">自定义项目</button></div><div class="production-toolbar-fields"><label data-production-platform '+(state.mode!=="platform"?'hidden':'')+'>选择平台项目<select class="in" data-wb-project><option value="">请选择平台项目</option>'+projects.map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+'</select></label><label data-production-custom-category '+(state.mode!=="custom"?'hidden':'')+'>自定义项目类别<select class="in" data-wb-category>'+categories.map(function(value){return'<option value="'+esc(value)+'">'+esc(value)+'</option>'}).join("")+'</select></label><label data-production-custom-name '+(state.mode!=="custom"?'hidden':'')+'>项目名称<input class="in" data-wb-custom-name maxlength="120" placeholder="保存时填写项目名称" value="'+esc(state.customProjectName||"")+'"></label><label>工作表模版<select class="in" data-wb-template><option value="">请选择工作表模板</option></select></label></div>';root.appendChild(top);
- var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),customNameInput=top.querySelector("[data-wb-custom-name]"),templateSelect=top.querySelector("[data-wb-template]");
+ top.innerHTML='<div class="production-mode-switch" role="group" aria-label="项目来源"><button type="button" class="btn '+(state.mode==="platform"?"pri":"")+'" data-production-mode="platform" '+(!projects.length?'disabled':'')+'>平台项目</button><button type="button" class="btn '+(state.mode==="custom"?"pri":"")+'" data-production-mode="custom">自定义项目</button></div><div class="production-toolbar-fields"><label data-production-platform '+(state.mode!=="platform"?'hidden':'')+'>选择平台项目<select class="in" data-wb-project><option value="">请选择平台项目</option>'+projects.map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+'</select></label><label data-production-custom-category '+(state.mode!=="custom"?'hidden':'')+'>自定义项目类别<select class="in" data-wb-category>'+categories.map(function(value){return'<option value="'+esc(value)+'">'+esc(value)+'</option>'}).join("")+'</select></label><label>工作表模版<select class="in" data-wb-template><option value="">请选择工作表模板</option></select></label></div>';root.appendChild(top);
+ var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]");
  if(projectSelect)projectSelect.value=state.projectId||"";if(categorySelect)categorySelect.value=category;
  function currentCategory(){var p=state.mode==="platform"?projects.find(function(x){return x.id===state.projectId}):null;return p?wbProjectCategory(p):state.customCategory}
  function fillTemplates(preferred){var cat=currentCategory(),local=WB_PRODUCTION_TEMPLATES[cat]||[],chosen=preferred||state.composerTemplateId||"";templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+(local.length?'<optgroup label="项目专属表单">'+local.map(function(t){return'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join("")+'</optgroup>':'')+'<optgroup label="跨项目通用表单">'+WB_COMMON_TEMPLATES.map(function(t){return'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join("")+'</optgroup>';if(!local.concat(WB_COMMON_TEMPLATES).some(function(t){return t.id===chosen}))chosen="";templateSelect.value=chosen;state.composerCategory=cat;state.composerTemplateId=chosen}
@@ -894,7 +905,7 @@ function renderProduction(){
  var sheet=state.sheets.find(function(sh){return sh.id===state.activeId&&sh.templateId===templateSelect.value&&(state.mode==="platform"?sh.projectId===state.projectId:!sh.projectId&&sh.category===currentCategory())});
  if(sheet)renderProductionSheet(root,sheet);else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML=state.mode==="platform"?(project?'<b>请选择工作表模板</b><p>当前平台项目为“'+esc(project.title)+'”，可选择项目专属表单或跨项目通用表单。</p>':'<b>请选择平台项目</b><p>先选择一个平台项目，再载入对应类别的制片表单。</p>'):'<b>请选择工作表模板</b><p>自定义项目可选择项目类别；项目专属表单与跨项目通用表单会同时提供。</p>';root.appendChild(empty)}
  var chooser=document.createElement("section");chooser.className="production-sheet-switch";chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row" '+(sheet?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(sheet?"":"disabled")+'>导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(sheet?"":"disabled")+'>清空当前表</button><span class="wb-save-status" data-wb-status="production">已同步至云端</span></div>';root.appendChild(chooser);
- chooser.onclick=function(event){var button=event.target.closest("[data-wb-action]");if(!button||button.disabled)return;var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});if(action==="history"){wbOpenHistory("production");return}if(action==="add-row"&&selected){selected.rows.push({});wbScheduleSave("production");renderProductionSheet(root,selected);return}if(action==="save"){if(state.mode==="custom"&&selected&&!String(selected.projectName||"").trim()){modal('<h3>保存自定义项目</h3><label for="production-project-name">项目名称</label><input class="in" id="production-project-name" maxlength="120" placeholder="输入项目名称"><div class="revision-preview-actions"><button class="btn" id="production-name-cancel">取消</button><button class="btn pri" id="production-name-confirm">确认并保存</button></div>');$("production-name-cancel").onclick=closeM;$("production-name-confirm").onclick=function(){var name=$("production-project-name").value.trim();if(!name){toast("请填写项目名称");return}state.customProjectName=name;selected.projectName=name;selected.projectType=state.customCategory;selected.category=state.customCategory;var selectedTemplate=wbTemplate(selected.category,selected.templateId);selected.name=name+"-"+(selectedTemplate?selectedTemplate.name:selected.name);closeM();renderProduction();wbSave("production",true)};return}if(state.mode==="custom"&&selected){var name=String(state.customProjectName||selected.projectName||"").trim();if(!name){toast("请先填写项目名称");customNameInput&&customNameInput.focus();return}selected.projectName=name;selected.projectType=state.customCategory;selected.category=state.customCategory;var namedTemplate=wbTemplate(selected.category,selected.templateId);selected.name=name+"-"+(namedTemplate?namedTemplate.name:selected.name)}wbSave("production",true);return}if(action==="export"&&selected){wbChooseExport(selected);return}if(action==="clear"&&selected&&confirm("确定清空当前工作表的填写内容？所属项目和工作表模板将保留，清空后可重新填写。")){var template=wbTemplate(selected.category,selected.templateId);selected.date="";selected.preparedBy="";selected.rows=wbDefaultRows(template);wbScheduleSave("production");renderProduction()}}
+ chooser.onclick=function(event){var button=event.target.closest("[data-wb-action]");if(!button||button.disabled)return;var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});if(action==="history"){wbOpenHistory("production");return}if(action==="add-row"&&selected){selected.rows.push({});wbScheduleSave("production");renderProductionSheet(root,selected);return}if(action==="save"){if(state.mode==="custom"&&selected){var existingName=String(state.customProjectName||selected.projectName||"");modal('<h3>保存自定义项目</h3><label for="production-project-name">项目名称</label><input class="in" id="production-project-name" maxlength="120" placeholder="输入项目名称" value="'+esc(existingName)+'"><div class="revision-preview-actions"><button class="btn" id="production-name-cancel">取消</button><button class="btn pri" id="production-name-confirm">确认并保存</button></div>');$("production-name-cancel").onclick=closeM;$("production-name-confirm").onclick=function(){var name=$("production-project-name").value.trim();if(!name){toast("请填写项目名称");return}var selectedTemplate=wbTemplate(selected.category,selected.templateId);state.customProjectName=name;selected.projectName=name;selected.projectType=state.customCategory;selected.category=state.customCategory;selected.name=name+"-"+(selectedTemplate?selectedTemplate.name:selected.name);closeM();renderProduction();wbSave("production",true)};return}wbSave("production",true);return}if(action==="export"&&selected){wbChooseExport(selected);return}if(action==="clear"&&selected&&confirm("确定清空当前工作表的填写内容？所属项目和工作表模板将保留，清空后可重新填写。")){var template=wbTemplate(selected.category,selected.templateId);selected.date="";selected.preparedBy="";selected.rows=wbDefaultRows(template);wbScheduleSave("production");renderProduction()}}
 }
 function renderProductionSheet(root,sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
@@ -911,7 +922,7 @@ function renderProductionSheet(root,sheet){
   return'<tr data-row="'+index+'">'+cells+'<td data-label="操作"><button class="wb-remove-row" data-remove-row="'+index+'" title="删除本行">删除</button></td></tr>'
  }).join("");
  var hasCalc=template.cols.some(function(column){return column[2]==="calc"});
- box.innerHTML='<div class="wb-sheet-heading"><div><h2>'+esc(sheet.name)+'</h2><p>'+esc(template.desc)+'</p></div></div><div class="wb-meta-grid"><label>所属项目<input class="in" data-meta="projectName" readonly value="'+esc(sheet.projectName)+'"></label><label>项目类型<input class="in" data-meta="projectType" readonly value="'+esc(sheet.projectType||sheet.category)+'"></label><label>填表日期<input class="in" type="date" data-meta="date" min="'+dateBounds.min+'" max="'+dateBounds.max+'" value="'+esc(sheet.date)+'"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+headers+'<th>操作</th></tr></thead><tbody><tr class="wb-guidance-row" aria-label="各列填写提示">'+hints+'<td>填写提示</td></tr>'+rows+'</tbody></table></div>'+(hasCalc?'<div class="wb-budget-total"><span>计算合计</span><b data-budget-total>¥0</b></div>':"");
+ box.innerHTML='<div class="wb-sheet-heading"><div><h2>'+esc(sheet.name)+'</h2><p>'+esc(template.desc)+'</p></div></div><div class="wb-meta-grid"><label>填表日期<input class="in" type="date" data-meta="date" min="'+dateBounds.min+'" max="'+dateBounds.max+'" value="'+esc(sheet.date)+'"></label><label>编制人/部门<input class="in" data-meta="preparedBy" value="'+esc(sheet.preparedBy)+'"></label></div><div class="wb-table-wrap"><table class="wb-data-table"><thead><tr>'+headers+'<th>操作</th></tr></thead><tbody><tr class="wb-guidance-row" aria-label="各列填写提示">'+hints+'<td>填写提示</td></tr>'+rows+'</tbody></table></div>'+(hasCalc?'<div class="wb-budget-total"><span>计算合计</span><b data-budget-total>¥0</b></div>':"");
  box.addEventListener("input",function(event){
   var meta=event.target.dataset.meta;
   if(meta){sheet[meta]=event.target.value;wbScheduleSave("production");return}
