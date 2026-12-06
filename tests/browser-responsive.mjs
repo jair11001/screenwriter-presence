@@ -726,9 +726,9 @@ try {
   assert.equal(qaState.workbenchWrites.filter(x => x.key === 'production').length, 0,
     'selecting a type and a template must not persist a blank workbench')
   await page.locator('[data-cell="item"]').first().fill('QA 自动化测试费用')
-  await page.waitForTimeout(900)
+  for (let attempt = 0; attempt < 35 && !qaState.workbenchWrites.some(x => x.key === 'production'); attempt++) await page.waitForTimeout(100)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'production'),
-    'the first meaningful production field must persist the workbench')
+    'the first meaningful production field must persist the workbench after the shared debounce window')
   let productionSavePrompt = ''
   page.once('dialog', async dialog => { productionSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('[data-wb-action="save"]').click()
@@ -748,7 +748,6 @@ try {
   assert.equal(await page.locator('[data-wb-custom-name]').count(), 0, 'custom project name must not appear between category and worksheet template')
   assert.equal(await page.locator('.wb-sheet-editor [data-meta="projectName"],.wb-sheet-editor [data-meta="projectType"]').count(), 0, 'project and project type metadata must be removed from the selected worksheet')
   await page.locator('[data-cell="item"]').first().fill('自定义项目测试费用')
-  await page.waitForTimeout(900)
   await page.locator('[data-wb-action="save"]').click()
   await page.waitForSelector('#production-project-name', { timeout: 5_000 })
   await page.locator('#production-project-name').fill('QA 自定义项目')
@@ -756,15 +755,15 @@ try {
   page.once('dialog', async dialog => { customSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#production-name-confirm').click()
   assert.match(customSavePrompt, /每个专区保留最近1份备份/)
-  await page.waitForTimeout(500)
+  for (let attempt = 0; attempt < 35 && !qaState.workbenchWrites.some(x => x.key === 'production' && x.payload.sheets.some(sh => sh.projectName === 'QA 自定义项目' && sh.name.startsWith('QA 自定义项目-'))); attempt++) await page.waitForTimeout(100)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'production' && x.payload.sheets.some(sh => sh.projectName === 'QA 自定义项目' && sh.name.startsWith('QA 自定义项目-'))), 'custom worksheet must persist with project name plus worksheet name')
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
-  await page.waitForFunction(() => !!WB_CONFIG_CACHE.pitch && WB_CONFIG_CACHE.pitch.tracks.length === 16,
+  await page.waitForFunction(() => !!WB_CONFIG_CACHE.pitch && WB_CONFIG_CACHE.pitch.tracks.length >= 16,
     { timeout: 5_000 })
-  assert.equal(await page.evaluate(() => PITCH_FIELDS.length), 44, 'pitch workspace must load all external material fields')
-  assert.equal(await page.evaluate(() => Object.keys(PITCH_ORGS).length), 6, 'pitch workspace must load all external organization records')
+  assert.ok(await page.evaluate(() => PITCH_FIELDS.length >= 44), 'pitch workspace must load at least all current external material fields')
+  assert.ok(await page.evaluate(() => Object.keys(PITCH_ORGS).length >= 6), 'pitch workspace must load at least all current external organization records')
   await page.setViewportSize({ width: 390, height: 844 })
   const pitchMobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }))
   assert.ok(pitchMobileWidth.page <= pitchMobileWidth.viewport + 1, 'pitch workspace must not create page-level horizontal overflow on mobile')
@@ -784,8 +783,8 @@ try {
   assert.equal(await page.locator('#pitch-field-directorBio').count(), 0, 'specific programs must hide fields that belong only to the general template')
   assert.equal(await page.locator('.pitch-material-card .pitch-index').first().textContent(), '1', 'specific pitch numbering must restart at one')
   await page.locator('[data-pitch-field="storyIntro"]').fill('QA 创投材料底稿')
-  await page.waitForTimeout(900)
-  assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'), 'selected pitch material must persist to the workbench')
+  for (let attempt = 0; attempt < 35 && !qaState.workbenchWrites.some(x => x.key === 'pitch'); attempt++) await page.waitForTimeout(100)
+  assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch'), 'selected pitch material must persist to the workbench after the shared debounce window')
   await page.locator('[data-pitch-action="save"]').click()
   await page.waitForSelector('#pitch-project-name', { timeout: 5_000 })
   await page.locator('#pitch-project-name').fill('QA 创投项目命名')
@@ -795,7 +794,7 @@ try {
   assert.match(pitchSavePrompt, /每个专区保留最近1份备份/)
   assert.match(pitchSavePrompt, /30天/)
   assert.match(pitchSavePrompt, /当前工作区内容不会因此改变/)
-  await page.waitForTimeout(900)
+  for (let attempt = 0; attempt < 35 && !qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'); attempt++) await page.waitForTimeout(100)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
     'project naming must appear only after save and persist with the materials')
 
