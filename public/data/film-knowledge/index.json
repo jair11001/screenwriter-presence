@@ -1,0 +1,172 @@
+{
+  "project": "编剧在场 · 电影工业与学术百科资料库",
+  "repository": "jair11001/screenwriter-presence",
+  "totalCategories": 18,
+  "termsPerCategory": 40,
+  "totalTerms": 720,
+  "schemaVersion": "1.0.0",
+  "categories": [
+    {
+      "index": 1,
+      "slug": "screenwriting",
+      "nameZh": "编剧",
+      "nameEn": "Screenwriting",
+      "file": "data/01-screenwriting.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 2,
+      "slug": "directing",
+      "nameZh": "导演",
+      "nameEn": "Directing",
+      "file": "data/02-directing.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 3,
+      "slug": "producing",
+      "nameZh": "制片",
+      "nameEn": "Producing",
+      "file": "data/03-producing.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 4,
+      "slug": "cinematography-lighting",
+      "nameZh": "摄影与灯光",
+      "nameEn": "Cinematography & Lighting",
+      "file": "data/04-cinematography-lighting.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 5,
+      "slug": "sound-music",
+      "nameZh": "声音制作与配乐",
+      "nameEn": "Sound Design & Film Score",
+      "file": "data/05-sound-music.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 6,
+      "slug": "production-sound",
+      "nameZh": "现场录音",
+      "nameEn": "Production Sound",
+      "file": "data/06-production-sound.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 7,
+      "slug": "production-design",
+      "nameZh": "美术与造型",
+      "nameEn": "Production Design & Styling",
+      "file": "data/07-production-design.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 8,
+      "slug": "editing-post",
+      "nameZh": "剪辑与后期流程",
+      "nameEn": "Editing & Post-Production",
+      "file": "data/08-editing-post.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 9,
+      "slug": "film-history-theory",
+      "nameZh": "电影史与理论流派",
+      "nameEn": "Film History & Theory",
+      "file": "data/09-film-history-theory.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 10,
+      "slug": "genres-subgenres",
+      "nameZh": "类型片谱系与叙事亚类型",
+      "nameEn": "Genres & Narrative Subgenres",
+      "file": "data/10-genres-subgenres.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 11,
+      "slug": "studios-institutions",
+      "nameZh": "全球电影厂牌与产业机构",
+      "nameEn": "Studios, Labels & Institutions",
+      "file": "data/11-studios-institutions.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 12,
+      "slug": "festival-ecosystem",
+      "nameZh": "电影节展机制与产业生态",
+      "nameEn": "Film Festival Ecosystem & Curation",
+      "file": "data/12-festival-ecosystem.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 13,
+      "slug": "documentary-nonfiction",
+      "nameZh": "纪录片与非虚构影像制作",
+      "nameEn": "Documentary & Non-Fiction",
+      "file": "data/13-documentary-nonfiction.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 14,
+      "slug": "distribution-exhibition",
+      "nameZh": "电影发行放映与市场营销",
+      "nameEn": "Distribution, Exhibition & Marketing",
+      "file": "data/14-distribution-exhibition.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 15,
+      "slug": "acting-performance",
+      "nameZh": "电影表演方法与演员创作",
+      "nameEn": "Film Acting & Performance",
+      "file": "data/15-acting-performance.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 16,
+      "slug": "criticism-scholarship",
+      "nameZh": "电影评论拉片与学术研究",
+      "nameEn": "Film Criticism & Scholarship",
+      "file": "data/16-criticism-scholarship.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 17,
+      "slug": "ai-frontier-tech",
+      "nameZh": "人工智能与前沿影像科技",
+      "nameEn": "AI & Frontier Film Tech",
+      "file": "data/17-ai-frontier-tech.json",
+      "count": 40,
+      "status": "completed"
+    },
+    {
+      "index": 18,
+      "slug": "legal-finance",
+      "nameZh": "电影法务知识产权与投融资",
+      "nameEn": "Film Law, IP & Finance",
+      "file": "data/18-legal-finance.json",
+      "count": 40,
+      "status": "completed"
+    }
+  ]
+}
