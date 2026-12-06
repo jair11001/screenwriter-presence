@@ -359,6 +359,7 @@ assert.equal(metricsBody.estimatedRemainingChars,Math.floor(895142400/24))
 assert.equal(metricsBody.estimatedRemainingScripts,Math.floor(895142400/(24*30000)))
 const onlineDetailsResponse=await app.request('/api/admin/metrics/online',{headers:adminHeaders},{...envBase,__testSql:async(strings,...values)=>{
   const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
   if(query.includes('select u.email,u.professional_identity,u.role,p.last_seen_at'))return [{email:'writer@example.com',professional_identity:'在职编剧',role:'user',last_seen_at:updatedAt}]
   if(query.includes('select count(*)::int as total from user_presence'))return [{total:3}]
   throw new Error('Unexpected online detail SQL: '+query)
