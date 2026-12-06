@@ -41,6 +41,8 @@ const requiredCacheRules = [
   '/data/screenwriting-library.json',
   '/data/剧本库.json',
   '/data/submissions-weekly.json',
+  '/data/production-templates.json',
+  '/data/pitch-config.json',
 ]
 for (const path of requiredCacheRules) {
   if (!headerTemplate.includes(path + '\n  Cache-Control:')) {
@@ -111,13 +113,25 @@ for (const name of await readdir(publicFestivalDetails)) {
   await writeFile(path, JSON.stringify(detail, null, 2) + '\n')
 }
 
-const dataFiles = ['film-festivals-index.json', 'screenwriting-library.json', 'submissions-weekly.json']
+const dataFiles = ['film-festivals-index.json', 'screenwriting-library.json', 'submissions-weekly.json', 'production-templates.json', 'pitch-config.json']
 const parsed = {}
 for (const file of dataFiles) {
   const raw = await readFile(resolve(output, 'data', file), 'utf8')
   parsed[file] = JSON.parse(raw)
 }
 const festivalIndex = parsed['film-festivals-index.json']
+
+const productionTemplates = parsed['production-templates.json']
+const pitchConfig = parsed['pitch-config.json']
+if (productionTemplates.schemaVersion !== 1 || !productionTemplates.projectTemplates || !Array.isArray(productionTemplates.commonTemplates) || productionTemplates.commonTemplates.length !== 21) {
+  throw new Error('The external production template library is incomplete or has an unsupported schema.')
+}
+if (!Object.hasOwn(productionTemplates.projectTemplates, '其他项目') || Object.keys(productionTemplates.projectTemplates).length < 15 || Object.values(productionTemplates.projectTemplates).some(items => !Array.isArray(items))) {
+  throw new Error('The external production project categories are incomplete.')
+}
+if (pitchConfig.schemaVersion !== 1 || pitchConfig.tracks?.length !== 16 || pitchConfig.fields?.length !== 44 || Object.keys(pitchConfig.organizations || {}).length !== 6) {
+  throw new Error('The external pitch configuration is incomplete or has an unsupported schema.')
+}
 if (festivalIndex.version !== 2 || festivalIndex.festivals?.length !== 65) {
   throw new Error('The public festival index is incomplete.')
 }
