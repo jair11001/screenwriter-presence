@@ -83,7 +83,7 @@ try {
   const productionProject = await page.locator('[data-wb-project] option').filter({ hasText: '生产环境隔离 QA 项目' }).getAttribute('value')
   assert.ok(productionProject, 'production must load the concrete project archive before presenting forms')
   await page.locator('[data-wb-project]').selectOption(productionProject)
-  assert.equal(await page.locator('[data-wb-category]').count(), 0, 'production category is derived internally and must not be a redundant workflow control')
+  assert.equal(await page.locator('[data-wb-category]').isVisible(), false, 'custom project category must stay hidden when a platform project is selected')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), '', 'production must wait for a worksheet selection after project selection')
   await page.locator('[data-wb-template]').selectOption('film-shotlist')
   await page.waitForSelector('.wb-sheet-editor [data-cell="duration"]', { timeout: 5_000 })
