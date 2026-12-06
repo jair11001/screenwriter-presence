@@ -337,7 +337,12 @@ try {
   assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
   assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
   await page.reload({ waitUntil: 'networkidle' })
-  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  try {
+    await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  } catch (error) {
+    const storage = await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) }))
+    throw new Error('QA auth session did not survive reload. Recent fixture requests: ' + qaState.requests.slice(-12).join(' | ') + '. Storage keys: ' + JSON.stringify(storage) + '. Cause: ' + error.message)
+  }
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 844 })
