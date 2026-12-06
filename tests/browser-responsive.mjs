@@ -748,6 +748,12 @@ try {
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
+    if (view === 's-production' && await page.locator('.wb-sheet-editor').count() === 0) {
+      const firstTemplate = await page.locator('[data-wb-template] option').nth(1).getAttribute('value')
+      assert.ok(firstTemplate, 'production must expose at least one template for the selected project category')
+      await page.locator('[data-wb-template]').selectOption(firstTemplate)
+      await page.waitForSelector('.wb-sheet-editor', { timeout: 5_000 })
+    }
     if (view === 's-festivals') {
       await page.locator('.festival-name[data-festival-id="golden-rooster"]').click()
       await page.waitForSelector('#festival-content .festival-film-grid .festival-film', { timeout: 15_000 })
