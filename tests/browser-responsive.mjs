@@ -890,16 +890,16 @@ try {
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
-  let customNamePrompt = '', customSaveConfirm = ''
-  const customNamingDialog = async dialog => {
-    if (dialog.type() === 'prompt') { customNamePrompt = dialog.message(); await dialog.accept('QA 工业版分镜项目') }
-    else { customSaveConfirm = dialog.message(); await dialog.accept() }
-  }
-  page.on('dialog', customNamingDialog)
-  await page.locator('#sb-version').click()
-  page.off('dialog', customNamingDialog)
-  assert.match(customNamePrompt, /请为这个自定义分镜头项目命名/)
-  assert.match(customSaveConfirm, /最近1个版本/)
+  const promptEvent = page.waitForEvent('dialog')
+  const saveClick = page.locator('#sb-version').click()
+  const namingDialog = await promptEvent
+  assert.match(namingDialog.message(), /请为这个自定义分镜头项目命名/)
+  const confirmationEvent = page.waitForEvent('dialog')
+  await namingDialog.accept('QA 工业版分镜项目')
+  const saveConfirmation = await confirmationEvent
+  assert.match(saveConfirmation.message(), /最近1个版本/)
+  await saveConfirmation.accept()
+  await saveClick
   await page.waitForFunction(() => document.querySelector('#sb-project-title')?.textContent === 'QA 工业版分镜项目')
   assert.equal(await page.locator('#sb-project option:checked').textContent(), 'QA 工业版分镜项目 · 分镜头创作', 'custom project title must be persisted only after clicking save')
   assert.equal(qaState.materialCreates.length, 3, 'industrial storyboard must persist on its first meaningful edit')
