@@ -413,7 +413,7 @@ function loadLoginScriptLibrary(){
  if(LOGIN_SCRIPT_LIBRARY_REQUEST)return LOGIN_SCRIPT_LIBRARY_REQUEST;
  LOGIN_SCRIPT_LIBRARY_REQUEST=fetch("/data/剧本库.json",{cache:"no-cache"}).then(function(response){if(!response.ok)throw new Error("剧本库读取失败："+response.status);return response.json()}).then(function(data){
   var scenes=Array.isArray(data.scenes)?data.scenes:[],known=new Set(CLASSIC_SCENES.map(function(scene){return scene.title+"|"+scene.heading}));
-  scenes.forEach(function(scene){if(!scene||typeof scene.title!=="string"||typeof scene.heading!=="string"||typeof scene.excerpt!=="string"||!scene.title||!scene.heading||!scene.excerpt)return;if(!scene.writer)scene.writer=LOGIN_FILM_WRITERS[scene.title]||"";var key=scene.title+"|"+scene.heading;if(known.has(key))return;known.add(key);CLASSIC_SCENES.push(scene)});
+  scenes.forEach(function(scene){if(!scene||typeof scene.title!=="string"||typeof scene.heading!=="string"||typeof scene.excerpt!=="string"||!scene.title||!scene.heading||!scene.excerpt)return;var key=scene.title+"|"+scene.heading;if(known.has(key))return;known.add(key);CLASSIC_SCENES.push(scene)});
   LOGIN_SCRIPT_LIBRARY_READY=true;
   if(!$("s-auth").hidden)startLoginScene();
  }).catch(function(error){LOGIN_SCRIPT_LIBRARY_READY=true;console.warn("登录页剧本库暂不可用，继续展示内置样本。",error)});
