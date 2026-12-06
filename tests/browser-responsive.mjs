@@ -753,15 +753,15 @@ try {
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
   assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场次','内外景','地点','时间','画幅','帧率'], 'first storyboard row must be the six-field scene bar')
+  await page.locator('#sb-add').click()
+  await page.waitForTimeout(1_200)
+  assert.equal(qaState.materialCreates.length, 1, 'empty storyboard rows must not create a cloud material')
   await page.locator('#sb-rows .sb-scene [aria-label="内外景"]').selectOption('外景')
   const sceneFrameRate = page.locator('#sb-rows .sb-scene [aria-label="帧率"]')
   assert.deepEqual((await sceneFrameRate.locator('option').evaluateAll(nodes => nodes.map(node => node.value))).filter(Boolean),
     ['12 fps','16 / 18 fps','23.976 fps / 24 fps','25 fps','29.97 fps / 30 fps','48 fps','50 fps','59.94 fps / 60 fps','120 fps','240 fps'],
     'scene frame-rate selector must expose only the requested numeric frame-rate labels')
   await sceneFrameRate.selectOption('23.976 fps / 24 fps')
-  await page.locator('#sb-add').click()
-  await page.waitForTimeout(1_200)
-  assert.equal(qaState.materialCreates.length, 1, 'empty storyboard rows must not create a cloud material')
   assert.equal(await page.locator('#sb-rows .sb-scene').count(), 1, 'a new storyboard must begin with one scene bar')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').count(), 1, 'adding a shot must create one normal storyboard row')
   assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
@@ -808,6 +808,8 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.mode, 'normal')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].type, 'scene')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[2], '旧矿区外沿', 'scene details must persist with the scene bar')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[1], '外景', 'scene interior/exterior selection must persist')
+  assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[5], '23.976 fps / 24 fps', 'scene frame-rate selection must persist')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][1].values[5], '镜头内容 QA', 'shot content must map to the correct normal field')
   assert.equal(await page.locator('#sb-export-format').count(), 0, 'storyboard export format must not occupy permanent toolbar space')
   await page.evaluate(() => { window.__sbPrintCalled = false; window.print = () => { window.__sbPrintCalled = true } })
