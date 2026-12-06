@@ -452,7 +452,7 @@ function startLoginScene(){
  var heading=document.createElement("p");heading.className="login-screenplay-heading";box.appendChild(heading);
  var bodyNodes=paragraphs.map(function(){var p=document.createElement("p");p.className="login-screenplay-action";box.appendChild(p);return p});
  var tasks=[{node:heading,text:scene.heading}].concat(paragraphs.map(function(text,index){return{node:bodyNodes[index],text:text}}));
- var taskIndex=0,charIndex=0,chars=[],cursor=null;
+ var taskIndex=0,charIndex=0,chars=[],cursor=null,rhythmCount=0,rhythmPauseAt=7+Math.floor(Math.random()*6);
  function removeCursor(){if(cursor&&cursor.parentNode)cursor.remove();cursor=null}
  function typeNext(){
   if(taskIndex>=tasks.length){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
@@ -462,7 +462,7 @@ function startLoginScene(){
    removeCursor();
    var ch=chars[charIndex++];task.node.appendChild(document.createTextNode(ch));
    cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
-   var pause=/[。！？；：]/.test(ch)?624+Math.floor(Math.random()*216):/[，、]/.test(ch)?312+Math.floor(Math.random()*132):/[“”‘’（）]/.test(ch)?180+Math.floor(Math.random()*96):54+Math.floor(Math.random()*32);
+   var pause=/[。！？；：]/.test(ch)?749+Math.floor(Math.random()*260):/[，、]/.test(ch)?375+Math.floor(Math.random()*160):/[“”‘’（）]/.test(ch)?216+Math.floor(Math.random()*116):65+Math.floor(Math.random()*39);\n   if(/[。！？；：，、]/.test(ch)){rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}else if(!/\\s/.test(ch)&&++rhythmCount>=rhythmPauseAt){pause+=150+Math.floor(Math.random()*130);rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
   if(taskIndex===tasks.length-1){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
