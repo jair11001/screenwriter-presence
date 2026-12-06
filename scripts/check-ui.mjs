@@ -415,7 +415,7 @@ assert.equal(screenplayLibrary.scenes.length, 20, 'the unified screenplay librar
 assert.equal(new Set(screenplayLibrary.scenes.map(scene => scene.title)).size, 13, 'the unified screenplay library must contain thirteen films');
 assert.ok(!screenplayLibrary.scenes.some(scene => scene.title === '《卧虎藏龙》'), 'the unified screenplay library must exclude 《卧虎藏龙》');
 assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《阳光灿烂的日子》'].every(title => screenplayLibrary.scenes.some(scene => scene.title === title)), 'all five retained legacy films must be migrated into the unified JSON library');
-assert.equal(screenplayLibrary.scenes.filter(scene => scene.writer).length, 10, 'the ten newly supplied screenplay excerpts must retain their writer credits');
+assert.equal(screenplayLibrary.scenes.filter(scene => scene.writer).length, 15, 'all screenplay excerpts with supplied writer credits must retain their attribution');
 assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
