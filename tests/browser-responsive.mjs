@@ -184,7 +184,7 @@ try {
   assert.equal(await mobileEntryPage.locator('.login-brand').isVisible(), false,
     'mobile login must not render the desktop screenplay and brand column')
   assert.equal(await mobileEntryPage.locator('.login-mobile-brand h1').textContent(), '编剧在场', 'mobile login must show the compact brand identity');
-  assert.equal(await mobileEntryPage.locator('.login-mobile-brand p').innerText(), '剧本·分镜·创投·制片\\n专业创作平台', 'mobile login must retain the two-line platform description');
+  assert.equal(await mobileEntryPage.locator('.login-mobile-brand p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'mobile login must retain the two-line platform description');
   assert.equal(await mobileEntryPage.locator('#typ > p').count(), 0,
     'mobile login must not create screenplay text or run the typing effect')
   assert.equal(await mobileEntryPage.locator('#fg').count(), 0,
@@ -226,7 +226,7 @@ try {
   assert.equal(await page.locator('.login-brand-intro').count(), 0, 'the explanatory login paragraph must be removed');
   assert.equal(await page.locator('.login-scene-meta span').count(), 2, 'login screenplay panel must show the film title and typing label');
   assert.equal(await page.locator('.login-brand-copy h1').textContent(), '编剧在场', 'desktop brand copy must sit in the right screenplay panel');
-  assert.equal(await page.locator('.login-brand-copy p').innerText(), '剧本·分镜·创投·制片\\n专业创作平台', 'desktop brand promise must use the requested two-line platform description');
+  assert.equal(await page.locator('.login-brand-copy p').innerText(), '剧本·分镜·创投·制片\n专业创作平台', 'desktop brand promise must use the requested two-line platform description');
   assert.equal(await page.locator('#typ.is-typing').count(), 1, 'screenplay typing must expose a dedicated live caret state');
   assert.equal(await page.locator('.login-scene-footer').count(), 0, 'login scene footer label must be removed');
   assert.equal(await page.locator('#login-film-title').textContent().then(text => /场景选读|随机选读/.test(text)), false, 'login scene title must not include selection labels');
@@ -420,7 +420,7 @@ try {
       buildDoc(kind,{v:2,k:kind,f:old,l:[]},{name:title,hint:meta.hint,templateId:title,renderer:meta.renderer})
       const visible = Array.from(pa.querySelectorAll('[data-field], [contenteditable="true"]'))
         .filter(node => !node.closest('.it')).map(node => node.innerText || node.value || '')
-        .join('\\n')
+        .join('\n')
       return {title,missing:old.filter(value => !visible.includes(value))}
     })
   }, projectTemplateCases)
