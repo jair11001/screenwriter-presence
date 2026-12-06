@@ -77,13 +77,13 @@ assert.ok(library.books.every(book => book.title && book.author && book.coreConc
 assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
 assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
 assert.equal(new Set(library.books.map(book => book.title + "|" + book.author)).size, library.books.length, "book title/author pairs must be unique");
-assert.equal(library.writers.length, 40, "screenwriting library must contain 40 curated writer profiles");
+assert.equal(library.writers.length, 50, "screenwriting library must contain 50 curated writer profiles");
 assert.equal(new Set(library.writers.map(writer => writer.name)).size, library.writers.length, "writer names must be unique");
 assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields without repeated profile disclaimers");
 assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\//.test(source.url)), "library source index must contain titled HTTPS references");
 
-assert.equal(library.modules.length, 4, "library contains four practical resource modules after process records are consolidated into script texts");
-assert.equal(library.modules.find(module => module.id === "scriptTexts").items.length, 9, "script texts include all four former process-archive records");
+assert.equal(library.modules.length, 2, "library retains only the two active practical resource modules");
+assert.equal(library.modules.some(module => ["scriptTexts","narrativeTools"].includes(module.id)), false, "retired script archive and narrative analysis modules must be removed");
 assert.equal(library.modules.some(module => module.id === "processArchives"), false, "process archives must not remain as a separate library module");
 assert.equal(library.modules.find(module => module.id === "formatTools").name, "剧本写作示范", "format tools are presented as screenplay-writing examples");
 assert.ok(!library.modules.some(module => module.id === "industryLinks"), "industry-link module is removed");
