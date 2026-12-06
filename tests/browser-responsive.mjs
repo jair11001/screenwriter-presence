@@ -248,6 +248,24 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
+  const paperEntrance = await page.locator('.login-scene-panel').evaluate(node => {
+    const style = getComputedStyle(node)
+    const fiber = getComputedStyle(node, '::before')
+    const grain = getComputedStyle(node, '::after')
+    return {
+      animationName: style.animationName,
+      animationDuration: style.animationDuration,
+      background: style.backgroundImage,
+      fiber: fiber.backgroundImage,
+      grain: grain.backgroundImage,
+      grainSize: grain.backgroundSize
+    }
+  })
+  assert.equal(paperEntrance.animationName, 'loginPaperReveal', 'A4 paper must reveal with its own entrance animation')
+  assert.equal(paperEntrance.animationDuration, '0.8s', 'A4 paper reveal must last approximately 0.8 seconds')
+  assert.match(paperEntrance.background, /repeating-linear-gradient/, 'A4 paper must retain visible matte fiber texture')
+  assert.match(paperEntrance.fiber, /repeating-linear-gradient/, 'paper texture must use dry fiber-like strands')
+  assert.match(paperEntrance.grainSize, /7px 9px/, 'paper pulp grain must be fine and sparse, not oily dense noise')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
@@ -307,13 +325,15 @@ try {
        width: rect.width,
        height: rect.height,
        panelHeight: node.parentElement.getBoundingClientRect().height,
-       mask: style.maskImage || style.webkitMaskImage
+       mask: style.maskImage || style.webkitMaskImage,
+       filter: style.filter
      }
    })
    assert.ok(loginPoster.src.startsWith('/fengmian/'), 'login must load a real WebP poster from the fengmian asset directory')
    assert.notEqual(loginPoster.display, 'none', 'desktop login poster must not be hidden by CSS')
    assert.equal(loginPoster.visibility, 'visible', 'desktop login poster must remain visible')
    assert.ok(loginPoster.opacity >= 0.51 && loginPoster.opacity <= 0.53, 'desktop login poster must remain subdued like an aged film print')
+   assert.match(loginPoster.filter, /grayscale\\(0\\.48\\).*sepia\\(0\\.24\\).*contrast\\(1\\.08\\)/, 'login poster must carry a stronger aged-film treatment without losing the poster composition')
    assert.ok(loginPoster.width > 100 && loginPoster.height >= loginPoster.panelHeight * 0.95, 'desktop login poster must cover the A4 page so the full poster composition can fade downward')
    assert.match(loginPoster.mask, /gradient/i, 'login poster must fade smoothly into the A4 paper')
    assert.match(loginPoster.mask, /85%/, 'login poster must remain subtly visible through roughly 85% of the A4 sheet')
