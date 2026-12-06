@@ -23,7 +23,7 @@ const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 function historyVersionLabel(number:number,at:Date,title:string,category:string){
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(at)
   const values=Object.fromEntries(parts.map(part=>[part.type,part.value])) as Record<string,string>
-  const safeTitle=String(title||'未命名内容').replace(/[\\/:*?<>|]/g,'-').replace(/\"/g,'-').trim()||'未命名内容'
+  const safeTitle=String(title||'未命名内容').split(String.fromCharCode(92)).join('-').split('/').join('-').split(':').join('-').split('*').join('-').split('?').join('-').split('<').join('-').split('>').join('-').split('|').join('-').split(String.fromCharCode(34)).join('-').replace(/\s+/g,' ').trim()||'未命名内容'
   return `第${number}版(${values.year}.${values.month}.${values.day}-${values.hour}:${values.minute})${safeTitle}-${category}`
 }
 async function projectCreationQuotaResponse(c: any) {
