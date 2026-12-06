@@ -299,6 +299,46 @@ app.get('/api/admin/metrics', async c => {
     latestProjectUpdate:row.latest_project_update
   })
 })
+app.get('/api/admin/metrics/:section', async c => {
+  if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
+  const section=c.req.param('section')
+  const limit=100
+  let items:Record<string,unknown>[]=[]
+  let total=0
+  if(section==='online'){
+    items=await sqlFor(c.env)`select u.email,u.professional_identity,u.role,p.last_seen_at from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '5 minutes' and u.deleted_at is null and u.status='active' order by p.last_seen_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '5 minutes' and u.deleted_at is null and u.status='active'`
+    total=Number(count[0]?.total??0)
+  }else if(section==='users'){
+    items=await sqlFor(c.env)`select email,professional_identity,role,status,created_at from users where deleted_at is null order by created_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from users where deleted_at is null`
+    total=Number(count[0]?.total??0)
+  }else if(section==='projects'){
+    items=await sqlFor(c.env)`select p.title,p.project_type,p.status,u.email as owner_email,p.updated_at from projects p join users u on u.id=p.owner_id where p.deleted_at is null and u.deleted_at is null order by p.updated_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from projects p join users u on u.id=p.owner_id where p.deleted_at is null and u.deleted_at is null`
+    total=Number(count[0]?.total??0)
+  }else if(section==='materials'){
+    items=await sqlFor(c.env)`select m.title,m.material_type,m.status,p.title as project_title,u.email as owner_email,m.updated_at from creative_materials m join projects p on p.id=m.project_id join users u on u.id=p.owner_id where m.deleted_at is null and p.deleted_at is null and u.deleted_at is null order by m.updated_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from creative_materials m join projects p on p.id=m.project_id join users u on u.id=p.owner_id where m.deleted_at is null and p.deleted_at is null and u.deleted_at is null`
+    total=Number(count[0]?.total??0)
+  }else if(section==='revisions'){
+    items=await sqlFor(c.env)`select r.version_label,r.revision_number,m.title as material_title,p.title as project_title,u.email as owner_email,r.created_at from document_revisions r join projects p on p.id=r.project_id left join creative_materials m on m.id=r.material_id left join users u on u.id=r.created_by where p.deleted_at is null order by r.created_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from document_revisions r join projects p on p.id=r.project_id where p.deleted_at is null`
+    total=Number(count[0]?.total??0)
+  }else if(section==='workbench'){
+    items=await sqlFor(c.env)`select w.tool_key,u.email as owner_email,pg_column_size(w.payload)::text as payload_bytes,w.updated_at from workbench_tool_data w join users u on u.id=w.user_id where u.deleted_at is null order by w.updated_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from workbench_tool_data w join users u on u.id=w.user_id where u.deleted_at is null`
+    total=Number(count[0]?.total??0)
+  }else if(section==='snapshots'){
+    items=await sqlFor(c.env)`select r.tool_key,u.email as owner_email,r.revision_number,pg_column_size(r.payload)::text as payload_bytes,r.created_at,r.expires_at from workbench_tool_revisions r join users u on u.id=r.user_id where u.deleted_at is null and r.expires_at>now() order by r.created_at desc limit 100`
+    const count=await sqlFor(c.env)`select count(*)::int as total from workbench_tool_revisions r join users u on u.id=r.user_id where u.deleted_at is null and r.expires_at>now()`
+    total=Number(count[0]?.total??0)
+  }else if(section==='database'){
+    items=await sqlFor(c.env)`select relname as table_name,n_live_tup::text as estimated_rows,pg_relation_size(relid)::text as table_bytes,pg_indexes_size(relid)::text as index_bytes,pg_total_relation_size(relid)::text as total_bytes from pg_stat_user_tables order by pg_total_relation_size(relid) desc limit 50`
+    total=items.length
+  }else return c.json({error:'统计明细类型不存在'},404)
+  return c.json({section,total,items,limit,hasMore:total>items.length})
+})
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
   const rows=await sqlFor(c.env)`select u.id,u.email,u.role,u.professional_identity,u.status,u.project_limit,u.referral_reward_count,u.admin_bonus,u.referral_code,u.created_at,u.updated_at,count(p.id)::int as project_count,greatest(u.project_limit-count(p.id),0)::int as remaining_project_slots,coalesce((select sum(pg_column_size(w.payload)) from workbench_tool_data w where w.user_id=u.id),0)::bigint as workbench_bytes,coalesce((select sum(pg_column_size(m.content_json)+pg_column_size(m.plain_text)) from creative_materials m join projects p2 on p2.id=m.project_id where p2.owner_id=u.id and p2.deleted_at is null and m.deleted_at is null),0)::bigint as material_content_bytes from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.deleted_at is null group by u.id order by u.created_at desc`
