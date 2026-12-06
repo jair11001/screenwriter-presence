@@ -43,6 +43,7 @@ const requiredCacheRules = [
   '/data/submissions-weekly.json',
   '/data/production-templates.json',
   '/data/pitch-config.json',
+  '/data/achievement-awards.json',
 ]
 for (const path of requiredCacheRules) {
   if (!headerTemplate.includes(path + '\n  Cache-Control:')) {
@@ -78,6 +79,7 @@ await Promise.all([
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
+await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 
 const publicFestivalIndexPath = resolve(output, 'data/film-festivals-index.json')
 const publicFestivalIndex = JSON.parse(await readFile(publicFestivalIndexPath, 'utf8'))
@@ -158,6 +160,14 @@ if (publicDetailFiles.filter(name => name.endsWith('.json')).length !== 65) {
 }
 if (await readFile(resolve(output, 'data', 'film-festivals.json'), 'utf8').then(() => true).catch(() => false)) {
   throw new Error('The monolithic public festival archive must not be shipped.')
+}
+
+for (const file of ['terms.html', 'privacy.html']) {
+  const source = await readFile(resolve(root, 'public/legal', file), 'utf8')
+  const published = await readFile(resolve(output, 'legal', file), 'utf8')
+  if (source !== published || !published.includes('运营主体：编剧在场')) {
+    throw new Error('The published legal page is missing or does not identify 编剧在场 as the operator: ' + file)
+  }
 }
 
 const builtHtml = await readFile(resolve(output, 'index.html'), 'utf8')
