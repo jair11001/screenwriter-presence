@@ -22,6 +22,8 @@ app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && con
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
 const enc = new TextEncoder()
 const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
+const TERMS_POLICY_VERSION = '2026-12-06-v1'
+const PRIVACY_POLICY_VERSION = '2026-12-06-v1'
 // Neon Free currently includes 1 GB of Postgres storage per project.
 // This provider default can be overridden for a different plan with ADMIN_STORAGE_LIMIT_BYTES.
 const NEON_FREE_DATABASE_LIMIT_BYTES = 1_000_000_000
@@ -98,14 +100,18 @@ app.get('/api/health', async c => {
 app.post('/api/auth/register', async c => {
   let stage = 'parse_request'
   try {
-    const body = await c.req.json<{email?:string;password?:string;professionalIdentity?:string}>()
+    const body = await c.req.json<{email?:string;password?:string;professionalIdentity?:string;termsAccepted?:boolean;privacyAccepted?:boolean;termsVersion?:string;privacyVersion?:string}>()
     const email = body.email?.trim().toLowerCase() ?? ''
     const password = body.password ?? ''
     const professionalIdentity = body.professionalIdentity ?? ''
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || password.length > 200)
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 10 || password.length > 200)
       return c.json({error:'请输入有效邮箱，密码长度须为 10–200 位'},400)
     if (!['在职编剧','老师','学生'].includes(professionalIdentity))
       return c.json({error:'请选择身份：在职编剧、老师或学生'},400)
+    if (body.termsAccepted !== true || body.privacyAccepted !== true)
+      return c.json({error:'注册前请阅读并同意《用户服务协议》和《隐私政策》'},400)
+    if (body.termsVersion !== TERMS_POLICY_VERSION || body.privacyVersion !== PRIVACY_POLICY_VERSION)
+      return c.json({error:'协议版本已更新，请刷新页面后重新阅读并确认'},409)
     stage = 'database_lookup'
     const sql = sqlFor(c.env)
     const exists = await sql`select id from users where email = ${email} limit 1`
@@ -117,9 +123,18 @@ app.post('/api/auth/register', async c => {
     stage = 'password_hash_encode'
     stage = 'database_insert'
     const role='user'
-    const rows = await sql`insert into users(email,password_hash,password_salt,role,professional_identity) values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity}) returning id,email,role,professional_identity,status,project_limit,token_version,created_at`
+    const rows = await sql`with new_user as (
+      insert into users(email,password_hash,password_salt,role,professional_identity,project_limit)
+      values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity},3)
+      returning id,email,role,professional_identity,status,project_limit,token_version,created_at
+    ), accepted_policy as (
+      insert into user_consents(user_id,terms_version,privacy_version,source)
+      select id,${TERMS_POLICY_VERSION},${PRIVACY_POLICY_VERSION},'registration' from new_user
+      returning user_id
+    )
+    select u.* from new_user u join accepted_policy a on a.user_id=u.id`
     const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number}
-    if (!user?.id) throw new Error('User insert returned no row')
+    if (!user?.id) throw new Error('User insert or consent record returned no row')
     stage = 'token_sign'
     const token = await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
     return c.json({user:{...user,professionalIdentity:user.professional_identity},token},201)
@@ -226,7 +241,7 @@ app.get('/api/admin/metrics', async c => {
     workbenchCount:Number(row.workbench_count??0),workbenchHistoryCount:Number(row.workbench_history_count??0),projectTypeBreakdown:row.project_type_breakdown??{},
     storageEstimateBasis:'数据库实际占用来自 pg_database_size；容量换算按每个中文字符预留24字节，保守计入正文与结构化内容的重复存储、最多两份历史版本及数据库开销，属于容量估算而非可写入字数承诺。ADMIN_STORAGE_LIMIT_BYTES 可用正整数覆盖套餐容量，unlimited 表示无固定存储上限；未配置时按 Neon Free 当前 1 GB / 项目的免费额度估算。',
     registrationCapacityBasis:'预计注册容量按 Neon 数据库存储额度计算：统计用户及其项目、材料、场次、人物、历史版本、工作区等账户数据表（含索引）占用，除以当前注册人数得到人均占用，再增加 50% 安全余量且每人最低预留 64 KiB。该数字是基于当前使用习惯的保守存储估算，不是供应商承诺的并发人数，也不代表注册接口会自动关闭。Cloudflare Workers 免费版另有每日请求额度，需结合实际访问量观察。',
-    projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；每个账户配额由管理员单独设置，系统上限为6个。',
+    projectQuotaBasis:'活跃账户的项目配额之和减去当前未删除项目数；新注册账户默认3个项目，历史账户保留原有配额，管理员可在1至6个范围内单独调整。',
     latestProjectUpdate:row.latest_project_update
   })
 })
@@ -307,7 +322,7 @@ app.post('/api/projects', async c => {
     where n.count < least(u.project_limit,6)
     returning id,title,project_type,status,target_words,created_at,updated_at
   ) select * from inserted`
-  if(!rows.length)return c.json({error:'每个账户最多创建6个项目，删除已有项目后可继续创建',code:'PROJECT_LIMIT'},403)
+  if(!rows.length)return c.json({error:'已达到当前账户的项目数量上限，删除已有项目或联系管理员调整额度后可继续创建',code:'PROJECT_LIMIT'},403)
   const project=rows[0] as {id:string}
 
   return c.json({project},201)
