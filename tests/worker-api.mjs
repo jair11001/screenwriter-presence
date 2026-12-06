@@ -312,7 +312,7 @@ const adminSql = async (strings, ...values) => {
   const query = strings.join('?')
   if (query.includes('select email,role,status,token_version from users')) return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
   if (query.includes('select u.id,u.email,u.role,u.professional_identity,u.status')) return [{id:userId,email:'admin@example.com',role:'admin',professional_identity:'老师',status:'active',project_limit:6,referral_reward_count:0,admin_bonus:0,referral_code:'ADMINCODE123',project_count:2,remaining_project_slots:4,workbench_bytes:2048,material_content_bytes:4096,created_at:updatedAt}]
-  if (query.includes('update users set status=') && query.includes('professional_identity=coalesce')) return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:values[5],status:'active',project_limit:6,referral_reward_count:1,admin_bonus:2,token_version:1}]
+  if (query.includes('update users set status=') && query.includes('professional_identity=coalesce')) { const limit=values[1]==null?6:Number(values[1]); return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:values[5]??'学生',status:values[0]==='disabled'?'disabled':'active',project_limit:Math.max(4,limit),referral_reward_count:1,admin_bonus:Math.max(0,limit-4),token_version:1}] }
   if (query.includes('update users set status=')) return [{id:projectId,email:'writer@example.com',role:'user',professional_identity:'学生',status:'disabled',project_limit:20,token_version:1}]
   if (query.includes('pg_database_size(current_database())')) return [{total_users:12,active_users:11,total_project_quota:30,total_projects:25,active_account_projects:25,total_materials:80,total_revisions:140,online_users:3,database_bytes:'104857600',account_data_bytes:'1200000',projects_table_bytes:'2048',materials_table_bytes:'4096',scenes_table_bytes:'8192',workbench_table_bytes:'1024',workbench_revisions_table_bytes:'512',material_content_bytes:'3000',scene_content_bytes:'4000',workbench_payload_bytes:'700',workbench_count:12,workbench_history_count:9,project_type_breakdown:{'电影':12,'纪录片':3},latest_project_update:updatedAt}]
   if (query.includes('insert into user_presence')) return [{user_id:userId,last_seen_at:updatedAt}]
@@ -370,7 +370,7 @@ assert.equal(identityUpdateResponse.status,200,'administrator can update a regis
 assert.equal((await identityUpdateResponse.json()).user.professional_identity,'在职编剧')
 const adminQuotaUpdate=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({projectLimit:10})},{...envBase,__testSql:adminSql})
 assert.equal(adminQuotaUpdate.status,200,'administrator can increase a normal account to ten projects')
-assert.equal((await adminQuotaUpdate.json()).user.project_limit,6,'mock keeps earned invitation quota and admin grant independently represented')
+assert.equal((await adminQuotaUpdate.json()).user.project_limit,10,'administrator can set a total quota of ten including earned referral and admin bonuses')
 const tooHighQuota=await app.request('/api/admin/users/'+projectId,{method:'PATCH',headers:adminHeaders,body:JSON.stringify({projectLimit:11})},{...envBase,__testSql:adminSql})
 assert.equal(tooHighQuota.status,400,'administrator cannot exceed ten projects')
 
