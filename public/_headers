@@ -24,3 +24,9 @@
 
 /data/submissions-weekly.json
   Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
+
+/data/production-templates.json
+  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
+
+/data/pitch-config.json
+  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
