@@ -19,9 +19,9 @@
  <div class="login-layout">
   <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
   <section class="login-brand" aria-label="编剧在场专业创作平台">
-   <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
+   <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
    <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
-    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
+    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
     <h3 id="at">继续您的创作</h3><div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
     <form id="af" novalidate><label for="em">邮箱</label><input class="in" id="em" type="email" autocomplete="email" required><label for="pw">密码</label><div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div><div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div><div class="err" id="ae" role="alert"></div><button class="btn pri" id="ab" type="submit">登录并进入创作空间</button></form><div class="demo">建议PC端登录·创作内容加密至个人云端·请及时导出保存</div>
    </div></div></aside>
@@ -71,7 +71,7 @@
  <header class="top">
   <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
   <div class="st" id="st" data-s="synced"><i></i><span>已同步</span></div>
-  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存版本</button><button class="btn" id="hv">历史版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出与交付</button>
+  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存</button><button class="btn" id="hv">历史版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出</button>
  </header>
  <aside class="side" id="mats" aria-label="材料目录"></aside>
  <div class="stage"><div class="beam" style="opacity:.5"></div>
@@ -365,20 +365,23 @@ function startLoginScene(){
  var heading=document.createElement("p");heading.className="login-screenplay-heading";box.appendChild(heading);
  var bodyNodes=paragraphs.map(function(){var p=document.createElement("p");p.className="login-screenplay-action";box.appendChild(p);return p});
  var tasks=[{node:heading,text:scene.heading}].concat(paragraphs.map(function(text,index){return{node:bodyNodes[index],text:text}}));
- var taskIndex=0,charIndex=0,chars=[];
+ var taskIndex=0,charIndex=0,chars=[],cursor=null;
+ function removeCursor(){if(cursor&&cursor.parentNode)cursor.remove();cursor=null}
  function typeNext(){
-  if(taskIndex>=tasks.length){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
+  if(taskIndex>=tasks.length){removeCursor();LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
   var task=tasks[taskIndex];
   if(!chars.length)chars=Array.from(task.text);
   if(charIndex<chars.length){
-   var ch=chars[charIndex++];task.node.textContent+=ch;
-   var pause=/[。！？；：]/.test(ch)?300:/[，、]/.test(ch)?155:/[“”‘’（）]/.test(ch)?95:16+Math.floor(Math.random()*13);
+   removeCursor();
+   var ch=chars[charIndex++];task.node.appendChild(document.createTextNode(ch));
+   cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
+   var pause=/[。！？；：]/.test(ch)?520+Math.floor(Math.random()*180):/[，、]/.test(ch)?260+Math.floor(Math.random()*110):/[“”‘’（）]/.test(ch)?150+Math.floor(Math.random()*80):58+Math.floor(Math.random()*55);
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
-  taskIndex++;charIndex=0;chars=[];
-  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?280:160);
+  removeCursor();taskIndex++;charIndex=0;chars=[];
+  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?420:260);
  }
- LOGIN_SCENE_TIMER=setTimeout(typeNext,180);
+ LOGIN_SCENE_TIMER=setTimeout(typeNext,420);
 }
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
@@ -1977,7 +1980,7 @@ $("sv").onclick=function(){
 };
 $("ex").onclick=function(){
  var choices=ST.kind==="storyboard"?'<button class="on" data-f="csv">CSV 分镜头表（Excel）</button><button data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>':ST.kind==="script"?'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button>'+(['电影','短片','电视剧','网络剧','网络微短剧','动画'].indexOf(ST.proj.type)>=0?'<button data-f="fdx">Final Draft（FDX）</button>':'')+'<button data-f="txt">纯文本（TXT）</button>':'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>';
- modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of">'+choices+'</div><p class="mute">'+(ST.kind==="script"?esc(ST.proj.type)+"正文按对应类型的单元结构导出；不同项目类型的字段标签与正文提示会保留。":"电影文学剧本采用 A4、宋体正文、小四号、1.5 倍行距、场景标题加粗、页脚居中页码。")+'投稿前请按实际交付要求核对格式。</p><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
+ modal('<h3>导出</h3><label>格式</label><div class="opt" id="of">'+choices+'</div><p class="mute">'+(ST.kind==="script"?esc(ST.proj.type)+"正文按对应类型的单元结构导出；不同项目类型的字段标签与正文提示会保留。":"电影文学剧本采用 A4、宋体正文、小四号、1.5 倍行距、场景标题加粗、页脚居中页码。")+'投稿前请按实际交付要求核对格式。</p><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
  $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b===e.target)})};
  $("xg").onclick=function(){var format=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="正在生成…";flush().then(function(){return A().export(ST.proj.id,{format:format})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}
 };
