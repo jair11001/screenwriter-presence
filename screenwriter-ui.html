@@ -385,7 +385,7 @@ function renderScreenwritingLibrary(data){
  var rightsModule=modulesById.rightsResources||null;
  function appendLibraryModuleContent(panel,module){
   function appendResourceLink(target,resource){if(!resource||!resource.url||!claimLibrarySource(resource.url))return;var a=document.createElement("a");a.className="library-inline-source";a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.label||"访问官方网站")+" ↗";target.appendChild(a)}
-  (module.items||[]).forEach(function(item,index){
+  (module.items||[]).forEach(function(item){
    var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-module-body";body.innerHTML=(item.summary?'<p>'+esc(item.summary)+'</p>':"")+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");var itemUrl=item.sourceUrl||item.websiteUrl||item.url;if(itemUrl)appendResourceLink(body,{url:itemUrl,label:item.sourceLabel||"访问官方网站"});(item.resources||[]).forEach(function(resource){appendResourceLink(body,resource)});
@@ -403,7 +403,7 @@ function renderScreenwritingLibrary(data){
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
  var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>政策、审查、合同</h3></div>';policyPanel.appendChild(pHead);
  var policyGroups=[];policies.forEach(function(doc){var group=policyGroups.find(function(x){return x.name===doc.category});if(!group){group={name:doc.category,items:[]};policyGroups.push(group)}group.items.push(doc)});
- policyGroups.forEach(function(group,index){
+ policyGroups.forEach(function(group){
   var section=document.createElement("section");section.className="library-category-block";
   var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<h4>'+esc(group.name)+'</h4><small>'+group.items.length+' 项资料</small>';section.appendChild(heading);
   var grid=document.createElement("div");grid.className="library-policy-grid";
@@ -425,14 +425,13 @@ function renderScreenwritingLibrary(data){
  var bookPanel=document.createElement("section");bookPanel.className="library-panel";bookPanel.dataset.panel="books";bookPanel.hidden=true;
  var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作方法</h3></div>';bookPanel.appendChild(bHead);
  var bookGroups=["中国","世界"];
- bookGroups.forEach(function(group,index){
-  var bookIndex=0;var items=books.filter(function(book){return book.group===group});
+ bookGroups.forEach(function(group){
+  var items=books.filter(function(book){return book.group===group});
   if(!items.length)return;
   var section=document.createElement("section");section.className="library-book-group";section.dataset.search=group;
   var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<h4>'+group+'剧作方法</h4><small>'+items.length+' 本</small>';section.appendChild(heading);
   var bookGrid=document.createElement("div");bookGrid.className="library-book-grid";
   items.forEach(function(book){
-   bookIndex++;
    var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.group+" "+book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-book-body";var showBookSource=claimLibrarySource(book.sourceUrl);body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div>'+(showBookSource?'<a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>':"");card.appendChild(body);bookGrid.appendChild(card);
@@ -442,7 +441,7 @@ function renderScreenwritingLibrary(data){
  var writerPanel=document.createElement("section");writerPanel.className="library-panel";writerPanel.dataset.panel="writers";writerPanel.hidden=true;
  var wHead=document.createElement("header");wHead.className="library-section-head";wHead.innerHTML='<div><h3>代表性编剧人物</h3></div>';writerPanel.appendChild(wHead);
  var writerGroups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
- writerGroups.forEach(function(group,index){
+ writerGroups.forEach(function(group){
   var people=writers.filter(function(w){return w.group===group});if(!people.length)return;
   var section=document.createElement("section");section.className="library-writer-group";section.dataset.search=(group+" "+people.map(function(w){return w.name+" "+w.representativeWorks+" "+w.method+" "+w.introduction}).join(" ")).toLowerCase();
   var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<h4>'+esc(group)+'</h4><small>'+people.length+' 位编剧</small>';section.appendChild(heading);
