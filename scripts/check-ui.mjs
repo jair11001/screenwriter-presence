@@ -320,7 +320,7 @@ assert.ok(html.includes('if(!v||!String(v).trim())return;') && html.includes('li
 assert.ok(html.includes('var rawBlocks=model.b||[],blocks=rawBlocks.filter(function(x){return x[0]==="pb"||String(x[1]||"").trim()})'), 'script exports must omit unfilled paragraphs')
 assert.ok(html.includes('if(summary&&summary.trim())') && !html.includes('请先填写投稿梗概（300—500字）。'), 'PDF exports must not generate a placeholder synopsis')
 assert.ok(html.includes('var hiddenEmpty=[];[].forEach.call(pa.children'), 'PDF script exports must hide empty editor paragraphs')
-assert.ok(html.includes('new Array(5).fill("")') && html.includes('rows[0].map(function(){return\'<w:gridCol') && html.includes('download(name+"_分镜头表.xlsx"'), 'storyboard exports must include scene rows and all field headers without an escaped BOM prefix')
+assert.ok(html.includes('new Array(5).fill("")') && html.includes('rows[0].map(function(){return\'<w:gridCol') && html.includes('sbDownload(name+"_分镜头表.xlsx"') && html.includes('sbDownload(name+"_分镜头表.docx"'), 'storyboard exports must include scene rows and all field headers without an escaped BOM prefix')
 assert.ok(html.includes('const BASE=(location.hostname==="localhost"||location.hostname==="127.0.0.1")?"http://127.0.0.1:8787":location.origin'), 'production API calls must use the same Pages origin and local development must use the local Worker')
 assert.ok(!html.includes('https://screenwriter-presence-api.shanshifilm.workers.dev'), 'the browser must not connect directly to the workers.dev API hostname')
 assert.ok(apiProxy.includes('https://screenwriter-presence-api.shanshifilm.workers.dev') && apiProxy.includes('new URL(incoming.pathname + incoming.search, API_ORIGIN)'), 'Pages Function must safely proxy the full API path and query to the Worker')
