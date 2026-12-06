@@ -1000,7 +1000,7 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 .login-screenplay[data-length="short"]{font-size:clamp(13px,1.08vw,15px);line-height:1.86}
 .login-screenplay[data-length="medium"]{font-size:clamp(12px,1vw,14px);line-height:1.82}
 .login-screenplay[data-length="long"]{font-size:12px;line-height:1.78}
-.login-screenplay p{margin:0 0 10px;min-height:0;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict}
+.login-screenplay p{margin:0;min-height:0;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict}
 .login-screenplay-heading{color:#d8c49a}
 .login-screenplay-action{padding-left:2em}
 .login-scene-footer{margin-top:18px;color:rgba(232,228,216,.32);font:10px var(--sans);letter-spacing:.18em}
