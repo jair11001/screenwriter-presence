@@ -37,7 +37,7 @@
 
 <section id="s-auth" hidden>
  <div class="login-layout">
-  <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
+  <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><img id="login-film-poster" class="login-scene-poster" alt="" aria-hidden="true" hidden><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
   <section class="login-brand" aria-label="编剧在场专业创作平台">
    <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
    <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
@@ -380,6 +380,33 @@ $("af").addEventListener("submit",async function(e){
  }finally{b.disabled=false;b.removeAttribute("aria-busy");b.textContent=label;form.removeAttribute("aria-busy")}
 });
 var CLASSIC_SCENES=[];
+var LOGIN_FILM_WRITERS={
+ "《阳光灿烂的日子》":"姜文",
+ "《牯岭街少年杀人事件》":"杨德昌、杨顺清、赖铭堂",
+ "《悲情城市》":"吴念真、朱天文",
+ "《霸王别姬》":"芦苇、李碧华",
+ "《小城之春》":"李天济"
+};
+var LOGIN_FILM_POSTERS={
+ "《白鹿原》":["bailuyuan-01.webp","bailuyuan-02.webp","bailuyuan-03.webp"],
+ "《霸王别姬》":["bawang-01.WEBP","bawang-02.webp","bawang-03.webp"],
+ "《悲情城市》":["beiqing-01.WEBP","beiqing-02.WEBP","beiqing-03.WEBP"],
+ "《大象席地而坐》":["daxiang-01.WEBP","daxiang-02.webp","daxiang-03.webp"],
+ "《寄生虫》":["jishengchong-01.WEBP","jishengchong-02.WEBP","jishengchong-03.WEBP"],
+ "《孔雀》":["kongque-01.webp","kongque-02.webp","kongque-03.webp"],
+ "《立春》":["lichun-01.webp","lichun-02.webp","lichun-03.webp"],
+ "《任逍遥》":["renxiaoyao-01.webp","renxiaoyao-02.webp","renxiaoyao-03.webp"],
+ "《牯岭街少年杀人事件》":["shaonian-01.webp","shaonian-02.webp","shaonian-03.webp"],
+ "《诗》":["shi-01.webp","shi-02.webp","shi-03.webp"],
+ "《小城之春》":["xiaocheng-01.webp","xiaocheng-02.webp","xiaocheng-03.webp"],
+ "《阳光灿烂的日子》":["yangguang-01.webp","yangguang-02.webp","yangguang-03.webp"],
+ "《夜宴》":["yeyan-01.webp","yeyan-02.webp","yeyan-03.webp"]
+};
+function syncLoginRegistrationHint(){
+ var field=$("registration-invite-code");if(!field)return;
+ if(matchMedia("(max-width:760px)").matches)field.removeAttribute("placeholder");
+ else field.setAttribute("placeholder","如有朋友邀请，请填写邀请码");
+}
 var LOGIN_SCRIPT_LIBRARY_READY=false,LOGIN_SCRIPT_LIBRARY_REQUEST=null;
 function loadLoginScriptLibrary(){
  if(LOGIN_SCRIPT_LIBRARY_READY)return Promise.resolve();
@@ -394,13 +421,15 @@ function loadLoginScriptLibrary(){
 }
 var LOGIN_SCENE_TIMER=null;
 function startLoginScene(){
- var box=$("typ"),title=$("login-film-title");
+ var box=$("typ"),title=$("login-film-title"),poster=$("login-film-poster");
  if(!LOGIN_SCRIPT_LIBRARY_READY)loadLoginScriptLibrary();
  if(!box||!title||!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
  if(matchMedia("(max-width:760px)").matches){if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);LOGIN_SCENE_TIMER=null;box.replaceChildren();return}
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
  var scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
- title.textContent=scene.title+" · "+[scene.year,scene.writer].filter(Boolean).join(" · ");
+ var posterFiles=LOGIN_FILM_POSTERS[scene.title]||[];
+ if(poster){poster.hidden=!posterFiles.length;if(posterFiles.length){poster.onerror=function(){poster.hidden=true};poster.src="/fengmian/"+posterFiles[Math.floor(Math.random()*posterFiles.length)];}}
+ title.textContent=scene.title+" · "+[scene.year,scene.writer||LOGIN_FILM_WRITERS[scene.title]].filter(Boolean).join(" · ");
  var paragraphs=scene.excerpt.split(/\n\s*\n/).filter(Boolean);
  var total=scene.excerpt.length;
  box.dataset.length=total>650?"long":total>300?"medium":"short";
@@ -411,16 +440,17 @@ function startLoginScene(){
  var taskIndex=0,charIndex=0,chars=[],cursor=null;
  function removeCursor(){if(cursor&&cursor.parentNode)cursor.remove();cursor=null}
  function typeNext(){
-  if(taskIndex>=tasks.length){removeCursor();LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
+  if(taskIndex>=tasks.length){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
   var task=tasks[taskIndex];
   if(!chars.length)chars=Array.from(task.text);
   if(charIndex<chars.length){
    removeCursor();
    var ch=chars[charIndex++];task.node.appendChild(document.createTextNode(ch));
    cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
-   var pause=/[。！？；：]/.test(ch)?520+Math.floor(Math.random()*180):/[，、]/.test(ch)?260+Math.floor(Math.random()*110):/[“”‘’（）]/.test(ch)?150+Math.floor(Math.random()*80):58+Math.floor(Math.random()*55);
+   var pause=/[。！？；：]/.test(ch)?520+Math.floor(Math.random()*180):/[，、]/.test(ch)?260+Math.floor(Math.random()*110):/[“”‘’（）]/.test(ch)?150+Math.floor(Math.random()*80):45+Math.floor(Math.random()*26);
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
+  if(taskIndex===tasks.length-1){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
   removeCursor();taskIndex++;charIndex=0;chars=[];
   LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?420:260);
  }
@@ -2341,7 +2371,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* ---------- 页面与会话恢复 ---------- */
 function showAuthentication(message){
  NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
- document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
+ syncLoginRegistrationHint();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
  var auth=$("s-auth"),panel=$("login-auth-panel"),credit=document.querySelector(".global-credit");
  document.body.classList.add("auth-open");auth.hidden=false;panel.hidden=false;$("ae").textContent=message||"";if(credit)credit.hidden=true;startLoginScene()
