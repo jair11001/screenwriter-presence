@@ -1299,19 +1299,19 @@ body.app-boot #skin-switch{display:none}
 #s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:24px;padding:clamp(28px,4vw,58px);border:0}
 #s-auth .login-brand-copy{width:100%;max-width:520px}
 #s-auth .login-brand-line>p{font-size:clamp(11px,1.1vw,14px);line-height:1.6;letter-spacing:.06em}
-#s-auth .login-screenplay{position:relative;z-index:1;min-height:220px;padding:0;color:#34332e;font:400 clamp(13px,1.02vw,15px)/1.82 var(--serif);letter-spacing:.025em;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
+#s-auth .login-screenplay{position:relative;z-index:1;min-height:220px;padding:0;color:#171611;font:700 clamp(13px,1.02vw,15px)/1.82 var(--serif);letter-spacing:.025em;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-shadow:0 0 .18px rgba(23,22,17,.7)}
 .login-typing-caret{display:inline-block;width:2px;height:1.02em;margin-left:1px;vertical-align:-.12em;background:#655d50;box-shadow:0 0 5px rgba(101,93,80,.28);animation:loginCaret .9s steps(2,end) infinite}
 @keyframes loginCaret{50%{opacity:0}}
 #s-auth .login-scene-left{padding:clamp(24px,3.5vw,52px);border:0}
-#s-auth .login-scene-panel{position:relative;isolation:isolate;flex:none;width:min(100%,min(560px,58vh));aspect-ratio:210 / 297;height:auto;max-width:100%;max-height:82vh;margin:0 auto;overflow:hidden;padding:clamp(30px,4vw,54px) clamp(28px,4.1vw,56px);border:0;border-radius:1px;background:radial-gradient(ellipse at 18% 8%,rgba(255,255,255,.72),transparent 40%),radial-gradient(ellipse at 84% 78%,rgba(126,103,69,.10),transparent 52%),repeating-linear-gradient(92deg,rgba(83,69,48,.035) 0,rgba(83,69,48,.035) .55px,transparent .8px,transparent 3px),repeating-linear-gradient(0deg,rgba(94,77,52,.028) 0,rgba(94,77,52,.028) .6px,transparent .9px,transparent 4px),linear-gradient(135deg,#eee9dc 0%,#e9e3d5 54%,#e4ddce 100%);box-shadow:0 20px 54px rgba(42,29,17,.22),0 2px 10px rgba(180,151,106,.12);filter:drop-shadow(0 8px 16px rgba(77,56,34,.10))}
-#s-auth .login-scene-panel::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.2;background-image:repeating-linear-gradient(7deg,transparent 0 5px,rgba(95,78,52,.09) 5.5px,transparent 6px 12px),repeating-linear-gradient(97deg,transparent 0 8px,rgba(255,255,255,.36) 8.5px,transparent 9px 17px),radial-gradient(ellipse at 72% 32%,rgba(112,91,61,.10),transparent 42%);mix-blend-mode:multiply}
-#s-auth .login-scene-panel::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(rgba(76,65,48,.2)  .42px,transparent .78px);background-size:3px 3px;mix-blend-mode:multiply}
-#s-auth .login-scene-poster{display:block;position:absolute;z-index:0;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:.46;filter:grayscale(.42) sepia(.2) saturate(.62) contrast(.94) brightness(1.04);mask-image:linear-gradient(to bottom,#000 0%,#000 18%,rgba(0,0,0,.92) 25%,rgba(0,0,0,.58) 36%,rgba(0,0,0,.22) 48%,transparent 58%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 18%,rgba(0,0,0,.92) 25%,rgba(0,0,0,.58) 36%,rgba(0,0,0,.22) 48%,transparent 58%,transparent 100%);pointer-events:none}
+#s-auth .login-scene-panel{position:relative;isolation:isolate;flex:none;width:min(100%,min(560px,58vh));aspect-ratio:210 / 297;height:auto;max-width:100%;max-height:82vh;margin:0 auto;overflow:hidden;padding:clamp(30px,4vw,54px) clamp(28px,4.1vw,56px);border:0;border-radius:1px;background:radial-gradient(ellipse at 12% 7%,rgba(255,255,255,.82),transparent 38%),radial-gradient(ellipse at 88% 24%,rgba(255,255,255,.28),transparent 34%),radial-gradient(ellipse at 76% 82%,rgba(111,82,48,.15),transparent 46%),radial-gradient(ellipse at 8% 92%,rgba(137,105,65,.10),transparent 40%),repeating-linear-gradient(88deg,rgba(83,65,42,.055) 0,rgba(83,65,42,.055) .35px,transparent .8px,transparent 2.6px),repeating-linear-gradient(2deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.24) .45px,transparent .9px,transparent 3.2px),linear-gradient(135deg,#eee7d7 0%,#e9e1d0 48%,#e5dcc9 100%);box-shadow:0 24px 62px rgba(34,24,14,.28),0 2px 12px rgba(160,128,83,.18),inset 0 0 0 1px rgba(112,86,53,.13),inset 0 0 34px rgba(117,88,51,.10);filter:drop-shadow(0 8px 16px rgba(77,56,34,.10))}
+#s-auth .login-scene-panel::before{content:"";position:absolute;z-index:2;inset:0;pointer-events:none;opacity:.48;background:repeating-linear-gradient(13deg,transparent 0 3px,rgba(91,70,43,.10) 3.4px,transparent 3.9px 8px),repeating-linear-gradient(101deg,transparent 0 5px,rgba(255,255,255,.48) 5.4px,transparent 5.9px 11px),repeating-linear-gradient(177deg,transparent 0 17px,rgba(104,79,48,.055) 17.5px,transparent 18px 29px),radial-gradient(ellipse at 18% 18%,rgba(119,91,54,.13),transparent 32%),radial-gradient(ellipse at 84% 62%,rgba(119,91,54,.12),transparent 38%),radial-gradient(ellipse at 50% 100%,rgba(101,77,48,.12),transparent 42%);mix-blend-mode:multiply}
+#s-auth .login-scene-panel::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(rgba(67,55,39,.25) .38px,transparent .78px),radial-gradient(rgba(255,255,255,.55) .42px,transparent .9px);background-position:0 0,1px 1px;background-size:3px 3px,5px 5px;mix-blend-mode:multiply}
+#s-auth .login-scene-poster{display:block;position:absolute;z-index:0;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;opacity:.52;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(1.02) brightness(1.02);mask-image:linear-gradient(to bottom,rgba(0,0,0,.98) 0%,rgba(0,0,0,.96) 12%,rgba(0,0,0,.91) 24%,rgba(0,0,0,.82) 36%,rgba(0,0,0,.70) 48%,rgba(0,0,0,.57) 60%,rgba(0,0,0,.43) 72%,rgba(0,0,0,.32) 82%,rgba(0,0,0,.24) 85%,rgba(0,0,0,.10) 94%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.98) 0%,rgba(0,0,0,.96) 12%,rgba(0,0,0,.91) 24%,rgba(0,0,0,.82) 36%,rgba(0,0,0,.70) 48%,rgba(0,0,0,.57) 60%,rgba(0,0,0,.43) 72%,rgba(0,0,0,.32) 82%,rgba(0,0,0,.24) 85%,rgba(0,0,0,.10) 94%,transparent 100%);animation:loginPosterReveal 1.25s cubic-bezier(.22,.61,.36,1) both;pointer-events:none}
 #s-auth .login-scene-poster[hidden]{display:none!important}
-#s-auth .login-scene-meta{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;margin:0 0 clamp(22px,3vh,34px);color:#5e594f;font-size:10px;line-height:1.6;letter-spacing:.12em}
-#s-auth .login-scene-meta span:last-child{color:rgba(76,69,58,.58);white-space:nowrap}
-#s-auth .login-screenplay-heading{color:#625b4e}
-#s-auth .login-screenplay-action{padding-left:2em;color:#373630}
+#s-auth .login-scene-meta{position:relative;z-index:1;display:flex;justify-content:space-between;gap:10px;margin:0 0 clamp(22px,3vh,34px);color:#29251d;font-size:10px;line-height:1.6;letter-spacing:.12em}
+#s-auth .login-scene-meta span:last-child{color:rgba(41,37,29,.72);white-space:nowrap}
+#s-auth .login-screenplay-heading{color:#171611;font-weight:700}
+#s-auth .login-screenplay-action{padding-left:2em;color:#171611;font-weight:700}
 #s-auth .login-screenplay p{overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict}
 #s-auth #login-auth-panel .demo{margin-top:18px;line-height:1.8;font-size:11px;color:var(--mute)}
 #s-home .project-group{padding-bottom:0!important;border-bottom:0!important;margin-bottom:0!important}
@@ -1367,7 +1367,7 @@ body.app-boot #skin-switch{display:none}
  #s-festivals .festival-film-synopsis{font-size:12px;line-height:1.7}
  #s-festivals .festival-other-awards article{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 }
-@media(prefers-reduced-motion:reduce){.login-typing-caret{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.login-typing-caret{display:inline-block;width:2px;height:1.02em;margin-left:1px;vertical-align:-.12em;background:#171611;box-shadow:0 0 4px rgba(23,22,17,.3);animation:loginCaret .9s steps(2,end) infinite}}
 
 
 .festival-official-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:5px;color:var(--gold2);text-decoration:none;white-space:nowrap}
@@ -1466,75 +1466,4 @@ body.app-boot #skin-switch{display:none}
 #s-account .account-delete-button:hover{border-color:#c67d82;color:#efc1c1}
 
 
-/* Login archive paper: continuous poster falloff, tactile stock, stronger screenplay type. */
-#s-auth .login-scene-panel{
- background:
-  radial-gradient(ellipse at 12% 7%,rgba(255,255,255,.82),transparent 38%),
-  radial-gradient(ellipse at 88% 24%,rgba(255,255,255,.28),transparent 34%),
-  radial-gradient(ellipse at 76% 82%,rgba(111,82,48,.15),transparent 46%),
-  radial-gradient(ellipse at 8% 92%,rgba(137,105,65,.10),transparent 40%),
-  repeating-linear-gradient(88deg,rgba(83,65,42,.055) 0,rgba(83,65,42,.055) .35px,transparent .8px,transparent 2.6px),
-  repeating-linear-gradient(2deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.24) .45px,transparent .9px,transparent 3.2px),
-  linear-gradient(135deg,#eee7d7 0%,#e9e1d0 48%,#e5dcc9 100%);
- box-shadow:0 24px 62px rgba(34,24,14,.28),0 2px 12px rgba(160,128,83,.18),inset 0 0 0 1px rgba(112,86,53,.13),inset 0 0 34px rgba(117,88,51,.10);
-}
-#s-auth .login-scene-panel::before{
- opacity:.48;
- background:
-  repeating-linear-gradient(13deg,transparent 0 3px,rgba(91,70,43,.10) 3.4px,transparent 3.9px 8px),
-  repeating-linear-gradient(101deg,transparent 0 5px,rgba(255,255,255,.48) 5.4px,transparent 5.9px 11px),
-  repeating-linear-gradient(177deg,transparent 0 17px,rgba(104,79,48,.055) 17.5px,transparent 18px 29px),
-  radial-gradient(ellipse at 18% 18%,rgba(119,91,54,.13),transparent 32%),
-  radial-gradient(ellipse at 84% 62%,rgba(119,91,54,.12),transparent 38%),
-  radial-gradient(ellipse at 50% 100%,rgba(101,77,48,.12),transparent 42%);
- mix-blend-mode:multiply;
-}
-#s-auth .login-scene-panel::after{
- opacity:.34;
- background-image:
-  radial-gradient(rgba(67,55,39,.25) .38px,transparent .78px),
-  radial-gradient(rgba(255,255,255,.55) .42px,transparent .9px);
- background-position:0 0,1px 1px;
- background-size:3px 3px,5px 5px;
- mix-blend-mode:multiply;
-}
-#s-auth .login-scene-poster{
- opacity:.52;
- filter:grayscale(.34) sepia(.18) saturate(.72) contrast(1.02) brightness(1.02);
- mask-image:linear-gradient(to bottom,
-  rgba(0,0,0,.98) 0%,
-  rgba(0,0,0,.96) 12%,
-  rgba(0,0,0,.91) 24%,
-  rgba(0,0,0,.82) 36%,
-  rgba(0,0,0,.70) 48%,
-  rgba(0,0,0,.57) 60%,
-  rgba(0,0,0,.43) 72%,
-  rgba(0,0,0,.32) 82%,
-  rgba(0,0,0,.24) 85%,
-  rgba(0,0,0,.10) 94%,
-  transparent 100%);
- -webkit-mask-image:linear-gradient(to bottom,
-  rgba(0,0,0,.98) 0%,
-  rgba(0,0,0,.96) 12%,
-  rgba(0,0,0,.91) 24%,
-  rgba(0,0,0,.82) 36%,
-  rgba(0,0,0,.70) 48%,
-  rgba(0,0,0,.57) 60%,
-  rgba(0,0,0,.43) 72%,
-  rgba(0,0,0,.32) 82%,
-  rgba(0,0,0,.24) 85%,
-  rgba(0,0,0,.10) 94%,
-  transparent 100%);
-}
-#s-auth .login-scene-poster.poster-reveal{animation:loginPosterReveal 1.25s cubic-bezier(.22,.61,.36,1) both}
 @keyframes loginPosterReveal{from{opacity:0;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(.94) brightness(1.12)}to{opacity:.52;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(1.02) brightness(1.02)}}
-#s-auth .login-screenplay,
-#s-auth .login-screenplay-heading,
-#s-auth .login-screenplay-action{
- color:#171611!important;
- font-weight:700!important;
- text-shadow:0 0 .18px rgba(23,22,17,.7);
-}
-#s-auth .login-scene-meta{color:#29251d}
-#s-auth .login-scene-meta span:last-child{color:rgba(41,37,29,.72)}
-#s-auth .login-typing-caret{background:#171611;box-shadow:0 0 4px rgba(23,22,17,.3)}
