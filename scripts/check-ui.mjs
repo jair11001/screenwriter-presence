@@ -63,7 +63,7 @@ const formatModule=screenwritingLibrary.modules.find(module=>module.id==='format
 assert.deepEqual(formatModule.items.map(item=>item.title), ['散文化 / 文学化的文学剧本','要素化的文学剧本（详列式）','场记式 / 分场标注格式','简洁 / 简明的对白本倾向'], 'format module must contain exactly the four supplied real screenplay forms')
 for (const title of ['《小城之春》','《悲情城市》','《霸王别姬》','《卧虎藏龙》','《牯岭街少年杀人事件》','《小武》']) assert.ok(formatModule.items.some(item=>item.sample.includes(title)), 'format module must retain user-supplied source excerpt '+title)
 assert.ok(!JSON.stringify(formatModule).includes('原创格式演示文本') && formatModule.items.every(item=>!item.downloadUrl), 'format module must not substitute invented samples or fake templates')
-const resourceHosts=screenwritingLibrary.modules.flatMap(module=>module.resources||[]).map(resource=>new URL(resource.url).hostname.toLowerCase())
+const resourceHosts=screenwritingLibrary.modules.flatMap(module=>[...(module.resources||[]),...(module.items||[]).flatMap(item=>item.resources||[])]).map(resource=>new URL(resource.url).hostname.toLowerCase())
 assert.equal(new Set(resourceHosts).size,resourceHosts.length, 'resource websites must not repeat across modules')
 assert.ok(resourceHosts.filter(host=>host.endsWith('.cn')).length>resourceHosts.filter(host=>!host.endsWith('.cn')).length, 'Chinese official and professional websites must outnumber foreign websites')
 assert.ok(!screenwritingLibrary.writers.some(writer=>writer.note&&writer.note.includes('年表列出代表性作品节点')), 'repetitive writer notes must be removed')
