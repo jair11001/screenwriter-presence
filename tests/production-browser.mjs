@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { randomBytes } from 'node:crypto'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { neon } from '@neondatabase/serverless'
 import { chromium } from 'playwright'
 
@@ -146,7 +146,12 @@ try {
   assert.equal(workbenchHistoryTime.length,16,'workbench history timestamp must use YYYY.MM.DD-HH:MM')
   assert.equal(workbenchHistoryTime[4],'.')
   assert.equal(workbenchHistoryTime[10],'-')
-  assert.equal(workbenchHistoryTime[13],':')
+  assert.equal(workbenchHistoryTime[13],'_','downloaded filenames use a filesystem-safe separator in place of the timestamp colon')
+  const historyFilePath = await historyDownload.path()
+  const historyFilePayload = JSON.parse(await readFile(historyFilePath, 'utf8'))
+  assert.ok(historyFilePayload.recordName.startsWith('第1版(') && historyFilePayload.recordName.endsWith('-制片'), 'the downloaded JSON must retain the exact standardized display name')
+  const payloadTimestamp = historyFilePayload.recordName.slice('第1版('.length, historyFilePayload.recordName.indexOf(')'))
+  assert.equal(payloadTimestamp[13],':','the stored record name must retain the standard colon timestamp')
   const production = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
