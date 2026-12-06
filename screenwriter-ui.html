@@ -766,6 +766,13 @@ async function wbLoad(key){
 }
 async function wbOpenHistory(key){try{var history=await A().workbench.history(key);if(!history.revision){toast('暂时还没有历史备份。保存工作区后，即可在这里下载。');return}var revision=history.revision,category=key==='production'?'制片':'创投',name=historyRecordName({version_number:revision.revision_number,created_at:revision.created_at,payload:revision.payload},category),at=new Date(revision.created_at).toLocaleString('zh-CN');modal('<div class="achievement-entry-kicker">WORKSPACE HISTORY</div><h3>历史备份</h3><p class="mute">'+esc(name)+'</p><p class="mute">保存于 '+esc(at)+' · 保留至 '+esc(new Date(revision.expires_at).toLocaleDateString('zh-CN'))+'</p><p>这份备份可下载查看，不会改变当前工作区。</p><div class="revision-preview-actions"><button class="btn" id="wb-history-close">关闭</button><button class="btn pri" id="wb-history-download">下载备份</button></div>');$('wb-history-close').onclick=closeM;$('wb-history-download').onclick=function(){downloadHistoryRecord(name,{recordName:name,category:category,createdAt:revision.created_at,expiresAt:revision.expires_at,payload:revision.payload})}}catch(e){toast('历史备份读取失败：'+e.message)}}
 function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
+function historyTimestamp(value){var d=new Date(value),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d),o={};parts.forEach(function(p){o[p.type]=p.value});return o.year+'.'+o.month+'.'+o.day+'-'+o.hour+':'+o.minute}
+function historySafeName(value){return String(value||'未命名内容').replace(/[\\/:*?<>|]/g,'-').split(String.fromCharCode(34)).join('-').replace(/\\s+/g,' ').trim()||'未命名内容'}
+function historyRecordName(record,category,title){var number=Number(record.revision_number||record.version_number||record.n||1),at=record.created_at||record.at||new Date().toISOString(),payload=record.payload||{},name=title||record.material_title||record.archiveTitle||payload.archiveTitle||payload.projectTitle||(category==='制片'?'制片工作区':category==='创投'?'创投项目':'未命名材料');return'第'+number+'版('+historyTimestamp(at)+')'+historySafeName(name)+'-'+category}
+function downloadHistoryRecord(name,payload){wbDownloadFile(historySafeName(name)+'.json','application/json;charset=utf-8',JSON.stringify(payload,null,2));toast('已为您准备好文件，正在下载。')}
+function quotaIsFull(){return !!(ST.user&&Number(ST.user.project_limit)>0&&Array.isArray(ST.ps)&&ST.ps.length>=Number(ST.user.project_limit))}
+function quotaCanInvite(){return !!(ST.user&&ST.user.role!=='admin'&&Number(ST.user.project_limit||0)<6&&Number(ST.user.referralRewardCount||0)<3)}
+function showQuotaNotice(){var limit=Number(ST.user&&ST.user.project_limit||0),canInvite=quotaCanInvite();modal('<h3>项目名额已用完</h3><p class="mute">您当前已使用全部 '+limit+' 个项目名额，暂时无法创建新的创作内容。</p><p>'+(canInvite?'您可以先导出备份并删除已有项目，也可以邀请好友成功注册，获得额外项目名额。':'请先导出备份，再删除一个已有项目，之后就可以继续创作了。')+'</p><p class="mute">删除项目会同时删除其关联资料，且无法恢复。建议您先完成备份。</p><div class="revision-preview-actions"><button class="btn" id="quota-notice-close">知道了</button>'+(canInvite?'<button class="btn pri" id="quota-notice-account">查看邀请奖励</button>':'')+'</div>');$("quota-notice-close").onclick=closeM;var account=$("quota-notice-account");if(account)account.onclick=function(){closeM();openAccount()}}
 function wbCsvCell(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
 function wbExcelColumn(index){var n=index+1,out="";while(n){var r=(n-1)%26;out=String.fromCharCode(65+r)+out;n=Math.floor((n-1)/26)}return out}
 function wbCalcValue(row,column){
@@ -1610,32 +1617,28 @@ function loadHome(){
 }
 async function openProjectVersionArchive(){
  var trigger=$("home-history");if(trigger)trigger.disabled=true;
- modal('<h3>历史版本</h3><p class="mute">正在读取各项目已保存的剧本版本…</p><div id="project-version-list" class="revision-list"></div>');
+ modal('<h3>历史版本</h3><p class="mute">这里保存着您近期的剧本创作记录，可以下载查看不同阶段的正文。</p><div id="project-version-list" class="revision-list"></div>');
  try{
   var projects=ST.ps&&ST.ps.length?ST.ps:await A().projects.list();ST.ps=projects;
   var materials=(await Promise.all(projects.map(async function(project){try{return(await A().docs.list(project.id)).map(function(doc){return{project:project,doc:doc}})}catch(error){return[]}}))).flat();
-  var entries=(await Promise.all(materials.map(async function(item){try{return(await A().versions.listForMaterial(item.doc.id)).map(function(version){return Object.assign({projectTitle:item.project.title,materialTitle:item.doc.name,updatedAt:item.doc.updatedAt},version)})}catch(error){return[]}}))).flat().sort(function(x,y){return new Date(y.at)-new Date(x.at)});
+  var entries=(await Promise.all(materials.map(async function(item){try{return(await A().versions.listForMaterial(item.doc.id)).map(function(version){return Object.assign({projectTitle:item.project.title,materialTitle:item.doc.name,materialType:item.doc.materialType},version)})}catch(error){return[]}}))).flat().sort(function(x,y){return new Date(y.created_at||y.at)-new Date(x.created_at||x.at)});
   var list=$("project-version-list");if(!list)return;
-  if(!entries.length){list.innerHTML='<p class="mute">目前没有已保存的历史版本。进入项目编辑器，点击“保存”即可建立版本记录。</p>';return}
-  list.innerHTML=entries.map(function(version){return'<article class="revision-item"><b>'+esc(version.projectTitle)+' · '+esc(version.materialTitle)+' · v'+esc(version.n)+'</b><small>'+esc(fmt(version.at))+' · '+esc(version.note||version.label||"手动保存")+' · '+String((version.plainText||"").length)+' 字</small><div class="revision-actions"><button class="btn" type="button" data-version-preview="'+esc(version.id)+'">查看版本</button><button class="btn" type="button" data-version-restore="'+esc(version.id)+'">恢复此版本</button></div></article>'}).join("");
-  list.onclick=async function(event){
-   var preview=event.target.closest("[data-version-preview]"),restore=event.target.closest("[data-version-restore]");
-   if(preview){var selected=entries.find(function(item){return item.id===preview.dataset.versionPreview});if(!selected)return;modal('<h3>历史版本</h3><p class="mute">'+esc(selected.projectTitle)+' · '+esc(selected.materialTitle)+' · v'+esc(selected.n)+' · '+esc(fmt(selected.at))+'</p><pre class="revision-preview">'+esc(selected.plainText||"该版本没有纯文本预览。")+'</pre><div class="revision-preview-actions"><button class="btn" id="project-version-back">返回版本列表</button></div>');$("project-version-back").onclick=openProjectVersionArchive;return}
-   if(restore){var selected=entries.find(function(item){return item.id===restore.dataset.versionRestore});if(!selected)return;if(!confirm("将“"+selected.projectTitle+" / "+selected.materialTitle+"”恢复至 "+fmt(selected.at)+"？当前内容将按版本恢复规则保留。"))return;restore.disabled=true;try{await A().versions.restoreForMaterial(selected.id,selected.updatedAt);closeM();toast("已恢复历史版本");loadHome()}catch(error){toast("恢复历史版本失败："+error.message);restore.disabled=false}}
-  };
- }catch(error){var list=$("project-version-list");if(list)list.textContent="历史版本读取失败："+error.message}
+  if(!entries.length){list.innerHTML='<p class="mute">暂时还没有历史版本。保存正文后，就可以在这里下载查看。</p>';return}
+  list.innerHTML=entries.map(function(version){var category=version.materialType==='分镜头创作'?'分镜头':'剧本',name=version.version_label&&/^第\\d+版\\(/.test(version.version_label)?version.version_label:historyRecordName(version,category,version.materialTitle);return'<article class="revision-item"><b>'+esc(name)+'</b><small>'+esc(version.projectTitle)+' · '+esc(fmt(version.created_at||version.at))+' · 保留至 '+esc(fmt(version.expires_at||version.expiresAt))+'</small><div class="revision-actions"><button class="btn" type="button" data-version-download="'+esc(version.id)+'">下载版本</button></div></article>'}).join('');
+  list.onclick=async function(event){var button=event.target.closest('[data-version-download]');if(!button)return;var selected=entries.find(function(item){return item.id===button.dataset.versionDownload});if(!selected)return;button.disabled=true;try{var full=await A().versions.get(selected.id),category=full.material_type==='分镜头创作'?'分镜头':'剧本',name=full.version_label&&/^第\\d+版\\(/.test(full.version_label)?full.version_label:historyRecordName(full,category,full.material_title);downloadHistoryRecord(name,{recordName:name,projectTitle:full.project_title,category:category,createdAt:full.created_at,expiresAt:full.expires_at,content:full.content_json,plainText:full.plain_text})}catch(error){toast('文件暂时无法下载，请稍后再试。')}finally{button.disabled=false}};
+ }catch(error){var list=$("project-version-list");if(list)list.textContent='历史版本读取失败：'+error.message}
  finally{if(trigger)trigger.disabled=false}
 }
 $("home-history").onclick=openProjectVersionArchive;
 $("hn").onclick=newP;
 $("s-home").onclick=function(e){
  var del=e.target.closest("[data-delete]");
- if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("确定删除项目“"+name+"”吗？项目中的材料、剧本、分集、人物、分镜头及历史版本都将被删除。")&&confirm("请再次确认：删除后所有项目内容将从平台数据库永久删除，无法恢复。是否继续？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
+ if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("删除后，该项目及其关联的剧本正文、分镜头、剧集资料、制片与创投内容、历史记录等都会一并删除，且无法恢复。\n\n如果还有需要留存的内容，建议您先导出备份。\n\n确定删除“"+name+"”吗？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
  var o=e.target.closest("[data-o]");if(o){if(o.dataset.special==="production"){openProduction(true);return}if(o.dataset.special==="pitch"){openPitch(true);return}var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p){if(p.type==="分镜头创作")openStoryboardProject(p);else openP(p)}}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
-$("lo").onclick=function(){if(!confirm("请您检查项目是否保存及导出！"))return;stopPresenceHeartbeat();var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
+$("lo").onclick=function(){if(!confirm("离开前，请确认您的内容已完成同步，并按需导出备份。\n\n退出不会自动导出文件，建议您检查一下。\n\n确定离开吗？"))return;stopPresenceHeartbeat();var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],mode:"normal",modeExplicit:false,saving:false,dirty:false,inflight:null,timer:0,virtual:false,hasPersistedContent:false};
 var SB_SCENE_FIELDS=["场次","内外景","地点","时间","画幅","帧率"];
@@ -1679,6 +1682,7 @@ function sbQueueSave(){
 }
 function sbSave(){
  if(!SB.projectId||!SB.docId||!SB.dirty)return Promise.resolve(true);
+ if(SB.virtual&&quotaIsFull()){showQuotaNotice();return Promise.resolve(false)}
  if(!sbHasContent()&&!SB.hasPersistedContent){SB.dirty=false;SW_STORAGE.removeItem(sbDraftKey());sbStatus("尚无填写内容，不保存空白分镜头");return Promise.resolve(true)}
  if(SB.saving)return SB.inflight||Promise.resolve(false);
  SB.saving=true;SB.dirty=false;sbStatus("正在同步…");
@@ -1725,6 +1729,7 @@ $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest(
 $("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
 $("sb-open").onclick=function(){
  var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",customName=$("sb-custom-name").value.trim(),requestedMode=$("sb-layout-mode").value==="industrial"?"industrial":"normal",explicitMode=SB.modeExplicit;
+ if(custom&&quotaIsFull()){showQuotaNotice();return}
  if(!custom&&!project){sbStatus("请先选择一个项目");$("sb-project").focus();return}
  if(custom&&!customName){sbStatus("请填写自命名项目名称");$("sb-custom-name").focus();return}
  b.disabled=true;clearTimeout(SB.timer);SB.mode=requestedMode;sbStatus("正在准备分镜头…");
@@ -1737,8 +1742,8 @@ $("sb-open").onclick=function(){
 };
 $("sb-version").onclick=async function(){if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}if(!confirm("分镜头保存说明：\n\n本次操作会同步当前分镜头，并生成一个恢复版本。\n\n分镜头仅保留最近1个历史版本，保留30天；再次保存会替换上一版本，过期后自动清理。当前分镜头内容会持续保存，不会因历史版本过期而删除。\n\n确认保存？"))return;var ok=await sbSave();if(!ok)return;try{await A().versions.createForMaterial(SB.docId,"分镜头历史版本");toast("已保存并生成历史版本")}catch(e){toast("保存分镜头历史版本失败："+e.message)}};
 $("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("当前暂无分镜头历史版本");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂无历史版本");return}var v=list[0],at=new Date(v.at).toLocaleString("zh-CN");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">最近保存：'+esc(at)+'</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-restore">恢复此版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-restore").onclick=async function(){closeM();try{var restored=await A().versions.restoreForMaterial(v.id,SB.updatedAt);var m=restored.material,content=m.content_json?sane("storyboard",m.content_json):null;SB.updatedAt=m.updated_at;SB.rev=Date.parse(m.updated_at)||Date.now();SB.shots=sbNormalizeShots(content);sbRenumberShots();SB.mode=content&&content.mode==="industrial"?"industrial":SB.mode;SB.hasPersistedContent=sbHasContent();$("sb-layout-mode").value=SB.mode;SW_STORAGE.removeItem(sbDraftKey());sbRender();sbStatus("已恢复历史版本");toast("分镜头历史版本已恢复")}catch(e){toast("恢复分镜头版本失败："+e.message)}}}catch(e){toast("读取历史版本失败："+e.message)}};
-$("sb-add-scene").onclick=function(){SB.shots.push({type:"scene",values:["","","","","",""]});sbRenumberShots();sbRender();sbQueueSave()};
-$("sb-add").onclick=function(){if(!SB.shots.some(function(x){return x.type==="scene"}))SB.shots.unshift({type:"scene",values:["1","","","","",""]});SB.shots.push({type:"shot",values:new Array(sbShotFields().length).fill("")});sbRenumberShots();sbRender();sbQueueSave()};
+$("sb-add-scene").onclick=function(){if(quotaIsFull()){showQuotaNotice();return}SB.shots.push({type:"scene",values:["","","","","",""]});sbRenumberShots();sbRender();sbQueueSave()};
+$("sb-add").onclick=function(){if(quotaIsFull()){showQuotaNotice();return}if(!SB.shots.some(function(x){return x.type==="scene"}))SB.shots.unshift({type:"scene",values:["1","","","","",""]});SB.shots.push({type:"shot",values:new Array(sbShotFields().length).fill("")});sbRenumberShots();sbRender();sbQueueSave()};
 function sbExportRows(){sbRenumberShots();var sf=sbShotFields(),rows=[["条目类型","场号","内外景","地点","时间","画幅","帧率"].concat(sf.slice(1))];SB.shots.forEach(function(x){var v=x.values||[];rows.push(x.type==="scene"?["场条","第"+v[0]+"场"].concat(v.slice(1,6),new Array(sf.length-1).fill("")):["镜头","第"+v[0]+"场"].concat(new Array(5).fill(""),v.slice(1)))});return rows}
 function sbExportXlsx(rows,name){
  function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -1761,9 +1766,9 @@ function sbRunExport(format){if(!SB.shots.length){toast("当前没有可导出�
 $("sb-export").onclick=function(){if(!SB.shots.length){toast("当前没有可导出的分镜头内容");return}modal('<div class="achievement-entry-kicker">STORYBOARD EXPORT</div><h3>选择导出格式</h3><p class="mute">导出当前分镜头的全部场次与镜头信息。</p><div class="sb-export-options"><button class="btn" id="sb-export-xlsx">表格（Excel）</button><button class="btn" id="sb-export-docx">Word 文档</button><button class="btn" id="sb-export-pdf">PDF / 打印</button></div><div class="revision-preview-actions"><button class="btn" id="sb-export-cancel">取消</button></div>');$("sb-export-cancel").onclick=closeM;[["xlsx","sb-export-xlsx"],["docx","sb-export-docx"],["pdf","sb-export-pdf"]].forEach(function(pair){$(pair[1]).onclick=function(){closeM();sbRunExport(pair[0])}})};
 function sbHandleFieldEdit(e){var row=e.target.closest(".sb-row"),cell=e.target.closest(".sb-cell");if(!row||!cell)return;var field=cell.querySelector("[data-field-index]");if(!field)return;var i=+row.dataset.index,j=+field.dataset.fieldIndex;if(SB.shots[i]&&SB.shots[i].values){SB.shots[i].values[j]=e.target.value;sbQueueSave()}}
 $("sb-rows").addEventListener("input",sbHandleFieldEdit);$("sb-rows").addEventListener("change",sbHandleFieldEdit);
-function newP(){modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="120"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>综艺</button><button>Vlog</button><button>广告短片</button><button>话剧</button><button>戏曲剧本</button><button>音乐剧</button><button>广播剧</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
+function newP(){if(quotaIsFull()){showQuotaNotice();return}modal('<h3>开启一个新故事</h3><label for="nt">项目名称</label><input class="in" id="nt" maxlength="120"><label>类型</label><div class="opt" id="ot"><button class="on">电影</button><button>电视剧</button><button>网络剧</button><button>网络微短剧</button><button>纪录片</button><button>短片</button><button>动画</button><button>综艺</button><button>Vlog</button><button>广告短片</button><button>话剧</button><button>戏曲剧本</button><button>音乐剧</button><button>广播剧</button></div><div class="err" id="ne"></div><button class="btn pri" id="nc">创建并进入</button>');
  $("ot").onclick=function(e){if(e.target.tagName=="BUTTON"){[].forEach.call(this.children,function(b){b.classList.toggle("on",b==e.target)})}};
- $("nc").onclick=function(){var t=$("nt").value.trim();if(!t){$("ne").textContent="请填写项目名称";return}var ty=$("ot").querySelector(".on").textContent;this.disabled=true;A().projects.create({title:t,type:ty}).then(function(p){closeM();openP(p)}).catch(function(e){$("ne").textContent=e.message;$("nc").disabled=false})}}
+ $("nc").onclick=function(){if(quotaIsFull()){closeM();showQuotaNotice();return}var t=$("nt").value.trim();if(!t){$("ne").textContent="请填写项目名称";return}var ty=$("ot").querySelector(".on").textContent;this.disabled=true;A().projects.create({title:t,type:ty}).then(function(p){closeM();openP(p)}).catch(function(e){$("ne").textContent=e.message;$("nc").disabled=false})}}
 /* ---------- 编辑器 ---------- */
 var T=[["动作",""],["场景","s"],["人物","c"],["对白","d"],["括号","b"],["转场","t"]],NEXT={s:"",c:"d",d:"",b:"d",t:"s","":""},pa=$("pa"),tb=$("tb");
 T.forEach(function(t,i){var b=document.createElement("button");b.dataset.k=t[1];b.innerHTML=t[0]+'<span class="k">'+(i+1)+"</span>";b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){tbClick(t[1])};tb.appendChild(b)});
@@ -1926,7 +1931,7 @@ function openP(p,preferredId){
   go("s-edit",function(){if(visible.length)loadDoc((preferredId&&visible.some(function(d){return d.id===preferredId})?preferredId:visible[0].id),true);else{ST.cur=null;ST.kind="";pa.contentEditable="false";pa.className="paper board";pa.innerHTML="<h2>暂无创作材料</h2><p>该项目当前没有可编辑材料。</p>"}});tabP("scn")
  }).catch(function(e){toast("材料目录加载失败："+e.message)})
 }
-$("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id&&m.dataset.id!=ST.cur){flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
+$("mats").onclick=function(e){var m=e.target.closest(".mt");if(m&&m.dataset.id&&m.dataset.id!=ST.cur){if(m.dataset.virtual==="true"&&quotaIsFull()){showQuotaNotice();return}flush().then(function(){loadDoc(m.dataset.id)}).catch(function(){toast("当前材料尚未同步成功，已保留本地草稿")})}};
 function loadDoc(id,first){
  var d=ST.docs.filter(function(x){return x.id==id})[0];if(!d)return;
  ST.cur=id;ST.materialVirtual=!!d.virtual;ST.hasPersistedContent=false;saveWorkspaceRoute("s-edit");ST.kind=d.kind||id;$("pgs").classList.add("cut");[].forEach.call($("mats").querySelectorAll(".mt"),function(b){b.classList.toggle("on",b.dataset.id==id)});var hb=$("mats").querySelector(".mt.on"),hh=$("hl");if(hb&&hh){hh.style.height=hb.offsetHeight+"px";hh.style.transform="translateY("+hb.offsetTop+"px)"}
@@ -1963,6 +1968,7 @@ function flush(){
  var current=body(),virtualId=ST.cur;
  if(!modelHasContent(current)&&!ST.hasPersistedContent){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+ST.cur);setS("synced","尚无填写内容，不保存空白模板");return Promise.resolve(false)}
  setS("syncing","同步中…");
+ if(ST.materialVirtual&&quotaIsFull()){showQuotaNotice();setS("error","项目名额已用完");return Promise.resolve(false)}
  var persist=ST.materialVirtual?A().docs.create(ST.proj.id,{materialType:curDoc().materialType,title:curDoc().name,content:current}).then(function(created){
   var doc=curDoc(),oldKey="sw_draft_"+ST.proj.id+":"+virtualId;
   if(doc){doc.id=created.id;doc.virtual=false;doc.updatedAt=created.updatedAt;doc.status=1}
