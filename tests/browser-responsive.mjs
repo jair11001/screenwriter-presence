@@ -770,7 +770,7 @@ try {
   await page.locator('#sb-add-scene').click()
   await page.locator('#sb-add').click()
   assert.equal(await page.locator('#sb-rows .sb-scene').count(), 2, 'adding a scene must append a second red scene bar')
-  assert.equal(await page.locator('#sb-rows .sb-scene').nth(1).locator('[aria-label="场次"]').inputValue(), '2', 'scene bars must be renumbered in their current order')
+  assert.equal(await page.locator('#sb-rows .sb-scene').nth(1).locator('[aria-label="场次"]').inputValue(), '第2场', 'scene bars must be renumbered in their current order')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').last().locator('[aria-label="场号"]').inputValue(), '2', 'shots below a new scene must inherit its scene number')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').last().locator('[aria-label="镜号"]').inputValue(), '01', 'shot numbering must restart at 01 for each scene')
   await page.setViewportSize({ width: 390, height: 844 })
