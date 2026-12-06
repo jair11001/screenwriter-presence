@@ -1090,7 +1090,7 @@ function renderPitch(){
  var targetSelect=top.querySelector("[data-pitch-target]"),trackSelect=top.querySelector("[data-pitch-track]");
  if(!PITCH_ORGS[state.target])state.target="";
  targetSelect.value=state.target||"";
- function fillTracks(){var choices=state.target?PITCH_TRACKS.filter(function(t){return t.target===state.target}):[];trackSelect.innerHTML=state.target?choices.map(function(t){return'<option value="'+esc(t.value)+'">'+esc(t.value)+'</option>'}).join(""):'<option value="">通用材料</option>';trackSelect.disabled=!state.target;if(state.target&&!choices.some(function(t){return t.value===state.track}))state.track=choices.length?choices[0].value:"";trackSelect.value=state.track||""}
+ function fillTracks(){var choices=state.target?PITCH_TRACKS.filter(function(t){return t.target===state.target}):[];trackSelect.innerHTML=state.target?choices.map(function(t){return'<option value="'+esc(t.value)+'">'+esc(t.value)+'</option>'}).join(""):'<option value="">通用</option>';trackSelect.disabled=!state.target;if(state.target&&!choices.some(function(t){return t.value===state.track}))state.track=choices.length?choices[0].value:"";trackSelect.value=state.track||""}
  fillTracks();
  targetSelect.onchange=function(){state.target=this.value;var first=PITCH_TRACKS.find(function(t){return t.target===state.target});state.track=first?first.value:"";wbScheduleSave("pitch");renderPitch()};
  trackSelect.onchange=function(){state.track=this.value;wbScheduleSave("pitch");renderPitch()};
