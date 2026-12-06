@@ -237,8 +237,16 @@ try {
   assert.equal(desktopBrandLine.display, 'flex', 'desktop brand name and platform promise must sit side by side');
   assert.ok(parseFloat(desktopBrandLine.tagline) < parseFloat(desktopBrandLine.title), 'desktop platform promise must be smaller than the brand name');
   assert.equal(await page.locator('#typ.is-typing').count(), 1, 'screenplay typing must expose a dedicated live caret state');
-  await page.locator('#typ .login-typing-caret').waitFor({state:'attached',timeout:5_000});
-  const typingCaret = await page.locator('#typ .login-typing-caret').evaluate(node => ({parent:node.parentElement.className,display:getComputedStyle(node).display}));
+  await page.waitForFunction(() => {
+    const node=document.querySelector('#typ .login-typing-caret');
+    return !!(node&&node.parentElement&&/login-screenplay-(heading|action)/.test(node.parentElement.className));
+  }, {timeout:5_000});
+  // Read the moving cursor and its parent in one browser task so a character
+  // update cannot detach the cursor between Playwright's lookup and evaluate.
+  const typingCaret = await page.evaluate(() => {
+    const node=document.querySelector('#typ .login-typing-caret');
+    return node&&node.parentElement?{parent:node.parentElement.className,display:getComputedStyle(node).display}:null;
+  });
   assert.ok(/login-screenplay-(heading|action)/.test(typingCaret.parent), 'typing caret must remain inline at the current text position, not on a separate line');
   assert.equal(typingCaret.display, 'inline-block', 'typing caret must be an inline text cursor');
   assert.equal(await page.locator('.login-scene-footer').count(), 0, 'login scene footer label must be removed');
