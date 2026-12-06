@@ -69,22 +69,20 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-group>header{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .achievement-group h2{margin:0;color:var(--gold2);font:500 18px var(--serif);letter-spacing:.08em}
 .achievement-trophy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.achievement-trophy{position:relative;display:flex;min-width:0;min-height:260px;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 14px 16px;border:1px solid var(--line2);border-radius:9px;background:linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.006));color:var(--tx);text-align:center;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.achievement-trophy{position:relative;display:flex;min-width:0;min-height:278px;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 14px 16px;border:1px solid var(--line2);border-radius:9px;background:linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.006));color:var(--tx);text-align:center;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
 .achievement-trophy:hover{transform:translateY(-4px);border-color:rgba(207,174,114,.45);box-shadow:0 16px 38px rgba(0,0,0,.22)}
-.achievement-trophy-art{display:grid;place-items:center;width:126px;height:142px;margin:0 auto 10px;filter:grayscale(1);opacity:.38;transition:filter .5s,opacity .5s,transform .5s}
+.achievement-trophy-art{position:relative;display:grid;place-items:center;width:148px;height:158px;margin:0 auto 12px;opacity:.94;filter:drop-shadow(0 9px 8px rgba(0,0,0,.24));transition:opacity .35s,filter .35s,transform .45s var(--ease)}
 .achievement-trophy-svg{width:100%;height:100%;overflow:visible}
-.trophy-rays{fill:rgba(207,174,114,.07);stroke:rgba(207,174,114,.3);stroke-width:1.5}
-.trophy-cup,.trophy-base{fill:url(#trophy-gold);stroke:rgba(207,174,114,.78);stroke-width:2.2;stroke-linejoin:round}
-.trophy-emblem{fill:rgba(207,174,114,.18);stroke:rgba(207,174,114,.7);stroke-width:1.4}
-.trophy-symbol{fill:var(--gold2);font:600 13px var(--serif)}.trophy-motif{fill:rgba(207,174,114,.18);stroke:rgba(207,174,114,.85);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.trophy-motif circle,.trophy-motif ellipse{fill:rgba(207,174,114,.2);stroke:rgba(207,174,114,.8);stroke-width:1.6}
+.achievement-trophy-svg .metal-body,.achievement-trophy-svg .metal-plinth{fill:inherit;stroke:inherit;stroke-width:1.05;stroke-linejoin:round}
+.achievement-trophy-svg .metal-detail{fill:none;stroke:#865515;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
+.achievement-trophy-svg .metal-relief{fill:rgba(255,224,143,.24);stroke:#9c671d;stroke-width:1.05;stroke-linejoin:round}
+.achievement-trophy-svg .metal-highlight{fill:none;stroke:#fff6d3;stroke-width:1.35;stroke-linecap:round;opacity:.82}
+.achievement-trophy-svg .metal-polish{pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,248,218,.7))}
 .achievement-trophy>b{font:500 14px/1.55 var(--serif);min-height:44px}
 .achievement-trophy>small{margin-top:5px;color:var(--mute);font-size:10px}
 .achievement-unlit{margin-top:12px;color:var(--mute);font-size:10px}
 .achievement-trophy.is-lit{border-color:rgba(240,217,166,.68);background:radial-gradient(90% 80% at 50% 0%,rgba(240,217,166,.13),rgba(255,255,255,.01) 78%);box-shadow:0 0 24px rgba(207,174,114,.12),inset 0 0 25px rgba(207,174,114,.06)}
-.achievement-trophy.is-lit .achievement-trophy-art{filter:none;opacity:1;transform:translateY(-3px);animation:achievementLight .65s var(--ease)}
-.achievement-trophy.is-lit .trophy-rays{fill:rgba(240,217,166,.32);stroke:#f0d9a6;filter:drop-shadow(0 0 8px rgba(240,217,166,.8))}
-.achievement-trophy.is-lit .trophy-cup,.achievement-trophy.is-lit .trophy-base{fill:rgba(240,217,166,.48);stroke:#f0d9a6;filter:drop-shadow(0 0 5px rgba(240,217,166,.55))}
-.achievement-trophy.is-lit .trophy-emblem{fill:#f0d9a6;stroke:#fff0c8}.achievement-trophy.is-lit .trophy-motif{fill:rgba(255,232,177,.62);stroke:#fff0c8;filter:drop-shadow(0 0 5px rgba(255,225,156,.65))}.achievement-trophy.is-lit .trophy-motif circle,.achievement-trophy.is-lit .trophy-motif ellipse{fill:rgba(255,232,177,.7);stroke:#fff0c8}
+.achievement-trophy.is-lit .achievement-trophy-art{opacity:1;filter:drop-shadow(0 12px 12px rgba(0,0,0,.28)) drop-shadow(0 0 10px rgba(240,217,166,.22));transform:translateY(-3px);animation:achievementLight .65s var(--ease)}
 .achievement-record{margin-top:12px;padding-top:10px;border-top:1px solid rgba(207,174,114,.24);color:var(--gold2);font-size:10px;line-height:1.8;overflow-wrap:anywhere}
 .achievement-cabinet-foot{margin:0;text-align:right}
 .achievement-entry-form{max-width:520px}.achievement-entry-form h3{margin:8px 0}.achievement-entry-form label{margin:14px 0 6px}.achievement-entry-form .in{margin-top:6px}
@@ -663,7 +661,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .admin-access-steps code{padding:2px 5px;border:1px solid var(--line2);border-radius:3px;color:var(--gold2);font-size:11px}
 @media(max-width:1000px){.rail #admin-nav{display:none!important}}
 @media(max-width:1000px){.achievement-trophy-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:230px;padding:14px 10px}.achievement-trophy-art{width:104px;height:116px}}
+@media(max-width:700px){.festival-edition-meta{grid-template-columns:1fr}.festival-film-grid,.library-policy-grid,.library-book-grid{grid-template-columns:1fr}.festival-edition{padding:13px}.admin-storage-panel header{flex-direction:column}.achievement-trophy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.achievement-trophy{min-height:230px;padding:14px 10px}.achievement-trophy-art{width:116px;height:128px}}
 @media(max-width:380px){.achievement-trophy-grid{grid-template-columns:1fr}.achievement-trophy{min-height:200px}}
 
 /* Responsive workspace: touch-first navigation and stacked storyboard cards. */

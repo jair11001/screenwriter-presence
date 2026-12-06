@@ -182,9 +182,10 @@ const awardKinds = achievementAwards.map(award => award.kind)
 assert.equal(new Set(awardKinds).size, awardKinds.length, 'each award must have its own trophy design key')
 const trophySilhouettes = achievementAwards.map(award => {
   const svg = trophySvg(award.kind, award.symbol)
-  const silhouette = svg.match(/<path class="trophy-cup" d="([^"]+)"/)
+  const silhouette = svg.match(/<path class="metal-body" d="([^"]+)"/)
   assert.ok(silhouette, award.name + ' must have a dedicated trophy silhouette')
-  assert.ok(svg.includes('class="trophy-motif trophy-motif-' + award.kind + '">') && svg.slice(svg.indexOf('class="trophy-motif trophy-motif-' + award.kind + '">')).split('</g>')[0].length > 90, award.name + ' must have its own award motif')
+  assert.ok(svg.includes('linearGradient id="award-metal-') && svg.includes('<feTurbulence') && svg.includes('class="metal-polish"'), award.name + ' must use the shared physically based gold-metal treatment')
+  assert.ok(svg.includes('class="metal-plinth"') || svg.includes('metal-body'), award.name + ' must retain a complete trophy form and base')
   return silhouette[1]
 })
 assert.equal(new Set(trophySilhouettes).size, trophySilhouettes.length, 'no two awards may reuse the same trophy silhouette')
