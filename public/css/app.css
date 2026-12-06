@@ -236,7 +236,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .pgr i{font:300 24px/1 var(--serif);color:var(--gold);font-style:normal;text-align:center}.pgr b{display:block;font:500 13px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pgr small{color:var(--mute);font-size:11px}
 .pgr em{position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--line2)}.pgr em::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--f);background:var(--gold);opacity:.85}
 .syncbar{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:12px;color:var(--mute)}.syncbar .btn{padding:6px 14px;font-size:12px}
-.paper.board [contenteditable]{user-select:text;-webkit-user-select:text;cursor:text}.project-card[data-kind="电影"]{--type:#cfae72}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="综艺"]{--type:#d3a66f}.project-card[data-kind="Vlog"]{--type:#8da9bd}.project-card[data-kind="广告短片"]{--type:#c68e8e}@media print{
+.paper.board [contenteditable]{user-select:text;-webkit-user-select:text;cursor:text}.project-card[data-kind="电影"]{--type:#cfae72}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="综艺"]{--type:#d3a66f}.project-card[data-kind="Vlog"]{--type:#8da9bd}.project-card[data-kind="广告短片"]{--type:#c68e8e}.project-card[data-kind="分镜头创作"]{--type:#8b9fc1}.project-card[data-kind="制片表单"]{--type:#c28f75}.project-card[data-kind="创投项目"]{--type:#9b9acb}@media print{
  @page{size:A4;margin:25mm 25mm 22mm;@bottom-center{content:counter(page);font-family:"宋体",serif;font-size:10pt}}
  html,body{height:auto!important;overflow:visible!important;background:#fff!important;color:#000!important}
  body>*:not(#s-edit){display:none!important}
@@ -268,7 +268,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .archive-summary p{margin:0;color:var(--mute);font-size:11px;line-height:1.7}
 .archive-summary>b{display:flex;align-items:baseline;gap:7px;flex:none;color:var(--gold2);font:300 26px var(--serif)}
 .archive-summary>b small{font:400 11px var(--sans);color:var(--mute)}
-.project-group[data-kind="电影"]{--group-color:#cfae72}.project-group[data-kind="电视剧"]{--group-color:#8ca9bd}.project-group[data-kind="网络剧"]{--group-color:#a99ac8}.project-group[data-kind="网络微短剧"]{--group-color:#c98e8e}.project-group[data-kind="纪录片"]{--group-color:#87a98c}.project-group[data-kind="短片"]{--group-color:#c4a27e}.project-group[data-kind="动画"]{--group-color:#d0a3c3}.project-group[data-kind="话剧"]{--group-color:#c18d69}.project-group[data-kind="戏曲剧本"]{--group-color:#bd777d}.project-group[data-kind="音乐剧"]{--group-color:#b69acb}.project-group[data-kind="广播剧"]{--group-color:#80a9a5}.project-group[data-kind="综艺"]{--group-color:#d3a66f}.project-group[data-kind="Vlog"]{--group-color:#8da9bd}.project-group[data-kind="广告短片"]{--group-color:#c68e8e}
+.project-group[data-kind="电影"]{--group-color:#cfae72}.project-group[data-kind="电视剧"]{--group-color:#8ca9bd}.project-group[data-kind="网络剧"]{--group-color:#a99ac8}.project-group[data-kind="网络微短剧"]{--group-color:#c98e8e}.project-group[data-kind="纪录片"]{--group-color:#87a98c}.project-group[data-kind="短片"]{--group-color:#c4a27e}.project-group[data-kind="动画"]{--group-color:#d0a3c3}.project-group[data-kind="话剧"]{--group-color:#c18d69}.project-group[data-kind="戏曲剧本"]{--group-color:#bd777d}.project-group[data-kind="音乐剧"]{--group-color:#b69acb}.project-group[data-kind="广播剧"]{--group-color:#80a9a5}.project-group[data-kind="综艺"]{--group-color:#d3a66f}.project-group[data-kind="Vlog"]{--group-color:#8da9bd}.project-group[data-kind="广告短片"]{--group-color:#c68e8e}.project-group[data-kind="分镜头创作"]{--group-color:#8b9fc1}.project-group[data-kind="制片表单"]{--group-color:#c28f75}.project-group[data-kind="创投项目"]{--group-color:#9b9acb}
 #s-resources{display:block;min-height:100%;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
 #s-resources[hidden]{display:none}
 .resources-shell{width:min(1120px,100%);margin:0 auto;padding:36px clamp(18px,4vw,54px) 64px}
@@ -422,8 +422,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .submission-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .submission-card h3{font:500 16px/1.55 var(--serif);color:var(--tx);margin:0;min-width:0}
 .submission-status{flex:none;font-size:10px;letter-spacing:.04em;padding:4px 8px;border-radius:3px;white-space:nowrap}
-.submission-status.is-open{color:#d5ffdf;background:rgba(43,174,83,.24);border:1px solid rgba(104,239,137,.72);box-shadow:0 0 8px rgba(65,220,108,.32),inset 0 0 10px rgba(65,220,108,.12);text-shadow:0 0 9px rgba(143,255,171,.55);animation:submissionOpenGlow 2.2s ease-in-out infinite}
-@keyframes submissionOpenGlow{0%,100%{box-shadow:0 0 6px rgba(65,220,108,.24),inset 0 0 8px rgba(65,220,108,.08)}50%{box-shadow:0 0 13px rgba(65,220,108,.52),0 0 22px rgba(65,220,108,.2),inset 0 0 12px rgba(65,220,108,.2)}}
+.submission-status.is-open{color:#c5d6c8;background:rgba(79,112,86,.2);border:1px solid rgba(133,164,139,.42);box-shadow:0 0 0 1px rgba(133,164,139,.08),0 3px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06);text-shadow:none;animation:none}
 .submission-status.is-closed{color:#a9a9a1;background:rgba(150,150,150,.1);border:1px solid rgba(150,150,150,.16)}
 .submission-meta{display:flex;flex-wrap:wrap;gap:7px 14px;color:var(--mute);font-size:11px;line-height:1.6}
 .submission-description{font-size:12px;line-height:1.75;color:var(--mute);margin:0}
@@ -984,10 +983,10 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 .global-credit:hover{opacity:1;color:var(--gold2)}
 #s-auth{position:fixed;inset:0;z-index:250;display:block;overflow-x:hidden;overflow-y:auto;background:radial-gradient(90% 75% at 18% 0%,#20392d,#080d0b 72%);color:#eee9dc}
 #s-auth[hidden]{display:none!important}
-.login-layout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(440px,.94fr);width:min(1440px,100%);min-height:100%;margin:0 auto;align-items:center}
+.login-layout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(440px,.94fr);width:min(1440px,100%);min-height:100dvh;margin:0 auto;align-items:center}
 .login-scene-left{grid-column:1;grid-row:1;display:flex;align-items:center;align-self:stretch;min-width:0;padding:clamp(28px,4.2vw,62px);border-right:1px solid rgba(240,222,176,.14)}
 .login-brand{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;min-width:0;padding:clamp(28px,4vw,58px);border:0}
-.login-brand-copy{width:100%;max-width:680px;margin:0 auto}
+.login-brand-copy{width:100%;max-width:520px;margin:0 auto}
 .login-kicker{color:var(--gold2);font-size:10px;letter-spacing:.24em}
 .login-brand-line{display:flex;align-items:center;gap:clamp(12px,2vw,24px);margin-top:14px;min-width:0}
 .login-brand-copy h1{flex:none;margin:0;font:500 clamp(34px,3.2vw,42px)/1.2 var(--serif);letter-spacing:.12em;color:#f0d9a6;white-space:nowrap}
@@ -1006,7 +1005,6 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 .login-scene-footer{margin-top:18px;color:rgba(232,228,216,.32);font:10px var(--sans);letter-spacing:.18em}
 #login-auth-panel{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-height:none;overflow:visible;padding:0}
 #login-auth-panel .formside{width:100%;max-width:520px;padding:0}
-#login-auth-panel .login-mobile-brand{display:none}
 #login-auth-panel .card{width:100%;margin:0;padding:clamp(24px,2.8vw,36px);animation:none!important;transform:none!important}
 #login-auth-panel .card h3{margin:0 0 22px;font:500 25px var(--serif);letter-spacing:.08em}
 #login-auth-panel #ab{width:100%;margin-top:8px}
@@ -1027,15 +1025,13 @@ body.auth-open .lb,body.auth-open #wipe{display:none!important}
 body.auth-open #skin-switch,body.auth-open #workspace-rail{display:none!important}
 @media(max-width:760px){
  .login-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:18px 14px calc(22px + env(safe-area-inset-bottom));}
- .login-scene-left,.login-brand-copy{display:none!important}
- .login-brand{grid-column:1;grid-row:1;display:flex!important;width:100%;min-height:calc(100dvh - 40px - env(safe-area-inset-bottom));padding:0;justify-content:center;gap:0;border:0}
+ .login-scene-left{display:none!important}
+ .login-brand{grid-column:1;grid-row:1;display:flex!important;width:100%;min-height:calc(100dvh - 40px - env(safe-area-inset-bottom));padding:0;justify-content:center;gap:clamp(18px,3vh,28px);border:0}
+ .login-brand-copy{display:block;width:100%;max-width:460px}
  #login-auth-panel{width:100%;min-height:0;padding:0;align-items:center;justify-content:center}
- #login-auth-panel .formside{width:100%;max-width:480px}
+ #login-auth-panel .formside{width:100%;max-width:460px}
  #login-auth-panel .card{padding:28px 22px}
  #login-auth-panel .card h3{font-size:22px;margin-bottom:18px}
- #login-auth-panel .login-mobile-brand{display:block;margin-bottom:24px}
- #login-auth-panel .login-mobile-brand h1{margin:8px 0 5px;font:500 30px/1.3 var(--serif);letter-spacing:.14em;color:#f0d9a6}
- #login-auth-panel .login-mobile-brand p{margin:0;color:#e8e4d8;font:400 14px/1.8 var(--serif);letter-spacing:.08em}
  .login-credit{position:fixed;right:14px;bottom:10px;padding:0;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.login-screenplay{scroll-behavior:auto}}
@@ -1277,12 +1273,11 @@ body.app-boot #skin-switch{display:none}
 
 
 /* Login, archive and achievement responsive architecture */
-#s-auth .login-layout{grid-template-columns:minmax(360px,.88fr) minmax(0,1.12fr);max-width:1500px;min-height:100%;align-items:stretch}
-#s-auth #login-auth-panel{grid-column:1;grid-row:1;min-width:0;padding:clamp(22px,4vw,58px)}
-#s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:clamp(26px,5vh,54px);padding:clamp(30px,5vw,76px);border-right:0;border-left:1px solid rgba(240,222,176,.12)}
-#s-auth .login-brand-copy{max-width:760px}
+#s-auth .login-layout{grid-template-columns:minmax(0,1.06fr) minmax(440px,.94fr);max-width:1440px;min-height:100dvh;align-items:center}
+#s-auth #login-auth-panel{min-width:0;padding:0}
+#s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:24px;padding:clamp(28px,4vw,58px);border:0}
+#s-auth .login-brand-copy{width:100%;max-width:520px}
 #s-auth .login-brand-line>p{font-size:clamp(11px,1.1vw,14px);line-height:1.6;letter-spacing:.06em}
-#s-auth .login-mobile-brand{display:none}
 #s-auth .login-screenplay{position:relative;min-height:220px;padding-right:1.1em}
 .login-typing-caret{display:inline-block;width:2px;height:1.02em;margin-left:1px;vertical-align:-.12em;background:#e3c48c;box-shadow:0 0 9px rgba(227,196,140,.55);animation:loginCaret .9s steps(2,end) infinite}
 @keyframes loginCaret{50%{opacity:0}}
@@ -1309,16 +1304,13 @@ body.app-boot #skin-switch{display:none}
  #s-auth .login-brand{padding:30px}
 }
 @media(max-width:760px){
- #s-auth .login-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:stretch;min-height:100dvh;padding:18px 14px calc(20px + env(safe-area-inset-bottom))}
- #s-auth .login-scene-left,#s-auth .login-brand-copy{display:none!important}
- #s-auth .login-brand{display:flex!important;grid-column:1;grid-row:1;width:100%;min-height:calc(100dvh - 38px - env(safe-area-inset-bottom));padding:0;border:0;justify-content:center;gap:0}
- #s-auth #login-auth-panel{grid-column:1;grid-row:1;width:100%;min-height:calc(100dvh - 38px - env(safe-area-inset-bottom));padding:0;align-items:center;justify-content:center}
+ #s-auth .login-layout{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:100dvh;padding:18px 14px calc(20px + env(safe-area-inset-bottom))}
+ #s-auth .login-scene-left{display:none!important}
+ #s-auth .login-brand{display:flex!important;grid-column:1;grid-row:1;width:100%;min-height:calc(100dvh - 38px - env(safe-area-inset-bottom));padding:0;border:0;justify-content:center;gap:clamp(18px,3vh,28px)}
+ #s-auth .login-brand-copy{display:block;width:100%;max-width:460px}
+ #s-auth #login-auth-panel{width:100%;min-height:0;padding:0;align-items:center;justify-content:center}
  #s-auth #login-auth-panel .formside{width:100%;max-width:460px}
  #s-auth #login-auth-panel .card{padding:24px 20px}
- #s-auth .login-mobile-brand{display:block;margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--line2)}
- #s-auth .login-mobile-brand .login-brand-line{display:flex;align-items:center;gap:12px;margin-top:7px}
- #s-auth .login-mobile-brand h1{flex:none;margin:0;font:500 26px/1.25 var(--serif);letter-spacing:.1em;color:var(--gold2);white-space:nowrap}
- #s-auth .login-mobile-brand p{flex:0 1 125px;max-width:125px;margin:0;color:var(--tx);font:400 10px/1.6 var(--serif);letter-spacing:.04em}
  #s-auth #login-auth-panel .card h3{font-size:21px;margin-bottom:14px}
  #md:has(#achievement-entry-form){padding:12px;align-items:center}
  #md:has(#achievement-entry-form) > .card{width:100%;max-height:calc(100dvh - 24px);padding:20px 16px 16px;border-radius:10px}
