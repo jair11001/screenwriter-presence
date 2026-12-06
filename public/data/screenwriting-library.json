@@ -1655,6 +1655,14 @@
             {
               "label": "BFI国家电影档案检索",
               "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            },
+            {
+              "label": "奖季公开剧本PDF索引（逐项链接片方公开稿）",
+              "url": "https://www.writing.ninja/free-screenplay-downloads-pdf/"
+            },
+            {
+              "label": "2026奖季公开剧本名单（片方发布稿入口）",
+              "url": "https://thefilmstage.com/download-the-2026-awards-season-screenplays/"
             }
           ],
           "sampleTitle": "公开资料入口",
@@ -1686,6 +1694,10 @@
             {
               "label": "BFI国家电影档案检索",
               "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            },
+            {
+              "label": "BFI：分镜与拍摄文书馆藏",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
             }
           ],
           "sampleTitle": "公开资料入口",
@@ -1716,6 +1728,10 @@
             {
               "label": "BFI国家电影档案检索",
               "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            },
+            {
+              "label": "WGA Foundation：在线剧本阅读与研究入口",
+              "url": "https://www.wgfoundation.org/web-resources-where-to-find-scripts-online"
             }
           ],
           "sampleTitle": "公开资料入口",
@@ -2232,7 +2248,8 @@
             },
             {
               "label": "影视剧剧本委托创作合同PDF下载",
-              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf"
+              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf",
+              "kind": "PDF下载"
             },
             {
               "label": "中国国际经济贸易仲裁委员会：影视合同范本",
