@@ -20,6 +20,12 @@ const configuredOrigins = (env: Env) => new Set([...(env.ALLOWED_ORIGINS ?? '').
 app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && configuredOrigins(context.env).has(origin) ? origin : '', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
 
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
+function historyVersionLabel(number:number,at:Date,title:string,category:string){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(at)
+  const values=Object.fromEntries(parts.map(part=>[part.type,part.value])) as Record<string,string>
+  const safeTitle=String(title||'未命名内容').replace(/[\\/:*?<>|]/g,'-').replace(/\"/g,'-').trim()||'未命名内容'
+  return `第${number}版(${values.year}.${values.month}.${values.day}-${values.hour}:${values.minute})${safeTitle}-${category}`
+}
 async function projectCreationQuotaResponse(c: any) {
   const rows=await sqlFor(c.env)`select u.project_limit,u.referral_reward_count,u.role,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.id=${c.get('userId')} and u.deleted_at is null group by u.id`
   const row=rows[0] as {project_limit:number;referral_reward_count:number;role:string;project_count:number}|undefined
@@ -441,14 +447,17 @@ app.post('/api/materials/:id/revisions', async c => {
   const b = await c.req.json<{label?:string;changeNote?:string}>()
   const label = b.label?.trim() || '手动版本'
   if (label.length > 80) return c.json({error:'版本名称不能超过 80 个字符'},400)
-  const owned = await sqlFor(c.env)`select m.id,m.project_id,m.material_type,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+  const owned = await sqlFor(c.env)`select m.id,m.project_id,m.material_type,m.title,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'材料不存在'},404)
-  const material = owned[0] as {id:string;project_id:string;material_type:string;content_json:Record<string,unknown>;plain_text:string}
+  const material = owned[0] as {id:string;project_id:string;material_type:string;title:string;content_json:Record<string,unknown>;plain_text:string}
   await sqlFor(c.env)`delete from document_revisions where project_id=${material.project_id} and created_at < now() - interval '30 days'`
   const next = await sqlFor(c.env)`update creative_materials set revision_counter=revision_counter+1 where id=${material.id} returning revision_counter`
   const number = Number((next[0] as {revision_counter:number}).revision_counter)
+  const createdAt=new Date()
+  const category=material.material_type==='分镜头创作'?'分镜头':'剧本'
+  const versionLabel=historyVersionLabel(number,createdAt,material.title,category)
   if(material.material_type==='分镜头创作') await sqlFor(c.env)`delete from document_revisions where material_id=${material.id}`
-  const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${material.project_id},${material.id},${label},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')}) returning id,version_label,revision_number,plain_text,change_note,created_at`
+  const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by,created_at) values(${material.project_id},${material.id},${versionLabel},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')},${createdAt}) returning id,version_label,revision_number,plain_text,change_note,created_at`
   if(material.material_type==='分镜头创作') await sqlFor(c.env)`delete from document_revisions where material_id=${material.id} and id not in (select id from document_revisions where material_id=${material.id} order by created_at desc,revision_number desc limit 1)`
   else await sqlFor(c.env)`delete from document_revisions where project_id=${material.project_id} and id not in (select id from document_revisions where project_id=${material.project_id} order by created_at desc,revision_number desc limit 2)`
   return c.json({revision:rows[0]},201)
