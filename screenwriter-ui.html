@@ -1306,7 +1306,7 @@ function openAdminMetricDetail(section){
   projects:{title:"项目明细",unit:"个",fields:[["项目名称","title"],["项目类型","project_type"],["项目状态","status"],["所属账户","owner_email"],["最近更新","updated_at"]]},
   materials:{title:"创作材料明细",unit:"份",fields:[["材料名称","title"],["材料类型","material_type"],["所属项目","project_title"],["所属账户","owner_email"],["最近更新","updated_at"]]},
   revisions:{title:"历史版本明细",unit:"份",fields:[["版本名称","version_label"],["版本序号","revision_number"],["材料名称","material_title"],["所属项目","project_title"],["账户邮箱","owner_email"],["保存时间","created_at"]]},
-  workbench:{title:"制片 / 创投工作区明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["数据大小","payload_bytes"],["最近更新","updated_at"]]},
+  workbench:{title:"工作区数据明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["数据大小","payload_bytes"],["最近更新","updated_at"]]},
   snapshots:{title:"工作区历史快照明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["版本序号","revision_number"],["数据大小","payload_bytes"],["保存时间","created_at"],["到期时间","expires_at"]]},
   database:{title:"数据库占用明细",unit:"张表",fields:[["数据表","table_name"],["估算行数","estimated_rows"],["数据表大小","table_bytes"],["索引大小","index_bytes"],["合计占用","total_bytes"]]}
  };
@@ -1361,7 +1361,7 @@ function openAdminDashboard(){
     {key:"projects",label:"项目总量",value:projects+" 个",desc:"当前未删除项目"},
     {key:"materials",label:"创作材料",value:Number(m.totalMaterials||0)+" 份",desc:"当前未删除材料"},
     {key:"revisions",label:"历史版本",value:Number(m.totalRevisions||0)+" 份",desc:"项目历史版本记录"},
-    {key:"workbench",label:"制片 / 创投工作区",value:Number(m.workbenchCount||0)+" 份",desc:"当前用户工作区数据"},
+    {key:"workbench",label:"工作区数据",value:Number(m.workbenchCount||0)+" 份",desc:"制片、创投与成就专区的云端记录"},
     {key:"snapshots",label:"工作区历史快照",value:Number(m.workbenchHistoryCount||0)+" 份",desc:"最多一份 / 工作区，保留30天"},
     {key:"database",label:"数据库实际占用",value:formatBytes(m.databaseUsedBytes),desc:"PostgreSQL 当前数据库真实占用"}
    ].map(function(x){return'<button class="admin-metric" type="button" data-admin-detail="'+x.key+'"><span>'+x.label+'</span><b>'+x.value+'</b><small>'+x.desc+'</small><small class="admin-metric-hint">查看详情 →</small></button>'}).join("")+'</div>'+
