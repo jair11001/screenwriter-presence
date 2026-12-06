@@ -620,7 +620,7 @@ try {
   await page.locator('#sv').click()
   assert.match(manuscriptSavePrompt, /最近2个版本/)
   assert.match(manuscriptSavePrompt, /30天/)
-  assert.match(manuscriptSavePrompt, /正式正文会持续保存/)
+  assert.match(manuscriptSavePrompt, /历史版本可下载查看，不会影响当前正文/)
   await page.waitForTimeout(300)
   assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
     'a successfully synced draft must be removed from local storage')
