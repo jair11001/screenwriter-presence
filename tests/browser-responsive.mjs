@@ -24,6 +24,7 @@ const qaState = {
   workbenchHistory: {},
   workbenchWrites: [],
   requests: [],
+  responses: [],
 }
 const server = spawn('npx', ['wrangler', 'pages', 'dev', 'dist', '--ip', '127.0.0.1', '--port', '8787'], {
   stdio: 'inherit',
@@ -70,12 +71,15 @@ try {
     }
     if (method === 'OPTIONS') return route.fulfill({ status: 204, headers: corsHeaders })
     const body = request.postDataJSON?.() ?? {}
-    const json = (payload, status = 200) => route.fulfill({
-      status,
-      contentType: 'application/json; charset=utf-8',
-      headers: corsHeaders,
-      body: JSON.stringify(payload),
-    })
+    const json = (payload, status = 200) => {
+      qaState.responses.push({ method, path, status })
+      return route.fulfill({
+        status,
+        contentType: 'application/json; charset=utf-8',
+        headers: corsHeaders,
+        body: JSON.stringify(payload),
+      })
+    }
     const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 6 }
 
     if (path === '/api/auth/login' && method === 'POST') {
@@ -1193,6 +1197,8 @@ try {
   assert.deepEqual(pageErrors, [], 'the authenticated app must not emit uncaught page errors')
   console.log('Browser QA passed: isolated login, lazy templates, first-write persistence, paper skin, mobile spacing, production/pitch defaults and workspace navigation.')
 } catch (error) {
+  console.error('Isolated browser QA request trace:', JSON.stringify(qaState.requests))
+  console.error('Isolated browser QA response trace:', JSON.stringify(qaState.responses))
   if (browser) {
     const pages = browser.contexts().flatMap(context => context.pages())
     if (pages[0]) await pages[0].screenshot({ path: 'artifacts/browser-failure.png', fullPage: true }).catch(() => {})
