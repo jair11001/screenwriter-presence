@@ -89,7 +89,7 @@ const revisionCreateSql=async(strings,...values)=>{
   if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if(query.includes('select m.id,m.project_id,m.material_type,m.title,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,material_type:'电影剧本',title:'人物小传',content_json:{type:'doc',content:[]},plain_text:'新内容'}]
   if(query.includes('update creative_materials set revision_counter=revision_counter+1'))return [{revision_counter:3}]
-  if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:'新稿',revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
+  if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:values[2],revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
   if(query.includes('delete from document_revisions')){revisionCreateQueries.push({query,values});return []}
   throw new Error('Unexpected revision create SQL: '+query)
 }
@@ -97,6 +97,8 @@ const revisionCreateResponse=await app.request('/api/materials/material-id/revis
   method:'POST',headers:authHeaders,body:JSON.stringify({label:'新稿',changeNote:'新增版本'}),
 },{...envBase,__testSql:revisionCreateSql})
 assert.equal(revisionCreateResponse.status,201,'creating a new revision must succeed')
+const revisionCreateBody=await revisionCreateResponse.json()
+assert.match(revisionCreateBody.revision.version_label,/^第3版\\(\\d{4}\\.\\d{2}\\.\\d{2}-\\d{2}:\\d{2}\\)人物小传-剧本$/,'material history names must include version, Shanghai timestamp, material title and category')
 assert.equal(revisionCreateQueries.length,2,'create must expire old rows and then prune excess project history')
 assert.ok(revisionCreateQueries[0].query.includes("created_at < now() - interval '30 days'"),'create must remove expired history first')
 assert.ok(revisionCreateQueries[1].query.includes('id not in'),'create must delete history beyond the project-wide cap')
@@ -368,6 +370,19 @@ assert.equal(quotaContentBody.code,'PROJECT_LIMIT')
 assert.equal(quotaContentBody.canInvite,true,'ordinary accounts below six projects can still invite a new user')
 assert.ok(quotaContentBody.error.includes('邀请好友'),'the quota message must explain the invitation path')
 
+const sixQuotaSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
+  if(query.includes('with locked_user as'))return []
+  if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:6,referral_reward_count:0,role:'admin',project_count:6}]
+  throw new Error('Unexpected six-project quota SQL: '+query)
+}
+const sixQuotaResponse=await app.request('/api/projects',{method:'POST',headers:adminHeaders,body:JSON.stringify({title:'第七个项目',projectType:'电影'})},{...envBase,__testSql:sixQuotaSql})
+assert.equal(sixQuotaResponse.status,403)
+const sixQuotaBody=await sixQuotaResponse.json()
+assert.equal(sixQuotaBody.canInvite,false,'six-project accounts must not be prompted to invite more users')
+assert.ok(sixQuotaBody.error.includes('导出备份')&&sixQuotaBody.error.includes('删除一个已有项目'),'six-project accounts must be told to export and delete a project')
+
 const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders},{...envBase,__testSql:async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{role:'user',status:'active',token_version:1}]
@@ -449,6 +464,7 @@ const workbenchHistorySql=async(strings,...values)=>{
 const wbHistory=await app.request('/api/workbench-tools/pitch/history',{headers:authHeaders},{...envBase,__testSql:workbenchHistorySql})
 assert.equal(wbHistory.status,200)
 assert.equal((await wbHistory.json()).historyLimit,1)
+assert.equal((await wbHistory.json()).revision.revision_number,4,'workbench history must expose its monotonic version number')
 const wbCreateHistory=await app.request('/api/workbench-tools/pitch/history',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
 assert.equal(wbCreateHistory.status,201)
 const wbRestoreHistory=await app.request('/api/workbench-tools/pitch/restore',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
