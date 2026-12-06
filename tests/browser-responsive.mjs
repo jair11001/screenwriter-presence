@@ -705,7 +705,7 @@ try {
   assert.match(productionSavePrompt, /30天/)
   assert.match(productionSavePrompt, /当前工作区内容不会因此改变/)
   await page.waitForTimeout(300)
-  assert.ok(qaState.workbenchHistory.production, 'manual production save must create one restorable snapshot')
+  assert.ok(qaState.workbenchHistory.production, 'manual production save must create one read-only downloadable backup')
 
   await page.locator('[data-production-mode="custom"]').click()
   assert.equal(await page.locator('[data-wb-project]').isVisible(), false, 'custom mode must hide platform projects')
