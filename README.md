@@ -7,10 +7,13 @@
 - **唯一界面文档：** `screenwriter-ui.html`；唯一权威样式表：`public/css/app.css`。模板元数据由 `shared/project-material-templates.ts` 统一维护，Worker API 返回模板名称、字段提示和渲染器标识。
 - **静态站点：** Cloudflare Pages，发布唯一 HTML 页面及 `public/**` 静态资源。
 - **业务 API：** Cloudflare Workers + Hono；生产浏览器统一通过 Pages 同源 `/api/*` 入口访问。
-- **数据：** Neon PostgreSQL。
+- **数据：** Neon PostgreSQL；当前平台容量估算按现有项目配置的 **1GB 数据库存储** 口径展示，CU-hours、网络传输与实际用量以 Neon 控制台为准。
 - **数据库结构：** `db/schema.sql`；已有数据库的增量变更由 `db/migrations/` 管理。
 - **静态数据：** 节展档案、编剧资料库、投稿征集快照及按需加载的成就奖项目录位于 `data/`、`public/data/`。
 - **法律文本：** 用户服务协议与隐私政策位于 `public/legal/`，Pages 构建时发布至 `/legal/`。
+
+- **保存策略：** 剧本正文、分镜头、制片与创投均先在本机保存草稿，再以统一1.2秒防抖延迟同步云端；切换工作区、页面进入后台或离开页面时尽可能提交待保存内容。
+- **登录活动：** 管理者统计按最近10分钟内成功登录或注册的账户计数，不代表实时在线；前端不再发送周期性心跳请求。
 
 Pages 与 Worker 是两个独立部署单元。Pages 发布不会迁移数据库或部署 Worker；Worker 发布不会构建或发布 Pages。
 
