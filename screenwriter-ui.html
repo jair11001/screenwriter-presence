@@ -1043,7 +1043,7 @@ var PITCH_TRACKS=[
  {value:"海南岛国际电影节·青椰计划",target:"HIIFF",kind:"short-to-feature",shared:["rights"],required:["synopsis","directorStatement","shortFilmScript","longFeatureOutline","directorBio","producerBio","pastWorks"],optional:["projectPlan","longFeatureScenes","poster","stills"],note:"2026青椰计划：预计约15分钟、尚未开机的短片项目；导演、编剧、制片人中至少一位为中国国籍，主要对白为中文；导演与制片人须确定且各完成过一部短片。必交故事梗概、导演阐述、完整短片剧本、同概念长片详细大纲及主创简历/既往作品。2026报名已截止，供下一届备稿参考。"},
  {value:"全国青年剧作计划（2026）",target:"YOUTH",kind:"screenplay",shared:[],required:["screenplay","studentProof"],optional:["writerBio"],note:"2026征集对象为高校在读学生及毕业两年内毕业生，年龄45周岁以下；仅收中文电影剧本，2.5万—5万字，每位作者限投一部。此项目属于剧本征集与人才扶持，不是创投市场。"}
 ];
-var PITCH_GENERAL_TRACK={value:"",target:"",kind:"general",shared:["oneLine","synopsis","outline","screenplay","creative","writerBio","directorBio","producerBio","projectPlan","budget"],required:[],optional:[],note:"通用创作材料底稿，可先整理故事、剧本、主创与制作方案；不对应任何特定创投或征集项目，也不代表主办方必交材料。"};
+var PITCH_GENERAL_TRACK={value:"",target:"",kind:"general",shared:["oneLine","storyIntro","synopsis","outline","scenes","screenplay","creative","productionStatement","writerBio","directorBio","producerBio","companyBio","rights","audience","comps","funding","marketPlan","projectPlan","budget","poster","teaser"],required:[],optional:[],note:"通用创作材料底稿，可先整理故事、剧本、主创与制作方案；不对应任何特定创投或征集项目，也不代表主办方必交材料。"};
 function pitchTrack(){return PITCH_TRACKS.find(function(t){return t.value===wbData.pitch.track})||PITCH_GENERAL_TRACK}
 function pitchVisibleFields(state){
  var current=state||wbData.pitch,track=PITCH_TRACKS.find(function(t){return t.value===current.track})||PITCH_GENERAL_TRACK;
