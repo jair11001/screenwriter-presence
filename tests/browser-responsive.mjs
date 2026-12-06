@@ -703,7 +703,7 @@ try {
   await page.locator('[data-wb-action="save"]').click()
   assert.match(productionSavePrompt, /每个专区保留最近1份备份/)
   assert.match(productionSavePrompt, /30天/)
-  assert.match(productionSavePrompt, /正式数据会持续保存/)
+  assert.match(productionSavePrompt, /当前工作区内容不会因此改变/)
   await page.waitForTimeout(300)
   assert.ok(qaState.workbenchHistory.production, 'manual production save must create one restorable snapshot')
 
@@ -755,7 +755,7 @@ try {
   await page.locator('#pitch-name-confirm').click()
   assert.match(pitchSavePrompt, /每个专区保留最近1份备份/)
   assert.match(pitchSavePrompt, /30天/)
-  assert.match(pitchSavePrompt, /正式数据会持续保存/)
+  assert.match(pitchSavePrompt, /当前工作区内容不会因此改变/)
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
     'project naming must appear only after save and persist with the materials')
