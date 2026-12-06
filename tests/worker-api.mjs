@@ -518,6 +518,7 @@ const atomicMaterialSql=async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if(query.includes('select id from projects'))return [{id:projectId}]
+  if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:1}]
   if(query.includes('insert into creative_materials(project_id,material_type,title,content_json,plain_text)')){
     atomicMaterialInsert={query,values}
     return [{id:'first-written-material',material_type:'文学剧本',title:'文学剧本',content_json:{v:2,k:'script',b:[['','第一次写入']]},plain_text:'第一次写入',target_min_words:null,target_max_words:null,status:'进行中',updated_at:updatedAt}]
