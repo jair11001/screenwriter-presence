@@ -80,7 +80,7 @@ try {
         body: JSON.stringify(payload),
       })
     }
-    const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 6 }
+    const user = { id: 'qa-user', email: QA_ACCOUNT.email, role: 'user', status: 'active', project_limit: 3, referralCode: 'QA1234567890', referralRewardCount: 0 }
 
     if (path === '/api/auth/login' && method === 'POST') {
       if (body.email !== QA_ACCOUNT.email || body.password !== QA_ACCOUNT.password) {
@@ -360,6 +360,8 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
+  assert.ok(await page.locator('#copy-invite-link').isVisible(), 'ordinary accounts must see their shareable referral link')
+  assert.match(await page.locator('#hc').textContent(), /邀请奖励 0\/3/, 'ordinary accounts must see their referral reward progress')
   assert.equal(await page.locator('#lastw').count(), 0, 'home must remove recent creation')
   assert.equal(await page.locator('#np').count(), 0, 'home must remove secondary new-story action')
   assert.equal(await page.locator('#hr').count(), 0, 'home must remove refresh action')
