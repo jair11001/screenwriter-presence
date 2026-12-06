@@ -136,6 +136,8 @@ jobs:
             grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
             grep -q '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html
             curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/css/app.css?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.css
+            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/fengmian/bailuyuan-01.webp?verify=$GITHUB_SHA" -o /tmp/login-poster.webp
+            node -e 'const b=require("node:fs").readFileSync("/tmp/login-poster.webp");if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Login poster asset is missing or is not a valid WebP image");console.log("Login poster WebP asset verified.")'
             grep -q '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.css
             grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
             grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
