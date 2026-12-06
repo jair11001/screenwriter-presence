@@ -1095,8 +1095,8 @@ function pitchPrint(){
  var state=wbData.pitch;if(state.target&&!state.track)return toast("请先选择申报类别");var filled=pitchVisibleFields(state).filter(function(f){return String(state.fields[f.id]||"").trim()});if(!filled.length)return toast("请先填写至少一项当前类别材料");
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML='<section class="wb-print-page"><h1>'+esc(state.projectTitle||"创投项目材料")+'</h1><p>申报品牌：'+esc(PITCH_ORGS[state.target]?PITCH_ORGS[state.target].name:"未指定 / 通用")+'　申报类别：'+esc(pitchTrack().value||"通用材料整理")+'</p>'+filled.map(function(f){return'<h2>'+esc(f.name)+'</h2><p>'+esc(state.fields[f.id]).replace(/\n/g,"<br>")+'</p>'}).join("")+'</section>';document.body.appendChild(box);window.print();box.remove()
 }
-async function openProduction(){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");if(wbData.production.mode==="platform"&&ST.ps.length&&!ST.ps.some(function(p){return p.id===wbData.production.projectId}))wbData.production.projectId=ST.ps[0].id;renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
-async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
+async function openProduction(restoreSaved){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");if(!restoreSaved){wbData.production.mode=ST.ps.length?"platform":"custom";if(ST.ps.length&&!ST.ps.some(function(p){return p.id===wbData.production.projectId}))wbData.production.projectId=ST.ps[0].id}renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
+async function openPitch(restoreSaved){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");if(!restoreSaved){wbData.pitch.target="";wbData.pitch.track="";wbScheduleSave("pitch")}renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
 
 // 投稿征集维护规则（长期规则）：
  // 1. 固定六类：电影、电视剧、网络剧、纪录片、动画、戏剧。
@@ -1606,7 +1606,7 @@ $("hn").onclick=newP;
 $("s-home").onclick=function(e){
  var del=e.target.closest("[data-delete]");
  if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("确定删除项目“"+name+"”吗？项目中的材料、剧本、分集、人物、分镜头及历史版本都将被删除。")&&confirm("请再次确认：删除后所有项目内容将从平台数据库永久删除，无法恢复。是否继续？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
- var o=e.target.closest("[data-o]");if(o){if(o.dataset.special==="production"){openProduction();return}if(o.dataset.special==="pitch"){openPitch();return}var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p){if(p.type==="分镜头创作")openStoryboardProject(p);else openP(p)}}
+ var o=e.target.closest("[data-o]");if(o){if(o.dataset.special==="production"){openProduction(true);return}if(o.dataset.special==="pitch"){openPitch(true);return}var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p){if(p.type==="分镜头创作")openStoryboardProject(p);else openP(p)}}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
