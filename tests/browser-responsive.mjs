@@ -257,6 +257,40 @@ try {
   }, { timeout: 10_000 })
   assert.equal(await page.locator('#typ .login-screenplay-action').first().textContent(), '', 'screenplay typing must wait until the poster has appeared')
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
+  await page.waitForFunction(() => document.querySelector('#typ .login-typing-caret'), { timeout: 5_000 })
+  const loginHeaderAndCaret = await page.evaluate(() => {
+    const header = getComputedStyle(document.querySelector('.login-scene-meta'))
+    const caret = getComputedStyle(document.querySelector('.login-typing-caret'))
+    const title = getComputedStyle(document.querySelector('#login-film-title'))
+    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretColor: caret.backgroundColor }
+  })
+  assert.equal(loginHeaderAndCaret.headerWeight, '700', 'login screenplay header must be bold')
+  assert.equal(loginHeaderAndCaret.titleWeight, '700', 'login screenplay title must be bold')
+  assert.equal(loginHeaderAndCaret.headerColor, 'rgb(33, 29, 22)', 'login screenplay header must use a deep ink color')
+  assert.equal(loginHeaderAndCaret.caretColor, 'rgb(128, 80, 82)', 'typing caret must use a muted dark burgundy')
+  const typingRhythm = await page.evaluate(async () => {
+    const node = document.querySelector('#typ .login-screenplay-action')
+    const samples = [performance.now()]
+    const observer = new MutationObserver(() => {
+      const length = node.textContent.length
+      while (samples.length < length) samples.push(performance.now())
+    })
+    observer.observe(node, { childList: true, characterData: true, subtree: true })
+    await new Promise((resolve, reject) => {
+      const started = performance.now()
+      const check = () => {
+        if (node.textContent.length >= 18) resolve()
+        else if (performance.now() - started > 8_000) reject(new Error('typing rhythm sample timed out'))
+        else requestAnimationFrame(check)
+      }
+      check()
+    })
+    observer.disconnect()
+    const intervals = samples.slice(1).map((time, index) => time - samples[index])
+    return { average: intervals.reduce((sum, value) => sum + value, 0) / intervals.length, longest: Math.max(...intervals) }
+  })
+  assert.ok(typingRhythm.average >= 60, 'screenplay typing must be slower than the previous rapid cadence')
+  assert.ok(typingRhythm.longest >= 150, 'screenplay typing must include human-like breathing pauses')
   await page.waitForFunction(() => {
     const poster = document.querySelector('#login-film-poster')
     return poster && poster.getAnimations().every(animation => animation.playState !== 'running')
