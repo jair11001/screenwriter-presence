@@ -1633,7 +1633,7 @@ $("home-history").onclick=openProjectVersionArchive;
 $("hn").onclick=newP;
 $("s-home").onclick=function(e){
  var del=e.target.closest("[data-delete]");
- if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("删除后，该项目及其关联的剧本正文、分镜头、剧集资料、制片与创投内容、历史记录等都会一并删除，且无法恢复。\n\n如果还有需要留存的内容，建议您先导出备份。\n\n确定删除“"+name+"”吗？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
+ if(del){e.preventDefault();e.stopPropagation();var id=del.dataset.delete;var p=ST.ps.filter(function(x){return x.id===id})[0],name=p&&p.title?p.title:"这个项目";if(confirm("删除后，该项目及其关联的剧本正文、分镜头、剧集、人物资料和历史版本都会一并删除，且无法恢复。\n\n如果还有需要留存的内容，建议您先导出备份。\n\n确定删除“"+name+"”吗？"))A().projects.delete(id).then(loadHome).catch(function(x){toast("删除失败："+x.message)});return}
  var o=e.target.closest("[data-o]");if(o){if(o.dataset.special==="production"){openProduction(true);return}if(o.dataset.special==="pitch"){openPitch(true);return}var p=ST.ps.filter(function(x){return x.id===o.dataset.o})[0];if(p){if(p.type==="分镜头创作")openStoryboardProject(p);else openP(p)}}
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
