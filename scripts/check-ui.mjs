@@ -213,10 +213,9 @@ assert.equal(screenwritingLibrary.modules.find(module => module.id === 'formatTo
 assert.ok(!html.includes('data-wb-custom-name') && !html.includes('customNameInput') && !html.includes('data-meta="projectName"') && !html.includes('data-meta="projectType"') && html.includes('id="production-project-name"'), 'custom project names must be requested only from save, with date and compiler as the only worksheet metadata')
 assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.includes('.project-group[data-kind="制片表单"]') && css.includes('.project-group[data-kind="创投项目"]') && css.includes('.project-card[data-kind="分镜头创作"]') && css.includes('.project-card[data-kind="制片表单"]') && css.includes('.project-card[data-kind="创投项目"]'), 'storyboard, production and pitch archive groups and cards must have distinct colors')
 
-const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
-const productionCatalog = vm.runInNewContext(productionTemplateSource + ';({types:WB_PRODUCTION_TEMPLATES,common:WB_COMMON_TEMPLATES})')
-const productionTemplates = productionCatalog.types
-const commonProductionTemplates = productionCatalog.common
+const productionConfigForAssertions = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
+const productionTemplates = productionConfigForAssertions.projectTemplates
+const commonProductionTemplates = productionConfigForAssertions.commonTemplates
 assert.equal(Object.keys(productionTemplates).length, 15, 'production workspace must cover every project type plus an uncategorized legacy fallback')
 assert.equal(Object.values(productionTemplates).reduce((n, sheets) => n + sheets.length, 0), 100, 'production workspace must expose 100 purpose-built category sheets')
 assert.equal(commonProductionTemplates.length, 32, 'production workspace must expose 32 reusable cross-project production forms')
@@ -435,7 +434,7 @@ const externalProductionConfig = JSON.parse(await readFile(new URL('../public/da
 const externalPitchConfig = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
 assert.equal(externalProductionConfig.schemaVersion, 1, 'production template data must declare its schema version')
 assert.ok(Object.keys(externalProductionConfig.projectTemplates).includes('其他项目'), 'production template data must retain the fallback project category')
-assert.equal(externalProductionConfig.commonTemplates.length, 21, 'all common production templates must be externalized')
+assert.equal(externalProductionConfig.commonTemplates.length, 32, 'all common production templates must be externalized')
 assert.ok(Object.keys(externalProductionConfig.projectTemplates).length >= 15, 'all production project categories must be externalized')
 assert.ok(Object.values(externalProductionConfig.projectTemplates).every(items => Array.isArray(items)), 'each project category must expose a template list')
 assert.equal(externalPitchConfig.schemaVersion, 1, 'pitch configuration must declare its schema version')
