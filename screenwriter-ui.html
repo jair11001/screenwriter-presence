@@ -867,9 +867,9 @@ function renderProduction(){
  var orphanSheets=(state.sheets||[]).filter(function(sheet){return !sheet.projectId});
  var legacyActive=!!(activeSheet.id&&!activeSheet.projectId&&orphanSheets.some(function(sheet){return sheet.id===activeSheet.id}));
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="production-toolbar-fields"><label>第一步 · 选择项目<select class="in" data-wb-project><option value="">请选择已有项目</option>'+(ST.ps||[]).slice().sort(function(x,y){return String(x.title||"").localeCompare(String(y.title||""),"zh-CN")}).map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+(orphanSheets.length?'<option value="__legacy__">未关联的历史工作表</option>':"")+'</select></label><label>项目类型<select class="in" data-wb-category disabled><option value="">选择项目后自动识别</option></select></label><label>第二步 · 选择工作表<select class="in" data-wb-template disabled><option value="">先选择项目</option></select></label>'+(orphanSheets.length?'<label>历史工作表<select class="in" data-wb-legacy><option value="">选择需要恢复的旧表</option>'+orphanSheets.map(function(sheet){return'<option value="'+esc(sheet.id)+'">'+esc(sheet.name||sheet.templateId)+' · '+esc(sheet.projectName||"原项目未匹配")+'</option>'}).join("")+'</select></label>':"")+'</div>';
+ top.innerHTML='<div class="production-toolbar-fields"><label>项目<select class="in" data-wb-project><option value="">请选择已有项目</option>'+(ST.ps||[]).slice().sort(function(x,y){return String(x.title||"").localeCompare(String(y.title||""),"zh-CN")}).map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+(orphanSheets.length?'<option value="__legacy__">未关联的历史工作表</option>':"")+'</select></label><label>工作表模板<select class="in" data-wb-template disabled><option value="">先选择项目</option></select></label>'+(orphanSheets.length?'<label>历史工作表<select class="in" data-wb-legacy><option value="">选择需要恢复的旧表</option>'+orphanSheets.map(function(sheet){return'<option value="'+esc(sheet.id)+'">'+esc(sheet.name||sheet.templateId)+' · '+esc(sheet.projectName||"原项目未匹配")+'</option>'}).join("")+'</select></label>':"")+'</div>';
  root.appendChild(top);
- var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),templateSelect=top.querySelector("[data-wb-template]"),legacySelect=top.querySelector("[data-wb-legacy]");
+ var projectSelect=top.querySelector("[data-wb-project]"),templateSelect=top.querySelector("[data-wb-template]"),legacySelect=top.querySelector("[data-wb-legacy]");
  projectSelect.value=state.projectId|| (legacyActive?"__legacy__":"");
  if(legacySelect&&legacyActive)legacySelect.value=activeSheet.id;
  function isLegacyMode(){return projectSelect.value==="__legacy__"}
@@ -877,8 +877,7 @@ function renderProduction(){
  function fillTemplates(preferred){
   var current=selectedProject(),legacy=isLegacyMode(),legacySheet=legacy&&state.sheets.find(function(sheet){return sheet.id===state.activeId}),category=current?wbProjectCategory(current):legacySheet?legacySheet.category:"",local=category?WB_PRODUCTION_TEMPLATES[category]||[]:[];
   var chosen=preferred||state.composerTemplateId||(legacySheet?legacySheet.templateId:activeSheet.projectId===state.projectId?activeSheet.templateId:"");
-  categorySelect.innerHTML=category?'<option value="'+esc(category)+'">'+esc(category)+'</option>':'<option value="">选择项目后自动识别</option>';
-  categorySelect.value=category;templateSelect.disabled=(!current&&!legacy)||!category||legacy;
+  templateSelect.disabled=(!current&&!legacy)||!category||legacy;
   templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+(local.length?'<optgroup label="项目专属表单">'+local.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>':'')+'<optgroup label="跨项目通用表单">'+WB_COMMON_TEMPLATES.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>';
   if(!local.concat(WB_COMMON_TEMPLATES).some(function(template){return template.id===chosen}))chosen="";
   templateSelect.value=chosen;state.composerCategory=category;state.composerTemplateId=chosen;
@@ -906,7 +905,6 @@ function renderProduction(){
  };
  var chooser=document.createElement("section");chooser.className="production-sheet-switch";
  chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row" '+(state.activeId?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(state.activeId?"":"disabled")+'>导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(state.activeId?"":"disabled")+'>清空</button><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
- root.appendChild(chooser);
  var legacyMode=isLegacyMode();
  var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.templateId===templateSelect.value&&(legacyMode?!item.projectId:item.projectId===state.projectId)});
  if(sheet){var currentProject=selectedProject();if(currentProject){sheet.projectName=currentProject.title;sheet.projectType=currentProject.type;sheet.category=wbProjectCategory(currentProject)||sheet.category}renderProductionSheet(root,sheet)}
@@ -915,6 +913,7 @@ function renderProduction(){
   empty.innerHTML=legacyMode?'<b>选择需要恢复的历史工作表</b><p>旧工作表保留原始内容，可继续编辑、保存和导出；关联新项目后再使用项目专属表单。历史数据不会被自动删除。</p>':selectedProject()?'<b>选择一份工作表模板</b><p>已关联项目：'+esc(selectedProject().title)+'。选择项目专属表单或跨项目通用表单，系统会载入对应字段、单位和填写提示。</p>':'<b>先选择一个具体项目</b><p>制片工作表必须归属于项目档案。选择项目后，系统会自动识别项目类型，再呈现适用的专属表单与通用表单。</p>';
   root.appendChild(empty)
  }
+ root.appendChild(chooser);
  chooser.onclick=function(event){
   var button=event.target.closest("[data-wb-action]");if(!button||button.disabled)return;
   var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});
