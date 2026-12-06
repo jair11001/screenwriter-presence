@@ -1005,7 +1005,6 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 .login-scene-footer{margin-top:18px;color:rgba(232,228,216,.32);font:10px var(--sans);letter-spacing:.18em}
 #login-auth-panel{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-height:none;overflow:visible;padding:0}
 #login-auth-panel .formside{width:100%;max-width:520px;padding:0}
-#login-auth-panel .login-mobile-brand{display:none}
 #login-auth-panel .card{width:100%;margin:0;padding:clamp(24px,2.8vw,36px);animation:none!important;transform:none!important}
 #login-auth-panel .card h3{margin:0 0 22px;font:500 25px var(--serif);letter-spacing:.08em}
 #login-auth-panel #ab{width:100%;margin-top:8px}
@@ -1279,7 +1278,6 @@ body.app-boot #skin-switch{display:none}
 #s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:24px;padding:clamp(28px,4vw,58px);border:0}
 #s-auth .login-brand-copy{width:100%;max-width:520px}
 #s-auth .login-brand-line>p{font-size:clamp(11px,1.1vw,14px);line-height:1.6;letter-spacing:.06em}
-#s-auth .login-mobile-brand{display:none}
 #s-auth .login-screenplay{position:relative;min-height:220px;padding-right:1.1em}
 .login-typing-caret{display:inline-block;width:2px;height:1.02em;margin-left:1px;vertical-align:-.12em;background:#e3c48c;box-shadow:0 0 9px rgba(227,196,140,.55);animation:loginCaret .9s steps(2,end) infinite}
 @keyframes loginCaret{50%{opacity:0}}
