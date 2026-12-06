@@ -687,9 +687,11 @@ try {
   }
   assert.equal(await page.evaluate(() => ACHIEVEMENT_AWARDS.filter(award => award.sourceUrl).length), 3, 'provincial award source URLs must remain available in structured data without explanatory sublabels in the trophy cabinet')
   await page.locator('.achievement-trophy[data-award="golden-rooster"]').click()
+  await page.setViewportSize({ width: 390, height: 844 })
   const achievementModalBounds = await page.locator('#md .card').evaluate(node => { const r = node.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height, viewport: window.innerHeight } })
-  assert.ok(achievementModalBounds.top >= 0 && achievementModalBounds.bottom <= achievementModalBounds.viewport + 1 && achievementModalBounds.height < achievementModalBounds.viewport, 'achievement editor must remain scrollable inside the viewport with reachable actions')
-  assert.equal(await page.locator('#md .achievement-entry-actions [data-ach-close]').isVisible(), true, 'achievement editor must always expose a reachable cancel action')
+  assert.ok(achievementModalBounds.top >= 0 && achievementModalBounds.bottom <= achievementModalBounds.viewport + 1 && achievementModalBounds.height < achievementModalBounds.viewport, 'mobile achievement editor must remain scrollable inside the viewport')
+  assert.equal(await page.locator('#md .achievement-entry-actions [data-ach-close]').isVisible(), true, 'mobile achievement editor must always expose a reachable cancel action')
+  await page.setViewportSize({ width: 1440, height: 1000 })
   await page.locator('[name="edition"]').fill('第三十九届')
   await page.locator('[name="category"]').fill('最佳导演')
   await page.locator('[name="work"]').fill('《QA测试作品》')
