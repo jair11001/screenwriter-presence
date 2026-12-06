@@ -1493,7 +1493,7 @@ function sbSave(){
  return SB.inflight;
 }
 function sbLoad(project,doc){
- SB.customNeedsName=false;SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;SB.virtual=!!doc.virtual;SB.hasPersistedContent=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
+ SB.customNeedsName=project.title==="未命名分镜头项目";SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;SB.virtual=!!doc.virtual;SB.hasPersistedContent=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
  var load=doc.virtual?Promise.resolve({rev:0,updatedAt:null,content:null}):A().docs.get(project.id,doc.id);
  return load.then(function(r){
   SB.rev=r.rev||0;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;SB.hasPersistedContent=!!(!doc.virtual&&m&&m.l&&m.l[0]&&m.l[0].some(function(x){return(x.values||[]).slice(x.type==="scene"?1:2).some(function(v){return String(v||"").trim()})}));
