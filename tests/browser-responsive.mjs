@@ -753,6 +753,12 @@ try {
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
   assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场次','内外景','地点','时间','画幅','帧率'], 'first storyboard row must be the six-field scene bar')
+  await page.locator('#sb-rows .sb-scene [aria-label="内外景"]').selectOption('外景')
+  const sceneFrameRate = page.locator('#sb-rows .sb-scene [aria-label="帧率"]')
+  assert.deepEqual((await sceneFrameRate.locator('option').evaluateAll(nodes => nodes.map(node => node.value))).filter(Boolean),
+    ['12 fps','16 / 18 fps','23.976 fps / 24 fps','25 fps','29.97 fps / 30 fps','48 fps','50 fps','59.94 fps / 60 fps','120 fps','240 fps'],
+    'scene frame-rate selector must expose only the requested numeric frame-rate labels')
+  await sceneFrameRate.selectOption('23.976 fps / 24 fps')
   await page.locator('#sb-add').click()
   await page.waitForTimeout(1_200)
   assert.equal(qaState.materialCreates.length, 1, 'empty storyboard rows must not create a cloud material')
@@ -837,6 +843,12 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-shot-entry .sb-cell').count(), 23, 'industrial storyboard must expose all 23 specified shot fields, including scene number and shot number')
   assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
+  const industrialSketch = page.locator('#sb-rows .sb-shot-entry [aria-label="画面草图"]')
+  assert.equal(await industrialSketch.getAttribute('readonly'), '', 'industrial storyboard sketch field must remain visible but read-only')
+  assert.equal(await industrialSketch.getAttribute('placeholder'), '画面草图，可导出后上传')
+  assert.deepEqual((await page.locator('#sb-rows .sb-shot-entry [aria-label="帧率"] option').evaluateAll(nodes => nodes.map(node => node.value))).filter(Boolean),
+    ['12 fps','16 / 18 fps','23.976 fps / 24 fps','25 fps','29.97 fps / 30 fps','48 fps','50 fps','59.94 fps / 60 fps','120 fps','240 fps'],
+    'industrial frame-rate selector must use the same canonical options')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 3, 'industrial storyboard must persist on its first meaningful edit')
@@ -1093,6 +1105,10 @@ try {
         assert.ok(toolbarMetrics.buttons.every(button => button.visible &&
           button.left >= toolbarMetrics.actionBounds.left - 1 && button.right <= toolbarMetrics.actionBounds.right + 1),
           'all pitch actions must be visible inside the mobile toolbar')
+        assert.equal(new Set(toolbarMetrics.buttons.map(button => Math.round(button.left))).size, 2,
+          'mobile pitch actions must use two columns')
+        assert.equal(new Set(toolbarMetrics.buttons.map(button => Math.round(button.top))).size, 2,
+          'mobile pitch actions must use two rows')
         assert.ok(toolbarMetrics.actionScrollWidth <= toolbarMetrics.actionWidth + 1,
           'mobile pitch actions must not require horizontal scrolling')
       }
