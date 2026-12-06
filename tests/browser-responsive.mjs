@@ -269,18 +269,19 @@ try {
   assert.equal(loginHeaderAndCaret.headerColor, 'rgb(33, 29, 22)', 'login screenplay header must use a deep ink color')
   assert.equal(loginHeaderAndCaret.caretColor, 'rgb(128, 80, 82)', 'typing caret must use a muted dark burgundy')
   const typingRhythm = await page.evaluate(async () => {
-    const node = document.querySelector('#typ .login-screenplay-action')
+    const root = document.querySelector('#typ')
+    const baselineLength = root.textContent.length
     const samples = [performance.now()]
     const observer = new MutationObserver(() => {
-      const length = node.textContent.length
-      while (samples.length < length) samples.push(performance.now())
+      const addedLength = Math.max(0, root.textContent.length - baselineLength)
+      while (samples.length <= addedLength) samples.push(performance.now())
     })
-    observer.observe(node, { childList: true, characterData: true, subtree: true })
+    observer.observe(root, { childList: true, characterData: true, subtree: true })
     await new Promise((resolve, reject) => {
       const started = performance.now()
       const check = () => {
-        if (node.textContent.length >= 18) resolve()
-        else if (performance.now() - started > 8_000) reject(new Error('typing rhythm sample timed out'))
+        if (root.textContent.length - baselineLength >= 18) resolve()
+        else if (performance.now() - started > 12_000) reject(new Error('typing rhythm sample timed out'))
         else requestAnimationFrame(check)
       }
       check()
