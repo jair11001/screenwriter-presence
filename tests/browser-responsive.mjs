@@ -248,6 +248,41 @@ try {
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
+  const loginPaperSurface = await page.evaluate(() => {
+    const auth = document.querySelector('#s-auth')
+    const panel = document.querySelector('.login-scene-panel')
+    auth.hidden = true
+    void auth.offsetHeight
+    auth.hidden = false
+    const animation = panel.getAnimations().find(item => item.animationName === 'loginPaperReveal')
+    const frame = animation?.effect.getKeyframes()?.[0] || {}
+    const paper = getComputedStyle(panel)
+    const fibers = getComputedStyle(panel, '::before')
+    const grain = getComputedStyle(panel, '::after')
+    return {
+      animationName: paper.animationName,
+      animationDuration: paper.animationDuration,
+      fromOpacity: frame.opacity,
+      fromFilter: frame.filter,
+      fromTransform: frame.transform,
+      paperBackground: paper.backgroundImage,
+      fiberOpacity: fibers.opacity,
+      fiberBlend: fibers.mixBlendMode,
+      fiberTexture: fibers.backgroundImage,
+      grainOpacity: grain.opacity,
+      grainTexture: grain.backgroundImage
+    }
+  })
+  assert.ok(loginPaperSurface.animationName.includes('loginPaperReveal'), 'A4 screenplay paper must use its own entrance reveal')
+  assert.equal(loginPaperSurface.animationDuration, '0.8s', 'A4 paper must reveal gradually over about 0.8 seconds')
+  assert.equal(String(loginPaperSurface.fromOpacity), '0', 'A4 paper must begin fully concealed rather than already sitting on screen')
+  assert.match(loginPaperSurface.fromFilter, /blur/, 'A4 paper must emerge from a soft optical blur')
+  assert.match(loginPaperSurface.fromTransform, /translateY/, 'A4 paper must settle gently into its final position')
+  assert.match(loginPaperSurface.fiberTexture, /repeating-linear-gradient/, 'paper must retain visible fine fiber texture')
+  assert.equal(loginPaperSurface.fiberBlend, 'multiply', 'paper fibers must sit in the matte paper surface rather than appear glossy')
+  assert.match(loginPaperSurface.grainTexture, /feTurbulence/, 'paper grain must use irregular fine-grain noise instead of a regular dot grid')
+  assert.ok(Number(loginPaperSurface.fiberOpacity) >= 0.5 && Number(loginPaperSurface.grainOpacity) >= 0.2,
+    'paper texture strength must remain clearly visible after changing its material')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
@@ -313,7 +348,7 @@ try {
    assert.ok(loginPoster.src.startsWith('/fengmian/'), 'login must load a real WebP poster from the fengmian asset directory')
    assert.notEqual(loginPoster.display, 'none', 'desktop login poster must not be hidden by CSS')
    assert.equal(loginPoster.visibility, 'visible', 'desktop login poster must remain visible')
-   assert.ok(loginPoster.opacity >= 0.51 && loginPoster.opacity <= 0.53, 'desktop login poster must remain subdued like an aged film print')
+   assert.ok(loginPoster.opacity >= 0.55 && loginPoster.opacity <= 0.57, 'desktop login poster must retain a subdued, aged-film print density')
    assert.ok(loginPoster.width > 100 && loginPoster.height >= loginPoster.panelHeight * 0.95, 'desktop login poster must cover the A4 page so the full poster composition can fade downward')
    assert.match(loginPoster.mask, /gradient/i, 'login poster must fade smoothly into the A4 paper')
    assert.match(loginPoster.mask, /85%/, 'login poster must remain subtly visible through roughly 85% of the A4 sheet')
