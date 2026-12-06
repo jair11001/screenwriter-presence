@@ -109,6 +109,9 @@ try {
       const templates = projectMaterialTemplates[projectType] || projectMaterialTemplates['电影']
       return json({ materials: [], templates })
     }
+    if (path === '/api/projects/qa-storyboard-project/materials' && method === 'GET') {
+      return json({ materials: [], templates: [] })
+    }
     if (path === '/api/projects/qa-project/materials' && method === 'POST') {
       qaState.materialCreates.push({ body, method })
       const material = {
@@ -339,6 +342,54 @@ try {
   assert.match(await page.locator('#project-version-list').textContent(), /没有已保存的历史版本/)
   await page.evaluate(() => closeM())
   await page.waitForSelector('#hn', { state: 'visible' })
+
+  // Saved production and pitch workspaces must become typed project-archive
+  // entries and route back to their own work areas, not the screenplay editor.
+  await page.evaluate(async () => {
+    window.confirm = () => true
+    wbData.production = {
+      sheets: [{ id: 'qa-production-sheet', projectName: '制片归档测试', category: '电影',
+        templateId: 'film-budget', preparedBy: 'QA', rows: [{ item: '预算条目' }] }],
+      activeId: 'qa-production-sheet', projectId: '', mode: 'custom',
+      customCategory: '电影', customProjectName: '制片归档测试',
+      composerCategory: '电影', composerTemplateId: 'film-budget',
+      archiveSavedAt: '', archiveTitle: ''
+    }
+    await wbSave('production', true)
+    wbData.pitch = { target: '', track: '', projectTitle: '创投归档测试',
+      fields: { synopsis: 'QA synopsis' }, archiveSavedAt: '', archiveTitle: '' }
+    await wbSave('pitch', true)
+  })
+  await page.evaluate(() => loadHome())
+  await page.waitForSelector('[data-special="production"]', { timeout: 5_000 })
+  await page.waitForSelector('[data-special="pitch"]', { timeout: 5_000 })
+  assert.equal(await page.locator('[data-kind="制片表单"] .pj b').textContent(), '制片归档测试',
+    'saved production work must appear in the archive under the production form category')
+  assert.equal(await page.locator('[data-kind="创投项目"] .pj b').textContent(), '创投归档测试',
+    'saved pitch work must appear in the archive under the pitch project category')
+  await page.locator('[data-special="production"]').click()
+  await page.waitForSelector('#s-production:not([hidden])', { timeout: 5_000 })
+  await page.waitForSelector('#production-content .wb-sheet-editor', { timeout: 5_000 })
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])')
+  await page.locator('[data-special="pitch"]').click()
+  await page.waitForSelector('#s-pitch:not([hidden])', { timeout: 5_000 })
+  await page.waitForFunction(() => document.querySelector('#pitch-content')?.textContent.includes('创投归档测试'))
+
+  // A storyboard project opens directly in the storyboard workspace.
+  await page.evaluate(() => {
+    qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
+      project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString() })
+  })
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])')
+  await page.waitForSelector('[data-o="qa-storyboard-project"]', { timeout: 5_000 })
+  await page.locator('[data-o="qa-storyboard-project"]').click()
+  await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 5_000 })
+  assert.equal(await page.locator('#sb-project').inputValue(), 'qa-storyboard-project',
+    'archived storyboard project must be selected on direct entry')
+  await page.waitForFunction(() => document.querySelector('#sb-project-title')?.textContent === '归档分镜项目')
 
   // A newly opened project exposes virtual templates only. Merely opening and
   // leaving an empty template must not create a database row or local draft.
