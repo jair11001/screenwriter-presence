@@ -98,7 +98,7 @@ const revisionCreateResponse=await app.request('/api/materials/material-id/revis
 },{...envBase,__testSql:revisionCreateSql})
 assert.equal(revisionCreateResponse.status,201,'creating a new revision must succeed')
 const revisionCreateBody=await revisionCreateResponse.json()
-assert.match(revisionCreateBody.revision.version_label,/^第3版\\(\\d{4}\\.\\d{2}\\.\\d{2}-\\d{2}:\\d{2}\\)人物小传-剧本$/,'material history names must include version, Shanghai timestamp, material title and category')
+assert.match(revisionCreateBody.revision.version_label,/^第3版\(\d{4}\.\d{2}\.\d{2}-\d{2}:\d{2}\)人物小传-剧本$/,'material history names must include version, Shanghai timestamp, material title and category')
 assert.equal(revisionCreateQueries.length,2,'create must expire old rows and then prune excess project history')
 assert.ok(revisionCreateQueries[0].query.includes("created_at < now() - interval '30 days'"),'create must remove expired history first')
 assert.ok(revisionCreateQueries[1].query.includes('id not in'),'create must delete history beyond the project-wide cap')
