@@ -1381,7 +1381,7 @@ function openAccount(){
    try{
     await A().auth.deleteAccount();
     SW_STORAGE.keys().filter(function(key){return key.indexOf("sw_draft_")===0||key.indexOf("sw_storyboard_draft_")===0}).forEach(function(key){SW_STORAGE.removeItem(key)});
-    ST.user=null;ST.ps=[];stopPresenceHeartbeat();showAuthentication("账户已注销。欢迎您日后使用原邮箱重新注册。");
+    ST.user=null;ST.ps=[];try{sessionStorage.removeItem(WORKSPACE_ROUTE_KEY)}catch(_){}stopPresenceHeartbeat();showAuthentication("账户已注销。欢迎您日后使用原邮箱重新注册。");
    }catch(error){deleteButton.disabled=false;deleteButton.textContent="注销账户";toast("账户注销失败："+error.message)}
   };
   var copy=$("account-copy-invite");
