@@ -1245,3 +1245,14 @@ body.app-boot #skin-switch{display:none}
  #s-resources .library-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
  #s-resources .library-module-body{padding:0 12px 14px}
 }
+
+/* Mobile production worksheet cards: constrain every grid level to the editor box. */
+@media(max-width:760px){
+ #s-production .wb-sheet-editor,#s-production .wb-table-wrap,#s-production .wb-data-table,#s-production .wb-data-table tbody{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+ #s-production .wb-data-table{table-layout:fixed}
+ #s-production .wb-data-table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ #s-production .wb-data-table tr:not(.wb-guidance-row){display:grid;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;min-width:0;}
+ #s-production .wb-data-table tr:not(.wb-guidance-row)>td{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+ #s-production .wb-data-table tr:not(.wb-guidance-row)>td .in{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+ #s-production .wb-data-table tr.wb-guidance-row{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+}
