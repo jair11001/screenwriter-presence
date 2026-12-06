@@ -1078,7 +1078,8 @@ try {
             fields: bounds(fields),
             actionWidth: actions.clientWidth,
             actionScrollWidth: actions.scrollWidth,
-            buttons: Array.from(actions.querySelectorAll('button')).map(button => ({ ...bounds(button), visible: button.getBoundingClientRect().height > 0 })),
+            buttons: Array.from(actions.querySelectorAll('button')).map(button => ({ ...bounds(button), top: button.getBoundingClientRect().top, visible: button.getBoundingClientRect().height > 0 })),
+            actionColumns: getComputedStyle(actions).gridTemplateColumns.split(' ').length,
             actionBounds: bounds(actions),
           }
         })
@@ -1090,6 +1091,8 @@ try {
           label.left >= toolbarMetrics.fields.left - 1 && label.right <= toolbarMetrics.fields.right + 1),
           'all pitch filters must fit inside the mobile toolbar')
         assert.equal(toolbarMetrics.buttons.length, 4, 'mobile pitch toolbar must show save, Word export, print and history actions')
+        assert.equal(toolbarMetrics.actionColumns, 2, 'pitch actions must use two columns')
+        assert.equal(new Set(toolbarMetrics.buttons.map(button => Math.round(button.top))).size, 2, 'pitch actions must occupy exactly two rows')
         assert.ok(toolbarMetrics.buttons.every(button => button.visible &&
           button.left >= toolbarMetrics.actionBounds.left - 1 && button.right <= toolbarMetrics.actionBounds.right + 1),
           'all pitch actions must be visible inside the mobile toolbar')
