@@ -196,7 +196,7 @@ assert.ok(html.includes('01 剧作方法') && html.includes('02 编剧人物') &
 assert.equal(screenwritingLibrary.modules.find(module => module.id === 'scriptTexts').items.length, 9, 'script texts must include former process-archive records')
 assert.equal(screenwritingLibrary.modules.find(module => module.id === 'formatTools').name, '剧本写作示范', 'format resources must be named as screenplay-writing examples')
 assert.ok(!html.includes('data-wb-custom-name') && !html.includes('data-meta="projectName"') && !html.includes('data-meta="projectType"') && html.includes('id="production-project-name"'), 'custom project names must be requested only from save, with date and compiler as the only worksheet metadata')
-assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.includes('.project-group[data-kind="制片表单"]') && css.includes('.project-group[data-kind="创投项目"]'), 'storyboard, production and pitch archive groups must have distinct colors')
+assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.includes('.project-group[data-kind="制片表单"]') && css.includes('.project-group[data-kind="创投项目"]') && css.includes('.project-card[data-kind="分镜头创作"]') && css.includes('.project-card[data-kind="制片表单"]') && css.includes('.project-card[data-kind="创投项目"]'), 'storyboard, production and pitch archive groups and cards must have distinct colors')
 
 const productionTemplateSource = html.slice(html.indexOf('var WB_PRODUCTION_TEMPLATES='), html.indexOf('function wbId()'))
 const productionCatalog = vm.runInNewContext(productionTemplateSource + ';({types:WB_PRODUCTION_TEMPLATES,common:WB_COMMON_TEMPLATES})')
