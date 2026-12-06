@@ -1346,7 +1346,7 @@ function adminDetailValue(value,key){
 function openAdminMetricDetail(section){
  if(!ST.user||ST.user.role!=="admin"||String(ST.user.email||"").toLowerCase()!=="2301659986@qq.com")return;
  var definitions={
-  online:{title:"当前在线账户",unit:"人",fields:[["登录邮箱","email"],["专业身份","professional_identity"],["账户类型","role"],["最近心跳","last_seen_at"]]},
+  online:{title:"近10分钟登录账户",unit:"人",fields:[["登录邮箱","email"],["专业身份","professional_identity"],["账户类型","role"],["最近登录","last_login_at"]]},
   users:{title:"注册账户明细",unit:"人",fields:[["登录邮箱","email"],["专业身份","professional_identity"],["账户类型","role"],["账户状态","status"],["注册时间","created_at"]]},
   projects:{title:"项目明细",unit:"个",fields:[["项目名称","title"],["项目类型","project_type"],["项目状态","status"],["所属账户","owner_email"],["最近更新","updated_at"]]},
   materials:{title:"创作材料明细",unit:"份",fields:[["材料名称","title"],["材料类型","material_type"],["所属项目","project_title"],["所属账户","owner_email"],["最近更新","updated_at"]]},
