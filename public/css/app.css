@@ -1410,7 +1410,7 @@ body.app-boot #skin-switch{display:none}
  border-radius:4px;
  background:rgba(3,9,6,.36);
  color:var(--tx);
- font:12px/1.4 inherit;
+ font:inherit;font-size:12px;line-height:1.4;
 }
 #s-storyboard .sb-select:focus{outline:0;border-color:var(--gold);background:rgba(3,9,6,.56)}
 #s-storyboard .sb-scene .sb-cell-1{max-width:80px}
