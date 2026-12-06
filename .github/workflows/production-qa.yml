@@ -3,7 +3,7 @@ name: Isolated production QA
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Deploy screenwriter-ui"]
+    workflows: ["Deploy Worker API"]
     types: [completed]
     branches: [main]
 
