@@ -228,6 +228,11 @@ try {
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 6, 'login must randomly select from the six user-supplied classic Chinese film screenplay excerpts')
   assert.deepEqual(await page.evaluate(() => CLASSIC_SCENES.map(scene => scene.title)), ['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《卧虎藏龙》','《阳光灿烂的日子》'], 'login library must retain all six supplied film titles in order')
   assert.ok(await page.evaluate(() => CLASSIC_SCENES.every(scene => scene.excerpt.length > 0 && scene.heading.length > 0)), 'each saved film entry must retain its complete scene heading and screenplay excerpt')
+  const screenplayLineSpacing = await page.locator('#typ .login-screenplay-action').first().evaluate(node => getComputedStyle(node).marginBottom)
+  assert.equal(screenplayLineSpacing, '0px', 'screenplay sample paragraphs must not insert an extra blank line')
+  const formatLibrary = await page.evaluate(async () => (await fetch('./data/screenwriting-library.json')).json())
+  assert.ok(formatLibrary.modules.find(module => module.id === 'formatTools').items.every(item => !/\\n[ \\t]*\\n/.test(item.sample)),
+    'format-library screenplay examples must use consecutive lines without blank spacer lines')
   assert.equal(await page.locator('#login-auth-panel').isVisible(), true, 'login controls must be visible immediately')
   assert.equal(await page.locator('#login-auth-panel .demo').isVisible(), true, 'login panel must retain its cloud-save note')
   assert.equal(await page.locator('#login-script-entry').count(), 0, 'the click-to-enter screenplay gate must be removed')
