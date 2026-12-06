@@ -669,7 +669,7 @@ try {
   await page.waitForSelector('#s-production:not([hidden]) [data-wb-project]', { timeout: 15_000 })
   await page.waitForFunction(() => !!WB_CONFIG_CACHE.production && Object.keys(WB_CONFIG_CACHE.production.projectTemplates).length >= 15,
     { timeout: 5_000 })
-  assert.equal(WB_COMMON_TEMPLATES.length, 21, 'production must load the complete external common template library')
+  assert.equal(WB_COMMON_TEMPLATES.length, 32, 'production must load the complete external common template library')
   await page.setViewportSize({ width: 390, height: 844 })
   const productionMobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }))
   assert.ok(productionMobileWidth.page <= productionMobileWidth.viewport + 1, 'production workspace must not create page-level horizontal overflow on mobile')
