@@ -112,6 +112,29 @@ assert.ok(revisionCreateQueries[1].query.includes('limit 2'),'create must keep o
 console.log('Worker API test passed: each new version expires old records and prunes the project to two.')
 
 
+// At quota, new screenplay blocks and storyboard rows are blocked server-side, while editing existing records remains available.
+const quotaPatchSql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+ if(query.includes('select m.material_type,m.content_json,m.plain_text'))return [{material_type:'文学剧本',content_json:{v:2,k:'script',b:[['','已有场景']]},plain_text:'已有场景'}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
+ if(query.includes('update creative_materials m set content_json='))return [{id:'material-id',target_min_words:null,target_max_words:null,updated_at:updatedAt}]
+ throw new Error('Unexpected quota patch SQL: '+query)
+}
+const blockedScriptScene=await app.request('/api/materials/material-id',{method:'PATCH',headers:authHeaders,body:JSON.stringify({contentJson:{v:2,k:'script',b:[['','已有场景'],['','新增场景']]},plainText:'已有场景\n新增场景'})},{...envBase,__testSql:quotaPatchSql})
+assert.equal(blockedScriptScene.status,403,'accounts at quota must not add screenplay scene blocks')
+assert.equal((await blockedScriptScene.json()).code,'PROJECT_LIMIT')
+const blockedStoryboardShot=await app.request('/api/materials/material-id',{method:'PATCH',headers:authHeaders,body:JSON.stringify({contentJson:{v:4,k:'storyboard',l:[[{type:'scene',values:['1']},{type:'shot',values:['1','01']},{type:'shot',values:['1','02']}]]},plainText:'分镜头'})},{...envBase,__testSql:async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+ if(query.includes('select m.material_type,m.content_json,m.plain_text'))return [{material_type:'分镜头创作',content_json:{v:4,k:'storyboard',l:[[{type:'scene',values:['1']},{type:'shot',values:['1','01']}]]},plain_text:'已有分镜头'}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
+ throw new Error('Unexpected storyboard quota SQL: '+query)
+}})
+assert.equal(blockedStoryboardShot.status,403,'accounts at quota must not add storyboard shot rows')
+const editedExistingScript=await app.request('/api/materials/material-id',{method:'PATCH',headers:authHeaders,body:JSON.stringify({contentJson:{v:2,k:'script',b:[['','修改已有场景']]},plainText:'修改已有场景'})},{...envBase,__testSql:quotaPatchSql})
+assert.equal(editedExistingScript.status,200,'accounts at quota may continue editing existing content')
+
 const malformedTokenResponse = await app.request('/api/projects', {
   headers: { authorization: 'Bearer not.a.valid.jwt' },
 }, { ...envBase, __testSql: plotSql })
@@ -413,7 +436,8 @@ const workbenchSql=async(strings,...values)=>{
  const query=strings.join('?')
  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('select payload,to_char(updated_at')){workbenchRead={query,values};return [{payload:{sheets:[{id:'sheet-1',title:'电影预算表'}]},updated_at:updatedAt}]}
- if(query.includes('select user_id from workbench_tool_data'))return [{user_id:userId}]
+ if(query.includes('select payload from workbench_tool_data'))return [{payload:{sheets:[{id:'sheet-1',rows:[{}]}]}}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:1}]
  if(query.includes('delete from workbench_tool_revisions'))return []
  if(query.includes('select payload,revision_number,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},revision_number:2,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
@@ -436,6 +460,18 @@ const achievementPayload={records:{'golden-rooster':{edition:'第三十九届',c
 const achievementWrite=await app.request('/api/workbench-tools/achievements',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:achievementPayload})},{...envBase,__testSql:workbenchSql})
 assert.equal(achievementWrite.status,200)
 assert.deepEqual(JSON.parse(workbenchWrite.values[2]),achievementPayload)
+const wbQuotaSql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+ if(query.includes('select payload from workbench_tool_data'))return [{payload:{sheets:[{id:'sheet-1',templateId:'budget',rows:[{}]}]}}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
+ throw new Error('Unexpected workbench quota SQL: '+query)
+}
+const blockedWorkbenchRow=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:{sheets:[{id:'sheet-1',templateId:'budget',rows:[{},{}]}]}})},{...envBase,__testSql:wbQuotaSql})
+assert.equal(blockedWorkbenchRow.status,403,'accounts at quota must not add production worksheet rows through the API')
+const blockedWorkbenchSheet=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:{sheets:[{id:'sheet-1',templateId:'budget',rows:[{}]},{id:'sheet-2',templateId:'call-sheet',rows:[{}]}]}})},{...envBase,__testSql:wbQuotaSql})
+assert.equal(blockedWorkbenchSheet.status,403,'accounts at quota must not add production worksheets through the API')
+
 const wbBad=await app.request('/api/workbench-tools/unknown',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
 assert.equal(wbBad.status,404,'unsupported workbench modules must be rejected')
 const wbInvalid=await app.request('/api/workbench-tools/pitch',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:[]})},{...envBase,__testSql:workbenchSql})
