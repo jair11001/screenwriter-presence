@@ -72,12 +72,12 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-trophy{position:relative;display:flex;min-width:0;min-height:278px;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 14px 16px;border:1px solid var(--line2);border-radius:9px;background:linear-gradient(155deg,rgba(255,255,255,.035),rgba(255,255,255,.006));color:var(--tx);text-align:center;overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
 .achievement-trophy:hover{transform:translateY(-4px);border-color:rgba(207,174,114,.45);box-shadow:0 16px 38px rgba(0,0,0,.22)}
 .achievement-trophy-art{position:relative;display:grid;place-items:center;width:148px;height:158px;margin:0 auto 12px;opacity:.94;filter:drop-shadow(0 9px 8px rgba(0,0,0,.24));transition:opacity .35s,filter .35s,transform .45s var(--ease)}
-.achievement-trophy-svg{width:100%;height:100%;overflow:visible}
-.achievement-trophy-svg .metal-body,.achievement-trophy-svg .metal-plinth{fill:inherit;stroke:inherit;stroke-width:1.05;stroke-linejoin:round}
-.achievement-trophy-svg .metal-detail{fill:none;stroke:#865515;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
-.achievement-trophy-svg .metal-relief{fill:rgba(255,224,143,.24);stroke:#9c671d;stroke-width:1.05;stroke-linejoin:round}
-.achievement-trophy-svg .metal-highlight{fill:none;stroke:#fff6d3;stroke-width:1.35;stroke-linecap:round;opacity:.82}
-.achievement-trophy-svg .metal-polish{pointer-events:none;filter:drop-shadow(0 0 1px rgba(255,248,218,.7))}
+.achievement-trophy-svg{width:100%;height:100%;overflow:visible;filter:contrast(1.07) saturate(1.08);shape-rendering:geometricPrecision}
+.achievement-trophy-svg .metal-body,.achievement-trophy-svg .metal-plinth{fill:inherit;stroke:inherit;stroke-width:1.45;stroke-linejoin:round;paint-order:stroke fill}
+.achievement-trophy-svg .metal-detail{fill:none;stroke:#70420f;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;opacity:.94}
+.achievement-trophy-svg .metal-relief{fill:rgba(255,231,165,.42);stroke:#815014;stroke-width:1.3;stroke-linejoin:round}
+.achievement-trophy-svg .metal-highlight{fill:none;stroke:#fffbe8;stroke-width:1.55;stroke-linecap:round;opacity:.94}
+.achievement-trophy-svg .metal-polish{pointer-events:none;filter:drop-shadow(0 0 1.6px rgba(255,248,218,.82))}
 .achievement-trophy>b{font:500 14px/1.55 var(--serif);min-height:44px}
 .achievement-trophy>small{margin-top:5px;color:var(--mute);font-size:10px}
 .achievement-unlit{margin-top:12px;color:var(--mute);font-size:10px}
