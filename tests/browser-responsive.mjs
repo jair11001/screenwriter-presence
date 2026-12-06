@@ -238,7 +238,7 @@ try {
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
-  assert.deepEqual(await page.evaluate(() => [...new Set(CLASSIC_SCENES.map(scene => scene.title))]), ['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《阳光灿烂的日子》','《立春》','《白鹿原》','《孔雀》','《大象席地而坐》','《诗》','《寄生虫》','《任逍遥》','《夜宴》'], 'unified library must contain all thirteen film titles and exclude 《卧虎藏龙》')
+  assert.deepEqual(await page.evaluate(() => [...new Set(CLASSIC_SCENES.map(scene => scene.title))]), ['《阳光灿烂的日子》','《牯岭街少年杀人事件》','《悲情城市》','《霸王别姬》','《小城之春》','《立春》','《白鹿原》','《孔雀》','《大象席地而坐》','《诗》','《寄生虫》','《任逍遥》','《夜宴》'], 'unified library must contain all thirteen film titles and exclude 《卧虎藏龙》')
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.filter(scene => scene.writer).length), 10, 'all ten newly curated screenplay excerpts must retain writer credits')
   assert.ok(await page.evaluate(() => CLASSIC_SCENES.every(scene => scene.excerpt.length > 0 && scene.heading.length > 0)), 'each saved film entry must retain its complete scene heading and screenplay excerpt')
   const screenplayLineSpacing = await page.locator('#typ .login-screenplay-action').first().evaluate(node => getComputedStyle(node).marginBottom)
