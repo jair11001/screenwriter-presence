@@ -18,3 +18,7 @@ ALTER TABLE workbench_tool_revisions
   DROP CONSTRAINT IF EXISTS workbench_tool_revisions_revision_number_check;
 ALTER TABLE workbench_tool_revisions
   ADD CONSTRAINT workbench_tool_revisions_revision_number_check CHECK (revision_number >= 1);
+
+-- Standardized names include a material title and category, so allow the full display name.
+ALTER TABLE document_revisions
+  ALTER COLUMN version_label TYPE varchar(320);
