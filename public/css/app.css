@@ -1343,3 +1343,31 @@ body.app-boot #skin-switch{display:none}
 .festival-official-link:hover{border-color:var(--gold);background:rgba(207,174,114,.05)}
 @media(max-width:760px){.festival-official-link{min-height:38px;padding:6px 7px;font-size:11px}}
 
+
+/* Storyboard scene bars and horizontal production strips */
+.sb-setup{grid-template-columns:minmax(240px,460px) minmax(190px,250px) auto minmax(150px,190px);align-items:end}
+.sb-layout-choice{min-width:0}.sb-layout-choice .in{height:42px}
+.sb-work-actions .sb-export-format{width:108px;min-width:108px;height:38px;padding:0 9px}
+.sb-work-actions #sb-add-scene{color:#d1a0a0;border-color:rgba(174,112,116,.42);background:rgba(126,62,68,.12)}
+.sb-work-actions #sb-add-scene:hover{color:#e4baba;border-color:rgba(196,133,137,.65);background:rgba(126,62,68,.2)}
+.sb-strip-list{display:flex;flex-direction:column;gap:9px;min-width:0;overflow:visible}
+.sb-row{display:flex;align-items:stretch;gap:8px;min-width:0;padding:9px;border:1px solid var(--line2);border-radius:7px;background:linear-gradient(120deg,rgba(23,40,32,.94),rgba(12,21,17,.98));box-shadow:0 7px 20px rgba(0,0,0,.12);animation:sbRowIn .22s var(--ease) both}
+.sb-row .sb-strip-fields{display:flex;align-items:stretch;gap:7px;min-width:0;flex:1;overflow-x:auto;padding:1px 1px 5px;scroll-snap-type:x proximity}
+.sb-row .sb-cell{flex:0 0 132px;min-width:0;scroll-snap-align:start}
+.sb-row .sb-cell input,.sb-row .sb-cell textarea{height:42px;min-height:42px;padding:8px 9px;font-size:12px}
+.sb-row .sb-cell textarea{resize:vertical;line-height:1.5}
+.sb-row .sb-cell-0{flex-basis:56px}.sb-row .sb-cell-1{flex-basis:64px}.sb-row .sb-cell-2{flex-basis:88px}
+.sb-row .sb-auto-number{font:600 13px var(--serif);color:var(--gold2);text-align:center;background:rgba(207,174,114,.07)}
+.sb-scene{border-color:rgba(168,105,111,.55);background:linear-gradient(110deg,rgba(91,45,51,.48),rgba(36,25,26,.9));box-shadow:inset 3px 0 rgba(174,112,116,.7),0 8px 22px rgba(0,0,0,.13)}
+.sb-scene .sb-cell{flex-basis:154px}.sb-scene .sb-cell-0{flex-basis:64px}
+.sb-scene .sb-cell input{border-color:rgba(174,112,116,.24);background:rgba(16,8,9,.26)}
+.sb-scene .sb-cell input:focus{border-color:#b77f84}.sb-scene .sb-auto-number{color:#d9a6aa}
+.sb-row .sb-drag-handle{align-self:center;width:30px;height:34px}.sb-row .sb-delete{align-self:center;flex:none}
+.sb-drop-placeholder{min-height:68px;height:68px!important}.sb-drop-placeholder:after{content:"放置场次或镜头";font-size:11px}
+.sb-shot-entry .sb-cell-1{flex-basis:58px}.sb-shot-entry .sb-cell-2{flex-basis:62px}.sb-shot-entry .sb-cell-3{flex-basis:110px}
+.sb-shot-entry .sb-cell-5,.sb-shot-entry .sb-cell-13,.sb-shot-entry .sb-cell-14,.sb-shot-entry .sb-cell-15,.sb-shot-entry .sb-cell-16,.sb-shot-entry .sb-cell-17,.sb-shot-entry .sb-cell-18,.sb-shot-entry .sb-cell-21,.sb-shot-entry .sb-cell-22{flex-basis:190px}
+.sb-shot-entry .sb-cell-6,.sb-shot-entry .sb-cell-7,.sb-shot-entry .sb-cell-8,.sb-shot-entry .sb-cell-9,.sb-shot-entry .sb-cell-10,.sb-shot-entry .sb-cell-11,.sb-shot-entry .sb-cell-12,.sb-shot-entry .sb-cell-19,.sb-shot-entry .sb-cell-20{flex-basis:130px}
+#sb-print-root{display:none}
+@media(max-width:900px){.sb-setup{grid-template-columns:1fr 1fr}.sb-setup #sb-open{width:100%}}
+@media(max-width:760px){.sb-setup{grid-template-columns:1fr}.sb-work-actions{gap:7px}.sb-work-actions .sb-export-format{flex:1;min-width:90px}.sb-row{padding:7px;gap:6px}.sb-row .sb-cell{flex-basis:128px}.sb-scene .sb-cell{flex-basis:140px}.sb-row .sb-cell-0{flex-basis:52px}.sb-row .sb-cell-1{flex-basis:58px}.sb-row .sb-cell-2{flex-basis:88px}}
+@media print{@page{size:A4 landscape;margin:8mm}body:has(#sb-print-root)>*:not(#sb-print-root){display:none!important}#sb-print-root{display:block!important;color:#111;background:#fff;font:7pt/1.35 Arial,"Microsoft YaHei",sans-serif}#sb-print-root h1{text-align:center;font-size:16pt;margin:0 0 4mm}#sb-print-root>p{text-align:center;margin:0 0 4mm;color:#555}#sb-print-root table{width:100%;border-collapse:collapse;table-layout:fixed}#sb-print-root th,#sb-print-root td{border:.35pt solid #777;padding:2px 3px;vertical-align:top;overflow-wrap:anywhere}#sb-print-root th{background:#e9ece8!important;font-weight:700}#sb-print-root .sb-print-scene td{background:#f1e7e5!important;font-weight:700;color:#663f43}}
