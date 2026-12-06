@@ -737,7 +737,7 @@ try {
   assert.ok(resourceSites.filter(host=>/\.cn$/.test(host)).length>resourceSites.filter(host=>!/\.cn$/.test(host)).length,'Chinese professional and official sources must outnumber foreign websites')
   await page.locator('[data-library-tab="formatTools"]').click()
   assert.equal(await page.locator('#resource-content [data-panel="formatTools"] .library-module-card').count(),4,'format library must contain the four real screenplay forms supplied by the user')
-  const realFormatText = await page.locator('#resource-content [data-panel="formatTools"]').innerText()
+  const realFormatText = await page.locator('#resource-content [data-panel="formatTools"]').textContent()
   for (const title of ['散文化 / 文学化的文学剧本','要素化的文学剧本（详列式）','场记式 / 分场标注格式','简洁 / 简明的对白本倾向','《小城之春》','《霸王别姬》','《牯岭街少年杀人事件》','《小武》']) assert.ok(realFormatText.includes(title),'format library must retain supplied source excerpt: '+title)
   assert.equal(realFormatText.includes('原创格式演示文本'),false,'format library must not display invented screenplay examples')
   assert.equal(await page.locator('#resource-content [data-panel="formatTools"] .library-template-download').count(),0,'real screenplay samples must not be replaced by invented downloadable templates')
