@@ -144,6 +144,9 @@ try {
   assert.ok(workbenchHistoryName.startsWith('第') && workbenchHistoryName.includes('版(') && workbenchHistoryName.endsWith('-制片.json'), 'workbench history downloads must use the standardized timestamped filename')
   const workbenchHistoryTime=workbenchHistoryName.slice(workbenchHistoryName.indexOf('版(')+2,workbenchHistoryName.indexOf(')'))
   assert.equal(workbenchHistoryTime.length,16,'workbench history timestamp must use YYYY.MM.DD-HH:MM')
+  assert.equal(workbenchHistoryTime[4],'.')
+  assert.equal(workbenchHistoryTime[10],'-')
+  assert.equal(workbenchHistoryTime[13],':')
   const production = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
