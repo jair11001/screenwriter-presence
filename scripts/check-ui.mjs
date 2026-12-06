@@ -261,7 +261,7 @@ assert.equal(Object.keys(pitchOrgs).length, 6, 'pitch directory must cover six o
 assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('var general=!state.target') && html.includes('>通用材料</h3>') && html.includes('申报材料</h3>'), 'pitch form must switch exclusively between general and category-specific material templates')
 assert.ok(html.includes('pitchVisibleFields(state).filter'), 'Word and PDF exports must include only filled fields for the selected category')
 assert.ok(!html.includes('class="library-card-index"') && !html.includes('class="library-index"') && !html.includes('>01 剧作方法') && !html.includes('>02 编剧人物'), 'library categories and resource cards must not display serial numbers')
-assert.ok(html.includes('library-inline-source') && html.includes('itemResources(item,index)'), 'module website links must render inside their corresponding resource cards')
+assert.ok(html.includes('library-inline-source') && html.includes('(item.resources||[]).forEach(function(resource){appendResourceLink(body,resource)})'), 'module website links must render inside their corresponding resource cards')
 assert.ok(html.includes('pitch-toolbar-fields') && html.includes('pitch-toolbar-actions') && !html.includes('class="pitch-source-strip"'), 'pitch must keep its controls but remove the explanatory official-source strip')
 assert.ok(html.includes('production-toolbar-fields') && html.includes('production-sheet-actions'), 'production type/template fields and unified sheet actions must remain available')
 assert.ok(!css.includes('.production-toolbar .wb-toolbar-left') && !css.includes('.pitch-toolbar .wb-toolbar-left'), 'superseded workspace toolbar CSS must be removed rather than layered over')
