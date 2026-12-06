@@ -46,7 +46,7 @@ label{display:block;font-size:12px;color:var(--mute);margin:16px 0 6px;letter-sp
 .rail #skin-switch::before,.rail #lo::before{content:none!important;display:none!important}
 @keyframes recordingPulse{0%,100%{opacity:.72;box-shadow:0 0 3px rgba(143,37,37,.35),inset 0 0 2px rgba(255,220,210,.2)}50%{opacity:1;box-shadow:0 0 8px rgba(143,37,37,.8),0 0 14px rgba(143,37,37,.22),inset 0 0 3px rgba(255,220,210,.45)}}
 .rail .sp{flex:1}
-body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:142px}
+body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-account,body.workspace-open > #s-admin{margin-left:142px}
 .workspace-page{position:absolute;inset:0;display:block;width:auto;height:100%;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;background:radial-gradient(100% 70% at 80% 0%,rgba(30,53,42,.38),transparent 60%),var(--ink)}
 @supports (animation-timeline:scroll()){.workspace-page::before{content:"";position:sticky;top:0;z-index:40;display:block;height:2px;margin-bottom:-2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:left;pointer-events:none;animation:workspace-scroll-progress linear both;animation-timeline:scroll(nearest block);animation-duration:auto}@keyframes workspace-scroll-progress{to{transform:scaleX(1)}}}
 .workspace-page .resources-shell{width:min(1180px,100%);margin:0 auto;padding:clamp(24px,3vw,36px) var(--space-page) 64px}
@@ -666,7 +666,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .rail .mk{margin:2px 4px 18px;font-size:12px;letter-spacing:.1em}
  .rail button{padding:10px 7px;font-size:11px}
  .rail button::before{margin-right:8px}
- body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:112px!important}
+ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-account,body.workspace-open > #s-admin{margin-left:112px!important}
 }
 @media(max-width:760px){
  .rail{top:auto;right:0;bottom:0;left:0;width:100%;height:calc(66px + env(safe-area-inset-bottom));padding:5px 7px calc(5px + env(safe-area-inset-bottom));flex-direction:row;align-items:stretch;gap:3px;overflow-x:auto;overflow-y:hidden;border-right:0;border-top:1px solid var(--line);box-shadow:0 -10px 34px rgba(0,0,0,.3);scrollbar-width:none}
@@ -678,7 +678,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  #s-home .pj,#s-home .project-card,#s-home .home-card{min-width:0;max-width:100%;padding:13px}
  #s-home .pj h3,#s-home .project-card h3,#s-home .home-card h3{font-size:15px;overflow-wrap:anywhere}
  #s-storyboard .sb-work{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
- body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-admin{margin-left:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-account,body.workspace-open > #s-admin{margin-left:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
  #s-home>.hm{min-height:100dvh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  #s-storyboard{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
  #s-storyboard .sb-shell{padding:22px 14px calc(94px + env(safe-area-inset-bottom))}
@@ -1379,3 +1379,54 @@ body.app-boot #skin-switch{display:none}
 @media(max-width:760px){#s-storyboard .sb-shell .sb-setup{grid-template-columns:1fr}#s-storyboard .sb-shell .sb-work-actions{gap:7px}#s-storyboard .sb-shell .sb-work-actions #sb-export{flex:1;min-width:90px}.sb-row{padding:7px;gap:6px}.sb-row .sb-cell{flex-basis:128px}.sb-scene .sb-cell{flex-basis:140px}.sb-row .sb-cell-0{flex-basis:52px}.sb-row .sb-cell-1{flex-basis:58px}.sb-row .sb-cell-2{flex-basis:88px}}
 @media print{@page{size:A4 landscape;margin:8mm}body:has(#sb-print-root)>*:not(#sb-print-root){display:none!important}#sb-print-root{display:block!important;color:#111;background:#fff;font:7pt/1.35 Arial,"Microsoft YaHei",sans-serif}#sb-print-root h1{text-align:center;font-size:16pt;margin:0 0 4mm}#sb-print-root>p{text-align:center;margin:0 0 4mm;color:#555}#sb-print-root table{width:100%;border-collapse:collapse;table-layout:fixed}#sb-print-root th,#sb-print-root td{border:.35pt solid #777;padding:2px 3px;vertical-align:top;overflow-wrap:anywhere}#sb-print-root th{background:#e9ece8!important;font-weight:700}#sb-print-root .sb-print-scene td{background:#f1e7e5!important;font-weight:700;color:#663f43}}
 /* Release sync: resource-item sources, mobile editor headings, pitch action grid, and storyboard controls. */
+
+/* Personal account page */
+#s-account .account-content{display:block;padding-top:24px;max-width:960px}
+#s-account .account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#s-account .account-panel{min-width:0;padding:24px;border:1px solid var(--line2);border-radius:7px;background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));box-shadow:0 12px 30px rgba(0,0,0,.1)}
+#s-account .account-panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+#s-account .account-panel-heading>div>span{font:400 10px var(--sans);letter-spacing:.18em;color:var(--gold)}
+#s-account .account-panel h2{margin:5px 0 0;font:500 21px var(--serif);letter-spacing:.08em}
+#s-account .account-status{padding:4px 9px;border:1px solid rgba(120,164,132,.35);border-radius:20px;color:#a9c6ad;font-size:11px;font-weight:400}
+#s-account .account-details{display:grid;gap:0;margin:0}
+#s-account .account-details>div{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-top:1px solid var(--line2)}
+#s-account .account-details dt{color:var(--mute);font-size:12px;flex:0 0 auto}
+#s-account .account-details dd{margin:0;text-align:right;font-size:13px;overflow-wrap:anywhere}
+#s-account .account-quota-number{display:flex;align-items:baseline;gap:7px;margin:4px 0 12px}
+#s-account .account-quota-number strong{font:300 42px/1 var(--serif);color:var(--gold2)}
+#s-account .account-quota-number span{color:var(--mute);font-size:13px}
+#s-account .account-quota-track{height:6px;border-radius:10px;background:var(--line2);overflow:hidden}
+#s-account .account-quota-track i{display:block;height:100%;border-radius:10px;background:var(--gold);transition:width .3s}
+#s-account .account-panel p{font-size:13px;line-height:1.8;color:var(--mute)}
+#s-account .account-note{display:block;margin-top:12px;color:var(--mute);font-size:11px;line-height:1.7}
+#s-account .account-referral{grid-column:1/-1}
+#s-account .account-progress-count{font:300 27px/1 var(--serif);color:var(--gold2)}
+#s-account .account-progress-count small{font:400 12px var(--sans);color:var(--mute)}
+#s-account .account-reward-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0 22px}
+#s-account .account-reward-step{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid var(--line2);border-radius:5px;color:var(--mute)}
+#s-account .account-reward-step i{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--line2);border-radius:50%;font-style:normal;font-size:11px}
+#s-account .account-reward-step small{font-size:11px}
+#s-account .account-reward-step.is-complete{border-color:rgba(120,164,132,.42);color:#a9c6ad;background:rgba(120,164,132,.06)}
+#s-account .account-reward-step.is-complete i{border-color:rgba(120,164,132,.5);background:rgba(120,164,132,.14)}
+#s-account .account-invite-code{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--line2)}
+#s-account .account-invite-code span,#s-account .account-link-label{color:var(--mute);font-size:12px}
+#s-account .account-invite-code strong{font:500 18px var(--serif);letter-spacing:.14em;color:var(--gold2)}
+#s-account .account-link-label{display:block;margin:6px 0}
+#s-account .account-link-row{display:flex;gap:9px;align-items:center}
+#s-account .account-link-row .in{min-width:0;flex:1;font-size:12px!important}
+#s-account .account-footer-note{margin:18px 2px 0;color:var(--mute);font-size:12px;line-height:1.8}
+#s-account .account-footer-note a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.rail #my-account-nav{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
+.rail #my-account-nav::before{content:none!important;display:none!important}
+@media(max-width:760px){
+ .rail #my-account-nav{flex:0 0 76px;min-width:76px;width:76px;height:38px;align-self:center;margin:0 2px;padding:6px 8px;flex-direction:row;gap:6px;white-space:nowrap;font-size:10px}
+ body.workspace-open > #s-account{margin-left:0!important;padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+ #s-account .resources-shell{padding:22px 14px calc(94px + env(safe-area-inset-bottom))}
+ #s-account .account-grid{grid-template-columns:1fr}
+ #s-account .account-panel{padding:18px 16px}
+ #s-account .account-referral{grid-column:auto}
+ #s-account .account-link-row{align-items:stretch;flex-direction:column}
+ #s-account .account-link-row .btn{width:100%}
+ #s-account .account-reward-progress{gap:6px}
+ #s-account .account-reward-step{flex-direction:column;justify-content:center;gap:6px;padding:10px 4px;text-align:center}
+}
