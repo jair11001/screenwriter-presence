@@ -152,7 +152,7 @@ assert.ok(library.policyDocs.every(d => d.title && d.issuer && d.date && d.summa
 assert.ok(library.policyDocs.some(d => d.title.includes("十四五") && d.issuer === "国家电影局"), "official 14th Five-Year China Film Plan is indexed");
 assert.ok(library.policyDocs.some(d => d.title.includes("第十五个五年规划纲要")), "national 15th Five-Year Plan is indexed");
 assert.ok(library.policyDocs.some(d => d.title.includes("文化产业发展“十五五”规划")), "15th Five-Year cultural-industry plan is indexed");
-assert.ok(library.policyStatusNote.includes("暂未检索到国家电影局正式印发"), "film-specific 15th Five-Year plan status is not overstated");
+assert.equal(Object.hasOwn(library,"policyStatusNote"),false,"the library must not show redundant policy-status editorial notes");
 assert.ok(library.policyDocs.some(d => d.title.includes("申报用户操作手册") && d.date.includes("2025-09")), "latest filing platform manual is indexed");
 const importantStart = ui.indexOf("var submissionImportant=[");
 const importantEnd = ui.indexOf("function submissionIsOpen", importantStart);
