@@ -9,7 +9,12 @@ create table if not exists users (
   professional_identity varchar(24) check (professional_identity in ('在职编剧','老师','学生')),
   status varchar(16) not null default 'active' check (status in ('active','disabled')),
   token_version integer not null default 0,
-  project_limit integer not null default 3 check (project_limit between 1 and 6),
+  project_limit integer not null default 3 check (project_limit between 3 and 10),
+  referral_code text not null unique default upper(substr(encode(gen_random_bytes(9),'hex'),1,12)),
+  referred_by_user_id uuid references users(id) on delete set null,
+  referral_reward_count smallint not null default 0 check (referral_reward_count between 0 and 3),
+  admin_bonus smallint not null default 0 check (admin_bonus between 0 and 7),
+  check ((role='admin' and project_limit=6 and referral_reward_count=0 and admin_bonus=0) or (role='user' and project_limit=least(10,3+referral_reward_count+admin_bonus))),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
@@ -218,3 +223,14 @@ create table if not exists user_consents (
   accepted_at timestamptz not null default now()
 );
 create index if not exists user_consents_user_accepted_idx on user_consents(user_id,accepted_at desc);
+
+
+create table if not exists user_referrals (
+  id uuid primary key default gen_random_uuid(),
+  inviter_id uuid not null references users(id) on delete cascade,
+  invitee_id uuid not null unique references users(id) on delete cascade,
+  reward_granted boolean not null default false,
+  created_at timestamptz not null default now(),
+  check (inviter_id <> invitee_id)
+);
+create index if not exists user_referrals_inviter_created_idx on user_referrals(inviter_id,created_at desc);
