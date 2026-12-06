@@ -66,6 +66,7 @@
 <section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1></div></header><main id="submission-content" class="resource-content"></main></div></section>
 <section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1></div></header><main id="festival-content" class="resource-content"></main></div></section>
 <section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
+<section id="s-account" class="workspace-page" hidden><div class="resources-shell account-shell"><header class="resources-top"><div><span>PERSONAL ACCOUNT</span><h1>我的</h1><p>账户信息、项目额度与邀请奖励。</p></div></header><main id="account-content" class="account-content"><p class="library-note">正在读取账户信息…</p></main></div></section>
 
 <section id="s-admin" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PLATFORM ADMINISTRATION</span><h1>管理者控制台</h1><p>平台运行状态、云端容量、在线用户与账户管理。数据来自服务端实时统计。</p></div></header><main id="admin-dashboard" class="resource-content"><p class="library-note">正在读取平台数据…</p></main></div></section>
 
@@ -86,7 +87,7 @@
 </section>
 
 <input id="script-file" type="file" accept=".txt,.docx" hidden>
-<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
+<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="my-account-nav" data-view="s-account">我的</button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
 <script>
@@ -307,7 +308,7 @@ function go(id,cb){
  if(id!=="s-auth")saveWorkspaceRoute(id);
  var previous=document.querySelector("body > section:not([hidden])");
  if(previous&&previous.id!==id){var previousScroller=workspaceScrollNode(previous.id);if(previousScroller){if(workspaceHasMeaningfulContent(previous.id))WORKSPACE_SCROLL_POSITIONS[previous.id]=previousScroller.scrollTop;else delete WORKSPACE_SCROLL_POSITIONS[previous.id]}}
- var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-admin"].indexOf(id)>=0;
+ var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-account","s-admin"].indexOf(id)>=0;
  function applyView(){
   if(sequence!==NAVIGATION_SEQUENCE)return;
   document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!==id});
@@ -1565,11 +1566,33 @@ function openAdmin(){
  }).catch(function(e){var root=$("admin-users");if(root)root.innerHTML='<div class="admin-load-error">账户列表读取失败：'+esc(e.message)+'<button class="btn" id="admin-users-retry">重试</button></div>';var retry=$("admin-users-retry");if(retry)retry.onclick=openAdmin})
 }
 /* ---------- 项目 ---------- */
+function openAccount(){
+ go("s-account");
+ var root=$("account-content"),user=ST.user||{};
+ if(!root)return;
+ root.innerHTML='<p class="library-note">正在读取账户与项目额度…</p>';
+ A().projects.list().then(function(projects){
+  if(!ST.user||ST.user.id!==user.id)return;
+  ST.ps=projects;
+  var limit=Math.max(0,Number(user.project_limit||0)),used=projects.length,role=user.role==="admin"?"平台管理员":"普通账户",identity=user.professionalIdentity||"未设置",status=user.status==="active"?"正常":"已停用";
+  var referralCount=Math.min(3,Math.max(0,Number(user.referralRewardCount||0))),inviteUrl=user.referralCode?location.origin+"/?invite="+encodeURIComponent(user.referralCode):"";
+  var progress=Array.from({length:3},function(_,i){return'<span class="account-reward-step '+(i<referralCount?'is-complete':'')+'"><i>'+(i<referralCount?'✓':String(i+1))+'</i><small>'+(i<referralCount?'已完成':'邀请成功')+'</small></span>'}).join('');
+  var referral=user.role==="user"?'<section class="account-panel account-referral"><div class="account-panel-heading"><div><span>INVITATION REWARDS</span><h2>邀请奖励</h2></div><b class="account-progress-count">'+referralCount+' <small>/ 3</small></b></div><p>每成功邀请一位新用户完成注册，你将获得 <b>1 个项目额度</b>；最多奖励 3 次。</p><div class="account-reward-progress" aria-label="已完成 '+referralCount+' 次邀请奖励">'+progress+'</div><div class="account-invite-code"><span>我的邀请码</span><strong>'+esc(user.referralCode||'暂不可用')+'</strong></div><label class="account-link-label" for="account-invite-link">专属邀请链接</label><div class="account-link-row"><input id="account-invite-link" class="in" type="text" readonly value="'+esc(inviteUrl)+'"><button class="btn pri" id="account-copy-invite" type="button" '+(inviteUrl?'':'disabled')+'>复制邀请链接</button></div><small class="account-note">邀请奖励在新用户成功注册后计入；最多累计 3 次。</small></section>':'<section class="account-panel account-referral"><div class="account-panel-heading"><div><span>ACCOUNT PRIVILEGES</span><h2>账户权限</h2></div></div><p>平台管理员账户项目额度固定为 6 个，不参与普通账户邀请奖励。</p></section>';
+  root.innerHTML='<div class="account-grid"><section class="account-panel account-profile"><div class="account-panel-heading"><div><span>ACCOUNT PROFILE</span><h2>账户信息</h2></div><b class="account-status">'+status+'</b></div><dl class="account-details"><div><dt>登录邮箱</dt><dd>'+esc(user.email||'—')+'</dd></div><div><dt>专业身份</dt><dd>'+esc(identity)+'</dd></div><div><dt>账户类型</dt><dd>'+role+'</dd></div></dl></section><section class="account-panel account-quota"><div class="account-panel-heading"><div><span>PROJECT CAPACITY</span><h2>项目额度</h2></div></div><div class="account-quota-number"><strong>'+used+'</strong><span>/ '+limit+' 个</span></div><div class="account-quota-track"><i style="width:'+Math.min(100,limit?used/limit*100:0)+'%"></i></div><p>当前已创建 '+used+' 个项目，可用额度 '+Math.max(0,limit-used)+' 个。</p>'+(user.role==="user"?'<small class="account-note">普通账户总额度上限为 10 个；邀请奖励最多增加 3 个。</small>':'<small class="account-note">管理员账户额度固定为 6 个。</small>')+'</section>'+referral+'</div><p class="account-footer-note">如需账户注销、个人信息查询或隐私相关协助，请联系 <a href="mailto:shanshifilm@163.com">shanshifilm@163.com</a>。</p>';
+  var copy=$("account-copy-invite");
+  if(copy)copy.onclick=function(){
+   var field=$("account-invite-link"),value=field&&field.value;
+   if(!value)return;
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){toast("邀请链接已复制，可以分享给朋友了")}).catch(function(){field.focus();field.select();toast("已选中邀请链接，请复制")})}
+   else{field.focus();field.select();try{document.execCommand("copy");toast("邀请链接已复制，可以分享给朋友了")}catch(error){toast("已选中邀请链接，请手动复制")}}
+  };
+ }).catch(function(error){root.innerHTML='<div class="account-panel"><p class="mute">账户信息读取失败：'+esc(error.message)+'</p><button class="btn" id="account-retry" type="button">重试</button></div>';var retry=$("account-retry");if(retry)retry.onclick=openAccount});
+}
 function toHome(){go("s-home",loadHome)}
 function loadHome(){
  $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
  A().projects.list().then(async function(ps){
-  ST.ps=ps;$("hc").innerHTML=esc(ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":""))+(ST.user&&ST.user.role==="user"&&ST.user.referralCode?' · 邀请奖励 '+Number(ST.user.referralRewardCount||0)+'/3 · 邀请码 <b>'+esc(ST.user.referralCode)+'</b> <button class="btn" id="copy-invite-link" type="button">复制邀请链接</button>':"");var copyInvite=$("copy-invite-link");if(copyInvite)copyInvite.onclick=function(){var link=location.origin+"/?invite="+encodeURIComponent(ST.user.referralCode);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(function(){toast("邀请链接已复制，好友注册后你可获得1个项目额度")}).catch(function(){toast("邀请码："+ST.user.referralCode+"；请手动复制")});else toast("邀请码："+ST.user.referralCode+"；请手动复制")};
+  ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
   var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","分镜头创作","制片表单","创投项目","历史项目"];
   $("pg").innerHTML='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2></div></header><div class="project-archive-groups" id="project-archive-groups"></div></div>';
   var groupsRoot=$("project-archive-groups");
@@ -1699,7 +1722,7 @@ function openStoryboardHome(restore,route){
 }
 function openStoryboardProject(project){if(!project)return;openStoryboardHome();var select=$("sb-project");select.value=project.id;$("sb-work").hidden=true;sbStatus("正在读取项目分镜头…");A().docs.list(project.id).then(function(docs){var doc=docs.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0)})[0]||{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};$("sb-work").hidden=false;return sbLoad(project,doc)}).catch(function(error){sbStatus("读取失败："+error.message);toast("项目分镜头打开失败："+error.message)})}
 $("sb-project").onchange=function(){$("sb-custom-field").hidden=this.value!=="__custom__";if(this.value==="__custom__")$("sb-custom-name").focus()};
-$("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-production")openProduction();else if(v==="s-pitch")openPitch();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-admin"){if(ST.user&&ST.user.role==="admin")openAdminDashboard();else openAdminAccessHelp()}});
+$("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-production")openProduction();else if(v==="s-pitch")openPitch();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-account")openAccount();else if(v==="s-admin"){if(ST.user&&ST.user.role==="admin")openAdminDashboard();else openAdminAccessHelp()}});
 $("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
 $("sb-open").onclick=function(){
  var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",customName=$("sb-custom-name").value.trim(),requestedMode=$("sb-layout-mode").value==="industrial"?"industrial":"normal",explicitMode=SB.modeExplicit;
@@ -2424,7 +2447,7 @@ function showAuthenticatedWorkspace(){
 }
 async function restoreWorkspaceRoute(){
  var route=readWorkspaceRoute(),view=route&&route.view||"s-home";
- if(["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-admin","s-edit"].indexOf(view)<0)view="s-home";
+ if(["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-account","s-admin","s-edit"].indexOf(view)<0)view="s-home";
  if(view==="s-edit"||view==="s-storyboard"){
   try{ST.ps=await A().projects.list()}catch(e){if(e.status===401){ST.user=null;showAuthentication("登录状态已过期，请重新登录。");return}toHome();toast("页面恢复时项目列表读取失败："+e.message);return}
  }
@@ -2440,6 +2463,7 @@ async function restoreWorkspaceRoute(){
  if(view==="s-submissions"){openSubmissions();return}
  if(view==="s-festivals"){openFestivals();return}
  if(view==="s-achievements"){openAchievements();return}
+ if(view==="s-account"){openAccount();return}
  if(view==="s-admin"&&ST.user&&ST.user.role==="admin"&&isDesktopAdminViewport()){openAdminDashboard();return}
  toHome();
 }
