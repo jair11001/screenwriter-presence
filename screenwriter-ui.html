@@ -386,9 +386,11 @@ function startLoginScene(){
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
  var root=$("resource-content");root.replaceChildren();
- var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[];
+ var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[],librarySourceHosts=new Set();
+ function librarySourceHost(url){var match=String(url||"").match(/^https?:\/\/([^/]+)/i);return match?match[1].toLowerCase():""}
+ function claimLibrarySource(url){var host=librarySourceHost(url);if(!host||librarySourceHosts.has(host))return false;librarySourceHosts.add(host);return true}
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
- toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>10</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>30</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>40</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">剧本原文与档案 <small>5</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">格式规范与模板 <small>7</small></button><button type="button" data-library-tab="processArchives" role="tab" aria-selected="false">创作过程档案 <small>4</small></button><button type="button" data-library-tab="rightsResources" role="tab" aria-selected="false">合同与法律权益 <small>5</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">叙事分析工具 <small>4</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
+ toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>10</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>30</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>40</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">剧本原文与档案 <small>5</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">格式规范与模板 <small>4</small></button><button type="button" data-library-tab="processArchives" role="tab" aria-selected="false">创作过程档案 <small>4</small></button><button type="button" data-library-tab="rightsResources" role="tab" aria-selected="false">合同与法律权益 <small>5</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">叙事分析工具 <small>4</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);
  var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
@@ -408,7 +410,6 @@ function renderScreenwritingLibrary(data){
  });root.appendChild(policyPanel);
  var bookPanel=document.createElement("section");bookPanel.className="library-panel";bookPanel.dataset.panel="books";bookPanel.hidden=true;
  var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作与编剧著作</h3></div>';bookPanel.appendChild(bHead);
- if(data.selectionNote){var selectionNote=document.createElement("p");selectionNote.className="library-selection-note";selectionNote.textContent=data.selectionNote;bookPanel.appendChild(selectionNote)}
  var bookGroups=["中国","世界"];
  bookGroups.forEach(function(group,index){
   var bookIndex=0;var items=books.filter(function(book){return book.group===group});
