@@ -371,7 +371,7 @@ $("af").addEventListener("submit",async function(e){
  try{
   var payload={email:email,password:password};if(mode==="register"){payload.professionalIdentity=$("professional-identity").value;if(!payload.professionalIdentity){er.textContent="请选择你的身份。";return}if(!$("terms-accepted").checked){er.textContent="请先阅读并同意《用户服务协议》和《隐私政策》。";return}payload.termsAccepted=true;payload.privacyAccepted=true;payload.termsVersion="2026-12-06-v1";payload.privacyVersion="2026-12-06-v1";payload.inviteCode=$("registration-invite-code").value.trim()}var u=await A().auth[mode](payload);
   if(!u||!u.id)throw new Error("服务端未返回有效账户信息，请重试。");
-  ST.user=u;if(!SW_STORAGE.hasPersistentStorage())toast("登录成功，但当前浏览器不允许保存登录状态；关闭页面后需要重新登录，建议使用系统浏览器打开。");showAuthenticatedWorkspace();updateAdminEntry();startPresenceHeartbeat();
+  ST.user=u;if(!SW_STORAGE.hasPersistentStorage())toast("登录成功，但当前浏览器不允许保存登录状态；关闭页面后需要重新登录，建议使用系统浏览器打开。");showAuthenticatedWorkspace();updateAdminEntry();
   try{await restoreWorkspaceRoute()}catch(x){console.error("Workspace route restore failed after authentication",x);toHome();toast("登录成功，已打开项目档案；上次页面恢复失败。")}
  }catch(x){
   if(ST.user&&ST.user.id){console.error("Authenticated session UI recovery",x);showAuthenticatedWorkspace();toHome();toast("账户已验证，页面恢复异常，已返回项目档案。")}
@@ -1306,7 +1306,7 @@ function openAchievements(){
 }
 window.addEventListener("sw-session-invalid",function(){
  if(!ST.user)return;
- stopPresenceHeartbeat();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];
+ ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];
  updateAdminEntry();showAuthentication();
  toast("此账号已在其他设备或浏览器登录，当前设备已自动退出。");
 });
@@ -1464,7 +1464,7 @@ function openAccount(){
    try{
     await A().auth.deleteAccount();
     SW_STORAGE.keys().filter(function(key){return key.indexOf("sw_draft_")===0||key.indexOf("sw_storyboard_draft_")===0}).forEach(function(key){SW_STORAGE.removeItem(key)});
-    ST.user=null;ST.ps=[];try{sessionStorage.removeItem(WORKSPACE_ROUTE_KEY)}catch(_){}stopPresenceHeartbeat();showAuthentication("账户已注销。欢迎您日后使用原邮箱重新注册。");
+    ST.user=null;ST.ps=[];try{sessionStorage.removeItem(WORKSPACE_ROUTE_KEY)}catch(_){}showAuthentication("账户已注销。欢迎您日后使用原邮箱重新注册。");
    }catch(error){deleteButton.disabled=false;deleteButton.textContent="注销账户";toast("账户注销失败："+error.message)}
   };
   var copy=$("account-copy-invite");
@@ -1520,7 +1520,7 @@ $("s-home").onclick=function(e){
  var t=e.target.closest("[data-t]");if(t)toast(t.dataset.t)
 };
 $("dm").onclick=function(){if(!ST.proj||!ST.cur)return;var d=ST.docs.find(function(x){return x.id===ST.cur});if(confirm("清空材料“"+(d?d.name:"")+"”中的全部填写内容？模板结构和材料类型会保留。")){var id=ST.cur;A().docs.delete(id).then(function(){SW_STORAGE.removeItem("sw_draft_"+ST.proj.id+":"+id);toast("材料内容已清空，模板已保留");openP(ST.proj)}).catch(function(e){toast("删除材料失败："+e.message)})}};
-$("lo").onclick=function(){if(!confirm("离开前，请确认您的内容已完成同步，并按需导出备份。\n\n退出不会自动导出文件，建议您检查一下。\n\n确定离开吗？"))return;stopPresenceHeartbeat();var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
+$("lo").onclick=function(){if(!confirm("离开前，请确认您的内容已完成同步，并按需导出备份。\n\n退出不会自动导出文件，建议您检查一下。\n\n确定离开吗？"))return;var pending=A().auth.logout();ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();Promise.resolve(pending).catch(function(e){toast("本地已退出；会话清理失败："+e.message)})};
 /* ---------- 独立分镜头工作区：与项目编辑器状态隔离 ---------- */
 var SB={projectId:"",docId:"",rev:0,updatedAt:null,shots:[],mode:"normal",modeExplicit:false,saving:false,dirty:false,inflight:null,timer:0,virtual:false,hasPersistedContent:false};
 var SB_SCENE_FIELDS=["场次","内外景","地点","时间","画幅","帧率"];
@@ -1560,7 +1560,7 @@ function sbHasContent(){return SB.shots.some(function(x){return(x.values||[]).sl
 function sbQueueSave(){
  clearTimeout(SB.timer);
  if(!sbHasContent()&&!SB.hasPersistedContent){SB.dirty=false;SW_STORAGE.removeItem(sbDraftKey());sbStatus("尚无填写内容，不保存空白分镜头");return}
- SB.dirty=true;try{SW_STORAGE.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("本地修改待同步");SB.timer=setTimeout(sbSave,CLOUD_SAVE_DEBOUNCE_MS)
+ SB.dirty=true;try{SW_STORAGE.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("已保存在本机，等待云端同步");SB.timer=setTimeout(sbSave,CLOUD_SAVE_DEBOUNCE_MS)
 }
 function sbSave(options){
  options=options||{};
@@ -1857,7 +1857,7 @@ function dirty(){
 }
 function flush(options){
  options=options||{};
- clearTimeout(ts);
+ clearTimeout(ts);ts=null;
  if(!ST.proj||!ST.cur)return Promise.resolve();
  if(flushPromise)return flushPromise;
  if($("#st").dataset.s!=="local")return Promise.resolve();
@@ -2340,7 +2340,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* ---------- 页面与会话恢复 ---------- */
 function showAuthentication(message){
  NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
- stopPresenceHeartbeat();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
+ document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
  var auth=$("s-auth"),panel=$("login-auth-panel"),credit=document.querySelector(".global-credit");
  document.body.classList.add("auth-open");auth.hidden=false;panel.hidden=false;$("ae").textContent=message||"";if(credit)credit.hidden=true;startLoginScene()
