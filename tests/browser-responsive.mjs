@@ -333,7 +333,7 @@ try {
    assert.notEqual(loginPoster.display, 'none', 'desktop login poster must not be hidden by CSS')
    assert.equal(loginPoster.visibility, 'visible', 'desktop login poster must remain visible')
    assert.ok(loginPoster.opacity >= 0.51 && loginPoster.opacity <= 0.53, 'desktop login poster must remain subdued like an aged film print')
-   assert.match(loginPoster.filter, /grayscale\\(0\\.48\\).*sepia\\(0\\.24\\).*contrast\\(1\\.08\\)/, 'login poster must carry a stronger aged-film treatment without losing the poster composition')
+   assert.match(loginPoster.filter, /grayscale\(0\.48\).*sepia\(0\.24\).*contrast\(1\.08\)/, 'login poster must carry a stronger aged-film treatment without losing the poster composition')
    assert.ok(loginPoster.width > 100 && loginPoster.height >= loginPoster.panelHeight * 0.95, 'desktop login poster must cover the A4 page so the full poster composition can fade downward')
    assert.match(loginPoster.mask, /gradient/i, 'login poster must fade smoothly into the A4 paper')
    assert.match(loginPoster.mask, /85%/, 'login poster must remain subtly visible through roughly 85% of the A4 sheet')
