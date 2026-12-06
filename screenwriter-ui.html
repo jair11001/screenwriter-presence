@@ -462,7 +462,8 @@ function startLoginScene(){
    removeCursor();
    var ch=chars[charIndex++];task.node.appendChild(document.createTextNode(ch));
    cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
-   var pause=/[。！？；：]/.test(ch)?749+Math.floor(Math.random()*260):/[，、]/.test(ch)?375+Math.floor(Math.random()*160):/[“”‘’（）]/.test(ch)?216+Math.floor(Math.random()*116):65+Math.floor(Math.random()*39);\n   if(/[。！？；：，、]/.test(ch)){rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}else if(!/\\s/.test(ch)&&++rhythmCount>=rhythmPauseAt){pause+=150+Math.floor(Math.random()*130);rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}
+   var pause=/[。！？；：]/.test(ch)?749+Math.floor(Math.random()*260):/[，、]/.test(ch)?375+Math.floor(Math.random()*160):/[“”‘’（）]/.test(ch)?216+Math.floor(Math.random()*116):65+Math.floor(Math.random()*39);
+   if(/[。！？；：，、]/.test(ch)){rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}else if(!/\s/.test(ch)&&++rhythmCount>=rhythmPauseAt){pause+=150+Math.floor(Math.random()*130);rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
   if(taskIndex===tasks.length-1){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
