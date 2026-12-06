@@ -252,6 +252,29 @@ try {
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
+   await page.waitForFunction(() => {
+     const poster = document.querySelector('#login-film-poster')
+     return poster && !poster.hidden && poster.complete && poster.naturalWidth > 0
+   }, { timeout: 10_000 })
+   const loginPoster = await page.locator('#login-film-poster').evaluate(node => {
+     const style = getComputedStyle(node)
+     const rect = node.getBoundingClientRect()
+     return {
+       src: new URL(node.currentSrc).pathname,
+       display: style.display,
+       visibility: style.visibility,
+       opacity: Number(style.opacity),
+       width: rect.width,
+       height: rect.height,
+       mask: style.maskImage || style.webkitMaskImage
+     }
+   })
+   assert.ok(loginPoster.src.startsWith('/fengmian/'), 'login must load a real WebP poster from the fengmian asset directory')
+   assert.notEqual(loginPoster.display, 'none', 'desktop login poster must not be hidden by CSS')
+   assert.equal(loginPoster.visibility, 'visible', 'desktop login poster must remain visible')
+   assert.ok(loginPoster.opacity >= 0.5, 'desktop login poster must be visually distinct from the paper')
+   assert.ok(loginPoster.width > 100 && loginPoster.height > 100, 'desktop login poster must occupy a visible area on the A4 paper')
+   assert.match(loginPoster.mask, /gradient/i, 'login poster must fade smoothly into the A4 paper')
   assert.deepEqual(await page.evaluate(() => [...new Set(CLASSIC_SCENES.map(scene => scene.title))]), ['《阳光灿烂的日子》','《牯岭街少年杀人事件》','《悲情城市》','《霸王别姬》','《小城之春》','《立春》','《白鹿原》','《孔雀》','《大象席地而坐》','《诗》','《寄生虫》','《任逍遥》','《夜宴》'], 'unified library must contain all thirteen film titles and exclude 《卧虎藏龙》')
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.filter(scene => scene.writer).length), 15, 'all screenplay excerpts with supplied writer credits must retain attribution')
   assert.ok(await page.evaluate(() => CLASSIC_SCENES.every(scene => scene.excerpt.length > 0 && scene.heading.length > 0)), 'each saved film entry must retain its complete scene heading and screenplay excerpt')
