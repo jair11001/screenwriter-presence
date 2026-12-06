@@ -381,7 +381,7 @@ try {
   await page.waitForSelector('#s-home:not([hidden])')
   await page.locator('[data-special="pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden])', { timeout: 5_000 })
-  await page.waitForFunction(() => document.querySelector('#pitch-content')?.textContent.includes('创投归档测试'))
+  await page.waitForFunction(() => wbData.pitch.projectTitle === '创投归档测试')
 
   // A storyboard project opens directly in the storyboard workspace.
   qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
