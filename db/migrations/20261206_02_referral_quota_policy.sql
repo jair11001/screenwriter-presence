@@ -14,11 +14,10 @@ alter table users alter column referral_code set not null;
 
 -- Preserve the administrator's fixed six-project quota; normalize every ordinary account to three.
 update users
-set project_limit=case when role='admin' then 6 else 3 end,
-    referral_reward_count=0,
-    admin_bonus=0,
-    updated_at=now()
-;
+set referral_reward_count=coalesce(referral_reward_count,0),
+    admin_bonus=coalesce(admin_bonus,0),
+    project_limit=case when role='admin' then 6 else least(10,3+coalesce(referral_reward_count,0)+coalesce(admin_bonus,0)) end,
+    updated_at=now();
 
 alter table users drop constraint if exists users_project_limit_check;
 alter table users drop constraint if exists users_referral_reward_count_check;
