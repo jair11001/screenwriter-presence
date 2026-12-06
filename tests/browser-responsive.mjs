@@ -48,7 +48,7 @@ try {
   await waitForServer()
   await mkdir('artifacts', { recursive: true })
   browser = await chromium.launch({ headless: true, channel: 'chrome' })
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, acceptDownloads: true })
 
   // This identity exists only inside the isolated browser fixture. It is not a
   // production user and never touches the production database or email service.
