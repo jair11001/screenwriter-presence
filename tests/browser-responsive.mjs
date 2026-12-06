@@ -183,6 +183,8 @@ try {
     'mobile login card must be immediately available')
   assert.equal(await mobileEntryPage.locator('.login-brand').isVisible(), false,
     'mobile login must not render the desktop screenplay and brand column')
+  assert.equal(await mobileEntryPage.locator('.login-mobile-brand h1').textContent(), '编剧在场', 'mobile login must show the compact brand identity');
+  assert.equal(await mobileEntryPage.locator('.login-mobile-brand p').innerText(), '剧本·分镜·创投·制片\\n专业创作平台', 'mobile login must retain the two-line platform description');
   assert.equal(await mobileEntryPage.locator('#typ > p').count(), 0,
     'mobile login must not create screenplay text or run the typing effect')
   assert.equal(await mobileEntryPage.locator('#fg').count(), 0,
@@ -222,7 +224,10 @@ try {
   assert.equal(await page.locator('#login-script-entry').count(), 0, 'the click-to-enter screenplay gate must be removed')
   assert.equal(await page.locator('#login-film-title').textContent().then(text => text.length > 0), true, 'the selected classic film title must be shown')
   assert.equal(await page.locator('.login-brand-intro').count(), 0, 'the explanatory login paragraph must be removed');
-  assert.equal(await page.locator('.login-scene-meta span').count(), 1, 'login scene metadata must show only film title and year');
+  assert.equal(await page.locator('.login-scene-meta span').count(), 2, 'login screenplay panel must show the film title and typing label');
+  assert.equal(await page.locator('.login-brand-copy h1').textContent(), '编剧在场', 'desktop brand copy must sit in the right screenplay panel');
+  assert.equal(await page.locator('.login-brand-copy p').innerText(), '剧本·分镜·创投·制片\\n专业创作平台', 'desktop brand promise must use the requested two-line platform description');
+  assert.equal(await page.locator('#typ.is-typing').count(), 1, 'screenplay typing must expose a dedicated live caret state');
   assert.equal(await page.locator('.login-scene-footer').count(), 0, 'login scene footer label must be removed');
   assert.equal(await page.locator('#login-film-title').textContent().then(text => /场景选读|随机选读/.test(text)), false, 'login scene title must not include selection labels');
   const folioStyle = await page.evaluate(() => {
@@ -682,6 +687,9 @@ try {
   }
   assert.equal(await page.evaluate(() => ACHIEVEMENT_AWARDS.filter(award => award.sourceUrl).length), 3, 'provincial award source URLs must remain available in structured data without explanatory sublabels in the trophy cabinet')
   await page.locator('.achievement-trophy[data-award="golden-rooster"]').click()
+  const achievementModalBounds = await page.locator('#md .card').evaluate(node => { const r = node.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height, viewport: window.innerHeight } })
+  assert.ok(achievementModalBounds.top >= 0 && achievementModalBounds.bottom <= achievementModalBounds.viewport + 1 && achievementModalBounds.height < achievementModalBounds.viewport, 'achievement editor must remain scrollable inside the viewport with reachable actions')
+  assert.equal(await page.locator('#md .achievement-entry-actions [data-ach-close]').isVisible(), true, 'achievement editor must always expose a reachable cancel action')
   await page.locator('[name="edition"]').fill('第三十九届')
   await page.locator('[name="category"]').fill('最佳导演')
   await page.locator('[name="work"]').fill('《QA测试作品》')
