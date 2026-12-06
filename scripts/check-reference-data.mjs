@@ -167,7 +167,7 @@ assert.ok(ui.includes('<title>编剧在场</title>'), "browser tab title is Scre
 assert.ok(ui.includes('href="https://jszc2023.pages.dev/#hero"'), "Jinshi brand links to the requested homepage");
 assert.ok(ui.includes('id="admin-nav" data-view="s-admin"'), "admin navigation entry exists");
 assert.ok(ui.includes("function openAdminDashboard()"), "admin dashboard UI exists");
-assert.ok(ui.includes("function startPresenceHeartbeat()"), "online presence heartbeat is enabled");
+assert.ok(!ui.includes("function startPresenceHeartbeat()") && !ui.includes("presenceTimer") && ui.includes('label:"近10分钟登录用户"'), "admin activity must use recent login counts without recurring heartbeat polling");
 assert.ok(ui.includes("festival-edition-meta") && ui.includes("festival-film-grid"), "festival detail uses responsive edition and film cards");
 assert.ok(css.includes("library-policy-grid") && css.includes("library-overview-grid"), "library uses grouped policy and overview layouts");
 
