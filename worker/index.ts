@@ -334,8 +334,20 @@ app.put('/api/workbench-tools/:toolKey', async c => {
   const encoded=JSON.stringify(body.payload)
   if(encoded.length>2000000)return c.json({error:'工作区内容不能超过 2 MB'},413)
   if(toolKey!=='achievements'){
-    const existing=await sqlFor(c.env)`select user_id from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} limit 1`
-    if(!existing.length){const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError}
+    const existing=await sqlFor(c.env)`select payload from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} limit 1`
+    const quotaError=await projectCreationQuotaResponse(c)
+    if(quotaError){
+      if(!existing.length)return quotaError
+      if(toolKey==='production'){
+        const previous=(existing[0] as {payload?:Record<string,unknown>}).payload||{}
+        const oldSheets=Array.isArray(previous.sheets)?previous.sheets as Array<Record<string,unknown>>:[]
+        const newSheets=Array.isArray((body.payload as Record<string,unknown>).sheets)?(body.payload as {sheets:Array<Record<string,unknown>>}).sheets:[]
+        const oldById=new Map(oldSheets.map(sheet=>[String(sheet.id),sheet]))
+        const addedSheet=newSheets.some(sheet=>!oldById.has(String(sheet.id)))
+        const addedRows=newSheets.some(sheet=>{const prior=oldById.get(String(sheet.id));const oldRows=prior&&Array.isArray(prior.rows)?prior.rows.length:0;const nextRows=Array.isArray(sheet.rows)?sheet.rows.length:0;return nextRows>oldRows})
+        if(addedSheet||addedRows)return quotaError
+      }
+    }
   }
   const rows=await sqlFor(c.env)`insert into workbench_tool_data(user_id,tool_key,payload,updated_at) values(${c.get('userId')},${toolKey},${encoded}::jsonb,now()) on conflict(user_id,tool_key) do update set payload=excluded.payload,updated_at=now() returning payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   return c.json({payload:rows[0].payload,updatedAt:rows[0].updated_at})
