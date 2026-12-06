@@ -39,6 +39,7 @@ const requiredCacheRules = [
   '/data/film-festivals-index.json',
   '/data/film-festivals/*',
   '/data/screenwriting-library.json',
+  '/data/剧本库.json',
   '/data/submissions-weekly.json',
 ]
 for (const path of requiredCacheRules) {

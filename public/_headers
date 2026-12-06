@@ -19,5 +19,8 @@
 /data/screenwriting-library.json
   Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
 
+/data/剧本库.json
+  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
+
 /data/submissions-weekly.json
   Cache-Control: public, max-age=60, s-maxage=60, must-revalidate

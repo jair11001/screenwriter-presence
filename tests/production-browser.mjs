@@ -51,6 +51,8 @@ try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 20_000 })
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
+  await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true && Array.isArray(window.CLASSIC_SCENES) && window.CLASSIC_SCENES.filter(scene => scene.writer).length === 10, { timeout: 10_000 })
+  assert.deepEqual(await page.evaluate(() => Array.from(new Set(window.CLASSIC_SCENES.filter(scene => scene.writer).map(scene => scene.title))).sort()), ['《大象席地而坐》', '《孔雀》', '《白鹿原》', '《立春》', '《诗》'].sort(), 'login showcase must load the five curated films from 剧本库.json')
   await page.waitForSelector('#login-auth-panel:visible', { timeout: 5_000 })
   assert.equal(await page.locator('#fg, .login-forgot-row').count(), 0, 'forgot-password entry point must be removed entirely')
   assert.equal(await page.locator('#phint').count(), 0, 'password hint must be removed')
