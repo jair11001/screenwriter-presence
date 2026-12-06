@@ -274,6 +274,7 @@ var SW_STORAGE=(function(){
   presence:{heartbeat:async function(){return req("/api/presence/heartbeat",{method:"POST",body:"{}"})}},
   admin:{
    metrics:async function(){return req("/api/admin/metrics")},
+   details:async function(section){return req("/api/admin/metrics/"+encodeURIComponent(section))},
    users:async function(){return(await req("/api/admin/users")).users},
    update:async function(id,v){return req("/api/admin/users/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify(v)})}
   },
@@ -1141,32 +1142,21 @@ function openFestivals(){
  $("festival-content").textContent="正在读取电影节展目录…";
  fetch("./data/film-festivals-index.json",{cache:"default"}).then(function(r){if(!r.ok)throw new Error("电影节展目录读取失败");return r.json()}).then(function(data){festivalArchiveData=data;render()}).catch(function(e){$("festival-content").textContent=e.message+"，请稍后重试。"});
 }
-var ACHIEVEMENT_AWARDS=[
- {id:"cannes",name:"戛纳国际电影节金棕榈奖",symbol:"棕",kind:"cannes"},
- {id:"venice",name:"威尼斯国际电影节金狮奖",symbol:"狮",kind:"venice"},
- {id:"berlin",name:"柏林国际电影节金熊奖",symbol:"熊",kind:"berlin"},
- {id:"oscars",name:"奥斯卡金像奖",symbol:"奥",kind:"oscar"},
- {id:"golden-rooster",name:"中国电影金鸡奖",symbol:"鸡",kind:"rooster"},
- {id:"huabiao",name:"中国电影华表奖",symbol:"表",kind:"huabiao"},
- {id:"hundred-flowers",name:"大众电影百花奖",symbol:"花",kind:"flower"},
- {id:"golden-goblet",name:"上海国际电影节金爵奖",symbol:"爵",kind:"goblet"},
- {id:"tiantan",name:"北京国际电影节天坛奖",symbol:"坛",kind:"tiantan"},
- {id:"golden-deer",name:"中国长春电影节金鹿奖",symbol:"鹿",kind:"deer"},
- {id:"pingyao",name:"平遥国际电影展荣誉",symbol:"平",kind:"pingyao"},
- {id:"first",name:"FIRST青年电影展荣誉",symbol:"F",kind:"first"},
- {id:"pingtan",name:"平潭IM两岸青年影展",symbol:"平",kind:"pingtan"},
- {id:"zhejiang-phoenix",name:"浙江电影凤凰奖",symbol:"凤",kind:"phoenix",sourceUrl:"https://zjnews.zjol.com.cn/zjnews/202506/t20250627_31079195.shtml?v=1.0"},
- {id:"hubei-golden-crane",name:"湖北电影金鹤奖",symbol:"鹤",kind:"crane",sourceUrl:"https://www.hbwy.org.cn/c/2021/06/07/44829.shtml"},
- {id:"jiangsu-arts-film",name:"江苏省文艺大奖·电影类",symbol:"苏",kind:"jiangsu",sourceUrl:"https://www.jswyw.com/gg/202611/t20261110_1371231.shtml"},
- {id:"golden-panda",name:"金熊猫奖",symbol:"熊",kind:"panda"},
- {id:"golden-horse",name:"台北金马影展",symbol:"马",kind:"horse"},
- {id:"magnolia",name:"上海电视节白玉兰奖",symbol:"玉",kind:"magnolia"},
- {id:"golden-eagle",name:"中国电视金鹰奖",symbol:"鹰",kind:"eagle"},
- {id:"feitian",name:"中国电视剧飞天奖",symbol:"天",kind:"feitian"},
- {id:"lu-xun",name:"鲁迅文学奖",symbol:"文",kind:"lu-xun"},
- {id:"mao-dun",name:"茅盾文学奖",symbol:"茅",kind:"mao-dun"},
- {id:"five-one",name:"精神文明建设“五个一工程”奖",symbol:"一",kind:"star"}
-];
+var ACHIEVEMENT_AWARDS=[],ACHIEVEMENT_AWARDS_PROMISE=null;
+function loadAchievementAwards(){
+ if(ACHIEVEMENT_AWARDS.length)return Promise.resolve(ACHIEVEMENT_AWARDS);
+ if(ACHIEVEMENT_AWARDS_PROMISE)return ACHIEVEMENT_AWARDS_PROMISE;
+ ACHIEVEMENT_AWARDS_PROMISE=fetch("./data/achievement-awards.json",{cache:"default"}).then(function(response){
+  if(!response.ok)throw new Error("成就奖项目录读取失败");
+  return response.json();
+ }).then(function(data){
+  if(!data||data.schemaVersion!==1||!Array.isArray(data.awards)||data.awards.length!==24)throw new Error("成就奖项目录格式不正确");
+  var ids=data.awards.map(function(item){return item&&item.id}),kinds=data.awards.map(function(item){return item&&item.kind});
+  if(ids.some(function(id){return typeof id!=="string"||!id})||new Set(ids).size!==ids.length||new Set(kinds).size!==kinds.length)throw new Error("成就奖项目录存在重复或无效条目");
+  ACHIEVEMENT_AWARDS=data.awards;return ACHIEVEMENT_AWARDS;
+ }).catch(function(error){ACHIEVEMENT_AWARDS_PROMISE=null;throw error});
+ return ACHIEVEMENT_AWARDS_PROMISE;
+}
 var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null;
 function achievementStorageOwner(){return String(ST.user&&ST.user.id||"anonymous")}
 function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+achievementStorageOwner()}
@@ -1244,13 +1234,29 @@ function renderAchievementCabinet(){
  groups.forEach(function(group){var section=document.createElement("section");section.className="achievement-group";var heading=document.createElement("header");heading.innerHTML='<h2>'+group.title+'</h2>';section.appendChild(heading);var grid=document.createElement("div");grid.className="achievement-trophy-grid";group.ids.forEach(function(id){var award=ACHIEVEMENT_AWARDS.find(function(x){return x.id===id}),raw=records[id],entries=Array.isArray(raw)?raw:(raw?[raw]:[]);function makeTrophy(entry,index){var button=document.createElement("button");button.type="button";button.className="achievement-trophy"+(entry?" is-lit":"");button.dataset.award=id;if(entry)button.dataset.awardRecord=String(index);button.setAttribute("aria-label",award.name+(entry?"，"+entry.edition+"，"+entry.category:"，尚未点亮"));button.innerHTML='<span class="achievement-trophy-art">'+achievementTrophySvg(award.kind,award.symbol)+'</span><b>'+award.name+'</b>'+(entry?'<span class="achievement-record">'+esc(entry.edition)+' · '+esc(entry.category)+'<br>'+esc(entry.work)+(entry.creator?'<br>'+esc(entry.creator):"")+'</span>':'<span class="achievement-unlit">点击录入获奖记录</span>');button.onclick=function(){openAchievementEditor(award,records)};grid.appendChild(button)}if(entries.length)entries.forEach(makeTrophy);else makeTrophy(null,0)});section.appendChild(grid);root.appendChild(section)});
  var lit=ACHIEVEMENT_AWARDS.reduce(function(total,award){var raw=records[award.id];return total+(Array.isArray(raw)?raw.length:(raw?1:0))},0);var foot=document.createElement("p");foot.className="achievement-cabinet-foot";foot.textContent="已记录 "+lit+" 项获奖成果";root.appendChild(foot);
 }
-function openAchievements(){var owner=achievementStorageOwner();renderAchievementCabinet();go("s-achievements");A().workbench.get("achievements").then(function(response){if(owner!==achievementStorageOwner())return;var remote=response&&response.payload&&response.payload.records;if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}}).catch(function(error){if(owner!==achievementStorageOwner())return;console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")})}
+function openAchievements(){
+ var owner=achievementStorageOwner(),root=$("achievement-content");go("s-achievements");
+ if(root)root.textContent="正在读取成就奖项目录…";
+ loadAchievementAwards().then(function(){
+  if(owner!==achievementStorageOwner())return;
+  renderAchievementCabinet();
+  return A().workbench.get("achievements").then(function(response){
+   if(owner!==achievementStorageOwner())return;
+   var remote=response&&response.payload&&response.payload.records;
+   if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}
+  }).catch(function(error){if(owner!==achievementStorageOwner())return;console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")});
+ }).catch(function(error){
+  if(owner!==achievementStorageOwner()||!root)return;
+  root.replaceChildren();var note=document.createElement("p");note.className="library-note";note.textContent=error.message+"，请检查网络后重试。";root.appendChild(note);
+  var retry=document.createElement("button");retry.type="button";retry.className="btn";retry.textContent="重新加载奖项目录";retry.onclick=openAchievements;root.appendChild(retry);
+ });
+}
 var presenceTimer=null;
 function startPresenceHeartbeat(){
  stopPresenceHeartbeat();
  if(!ST.user)return;
  var beat=function(){A().presence.heartbeat().catch(function(){})};
- beat();presenceTimer=window.setInterval(beat,30000);
+ beat();presenceTimer=window.setInterval(beat,60000);
 }
 function stopPresenceHeartbeat(){if(presenceTimer){window.clearInterval(presenceTimer);presenceTimer=null}}
 window.addEventListener("sw-session-invalid",function(){
@@ -1282,6 +1288,37 @@ function formatBytes(value){
  var n=Number(value||0);if(!Number.isFinite(n)||n<0)return"—";
  var units=["B","KB","MB","GB","TB"],i=0;while(n>=1024&&i<units.length-1){n/=1024;i++}
  return(n>=100?Math.round(n):n>=10?n.toFixed(1):n.toFixed(2))+" "+units[i];
+}
+function adminDetailValue(value,key){
+ if(value===null||value===undefined||value==="")return"—";
+ if(key==="role")return value==="admin"?"平台管理员":"普通账户";
+ if(key==="status")return value==="active"?"正常":"已停用";
+ if(key==="tool_key")return value==="production"?"制片工作区":value==="pitch"?"创投工作区":"成就专区";
+ if(["last_seen_at","created_at","updated_at","expires_at"].includes(key))return new Date(value).toLocaleString("zh-CN");
+ if(key.endsWith("_bytes"))return formatBytes(value);
+ return String(value);
+}
+function openAdminMetricDetail(section){
+ if(!ST.user||ST.user.role!=="admin"||String(ST.user.email||"").toLowerCase()!=="2301659986@qq.com")return;
+ var definitions={
+  online:{title:"当前在线账户",unit:"人",fields:[["登录邮箱","email"],["专业身份","professional_identity"],["账户类型","role"],["最近心跳","last_seen_at"]]},
+  users:{title:"注册账户明细",unit:"人",fields:[["登录邮箱","email"],["专业身份","professional_identity"],["账户类型","role"],["账户状态","status"],["注册时间","created_at"]]},
+  projects:{title:"项目明细",unit:"个",fields:[["项目名称","title"],["项目类型","project_type"],["项目状态","status"],["所属账户","owner_email"],["最近更新","updated_at"]]},
+  materials:{title:"创作材料明细",unit:"份",fields:[["材料名称","title"],["材料类型","material_type"],["所属项目","project_title"],["所属账户","owner_email"],["最近更新","updated_at"]]},
+  revisions:{title:"历史版本明细",unit:"份",fields:[["版本名称","version_label"],["版本序号","revision_number"],["材料名称","material_title"],["所属项目","project_title"],["账户邮箱","owner_email"],["保存时间","created_at"]]},
+  workbench:{title:"工作区数据明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["数据大小","payload_bytes"],["最近更新","updated_at"]]},
+  snapshots:{title:"工作区历史快照明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["版本序号","revision_number"],["数据大小","payload_bytes"],["保存时间","created_at"],["到期时间","expires_at"]]},
+  database:{title:"数据库占用明细",unit:"张表",fields:[["数据表","table_name"],["估算行数","estimated_rows"],["数据表大小","table_bytes"],["索引大小","index_bytes"],["合计占用","total_bytes"]]}
+ };
+ var definition=definitions[section];if(!definition)return;
+ modal('<h3>'+definition.title+'</h3><p class="library-note">只读数据明细。为控制查询与页面负担，最多展示最近100条记录；此处不提供编辑、删除或账户操作。</p><div id="admin-detail-content" class="admin-detail-content">正在读取数据…</div>');
+ A().admin.details(section).then(function(data){
+  var root=$("admin-detail-content");if(!root)return;
+  var items=Array.isArray(data.items)?data.items:[];
+  if(!items.length){root.innerHTML='<p class="library-note">当前没有可展示的记录。</p>';return}
+  root.innerHTML='<p class="admin-detail-total">共 '+Number(data.total||items.length).toLocaleString("zh-CN")+' '+definition.unit+(data.hasMore?'，以下为最近100条':'')+'</p>'+
+   items.map(function(item){return'<article class="admin-detail-row">'+definition.fields.map(function(field){return'<div><span>'+field[0]+'</span><b>'+esc(adminDetailValue(item[field[1]],field[1]))+'</b></div>'}).join("")+'</article>'}).join("");
+ }).catch(function(error){var root=$("admin-detail-content");if(root)root.textContent="读取失败："+error.message+"。请关闭后重试。"});
 }
 var ADMIN_DASHBOARD_SEQUENCE=0;
 function renderAdminDashboardError(root,error,sequence){
@@ -1319,21 +1356,22 @@ function openAdminDashboard(){
    ];
    root.innerHTML='<header class="admin-dashboard-heading"><div><span>PLATFORM CONTROL / LIVE METRICS</span><h2>平台运行总览</h2><p>统计时间：'+new Date().toLocaleString("zh-CN")+'</p></div><span class="admin-status-live">服务端实时统计</span></header>'+
    '<div class="admin-metric-grid">'+[
-    ["当前在线",Number(m.onlineUsers||0)+" 人","最近5分钟内有心跳的登录账户"],
-    ["注册账户",Number(m.totalUsers||0)+" 人","正常账户 "+Number(m.activeUsers||0)+" 人"],
-    ["项目总量",projects+" 个","当前未删除项目"],
-    ["创作材料",Number(m.totalMaterials||0)+" 份","当前未删除材料"],
-    ["历史版本",Number(m.totalRevisions||0)+" 份","项目历史版本记录"],
-    ["制片 / 创投工作区",Number(m.workbenchCount||0)+" 份","当前用户工作区数据"],
-    ["工作区历史快照",Number(m.workbenchHistoryCount||0)+" 份","最多一份 / 工作区，保留30天"],
-    ["数据库实际占用",formatBytes(m.databaseUsedBytes),"PostgreSQL 当前数据库真实占用"]
-   ].map(function(x){return'<article class="admin-metric"><span>'+x[0]+'</span><b>'+x[1]+'</b><small>'+x[2]+'</small></article>'}).join("")+'</div>'+
+    {key:"online",label:"当前在线",value:Number(m.onlineUsers||0)+" 人",desc:"最近5分钟内有心跳的登录账户"},
+    {key:"users",label:"注册账户",value:Number(m.totalUsers||0)+" 人",desc:"正常账户 "+Number(m.activeUsers||0)+" 人"},
+    {key:"projects",label:"项目总量",value:projects+" 个",desc:"当前未删除项目"},
+    {key:"materials",label:"创作材料",value:Number(m.totalMaterials||0)+" 份",desc:"当前未删除材料"},
+    {key:"revisions",label:"历史版本",value:Number(m.totalRevisions||0)+" 份",desc:"项目历史版本记录"},
+    {key:"workbench",label:"工作区数据",value:Number(m.workbenchCount||0)+" 份",desc:"制片、创投与成就专区的云端记录"},
+    {key:"snapshots",label:"工作区历史快照",value:Number(m.workbenchHistoryCount||0)+" 份",desc:"最多一份 / 工作区，保留30天"},
+    {key:"database",label:"数据库实际占用",value:formatBytes(m.databaseUsedBytes),desc:"PostgreSQL 当前数据库真实占用"}
+   ].map(function(x){return'<button class="admin-metric" type="button" data-admin-detail="'+x.key+'"><span>'+x.label+'</span><b>'+x.value+'</b><small>'+x.desc+'</small><small class="admin-metric-hint">查看详情 →</small></button>'}).join("")+'</div>'+
    '<section class="admin-storage-panel"><header><div><span>REGISTRATION CAPACITY</span><h2>注册人数余量（存储估算）</h2></div><small>'+registrationUsed+' / '+(registrationLimit!==null?registrationLimit.toLocaleString("zh-CN")+' 人':'暂不可估算')+'</small></header>'+(registrationRemaining!==null?'<div class="admin-quota-track"><i style="width:'+registrationUse+'%"></i></div><div class="admin-quota-foot"><b>预计还可注册约 '+registrationRemaining.toLocaleString("zh-CN")+' 人</b><span>按当前账户数据增长情况保守推算</span></div><p class="library-note">'+esc(m.registrationCapacityBasis||"容量为存储估算，不是固定人数承诺。")+'</p>':'<p class="library-note">当前套餐未提供可计算的固定存储上限，暂不能估算注册人数。</p>')+'</section>'+
    '<section class="admin-storage-panel"><header><div><span>DATABASE CAPACITY</span><h2>云端存储余量</h2></div><small>统计时间：'+new Date().toLocaleString("zh-CN")+'</small></header><div class="admin-capacity-current"><div><span>数据库实际占用</span><b>'+formatBytes(m.databaseUsedBytes)+'</b></div></div>'+(storageUse===null?'<p class="library-note">套餐容量未配置，暂不能计算余量。</p>':'<div class="admin-quota-track"><i style="width:'+storageUse+'%"></i></div><div class="admin-quota-foot"><b>剩余 '+formatBytes(m.remainingBytes)+'</b><span>已使用 '+storageUse+'%</span></div>')+capacity+'<p class="library-note">'+esc(m.storageEstimateBasis||"数据库字数估算仅作容量参考，不代表可写入字数承诺。")+'</p></section>'+
    '<section class="admin-storage-panel"><header><div><span>STORAGE BREAKDOWN</span><h2>数据分项占用</h2></div><small>表占用含索引；正文净估算为字段内容体积，不应与表占用重复相加</small></header><div class="admin-breakdown-grid">'+storageRows.map(function(x){return'<div><span>'+x[0]+'</span><b>'+formatBytes(x[1])+'</b></div>'}).join("")+'</div></section>'+
    '<section class="admin-storage-panel"><header><div><span>PROJECT TYPES</span><h2>项目类型分布</h2></div></header><div class="admin-type-breakdown">'+(typeRows.length?typeRows.map(function(x){return'<div><span>'+esc(x[0])+'</span><b>'+Number(x[1]).toLocaleString("zh-CN")+' 个</b></div>'}).join(""):'<p class="library-note">尚无项目数据。</p>')+'</div></section>'+
    '<div class="admin-dashboard-actions"><button class="btn pri" id="admin-manage-users">账户与配额管理</button><button class="btn" id="admin-refresh">刷新统计</button></div>'+
    '<p class="library-note">在线人数以最近5分钟心跳计数；注册人数余量是按当前账户数据占用和数据库套餐存储额度推算的保守参考，并非固定承诺或注册硬性限制。Cloudflare Workers 的请求额度另行受每日调用量影响。表占用含索引，正文净估算与表占用有包含关系，不可直接求和。</p>';
+   root.querySelectorAll("[data-admin-detail]").forEach(function(button){button.addEventListener("click",function(){openAdminMetricDetail(button.dataset.adminDetail)})});
    $("admin-manage-users").onclick=openAdmin;$("admin-refresh").onclick=openAdminDashboard;
   }).catch(function(error){renderAdminDashboardError(root,error,sequence)}).finally(function(){clearTimeout(timeoutId)});
  })

@@ -860,6 +860,16 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
 .admin-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .admin-metric{min-width:0;padding:17px;border:1px solid var(--line2);border-radius:6px;background:var(--panel)}
+button.admin-metric{display:block;width:100%;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+button.admin-metric:hover,button.admin-metric:focus-visible{border-color:var(--gold);background:rgba(207,174,114,.07);outline:none}
+.admin-metric .admin-metric-hint{display:block;margin-top:8px;color:var(--gold2);font-size:10px}
+.admin-detail-content{max-height:min(62vh,680px);overflow:auto;display:grid;gap:8px}
+.admin-detail-total{margin:0 0 4px;color:var(--mute);font-size:11px}
+.admin-detail-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;padding:12px;border:1px solid var(--line2);border-radius:5px;background:var(--panel)}
+.admin-detail-row>div{min-width:0;display:grid;gap:3px}
+.admin-detail-row span{color:var(--mute);font-size:10px}
+.admin-detail-row b{color:var(--tx);font-size:12px;font-weight:500;overflow-wrap:anywhere}
+@media(max-width:560px){.admin-detail-row{grid-template-columns:1fr}}
 .admin-metric span{display:block;color:var(--mute);font-size:11px}
 .admin-metric b{display:block;margin:8px 0 4px;color:var(--gold2);font:500 24px var(--serif);overflow-wrap:anywhere}
 .admin-metric small{color:var(--mute);font-size:10px;line-height:1.6}

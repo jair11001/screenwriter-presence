@@ -18,6 +18,14 @@ const screenplayLibrary = JSON.parse(await readFile(new URL('../public/data/剧�
 const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 const productionQaTest = await readFile(new URL('../tests/production-browser.mjs', import.meta.url), 'utf8')
+const legalTerms = await readFile(new URL('../public/legal/terms.html', import.meta.url), 'utf8')
+const legalPrivacy = await readFile(new URL('../public/legal/privacy.html', import.meta.url), 'utf8')
+const staticBuild = await readFile(new URL('../scripts/build-static.mjs', import.meta.url), 'utf8')
+assert.ok(legalTerms.includes('运营主体：编剧在场') && legalTerms.includes('创作内容与知识产权') && legalTerms.includes('注销账户'), 'terms must identify the operator and explain service, ownership and account termination')
+assert.ok(legalPrivacy.includes('运营主体：编剧在场') && legalPrivacy.includes('第三方服务') && legalPrivacy.includes('查询、更正、复制或删除'), 'privacy policy must identify the operator and explain data processing and user rights')
+assert.ok(staticBuild.includes("cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })"), 'Pages build must publish both legal pages')
+assert.ok(html.includes('presenceTimer=window.setInterval(beat,60000)'), 'presence heartbeats must run once per minute while preserving the five-minute online window')
+
 const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
 assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
 const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
@@ -160,9 +168,11 @@ for (const [template, kind] of Object.entries(requiredSpecializedKinds)) {
   assert.ok(Object.values(projectMaterialTemplates).flat().some(item => item.name === template && item.renderer === kind), template + ' must use its domain-specific editor')
   assert.ok(appScript.includes(kind + ':function('), kind + ' editor must be implemented')
 }
-const awardStart = appScript.indexOf('var ACHIEVEMENT_AWARDS=[')
-const awardEnd = appScript.indexOf('];', awardStart)
-const achievementAwards = vm.runInNewContext(appScript.slice(awardStart, awardEnd + 2) + '\nACHIEVEMENT_AWARDS')
+const achievementCatalogue = JSON.parse(await readFile(new URL('../public/data/achievement-awards.json', import.meta.url), 'utf8'))
+assert.equal(achievementCatalogue.schemaVersion, 1, 'the external achievement catalogue must have a supported schema')
+const achievementAwards = achievementCatalogue.awards
+assert.equal(achievementAwards.length, 24, 'the achievement catalogue must retain all 24 award entries')
+assert.ok(html.includes('loadAchievementAwards()') && html.includes('./data/achievement-awards.json') && !html.includes('{id:"cannes",name:'), 'award catalogue must load on demand rather than remain embedded in HTML')
 const trophyStart = appScript.indexOf('function achievementTrophySvg(kind,symbol){')
 const trophyEnd = appScript.indexOf('function openAchievementEditor(', trophyStart)
 const trophySvg = vm.runInNewContext(appScript.slice(trophyStart, trophyEnd) + '\nachievementTrophySvg')
@@ -403,7 +413,7 @@ assert.ok(html.includes("pitch-workspace") && css.includes("pitch-eligibility-no
 assert.ok(css.includes("@media(max-width:1050px)") && css.includes("@media(max-width:760px)") && css.includes(".production-workspace .wb-table-wrap{width:100%;overflow:auto;") && css.includes(".production-workspace .wb-data-table{width:100%;min-width:960px;"), "production workspace must preserve an editable table with responsive overflow handling");
 assert.ok(html.includes('function F(l,ph,c)') && html.includes('label contenteditable="false" spellcheck="false"'), 'template field labels must be immutable inside the contenteditable writing canvas');
 assert.ok(html.includes('ACHIEVEMENT_AWARDS') && html.includes('achievement-trophy-grid') && html.includes('data-ach-extinguish') && html.includes('is-lit'), 'achievements must be an interactive trophy cabinet with editable award records and persistent lighting state')
-assert.ok(html.includes('zhejiang-phoenix') && html.includes('hubei-golden-crane') && html.includes('jiangsu-arts-film') && html.includes('戛纳国际电影节金棕榈奖') && html.includes('威尼斯国际电影节金狮奖') && html.includes('柏林国际电影节金熊奖') && html.includes('平潭IM两岸青年影展'), 'achievement cabinet must include international, Pingtan and provincial awards');
+assert.ok(['zhejiang-phoenix','hubei-golden-crane','jiangsu-arts-film'].every(id => achievementAwards.some(award => award.id === id)) && ['戛纳国际电影节金棕榈奖','威尼斯国际电影节金狮奖','柏林国际电影节金熊奖','平潭IM两岸青年影展'].every(name => achievementAwards.some(award => award.name === name)), 'external achievement catalogue must include international, Pingtan and provincial awards');
 assert.ok(html.includes('entries.forEach(makeTrophy)') && html.includes('list.push(entry)') && html.includes('Array.isArray(raw)') && html.includes('button.dataset.awardRecord=String(index)') && !html.includes("'<small>'+award.level"), 'achievement awards must retain multiple wins per trophy and avoid level labels');
 assert.ok(html.includes("phoenix:'<path") && html.includes("crane:'<path") && html.includes("jiangsu:'<path"), 'each newly added provincial award must have its own trophy motif')
 assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
@@ -417,6 +427,10 @@ assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《�
 assert.equal(screenplayLibrary.scenes.filter(scene => scene.writer).length, 15, 'all screenplay excerpts with supplied writer credits must retain their attribution');
 assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
+assert.ok(html.includes('label:"工作区数据"') && html.includes('成就专区的云端记录'), 'workbench summary must include production, pitch and achievement data')
+assert.ok(['online','users','projects','materials','revisions','workbench','snapshots','database'].every(key => html.includes('key:"' + key + '"')), 'all eight administrator metric cards must open read-only details')
+assert.ok(html.includes('function openAdminMetricDetail(section)') && html.includes('只读数据明细') && html.includes('A().admin.details(section)'), 'administrator metric details must be view-only and loaded from the protected API')
+assert.ok(worker.includes("app.get('/api/admin/metrics/:section'") && worker.includes("section==='database'") && worker.includes("section==='snapshots'"), 'administrator detail API must expose all eight read-only metric sections')
 assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
 assert.ok(worker.includes('estimatedMaxUsers') && worker.includes('estimatedRemainingUsers') && worker.includes('registrationUsePercent') && worker.includes('account_data_bytes'), 'admin metrics must expose storage-based registration capacity and remaining estimated users');
 assert.ok(html.includes('registrationRemaining') && html.includes('storageUse') && html.includes('REGISTRATION CAPACITY'), 'admin dashboard must visualize registration and cloud storage capacity');

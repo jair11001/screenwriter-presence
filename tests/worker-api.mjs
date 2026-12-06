@@ -357,6 +357,20 @@ assert.equal(metricsBody.storageLimitMode,'fixed')
 assert.equal(metricsBody.remainingBytes,895142400)
 assert.equal(metricsBody.estimatedRemainingChars,Math.floor(895142400/24))
 assert.equal(metricsBody.estimatedRemainingScripts,Math.floor(895142400/(24*30000)))
+const onlineDetailsResponse=await app.request('/api/admin/metrics/online',{headers:adminHeaders},{...envBase,__testSql:async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
+  if(query.includes('select u.email,u.professional_identity,u.role,p.last_seen_at'))return [{email:'writer@example.com',professional_identity:'在职编剧',role:'user',last_seen_at:updatedAt}]
+  if(query.includes('select count(*)::int as total from user_presence'))return [{total:3}]
+  throw new Error('Unexpected online detail SQL: '+query)
+}})
+assert.equal(onlineDetailsResponse.status,200,'administrator can read online account details')
+const onlineDetailsBody=await onlineDetailsResponse.json()
+assert.equal(onlineDetailsBody.section,'online')
+assert.equal(onlineDetailsBody.total,3)
+assert.equal(onlineDetailsBody.items[0].email,'writer@example.com')
+const forbiddenDetailsResponse=await app.request('/api/admin/metrics/online',{headers:{authorization:'Bearer '+protectedEmailBody.token}},{...authEnv})
+assert.equal(forbiddenDetailsResponse.status,403,'read-only metric details must remain protected by administrator authorization')
 const heartbeatResponse=await app.request('/api/presence/heartbeat',{method:'POST',headers:adminHeaders,body:'{}'},{...envBase,__testSql:adminSql})
 assert.equal(heartbeatResponse.status,200,'authenticated user can publish a presence heartbeat')
 const noLimitResponse=await app.request('/api/admin/metrics',{headers:adminHeaders},{...envBase,__testSql:adminSql})

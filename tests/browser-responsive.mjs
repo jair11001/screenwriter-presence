@@ -225,6 +225,15 @@ try {
   assert.equal(await mobileEntryPage.locator('#em').isVisible(), true, 'mobile login email field must be immediately available')
   assert.equal(await mobileEntryPage.locator('.login-credit').getAttribute('href'), 'https://jszc2023.pages.dev/#hero',
     'mobile login must retain the linked production credit')
+  const termsPage = await context.newPage()
+  await termsPage.goto(baseURL + '/legal/terms.html', { waitUntil: 'domcontentloaded' })
+  assert.equal(await termsPage.locator('h1').textContent(), '编剧在场用户服务协议', 'published terms page must load as a real document')
+  assert.ok((await termsPage.locator('body').innerText()).includes('运营主体：编剧在场'), 'terms page must identify the operator')
+  await termsPage.goto(baseURL + '/legal/privacy.html', { waitUntil: 'domcontentloaded' })
+  assert.equal(await termsPage.locator('h1').textContent(), '编剧在场隐私政策', 'published privacy page must load as a real document')
+  assert.ok((await termsPage.locator('body').innerText()).includes('运营主体：编剧在场'), 'privacy page must identify the operator')
+  await termsPage.close()
+
   await mobileEntryPage.close()
 
   const page = await context.newPage()
