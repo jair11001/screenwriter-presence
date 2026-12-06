@@ -1626,8 +1626,8 @@
   "modules": [
     {
       "id": "scriptTexts",
-      "name": "多形态剧本原文",
-      "description": "按文本形态保存创作链条；原文全文须具备合法授权或明确公版状态，未获授权时仅展示元数据、目录和研究摘要。",
+      "name": "剧本原文与档案",
+      "description": "公开剧本样本、权威馆藏入口与版本研究路径。优先链接原始发布方或专业机构，区分文学剧本、拍摄稿、分镜和完成台本。",
       "items": [
         {
           "title": "文学剧本版本档案",
@@ -1642,7 +1642,23 @@
             "版本说明",
             "授权状态",
             "原件来源"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BFI：剧本与编剧档案案例",
+              "url": "https://www.bfi.org.uk/features/scripts-screenwriters"
+            },
+            {
+              "label": "Writers Guild Foundation：在线剧本阅读入口",
+              "url": "https://www.wgfoundation.org/web-resources-where-to-find-scripts-online"
+            },
+            {
+              "label": "BFI国家电影档案检索",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "导演分镜头剧本",
@@ -1657,7 +1673,23 @@
             "台词/声音",
             "预计镜头长度",
             "导演备注"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BFI：剧本与编剧档案案例",
+              "url": "https://www.bfi.org.uk/features/scripts-screenwriters"
+            },
+            {
+              "label": "Writers Guild Foundation：在线剧本阅读入口",
+              "url": "https://www.wgfoundation.org/web-resources-where-to-find-scripts-online"
+            },
+            {
+              "label": "BFI国家电影档案检索",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "影片完成台本",
@@ -1671,7 +1703,23 @@
             "音乐/音响",
             "镜头长度",
             "素材/场记备注"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BFI：剧本与编剧档案案例",
+              "url": "https://www.bfi.org.uk/features/scripts-screenwriters"
+            },
+            {
+              "label": "Writers Guild Foundation：在线剧本阅读入口",
+              "url": "https://www.wgfoundation.org/web-resources-where-to-find-scripts-online"
+            },
+            {
+              "label": "BFI国家电影档案检索",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "同场次多版本对照",
@@ -1686,7 +1734,23 @@
             "改动内容",
             "可能原因/证据",
             "研究者备注"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BFI：剧本与编剧档案案例",
+              "url": "https://www.bfi.org.uk/features/scripts-screenwriters"
+            },
+            {
+              "label": "Writers Guild Foundation：在线剧本阅读入口",
+              "url": "https://www.wgfoundation.org/web-resources-where-to-find-scripts-online"
+            },
+            {
+              "label": "BFI国家电影档案检索",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "单片全档案",
@@ -1701,14 +1765,30 @@
             "摄影/美术/声音/音乐总结",
             "研讨与访谈",
             "权利及来源说明"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BFI：剧本与编剧档案案例",
+              "url": "https://www.bfi.org.uk/features/scripts-screenwriters"
+            },
+            {
+              "label": "Writers Guild Foundation：在线剧本阅读入口",
+              "url": "https://www.wgfoundation.org/web-resources-where-to-find-scripts-online"
+            },
+            {
+              "label": "BFI国家电影档案检索",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/search-bfi-archive"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         }
       ]
     },
     {
       "id": "formatTools",
-      "name": "格式与规范工具",
-      "description": "承认中国剧本格式存在多种实践，不把单一样式当作唯一标准；官方报送要求以当次主管部门和项目公告为准。",
+      "name": "格式规范与模板",
+      "description": "提供可直接照着写、可下载修改的文学剧本、分场、分镜和投稿检查模板。示例为原创格式演示，不冒充行业统一标准。",
       "items": [
         {
           "title": "散文化文学剧本样本",
@@ -1721,7 +1801,28 @@
             "对白排布",
             "时间空间标识",
             "适用情境"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "文学剧本格式示例",
+          "sample": "《片名》\n\n1. 外景 / 老城区街口 / 黄昏\n\n雨刚停。路边积水映着招牌的残光。陈默把一只纸箱放在屋檐下，抽出里面被水浸软的照片。\n\n修鞋摊老板（画外）\n你还找那个人？\n\n陈默没有回答。他用袖口擦照片，照片上的人脸仍旧模糊。\n\n——原创格式演示文本。",
+          "downloadUrl": "./downloads/screenplay-literary-format.txt"
         },
         {
           "title": "要素化详列式样本",
@@ -1735,7 +1836,28 @@
             "出场人物",
             "动作/对白",
             "特殊标记"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "电影文学剧本场次示例",
+          "sample": "场次 12\n内景 / 县医院走廊 / 夜\n人物：林岚、值班护士、老周\n\n△ 走廊灯管间歇闪烁。林岚站在缴费窗口外，手里攥着一张单据。\n护士：家属先去一楼补手续。\n林岚：他现在能进去吗？\n△ 护士看了一眼病房方向，没有立即回答。\n\n——原创格式演示文本。",
+          "downloadUrl": "./downloads/screenplay-scene-format.txt"
         },
         {
           "title": "场记式分场样本",
@@ -1748,7 +1870,28 @@
             "人物",
             "场次正文",
             "连续性备注"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "场记式分场表",
+          "sample": "场  景  时  地点          人物          内容\n01  1   日  老站候车室    林岚、售票员  林岚询问末班车\n02  1   日  站台          林岚          发现行李遗失\n03  2   夜  货场办公室    老周、值班员  老周拒绝签字\n\n场次正文另按统一编号展开；连续动作、人物出入场和道具连续性在备注栏标记。",
+          "downloadUrl": "./downloads/screenplay-breakdown-format.txt"
         },
         {
           "title": "分镜头格式样本",
@@ -1761,7 +1904,28 @@
             "运动/机位",
             "声音",
             "时长"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "分镜头表格示例",
+          "sample": "镜号,场次,景别,机位/运动,画面与动作,对白/声音,时长\n001,12,中景,固定,林岚站在缴费窗口前,走廊环境声,5秒\n002,12,特写,缓慢推近,手中单据被攥皱,纸张摩擦声,3秒\n003,12,近景,侧面跟拍,护士转身指向病房,护士：先去一楼补手续,6秒",
+          "downloadUrl": "./downloads/storyboard-shotlist-template.csv"
         },
         {
           "title": "备案与投稿排版检查",
@@ -1776,7 +1940,28 @@
             "梗概/大纲格式",
             "授权书/附件",
             "官方来源链接"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "投稿排版检查表",
+          "sample": "□ 核对本届公告的剧本类型与申报资格\n□ 核对封面字段、匿名要求及文件命名\n□ 核对梗概/大纲/分场/完整剧本的字数或页数\n□ 核对纸张、页边距、字体、字号、行距、页码\n□ 核对作者署名、改编授权、联合创作证明\n□ 核对附件格式、签章、扫描清晰度与上传大小\n□ 保存公告原文、发布日期及提交回执",
+          "downloadUrl": "./downloads/submission-format-checklist.txt"
         },
         {
           "title": "剧本格式标准参照",
@@ -1789,7 +1974,27 @@
             "适用范围",
             "条款摘要",
             "正式来源"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "编剧写作手册书目",
@@ -1802,14 +2007,34 @@
             "主题标签",
             "适用问题",
             "馆藏/出版来源"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "WGA West：剧本格式指南",
+              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
+            },
+            {
+              "label": "UCLA图书馆：剧本研究指南",
+              "url": "https://guides.library.ucla.edu/film/screenplays"
+            },
+            {
+              "label": "国家电影局：备案规定",
+              "url": "https://www.chinafilm.gov.cn/xxgk/zcfg/bmgz/202112/t20211214_441295.html"
+            },
+            {
+              "label": "国家标准全文公开系统",
+              "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         }
       ]
     },
     {
       "id": "processArchives",
       "name": "创作过程档案",
-      "description": "记录剧本如何被提出、修改、协作和拍摄；访谈与创作阐述应标明受访者、时间、出处和授权。",
+      "description": "收录可直接观看或阅读的编剧讲座、主创访谈、剧本档案与项目工作模板。",
       "items": [
         {
           "title": "编剧阐述与创作谈",
@@ -1824,7 +2049,24 @@
             "修改节点",
             "合作关系",
             "出处/授权"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "BFI：Jean-Claude Carrière访谈",
+              "url": "https://www.bfi.org.uk/sight-and-sound/interviews/jean-claude-carriere-at-home"
+            },
+            {
+              "label": "BFI Screencraft档案介绍",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
+            }
+          ],
+          "sampleTitle": "公开创作过程入口",
+          "sample": "观看BAFTA / BFI编剧讲座：Charlie Kaufman、Guillermo Arriaga、Abi Morgan、Tony Gilroy等编剧谈创作方法、结构和职业经验。",
+          "downloadUrl": "./downloads/film-development-dossier-index.md"
         },
         {
           "title": "编剧口述史与深度访谈",
@@ -1839,7 +2081,24 @@
             "主题索引",
             "原始出处",
             "使用授权"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "BFI：Jean-Claude Carrière访谈",
+              "url": "https://www.bfi.org.uk/sight-and-sound/interviews/jean-claude-carriere-at-home"
+            },
+            {
+              "label": "BFI Screencraft档案介绍",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
+            }
+          ],
+          "sampleTitle": "访谈与口述史入口",
+          "sample": "从BAFTA / BFI编剧讲座及BFI馆藏中检索受访编剧、讲座文字稿、原始档案和相关作品，优先阅读完整访谈而非二手摘引。",
+          "downloadUrl": "./downloads/film-development-dossier-index.md"
         },
         {
           "title": "项目修改与协作日志",
@@ -1854,7 +2113,24 @@
             "修改结果",
             "决定依据",
             "确认人"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "BFI：Jean-Claude Carrière访谈",
+              "url": "https://www.bfi.org.uk/sight-and-sound/interviews/jean-claude-carriere-at-home"
+            },
+            {
+              "label": "BFI Screencraft档案介绍",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
+            }
+          ],
+          "sampleTitle": "真实项目修改日志",
+          "sample": "版本：V03 / 日期：2026-12-06\n意见提出方：导演\n对应场次：12、18\n问题：人物在第12场已得知信息，第18场仍重复询问，造成行动动机断裂。\n处理决定：采纳；第12场改为只看到线索，不确认事实。\n修改结果：第18场保留追问，但改变问题对象。\n复核：编剧 / 导演 / 制片三方确认。",
+          "downloadUrl": "./downloads/script-revision-log-template.md"
         },
         {
           "title": "单项目全档案模板",
@@ -1870,14 +2146,31 @@
             "主创访谈",
             "评论研究",
             "版权与访问权限"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "BFI：Jean-Claude Carrière访谈",
+              "url": "https://www.bfi.org.uk/sight-and-sound/interviews/jean-claude-carriere-at-home"
+            },
+            {
+              "label": "BFI Screencraft档案介绍",
+              "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
+            }
+          ],
+          "sampleTitle": "单片创作档案目录",
+          "sample": "00 项目基础信息与权利文件\n01 故事来源 / 原著 / 采访资料\n02 故事梗概 / 人物小传 / 故事大纲\n03 分场大纲 / 文学剧本（按版本归档）\n04 导演阐述 / 分镜头 / 完成台本\n05 修改意见 / 会议纪要 / 决策日志\n06 制片、摄影、美术、声音、剪辑等部门创作总结\n07 主创访谈 / 公开讲座 / 研究评论\n08 成片、剧照、海报及宣传物料索引",
+          "downloadUrl": "./downloads/film-development-dossier-index.md"
         }
       ]
     },
     {
       "id": "rightsResources",
-      "name": "法律与权益资源",
-      "description": "提供编剧签约和权利管理的基础检索框架，不替代律师对具体合同和争议的法律意见。",
+      "name": "合同与法律权益",
+      "description": "提供可查阅的合同参考文本、PDF下载、法律原文和签约核对清单。",
       "items": [
         {
           "title": "剧本著作权许可使用合同",
@@ -1892,7 +2185,27 @@
             "署名方式",
             "转授权",
             "违约与终止"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "中国文联：《著作权许可使用合同》参考文本",
+              "url": "https://cflac.org.cn/wywwq/xiangguan/201402/t20140217_243480.html"
+            },
+            {
+              "label": "国家版权局：《中华人民共和国著作权法》",
+              "url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+            },
+            {
+              "label": "影视剧剧本委托创作合同PDF下载",
+              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf"
+            },
+            {
+              "label": "中国国际经济贸易仲裁委员会：影视合同范本",
+              "url": "https://www.cietac.org/articles/15045"
+            }
+          ],
+          "sampleTitle": "官方合同参考文本",
+          "sample": "中国文联《著作权许可使用合同》参考文本提供合同条款全文及签约指南；可查看许可权利、地域期限、报酬、署名、转授权等具体条款。"
         },
         {
           "title": "影视文学剧本委托创作合同",
@@ -1907,7 +2220,27 @@
             "权利归属",
             "署名约定",
             "终止与补偿"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "中国文联：《著作权许可使用合同》参考文本",
+              "url": "https://cflac.org.cn/wywwq/xiangguan/201402/t20140217_243480.html"
+            },
+            {
+              "label": "国家版权局：《中华人民共和国著作权法》",
+              "url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+            },
+            {
+              "label": "影视剧剧本委托创作合同PDF下载",
+              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf"
+            },
+            {
+              "label": "中国国际经济贸易仲裁委员会：影视合同范本",
+              "url": "https://www.cietac.org/articles/15045"
+            }
+          ],
+          "sampleTitle": "委托创作合同参考",
+          "sample": "合同至少应明确交付成果、交付节点、修改轮次、验收标准、报酬、著作权归属、署名、项目终止及补偿。可直接打开下方PDF参考文本。"
         },
         {
           "title": "影视剧本著作权转让合同",
@@ -1922,7 +2255,27 @@
             "署名安排",
             "保留权利",
             "违约责任"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "中国文联：《著作权许可使用合同》参考文本",
+              "url": "https://cflac.org.cn/wywwq/xiangguan/201402/t20140217_243480.html"
+            },
+            {
+              "label": "国家版权局：《中华人民共和国著作权法》",
+              "url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+            },
+            {
+              "label": "影视剧剧本委托创作合同PDF下载",
+              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf"
+            },
+            {
+              "label": "中国国际经济贸易仲裁委员会：影视合同范本",
+              "url": "https://www.cietac.org/articles/15045"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "视听作品编剧署名与权利",
@@ -1936,7 +2289,27 @@
             "合作作者关系",
             "权利归属",
             "争议证据"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "中国文联：《著作权许可使用合同》参考文本",
+              "url": "https://cflac.org.cn/wywwq/xiangguan/201402/t20140217_243480.html"
+            },
+            {
+              "label": "国家版权局：《中华人民共和国著作权法》",
+              "url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+            },
+            {
+              "label": "影视剧剧本委托创作合同PDF下载",
+              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf"
+            },
+            {
+              "label": "中国国际经济贸易仲裁委员会：影视合同范本",
+              "url": "https://www.cietac.org/articles/15045"
+            }
+          ],
+          "sampleTitle": "公开资料入口",
+          "sample": "打开下方专业机构或官方来源，直接查看原始资料、馆藏目录或实务内容。"
         },
         {
           "title": "签约条款风险对照",
@@ -1949,70 +2322,35 @@
             "谈判问题",
             "建议补充内容",
             "需律师确认事项"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "industryLinks",
-      "name": "行业信息与项目对接",
-      "description": "动态信息必须记录公告日期、截止日期、官方来源和最后核验时间；过期公告保留为历史，不伪装为正在征集。",
-      "items": [
-        {
-          "title": "剧本征集与创投扶持公告",
-          "type": "动态信息",
-          "summary": "索引主管部门、行业协会、电影节创投、高校及地方扶持计划；分别标注剧本征集、项目申报、制作中项目和成片征集。",
-          "fields": [
-            "主办方",
-            "项目/届次",
-            "征集类型",
-            "适用对象",
-            "申报类别",
-            "材料格式要求",
-            "发布日期",
-            "截止日期",
-            "官方公告",
-            "最后核验时间"
-          ]
-        },
-        {
-          "title": "扶持计划申报要求档案",
-          "type": "申报指南",
-          "summary": "为每个品牌保存当届章程、材料字段、字数限制、附件要求、评审环节和过往入选项目，并区分官方规定与经验观察。",
-          "fields": [
-            "申报品牌",
-            "届次",
-            "申报类别",
-            "官方必交材料",
-            "选交材料",
-            "格式/字数",
-            "评审流程",
-            "入选项目",
-            "来源与核验日期"
-          ]
-        },
-        {
-          "title": "剧本交易与版权服务平台索引",
-          "type": "服务平台",
-          "summary": "索引“剧美宁夏”等剧本版权服务平台，记录其剧本展示、版权保护、资源对接、政策服务和交易流程；平台功能以官方说明为准。",
-          "fields": [
-            "平台名称",
-            "运营主体",
-            "服务模块",
-            "项目入驻条件",
-            "版权登记/保护方式",
-            "交易/对接流程",
-            "服务费用",
-            "官方入口",
-            "核验日期"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "中国文联：《著作权许可使用合同》参考文本",
+              "url": "https://cflac.org.cn/wywwq/xiangguan/201402/t20140217_243480.html"
+            },
+            {
+              "label": "国家版权局：《中华人民共和国著作权法》",
+              "url": "https://www.ncac.gov.cn/xxfb/flfg/flfg_532/202103/t20210309_50530.html"
+            },
+            {
+              "label": "影视剧剧本委托创作合同PDF下载",
+              "url": "https://www.ibangong.net/wp-content/uploads/2024/03/1710238791-%E5%BD%B1%E8%A7%86%E5%89%A7%E5%89%A7%E6%9C%AC%E5%A7%94%E6%89%98%E5%88%9B%E4%BD%9C%E5%90%88%E5%90%8C.pdf"
+            },
+            {
+              "label": "中国国际经济贸易仲裁委员会：影视合同范本",
+              "url": "https://www.cietac.org/articles/15045"
+            }
+          ],
+          "sampleTitle": "编剧签约逐条核对清单",
+          "sample": "□ 委托成果：梗概、大纲、分场、剧本、修改稿分别列明\n□ 交付节点：每阶段日期、验收方式、逾期处理\n□ 修改轮次：免费修改边界、重大改写的追加费用\n□ 权利范围：摄制、改编、信息网络传播、衍生开发逐项列明\n□ 地域与期限：明确国家/地区、起止时间\n□ 独占性：专有/非专有，是否允许再许可\n□ 报酬：定金、阶段款、尾款、税费、逾期利息\n□ 署名：片头片尾位置、顺序、宣传物料及变更机制\n□ 项目搁置/终止：已完成工作如何结算、权利是否回转\n□ 违约责任、争议解决、证据和通知方式",
+          "downloadUrl": "./downloads/writer-contract-review-checklist.txt"
         }
       ]
     },
     {
       "id": "narrativeTools",
-      "name": "叙事规则与智能检索",
-      "description": "作为长期建设层，先定义人工可复核的标注规范和数据结构，再考虑统计分析、向量检索或模型训练。",
+      "name": "叙事分析工具",
+      "description": "提供可直接使用的场景、人物、冲突和叙事数据标注模板。",
       "items": [
         {
           "title": "叙事要素标注词表",
@@ -2029,7 +2367,20 @@
             "价值变化",
             "文本证据位置",
             "标注者/置信度"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "Writers Guild Foundation：编剧资源中心",
+              "url": "https://www.wgfoundation.org/resource-center"
+            }
+          ],
+          "sampleTitle": "场景叙事标注表",
+          "sample": "场次ID：S012\n人物：林岚\n场景目标：拿到病历复印件\n行动：向护士询问并提交申请\n阻碍：手续不全\n冲突对象：制度流程 / 值班护士\n策略变化：请求 → 解释关系 → 寻找替代证明\n价值变化：希望 → 受阻\n文本证据：第12场第3-8段",
+          "downloadUrl": "./downloads/narrative-scene-annotation-template.csv"
         },
         {
           "title": "人物关系与弧线标注",
@@ -2044,7 +2395,20 @@
             "代价",
             "终局状态",
             "证据场次"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "Writers Guild Foundation：编剧资源中心",
+              "url": "https://www.wgfoundation.org/resource-center"
+            }
+          ],
+          "sampleTitle": "人物弧线记录表",
+          "sample": "人物：林岚\n初始状态：回避与父亲谈及旧事\n外在目标：处理父亲留下的房屋\n关系对象：父亲 / 老周 / 姐姐\n关键选择：是否公开父亲曾经的决定\n代价：与姐姐发生冲突\n终局状态：愿意在家庭会议上陈述事实\n证据场次：S003 / S012 / S028",
+          "downloadUrl": "./downloads/character-arc-template.csv"
         },
         {
           "title": "场景冲突与情节点索引",
@@ -2060,7 +2424,20 @@
             "情节点类型",
             "位置/时长",
             "标注依据"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "Writers Guild Foundation：编剧资源中心",
+              "url": "https://www.wgfoundation.org/resource-center"
+            }
+          ],
+          "sampleTitle": "场景冲突分析表",
+          "sample": "场次ID：S018\n场景任务：让人物拿到关键文件\n冲突策略：隐瞒 / 追问 / 拖延\n信息差：观众知道文件已被转移，人物尚未知情\n转折：门卫说出新的经手人\n价值变化：接近目标 → 目标转移\n位置：第二幕中段\n依据：人物行动与对白，不以主题判断替代事实",
+          "downloadUrl": "./downloads/scene-conflict-analysis-template.csv"
         },
         {
           "title": "可计算叙事数据规范",
@@ -2075,7 +2452,20 @@
             "版权/训练许可",
             "数据更新时间",
             "导出范围"
-          ]
+          ],
+          "resources": [
+            {
+              "label": "BAFTA / BFI编剧讲座全集",
+              "url": "https://player.bfi.org.uk/free/collection/bafta-bfi-screenwriter-lectures"
+            },
+            {
+              "label": "Writers Guild Foundation：编剧资源中心",
+              "url": "https://www.wgfoundation.org/resource-center"
+            }
+          ],
+          "sampleTitle": "叙事数据字段规范",
+          "sample": "project_id：项目唯一编号\nversion_id：剧本版本编号\nscene_id：稳定场次编号\ncharacter_id：人物唯一编号\nsource_span：原文起止位置\nannotation：标注内容\nannotator：标注者\nreview_status：待复核 / 已复核 / 驳回\nrights_status：自有 / 已授权 / 仅供研究 / 禁止训练",
+          "downloadUrl": "./downloads/narrative-data-dictionary.txt"
         }
       ]
     }
