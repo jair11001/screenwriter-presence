@@ -1432,3 +1432,11 @@ body.app-boot #skin-switch{display:none}
  #s-account .account-reward-progress{gap:6px}
  #s-account .account-reward-step{flex-direction:column;justify-content:center;gap:6px;padding:10px 4px;text-align:center}
 }
+
+/* Desktop storyboard start action: slightly more compact without changing mobile sizing. */
+@media(min-width:1001px){#s-storyboard .sb-setup #sb-open{min-width:112px;padding-left:12px;padding-right:12px}}
+/* Self-service account deletion is visually separated from routine profile information. */
+#s-account .account-delete-panel{margin-top:18px;border-color:rgba(174,112,116,.32)}
+#s-account .account-delete-panel>p{max-width:760px;color:var(--mute);font-size:13px;line-height:1.8}
+#s-account .account-delete-button{margin-top:8px;border-color:rgba(174,112,116,.5);color:#d7a3a3}
+#s-account .account-delete-button:hover{border-color:#c67d82;color:#efc1c1}

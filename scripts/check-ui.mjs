@@ -46,6 +46,11 @@ for (const required of ['workbench-storyboard', 's-storyboard', 'sbQueueSave', '
   assert.ok(html.includes(required), 'production UI missing template or navigation regression guard: ' + required)
 }
 assert.ok(!html.includes('hint:"填写创作内容，系统自动保存"'), 'material navigation must show template-specific descriptions')
+assert.ok(html.includes('<h1>我的账户</h1>') && html.includes('data-view="s-account">我的账户</button>'), 'account workspace must use the 我的账户 label in its heading and navigation')
+assert.ok(html.includes('请您检查并导出所有项目内容，本邮箱在注销后仍旧可以重新注册，但当下内容无法恢复，祝您工作顺利！') && html.includes('/api/auth/account') && worker.includes("app.delete('/api/auth/account'"), 'self-service account deletion must show the irreversible warning and call the authenticated deletion API')
+assert.ok(html.includes('如您有对平台的建议或内容合作，请联系') && !html.includes('如需账户注销、个人信息查询或隐私相关协助'), 'account contact copy must describe suggestions and content collaboration')
+assert.ok(!html.includes('sb-custom-name') && !html.includes('sb-custom-field') && html.includes('保存后命名') && html.includes('SB.customNeedsName') && html.includes('A().projects.update(SB.projectId,{title:customName})'), 'custom storyboard projects must defer naming until the save action')
+assert.ok(css.includes('@media(min-width:1001px){#s-storyboard .sb-setup #sb-open{min-width:112px;') && css.includes('@media(max-width:760px)'), 'storyboard start button must be shortened only on desktop and preserve mobile rules')
 assert.ok(!html.includes('data-storyboard-nav'), 'storyboard must not be embedded in the project editor materials navigation')
 assert.ok(html.includes('p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)})'), 'only documentary projects may show storyboard in their material navigation')
 assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && css.includes('.rail #skin-switch::before,.rail #lo::before{content:none!important'), 'paper and logout controls must share the rail without recording indicators');

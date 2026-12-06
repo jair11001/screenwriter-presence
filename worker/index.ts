@@ -93,7 +93,8 @@ app.use('/api/*', async (c,next) => {
   if (!payload) return c.json({error:'登录状态已失效，请重新登录'},401)
   const accountRows=await sqlFor(c.env)`select email,role,status,token_version from users where id=${payload.sub} and deleted_at is null limit 1`
   const account=accountRows[0] as {email:string;role:string;status:string;token_version:number}|undefined
-  if(!account||account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
+  if(!account)return c.json({error:'账户已注销，登录状态已失效'},401)
+  if(account.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   if(Number(account.token_version??0)!==Number(payload.ver??0))return c.json({error:'登录已在其他位置终止，请重新登录'},401)
   c.set('userId',payload.sub); c.set('email',account.email); c.set('role',account.role==='admin'&&account.email===PLATFORM_ADMIN_EMAIL?'admin':'user')
   await next()
@@ -225,6 +226,15 @@ app.post('/api/auth/login', async c => {
   return c.json({user:{id:user.id,email:user.email,role,professionalIdentity:user.professional_identity??null,status:user.status,project_limit:user.project_limit,referralCode:user.referral_code,referralRewardCount:user.referral_reward_count},token})
 })
 app.get('/api/auth/me', async c => { const rows=await sqlFor(c.env)`select role,professional_identity,project_limit,status,referral_code,referral_reward_count from users where id=${c.get('userId')} limit 1`; const u=rows[0] as {role:string;professional_identity:string|null;project_limit:number;status:string;referral_code:string;referral_reward_count:number}|undefined; return c.json({user:{id:c.get('userId'),email:c.get('email'),role:u?.role??'user',professionalIdentity:u?.professional_identity??null,project_limit:u?.project_limit??3,status:u?.status??'active',referralCode:u?.referral_code??null,referralRewardCount:u?.referral_reward_count??0}}) })
+app.delete('/api/auth/account', async c => {
+  // The fixed platform administrator is protected from self-service deletion.
+  if(c.get('role')==='admin')return c.json({error:'平台管理员账户暂不支持自助注销，请联系平台维护人员'},403)
+  // Hard deletion cascades through the account's projects and all project/workbench data.
+  // Removing the unique email row also allows the same mailbox to register again.
+  const rows=await sqlFor(c.env)`delete from users where id=${c.get('userId')} and deleted_at is null returning id`
+  if(!rows.length)return c.json({error:'账户不存在或已注销'},404)
+  return c.json({ok:true,permanentlyDeleted:true})
+})
 app.post('/api/presence/heartbeat', async c => {
   await sqlFor(c.env)`insert into user_presence(user_id,last_seen_at) values(${c.get('userId')},now()) on conflict(user_id) do update set last_seen_at=excluded.last_seen_at`
   return c.json({ok:true,recordedAt:new Date().toISOString()})

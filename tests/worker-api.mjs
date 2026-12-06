@@ -190,6 +190,7 @@ const authSql = async (strings, ...values) => {
     return [{ token_version: authUser.token_version }]
   }
   if (query.includes('select role,professional_identity,project_limit,status,referral_code,referral_reward_count from users where id=')) return authUser?[{role:authUser.role,professional_identity:authUser.professional_identity,project_limit:authUser.project_limit,status:authUser.status,referral_code:authUser.referral_code,referral_reward_count:authUser.referral_reward_count}]:[]
+  if (query.includes('delete from users where id=')) { if(!authUser)return []; const deleted={id:authUser.id}; authUser=null; return [deleted] }
   throw new Error(`Unexpected auth SQL: ${query}`)
 }
 const authEnv = { ...envBase, JWT_SECRET: secret + '\n', __testSql: authSql }
@@ -244,7 +245,15 @@ const rejectedLogin = await app.request('/api/auth/login', {
 }, authEnv)
 assert.equal(rejectedLogin.status, 401, 'incorrect credentials must not issue a session')
 assert.equal(authUser.token_version, 1, 'successful login must advance the single-session version')
-console.log('Worker auth round-trip passed: register, login, previous-session revocation, signed token, /auth/me, email normalization, and bad-password rejection.')
+const accountDeletion = await app.request('/api/auth/account', { method:'DELETE', headers:{authorization:'Bearer '+successfulLoginBody.token} }, authEnv)
+assert.equal(accountDeletion.status,200,'an authenticated ordinary user can permanently delete their own account')
+assert.deepEqual(await accountDeletion.json(),{ok:true,permanentlyDeleted:true})
+const deletedAccountSession = await app.request('/api/auth/me',{headers:{authorization:'Bearer '+successfulLoginBody.token}},authEnv)
+assert.equal(deletedAccountSession.status,401,'account deletion immediately invalidates the active session')
+const reRegistrationResponse=await app.request('/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'writer@example.com',password:'correct-horse-battery-staple',professionalIdentity:'在职编剧',termsAccepted:true,privacyAccepted:true,termsVersion:'2026-12-06-v1',privacyVersion:'2026-12-06-v1'})},authEnv)
+assert.equal(reRegistrationResponse.status,201,'the same email must be available for registration after permanent account deletion')
+assert.equal((await reRegistrationResponse.json()).user.email,'writer@example.com')
+console.log('Worker auth round-trip passed: register, login, session revocation, account deletion, same-email re-registration, signed token, /auth/me, and bad-password rejection.')
 
 
 authUser = null
@@ -318,6 +327,8 @@ const adminSql = async (strings, ...values) => {
 }
 const adminToken=await makeToken()
 const adminHeaders={authorization:'Bearer '+adminToken,'content-type':'application/json'}
+const protectedAdminDeletion=await app.request('/api/auth/account',{method:'DELETE',headers:adminHeaders},{...envBase,__testSql:adminSql})
+assert.equal(protectedAdminDeletion.status,403,'the fixed platform administrator account must be protected from self-service deletion')
 const adminUsersResponse=await app.request('/api/admin/users',{headers:adminHeaders},{...envBase,__testSql:adminSql})
 assert.equal(adminUsersResponse.status,200,'administrator can list accounts')
 const adminUsersBody=await adminUsersResponse.json()

@@ -95,6 +95,11 @@ try {
     }
     if (path === '/api/presence/heartbeat' && method === 'POST') return json({ ok: true })
     if (path === '/api/projects' && method === 'GET') return json({ projects: qaState.projects })
+    if (path === '/api/projects/qa-project' && method === 'PATCH') {
+      qaState.projects[0].title = body.title
+      qaState.projects[0].updated_at = new Date().toISOString()
+      return json({ project: qaState.projects[0] })
+    }
     if (path === '/api/projects' && method === 'POST') {
       const project = {
         id: 'qa-project',
@@ -370,6 +375,14 @@ try {
   assert.equal(await page.locator('#account-content').getByText('QA1234567890').count(), 1, 'my page must display the personal referral code')
   assert.match(await page.locator('#account-content').textContent(), /0\s*\/\s*3/, 'my page must display referral reward progress')
   assert.ok(await page.locator('#account-copy-invite').isVisible(), 'my page must expose a copy-invite-link action')
+  assert.equal(await page.locator('#my-account-nav').textContent(), '我的账户', 'account navigation must use the updated label')
+  assert.match(await page.locator('#s-account h1').textContent(), /我的账户/, 'account page heading must use the updated label')
+  assert.ok(await page.locator('#account-delete').isVisible(), 'ordinary account must expose self-service deletion')
+  let accountDeletionWarning = ''
+  page.once('dialog', async dialog => { accountDeletionWarning = dialog.message(); await dialog.dismiss() })
+  await page.locator('#account-delete').click()
+  assert.match(accountDeletionWarning, /^请您检查并导出所有项目内容，本邮箱在注销后仍旧可以重新注册，但当下内容无法恢复，祝您工作顺利！/, 'account deletion must show the exact irreversible warning before deleting data')
+  assert.match(await page.locator('#account-content').textContent(), /如您有对平台的建议或内容合作，请联系/, 'account footer must use the new collaboration contact copy')
   assert.equal(await page.locator('#my-account-nav').getAttribute('class'), 'on', 'my navigation item must show its active state')
   await page.locator('[data-view="s-home"]').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
@@ -781,6 +794,10 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.locator('[data-view="s-storyboard"]').click()
   await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 15_000 })
+  assert.equal(await page.locator('#sb-open').evaluate(node=>getComputedStyle(node).minWidth), '112px', 'desktop storyboard start button must be slightly narrower')
+  await page.setViewportSize({ width: 390, height: 844 })
+  assert.equal(await page.locator('#sb-open').evaluate(node=>getComputedStyle(node).minWidth), '126px', 'mobile storyboard start button must retain its previous minimum width')
+  await page.setViewportSize({ width: 1440, height: 1000 })
   assert.notEqual(await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display), 'none', 'desktop storyboard may retain the return action')
   await page.locator('#sb-project').selectOption('qa-project')
   await page.locator('#sb-layout-mode').selectOption('normal')
@@ -860,7 +877,8 @@ try {
   await page.locator('[data-view="s-storyboard"]').click()
   await page.waitForSelector('#s-storyboard:not([hidden])', { timeout: 15_000 })
   await page.locator('#sb-project').selectOption('__custom__')
-  await page.locator('#sb-custom-name').fill('QA 工业版分镜项目')
+  assert.equal(await page.locator('#sb-custom-name').count(), 0, 'storyboard setup must not expose an immediate custom project name field')
+  assert.match(await page.locator('#sb-project option:checked').textContent(), /保存后命名/, 'custom project option must explain that naming happens after save')
   await page.locator('#sb-layout-mode').selectOption('industrial')
   await page.locator('#sb-open').click()
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
@@ -872,6 +890,18 @@ try {
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
+  const promptEvent = page.waitForEvent('dialog')
+  const saveClick = page.locator('#sb-version').click()
+  const namingDialog = await promptEvent
+  assert.match(namingDialog.message(), /请为这个自定义分镜头项目命名/)
+  const confirmationEvent = page.waitForEvent('dialog')
+  await namingDialog.accept('QA 工业版分镜项目')
+  const saveConfirmation = await confirmationEvent
+  assert.match(saveConfirmation.message(), /最近1个版本/)
+  await saveConfirmation.accept()
+  await saveClick
+  await page.waitForFunction(() => document.querySelector('#sb-project-title')?.textContent === 'QA 工业版分镜项目')
+  assert.equal(await page.locator('#sb-project option:checked').textContent(), 'QA 工业版分镜项目 · 分镜头创作', 'custom project title must be persisted only after clicking save')
   assert.equal(qaState.materialCreates.length, 3, 'industrial storyboard must persist on its first meaningful edit')
   assert.equal(qaState.materialCreates[2].body.contentJson.mode, 'industrial')
   assert.equal(qaState.materialCreates[2].body.contentJson.l[0][1].values[14], '演员从门口走到窗边')
