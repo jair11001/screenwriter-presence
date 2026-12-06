@@ -184,7 +184,7 @@ const trophySilhouettes = achievementAwards.map(award => {
   const svg = trophySvg(award.kind, award.symbol)
   const silhouette = svg.match(/<path class="metal-body" d="([^"]+)"/)
   assert.ok(silhouette, award.name + ' must have a dedicated trophy silhouette')
-  assert.ok(svg.includes('linearGradient id="award-metal-') && svg.includes('<feTurbulence') && svg.includes('brushedBump') && svg.includes('<feDistantLight') && svg.includes('<feSpecularLighting') && svg.includes('class="metal-polish"') && svg.includes('mix-blend-mode:screen'), award.name + ' must use the refined brushed, reflective gold-metal treatment')
+  assert.ok(svg.includes('linearGradient id="award-metal-') && svg.includes('<feTurbulence') && svg.includes('grainalpha') && svg.includes('<feDistantLight') && svg.includes('pointSpecular') && svg.includes('<feSpecularLighting') && svg.includes('class="metal-polish"') && svg.includes('mix-blend-mode:screen'), award.name + ' must use the refined brushed, reflective gold-metal treatment')
   assert.ok(svg.includes('class="metal-plinth"') || svg.includes('metal-body'), award.name + ' must retain a complete trophy form and base')
   return silhouette[1]
 })
