@@ -43,8 +43,7 @@
  <div class="sb-shell">
   <header class="sb-head"><button class="btn" id="sb-back">← 返回工作台</button><div><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
   <div class="sb-setup">
-   <div class="sb-field"><label for="sb-project">选择创作项目</label><select class="in" id="sb-project"><option value="">选择已有项目，或新建自命名项目</option><option value="__custom__">＋ 自命名项目</option></select></div>
-   <div class="sb-field" id="sb-custom-field" hidden><label for="sb-custom-name">项目名称</label><input class="in" id="sb-custom-name" maxlength="120" placeholder="输入项目名称"></div>
+   <div class="sb-field"><label for="sb-project">选择创作项目</label><select class="in" id="sb-project"><option value="">选择已有项目，或新建自定义项目</option><option value="__custom__">＋ 新建自定义项目（保存后命名）</option></select></div>
    <button class="btn pri" id="sb-open">开始创作</button>
    <div class="sb-field sb-layout-choice"><label for="sb-layout-mode">分镜表版本</label><select class="in" id="sb-layout-mode"><option value="normal">常规版</option><option value="industrial">工业版</option></select></div>
   </div>
@@ -66,7 +65,7 @@
 <section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1></div></header><main id="submission-content" class="resource-content"></main></div></section>
 <section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1></div></header><main id="festival-content" class="resource-content"></main></div></section>
 <section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
-<section id="s-account" class="workspace-page" hidden><div class="resources-shell account-shell"><header class="resources-top"><div><span>PERSONAL ACCOUNT</span><h1>我的</h1><p>账户信息、项目额度与邀请奖励。</p></div></header><main id="account-content" class="account-content"><p class="library-note">正在读取账户信息…</p></main></div></section>
+<section id="s-account" class="workspace-page" hidden><div class="resources-shell account-shell"><header class="resources-top"><div><span>PERSONAL ACCOUNT</span><h1>我的账户</h1><p>账户信息、项目额度与邀请奖励。</p></div></header><main id="account-content" class="account-content"><p class="library-note">正在读取账户信息…</p></main></div></section>
 
 <section id="s-admin" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PLATFORM ADMINISTRATION</span><h1>管理者控制台</h1><p>平台运行状态、云端容量、在线用户与账户管理。数据来自服务端实时统计。</p></div></header><main id="admin-dashboard" class="resource-content"><p class="library-note">正在读取平台数据…</p></main></div></section>
 
@@ -87,7 +86,7 @@
 </section>
 
 <input id="script-file" type="file" accept=".txt,.docx" hidden>
-<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="my-account-nav" data-view="s-account">我的</button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
+<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div><button data-view="s-home" class="on">创建剧本</button><button id="workbench-storyboard" data-view="s-storyboard">分镜头创作</button><button data-view="s-production">制片专区</button><button data-view="s-pitch">创投专区</button><button data-view="s-submissions">投稿征集</button><button data-view="s-festivals">电影节展</button><button data-view="s-resources">资料库</button><button data-view="s-achievements">成就</button><button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button><div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到纸本皮肤" aria-pressed="false" title="切换界面皮肤"><span aria-hidden="true">◐</span><span id="skin-switch-label">纸本</span></button><button id="my-account-nav" data-view="s-account">我的账户</button><button id="lo">退出</button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
 <div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
 
 <script>
@@ -242,11 +241,13 @@ var SW_STORAGE=(function(){
    login:async function(v){return session(await req("/api/auth/login",{method:"POST",body:JSON.stringify(v)}))},
    register:async function(v){return session(await req("/api/auth/register",{method:"POST",body:JSON.stringify(v)}))},
    forgot:async function(){error("密码重置邮件服务尚未配置，请联系平台管理员")},
-   logout:async function(){token="";SW_STORAGE.removeItem(KEY);return true}
+   logout:async function(){token="";SW_STORAGE.removeItem(KEY);return true},
+   deleteAccount:async function(){var result=await req("/api/auth/account",{method:"DELETE"});token="";SW_STORAGE.removeItem(KEY);return result}
   },
   projects:{
    list:async function(){return(await req("/api/projects")).projects.map(project)},
    create:async function(v){return project((await req("/api/projects",{method:"POST",body:JSON.stringify({title:v.title,projectType:v.type})})).project)},
+   update:async function(id,v){return project((await req("/api/projects/"+encodeURIComponent(id),{method:"PATCH",body:JSON.stringify({title:v.title})})).project)},
    delete:async function(id){var result=await req("/api/projects/"+encodeURIComponent(id),{method:"DELETE"});SW_STORAGE.keys().filter(function(k){return k.indexOf("sw_draft_"+id+":")===0}).forEach(function(k){SW_STORAGE.removeItem(k)});return result}
   },
   workbench:{
@@ -1370,7 +1371,19 @@ function openAccount(){
   var referralCount=Math.min(3,Math.max(0,Number(user.referralRewardCount||0))),inviteUrl=user.referralCode?location.origin+"/?invite="+encodeURIComponent(user.referralCode):"";
   var progress=Array.from({length:3},function(_,i){return'<span class="account-reward-step '+(i<referralCount?'is-complete':'')+'"><i>'+(i<referralCount?'✓':String(i+1))+'</i><small>'+(i<referralCount?'已完成':'邀请成功')+'</small></span>'}).join('');
   var referral=user.role==="user"?'<section class="account-panel account-referral"><div class="account-panel-heading"><div><span>INVITATION REWARDS</span><h2>邀请奖励</h2></div><b class="account-progress-count">'+referralCount+' <small>/ 3</small></b></div><p>每成功邀请一位新用户完成注册，你将获得 <b>1 个项目额度</b>；最多奖励 3 次。</p><div class="account-reward-progress" aria-label="已完成 '+referralCount+' 次邀请奖励">'+progress+'</div><div class="account-invite-code"><span>我的邀请码</span><strong>'+esc(user.referralCode||'暂不可用')+'</strong></div><label class="account-link-label" for="account-invite-link">专属邀请链接</label><div class="account-link-row"><input id="account-invite-link" class="in" type="text" readonly value="'+esc(inviteUrl)+'"><button class="btn pri" id="account-copy-invite" type="button" '+(inviteUrl?'':'disabled')+'>复制邀请链接</button></div><small class="account-note">邀请奖励在新用户成功注册后计入；最多累计 3 次。</small></section>':'<section class="account-panel account-referral"><div class="account-panel-heading"><div><span>ACCOUNT PRIVILEGES</span><h2>账户权限</h2></div></div><p>平台管理员账户项目额度固定为 6 个，不参与普通账户邀请奖励。</p></section>';
-  root.innerHTML='<div class="account-grid"><section class="account-panel account-profile"><div class="account-panel-heading"><div><span>ACCOUNT PROFILE</span><h2>账户信息</h2></div><b class="account-status">'+status+'</b></div><dl class="account-details"><div><dt>登录邮箱</dt><dd>'+esc(user.email||'—')+'</dd></div><div><dt>专业身份</dt><dd>'+esc(identity)+'</dd></div><div><dt>账户类型</dt><dd>'+role+'</dd></div></dl></section><section class="account-panel account-quota"><div class="account-panel-heading"><div><span>PROJECT CAPACITY</span><h2>项目额度</h2></div></div><div class="account-quota-number"><strong>'+used+'</strong><span>/ '+limit+' 个</span></div><div class="account-quota-track"><i style="width:'+Math.min(100,limit?used/limit*100:0)+'%"></i></div><p>当前已创建 '+used+' 个项目，可用额度 '+Math.max(0,limit-used)+' 个。</p>'+(user.role==="user"?'<small class="account-note">普通账户总额度上限为 10 个；邀请奖励最多增加 3 个。</small>':'<small class="account-note">管理员账户额度固定为 6 个。</small>')+'</section>'+referral+'</div><p class="account-footer-note">如需账户注销、个人信息查询或隐私相关协助，请联系 <a href="mailto:shanshifilm@163.com">shanshifilm@163.com</a>。</p>';
+  root.innerHTML='<div class="account-grid"><section class="account-panel account-profile"><div class="account-panel-heading"><div><span>ACCOUNT PROFILE</span><h2>账户信息</h2></div><b class="account-status">'+status+'</b></div><dl class="account-details"><div><dt>登录邮箱</dt><dd>'+esc(user.email||'—')+'</dd></div><div><dt>专业身份</dt><dd>'+esc(identity)+'</dd></div><div><dt>账户类型</dt><dd>'+role+'</dd></div></dl></section><section class="account-panel account-quota"><div class="account-panel-heading"><div><span>PROJECT CAPACITY</span><h2>项目额度</h2></div></div><div class="account-quota-number"><strong>'+used+'</strong><span>/ '+limit+' 个</span></div><div class="account-quota-track"><i style="width:'+Math.min(100,limit?used/limit*100:0)+'%"></i></div><p>当前已创建 '+used+' 个项目，可用额度 '+Math.max(0,limit-used)+' 个。</p>'+(user.role==="user"?'<small class="account-note">普通账户总额度上限为 10 个；邀请奖励最多增加 3 个。</small>':'<small class="account-note">管理员账户额度固定为 6 个。</small>')+'</section>'+referral+'</div><section class="account-panel account-delete-panel"><div class="account-panel-heading"><div><span>ACCOUNT MANAGEMENT</span><h2>账户注销</h2></div></div><p>注销后，账户下的项目、剧本、分镜头、制片与创投资料将被永久删除，无法恢复。</p><button class="btn account-delete-button" id="account-delete" type="button">注销账户</button></section><p class="account-footer-note">如您有对平台的建议或内容合作，请联系 <a href="mailto:shanshifilm@163.com">shanshifilm@163.com</a>。</p>';
+  var deleteButton=$("account-delete");
+  if(user.role!=="user"&&deleteButton)deleteButton.hidden=true;
+  if(deleteButton&&user.role==="user")deleteButton.onclick=async function(){
+   var warning="请您检查并导出所有项目内容，本邮箱在注销后仍旧可以重新注册，但当下内容无法恢复，祝您工作顺利！";
+   if(!confirm(warning+"\n\n确定注销账户吗？"))return;
+   deleteButton.disabled=true;deleteButton.textContent="正在注销…";
+   try{
+    await A().auth.deleteAccount();
+    SW_STORAGE.keys().filter(function(key){return key.indexOf("sw_draft_")===0||key.indexOf("sw_storyboard_draft_")===0}).forEach(function(key){SW_STORAGE.removeItem(key)});
+    ST.user=null;ST.ps=[];stopPresenceHeartbeat();showAuthentication("账户已注销。欢迎您日后使用原邮箱重新注册。");
+   }catch(error){deleteButton.disabled=false;deleteButton.textContent="注销账户";toast("账户注销失败："+error.message)}
+  };
   var copy=$("account-copy-invite");
   if(copy)copy.onclick=function(){
    var field=$("account-invite-link"),value=field&&field.value;
@@ -1480,7 +1493,7 @@ function sbSave(){
  return SB.inflight;
 }
 function sbLoad(project,doc){
- SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;SB.virtual=!!doc.virtual;SB.hasPersistedContent=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
+ SB.customNeedsName=false;SB.projectId=project.id;SB.docId=doc.id;SB.rev=0;SB.dirty=false;SB.virtual=!!doc.virtual;SB.hasPersistedContent=false;saveWorkspaceRoute("s-storyboard");sbStatus("正在读取…");
  var load=doc.virtual?Promise.resolve({rev:0,updatedAt:null,content:null}):A().docs.get(project.id,doc.id);
  return load.then(function(r){
   SB.rev=r.rev||0;SB.updatedAt=r.updatedAt||null;var m=r.content?sane("storyboard",r.content):null;SB.hasPersistedContent=!!(!doc.virtual&&m&&m.l&&m.l[0]&&m.l[0].some(function(x){return(x.values||[]).slice(x.type==="scene"?1:2).some(function(v){return String(v||"").trim()})}));
@@ -1495,7 +1508,7 @@ function openStoryboardHome(restore,route){
  if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.updatedAt=null;SB.shots=[];SB.mode="normal";SB.modeExplicit=false;SB.saving=false;SB.dirty=false;SB.inflight=null}
  var select=$("sb-project");select.innerHTML='<option value="">选择已有项目，或新建自命名项目</option><option value="__custom__">＋ 自命名项目</option>';
  (ST.ps||[]).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.title+" · "+p.type;select.insertBefore(o,select.querySelector('option[value="__custom__"]'))});
- $("sb-custom-name").value="";$("sb-custom-field").hidden=true;$("sb-work").hidden=true;$("sb-layout-mode").value="normal";$("sb-layout-mode").disabled=false;SB.modeExplicit=false;sbStatus("选择项目后开始创作，或输入一个新项目名称");
+ $("sb-work").hidden=true;$("sb-layout-mode").value="normal";$("sb-layout-mode").disabled=false;SB.modeExplicit=false;sbStatus("选择已有项目，或新建自定义项目后开始创作");
  go("s-storyboard");
  if(restore&&route&&route.storyboardProjectId&&route.storyboardDocId){
   var project=(ST.ps||[]).find(function(p){return p.id===route.storyboardProjectId});
@@ -1510,23 +1523,31 @@ function openStoryboardHome(restore,route){
  }
 }
 function openStoryboardProject(project){if(!project)return;openStoryboardHome();var select=$("sb-project");select.value=project.id;$("sb-work").hidden=true;sbStatus("正在读取项目分镜头…");A().docs.list(project.id).then(function(docs){var doc=docs.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0)})[0]||{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};$("sb-work").hidden=false;return sbLoad(project,doc)}).catch(function(error){if(/PROJECT_LIMIT|项目数量上限|项目额度上限/.test(String(error&&error.message||error))){sbStatus("已达到项目额度上限");toast("已达到项目额度上限，需要删除旧项目后才能继续。");return}sbStatus("读取失败："+error.message);toast("项目分镜头打开失败："+error.message)})}
-$("sb-project").onchange=function(){$("sb-custom-field").hidden=this.value!=="__custom__";if(this.value==="__custom__")$("sb-custom-name").focus()};
+$("sb-project").onchange=function(){if(this.value==="__custom__")sbStatus("开始创作后可先填写分镜头，点击保存时再为项目命名")};
 $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-production")openProduction();else if(v==="s-pitch")openPitch();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-account")openAccount();else if(v==="s-admin"){if(ST.user&&ST.user.role==="admin")openAdminDashboard();else openAdminAccessHelp()}});
 $("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
 $("sb-open").onclick=function(){
- var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",customName=$("sb-custom-name").value.trim(),requestedMode=$("sb-layout-mode").value==="industrial"?"industrial":"normal",explicitMode=SB.modeExplicit;
+ var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",requestedMode=$("sb-layout-mode").value==="industrial"?"industrial":"normal",explicitMode=SB.modeExplicit;
  if(custom&&quotaIsFull()){showQuotaNotice();return}
  if(!custom&&!project){sbStatus("请先选择一个项目");$("sb-project").focus();return}
- if(custom&&!customName){sbStatus("请填写自命名项目名称");$("sb-custom-name").focus();return}
  b.disabled=true;clearTimeout(SB.timer);SB.mode=requestedMode;sbStatus("正在准备分镜头…");
- var prepare=custom?A().projects.create({title:customName,type:"分镜头创作"}):Promise.resolve(project);
+ var prepare=custom?A().projects.create({title:"未命名分镜头项目",type:"分镜头创作"}):Promise.resolve(project);
  prepare.then(function(p){project=p;return A().docs.list(project.id)}).then(function(ds){
   var existing=ds.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||b.createdAt||0)-Date.parse(a.updatedAt||a.createdAt||0)})[0];
   if(existing)return existing;
   return{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};
- }).then(function(doc){return sbLoad(project,doc)}).then(function(){if(explicitMode&&SB.mode!==requestedMode)sbConvertMode(requestedMode);if(!SB.shots.length)SB.shots=[{type:"scene",values:["1","","","","",""]}];sbRenumberShots();sbRender();$("sb-layout-mode").value=SB.mode;$("sb-layout-mode").disabled=true;b.disabled=false}).catch(function(e){b.disabled=false;if(/PROJECT_LIMIT|项目数量上限|项目额度上限/.test(String(e&&e.message||e))){sbStatus("已达到项目额度上限");showQuotaNotice();return}sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
+ }).then(function(doc){return sbLoad(project,doc)}).then(function(){if(custom){var option=document.createElement("option");option.value=project.id;option.textContent=project.title+" · "+project.type;$("sb-project").insertBefore(option,$("sb-project").querySelector('option[value="__custom__"]'));$("sb-project").value=project.id;SB.customNeedsName=true}if(explicitMode&&SB.mode!==requestedMode)sbConvertMode(requestedMode);if(!SB.shots.length)SB.shots=[{type:"scene",values:["1","","","","",""]}];sbRenumberShots();sbRender();$("sb-layout-mode").value=SB.mode;$("sb-layout-mode").disabled=true;b.disabled=false}).catch(function(e){b.disabled=false;if(/PROJECT_LIMIT|项目数量上限|项目额度上限/.test(String(e&&e.message||e))){sbStatus("已达到项目额度上限");showQuotaNotice();return}sbStatus("准备失败");toast("无法开始分镜头创作："+e.message)})
 };
-$("sb-version").onclick=async function(){if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}if(!confirm("保存分镜头版本：\n\n保存当前分镜头，为您留存一份可下载的历史记录。\n\n系统保留最近1个版本，保存新版本时会替换上一版本，保存期限为30天。当前分镜头内容不会受到影响。\n\n确认保存吗？"))return;var ok=await sbSave();if(!ok)return;try{await A().versions.createForMaterial(SB.docId,"分镜头");toast("已保存，历史版本已更新")}catch(e){toast("暂时没有保存成功，请稍后重试。")}};
+$("sb-version").onclick=async function(){
+ if(!SB.docId||!sbHasContent()){toast("请先填写分镜头内容");return}
+ if(SB.customNeedsName){
+  var customName=prompt("请为这个自定义分镜头项目命名：","");if(customName===null)return;customName=customName.trim();
+  if(!customName){toast("项目名称不能为空");return}if(customName.length>120){toast("项目名称不能超过120个字符");return}
+  try{var renamed=await A().projects.update(SB.projectId,{title:customName});SB.customNeedsName=false;$("sb-project-title").textContent=renamed.title;Array.from($("sb-project").options).forEach(function(option){if(option.value===renamed.id)option.textContent=renamed.title+" · "+renamed.type});ST.ps=(ST.ps||[]).map(function(item){return item.id===renamed.id?renamed:item});saveWorkspaceRoute("s-storyboard")}catch(error){toast("项目命名失败："+error.message);return}
+ }
+ if(!confirm("保存分镜头版本：\n\n保存当前分镜头，为您留存一份可下载的历史记录。\n\n系统保留最近1个版本，保存新版本时会替换上一版本，保存期限为30天。当前分镜头内容不会受到影响。\n\n确认保存吗？"))return;
+ var ok=await sbSave();if(!ok)return;try{await A().versions.createForMaterial(SB.docId,"分镜头");toast("已保存，历史版本已更新")}catch(e){toast("暂时没有保存成功，请稍后重试。")}
+};
 $("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("暂时还没有历史版本。保存分镜头后，即可在这里下载查看。");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂时还没有历史版本。保存分镜头后，即可在这里下载查看。");return}var v=list[0],name=v.version_label&&/^第\d+版\(/.test(v.version_label)?v.version_label:historyRecordName(v,"分镜头",v.material_title||"分镜头");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">'+esc(name)+'</p><p>这份记录可下载查看，不会改变当前分镜头。</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-download">下载版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-download").onclick=async function(){try{var full=await A().versions.get(v.id),filename=full.version_label&&/^第\d+版\(/.test(full.version_label)?full.version_label:historyRecordName(full,"分镜头",full.material_title||"分镜头");downloadHistoryRecord(filename,{recordName:filename,projectTitle:full.project_title,category:"分镜头",createdAt:full.created_at,expiresAt:full.expires_at,content:full.content_json,plainText:full.plain_text});closeM()}catch(e){toast("文件暂时无法下载，请稍后再试。")}}}catch(e){toast("历史版本读取失败："+e.message)}};
 $("sb-add-scene").onclick=function(){if(quotaIsFull()){showQuotaNotice();return}SB.shots.push({type:"scene",values:["","","","","",""]});sbRenumberShots();sbRender();sbQueueSave()};
 $("sb-add").onclick=function(){if(quotaIsFull()){showQuotaNotice();return}if(!SB.shots.some(function(x){return x.type==="scene"}))SB.shots.unshift({type:"scene",values:["1","","","","",""]});SB.shots.push({type:"shot",values:new Array(sbShotFields().length).fill("")});sbRenumberShots();sbRender();sbQueueSave()};
