@@ -424,20 +424,25 @@ function startLoginScene(){
  var box=$("typ"),title=$("login-film-title"),poster=$("login-film-poster");
  if(!box||!title)return;
  if(matchMedia("(max-width:760px)").matches){if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);LOGIN_SCENE_TIMER=null;box.replaceChildren();return}
- /* 不展示默认海报：等待剧本库确定影片，并在对应图片加载完成后再显示，避免首屏闪过错误影片。 */
  if(poster)poster.hidden=true;
  if(!LOGIN_SCRIPT_LIBRARY_READY){loadLoginScriptLibrary();return;}
  if(!Array.isArray(CLASSIC_SCENES)||!CLASSIC_SCENES.length)return;
  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
  var scene=CLASSIC_SCENES[Math.floor(Math.random()*CLASSIC_SCENES.length)];
- var posterFiles=LOGIN_FILM_POSTERS[scene.title]||[];
+ var posterFiles=LOGIN_FILM_POSTERS[scene.title]||[],posterLoaded=false,posterFailed=false;
+ function beginTyping(delay){
+  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
+  LOGIN_SCENE_TIMER=setTimeout(typeNext,delay);
+ }
  if(poster){
-  poster.onload=function(){poster.hidden=false};
-  poster.onerror=function(){poster.hidden=true};
+  poster.onload=function(){
+   posterLoaded=true;poster.hidden=false;poster.classList.remove("poster-reveal");void poster.offsetWidth;poster.classList.add("poster-reveal");
+   beginTyping(1550);
+  };
+  poster.onerror=function(){posterFailed=true;poster.hidden=true;beginTyping(900)};
   if(posterFiles.length){
    poster.src="/fengmian/"+posterFiles[Math.floor(Math.random()*posterFiles.length)];
-   if(poster.complete&&poster.naturalWidth>0)poster.hidden=false;
-  }else{poster.removeAttribute("src");}
+  }else{poster.removeAttribute("src");posterFailed=true}
  }
  title.textContent=scene.title+" · "+[scene.year,scene.writer||LOGIN_FILM_WRITERS[scene.title]].filter(Boolean).join(" · ");
  var paragraphs=scene.excerpt.split(/\n\s*\n/).filter(Boolean);
@@ -457,14 +462,17 @@ function startLoginScene(){
    removeCursor();
    var ch=chars[charIndex++];task.node.appendChild(document.createTextNode(ch));
    cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
-   var pause=/[。！？；：]/.test(ch)?520+Math.floor(Math.random()*180):/[，、]/.test(ch)?260+Math.floor(Math.random()*110):/[“”‘’（）]/.test(ch)?150+Math.floor(Math.random()*80):45+Math.floor(Math.random()*26);
+   var pause=/[。！？；：]/.test(ch)?624+Math.floor(Math.random()*216):/[，、]/.test(ch)?312+Math.floor(Math.random()*132):/[“”‘’（）]/.test(ch)?180+Math.floor(Math.random()*96):54+Math.floor(Math.random()*32);
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
   if(taskIndex===tasks.length-1){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
   removeCursor();taskIndex++;charIndex=0;chars=[];
-  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?420:260);
+  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?504:312);
  }
- LOGIN_SCENE_TIMER=setTimeout(typeNext,420);
+ if(!poster||posterFailed)beginTyping(900);
+ else if(posterLoaded||(poster.complete&&poster.naturalWidth>0)){
+  posterLoaded=true;poster.hidden=false;poster.classList.remove("poster-reveal");void poster.offsetWidth;poster.classList.add("poster-reveal");beginTyping(1550);
+ }
 }
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
