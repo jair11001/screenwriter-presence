@@ -1631,7 +1631,7 @@ function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-proj
 function sbStatus(t){$("sb-status").textContent=t}
 function sbRenumberShots(){var scene=0,shot=0;SB.shots.forEach(function(x){x.values=x.values||[];if(x.type==="scene"){scene++;shot=0;x.values[0]=String(scene);while(x.values.length<6)x.values.push("")}else{if(!scene)scene=1;shot++;x.values[0]=String(scene);x.values[1]=String(shot).padStart(2,"0");while(x.values.length<sbShotFields().length)x.values.push("")}})}
 function sbRender(){
- var root=$("sb-rows");root.textContent="";root.className="sb-strip-list";if(!SB.shots.length){root.innerHTML='<div class="sb-empty">尚未添加场次。点击“添加新场”开始，再添加镜头。</div>';return}
+ var root=$("sb-rows");root.textContent="";root.className="sb-strip-list sb-mode-"+SB.mode;if(!SB.shots.length){root.innerHTML='<div class="sb-empty">尚未添加场次。点击“添加新场”开始，再添加镜头。</div>';return}
  sbRenumberShots();
  SB.shots.forEach(function(entry,i){var scene=entry.type==="scene",values=entry.values||[],row=document.createElement("article");row.className="sb-row "+(scene?"sb-scene":"sb-shot-entry");row.dataset.index=i;row.dataset.kind=scene?"scene":"shot";
   var handle=document.createElement("button");handle.type="button";handle.className="sb-drag-handle";handle.textContent="⠿";handle.title=scene?"按住拖动调整场次顺序":"按住拖动调整镜头顺序";handle.setAttribute("aria-label",handle.title);row.appendChild(handle);
