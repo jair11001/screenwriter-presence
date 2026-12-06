@@ -427,15 +427,14 @@ function renderScreenwritingLibrary(data){
  var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作方法</h3></div>';bookPanel.appendChild(bHead);
  var bookGroups=["中国","世界"];
  bookGroups.forEach(function(group,index){
-  var bookIndex=0;var items=books.filter(function(book){return book.group===group});
+  var items=books.filter(function(book){return book.group===group});
   if(!items.length)return;
   var section=document.createElement("section");section.className="library-book-group";section.dataset.search=group;
-  var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<span>'+String(index+1).padStart(2,"0")+'</span><h4>'+group+'剧作方法</h4><small>'+items.length+' 本</small>';section.appendChild(heading);
+  var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<h4>'+group+'剧作方法</h4><small>'+items.length+' 本</small>';section.appendChild(heading);
   var bookGrid=document.createElement("div");bookGrid.className="library-book-grid";
   items.forEach(function(book){
-   bookIndex++;
    var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.group+" "+book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
-   var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex)+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
+   var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-book-body";var showBookSource=claimLibrarySource(book.sourceUrl);body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div>'+(showBookSource?'<a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>':"");card.appendChild(body);bookGrid.appendChild(card);
   });
   section.appendChild(bookGrid);bookPanel.appendChild(section);
@@ -446,7 +445,7 @@ function renderScreenwritingLibrary(data){
  writerGroups.forEach(function(group,index){
   var people=writers.filter(function(w){return w.group===group});if(!people.length)return;
   var section=document.createElement("section");section.className="library-writer-group";section.dataset.search=(group+" "+people.map(function(w){return w.name+" "+w.representativeWorks+" "+w.method+" "+w.introduction}).join(" ")).toLowerCase();
-  var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<span>'+String(index+1).padStart(2,"0")+'</span><h4>'+esc(group)+'</h4><small>'+people.length+' 位编剧</small>';section.appendChild(heading);
+  var heading=document.createElement("div");heading.className="library-category-heading";heading.innerHTML='<h4>'+esc(group)+'</h4><small>'+people.length+' 位编剧</small>';section.appendChild(heading);
   var grid=document.createElement("div");grid.className="library-writer-grid";
   people.forEach(function(w){
    var card=document.createElement("details");card.className="library-writer";card.dataset.search=(w.name+" "+w.country+" "+w.representativeWorks+" "+w.introduction+" "+w.method+" "+w.timeline.map(function(t){return t.work+" "+t.note}).join(" ")).toLowerCase();
