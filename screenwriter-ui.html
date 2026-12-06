@@ -1870,7 +1870,7 @@ function flush(options){
   var doc=curDoc(),oldKey="sw_draft_"+projectId+":"+virtualId;
   if(doc){doc.id=created.id;doc.virtual=false;doc.updatedAt=created.updatedAt;doc.status=1}
   ST.cur=created.id;ST.materialVirtual=false;ST.hasPersistedContent=true;ST.rev=Date.parse(created.updatedAt)||Date.now();
-  SW_STORAGE.removeItem(oldKey);saveWorkspaceRoute("s-edit");
+  var pendingDraft=SW_STORAGE.getItem(oldKey);if(pendingDraft)SW_STORAGE.setItem("sw_draft_"+projectId+":"+created.id,pendingDraft);SW_STORAGE.removeItem(oldKey);saveWorkspaceRoute("s-edit");
   var button=$("mats").querySelector('[data-id="'+virtualId+'"]');if(button){button.dataset.id=created.id;button.dataset.st=1;button.removeAttribute("data-virtual")}
   return{id:created.id,rev:ST.rev,updatedAt:created.updatedAt}
  }):A().docs.save(projectId,materialId,{content:current,rev:ST.rev},{keepalive:keepalive});
@@ -1899,7 +1899,7 @@ function flush(options){
 }
 $("st").onclick=function(){
  var state=this.dataset.s;
- if(state==="error"){setS("local","本地草稿已保存");flush().catch(function(){})}
+ if(state==="error"){setS("local","已保存在本机，等待云端同步");flush().catch(function(){})}
  if(state==="conflict"){
   modal('<h3>检测到版本冲突</h3><p class="mute">服务器上的材料已被其他位置更新。本地草稿仍保存在当前浏览器中，平台不会自动覆盖服务器版本。</p><button class="btn" id="keep-local">导出本地草稿</button><button class="btn pri" id="load-cloud" style="margin-left:8px">放弃本地草稿并载入云端版本</button>');
   $("keep-local").onclick=function(){var v=SW_STORAGE.getItem("sw_draft_"+ST.proj.id+":"+ST.cur);if(v){var a=document.createElement("a"),u=URL.createObjectURL(new Blob([v],{type:"application/json"}));a.href=u;a.download="本地草稿.json";a.click();URL.revokeObjectURL(u)}};
