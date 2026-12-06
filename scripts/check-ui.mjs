@@ -21,7 +21,7 @@ const productionQaTest = await readFile(new URL('../tests/production-browser.mjs
 const legalTerms = await readFile(new URL('../public/legal/terms.html', import.meta.url), 'utf8')
 const legalPrivacy = await readFile(new URL('../public/legal/privacy.html', import.meta.url), 'utf8')
 const staticBuild = await readFile(new URL('../scripts/build-static.mjs', import.meta.url), 'utf8')
-assert.ok(legalTerms.includes('运营主体：编剧在场') && legalTerms.includes('创作内容与知识产权') && legalTerms.includes('账户注销'), 'terms must identify the operator and explain service, ownership and account termination')
+assert.ok(legalTerms.includes('运营主体：编剧在场') && legalTerms.includes('创作内容与知识产权') && legalTerms.includes('注销账户'), 'terms must identify the operator and explain service, ownership and account termination')
 assert.ok(legalPrivacy.includes('运营主体：编剧在场') && legalPrivacy.includes('第三方服务') && legalPrivacy.includes('查询、更正、复制或删除'), 'privacy policy must identify the operator and explain data processing and user rights')
 assert.ok(staticBuild.includes("cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })"), 'Pages build must publish both legal pages')
 assert.ok(html.includes('presenceTimer=window.setInterval(beat,60000)'), 'presence heartbeats must run once per minute while preserving the five-minute online window')
