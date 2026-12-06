@@ -136,7 +136,7 @@ app.post('/api/auth/register', async c => {
     ), new_user as (
       insert into users(email,password_hash,password_salt,role,professional_identity,project_limit,referred_by_user_id)
       select ${email},${pw.hash},${pw.salt},${role},${professionalIdentity},3,(select id from inviter)
-      where ${inviteCode||null} is null or exists(select 1 from inviter)
+      where ${!inviteCode} or exists(select 1 from inviter)
       returning id,email,role,professional_identity,status,project_limit,token_version,created_at,referral_code,referral_reward_count
     ), accepted_policy as (
       insert into user_consents(user_id,terms_version,privacy_version,source)
