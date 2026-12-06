@@ -424,6 +424,19 @@ app.patch('/api/materials/:id', async c => {
   const min = b.targetMinWords === undefined ? null : b.targetMinWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMinWords)))
   const max = b.targetMaxWords === undefined ? null : b.targetMaxWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMaxWords)))
   if (min !== null && max !== null && max > 0 && min > max) return c.json({error:'字数下限不能高于上限'},400)
+  if(b.contentJson!==undefined){
+    const current=await sqlFor(c.env)`select m.material_type,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+    if(current.length){
+      const saved=current[0] as {material_type:string;content_json:Record<string,unknown>;plain_text:string}
+      const before=saved.content_json||{},after=b.contentJson||{}
+      const beforeStoryboard=Array.isArray(before.l)?before.l as unknown[]:[],afterStoryboard=Array.isArray(after.l)?after.l as unknown[]:[]
+      const beforeStoryboardRows=Array.isArray(beforeStoryboard[0])?beforeStoryboard[0].length:0,afterStoryboardRows=Array.isArray(afterStoryboard[0])?afterStoryboard[0].length:0
+      const beforeScriptBlocks=Array.isArray(before.b)?before.b.length:0,afterScriptBlocks=Array.isArray(after.b)?after.b.length:0
+      const addsStoryboardRows=(saved.material_type==='分镜头创作'||after.k==='storyboard')&&afterStoryboardRows>beforeStoryboardRows
+      const addsScriptBlocks=(before.k==='script'||after.k==='script')&&afterScriptBlocks>beforeScriptBlocks
+      if(addsStoryboardRows||addsScriptBlocks){const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError}
+    }
+  }
   const rows = await sqlFor(c.env)`update creative_materials m set content_json=coalesce(${b.contentJson === undefined ? null : JSON.stringify(b.contentJson)}::jsonb,m.content_json),plain_text=coalesce(${b.plainText ?? null},m.plain_text),target_min_words=case when ${b.targetMinWords === undefined} then m.target_min_words else ${min} end,target_max_words=case when ${b.targetMaxWords === undefined} then m.target_max_words else ${max} end,updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.target_min_words,m.target_max_words,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   if (!rows.length) {
     const owned = await sqlFor(c.env)`select m.id from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
