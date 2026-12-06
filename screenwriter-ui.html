@@ -404,7 +404,8 @@ function renderScreenwritingLibrary(data){
    var card=document.createElement("details");card.className="library-policy-card";card.dataset.search=(doc.title+" "+doc.summary+" "+(doc.keyPoints||[]).join(" ")+" "+doc.issuer+" "+doc.category+" "+doc.date).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(grid.children.length+1)+'</span><span class="library-card-main"><b>'+esc(doc.title)+'</b><small>'+esc(doc.issuer)+' · '+esc(doc.date)+'</small></span><span class="library-card-open">查看</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-policy-body";
-   body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(doc.sourceLabel||"查看官方原文")+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
+   var policyHost=librarySourceHost(doc.sourceUrl),policySourceLabel=policyHost&&!librarySourceHosts.has(policyHost)?(doc.sourceLabel||"查看官方原文"):"查看原文";if(policyHost)librarySourceHosts.add(policyHost);
+   body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(policySourceLabel)+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);policyPanel.appendChild(section);
  });root.appendChild(policyPanel);
@@ -421,7 +422,7 @@ function renderScreenwritingLibrary(data){
    bookIndex++;
    var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.group+" "+book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex)+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
-   var body=document.createElement("div");body.className="library-book-body";body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div><a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>';card.appendChild(body);bookGrid.appendChild(card);
+   var body=document.createElement("div");body.className="library-book-body";var showBookSource=claimLibrarySource(book.sourceUrl);body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div>'+(showBookSource?'<a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>':"");card.appendChild(body);bookGrid.appendChild(card);
   });
   section.appendChild(bookGrid);bookPanel.appendChild(section);
  });root.appendChild(bookPanel);
@@ -437,15 +438,15 @@ function renderScreenwritingLibrary(data){
    var card=document.createElement("details");card.className="library-writer";card.dataset.search=(w.name+" "+w.country+" "+w.representativeWorks+" "+w.introduction+" "+w.method+" "+w.timeline.map(function(t){return t.work+" "+t.note}).join(" ")).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-main"><b>'+esc(w.name)+'</b><small>'+esc(w.country)+' · '+esc(w.representativeWorks)+'</small></span><span class="writer-expand">展开</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="writer-detail";
-   body.innerHTML='<p><b>人物介绍</b>'+esc(w.introduction||"")+'</p><p><b>创作方法与风格特征</b>'+esc(w.method||"")+'</p><p><b>代表作品</b>'+esc(w.representativeWorks||"")+'</p><div class="writer-timeline"><b>创作年表（代表节点）</b><ol>'+w.timeline.map(function(t){return'<li><time>'+esc(t.year)+'</time><span><strong>'+esc(t.work)+'</strong><small>'+esc(t.note)+'</small></span></li>'}).join("")+'</ol></div>'+(w.sourceUrl?'<p><a href="'+esc(w.sourceUrl)+'" target="_blank" rel="noopener noreferrer">人物资料来源 ↗</a></p>':"")+'<p class="library-note">'+esc(w.note||"")+'</p>';
+   var showWriterSource=w.sourceUrl&&claimLibrarySource(w.sourceUrl);body.innerHTML='<p><b>人物介绍</b>'+esc(w.introduction||"")+'</p><p><b>创作方法与风格特征</b>'+esc(w.method||"")+'</p><p><b>代表作品</b>'+esc(w.representativeWorks||"")+'</p><div class="writer-timeline"><b>创作年表（代表节点）</b><ol>'+w.timeline.map(function(t){return'<li><time>'+esc(t.year)+'</time><span><strong>'+esc(t.work)+'</strong><small>'+esc(t.note)+'</small></span></li>'}).join("")+'</ol></div>'+(showWriterSource?'<p><a href="'+esc(w.sourceUrl)+'" target="_blank" rel="noopener noreferrer">人物资料来源 ↗</a></p>':"");
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);writerPanel.appendChild(section);
  });root.appendChild(writerPanel);
- var modulePanels={},libraryResourceUrls=new Set();
+ var modulePanels={};
  (data.modules||[]).forEach(function(module){
   var panel=document.createElement("section");panel.className="library-panel library-module-panel";panel.dataset.panel=module.id;panel.hidden=true;
   var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3>'+(module.description?'<p>'+esc(module.description)+'</p>':"")+'</div>';panel.appendChild(head);
-  var moduleLinks=(module.resources||[]).filter(function(resource){if(!resource.url||libraryResourceUrls.has(resource.url))return false;libraryResourceUrls.add(resource.url);return true});
+  var moduleLinks=(module.resources||[]).filter(function(resource){return claimLibrarySource(resource.url)});
   if(moduleLinks.length){var links=document.createElement("div");links.className="library-resource-links library-module-resources";moduleLinks.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});panel.appendChild(links)}
   (module.items||[]).forEach(function(item,index){
    var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
