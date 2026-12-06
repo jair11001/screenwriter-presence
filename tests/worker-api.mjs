@@ -463,8 +463,9 @@ const workbenchHistorySql=async(strings,...values)=>{
 }
 const wbHistory=await app.request('/api/workbench-tools/pitch/history',{headers:authHeaders},{...envBase,__testSql:workbenchHistorySql})
 assert.equal(wbHistory.status,200)
-assert.equal((await wbHistory.json()).historyLimit,1)
-assert.equal((await wbHistory.json()).revision.revision_number,4,'workbench history must expose its monotonic version number')
+const wbHistoryBody=await wbHistory.json()
+assert.equal(wbHistoryBody.historyLimit,1)
+assert.equal(wbHistoryBody.revision.revision_number,4,'workbench history must expose its monotonic version number')
 const wbCreateHistory=await app.request('/api/workbench-tools/pitch/history',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
 assert.equal(wbCreateHistory.status,201)
 const wbRestoreHistory=await app.request('/api/workbench-tools/pitch/restore',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
