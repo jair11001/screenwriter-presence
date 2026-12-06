@@ -144,7 +144,8 @@ app.post('/api/auth/register', async c => {
     ), rewarded as (
       update users u
       set referral_reward_count=least(u.referral_reward_count+1,3),
-          project_limit=least(10,3+least(u.referral_reward_count+1,3)+u.admin_bonus),
+          admin_bonus=least(u.admin_bonus,greatest(0,10-3-least(u.referral_reward_count+1,3))),
+          project_limit=least(10,3+least(u.referral_reward_count+1,3)+least(u.admin_bonus,greatest(0,10-3-least(u.referral_reward_count+1,3)))),
           updated_at=now()
       from inviter i,new_user n
       where u.id=i.id and i.role='user' and i.referral_reward_count<3
@@ -343,7 +344,7 @@ app.post('/api/projects', async c => {
     insert into projects(owner_id,title,project_type,target_words)
     select u.id,${title},${b.projectType},${targetWords}
     from locked_user u cross join current_count n
-    where n.count < least(u.project_limit,6)
+    where n.count < least(u.project_limit,10)
     returning id,title,project_type,status,target_words,created_at,updated_at
   ) select * from inserted`
   if(!rows.length)return c.json({error:'已达到当前账户的项目数量上限，删除已有项目或联系管理员调整额度后可继续创建',code:'PROJECT_LIMIT'},403)
