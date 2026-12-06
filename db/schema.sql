@@ -157,7 +157,7 @@ create table if not exists document_revisions (
   project_id uuid not null references projects(id) on delete cascade,
   material_id uuid references creative_materials(id) on delete cascade,
   scene_id uuid references scenes(id) on delete cascade,
-  version_label varchar(80) not null default '自动保存',
+  version_label varchar(320) not null default '自动保存',
   revision_number integer not null,
   content_json jsonb not null,
   plain_text text not null default '',
