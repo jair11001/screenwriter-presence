@@ -173,8 +173,10 @@ const authSql = async (strings, ...values) => {
   if (query.includes('select id from users where email')) {
     return authUser && authUser.email === values[0] ? [{ id: authUser.id }] : []
   }
-  if (query.includes('insert into users(email,password_hash,password_salt,role,professional_identity)')) {
-    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], professional_identity: values[4], status:'active', project_limit:6, token_version:0, created_at: updatedAt }
+  if (query.includes('with new_user as')) {
+    assert.ok(query.includes('insert into user_consents'), 'registration must persist accepted policy versions atomically')
+    assert.ok(values.includes('2026-12-06-v1'), 'registration must bind current policy version identifiers')
+    authUser = { id: userId, email: values[0], password_hash: values[1], password_salt: values[2], role: values[3], professional_identity: values[4], status:'active', project_limit:3, token_version:0, created_at: updatedAt }
     return [{ id: authUser.id, email: authUser.email, role:authUser.role, professional_identity:authUser.professional_identity, status:authUser.status, project_limit:authUser.project_limit, token_version:authUser.token_version, created_at: authUser.created_at }]
   }
   if (query.includes('select id,email,password_hash,password_salt,role,professional_identity,status,project_limit,token_version from users where email=')) {
@@ -194,9 +196,19 @@ const missingIdentityRegistration = await app.request('/api/auth/register', { me
 assert.equal(missingIdentityRegistration.status,400,'registration must require a professional identity')
 const invalidIdentityRegistration = await app.request('/api/auth/register', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({email:'invalid-identity@example.com',password:'correct-horse-battery-staple',professionalIdentity:'观众'}) }, authEnv)
 assert.equal(invalidIdentityRegistration.status,400,'registration must reject unsupported identity values')
+const registrationWithoutConsent = await app.request('/api/auth/register', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'no-consent@example.com', password: 'correct-horse-battery-staple', professionalIdentity:'在职编剧' }),
+}, authEnv)
+assert.equal(registrationWithoutConsent.status,400,'registration must reject missing policy consent')
+const registrationWithOldPolicy = await app.request('/api/auth/register', {
+  method: 'POST', headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ email: 'old-policy@example.com', password: 'correct-horse-battery-staple', professionalIdentity:'在职编剧', termsAccepted:true, privacyAccepted:true, termsVersion:'old', privacyVersion:'old' }),
+}, authEnv)
+assert.equal(registrationWithOldPolicy.status,409,'registration must reject stale policy versions')
 const registrationResponse = await app.request('/api/auth/register', {
   method: 'POST', headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple', professionalIdentity:'在职编剧' }),
+  body: JSON.stringify({ email: 'Writer@Example.com', password: 'correct-horse-battery-staple', professionalIdentity:'在职编剧', termsAccepted:true, privacyAccepted:true, termsVersion:'2026-12-06-v1', privacyVersion:'2026-12-06-v1' }),
 }, authEnv)
 assert.equal(registrationResponse.status, 201, 'registration must create a user and issue a token')
 const registrationBody = await registrationResponse.json()
@@ -207,7 +219,7 @@ const registrationSession = await app.request('/api/auth/me', {
   headers: { authorization: `Bearer ${registrationBody.token}` },
 }, authEnv)
 assert.equal(registrationSession.status, 200, 'registration token must pass /auth/me verification')
-assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', professionalIdentity:'在职编剧', project_limit:6, status:'active' } })
+assert.deepEqual(await registrationSession.json(), { user: { id: userId, email: 'writer@example.com', role:'user', professionalIdentity:'在职编剧', project_limit:3, status:'active' } })
 
 const successfulLogin = await app.request('/api/auth/login', {
   method: 'POST', headers: { 'content-type': 'application/json' },
@@ -237,7 +249,7 @@ console.log('Worker auth round-trip passed: register, login, previous-session re
 authUser = null
 const protectedEmailRegistration = await app.request('/api/auth/register', {
   method:'POST', headers:{'content-type':'application/json'},
-  body:JSON.stringify({email:'2301659986@qq.com',password:'correct-horse-battery-staple',professionalIdentity:'老师'}),
+  body:JSON.stringify({email:'2301659986@qq.com',password:'correct-horse-battery-staple',professionalIdentity:'老师',termsAccepted:true,privacyAccepted:true,termsVersion:'2026-12-06-v1',privacyVersion:'2026-12-06-v1'}),
 }, authEnv)
 assert.equal(protectedEmailRegistration.status,201)
 const protectedEmailBody = await protectedEmailRegistration.json()
