@@ -27,7 +27,15 @@ try {
   const registration = await fetch(baseURL + '/api/auth/register', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ email, password, professionalIdentity: "学生" }),
+    body: JSON.stringify({
+      email,
+      password,
+      professionalIdentity: "学生",
+      termsAccepted: true,
+      privacyAccepted: true,
+      termsVersion: "2026-12-06-v1",
+      privacyVersion: "2026-12-06-v1",
+    }),
   })
   const registrationBody = await registration.json()
   assert.equal(registration.status, 201, 'the ephemeral QA identity must register against the real production API')
