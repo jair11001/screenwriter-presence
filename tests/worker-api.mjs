@@ -399,7 +399,7 @@ const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders
   throw new Error('Unexpected kicked-session SQL: '+query)
 }})
 assert.equal(kickedTokenResponse.status,401,'incrementing token_version must invalidate existing sessions immediately')
-console.log('Admin controls passed: role-gated user list, ban, session kick and six-project quota.')
+console.log('Admin controls passed: role-gated user list, ban, session kick and 3–10 ordinary-user quota.')
 
 const scheduledCleanupQueries=[]
 await worker.scheduled({}, {...envBase,__testSql:async(strings,...values)=>{
