@@ -833,7 +833,7 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-shot-entry .sb-cell').count(), 23, 'industrial storyboard must expose all 23 specified shot fields, including scene number and shot number')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="画面草图"]').isEditable(), false, 'industrial storyboard sketch field must remain visible but read-only')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="画面草图"]').getAttribute('placeholder'), '画面草图，可导出后上传', 'industrial storyboard sketch field must show the export/upload instruction')
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
