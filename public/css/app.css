@@ -1261,8 +1261,8 @@ body.app-boot #skin-switch{display:none}
 #s-auth .login-layout{grid-template-columns:minmax(360px,.88fr) minmax(0,1.12fr);max-width:1500px;min-height:100%;align-items:stretch}
 #s-auth #login-auth-panel{grid-column:1;grid-row:1;min-width:0;padding:clamp(22px,4vw,58px)}
 #s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:clamp(26px,5vh,54px);padding:clamp(30px,5vw,76px);border-right:0;border-left:1px solid rgba(240,222,176,.12)}
-#s-auth #s-auth .login-brand-copy{max-width:760px}
-#s-auth #s-auth .login-brand-copy>p{font-size:clamp(17px,1.8vw,23px);line-height:1.85;letter-spacing:.1em}
+#s-auth .login-brand-copy{max-width:760px}
+#s-auth .login-brand-copy>p{font-size:clamp(17px,1.8vw,23px);line-height:1.85;letter-spacing:.1em}
 #s-auth .login-mobile-brand{display:none}
 #s-auth .login-screenplay{position:relative;min-height:220px;padding-right:1.1em}
 #s-auth .login-screenplay.is-typing:after{content:"";display:inline-block;width:2px;height:1.08em;margin-left:4px;vertical-align:-.13em;background:#e3c48c;box-shadow:0 0 9px rgba(227,196,140,.55);animation:loginCaret 1s steps(2,end) infinite}
@@ -1271,19 +1271,19 @@ body.app-boot #skin-switch{display:none}
 #s-auth .login-scene-meta{font-size:10px}
 #s-auth #login-auth-panel .demo{margin-top:18px;line-height:1.8;font-size:11px;color:var(--mute)}
 #s-home .project-group{padding-bottom:0!important;border-bottom:0!important;margin-bottom:0!important}
-#s-home #s-home .project-group-head{border-bottom:0!important;padding-bottom:4px!important}
-#s-home #s-home .project-group-grid{gap:10px}
+#s-home .project-group-head{border-bottom:0!important;padding-bottom:4px!important}
+#s-home .project-group-grid{gap:10px}
 #md:has(#achievement-entry-form){padding:16px;overflow-y:auto;align-items:center;justify-items:center}
-#md:has(#achievement-entry-form):has(#achievement-entry-form) > .card{width:min(620px,100%);max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:clamp(20px,4vw,34px)}
-#md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-form{width:100%;max-width:none;min-width:0}
-#md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-form label{display:block}
-#md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-form .in{width:100%;min-width:0}
-#md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-actions{position:sticky;bottom:-1px;z-index:2;padding:12px 0 2px;margin-top:14px;background:linear-gradient(180deg,transparent,var(--panel) 22%);flex-wrap:wrap}
-#s-festivals #s-festivals .festival-edition-host{width:100%;min-width:0}
+#md:has(#achievement-entry-form) > .card{width:min(620px,100%);max-width:100%;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding:clamp(20px,4vw,34px)}
+#md:has(#achievement-entry-form) .achievement-entry-form{width:100%;max-width:none;min-width:0}
+#md:has(#achievement-entry-form) .achievement-entry-form label{display:block}
+#md:has(#achievement-entry-form) .achievement-entry-form .in{width:100%;min-width:0}
+#md:has(#achievement-entry-form) .achievement-entry-actions{position:sticky;bottom:-1px;z-index:2;padding:12px 0 2px;margin-top:14px;background:linear-gradient(180deg,transparent,var(--panel) 22%);flex-wrap:wrap}
+#s-festivals .festival-edition-host{width:100%;min-width:0}
 #s-festivals .festival-edition{width:100%;max-width:none;margin:12px 0 18px}
-#s-festivals #s-festivals .festival-film-grid{grid-template-columns:minmax(0,1fr)}
+#s-festivals .festival-film-grid{grid-template-columns:minmax(0,1fr)}
 #s-festivals .festival-film{width:100%;max-width:none;margin:0}
-#s-festivals #s-festivals .festival-year-nav button.is-active{border-color:rgba(207,174,114,.72);background:rgba(207,174,114,.12);color:var(--gold2)}
+#s-festivals .festival-year-nav button.is-active{border-color:rgba(207,174,114,.72);background:rgba(207,174,114,.12);color:var(--gold2)}
 @media(max-width:1000px) and (min-width:761px){
  #s-auth .login-layout{grid-template-columns:minmax(320px,.9fr) minmax(0,1.1fr)}
  #s-auth #login-auth-panel{padding:22px}
@@ -1300,27 +1300,27 @@ body.app-boot #skin-switch{display:none}
  #s-auth .login-mobile-brand p{margin:0;color:var(--tx);font:400 14px/1.8 var(--serif);letter-spacing:.06em}
  #s-auth #login-auth-panel .card h3{font-size:21px;margin-bottom:14px}
  #md:has(#achievement-entry-form){padding:12px;align-items:center}
- #md:has(#achievement-entry-form):has(#achievement-entry-form) > .card{width:100%;max-height:calc(100dvh - 24px);padding:20px 16px 16px;border-radius:10px}
- #md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-form h3{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
- #md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-form>p{font-size:12px;line-height:1.65}
- #md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-actions{position:sticky;bottom:-1px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0 2px;background:linear-gradient(180deg,transparent,var(--panel) 18%)}
- #md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-actions .btn{width:100%;min-width:0;padding:9px 8px;font-size:12px}
- #md:has(#achievement-entry-form):has(#achievement-entry-form) .achievement-entry-actions .btn.pri{grid-column:1/-1;grid-row:1}
+ #md:has(#achievement-entry-form) > .card{width:100%;max-height:calc(100dvh - 24px);padding:20px 16px 16px;border-radius:10px}
+ #md:has(#achievement-entry-form) .achievement-entry-form h3{font-size:22px;line-height:1.4;overflow-wrap:anywhere}
+ #md:has(#achievement-entry-form) .achievement-entry-form>p{font-size:12px;line-height:1.65}
+ #md:has(#achievement-entry-form) .achievement-entry-actions{position:sticky;bottom:-1px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:12px 0 2px;background:linear-gradient(180deg,transparent,var(--panel) 18%)}
+ #md:has(#achievement-entry-form) .achievement-entry-actions .btn{width:100%;min-width:0;padding:9px 8px;font-size:12px}
+ #md:has(#achievement-entry-form) .achievement-entry-actions .btn.pri{grid-column:1/-1;grid-row:1}
  #s-festivals .festival-detail-hero{padding:18px 16px;margin-bottom:12px}
  #s-festivals .festival-detail-intro{font-size:13px;line-height:1.75}
  #s-festivals .festival-detail-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
  #s-festivals .festival-year-nav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;max-width:100%;padding:4px 1px 10px;scroll-snap-type:x proximity}
  #s-festivals .festival-year-nav button{flex:0 0 auto;min-width:52px;padding:8px 11px;scroll-snap-align:start}
  #s-festivals .festival-edition{padding:13px 12px;margin:10px 0 14px}
- #s-festivals #s-festivals .festival-edition-meta{grid-template-columns:minmax(0,1fr);gap:7px}
- #s-festivals #s-festivals #s-festivals .festival-edition-meta>div{padding:10px}
- #s-festivals #s-festivals #s-festivals .festival-edition-meta p{font-size:12px;line-height:1.7}
- #s-festivals #s-festivals .festival-film-grid{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:10px}
+ #s-festivals .festival-edition-meta{grid-template-columns:minmax(0,1fr);gap:7px}
+ #s-festivals #s-festivals .festival-edition-meta>div{padding:10px}
+ #s-festivals #s-festivals .festival-edition-meta p{font-size:12px;line-height:1.7}
+ #s-festivals .festival-film-grid{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:10px}
  #s-festivals .festival-film{width:100%;max-width:none;margin:0;padding:13px 12px}
- #s-festivals #s-festivals .festival-film h4{font-size:15px;line-height:1.45}
- #s-festivals #s-festivals .festival-film-credits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
- #s-festivals #s-festivals #s-festivals .festival-film-credits dd{font-size:12px;line-height:1.55}
- #s-festivals #s-festivals .festival-film-synopsis{font-size:12px;line-height:1.7}
+ #s-festivals .festival-film h4{font-size:15px;line-height:1.45}
+ #s-festivals .festival-film-credits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ #s-festivals #s-festivals .festival-film-credits dd{font-size:12px;line-height:1.55}
+ #s-festivals .festival-film-synopsis{font-size:12px;line-height:1.7}
  #s-festivals .festival-other-awards article{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 }
 @media(prefers-reduced-motion:reduce){#s-auth .login-screenplay.is-typing:after{animation:none;opacity:1}}
