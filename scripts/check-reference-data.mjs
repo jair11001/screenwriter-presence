@@ -73,19 +73,19 @@ assert.ok(festivals.festivals.every(f => f.id && f.name && f.officialUrl), "each
 assert.equal(library.books.length, 30, "screenwriting library must contain exactly 30 curated books");
 assert.equal(library.books.filter(book => book.group === "中国").length, 10, "screenwriting library must contain 10 China titles");
 assert.equal(library.books.filter(book => book.group === "世界").length, 20, "screenwriting library must contain 20 world titles");
-assert.ok(library.selectionNote && library.books.every(book => book.title && book.author && book.coreConcept && book.method && book.use && book.caution && book.sourceUrl.startsWith("https://")), "every book must include a selection rationale, practical description, reading boundary, and source");
+assert.ok(library.books.every(book => book.title && book.author && book.coreConcept && book.method && book.use && book.caution && book.sourceUrl.startsWith("https://")), "every book must include practical descriptions, reading boundaries, and a source");
 assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
 assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
 assert.equal(new Set(library.books.map(book => book.title + "|" + book.author)).size, library.books.length, "book title/author pairs must be unique");
 assert.equal(library.writers.length, 40, "screenwriting library must contain 40 curated writer profiles");
 assert.equal(new Set(library.writers.map(writer => writer.name)).size, library.writers.length, "writer names must be unique");
-assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && writer.note && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields");
+assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields without repeated profile disclaimers");
 assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\//.test(source.url)), "library source index must contain titled HTTPS references");
 
 assert.equal(library.modules.length, 5, "library contains five practical resource modules and no industry-link filler");
 assert.ok(!library.modules.some(module => module.id === "industryLinks"), "industry-link module is removed");
-assert.ok(library.modules.every(module => module.items.length && module.items.every(item => item.resources?.length && item.sample)), "every practical module entry contains source links and a usable sample");
-assert.ok(library.modules.find(module => module.id === "formatTools").items.every(item => item.sample && item.resources?.length), "format resources provide concrete examples and source links");
+assert.ok(library.modules.every(module => module.items.length && module.items.every(item => item.sample) && Array.isArray(module.resources)), "every practical module entry contains a usable sample and each module has a consolidated source list");
+assert.ok(library.modules.find(module => module.id === "formatTools").items.every(item => item.sample) && library.modules.find(module => module.id === "formatTools").resources?.length, "format resources provide concrete source excerpts and a consolidated source list");
 assert.equal(library.policyDocs.length, 10, "screenwriting library must contain 10 policy documents");
 assert.equal(new Set(library.policyDocs.map(policy => policy.title)).size, library.policyDocs.length, "policy document titles must be unique");
 assert.ok(library.policyDocs.every(policy => policy.category && policy.title && policy.issuer && policy.date && policy.summary && policy.keyPoints?.length && /^https:\/\//.test(policy.sourceUrl) && policy.sourceLabel), "every policy document must include issuer, key points and an official source");
@@ -152,7 +152,7 @@ assert.ok(library.policyDocs.every(d => d.title && d.issuer && d.date && d.summa
 assert.ok(library.policyDocs.some(d => d.title.includes("十四五") && d.issuer === "国家电影局"), "official 14th Five-Year China Film Plan is indexed");
 assert.ok(library.policyDocs.some(d => d.title.includes("第十五个五年规划纲要")), "national 15th Five-Year Plan is indexed");
 assert.ok(library.policyDocs.some(d => d.title.includes("文化产业发展“十五五”规划")), "15th Five-Year cultural-industry plan is indexed");
-assert.ok(library.policyStatusNote.includes("暂未检索到国家电影局正式印发"), "film-specific 15th Five-Year plan status is not overstated");
+assert.equal(Object.hasOwn(library,"policyStatusNote"),false,"the library must not show redundant policy-status editorial notes");
 assert.ok(library.policyDocs.some(d => d.title.includes("申报用户操作手册") && d.date.includes("2025-09")), "latest filing platform manual is indexed");
 const importantStart = ui.indexOf("var submissionImportant=[");
 const importantEnd = ui.indexOf("function submissionIsOpen", importantStart);

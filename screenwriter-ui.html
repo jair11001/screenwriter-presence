@@ -19,9 +19,9 @@
  <div class="login-layout">
   <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
   <section class="login-brand" aria-label="编剧在场专业创作平台">
-   <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
+   <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
    <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
-    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
+    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
     <h3 id="at">继续您的创作</h3><div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
     <form id="af" novalidate><label for="em">邮箱</label><input class="in" id="em" type="email" autocomplete="email" required><label for="pw">密码</label><div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div><div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div><div class="err" id="ae" role="alert"></div><button class="btn pri" id="ab" type="submit">登录并进入创作空间</button></form><div class="demo">建议PC端登录·创作内容加密至个人云端·请及时导出保存</div>
    </div></div></aside>
@@ -71,7 +71,7 @@
  <header class="top">
   <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
   <div class="st" id="st" data-s="synced"><i></i><span>已同步</span></div>
-  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存版本</button><button class="btn" id="hv">历史版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出与交付</button>
+  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存</button><button class="btn" id="hv">历史版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出</button>
  </header>
  <aside class="side" id="mats" aria-label="材料目录"></aside>
  <div class="stage"><div class="beam" style="opacity:.5"></div>
@@ -365,27 +365,32 @@ function startLoginScene(){
  var heading=document.createElement("p");heading.className="login-screenplay-heading";box.appendChild(heading);
  var bodyNodes=paragraphs.map(function(){var p=document.createElement("p");p.className="login-screenplay-action";box.appendChild(p);return p});
  var tasks=[{node:heading,text:scene.heading}].concat(paragraphs.map(function(text,index){return{node:bodyNodes[index],text:text}}));
- var taskIndex=0,charIndex=0,chars=[];
+ var taskIndex=0,charIndex=0,chars=[],cursor=null;
+ function removeCursor(){if(cursor&&cursor.parentNode)cursor.remove();cursor=null}
  function typeNext(){
-  if(taskIndex>=tasks.length){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
+  if(taskIndex>=tasks.length){removeCursor();LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
   var task=tasks[taskIndex];
   if(!chars.length)chars=Array.from(task.text);
   if(charIndex<chars.length){
-   var ch=chars[charIndex++];task.node.textContent+=ch;
-   var pause=/[。！？；：]/.test(ch)?300:/[，、]/.test(ch)?155:/[“”‘’（）]/.test(ch)?95:16+Math.floor(Math.random()*13);
+   removeCursor();
+   var ch=chars[charIndex++];task.node.appendChild(document.createTextNode(ch));
+   cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
+   var pause=/[。！？；：]/.test(ch)?520+Math.floor(Math.random()*180):/[，、]/.test(ch)?260+Math.floor(Math.random()*110):/[“”‘’（）]/.test(ch)?150+Math.floor(Math.random()*80):58+Math.floor(Math.random()*55);
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
-  taskIndex++;charIndex=0;chars=[];
-  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?280:160);
+  removeCursor();taskIndex++;charIndex=0;chars=[];
+  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?420:260);
  }
- LOGIN_SCENE_TIMER=setTimeout(typeNext,180);
+ LOGIN_SCENE_TIMER=setTimeout(typeNext,420);
 }
 var screenwritingLibraryData=null;
 function renderScreenwritingLibrary(data){
  var root=$("resource-content");root.replaceChildren();
- var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[];
+ var policies=data.policyDocs||[],books=data.books||[],writers=data.writers||[],librarySourceHosts=new Set();
+ function librarySourceHost(url){var match=String(url||"").match(/^https?:\/\/([^/]+)/i);return match?match[1].toLowerCase():""}
+ function claimLibrarySource(url){var host=librarySourceHost(url);if(!host||librarySourceHosts.has(host))return false;librarySourceHosts.add(host);return true}
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
- toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>10</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>30</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>40</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">剧本原文与档案 <small>5</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">格式规范与模板 <small>7</small></button><button type="button" data-library-tab="processArchives" role="tab" aria-selected="false">创作过程档案 <small>4</small></button><button type="button" data-library-tab="rightsResources" role="tab" aria-selected="false">合同与法律权益 <small>5</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">叙事分析工具 <small>4</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
+ toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策备案 <small>10</small></button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作著作 <small>30</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧人物 <small>40</small></button><button type="button" data-library-tab="scriptTexts" role="tab" aria-selected="false">剧本原文与档案 <small>5</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">格式规范与模板 <small>4</small></button><button type="button" data-library-tab="processArchives" role="tab" aria-selected="false">创作过程档案 <small>4</small></button><button type="button" data-library-tab="rightsResources" role="tab" aria-selected="false">合同与法律权益 <small>5</small></button><button type="button" data-library-tab="narrativeTools" role="tab" aria-selected="false">叙事分析工具 <small>4</small></button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);
  var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
@@ -399,13 +404,13 @@ function renderScreenwritingLibrary(data){
    var card=document.createElement("details");card.className="library-policy-card";card.dataset.search=(doc.title+" "+doc.summary+" "+(doc.keyPoints||[]).join(" ")+" "+doc.issuer+" "+doc.category+" "+doc.date).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(grid.children.length+1)+'</span><span class="library-card-main"><b>'+esc(doc.title)+'</b><small>'+esc(doc.issuer)+' · '+esc(doc.date)+'</small></span><span class="library-card-open">查看</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-policy-body";
-   body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(doc.sourceLabel||"查看官方原文")+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
+   var policyHost=librarySourceHost(doc.sourceUrl),policySourceLabel=policyHost&&!librarySourceHosts.has(policyHost)?(doc.sourceLabel||"查看官方原文"):"查看原文";if(policyHost)librarySourceHosts.add(policyHost);
+   body.innerHTML='<span class="library-policy-tag">'+esc(doc.category)+'</span><p>'+esc(doc.summary)+'</p>'+(doc.keyPoints&&doc.keyPoints.length?'<ul>'+doc.keyPoints.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':"")+'<div class="library-source-actions"><a href="'+esc(doc.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+esc(policySourceLabel)+' ↗</a>'+(doc.downloadUrl?'<a href="'+esc(doc.downloadUrl)+'" target="_blank" rel="noopener noreferrer">下载原始文件 ↓</a>':"")+'</div>';
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);policyPanel.appendChild(section);
  });root.appendChild(policyPanel);
  var bookPanel=document.createElement("section");bookPanel.className="library-panel";bookPanel.dataset.panel="books";bookPanel.hidden=true;
  var bHead=document.createElement("header");bHead.className="library-section-head";bHead.innerHTML='<div><h3>剧作与编剧著作</h3></div>';bookPanel.appendChild(bHead);
- if(data.selectionNote){var selectionNote=document.createElement("p");selectionNote.className="library-selection-note";selectionNote.textContent=data.selectionNote;bookPanel.appendChild(selectionNote)}
  var bookGroups=["中国","世界"];
  bookGroups.forEach(function(group,index){
   var bookIndex=0;var items=books.filter(function(book){return book.group===group});
@@ -417,7 +422,7 @@ function renderScreenwritingLibrary(data){
    bookIndex++;
    var card=document.createElement("details");card.className="library-book";card.dataset.search=(book.group+" "+book.title+" "+book.author+" "+book.coreConcept+" "+book.method+" "+book.use+" "+book.originalTitle).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-index">'+String(bookIndex)+'</span><span class="library-card-main"><b>'+esc(book.title)+'</b><small>'+esc(book.author)+' · '+esc(book.year)+' · '+esc(book.originalTitle)+'</small></span><span class="library-card-open">阅读</span>';card.appendChild(summary);
-   var body=document.createElement("div");body.className="library-book-body";body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div><a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>';card.appendChild(body);bookGrid.appendChild(card);
+   var body=document.createElement("div");body.className="library-book-body";var showBookSource=claimLibrarySource(book.sourceUrl);body.innerHTML='<div class="library-book-reading"><p><b>核心概念</b>'+esc(book.coreConcept)+'</p><p><b>创作方法</b>'+esc(book.method)+'</p><p><b>适用场景</b>'+esc(book.use)+'</p><p class="library-caution"><b>阅读边界</b>'+esc(book.caution)+'</p></div>'+(showBookSource?'<a href="'+esc(book.sourceUrl)+'" target="_blank" rel="noopener noreferrer">出版与资料来源 ↗</a>':"");card.appendChild(body);bookGrid.appendChild(card);
   });
   section.appendChild(bookGrid);bookPanel.appendChild(section);
  });root.appendChild(bookPanel);
@@ -433,22 +438,22 @@ function renderScreenwritingLibrary(data){
    var card=document.createElement("details");card.className="library-writer";card.dataset.search=(w.name+" "+w.country+" "+w.representativeWorks+" "+w.introduction+" "+w.method+" "+w.timeline.map(function(t){return t.work+" "+t.note}).join(" ")).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-main"><b>'+esc(w.name)+'</b><small>'+esc(w.country)+' · '+esc(w.representativeWorks)+'</small></span><span class="writer-expand">展开</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="writer-detail";
-   body.innerHTML='<p><b>人物介绍</b>'+esc(w.introduction||"")+'</p><p><b>创作方法与风格特征</b>'+esc(w.method||"")+'</p><p><b>代表作品</b>'+esc(w.representativeWorks||"")+'</p><div class="writer-timeline"><b>创作年表（代表节点）</b><ol>'+w.timeline.map(function(t){return'<li><time>'+esc(t.year)+'</time><span><strong>'+esc(t.work)+'</strong><small>'+esc(t.note)+'</small></span></li>'}).join("")+'</ol></div>'+(w.sourceUrl?'<p><a href="'+esc(w.sourceUrl)+'" target="_blank" rel="noopener noreferrer">人物资料来源 ↗</a></p>':"")+'<p class="library-note">'+esc(w.note||"")+'</p>';
+   var showWriterSource=w.sourceUrl&&claimLibrarySource(w.sourceUrl);body.innerHTML='<p><b>人物介绍</b>'+esc(w.introduction||"")+'</p><p><b>创作方法与风格特征</b>'+esc(w.method||"")+'</p><p><b>代表作品</b>'+esc(w.representativeWorks||"")+'</p><div class="writer-timeline"><b>创作年表（代表节点）</b><ol>'+w.timeline.map(function(t){return'<li><time>'+esc(t.year)+'</time><span><strong>'+esc(t.work)+'</strong><small>'+esc(t.note)+'</small></span></li>'}).join("")+'</ol></div>'+(showWriterSource?'<p><a href="'+esc(w.sourceUrl)+'" target="_blank" rel="noopener noreferrer">人物资料来源 ↗</a></p>':"");
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);writerPanel.appendChild(section);
  });root.appendChild(writerPanel);
  var modulePanels={};
  (data.modules||[]).forEach(function(module){
   var panel=document.createElement("section");panel.className="library-panel library-module-panel";panel.dataset.panel=module.id;panel.hidden=true;
-  var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3><p>'+esc(module.description||"")+'</p></div>';panel.appendChild(head);
+  var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3>'+(module.description?'<p>'+esc(module.description)+'</p>':"")+'</div>';panel.appendChild(head);
+  var moduleLinks=(module.resources||[]).filter(function(resource){return claimLibrarySource(resource.url)});
+  if(moduleLinks.length){var links=document.createElement("div");links.className="library-resource-links library-module-resources";moduleLinks.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});panel.appendChild(links)}
   (module.items||[]).forEach(function(item,index){
-   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.resources||[]).map(function(r){return r.label}).join(" ")+" "+(item.sample||"")).toLowerCase();
+   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(index+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
-   var body=document.createElement("div");body.className="library-module-body";body.innerHTML='<p>'+esc(item.summary||"")+'</p>'+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");
+   var body=document.createElement("div");body.className="library-module-body";body.innerHTML=(item.summary?'<p>'+esc(item.summary)+'</p>':"")+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");
    if(item.sample){var sample=document.createElement("section");sample.className="library-sample";var sampleHead=document.createElement("div");sampleHead.className="library-sample-head";sampleHead.innerHTML='<b>'+esc(item.sampleTitle||"实用示例")+'</b>';sample.appendChild(sampleHead);var pre=document.createElement("pre");pre.textContent=item.sample;sample.appendChild(pre);body.appendChild(sample)}
-   if(item.resources&&item.resources.length){var links=document.createElement("div");links.className="library-resource-links";item.resources.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});body.appendChild(links)}
    if(item.downloadUrl){var download=document.createElement("a");download.className="library-template-download";download.href=item.downloadUrl;download.download="";download.textContent="下载可编辑模板 ↓";body.appendChild(download)}
-
    card.appendChild(body);panel.appendChild(card);
   });
   root.appendChild(panel);modulePanels[module.id]=panel;
@@ -1583,7 +1588,7 @@ async function openProjectVersionArchive(){
   var materials=(await Promise.all(projects.map(async function(project){try{return(await A().docs.list(project.id)).map(function(doc){return{project:project,doc:doc}})}catch(error){return[]}}))).flat();
   var entries=(await Promise.all(materials.map(async function(item){try{return(await A().versions.listForMaterial(item.doc.id)).map(function(version){return Object.assign({projectTitle:item.project.title,materialTitle:item.doc.name,updatedAt:item.doc.updatedAt},version)})}catch(error){return[]}}))).flat().sort(function(x,y){return new Date(y.at)-new Date(x.at)});
   var list=$("project-version-list");if(!list)return;
-  if(!entries.length){list.innerHTML='<p class="mute">目前没有已保存的历史版本。进入项目编辑器，点击“保存版本”即可建立版本记录。</p>';return}
+  if(!entries.length){list.innerHTML='<p class="mute">目前没有已保存的历史版本。进入项目编辑器，点击“保存”即可建立版本记录。</p>';return}
   list.innerHTML=entries.map(function(version){return'<article class="revision-item"><b>'+esc(version.projectTitle)+' · '+esc(version.materialTitle)+' · v'+esc(version.n)+'</b><small>'+esc(fmt(version.at))+' · '+esc(version.note||version.label||"手动保存")+' · '+String((version.plainText||"").length)+' 字</small><div class="revision-actions"><button class="btn" type="button" data-version-preview="'+esc(version.id)+'">查看版本</button><button class="btn" type="button" data-version-restore="'+esc(version.id)+'">恢复此版本</button></div></article>'}).join("");
   list.onclick=async function(event){
    var preview=event.target.closest("[data-version-preview]"),restore=event.target.closest("[data-version-restore]");
@@ -1945,7 +1950,7 @@ pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.
  if(k=="Tab"){e.preventDefault();var ks=T.map(function(t){return t[1]}),i=ks.indexOf(p.dataset.t||"");setT(p,ks[(i+(e.shiftKey?ks.length-1:1))%ks.length])}
  else if(k=="Enter"){e.preventDefault();doEnter(p,e.shiftKey)}
  else if(mod&&/^[1-6]$/.test(k)){e.preventDefault();setT(p,T[+k-1][1])}});
-function stats(){var c=Math.max(0,pa.innerText.replace(/\s/g,"").length-hl2());$("fw").textContent=c+" 字";meter();if(ST.kind=="script"&&SCRIPT_ACTIVE.paged)reflow();else $("fp").textContent=""}
+function stats(){var c;if(ST.kind==="script")c=Math.max(0,pa.innerText.replace(/\s/g,"").length-hl2());else{c=0;pa.querySelectorAll('[contenteditable="true"],input[data-field],textarea[data-field],select[data-field]').forEach(function(e){var v=e.matches("input,select,textarea")?e.value:e.textContent;c+=String(v||"").replace(/\s/g,"").length})}$("fw").textContent=c+" 字";meter();if(ST.kind=="script"&&SCRIPT_ACTIVE.paged)reflow();else $("fp").textContent=""}
 /* 右侧面板 */
 function tabP(k){ST.pane=k;[].forEach.call($("pt").children,function(b){b.classList.toggle("on",b.dataset.p==k)});({scn:scenes,pgs:pagesPane,ast:assist,ver:vers})[k]()}
 $("pt").onclick=function(e){if(e.target.dataset.p)tabP(e.target.dataset.p)};
@@ -1966,7 +1971,7 @@ $("pb").onclick=function(e){var t=e.target,openMaterial=t.closest("[data-open-ma
 function assist(){
  $("pb").innerHTML='<div class="resource-panel-head"><span>WRITING NOTES</span><b>辅助资料</b><p>当前编辑类别的创作提示与结构辅助显示于此。分镜头创作已固定在项目编辑器侧边导航，不再混入各类模板。</p></div>';
  }
-function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li revision-item"><b>版本 v'+v.n+' · '+fmt(v.at)+'</b><small>'+esc(v.note||v.label||"无备注")+'</small><small>正文 '+(v.plainText||"").length+' 字 · 保留至 '+(v.expiresAt?fmt(v.expiresAt):"按平台版本规则")+'</small><div class="revision-actions"><button class="btn" data-vdetail="'+esc(v.id)+'">查看版本详情</button><button class="btn" data-r="'+esc(v.id)+'">恢复此版本</button></div></div>'}).join(""):'<div class="mute">还没有保存版本。点击顶部“保存版本”创建一个可查看、可恢复的节点。</div>'}).catch(function(e){$("pb").textContent="版本读取失败："+e.message})}
+function vers(){$("pb").innerHTML='<div class="mute">加载中…</div>';A().versions.list(ST.proj.id).then(function(vs){if(ST.pane!="ver")return;$("pb").innerHTML=vs.length?vs.map(function(v){return '<div class="li revision-item"><b>版本 v'+v.n+' · '+fmt(v.at)+'</b><small>'+esc(v.note||v.label||"无备注")+'</small><small>正文 '+(v.plainText||"").length+' 字 · 保留至 '+(v.expiresAt?fmt(v.expiresAt):"按平台版本规则")+'</small><div class="revision-actions"><button class="btn" data-vdetail="'+esc(v.id)+'">查看版本详情</button><button class="btn" data-r="'+esc(v.id)+'">恢复此版本</button></div></div>'}).join(""):'<div class="mute">还没有保存版本。点击顶部“保存”创建一个可查看、可恢复的节点。</div>'}).catch(function(e){$("pb").textContent="版本读取失败："+e.message})}
 $("hv").onclick=function(){if(matchMedia("(max-width:1000px)").matches)$("s-edit").classList.add("panel-open");else $("s-edit").classList.remove("noside");tabP("ver")};
 $("tp").onclick=function(){if(matchMedia("(max-width:1000px)").matches){var opening=!$("s-edit").classList.contains("panel-open");$("s-edit").classList.toggle("panel-open");if(opening)tabP("ast")}else $("s-edit").classList.toggle("noside")};
 $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)}).catch(function(){toast("云端保存失败，已保留本地草稿；请先处理同步状态")})};
@@ -1977,7 +1982,7 @@ $("sv").onclick=function(){
 };
 $("ex").onclick=function(){
  var choices=ST.kind==="storyboard"?'<button class="on" data-f="csv">CSV 分镜头表（Excel）</button><button data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>':ST.kind==="script"?'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button>'+(['电影','短片','电视剧','网络剧','网络微短剧','动画'].indexOf(ST.proj.type)>=0?'<button data-f="fdx">Final Draft（FDX）</button>':'')+'<button data-f="txt">纯文本（TXT）</button>':'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>';
- modal('<h3>导出与交付</h3><label>格式</label><div class="opt" id="of">'+choices+'</div><p class="mute">'+(ST.kind==="script"?esc(ST.proj.type)+"正文按对应类型的单元结构导出；不同项目类型的字段标签与正文提示会保留。":"电影文学剧本采用 A4、宋体正文、小四号、1.5 倍行距、场景标题加粗、页脚居中页码。")+'投稿前请按实际交付要求核对格式。</p><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
+ modal('<h3>导出</h3><label>格式</label><div class="opt" id="of">'+choices+'</div><p class="mute">'+(ST.kind==="script"?esc(ST.proj.type)+"正文按对应类型的单元结构导出；不同项目类型的字段标签与正文提示会保留。":"电影文学剧本采用 A4、宋体正文、小四号、1.5 倍行距、场景标题加粗、页脚居中页码。")+'投稿前请按实际交付要求核对格式。</p><div class="err" id="xe"></div><button class="btn pri" id="xg" style="margin-top:14px">开始导出</button>');
  $("of").onclick=function(e){if(e.target.dataset.f)[].forEach.call(this.children,function(b){b.classList.toggle("on",b===e.target)})};
  $("xg").onclick=function(){var format=$("of").querySelector(".on").dataset.f;this.disabled=true;this.textContent="正在生成…";flush().then(function(){return A().export(ST.proj.id,{format:format})}).then(function(r){closeM();toast(r.printed?"已打开打印窗口，请选择“另存为 PDF”":"文件已生成并开始下载")}).catch(function(x){$("xe").textContent=x.message;$("xg").disabled=false;$("xg").textContent="重试"})}
 };
@@ -2186,8 +2191,8 @@ adVisual:function(){return '<div class="g2">'+F("构图与景别","画面构图�
 adSound:function(){return '<div class="g2">'+F("音乐方向","音乐类型、情绪、节奏及使用位置")+F("声音标识","品牌声音、声音 Logo 或具有辨识度的听觉元素")+F("音效设计","动作音效、环境声及产品使用声音","w")+F("对白与旁白","人物对白、口播、旁白及信息重点")+F("混音与交付","声音层次、响度、音轨及交付规格")+"</div>"+LS("note",2,"＋ 添加声音设计项")}};
 function meter(){
  if(!["synopsis","logline","submission"].includes(ST.kind))return;
- var n=0;if(ST.kind==="synopsis")pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
- else pa.querySelectorAll(".fd [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
+ var n=0;if(ST.kind==="synopsis")pa.querySelectorAll('.sy [contenteditable="true"]').forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
+ else pa.querySelectorAll('.fd [contenteditable="true"]').forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
  var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;var max=ST.kind==="logline"?120:ST.kind==="submission"?500:1500;m.style.setProperty("--w",Math.min(100,n/max*100)+"%")}
 }
 pa.addEventListener("click",function(e){
