@@ -325,7 +325,11 @@ try {
   await page.locator('#em').fill(QA_ACCOUNT.email)
   await page.locator('#pw').fill(QA_ACCOUNT.password)
   await page.locator('#ab').click()
-  await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  try {
+    await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
+  } catch (error) {
+    throw new Error('QA login did not reach the home view. Recent fixture requests: ' + qaState.requests.slice(-12).join(' | ') + '. Cause: ' + error.message)
+  }
   await page.waitForSelector("#skin-switch", { state: "visible" })
   const switcher = page.locator('#skin-switch')
   await switcher.click()
