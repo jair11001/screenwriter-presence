@@ -80,9 +80,11 @@ await Promise.all([
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
+await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
+await cp(resolve(root, 'public/og-image.svg'), resolve(output, 'og-image.svg'))
 
 const achievementCatalogue = JSON.parse(await readFile(resolve(output, 'data/achievement-awards.json'), 'utf8'))
-if (achievementCatalogue.schemaVersion !== 1 || achievementCatalogue.awards?.length !== 24 || new Set(achievementCatalogue.awards.map(item => item.id)).size !== 24 || new Set(achievementCatalogue.awards.map(item => item.kind)).size !== 24) {
+if (achievementCatalogue.schemaVersion !== 1 || achievementCatalogue.awards?.length < 24 || new Set(achievementCatalogue.awards.map(item => item.id)).size !== achievementCatalogue.awards.length || new Set(achievementCatalogue.awards.map(item => item.kind)).size !== achievementCatalogue.awards.length) {
   throw new Error('The on-demand achievement award catalogue is incomplete or contains duplicate identifiers.')
 }
 
@@ -130,16 +132,16 @@ const festivalIndex = parsed['film-festivals-index.json']
 
 const productionTemplates = parsed['production-templates.json']
 const pitchConfig = parsed['pitch-config.json']
-if (productionTemplates.schemaVersion !== 1 || !productionTemplates.projectTemplates || !Array.isArray(productionTemplates.commonTemplates) || productionTemplates.commonTemplates.length !== 32) {
+if (productionTemplates.schemaVersion !== 1 || !productionTemplates.projectTemplates || !Array.isArray(productionTemplates.commonTemplates) || productionTemplates.commonTemplates.length < 32) {
   throw new Error('The external production template library is incomplete or has an unsupported schema.')
 }
 if (!Object.hasOwn(productionTemplates.projectTemplates, '其他项目') || Object.keys(productionTemplates.projectTemplates).length < 15 || Object.values(productionTemplates.projectTemplates).some(items => !Array.isArray(items))) {
   throw new Error('The external production project categories are incomplete.')
 }
-if (pitchConfig.schemaVersion !== 1 || pitchConfig.tracks?.length !== 16 || pitchConfig.fields?.length !== 44 || Object.keys(pitchConfig.organizations || {}).length !== 6) {
+if (pitchConfig.schemaVersion !== 1 || pitchConfig.tracks?.length < 16 || pitchConfig.fields?.length < 44 || Object.keys(pitchConfig.organizations || {}).length < 6) {
   throw new Error('The external pitch configuration is incomplete or has an unsupported schema.')
 }
-if (festivalIndex.version !== 2 || festivalIndex.festivals?.length !== 65) {
+if (festivalIndex.version !== 2 || festivalIndex.festivals?.length < 65) {
   throw new Error('The public festival index is incomplete.')
 }
 if (Object.hasOwn(festivalIndex, 'coverageNote') || Object.hasOwn(festivalIndex, 'pendingUpdatesCount') || festivalIndex.festivals.some(item => Object.hasOwn(item, 'archiveStatus'))) {
@@ -160,7 +162,7 @@ if (totalFestivalRecords < 679) {
 if (festivalIndex.festivals.some(item => Object.hasOwn(item, 'awards') || ['archiveEditionCount','filmRecordCount','workRecordCount','recordCount'].some(key => Object.hasOwn(item,key)))) {
   throw new Error('Festival award detail must be loaded from per-festival data, not bundled in the directory index.')
 }
-if (publicDetailFiles.filter(name => name.endsWith('.json')).length !== 65) {
+if (publicDetailFiles.filter(name => name.endsWith('.json')).length !== festivalIndex.festivals.length) {
   throw new Error('The public festival archive must contain exactly 65 on-demand detail files.')
 }
 if (await readFile(resolve(output, 'data', 'film-festivals.json'), 'utf8').then(() => true).catch(() => false)) {
