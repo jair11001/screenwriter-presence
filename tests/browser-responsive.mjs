@@ -812,17 +812,24 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[5], '23.976 fps / 24 fps', 'scene frame-rate selection must persist')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][1].values[5], '镜头内容 QA', 'shot content must map to the correct normal field')
   assert.equal(await page.locator('#sb-export-format').count(), 0, 'storyboard export format must not occupy permanent toolbar space')
-  await page.evaluate(() => { window.__sbPrintCalled = false; window.print = () => { window.__sbPrintCalled = true } })
-  const [xlsxDownload] = await Promise.all([
-    page.waitForEvent('download'),
-    (async () => { await page.locator('#sb-export').click(); await page.locator('[data-sb-export-format="xlsx"]').click() })(),
-  ])
-  assert.match(xlsxDownload.suggestedFilename(), /\.xlsx$/, 'Excel export must produce a downloadable workbook')
-  const [wordDownload] = await Promise.all([
-    page.waitForEvent('download'),
-    (async () => { await page.locator('#sb-export').click(); await page.locator('[data-sb-export-format="docx"]').click() })(),
-  ])
-  assert.match(wordDownload.suggestedFilename(), /\.docx$/, 'Word export must produce a downloadable document')
+  await page.evaluate(() => {
+    window.__sbPrintCalled = false
+    window.__sbDownloads = []
+    window.print = () => { window.__sbPrintCalled = true }
+    const originalAnchorClick = HTMLAnchorElement.prototype.click
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.download) window.__sbDownloads.push({ filename: this.download, href: this.href })
+      return originalAnchorClick.call(this)
+    }
+  })
+  await page.locator('#sb-export').click()
+  await page.locator('[data-sb-export-format="xlsx"]').click()
+  assert.ok(await page.evaluate(() => window.__sbDownloads.some(item => item.filename.endsWith('.xlsx') && item.href.startsWith('blob:'))),
+    'Excel export must create and click a workbook download link')
+  await page.locator('#sb-export').click()
+  await page.locator('[data-sb-export-format="docx"]').click()
+  assert.ok(await page.evaluate(() => window.__sbDownloads.some(item => item.filename.endsWith('.docx') && item.href.startsWith('blob:'))),
+    'Word export must create and click a document download link')
   await page.locator('#sb-export').click()
   await page.locator('[data-sb-export-format="pdf"]').click()
   assert.equal(await page.evaluate(() => window.__sbPrintCalled), true, 'PDF export must invoke the browser print flow')
