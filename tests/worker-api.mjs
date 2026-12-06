@@ -458,7 +458,7 @@ const workbenchHistorySql=async(strings,...values)=>{
  if(query.includes('delete from workbench_tool_revisions'))return []
  if(query.includes('select payload,revision_number,to_char(created_at'))return [{payload:{projectTitle:'历史稿'},revision_number:4,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
- if(query.includes('insert into workbench_tool_revisions'))return [{revision_number:5,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('insert into workbench_tool_revisions')){assert.ok(query.includes('history_counter=history_counter+1'),'workbench version numbers must survive expiration cleanup');return [{revision_number:5,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]}
  throw new Error('Unexpected workbench history SQL: '+query)
 }
 const wbHistory=await app.request('/api/workbench-tools/pitch/history',{headers:authHeaders},{...envBase,__testSql:workbenchHistorySql})
