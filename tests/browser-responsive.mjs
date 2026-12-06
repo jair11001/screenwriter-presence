@@ -824,6 +824,8 @@ try {
   })
   await page.locator('#sb-export').click()
   await page.locator('[data-sb-export-format="xlsx"]').click()
+  const xlsxExportToast = await page.locator('#toast').textContent()
+  assert.match(xlsxExportToast, /文件已导出/, 'Excel export must complete successfully; received: ' + xlsxExportToast)
   assert.ok(await page.evaluate(() => window.__sbDownloads.some(item => item.filename.endsWith('.xlsx') && item.href.startsWith('blob:'))),
     'Excel export must create and click a workbook download link')
   await page.locator('#sb-export').click()
