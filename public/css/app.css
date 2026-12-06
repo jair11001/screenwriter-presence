@@ -1352,7 +1352,7 @@ body.app-boot #skin-switch{display:none}
 .sb-work-actions #sb-add-scene:hover{color:#e4baba;border-color:rgba(196,133,137,.65);background:rgba(126,62,68,.2)}
 .sb-strip-list{display:flex;flex-direction:column;gap:9px;min-width:0;overflow:visible}
 .sb-row{display:flex;flex-direction:row;align-items:center;gap:8px;min-width:0;padding:9px;border:1px solid var(--line2);border-radius:7px;background:linear-gradient(120deg,rgba(23,40,32,.94),rgba(12,21,17,.98));box-shadow:0 7px 20px rgba(0,0,0,.12);animation:sbRowIn .22s var(--ease) both}
-.sb-row .sb-strip-fields{display:flex;align-items:stretch;gap:7px;min-width:0;flex:1;overflow-x:auto;padding:1px 1px 5px;scroll-snap-type:x proximity}
+#s-storyboard .sb-row .sb-strip-fields{display:flex;align-items:stretch;gap:7px;min-width:0;flex:1;overflow-x:auto;padding:1px 1px 5px;scroll-snap-type:x proximity}
 .sb-row .sb-cell{flex:0 0 132px;min-width:0;scroll-snap-align:start}
 .sb-row .sb-cell input,.sb-row .sb-cell textarea{width:100%;min-width:0;background:rgba(3,9,6,.36);border:1px solid var(--line2);border-radius:5px;padding:8px 9px;font-size:12px;outline:0;color:var(--tx);height:42px;min-height:42px;transition:border-color .18s,background .18s}
 .sb-row .sb-cell input:focus,.sb-row .sb-cell textarea:focus{border-color:var(--gold);background:rgba(3,9,6,.56)}
