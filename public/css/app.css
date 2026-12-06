@@ -1016,9 +1016,8 @@ article,.card,.pj,.achievement-slot,.festival-work,.pitch-material-card,.product
 #s-resources .library-sample{width:100%;margin-top:4px;border:1px solid var(--line2);border-radius:8px;background:rgba(0,0,0,.12);overflow:hidden}
 #s-resources .library-sample-head{padding:10px 13px;border-bottom:1px solid var(--line2);color:var(--gold2);font-size:12px}
 #s-resources .library-sample pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx)}
-#s-resources .library-template-download{color:var(--gold2);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line2);padding:4px 0}
+#s-resources .library-template-download{display:inline-flex;padding:8px 12px;border:1px solid var(--line2);border-radius:5px;color:var(--gold2);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line2)}
 #s-resources .library-template-download:hover{text-decoration:underline}
-#s-resources .library-template-download{display:inline-flex;padding:8px 12px;border:1px solid var(--line2);border-radius:5px}
 
 body.auth-open .lb,body.auth-open #wipe{display:none!important}
 body.auth-open #skin-switch,body.auth-open #workspace-rail{display:none!important}
