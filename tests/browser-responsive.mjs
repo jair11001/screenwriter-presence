@@ -681,6 +681,13 @@ try {
   assert.equal(await page.locator('.festival-region-tab[data-region="欧洲"]').getAttribute('aria-pressed'), 'true')
   await page.locator('.festival-region-tab[data-region=""]').click()
   assert.ok(await page.locator('#festival-content .festival-region').count() > 1, 'the all tab must restore the full festival directory')
+  await page.locator('[data-festival-id="golden-rooster"]').click()
+  await page.waitForSelector('#festival-content .festival-edition-host .festival-edition', { timeout: 15_000 })
+  assert.equal(await page.locator('#festival-content .festival-edition').count(), 1, 'festival archive must show only one selected edition')
+  assert.match(await page.locator('.festival-edition-head h3').textContent(), /第39届/, 'festival archive must default to the latest edition')
+  await page.locator('.festival-year-nav button[data-year="2025"]').click()
+  assert.match(await page.locator('.festival-edition-head h3').textContent(), /第38届/, 'selecting a year must replace the archive with that edition')
+  assert.equal(await page.locator('#festival-content .festival-edition').count(), 1, 'switching year must not append other editions')
   await page.locator('[data-view="s-achievements"]').click()
   for (const id of ['zhejiang-phoenix', 'hubei-golden-crane', 'jiangsu-arts-film']) {
     assert.equal(await page.locator('.achievement-trophy[data-award="' + id + '"]').count(), 1, 'provincial film award trophy must be visible: ' + id)
