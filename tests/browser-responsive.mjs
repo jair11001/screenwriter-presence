@@ -835,7 +835,7 @@ try {
   let storyboardSavePrompt = ''
   page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sb-version').click()
-  assert.match(storyboardSavePrompt, /最近1个历史版本/)
+  assert.match(storyboardSavePrompt, /最近1个版本/)
   assert.match(storyboardSavePrompt, /30天/)
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
