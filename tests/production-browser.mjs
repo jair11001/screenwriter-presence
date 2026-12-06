@@ -187,7 +187,7 @@ try {
   await page.locator('#pitch-project-name').fill('生产环境创投 QA 项目')
   page.once('dialog', dialog => dialog.accept())
   await page.locator('#pitch-name-confirm').click()
-  await page.waitForFunction(() => document.querySelector('[data-wb-status="pitch"]')?.textContent.includes('已保存并更新恢复快照'), { timeout: 20_000 })
+  await page.waitForFunction(() => document.querySelector('[data-wb-status="pitch"]')?.textContent.includes('历史备份已更新'), { timeout: 20_000 })
   const pitch = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/pitch', { headers: { Authorization: 'Bearer ' + token } })
