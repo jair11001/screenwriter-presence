@@ -1464,3 +1464,77 @@ body.app-boot #skin-switch{display:none}
 #s-account .account-delete-panel>p{max-width:760px;color:var(--mute);font-size:13px;line-height:1.8}
 #s-account .account-delete-button{margin-top:8px;border-color:rgba(174,112,116,.5);color:#d7a3a3}
 #s-account .account-delete-button:hover{border-color:#c67d82;color:#efc1c1}
+
+
+/* Login archive paper: continuous poster falloff, tactile stock, stronger screenplay type. */
+#s-auth .login-scene-panel{
+ background:
+  radial-gradient(ellipse at 12% 7%,rgba(255,255,255,.82),transparent 38%),
+  radial-gradient(ellipse at 88% 24%,rgba(255,255,255,.28),transparent 34%),
+  radial-gradient(ellipse at 76% 82%,rgba(111,82,48,.15),transparent 46%),
+  radial-gradient(ellipse at 8% 92%,rgba(137,105,65,.10),transparent 40%),
+  repeating-linear-gradient(88deg,rgba(83,65,42,.055) 0,rgba(83,65,42,.055) .35px,transparent .8px,transparent 2.6px),
+  repeating-linear-gradient(2deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.24) .45px,transparent .9px,transparent 3.2px),
+  linear-gradient(135deg,#eee7d7 0%,#e9e1d0 48%,#e5dcc9 100%);
+ box-shadow:0 24px 62px rgba(34,24,14,.28),0 2px 12px rgba(160,128,83,.18),inset 0 0 0 1px rgba(112,86,53,.13),inset 0 0 34px rgba(117,88,51,.10);
+}
+#s-auth .login-scene-panel::before{
+ opacity:.48;
+ background:
+  repeating-linear-gradient(13deg,transparent 0 3px,rgba(91,70,43,.10) 3.4px,transparent 3.9px 8px),
+  repeating-linear-gradient(101deg,transparent 0 5px,rgba(255,255,255,.48) 5.4px,transparent 5.9px 11px),
+  repeating-linear-gradient(177deg,transparent 0 17px,rgba(104,79,48,.055) 17.5px,transparent 18px 29px),
+  radial-gradient(ellipse at 18% 18%,rgba(119,91,54,.13),transparent 32%),
+  radial-gradient(ellipse at 84% 62%,rgba(119,91,54,.12),transparent 38%),
+  radial-gradient(ellipse at 50% 100%,rgba(101,77,48,.12),transparent 42%);
+ mix-blend-mode:multiply;
+}
+#s-auth .login-scene-panel::after{
+ opacity:.34;
+ background-image:
+  radial-gradient(rgba(67,55,39,.25) .38px,transparent .78px),
+  radial-gradient(rgba(255,255,255,.55) .42px,transparent .9px);
+ background-position:0 0,1px 1px;
+ background-size:3px 3px,5px 5px;
+ mix-blend-mode:multiply;
+}
+#s-auth .login-scene-poster{
+ opacity:.52;
+ filter:grayscale(.34) sepia(.18) saturate(.72) contrast(1.02) brightness(1.02);
+ mask-image:linear-gradient(to bottom,
+  rgba(0,0,0,.98) 0%,
+  rgba(0,0,0,.96) 12%,
+  rgba(0,0,0,.91) 24%,
+  rgba(0,0,0,.82) 36%,
+  rgba(0,0,0,.70) 48%,
+  rgba(0,0,0,.57) 60%,
+  rgba(0,0,0,.43) 72%,
+  rgba(0,0,0,.32) 82%,
+  rgba(0,0,0,.24) 85%,
+  rgba(0,0,0,.10) 94%,
+  transparent 100%);
+ -webkit-mask-image:linear-gradient(to bottom,
+  rgba(0,0,0,.98) 0%,
+  rgba(0,0,0,.96) 12%,
+  rgba(0,0,0,.91) 24%,
+  rgba(0,0,0,.82) 36%,
+  rgba(0,0,0,.70) 48%,
+  rgba(0,0,0,.57) 60%,
+  rgba(0,0,0,.43) 72%,
+  rgba(0,0,0,.32) 82%,
+  rgba(0,0,0,.24) 85%,
+  rgba(0,0,0,.10) 94%,
+  transparent 100%);
+}
+#s-auth .login-scene-poster.poster-reveal{animation:loginPosterReveal 1.25s cubic-bezier(.22,.61,.36,1) both}
+@keyframes loginPosterReveal{from{opacity:0;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(.94) brightness(1.12)}to{opacity:.52;filter:grayscale(.34) sepia(.18) saturate(.72) contrast(1.02) brightness(1.02)}}
+#s-auth .login-screenplay,
+#s-auth .login-screenplay-heading,
+#s-auth .login-screenplay-action{
+ color:#171611!important;
+ font-weight:700!important;
+ text-shadow:0 0 .18px rgba(23,22,17,.7);
+}
+#s-auth .login-scene-meta{color:#29251d}
+#s-auth .login-scene-meta span:last-child{color:rgba(41,37,29,.72)}
+#s-auth .login-typing-caret{background:#171611;box-shadow:0 0 4px rgba(23,22,17,.3)}
