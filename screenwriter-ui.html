@@ -1860,7 +1860,7 @@ function flush(options){
  clearTimeout(ts);ts=null;
  if(!ST.proj||!ST.cur)return Promise.resolve();
  if(flushPromise)return flushPromise;
- if($("#st").dataset.s!=="local")return Promise.resolve();
+ if($("st").dataset.s!=="local")return Promise.resolve();
  var projectId=ST.proj.id,materialId=ST.cur,current=body(),currentJson=JSON.stringify(current),virtualId=ST.cur,isVirtual=!!ST.materialVirtual;
  if(!modelHasContent(current)&&!ST.hasPersistedContent){SW_STORAGE.removeItem("sw_draft_"+projectId+":"+materialId);setS("synced","尚无填写内容，不保存空白模板");return Promise.resolve(false)}
  setS("syncing","正在同步云端…");
@@ -1871,7 +1871,7 @@ function flush(options){
   if(doc){doc.id=created.id;doc.virtual=false;doc.updatedAt=created.updatedAt;doc.status=1}
   ST.cur=created.id;ST.materialVirtual=false;ST.hasPersistedContent=true;ST.rev=Date.parse(created.updatedAt)||Date.now();
   SW_STORAGE.removeItem(oldKey);saveWorkspaceRoute("s-edit");
-  var button=$("#mats").querySelector('[data-id="'+virtualId+'"]');if(button){button.dataset.id=created.id;button.dataset.st=1;button.removeAttribute("data-virtual")}
+  var button=$("mats").querySelector('[data-id="'+virtualId+'"]');if(button){button.dataset.id=created.id;button.dataset.st=1;button.removeAttribute("data-virtual")}
   return{id:created.id,rev:ST.rev,updatedAt:created.updatedAt}
  }):A().docs.save(projectId,materialId,{content:current,rev:ST.rev},{keepalive:keepalive});
  flushPromise=persist.then(function(r){
@@ -1886,13 +1886,13 @@ function flush(options){
   var key="sw_draft_"+projectId+":"+ST.cur;
   try{var saved=JSON.parse(SW_STORAGE.getItem(key)||"null");if(saved&&JSON.stringify(saved.content)===currentJson)SW_STORAGE.removeItem(key)}catch(_){}
   var m=ST.docs.filter(function(x){return x.id===ST.cur})[0];if(m){m.status=ST.hasPersistedContent?1:0;m.updatedAt=r.updatedAt||m.updatedAt}
-  var button=$("#mats").querySelector('[data-id="'+ST.cur+'"]');if(button)button.dataset.st=ST.hasPersistedContent?1:0
+  var button=$("mats").querySelector('[data-id="'+ST.cur+'"]');if(button)button.dataset.st=ST.hasPersistedContent?1:0
  }).catch(function(x){
   if(ST.proj&&ST.proj.id===projectId&&(ST.cur===materialId||isVirtual)){if(x.conflict)setS("conflict","版本冲突，本机草稿已保留");else setS("error","云端同步失败，本机草稿已保留")}
   throw x
  }).then(function(result){
   flushPromise=null;
-  if($("#st").dataset.s==="local"&&!ts)ts=setTimeout(flush,CLOUD_SAVE_DEBOUNCE_MS);
+  if($("st").dataset.s==="local"&&!ts)ts=setTimeout(flush,CLOUD_SAVE_DEBOUNCE_MS);
   return result
  },function(error){flushPromise=null;throw error});
  return flushPromise
