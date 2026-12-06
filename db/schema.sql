@@ -9,7 +9,7 @@ create table if not exists users (
   professional_identity varchar(24) check (professional_identity in ('在职编剧','老师','学生')),
   status varchar(16) not null default 'active' check (status in ('active','disabled')),
   token_version integer not null default 0,
-  project_limit integer not null default 6 check (project_limit between 1 and 6),
+  project_limit integer not null default 3 check (project_limit between 1 and 6),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   deleted_at timestamptz
@@ -207,3 +207,14 @@ create table if not exists workbench_tool_revisions (
   check (expires_at > created_at)
 );
 create index if not exists workbench_tool_revisions_expiry_idx on workbench_tool_revisions(expires_at);
+
+
+create table if not exists user_consents (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references users(id) on delete cascade,
+  terms_version varchar(80) not null,
+  privacy_version varchar(80) not null,
+  source varchar(24) not null default 'registration' check (source in ('registration','policy_update')),
+  accepted_at timestamptz not null default now()
+);
+create index if not exists user_consents_user_accepted_idx on user_consents(user_id,accepted_at desc);
