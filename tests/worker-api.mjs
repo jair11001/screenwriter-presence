@@ -413,7 +413,7 @@ const workbenchSql=async(strings,...values)=>{
  const query=strings.join('?')
  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('select payload,to_char(updated_at')){workbenchRead={query,values};return [{payload:{sheets:[{id:'sheet-1',title:'电影预算表'}]},updated_at:updatedAt}]}
- if(query.includes('select user_id from workbench_tool_data'))return [{user_id}]
+ if(query.includes('select user_id from workbench_tool_data'))return [{user_id:userId}]
  if(query.includes('delete from workbench_tool_revisions'))return []
  if(query.includes('select payload,revision_number,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},revision_number:2,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
