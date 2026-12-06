@@ -1834,6 +1834,10 @@
             {
               "label": "国家标准全文公开系统",
               "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            },
+            {
+              "label": "WGF：Screenplay Primers（15项剧本格式与写作示例）",
+              "url": "https://www.wgfoundation.org/screenplay-primers"
             }
           ],
           "sampleTitle": "文学剧本格式示例",
@@ -1855,10 +1859,6 @@
           ],
           "resources": [
             {
-              "label": "WGA West：剧本格式指南",
-              "url": "https://www.wga.org/writers-room/101-best-practices/screenwriting-formatting-guide"
-            },
-            {
               "label": "UCLA图书馆：剧本研究指南",
               "url": "https://guides.library.ucla.edu/film/screenplays"
             },
@@ -1869,6 +1869,10 @@
             {
               "label": "国家标准全文公开系统",
               "url": "https://openstd.samr.gov.cn/bzgk/gb/index"
+            },
+            {
+              "label": "WGF：Spec Script Formatting Primers（125部剧集格式拆解）",
+              "url": "https://www.wgfoundation.org/script-formats"
             }
           ],
           "sampleTitle": "电影文学剧本场次示例",
@@ -2078,6 +2082,10 @@
             {
               "label": "BFI Screencraft档案介绍",
               "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
+            },
+            {
+              "label": "WGF：编剧讲座、访谈与口述史资源中心",
+              "url": "https://www.wgfoundation.org/resource-center"
             }
           ],
           "sampleTitle": "公开创作过程入口",
@@ -2110,6 +2118,10 @@
             {
               "label": "BFI Screencraft档案介绍",
               "url": "https://www.bfi.org.uk/bfi-national-archive/screencraft"
+            },
+            {
+              "label": "WGF：Writer Speaks Oral Histories（编剧口述史）",
+              "url": "https://www.wgfoundation.org/resource-center"
             }
           ],
           "sampleTitle": "访谈与口述史入口",
