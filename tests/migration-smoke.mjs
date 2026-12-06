@@ -39,7 +39,7 @@ console.log('Migration checks passed: six-project ceiling and two-revision proje
 const referralQuotaMigration = await readFile(new URL('../db/migrations/20261206_02_referral_quota_policy.sql', import.meta.url), 'utf8')
 const referralQuotaStatements = splitSqlStatements(referralQuotaMigration)
 assert.ok(referralQuotaStatements.length >= 12, 'referral quota migration must include data normalization, constraints, indexes, and attribution table')
-assert.ok(referralQuotaMigration.includes("case when role='admin' then 6 else 3 end"), 'migration must normalize admins to six and all ordinary accounts to three')
+assert.ok(referralQuotaMigration.includes("case when role='admin' then 6 else least(10,3+coalesce(referral_reward_count,0)+coalesce(admin_bonus,0)) end"), 'migration must normalize admins to six and all ordinary accounts to three')
 assert.ok(referralQuotaMigration.includes('project_limit between 3 and 10'), 'migration must allow the expanded ordinary-user quota range')
 assert.ok(referralQuotaMigration.includes('referral_reward_count between 0 and 3'), 'migration must cap referral bonuses at three')
 assert.ok(referralQuotaMigration.includes('admin_bonus between 0 and 7'), 'migration must separately cap administrator bonuses')
