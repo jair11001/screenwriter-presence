@@ -73,7 +73,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .achievement-trophy:hover{transform:translateY(-4px);border-color:rgba(207,174,114,.45);box-shadow:0 16px 38px rgba(0,0,0,.22)}
 .achievement-trophy-art{position:relative;display:grid;place-items:center;width:148px;height:158px;margin:0 auto 12px;opacity:.94;filter:drop-shadow(0 9px 8px rgba(0,0,0,.24));transition:opacity .35s,filter .35s,transform .45s var(--ease)}
 .achievement-trophy-svg{width:100%;height:100%;overflow:visible}
-.achievement-trophy-svg .metal-body,.achievement-trophy-svg .metal-plinth{fill:url(#award-metal-fallback);fill:var(--award-metal-fill,url(#award-metal-fallback));stroke:var(--award-metal-edge,#8b5b19);stroke-width:1.05;stroke-linejoin:round}
+.achievement-trophy-svg .metal-body,.achievement-trophy-svg .metal-plinth{fill:inherit;stroke:inherit;stroke-width:1.05;stroke-linejoin:round}
 .achievement-trophy-svg .metal-detail{fill:none;stroke:#865515;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.82}
 .achievement-trophy-svg .metal-relief{fill:rgba(255,224,143,.24);stroke:#9c671d;stroke-width:1.05;stroke-linejoin:round}
 .achievement-trophy-svg .metal-highlight{fill:none;stroke:#fff6d3;stroke-width:1.35;stroke-linecap:round;opacity:.82}
