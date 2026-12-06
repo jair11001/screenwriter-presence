@@ -370,9 +370,9 @@ try {
   await page.evaluate(() => loadHome())
   await page.waitForSelector('[data-special="production"]', { timeout: 5_000 })
   await page.waitForSelector('[data-special="pitch"]', { timeout: 5_000 })
-  assert.equal(await page.locator('[data-kind="制片表单"] .pj b').textContent(), '制片归档测试',
+  assert.equal(await page.locator('[data-special="production"] b').textContent(), '制片归档测试',
     'saved production work must appear in the archive under the production form category')
-  assert.equal(await page.locator('[data-kind="创投项目"] .pj b').textContent(), '创投归档测试',
+  assert.equal(await page.locator('[data-special="pitch"] b').textContent(), '创投归档测试',
     'saved pitch work must appear in the archive under the pitch project category')
   await page.locator('[data-special="production"]').click()
   await page.waitForSelector('#s-production:not([hidden])', { timeout: 5_000 })
