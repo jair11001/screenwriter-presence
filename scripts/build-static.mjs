@@ -123,7 +123,7 @@ const festivalIndex = parsed['film-festivals-index.json']
 
 const productionTemplates = parsed['production-templates.json']
 const pitchConfig = parsed['pitch-config.json']
-if (productionTemplates.schemaVersion !== 1 || !productionTemplates.projectTemplates || !Array.isArray(productionTemplates.commonTemplates) || productionTemplates.commonTemplates.length !== 21) {
+if (productionTemplates.schemaVersion !== 1 || !productionTemplates.projectTemplates || !Array.isArray(productionTemplates.commonTemplates) || productionTemplates.commonTemplates.length !== 32) {
   throw new Error('The external production template library is incomplete or has an unsupported schema.')
 }
 if (!Object.hasOwn(productionTemplates.projectTemplates, '其他项目') || Object.keys(productionTemplates.projectTemplates).length < 15 || Object.values(productionTemplates.projectTemplates).some(items => !Array.isArray(items))) {
