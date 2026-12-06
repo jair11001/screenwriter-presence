@@ -430,3 +430,20 @@ assert.ok(css.includes('grid-template-columns:64px 132px minmax(130px,1fr) 100px
 assert.ok(css.includes('#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:14px;line-height:1.4;white-space:nowrap}'), 'storyboard version selector text must fit without clipping');
 assert.ok(css.includes('.registration-consent-label span{font-size:10px;white-space:nowrap;letter-spacing:-.35px}'), 'mobile registration consent must remain on one compact line');
 assert.ok(css.includes(".pitch-material-nav") && css.includes(".pitch-layout") && css.includes(".pitch-material-grid{display:flex;flex-direction:column;") && css.includes(".pitch-material-card textarea{width:100%"), "pitch materials must use a navigable two-column workspace with full-width editable fields");
+
+const productionTemplates = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
+const pitchConfig = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
+assert.equal(productionTemplates.schemaVersion, 1, 'production template data must declare its schema version')
+assert.ok(Object.keys(productionTemplates.projectTemplates).includes('其他项目'), 'production template data must retain the fallback project category')
+assert.equal(productionTemplates.commonTemplates.length, 21, 'all common production templates must be externalized')
+assert.ok(Object.keys(productionTemplates.projectTemplates).length >= 15, 'all production project categories must be externalized')
+assert.ok(Object.values(productionTemplates.projectTemplates).every(items => Array.isArray(items)), 'each project category must expose a template list')
+assert.equal(pitchConfig.schemaVersion, 1, 'pitch configuration must declare its schema version')
+assert.equal(pitchConfig.tracks.length, 16, 'all pitch tracks must be externalized')
+assert.equal(pitchConfig.fields.length, 44, 'all pitch material fields must be externalized')
+assert.equal(Object.keys(pitchConfig.organizations).length, 6, 'all pitch organizations must be externalized')
+assert.ok(!html.includes('var WB_PRODUCTION_TEMPLATES={') && !html.includes('var WB_COMMON_TEMPLATES=[') && !html.includes('var PITCH_TRACKS=[') && !html.includes('var PITCH_FIELDS=[') && !html.includes('var PITCH_ORGS={'), 'large production and pitch data literals must not remain embedded in the HTML')
+assert.ok(html.includes('function wbLoadConfig(name,forceReload)') && html.includes('/data/production-templates.json') && html.includes('/data/pitch-config.json'), 'workbench data must load from dedicated static JSON files')
+assert.ok(html.includes('WB_CONFIG_CACHE') && html.includes('WB_CONFIG_PROMISES') && html.includes('cache:"no-store"'), 'workbench data loading must deduplicate requests, cache success and retry without stale cache')
+assert.ok(html.includes('function wbRenderLoadError(root,message,retry)') && html.includes('textContent="重新加载"'), 'workbench data failures must provide a safe visible retry action')
+assert.ok(html.indexOf('await wbLoadConfig("production")') < html.indexOf('await wbLoad("production")') && html.indexOf('await wbLoadConfig("pitch")') < html.indexOf('await wbLoad("pitch")'), 'workbench configuration must load before cloud payloads that depend on it')
