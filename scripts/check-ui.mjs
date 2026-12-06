@@ -14,6 +14,7 @@ const pagesConfig = await readFile(new URL('../wrangler.toml', import.meta.url),
 const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.meta.url), 'utf8')
 const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8'))
 const screenwritingLibrary = JSON.parse(await readFile(new URL('../public/data/screenwriting-library.json', import.meta.url), 'utf8'))
+const screenplayLibrary = JSON.parse(await readFile(new URL('../public/data/剧本库.json', import.meta.url), 'utf8'))
 const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
 const productionQaTest = await readFile(new URL('../tests/production-browser.mjs', import.meta.url), 'utf8')
@@ -409,9 +410,13 @@ assert.ok(html.includes("phoenix:'<path") && html.includes("crane:'<path") && ht
 assert.ok(html.includes('ACHIEVEMENT_RECORDS_CACHE_USER') && html.includes('owner!==achievementStorageOwner()'), 'achievement cache and cloud responses must be isolated across account switches');
 assert.ok(html.includes('CLASSIC_SCENES') && html.includes('Math.floor(Math.random()*CLASSIC_SCENES.length)') && html.includes('var tasks=[{node:heading,text:scene.heading}]') && html.includes('scene.excerpt.split(/\\n\\s*\\n/)'), 'desktop login must randomly type the saved screenplay heading and every excerpt paragraph');
 const classicSceneBlock = html.slice(html.indexOf('var CLASSIC_SCENES=['), html.indexOf('var LOGIN_SCENE_TIMER=null;'));
-assert.equal((classicSceneBlock.match(/"heading":/g)||[]).length, 6, 'login screenplay pool must contain all six supplied classic scene headings');
-assert.equal((classicSceneBlock.match(/"excerpt":/g)||[]).length, 6, 'login screenplay pool must contain all six supplied classic screenplay excerpts');
-assert.ok((classicSceneBlock.match(/"title":/g)||[]).length===6 && css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'six login scenes must be attributed and the split-screen copy must use the requested labels without a forgotten-password control');
+assert.equal((classicSceneBlock.match(/"heading":/g)||[]).length, 0, 'login screenplay samples must not be duplicated in the HTML source');
+assert.equal(screenplayLibrary.scenes.length, 20, 'the unified screenplay library must contain twenty complete scene samples');
+assert.equal(new Set(screenplayLibrary.scenes.map(scene => scene.title)).size, 13, 'the unified screenplay library must contain thirteen films');
+assert.ok(!screenplayLibrary.scenes.some(scene => scene.title === '《卧虎藏龙》'), 'the unified screenplay library must exclude 《卧虎藏龙》');
+assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《阳光灿烂的日子》'].every(title => screenplayLibrary.scenes.some(scene => scene.title === title)), 'all five retained legacy films must be migrated into the unified JSON library');
+assert.equal(screenplayLibrary.scenes.filter(scene => scene.writer).length, 15, 'all screenplay excerpts with supplied writer credits must retain their attribution');
+assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('admin-user-search') && html.includes('root.querySelectorAll(".admin-user")'), 'admin account and quota management must provide live client-side search');
 assert.ok(worker.includes('estimatedMaxUsers') && worker.includes('estimatedRemainingUsers') && worker.includes('registrationUsePercent') && worker.includes('account_data_bytes'), 'admin metrics must expose storage-based registration capacity and remaining estimated users');
