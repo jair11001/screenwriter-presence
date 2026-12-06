@@ -33,3 +33,9 @@
 
 /data/achievement-awards.json
   Cache-Control: public, max-age=300, s-maxage=300, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=86400, s-maxage=86400
+
+/og-image.svg
+  Cache-Control: public, max-age=86400, s-maxage=86400
