@@ -669,7 +669,7 @@ try {
   await page.waitForSelector('#s-production:not([hidden]) [data-wb-project]', { timeout: 15_000 })
   await page.waitForFunction(() => !!WB_CONFIG_CACHE.production && Object.keys(WB_CONFIG_CACHE.production.projectTemplates).length >= 15,
     { timeout: 5_000 })
-  assert.equal(WB_COMMON_TEMPLATES.length, 32, 'production must load the complete external common template library')
+  assert.equal(await page.evaluate(() => WB_COMMON_TEMPLATES.length), 32, 'production must load the complete external common template library')
   await page.setViewportSize({ width: 390, height: 844 })
   const productionMobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }))
   assert.ok(productionMobileWidth.page <= productionMobileWidth.viewport + 1, 'production workspace must not create page-level horizontal overflow on mobile')
@@ -741,8 +741,8 @@ try {
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
   await page.waitForFunction(() => !!WB_CONFIG_CACHE.pitch && WB_CONFIG_CACHE.pitch.tracks.length === 16,
     { timeout: 5_000 })
-  assert.equal(PITCH_FIELDS.length, 44, 'pitch workspace must load all external material fields')
-  assert.equal(Object.keys(PITCH_ORGS).length, 6, 'pitch workspace must load all external organization records')
+  assert.equal(await page.evaluate(() => PITCH_FIELDS.length), 44, 'pitch workspace must load all external material fields')
+  assert.equal(await page.evaluate(() => Object.keys(PITCH_ORGS).length), 6, 'pitch workspace must load all external organization records')
   await page.setViewportSize({ width: 390, height: 844 })
   const pitchMobileWidth = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, page: document.documentElement.scrollWidth }))
   assert.ok(pitchMobileWidth.page <= pitchMobileWidth.viewport + 1, 'pitch workspace must not create page-level horizontal overflow on mobile')
