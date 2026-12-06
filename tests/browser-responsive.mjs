@@ -346,6 +346,7 @@ try {
   // Saved production and pitch workspaces must become typed project-archive
   // entries and route back to their own work areas, not the screenplay editor.
   await page.evaluate(async () => {
+    const originalConfirm = window.confirm
     window.confirm = () => true
     wbData.production = {
       sheets: [{ id: 'qa-production-sheet', projectName: '制片归档测试', category: '电影',
@@ -359,6 +360,7 @@ try {
     wbData.pitch = { target: '', track: '', projectTitle: '创投归档测试',
       fields: { synopsis: 'QA synopsis' }, archiveSavedAt: '', archiveTitle: '' }
     await wbSave('pitch', true)
+    window.confirm = originalConfirm
   })
   await page.evaluate(() => loadHome())
   await page.waitForSelector('[data-special="production"]', { timeout: 5_000 })
@@ -377,11 +379,9 @@ try {
   await page.waitForFunction(() => document.querySelector('#pitch-content')?.textContent.includes('创投归档测试'))
 
   // A storyboard project opens directly in the storyboard workspace.
-  await page.evaluate(() => {
-    qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
-      project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString() })
-  })
+  qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
+    project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString() })
   await page.evaluate(() => toHome())
   await page.waitForSelector('#s-home:not([hidden])')
   await page.waitForSelector('[data-o="qa-storyboard-project"]', { timeout: 5_000 })
@@ -390,6 +390,7 @@ try {
   assert.equal(await page.locator('#sb-project').inputValue(), 'qa-storyboard-project',
     'archived storyboard project must be selected on direct entry')
   await page.waitForFunction(() => document.querySelector('#sb-project-title')?.textContent === '归档分镜项目')
+  await page.evaluate(() => toHome())
 
   // A newly opened project exposes virtual templates only. Merely opening and
   // leaving an empty template must not create a database row or local draft.
@@ -406,6 +407,12 @@ try {
     console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
     throw new Error('Project creation did not enter the editor; inspect isolated API and browser diagnostics.')
   })
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])')
+  await page.locator('[data-o="qa-project"]').click()
+  await page.waitForSelector('#s-edit:not([hidden])', { timeout: 5_000 })
+  assert.equal(await page.locator('#s-storyboard').isVisible(), false,
+    'ordinary script project archive entries must remain in the screenplay editor')
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
   await page.locator('#mats .mt').filter({ hasText: '选题策划' }).click()
   await page.waitForFunction(() => Array.from(document.querySelectorAll('#pa label')).some(node => node.textContent.trim() === '本期选题与具体内容'))
