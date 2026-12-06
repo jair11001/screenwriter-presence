@@ -470,7 +470,7 @@ function renderScreenwritingLibrary(data){
  var active="policy";
  function applySearch(){
   var q=search.value.trim().toLowerCase(),panel=panels[active],items=panel.querySelectorAll("[data-search]"),shown=0;
-  items.forEach(function(item){var match=!q||item.dataset.search.indexOf(q)>=0;item.hidden=!match;if(match&&item.matches(".library-policy-card,.library-book,.library-writer,.library-module-card"))shown++});
+  items.forEach(function(item){var match=!q||item.dataset.search.indexOf(q)>=0;item.hidden=!match;if(match&&item.matches(".library-policy-card,.library-book,.library-writer,.library-module-card,.film-knowledge-entry"))shown++});
   panel.querySelectorAll(".library-category-block,.library-writer-group").forEach(function(group){var visible=group.querySelectorAll(".library-policy-card:not([hidden]),.library-writer:not([hidden]),.library-module-card:not([hidden])").length;group.hidden=!!q&&!visible});
   resultCount.hidden=!q;resultCount.textContent=q?"找到 "+shown+" 项匹配资料":"";
   var empty=panel.querySelector(".library-empty");if(!shown){if(!empty){empty=document.createElement("p");empty.className="library-empty";empty.textContent="没有找到匹配资料，请调整关键词。";panel.appendChild(empty)}}else if(empty)empty.remove();
