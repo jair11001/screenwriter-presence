@@ -816,7 +816,9 @@ function wbColumnHint(column,template,category){
 }
 function wbExportMatrix(sheet,template){
  var cols=template.cols||[],rows=[
+  ["项目名称",sheet.projectName||sheet.name||"","项目类别",sheet.projectType||sheet.category||""],
   ["填表日期",sheet.date||"","编制人/部门",sheet.preparedBy||""],
+  [],
   [],
   cols.map(function(column){return column[1]}),
   cols.map(function(column){return wbColumnHint(column,template,sheet.category)})
@@ -827,13 +829,13 @@ function wbExportMatrix(sheet,template){
   var total=data.reduce(function(sum,row){var col=cols.find(function(column){return column[2]==="calc"});return sum+(col?wbCalcValue(row,col):0)},0);
   rows.push(cols.map(function(column,index){return index===0?"预算合计":column[2]==="calc"?total:""}))
  }
- return{rows:rows,dataCount:data.length,headerIndex:2,guidanceIndex:3,dataStart:4}
+ return{rows:rows,dataCount:data.length,headerIndex:4,guidanceIndex:5,dataStart:6}
 }
 function wbDownloadImage(sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
  var matrix=wbExportMatrix(sheet,template),columns=template.cols||[],rows=matrix.rows,cellWidth=190,pad=20,wrapSize=15;
  var wrapped=rows.map(function(row){return columns.map(function(col,index){var chars=Array.from(String(row[index]==null?"":row[index])),lines=[];while(chars.length)lines.push(chars.splice(0,wrapSize).join(""));return lines.length?lines:[""]})});
- var heights=wrapped.map(function(row,ri){return ri<4?34:Math.max(42,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+78+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
+ var heights=wrapped.map(function(row,ri){return ri<6?34:Math.max(42,Math.max.apply(null,row.map(function(lines){return lines.length}))*16+18)}),height=pad*2+78+heights.reduce(function(a,b){return a+b},0),width=columns.length*cellWidth+pad*2;
  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'"><rect width="100%" height="100%" fill="#101612"/><text x="'+pad+'" y="30" fill="#d8bb83" font-size="20" font-family="sans-serif">'+esc(sheet.name||template.name)+'</text><text x="'+pad+'" y="53" fill="#a8b0a7" font-size="11" font-family="sans-serif">'+esc("填表日期："+(sheet.date||"未填写")+" · 编制人/部门："+(sheet.preparedBy||"未填写"))+'</text>';
  var y=pad+68;wrapped.forEach(function(row,ri){row.forEach(function(lines,ci){var x=pad+ci*cellWidth,head=ri===matrix.headerIndex,guide=ri===matrix.guidanceIndex,fill=head?"#26382d":guide?"#202a23":"#18221b",stroke="#3a493d";svg+='<rect x="'+x+'" y="'+y+'" width="'+cellWidth+'" height="'+heights[ri]+'" fill="'+fill+'" stroke="'+stroke+'"/>';lines.forEach(function(line,li){svg+='<text x="'+(x+10)+'" y="'+(y+19+li*16)+'" fill="'+(head?"#e3c88f":guide?"#a8b0a7":"#e4e8e1")+'" font-size="'+(guide?10:12)+'" font-family="sans-serif">'+esc(line)+'</text>'})});y+=heights[ri]});
  svg+='</svg>';wbDownloadFile((sheet.name||template.name)+".svg","image/svg+xml;charset=utf-8",svg)
@@ -869,7 +871,7 @@ function wbDownloadCsv(sheet){
 }
 function wbPrintTable(sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
- var matrix=wbExportMatrix(sheet,template),rows=matrix.rows,meta=rows.slice(0,3),header=rows[matrix.headerIndex],guidance=rows[matrix.guidanceIndex],body=rows.slice(matrix.dataStart);
+ var matrix=wbExportMatrix(sheet,template),rows=matrix.rows,meta=rows.slice(0,matrix.headerIndex).filter(function(row){return row.some(function(value){return String(value==null?"":value).trim()})}),header=rows[matrix.headerIndex],guidance=rows[matrix.guidanceIndex],body=rows.slice(matrix.dataStart);
  var metaHtml=meta.map(function(row){return'<p>'+row.map(function(value){return'<span>'+esc(value)+'</span>'}).join("　")+'</p>'}).join("");
  var html='<section class="wb-print-page"><h1>'+esc(sheet.name||template.name)+'</h1><div class="wb-print-meta">'+metaHtml+'</div><table><thead><tr>'+header.map(function(value){return"<th>"+esc(value)+"</th>"}).join("")+'</tr></thead><tbody><tr class="wb-print-guidance">'+guidance.map(function(value){return"<td>"+esc(value)+"</td>"}).join("")+'</tr>'+body.map(function(row){return"<tr>"+template.cols.map(function(col,index){return"<td>"+esc(row[index]==null?"":row[index])+"</td>"}).join("")+"</tr>"}).join("")+'</tbody></table></section>';
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML=html;document.body.appendChild(box);window.print();box.remove()
