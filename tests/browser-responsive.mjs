@@ -751,14 +751,14 @@ try {
   await page.locator('#sb-layout-mode').selectOption('normal')
   await page.locator('#sb-open').click()
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
-  assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-scene').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场次','内外景','地点','时间','画幅','帧率'], 'first storyboard row must be the six-field scene bar')
   await page.locator('#sb-add').click()
   await page.waitForTimeout(1_200)
   assert.equal(qaState.materialCreates.length, 1, 'empty storyboard rows must not create a cloud material')
   assert.equal(await page.locator('#sb-rows .sb-scene').count(), 1, 'a new storyboard must begin with one scene bar')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').count(), 1, 'adding a shot must create one normal storyboard row')
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','景别','运动方式','角度','画面内容','光线','声音','备注'], 'normal storyboard must include scene number before shot number')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="场号"]').inputValue(), '1')
   assert.equal(await page.locator('#sb-rows .sb-shot-entry [aria-label="镜号"]').inputValue(), '01')
@@ -803,7 +803,21 @@ try {
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].type, 'scene')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][0].values[2], '旧矿区外沿', 'scene details must persist with the scene bar')
   assert.equal(qaState.materialCreates[1].body.contentJson.l[0][1].values[5], '镜头内容 QA', 'shot content must map to the correct normal field')
-  assert.deepEqual(await page.locator('#sb-export-format option').evaluateAll(nodes => nodes.map(node => node.value)), ['xlsx','pdf','docx'], 'storyboard export must offer table, PDF and Word formats')
+  assert.equal(await page.locator('#sb-export-format').count(), 0, 'storyboard export format must not occupy permanent toolbar space')
+  await page.evaluate(() => { window.__sbPrintCalled = false; window.print = () => { window.__sbPrintCalled = true } })
+  const [xlsxDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    (async () => { await page.locator('#sb-export').click(); await page.locator('[data-sb-export-format="xlsx"]').click() })(),
+  ])
+  assert.match(xlsxDownload.suggestedFilename(), /\.xlsx$/, 'Excel export must produce a downloadable workbook')
+  const [wordDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    (async () => { await page.locator('#sb-export').click(); await page.locator('[data-sb-export-format="docx"]').click() })(),
+  ])
+  assert.match(wordDownload.suggestedFilename(), /\.docx$/, 'Word export must produce a downloadable document')
+  await page.locator('#sb-export').click()
+  await page.locator('[data-sb-export-format="pdf"]').click()
+  assert.equal(await page.evaluate(() => window.__sbPrintCalled), true, 'PDF export must invoke the browser print flow')
   let storyboardSavePrompt = ''
   page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sb-version').click()
@@ -821,7 +835,7 @@ try {
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 15_000 })
   await page.locator('#sb-add').click()
   assert.equal(await page.locator('#sb-rows .sb-shot-entry .sb-cell').count(), 23, 'industrial storyboard must expose all 23 specified shot fields, including scene number and shot number')
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
   await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
