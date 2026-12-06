@@ -509,7 +509,7 @@ app.patch('/api/episodes/:id', async c => {
   return c.json({episode:rows[0]})
 })
 app.get('/api/projects/:id/structure-summary', async c => {
-  const rows=await sqlFor(c.env)`select e.id,e.episode_number,e.title,e.target_words,e.duration_seconds,count(s.id)::int as scenes_count,coalesce(sum(char_length(regexp_replace(coalesce(s.plain_text,''), E'\\s+', '', 'g'))),0)::int as actual_words from episodes e left join scenes s on s.episode_id=e.id join projects p on p.id=e.project_id where e.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null group by e.id order by e.sort_order,e.episode_number`
+  const rows=await sqlFor(c.env)`select e.id,e.episode_number,e.title,e.target_words,e.duration_seconds,count(s.id)::int as scenes_count,coalesce(sum(char_length(regexp_replace(coalesce(s.plain_text,''), E'\s+', '', 'g'))),0)::int as actual_words from episodes e left join scenes s on s.episode_id=e.id join projects p on p.id=e.project_id where e.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null group by e.id order by e.sort_order,e.episode_number`
   const episodes=rows as Array<{target_words:number;actual_words:number;scenes_count:number}>
   const totals=episodes.reduce((acc,ep)=>({target_words:acc.target_words+Number(ep.target_words??0),actual_words:acc.actual_words+Number(ep.actual_words??0),scenes_count:acc.scenes_count+Number(ep.scenes_count??0)}),{target_words:0,actual_words:0,scenes_count:0})
   return c.json({episodes,totals})
