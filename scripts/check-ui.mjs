@@ -257,8 +257,8 @@ assert.ok(browserTest.includes('empty template must not create a database materi
 assert.ok(workerTests.includes('Lazy project template test passed') && workerTests.includes('Atomic material creation test passed'), 'Worker API tests must cover virtual template listing and first-write atomic creation')
 
 assert.ok(html.includes('class="wb-guidance-row"') && html.includes('function wbColumnHint(column,template,category)') && !html.includes('placeholder="提示：填写') && !html.includes('当前工作表<select') && html.includes('type="date" data-meta="date"'), "production must show one field-specific guidance row, avoid repeated placeholders and expose a date picker")
-const pitchTrackSource = html.slice(html.indexOf('var PITCH_TRACKS='), html.indexOf('function pitchTrack()', html.indexOf('var PITCH_TRACKS=')))
-const pitchTracks = vm.runInNewContext(pitchTrackSource + ';PITCH_TRACKS')
+const pitchConfigurationForAssertions = JSON.parse(await readFile(new URL('../public/data/pitch-config.json', import.meta.url), 'utf8'))
+const pitchTracks = pitchConfigurationForAssertions.tracks
 assert.equal(pitchTracks.length, 16, 'pitch workspace must provide sixteen distinct program and submission categories')
 assert.ok(pitchTracks.some(x => x.value === 'FIRST纪录片实验室' && x.optional.includes('documentaryStatement') && x.required.length === 0), 'documentary lab must use a tailored recommendation list without invented mandatory limits')
 assert.ok(pitchTracks.some(x => x.value === 'BJIFF制作中项目单元' && x.provisional && x.required.length === 0), '2027 BJIFF fields must remain provisional until the official application page confirms them')
@@ -266,8 +266,7 @@ assert.ok(pitchTracks.some(x => x.value === 'SIFF制作中项目' && x.required.
 assert.ok(pitchTracks.some(x => x.value === '金鸡创投制作中项目（WIP）' && x.required.includes('filing') && x.required.includes('progress')), 'Golden Rooster WIP must include clip, progress and permit materials')
 assert.ok(pitchTracks.some(x => x.value === '海南岛国际电影节·青椰计划' && x.required.includes('shortFilmScript') && x.required.includes('longFeatureOutline')), 'Qingye must distinguish the short-film application and long-feature concept')
 assert.ok(pitchTracks.some(x => x.value === '全国青年剧作计划（2026）'), 'national youth screenplay solicitation must be classified separately from project markets')
-const pitchOrgSource = html.slice(html.indexOf('var PITCH_ORGS='), html.indexOf('var PITCH_TRACKS='))
-const pitchOrgs = vm.runInNewContext(pitchOrgSource + ';PITCH_ORGS')
+const pitchOrgs = pitchConfigurationForAssertions.organizations
 assert.equal(Object.keys(pitchOrgs).length, 6, 'pitch directory must cover six official program brands')
 assert.ok(html.includes('function pitchVisibleFields(state)') && html.includes('var general=!state.target') && html.includes('>通用材料</h3>') && html.includes('申报材料</h3>'), 'pitch form must switch exclusively between general and category-specific material templates')
 assert.ok(html.includes('pitchVisibleFields(state).filter'), 'Word and PDF exports must include only filled fields for the selected category')
