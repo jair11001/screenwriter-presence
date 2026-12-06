@@ -1948,7 +1948,7 @@ pa.addEventListener("keydown",function(e){if(ime(e))return;var mod=e.metaKey||e.
  if(k=="Tab"){e.preventDefault();var ks=T.map(function(t){return t[1]}),i=ks.indexOf(p.dataset.t||"");setT(p,ks[(i+(e.shiftKey?ks.length-1:1))%ks.length])}
  else if(k=="Enter"){e.preventDefault();doEnter(p,e.shiftKey)}
  else if(mod&&/^[1-6]$/.test(k)){e.preventDefault();setT(p,T[+k-1][1])}});
-function stats(){var c=Math.max(0,pa.innerText.replace(/\s/g,"").length-hl2());$("fw").textContent=c+" 字";meter();if(ST.kind=="script"&&SCRIPT_ACTIVE.paged)reflow();else $("fp").textContent=""}
+function stats(){var c;if(ST.kind==="script")c=Math.max(0,pa.innerText.replace(/\s/g,"").length-hl2());else{c=0;pa.querySelectorAll('[contenteditable="true"],input[data-field],textarea[data-field],select[data-field]').forEach(function(e){var v=e.matches("input,select,textarea")?e.value:e.textContent;c+=String(v||"").replace(/\s/g,"").length})}$("fw").textContent=c+" 字";meter();if(ST.kind=="script"&&SCRIPT_ACTIVE.paged)reflow();else $("fp").textContent=""}
 /* 右侧面板 */
 function tabP(k){ST.pane=k;[].forEach.call($("pt").children,function(b){b.classList.toggle("on",b.dataset.p==k)});({scn:scenes,pgs:pagesPane,ast:assist,ver:vers})[k]()}
 $("pt").onclick=function(e){if(e.target.dataset.p)tabP(e.target.dataset.p)};
@@ -2189,8 +2189,8 @@ adVisual:function(){return '<div class="g2">'+F("构图与景别","画面构图�
 adSound:function(){return '<div class="g2">'+F("音乐方向","音乐类型、情绪、节奏及使用位置")+F("声音标识","品牌声音、声音 Logo 或具有辨识度的听觉元素")+F("音效设计","动作音效、环境声及产品使用声音","w")+F("对白与旁白","人物对白、口播、旁白及信息重点")+F("混音与交付","声音层次、响度、音轨及交付规格")+"</div>"+LS("note",2,"＋ 添加声音设计项")}};
 function meter(){
  if(!["synopsis","logline","submission"].includes(ST.kind))return;
- var n=0;if(ST.kind==="synopsis")pa.querySelectorAll(".sy [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
- else pa.querySelectorAll(".fd [contenteditable]").forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
+ var n=0;if(ST.kind==="synopsis")pa.querySelectorAll('.sy [contenteditable="true"]').forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
+ else pa.querySelectorAll('.fd [contenteditable="true"]').forEach(function(e){n+=e.textContent.replace(/\s/g,"").length});
  var m=pa.querySelector(".meter");if(m){m.querySelector("b").textContent=n;var max=ST.kind==="logline"?120:ST.kind==="submission"?500:1500;m.style.setProperty("--w",Math.min(100,n/max*100)+"%")}
 }
 pa.addEventListener("click",function(e){
