@@ -205,7 +205,7 @@ try {
   await page.locator('#sb-open').click()
   await page.waitForSelector('#sb-work:not([hidden])', { timeout: 20_000 })
   await page.locator('#sb-add').click()
-  assert.deepEqual(await page.locator('#sb-rows .sb-shot').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
+  assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['镜号','景别','运动方式','角度','画面内容','光线','声音','备注'], 'storyboard strip must expose eight requested fields in order')
   await page.locator('#sb-rows [aria-label="角度"]').fill('平视')
   await page.locator('#sb-rows [aria-label="画面内容"]').fill('生产 QA 镜头内容')
