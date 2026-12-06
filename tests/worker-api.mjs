@@ -26,6 +26,7 @@ const plotQueries = []
 const plotSql = async (strings, ...values) => {
   const query = strings.join('?')
   if (query.includes('select email,role,status,token_version from users')) return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+  if (query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)')) return [{project_limit:3,referral_reward_count:0,role:'user',project_count:1}]
   plotQueries.push({ query, values })
   if (query.includes('select id from projects')) return [{ id: projectId }]
   if (query.includes('select (select count(*) from characters')) return [{ characters: 1, scenes: 3 }]
@@ -48,47 +49,12 @@ assert.deepEqual(plotQueries[2].values.slice(0, 7), [projectId, '人物失踪的
 assert.ok(plotQueries.every(({ query }) => !query.includes('${c.req.param')))
 console.log('Worker API test passed: plot-thread creation binds project, owner, and title values.')
 
-// Exercise the atomic restore route: snapshot and update must share one SQL statement.
-let restoreQuery, cleanupQuery
-const restoreSql = async (strings, ...values) => {
-  const query = strings.join('?')
-  if (query.includes('select email,role,status,token_version from users')) return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
-  if (query.includes('with target_revision as')) {
-    restoreQuery = { query, values }
-    return [{
-      id: 'material-id', material_type: '文学剧本', title: '测试材料',
-      content_json: { type: 'doc', content: [] }, plain_text: '历史版本内容',
-      target_min_words: null, target_max_words: null, status: '进行中', updated_at: '2026-12-04T01:03:00.000Z',
-    }]
-  }
-  if (query.includes('select project_id,material_id,version_label from document_revisions')) return [{ project_id: projectId, material_id:'material-id', version_label: '第一稿' }]
-  if (query.includes('select material_type from creative_materials')) return [{material_type:'文学剧本'}]
-  if (query.includes('delete from document_revisions')) { cleanupQuery = { query, values }; return [] }
-  throw new Error(`Unexpected restore SQL: ${query}`)
-}
-const restoreResponse = await app.request('/api/revisions/revision-id/restore', {
-  method: 'POST', headers: authHeaders, body: JSON.stringify({ expectedUpdatedAt: updatedAt }),
-}, { ...envBase, __testSql: restoreSql })
-assert.equal(restoreResponse.status, 200)
-const restoreBody = await restoreResponse.json()
-assert.equal(restoreBody.snapshotCreated, true)
-assert.equal(restoreBody.restoredFrom, '第一稿')
-assert.equal(restoreBody.historyLimit, 2)
-assert.ok(cleanupQuery.query.includes('limit 2'), 'restore must retain only two project revisions')
-assert.ok(restoreQuery.query.includes('恢复前自动快照'))
-assert.ok(restoreQuery.query.includes('for update of m'))
-assert.ok(restoreQuery.query.includes('updated_at=?::timestamptz'))
-assert.ok(restoreQuery.values.includes(updatedAt), 'restore must bind the expected current updated_at')
-assert.ok(restoreQuery.query.includes('insert into document_revisions'))
-assert.ok(restoreQuery.query.includes('update creative_materials'))
-assert.ok(restoreQuery.query.includes("r.created_at >= now() - interval '30 days'"), 'restore must reject expired revisions')
-console.log('Worker API test passed: restore snapshots current content and enforces optimistic concurrency.')
-
-const missingTokenResponse = await app.request('/api/revisions/revision-id/restore', {
-  method: 'POST', headers: authHeaders, body: JSON.stringify({}),
-}, { ...envBase, __testSql: restoreSql })
-assert.equal(missingTokenResponse.status, 400)
-console.log('Worker API test passed: restore rejects requests without a current-version token.')
+// Historical records are read-only: both direct restore endpoints are removed.
+const removedMaterialRestore=await app.request('/api/revisions/revision-id/restore',{method:'POST',headers:authHeaders,body:JSON.stringify({expectedUpdatedAt:updatedAt})},{...envBase,__testSql:plotSql})
+assert.equal(removedMaterialRestore.status,404,'material history must not expose a restore endpoint')
+const removedWorkbenchRestore=await app.request('/api/workbench-tools/pitch/restore',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:plotSql})
+assert.equal(removedWorkbenchRestore.status,404,'workbench history must not expose a restore endpoint')
+console.log('Worker API test passed: historical records are read-only and cannot overwrite current content.')
 
 // Revision history is bounded by both the project-wide count and the 30-day age limit.
 let revisionListQuery, revisionExpiryCleanup
@@ -121,9 +87,9 @@ let revisionCreateQueries=[]
 const revisionCreateSql=async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
-  if(query.includes('select m.id,m.project_id,m.material_type,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,material_type:'电影剧本',content_json:{type:'doc',content:[]},plain_text:'新内容'}]
-  if(query.includes('select coalesce(max(revision_number),0)+1'))return [{next:3}]
-  if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:'新稿',revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
+  if(query.includes('select m.id,m.project_id,m.material_type,m.title,m.content_json,m.plain_text'))return [{id:'material-id',project_id:projectId,material_type:'电影剧本',title:'人物小传',content_json:{type:'doc',content:[]},plain_text:'新内容'}]
+  if(query.includes('update creative_materials set revision_counter=revision_counter+1'))return [{revision_counter:3}]
+  if(query.includes('insert into document_revisions'))return [{id:'new-revision',version_label:values[2],revision_number:3,plain_text:'新内容',change_note:'',created_at:updatedAt}]
   if(query.includes('delete from document_revisions')){revisionCreateQueries.push({query,values});return []}
   throw new Error('Unexpected revision create SQL: '+query)
 }
@@ -131,12 +97,43 @@ const revisionCreateResponse=await app.request('/api/materials/material-id/revis
   method:'POST',headers:authHeaders,body:JSON.stringify({label:'新稿',changeNote:'新增版本'}),
 },{...envBase,__testSql:revisionCreateSql})
 assert.equal(revisionCreateResponse.status,201,'creating a new revision must succeed')
+const revisionCreateBody=await revisionCreateResponse.json()
+const generatedHistoryName=revisionCreateBody.revision.version_label
+assert.ok(generatedHistoryName.startsWith('第3版(') && generatedHistoryName.endsWith(')人物小传-剧本'),'material history names must include version, timestamp, material title and category')
+const generatedHistoryTime=generatedHistoryName.slice('第3版('.length,generatedHistoryName.indexOf(')'))
+assert.equal(generatedHistoryTime.length,16,'history timestamp must use YYYY.MM.DD-HH:MM')
+assert.equal(generatedHistoryTime[4],'.')
+assert.equal(generatedHistoryTime[10],'-')
+assert.equal(generatedHistoryTime[13],':')
 assert.equal(revisionCreateQueries.length,2,'create must expire old rows and then prune excess project history')
 assert.ok(revisionCreateQueries[0].query.includes("created_at < now() - interval '30 days'"),'create must remove expired history first')
 assert.ok(revisionCreateQueries[1].query.includes('id not in'),'create must delete history beyond the project-wide cap')
 assert.ok(revisionCreateQueries[1].query.includes('limit 2'),'create must keep only the newest two project versions')
 console.log('Worker API test passed: each new version expires old records and prunes the project to two.')
 
+
+// At quota, new screenplay blocks and storyboard rows are blocked server-side, while editing existing records remains available.
+const quotaPatchSql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+ if(query.includes('select m.material_type,m.content_json,m.plain_text'))return [{material_type:'文学剧本',content_json:{v:2,k:'script',b:[['','已有场景']]},plain_text:'已有场景'}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
+ if(query.includes('update creative_materials m set content_json='))return [{id:'material-id',target_min_words:null,target_max_words:null,updated_at:updatedAt}]
+ throw new Error('Unexpected quota patch SQL: '+query)
+}
+const blockedScriptScene=await app.request('/api/materials/material-id',{method:'PATCH',headers:authHeaders,body:JSON.stringify({contentJson:{v:2,k:'script',b:[['','已有场景'],['','新增场景']]},plainText:'已有场景\n新增场景'})},{...envBase,__testSql:quotaPatchSql})
+assert.equal(blockedScriptScene.status,403,'accounts at quota must not add screenplay scene blocks')
+assert.equal((await blockedScriptScene.json()).code,'PROJECT_LIMIT')
+const blockedStoryboardShot=await app.request('/api/materials/material-id',{method:'PATCH',headers:authHeaders,body:JSON.stringify({contentJson:{v:4,k:'storyboard',l:[[{type:'scene',values:['1']},{type:'shot',values:['1','01']},{type:'shot',values:['1','02']}]]},plainText:'分镜头'})},{...envBase,__testSql:async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+ if(query.includes('select m.material_type,m.content_json,m.plain_text'))return [{material_type:'分镜头创作',content_json:{v:4,k:'storyboard',l:[[{type:'scene',values:['1']},{type:'shot',values:['1','01']}]]},plain_text:'已有分镜头'}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
+ throw new Error('Unexpected storyboard quota SQL: '+query)
+}})
+assert.equal(blockedStoryboardShot.status,403,'accounts at quota must not add storyboard shot rows')
+const editedExistingScript=await app.request('/api/materials/material-id',{method:'PATCH',headers:authHeaders,body:JSON.stringify({contentJson:{v:2,k:'script',b:[['','修改已有场景']]},plainText:'修改已有场景'})},{...envBase,__testSql:quotaPatchSql})
+assert.equal(editedExistingScript.status,200,'accounts at quota may continue editing existing content')
 
 const malformedTokenResponse = await app.request('/api/projects', {
   headers: { authorization: 'Bearer not.a.valid.jwt' },
@@ -388,11 +385,33 @@ const quotaSql=async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if(query.includes('with locked_user as'))return []
+  if(query.includes('select id from projects'))return [{id:projectId}]
+  if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
   throw new Error('Unexpected quota SQL: '+query)
 }
 const quotaResponse=await app.request('/api/projects',{method:'POST',headers:authHeaders,body:JSON.stringify({title:'超额项目',projectType:'电影'})},{...envBase,__testSql:quotaSql})
 assert.equal(quotaResponse.status,403,'project creation must enforce the account project quota')
 assert.equal((await quotaResponse.json()).code,'PROJECT_LIMIT')
+const quotaContentResponse=await app.request('/api/projects/'+projectId+'/materials',{method:'POST',headers:authHeaders,body:JSON.stringify({materialType:'文学剧本',title:'新剧本'})},{...envBase,__testSql:quotaSql})
+assert.equal(quotaContentResponse.status,403,'accounts at quota must not create new screenplay materials')
+const quotaContentBody=await quotaContentResponse.json()
+assert.equal(quotaContentBody.code,'PROJECT_LIMIT')
+assert.equal(quotaContentBody.canInvite,true,'ordinary accounts below six projects can still invite a new user')
+assert.ok(quotaContentBody.error.includes('邀请好友'),'the quota message must explain the invitation path')
+
+const sixQuotaSql=async(strings,...values)=>{
+  const query=strings.join('?')
+  if(query.includes('select email,role,status,token_version from users'))return [{email:'2301659986@qq.com',role:'admin',status:'active',token_version:0}]
+  if(query.includes('with locked_user as'))return []
+  if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:6,referral_reward_count:0,role:'admin',project_count:6}]
+  throw new Error('Unexpected six-project quota SQL: '+query)
+}
+const sixQuotaResponse=await app.request('/api/projects',{method:'POST',headers:adminHeaders,body:JSON.stringify({title:'第七个项目',projectType:'电影'})},{...envBase,__testSql:sixQuotaSql})
+assert.equal(sixQuotaResponse.status,403)
+const sixQuotaBody=await sixQuotaResponse.json()
+assert.equal(sixQuotaBody.canInvite,false,'six-project accounts must not be prompted to invite more users')
+assert.ok(sixQuotaBody.error.includes('导出备份')&&sixQuotaBody.error.includes('删除一个已有项目'),'six-project accounts must be told to export and delete a project')
+
 const kickedTokenResponse=await app.request('/api/projects',{headers:authHeaders},{...envBase,__testSql:async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{role:'user',status:'active',token_version:1}]
@@ -417,10 +436,12 @@ const workbenchSql=async(strings,...values)=>{
  const query=strings.join('?')
  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('select payload,to_char(updated_at')){workbenchRead={query,values};return [{payload:{sheets:[{id:'sheet-1',title:'电影预算表'}]},updated_at:updatedAt}]}
+ if(query.includes('select payload from workbench_tool_data'))return [{payload:{sheets:[{id:'sheet-1',rows:[{}]}]}}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:1}]
  if(query.includes('delete from workbench_tool_revisions'))return []
- if(query.includes('select payload,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('select payload,revision_number,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},revision_number:2,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
- if(query.includes('insert into workbench_tool_revisions'))return [{created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('insert into workbench_tool_revisions'))return [{revision_number:3,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('insert into workbench_tool_data')){workbenchWrite={query,values};return [{payload:JSON.parse(values[2]),updated_at:updatedAt}]}
  throw new Error('Unexpected workbench SQL: '+query)
 }
@@ -439,6 +460,18 @@ const achievementPayload={records:{'golden-rooster':{edition:'第三十九届',c
 const achievementWrite=await app.request('/api/workbench-tools/achievements',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:achievementPayload})},{...envBase,__testSql:workbenchSql})
 assert.equal(achievementWrite.status,200)
 assert.deepEqual(JSON.parse(workbenchWrite.values[2]),achievementPayload)
+const wbQuotaSql=async(strings,...values)=>{
+ const query=strings.join('?')
+ if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
+ if(query.includes('select payload from workbench_tool_data'))return [{payload:{sheets:[{id:'sheet-1',templateId:'budget',rows:[{}]}]}}]
+ if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:3}]
+ throw new Error('Unexpected workbench quota SQL: '+query)
+}
+const blockedWorkbenchRow=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:{sheets:[{id:'sheet-1',templateId:'budget',rows:[{},{}]}]}})},{...envBase,__testSql:wbQuotaSql})
+assert.equal(blockedWorkbenchRow.status,403,'accounts at quota must not add production worksheet rows through the API')
+const blockedWorkbenchSheet=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:{sheets:[{id:'sheet-1',templateId:'budget',rows:[{}]},{id:'sheet-2',templateId:'call-sheet',rows:[{}]}]}})},{...envBase,__testSql:wbQuotaSql})
+assert.equal(blockedWorkbenchSheet.status,403,'accounts at quota must not add production worksheets through the API')
+
 const wbBad=await app.request('/api/workbench-tools/unknown',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
 assert.equal(wbBad.status,404,'unsupported workbench modules must be rejected')
 const wbInvalid=await app.request('/api/workbench-tools/pitch',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:[]})},{...envBase,__testSql:workbenchSql})
@@ -465,20 +498,21 @@ const workbenchHistorySql=async(strings,...values)=>{
  const query=strings.join('?')
  if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
  if(query.includes('delete from workbench_tool_revisions'))return []
- if(query.includes('select payload,to_char(created_at'))return [{payload:{projectTitle:'历史稿'},created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('select payload,revision_number,to_char(created_at'))return [{payload:{projectTitle:'历史稿'},revision_number:4,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
- if(query.includes('insert into workbench_tool_revisions'))return [{created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
+ if(query.includes('insert into workbench_tool_revisions')){assert.ok(query.includes('history_counter=history_counter+1'),'workbench version numbers must survive expiration cleanup');assert.ok(query.includes('greatest(excluded.revision_number,workbench_tool_revisions.revision_number+1)'),'workbench version numbers must remain monotonic when the active workspace row was cleared');return [{revision_number:5,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]}
  throw new Error('Unexpected workbench history SQL: '+query)
 }
 const wbHistory=await app.request('/api/workbench-tools/pitch/history',{headers:authHeaders},{...envBase,__testSql:workbenchHistorySql})
 assert.equal(wbHistory.status,200)
-assert.equal((await wbHistory.json()).historyLimit,1)
+const wbHistoryBody=await wbHistory.json()
+assert.equal(wbHistoryBody.historyLimit,1)
+assert.equal(wbHistoryBody.revision.revision_number,4,'workbench history must expose its monotonic version number')
 const wbCreateHistory=await app.request('/api/workbench-tools/pitch/history',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
 assert.equal(wbCreateHistory.status,201)
 const wbRestoreHistory=await app.request('/api/workbench-tools/pitch/restore',{method:'POST',headers:authHeaders,body:'{}'},{...envBase,__testSql:workbenchHistorySql})
-assert.equal(wbRestoreHistory.status,200)
-assert.equal((await wbRestoreHistory.json()).payload.projectTitle,'已恢复')
-console.log('Workbench history tests passed: one user-scoped snapshot, 30-day expiry and reversible restore.')
+assert.equal(wbRestoreHistory.status,404)
+console.log('Workbench history tests passed: one user-scoped read-only backup with a 30-day expiry.')
 
 // New projects expose template definitions without inserting empty material rows.
 // The first non-empty editor save creates the material and its body atomically.
@@ -520,6 +554,7 @@ const atomicMaterialSql=async(strings,...values)=>{
   const query=strings.join('?')
   if(query.includes('select email,role,status,token_version from users'))return [{email:'writer@example.com',role:'user',status:'active',token_version:0}]
   if(query.includes('select id from projects'))return [{id:projectId}]
+  if(query.includes('select u.project_limit,u.referral_reward_count,u.role,count(p.id)'))return [{project_limit:3,referral_reward_count:0,role:'user',project_count:1}]
   if(query.includes('insert into creative_materials(project_id,material_type,title,content_json,plain_text)')){
     atomicMaterialInsert={query,values}
     return [{id:'first-written-material',material_type:'文学剧本',title:'文学剧本',content_json:{v:2,k:'script',b:[['','第一次写入']]},plain_text:'第一次写入',target_min_words:null,target_max_words:null,status:'进行中',updated_at:updatedAt}]

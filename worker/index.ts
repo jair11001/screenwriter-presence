@@ -20,6 +20,24 @@ const configuredOrigins = (env: Env) => new Set([...(env.ALLOWED_ORIGINS ?? '').
 app.use('/api/*', (c, next) => cors({ origin: (origin, context) => origin && configuredOrigins(context.env).has(origin) ? origin : '', allowHeaders: ['Content-Type','Authorization'], allowMethods: ['GET','POST','PATCH','DELETE','OPTIONS'], maxAge: 86400 })(c, next))
 
 const sqlFor = (env: Env) => env.__testSql ?? neon(env.DATABASE_URL)
+function historyVersionLabel(number:number,at:Date,title:string,category:string){
+  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(at)
+  const values=Object.fromEntries(parts.map(part=>[part.type,part.value])) as Record<string,string>
+  const safeTitle=String(title||'未命名内容').split(String.fromCharCode(92)).join('-').split('/').join('-').split(':').join('-').split('*').join('-').split('?').join('-').split('<').join('-').split('>').join('-').split('|').join('-').split(String.fromCharCode(34)).join('-').replace(/\s+/g,' ').trim()||'未命名内容'
+  return `第${number}版(${values.year}.${values.month}.${values.day}-${values.hour}:${values.minute})${safeTitle}-${category}`
+}
+async function projectCreationQuotaResponse(c: any) {
+  const rows=await sqlFor(c.env)`select u.project_limit,u.referral_reward_count,u.role,count(p.id)::int as project_count from users u left join projects p on p.owner_id=u.id and p.deleted_at is null where u.id=${c.get('userId')} and u.deleted_at is null group by u.id`
+  const row=rows[0] as {project_limit:number;referral_reward_count:number;role:string;project_count:number}|undefined
+  if(!row)return c.json({error:'账户额度暂时无法读取，请稍后重试'},403)
+  const limit=Number(row.project_limit),count=Number(row.project_count)
+  if(count<limit)return null
+  const canInvite=c.get('role')!=='admin'&&limit<6&&Number(row.referral_reward_count)<3
+  const message=canInvite
+    ? '您的项目名额已用完。您可以先导出备份并删除已有项目，或邀请好友成功注册以增加额度。'
+    : '您的项目名额已用完。请先导出备份，再删除一个已有项目后继续创建内容。'
+  return c.json({error:message,code:'PROJECT_LIMIT',projectLimit:limit,projectCount:count,canInvite},403)
+}
 const enc = new TextEncoder()
 const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
 const TERMS_POLICY_VERSION = '2026-12-06-v1'
@@ -298,22 +316,15 @@ app.get('/api/workbench-tools/:toolKey/history', async c => {
   const toolKey=c.req.param('toolKey')
   if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
   await sqlFor(c.env)`delete from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at<=now()`
-  const rows=await sqlFor(c.env)`select payload,to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as created_at,to_char(expires_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as expires_at from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at>now() limit 1`
+  const rows=await sqlFor(c.env)`select payload,revision_number,to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as created_at,to_char(expires_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as expires_at from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at>now() limit 1`
   return c.json({revision:rows[0]??null,historyLimit:1,retentionDays:30})
 })
 app.post('/api/workbench-tools/:toolKey/history', async c => {
   const toolKey=c.req.param('toolKey')
   if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
-  const rows=await sqlFor(c.env)`insert into workbench_tool_revisions(user_id,tool_key,payload,created_at,expires_at) select user_id,tool_key,payload,now(),now()+interval '30 days' from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} on conflict(user_id,tool_key) do update set payload=excluded.payload,created_at=now(),expires_at=now()+interval '30 days' returning to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as created_at,to_char(expires_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as expires_at`
+    const rows=await sqlFor(c.env)`with source as (update workbench_tool_data set history_counter=history_counter+1 where user_id=${c.get('userId')} and tool_key=${toolKey} returning user_id,tool_key,payload,history_counter) insert into workbench_tool_revisions(user_id,tool_key,payload,revision_number,created_at,expires_at) select user_id,tool_key,payload,history_counter,now(),now()+interval '30 days' from source on conflict(user_id,tool_key) do update set payload=excluded.payload,revision_number=greatest(excluded.revision_number,workbench_tool_revisions.revision_number+1),created_at=now(),expires_at=now()+interval '30 days' returning revision_number,to_char(created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as created_at,to_char(expires_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as expires_at`
   if(!rows.length)return c.json({error:'当前没有可保存的工作区内容'},404)
   return c.json({revision:rows[0],historyLimit:1,retentionDays:30},201)
-})
-app.post('/api/workbench-tools/:toolKey/restore', async c => {
-  const toolKey=c.req.param('toolKey')
-  if(!['production','pitch'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
-  const rows=await sqlFor(c.env)`with current as materialized (select payload from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} for update), saved as materialized (select payload from workbench_tool_revisions where user_id=${c.get('userId')} and tool_key=${toolKey} and expires_at>now() for update), history as (insert into workbench_tool_revisions(user_id,tool_key,payload,created_at,expires_at) select ${c.get('userId')},${toolKey},current.payload,now(),now()+interval '30 days' from current,saved on conflict(user_id,tool_key) do update set payload=excluded.payload,created_at=now(),expires_at=now()+interval '30 days' returning user_id), updated as (update workbench_tool_data set payload=(select payload from saved),updated_at=now() where user_id=${c.get('userId')} and tool_key=${toolKey} and exists(select 1 from history) returning payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at) select * from updated`
-  if(!rows.length)return c.json({error:'历史版本不存在或已超过30天'},404)
-  return c.json({payload:rows[0].payload,updatedAt:rows[0].updated_at,historyLimit:1,retentionDays:30})
 })
 app.put('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
@@ -322,6 +333,22 @@ app.put('/api/workbench-tools/:toolKey', async c => {
   if(!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))return c.json({error:'保存内容必须是对象'},400)
   const encoded=JSON.stringify(body.payload)
   if(encoded.length>2000000)return c.json({error:'工作区内容不能超过 2 MB'},413)
+  if(toolKey!=='achievements'){
+    const existing=await sqlFor(c.env)`select payload from workbench_tool_data where user_id=${c.get('userId')} and tool_key=${toolKey} limit 1`
+    const quotaError=await projectCreationQuotaResponse(c)
+    if(quotaError){
+      if(!existing.length)return quotaError
+      if(toolKey==='production'){
+        const previous=(existing[0] as {payload?:Record<string,unknown>}).payload||{}
+        const oldSheets=Array.isArray(previous.sheets)?previous.sheets as Array<Record<string,unknown>>:[]
+        const newSheets=Array.isArray((body.payload as Record<string,unknown>).sheets)?(body.payload as {sheets:Array<Record<string,unknown>>}).sheets:[]
+        const oldById=new Map(oldSheets.map(sheet=>[String(sheet.id),sheet]))
+        const addedSheet=newSheets.some(sheet=>!oldById.has(String(sheet.id)))
+        const addedRows=newSheets.some(sheet=>{const prior=oldById.get(String(sheet.id));const oldRows=prior&&Array.isArray(prior.rows)?prior.rows.length:0;const nextRows=Array.isArray(sheet.rows)?sheet.rows.length:0;return nextRows>oldRows})
+        if(addedSheet||addedRows)return quotaError
+      }
+    }
+  }
   const rows=await sqlFor(c.env)`insert into workbench_tool_data(user_id,tool_key,payload,updated_at) values(${c.get('userId')},${toolKey},${encoded}::jsonb,now()) on conflict(user_id,tool_key) do update set payload=excluded.payload,updated_at=now() returning payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   return c.json({payload:rows[0].payload,updatedAt:rows[0].updated_at})
 })
@@ -348,7 +375,7 @@ app.post('/api/projects', async c => {
     where n.count < least(u.project_limit,10)
     returning id,title,project_type,status,target_words,created_at,updated_at
   ) select * from inserted`
-  if(!rows.length)return c.json({error:'已达到当前账户的项目数量上限，删除已有项目或联系管理员调整额度后可继续创建',code:'PROJECT_LIMIT'},403)
+  if(!rows.length){const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError;return c.json({error:'项目暂时无法创建，请稍后重试'},403)}
   const project=rows[0] as {id:string}
 
   return c.json({project},201)
@@ -393,6 +420,7 @@ app.post('/api/projects/:id/materials', async c => {
   const plainText=b.plainText??''
   const owned = await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'项目不存在'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   const rows = await sqlFor(c.env)`insert into creative_materials(project_id,material_type,title,content_json,plain_text) values(${c.req.param('id')},${type},${title},${JSON.stringify(contentJson)}::jsonb,${plainText}) returning id,material_type,title,content_json,plain_text,target_min_words,target_max_words,status,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   return c.json({material:rows[0]},201)
 })
@@ -408,6 +436,19 @@ app.patch('/api/materials/:id', async c => {
   const min = b.targetMinWords === undefined ? null : b.targetMinWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMinWords)))
   const max = b.targetMaxWords === undefined ? null : b.targetMaxWords === null ? null : Math.max(0,Math.min(2000000,Math.floor(b.targetMaxWords)))
   if (min !== null && max !== null && max > 0 && min > max) return c.json({error:'字数下限不能高于上限'},400)
+  if(b.contentJson!==undefined){
+    const current=await sqlFor(c.env)`select m.material_type,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+    if(current.length){
+      const saved=current[0] as {material_type:string;content_json:Record<string,unknown>;plain_text:string}
+      const before=saved.content_json||{},after=b.contentJson||{}
+      const beforeStoryboard=Array.isArray(before.l)?before.l as unknown[]:[],afterStoryboard=Array.isArray(after.l)?after.l as unknown[]:[]
+      const beforeStoryboardRows=Array.isArray(beforeStoryboard[0])?beforeStoryboard[0].length:0,afterStoryboardRows=Array.isArray(afterStoryboard[0])?afterStoryboard[0].length:0
+      const beforeScriptBlocks=Array.isArray(before.b)?before.b.length:0,afterScriptBlocks=Array.isArray(after.b)?after.b.length:0
+      const addsStoryboardRows=(saved.material_type==='分镜头创作'||after.k==='storyboard')&&afterStoryboardRows>beforeStoryboardRows
+      const addsScriptBlocks=(before.k==='script'||after.k==='script')&&afterScriptBlocks>beforeScriptBlocks
+      if(addsStoryboardRows||addsScriptBlocks){const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError}
+    }
+  }
   const rows = await sqlFor(c.env)`update creative_materials m set content_json=coalesce(${b.contentJson === undefined ? null : JSON.stringify(b.contentJson)}::jsonb,m.content_json),plain_text=coalesce(${b.plainText ?? null},m.plain_text),target_min_words=case when ${b.targetMinWords === undefined} then m.target_min_words else ${min} end,target_max_words=case when ${b.targetMaxWords === undefined} then m.target_max_words else ${max} end,updated_at=now() from projects p where m.id=${c.req.param('id')} and m.project_id=p.id and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null and (${b.expectedUpdatedAt ?? null}::timestamptz is null or m.updated_at=${b.expectedUpdatedAt ?? null}::timestamptz) returning m.id,m.target_min_words,m.target_max_words,to_char(m.updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
   if (!rows.length) {
     const owned = await sqlFor(c.env)`select m.id from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
@@ -424,21 +465,22 @@ app.delete('/api/materials/:id', async c => {
 })
 app.get('/api/materials/:id/revisions', async c => {
   await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
-  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at,m.material_type from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end`
+  const rows = await sqlFor(c.env)`select r.id,r.version_label,r.revision_number,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at,m.material_type,m.title as material_title,p.title as project_title from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) order by r.created_at desc,r.revision_number desc limit case when m.material_type='分镜头创作' then 1 else 2 end`
   return c.json({revisions:rows,retentionDays:30,historyLimit:rows[0]?.material_type==='分镜头创作'?1:2})
 })
 app.post('/api/materials/:id/revisions', async c => {
   const b = await c.req.json<{label?:string;changeNote?:string}>()
-  const label = b.label?.trim() || '手动版本'
-  if (label.length > 80) return c.json({error:'版本名称不能超过 80 个字符'},400)
-  const owned = await sqlFor(c.env)`select m.id,m.project_id,m.material_type,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
+  const owned = await sqlFor(c.env)`select m.id,m.project_id,m.material_type,m.title,m.content_json,m.plain_text from creative_materials m join projects p on p.id=m.project_id where m.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null limit 1`
   if (!owned.length) return c.json({error:'材料不存在'},404)
-  const material = owned[0] as {id:string;project_id:string;material_type:string;content_json:Record<string,unknown>;plain_text:string}
+  const material = owned[0] as {id:string;project_id:string;material_type:string;title:string;content_json:Record<string,unknown>;plain_text:string}
   await sqlFor(c.env)`delete from document_revisions where project_id=${material.project_id} and created_at < now() - interval '30 days'`
+  const next = await sqlFor(c.env)`update creative_materials set revision_counter=revision_counter+1 where id=${material.id} returning revision_counter`
+  const number = Number((next[0] as {revision_counter:number}).revision_counter)
+  const createdAt=new Date()
+  const category=material.material_type==='分镜头创作'?'分镜头':'剧本'
+  const versionLabel=historyVersionLabel(number,createdAt,material.title,category)
   if(material.material_type==='分镜头创作') await sqlFor(c.env)`delete from document_revisions where material_id=${material.id}`
-  const next = await sqlFor(c.env)`select coalesce(max(revision_number),0)+1 as next from document_revisions where material_id=${material.id}`
-  const number = Number((next[0] as {next:number}).next)
-  const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by) values(${material.project_id},${material.id},${label},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')}) returning id,version_label,revision_number,plain_text,change_note,created_at`
+  const rows = await sqlFor(c.env)`insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by,created_at) values(${material.project_id},${material.id},${versionLabel},${number},${JSON.stringify(material.content_json)}::jsonb,${material.plain_text},${(b.changeNote ?? '').slice(0,2000)},${c.get('userId')},${createdAt}) returning id,version_label,revision_number,plain_text,change_note,created_at`
   if(material.material_type==='分镜头创作') await sqlFor(c.env)`delete from document_revisions where material_id=${material.id} and id not in (select id from document_revisions where material_id=${material.id} order by created_at desc,revision_number desc limit 1)`
   else await sqlFor(c.env)`delete from document_revisions where project_id=${material.project_id} and id not in (select id from document_revisions where project_id=${material.project_id} order by created_at desc,revision_number desc limit 2)`
   return c.json({revision:rows[0]},201)
@@ -446,66 +488,10 @@ app.post('/api/materials/:id/revisions', async c => {
 
 app.get('/api/revisions/:id', async c => {
   await sqlFor(c.env)`delete from document_revisions r using projects p where r.project_id=p.id and p.owner_id=${c.get('userId')} and r.created_at < now() - interval '30 days'`
-  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) limit 1`
+  const rows=await sqlFor(c.env)`select r.id,r.material_id,r.version_label,r.revision_number,r.content_json,r.plain_text,r.change_note,r.created_at,r.created_at + interval '30 days' as expires_at,m.material_type,m.title as material_title,p.title as project_title from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) limit 1`
   if(!rows.length)return c.json({error:'版本不存在'},404)
   return c.json({revision:rows[0]})
 })
-app.post('/api/revisions/:id/restore', async c => {
-  let body:{expectedUpdatedAt?:string}
-  try { body=await c.req.json<{expectedUpdatedAt?:string}>() }
-  catch { return c.json({error:'恢复请求格式不正确'},400) }
-  if(typeof body.expectedUpdatedAt!=='string'||!Number.isFinite(Date.parse(body.expectedUpdatedAt)))return c.json({error:'恢复前请刷新材料，当前版本校验信息无效'},400)
-  const restored=await sqlFor(c.env)`with target_revision as (
-    select r.id,r.material_id,r.project_id,r.version_label,r.content_json,r.plain_text
-    from document_revisions r
-    join projects p on p.id=r.project_id
-    join creative_materials m on m.id=r.material_id
-    where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null
-      and r.created_at >= now() - interval '30 days'
-      and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end)
-    limit 1
-  ), current_material as (
-    select m.id,m.project_id,m.content_json,m.plain_text
-    from creative_materials m
-    join projects p on p.id=m.project_id
-    join target_revision r on r.material_id=m.id and r.project_id=m.project_id
-    where p.owner_id=${c.get('userId')} and p.deleted_at is null and m.deleted_at is null
-      and m.updated_at=${body.expectedUpdatedAt}::timestamptz
-    for update of m
-  ), next_revision as (
-    select coalesce(max(d.revision_number),0)+1 as number
-    from document_revisions d
-    join current_material m on m.id=d.material_id
-  ), snapshot as (
-    insert into document_revisions(project_id,material_id,version_label,revision_number,content_json,plain_text,change_note,created_by)
-    select m.project_id,m.id,'恢复前自动快照',n.number,m.content_json,m.plain_text,'历史版本恢复前的当前内容自动快照',${c.get('userId')}
-    from current_material m cross join next_revision n
-    returning id
-  ), applied as (
-    update creative_materials m
-    set content_json=r.content_json,plain_text=r.plain_text,updated_at=now()
-    from current_material current, target_revision r, snapshot saved
-    where m.id=current.id and r.material_id=m.id
-    returning m.id,m.material_type,m.title,m.content_json,m.plain_text,m.target_min_words,m.target_max_words,m.status,m.updated_at
-  )
-  select * from applied`
-  if(!restored.length){
-    const exists=await sqlFor(c.env)`select r.id from document_revisions r join projects p on p.id=r.project_id join creative_materials m on m.id=r.material_id where r.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and r.created_at >= now() - interval '30 days' and r.id in (select keep.id from document_revisions keep where keep.project_id=r.project_id and keep.created_at >= now() - interval '30 days' and ((m.material_type='分镜头创作' and keep.material_id=m.id) or m.material_type<>'分镜头创作') order by keep.created_at desc,keep.revision_number desc,keep.id desc limit case when m.material_type='分镜头创作' then 1 else 2 end) limit 1`
-    return exists.length?c.json({error:'材料已在其他位置更新，请刷新后重新确认恢复'},409):c.json({error:'版本不存在或材料已删除'},404)
-  }
-  const revision=await sqlFor(c.env)`select project_id,material_id,version_label from document_revisions where id=${c.req.param('id')} limit 1`
-  const revisionMeta=revision[0] as {project_id:string;version_label:string;material_id:string}
-  const revisionMaterial=await sqlFor(c.env)`select material_type from creative_materials where id=${revisionMeta.material_id} limit 1`
-  if((revisionMaterial[0] as {material_type:string}|undefined)?.material_type==='分镜头创作'){
-    await sqlFor(c.env)`delete from document_revisions where material_id=${revisionMeta.material_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where material_id=${revisionMeta.material_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 1))`
-  }else{
-    await sqlFor(c.env)`delete from document_revisions where project_id=${revisionMeta.project_id} and (created_at < now() - interval '30 days' or id not in (select id from document_revisions where project_id=${revisionMeta.project_id} and created_at >= now() - interval '30 days' order by created_at desc,revision_number desc limit 2))`
-  }
-  return c.json({material:restored[0],restoredFrom:revisionMeta.version_label,snapshotCreated:true,historyLimit:(revisionMaterial[0] as {material_type:string}|undefined)?.material_type==='分镜头创作'?1:2})
-})
-
-
-
 app.get('/api/projects/:id/episodes', async c => {
   const rows = await sqlFor(c.env)`select e.id,e.episode_number,e.title,e.synopsis,e.outline,e.target_words,e.duration_seconds,e.core_conflict,e.ending_hook,e.sort_order,e.updated_at from episodes e join projects p on p.id=e.project_id where e.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null order by e.sort_order,e.episode_number`
   return c.json({episodes:rows})
@@ -517,6 +503,7 @@ app.post('/api/projects/:id/episodes/batch', async c => {
   if(b.startNumber!==undefined&&(!Number.isInteger(b.startNumber)||b.startNumber<1||b.startNumber>1000000))return c.json({error:'起始集号须为 1–1000000 的整数'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   const maxRows=await sqlFor(c.env)`select coalesce(max(episode_number),0) as max_number from episodes where project_id=${c.req.param('id')}`
   const start=b.startNumber??Number((maxRows[0] as {max_number:number}).max_number)+1
   const end=start+count-1
@@ -549,6 +536,7 @@ app.post('/api/episodes/:id/scenes', async c => {
   const b=await c.req.json<{sceneNumber?:string;heading?:string;interiorExterior?:string;timeOfDay?:string;location?:string;characters?:string[];contentJson?:Record<string,unknown>;plainText?:string;dramaticGoal?:string;conflict?:string}>()
   const owned=await sqlFor(c.env)`select e.id,e.project_id from episodes e join projects p on p.id=e.project_id where e.id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'剧集不存在'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   const episode=owned[0] as {id:string;project_id:string}
   const num=b.sceneNumber?.trim()||'新场'
   const rows=await sqlFor(c.env)`insert into scenes(project_id,episode_id,scene_number,heading,interior_exterior,time_of_day,location,characters,content_json,plain_text,dramatic_goal,conflict,sort_order) values(${episode.project_id},${episode.id},${num},${b.heading??''},${b.interiorExterior??null},${b.timeOfDay??null},${b.location??''},${b.characters??[]},${b.contentJson??{}},${b.plainText??''},${b.dramaticGoal??''},${b.conflict??''},(select coalesce(max(sort_order),0)+1 from scenes where episode_id=${episode.id})) returning id,scene_number,heading,interior_exterior,time_of_day,location,characters,content_json,plain_text,dramatic_goal,conflict,sort_order,updated_at`
@@ -581,6 +569,7 @@ app.post('/api/projects/:id/screenplay-scenes', async c => {
   const b=await c.req.json<{episodeId?:string|null;heading?:string;sceneNumber?:string;location?:string;interiorExterior?:string;timeOfDay?:string}>()
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   if(b.episodeId){
     const episode=await sqlFor(c.env)`select id from episodes where id=${b.episodeId} and project_id=${c.req.param('id')} limit 1`
     if(!episode.length)return c.json({error:'所选剧集不属于当前项目'},400)
@@ -615,6 +604,7 @@ app.post('/api/projects/:id/characters', async c => {
   if(!name||name.length>120)return c.json({error:'人物姓名不能为空，且不能超过 120 个字符'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   const rows=await sqlFor(c.env)`insert into characters(project_id,name,aliases,age_text,identity,occupation,appearance,personality,background,desire,need,flaw,secret,arc,notes) values(${c.req.param('id')},${name},${b.aliases??[]},${b.ageText??''},${b.identity??''},${b.occupation??''},${b.appearance??''},${b.personality??''},${b.background??''},${b.desire??''},${b.need??''},${b.flaw??''},${b.secret??''},${b.arc??''},${b.notes??''}) returning id,name,aliases,age_text,identity,occupation,appearance,personality,background,desire,need,flaw,secret,arc,notes,updated_at`
   return c.json({character:rows[0]},201)
 })
@@ -640,6 +630,7 @@ app.post('/api/projects/:id/character-relations', async c => {
   if(!b.fromCharacterId||!b.toCharacterId||b.fromCharacterId===b.toCharacterId||!b.relationType?.trim())return c.json({error:'请选择不同的人物，并填写关系类型'},400)
   const owned=await sqlFor(c.env)`select count(*)::int as count from characters ch join projects p on p.id=ch.project_id where ch.project_id=${c.req.param('id')} and p.owner_id=${c.get('userId')} and p.deleted_at is null and ch.id in (${b.fromCharacterId},${b.toCharacterId})`
   if(Number((owned[0] as {count:number}).count)!==2)return c.json({error:'人物不存在或不属于当前项目'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   const rows=await sqlFor(c.env)`insert into character_relations(project_id,from_character_id,to_character_id,relation_type,description) values(${c.req.param('id')},${b.fromCharacterId},${b.toCharacterId},${b.relationType.trim().slice(0,80)},${(b.description??'').slice(0,1000)}) on conflict(project_id,from_character_id,to_character_id,relation_type) do update set description=excluded.description returning id,from_character_id,to_character_id,relation_type,description`
   return c.json({relation:rows[0]},201)
 })
@@ -665,6 +656,7 @@ app.post('/api/projects/:id/plot-threads', async c => {
   if(referenceValues.some(value=>value!==undefined&&value!==null&&typeof value!=='string'))return c.json({error:'关联记录编号必须为文本'},400)
   const owned=await sqlFor(c.env)`select id from projects where id=${c.req.param('id')} and owner_id=${c.get('userId')} and deleted_at is null limit 1`
   if(!owned.length)return c.json({error:'项目不存在'},404)
+  const quotaError=await projectCreationQuotaResponse(c);if(quotaError)return quotaError
   const characterId=b.characterId||null
   const plantedSceneId=b.plantedSceneId||null
   const expectedPayoffSceneId=b.expectedPayoffSceneId||null

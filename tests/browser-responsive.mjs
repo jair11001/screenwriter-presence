@@ -376,7 +376,7 @@ try {
   assert.equal(await page.locator('#hr').count(), 0, 'home must remove refresh action')
   await page.locator('#home-history').click()
   await page.waitForSelector('#project-version-list', { timeout: 5_000 })
-  assert.match(await page.locator('#project-version-list').textContent(), /没有已保存的历史版本/)
+  assert.match(await page.locator('#project-version-list').textContent(), /暂时还没有历史版本/)
   await page.evaluate(() => closeM())
   await page.waitForSelector('#hn', { state: 'visible' })
 
@@ -618,9 +618,9 @@ try {
   let manuscriptSavePrompt = ''
   page.once('dialog', async dialog => { manuscriptSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sv').click()
-  assert.match(manuscriptSavePrompt, /最近2个历史版本/)
+  assert.match(manuscriptSavePrompt, /最近2个版本/)
   assert.match(manuscriptSavePrompt, /30天/)
-  assert.match(manuscriptSavePrompt, /正式正文会持续保存/)
+  assert.match(manuscriptSavePrompt, /历史版本可下载查看，不会影响当前正文/)
   await page.waitForTimeout(300)
   assert.equal(await page.evaluate(() => Object.keys(localStorage).some(key => key.startsWith('sw_draft_'))), false,
     'a successfully synced draft must be removed from local storage')
@@ -701,11 +701,11 @@ try {
   let productionSavePrompt = ''
   page.once('dialog', async dialog => { productionSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('[data-wb-action="save"]').click()
-  assert.match(productionSavePrompt, /最近1份恢复快照/)
+  assert.match(productionSavePrompt, /每个专区保留最近1份备份/)
   assert.match(productionSavePrompt, /30天/)
-  assert.match(productionSavePrompt, /正式数据会持续保存/)
+  assert.match(productionSavePrompt, /当前工作区内容不会因此改变/)
   await page.waitForTimeout(300)
-  assert.ok(qaState.workbenchHistory.production, 'manual production save must create one restorable snapshot')
+  assert.ok(qaState.workbenchHistory.production, 'manual production save must create one read-only downloadable backup')
 
   await page.locator('[data-production-mode="custom"]').click()
   assert.equal(await page.locator('[data-wb-project]').isVisible(), false, 'custom mode must hide platform projects')
@@ -724,7 +724,7 @@ try {
   let customSavePrompt = ''
   page.once('dialog', async dialog => { customSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#production-name-confirm').click()
-  assert.match(customSavePrompt, /最近1份恢复快照/)
+  assert.match(customSavePrompt, /每个专区保留最近1份备份/)
   await page.waitForTimeout(500)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'production' && x.payload.sheets.some(sh => sh.projectName === 'QA 自定义项目' && sh.name.startsWith('QA 自定义项目-'))), 'custom worksheet must persist with project name plus worksheet name')
 
@@ -753,9 +753,9 @@ try {
   let pitchSavePrompt = ''
   page.once('dialog', async dialog => { pitchSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#pitch-name-confirm').click()
-  assert.match(pitchSavePrompt, /最近1份恢复快照/)
+  assert.match(pitchSavePrompt, /每个专区保留最近1份备份/)
   assert.match(pitchSavePrompt, /30天/)
-  assert.match(pitchSavePrompt, /正式数据会持续保存/)
+  assert.match(pitchSavePrompt, /当前工作区内容不会因此改变/)
   await page.waitForTimeout(900)
   assert.ok(qaState.workbenchWrites.some(x => x.key === 'pitch' && x.payload.projectTitle === 'QA 创投项目命名'),
     'project naming must appear only after save and persist with the materials')
@@ -835,7 +835,7 @@ try {
   let storyboardSavePrompt = ''
   page.once('dialog', async dialog => { storyboardSavePrompt = dialog.message(); await dialog.accept() })
   await page.locator('#sb-version').click()
-  assert.match(storyboardSavePrompt, /最近1个历史版本/)
+  assert.match(storyboardSavePrompt, /最近1个版本/)
   assert.match(storyboardSavePrompt, /30天/)
   await page.locator('#sb-back').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })

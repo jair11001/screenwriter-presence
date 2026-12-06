@@ -42,6 +42,7 @@ create table if not exists creative_materials (
   title varchar(200) not null,
   content_json jsonb not null default '{}'::jsonb,
   plain_text text not null default '',
+  revision_counter integer not null default 0,
   target_min_words integer,
   target_max_words integer,
   sort_order integer not null default 0,
@@ -156,7 +157,7 @@ create table if not exists document_revisions (
   project_id uuid not null references projects(id) on delete cascade,
   material_id uuid references creative_materials(id) on delete cascade,
   scene_id uuid references scenes(id) on delete cascade,
-  version_label varchar(80) not null default '自动保存',
+  version_label varchar(320) not null default '自动保存',
   revision_number integer not null,
   content_json jsonb not null,
   plain_text text not null default '',
@@ -196,6 +197,7 @@ create table if not exists workbench_tool_data (
   user_id uuid not null references users(id) on delete cascade,
   tool_key varchar(32) not null check (tool_key in ('production','pitch','achievements')),
   payload jsonb not null default '{}'::jsonb,
+  history_counter integer not null default 0,
   updated_at timestamptz not null default now(),
   primary key (user_id,tool_key)
 );
@@ -206,6 +208,7 @@ create table if not exists workbench_tool_revisions (
   user_id uuid not null references users(id) on delete cascade,
   tool_key varchar(32) not null check (tool_key in ('production','pitch')),
   payload jsonb not null,
+  revision_number integer not null default 1 check (revision_number >= 1),
   created_at timestamptz not null default now(),
   expires_at timestamptz not null default (now() + interval '30 days'),
   primary key (user_id,tool_key),
