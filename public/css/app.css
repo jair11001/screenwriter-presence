@@ -1274,10 +1274,10 @@ body.app-boot #skin-switch{display:none}
 
 
 /* Login, archive and achievement responsive architecture */
-#s-auth .login-layout{grid-template-columns:minmax(360px,.88fr) minmax(0,1.12fr);max-width:1500px;min-height:100%;align-items:stretch}
-#s-auth #login-auth-panel{grid-column:1;grid-row:1;min-width:0;padding:clamp(22px,4vw,58px)}
-#s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:clamp(26px,5vh,54px);padding:clamp(30px,5vw,76px);border-right:0;border-left:1px solid rgba(240,222,176,.12)}
-#s-auth .login-brand-copy{max-width:760px}
+#s-auth .login-layout{grid-template-columns:minmax(0,1.06fr) minmax(440px,.94fr);max-width:1440px;min-height:100dvh;align-items:center}
+#s-auth #login-auth-panel{min-width:0;padding:0}
+#s-auth .login-brand{grid-column:2;grid-row:1;justify-content:center;gap:24px;padding:clamp(28px,4vw,58px);border:0}
+#s-auth .login-brand-copy{width:100%;max-width:520px}
 #s-auth .login-brand-line>p{font-size:clamp(11px,1.1vw,14px);line-height:1.6;letter-spacing:.06em}
 #s-auth .login-mobile-brand{display:none}
 #s-auth .login-screenplay{position:relative;min-height:220px;padding-right:1.1em}
