@@ -84,7 +84,7 @@ app.get('/api/health', async c => {
   try {
     const sql = sqlFor(c.env)
     await sql`select 1 as database_ready`
-    await sql`select id,email,password_hash,password_salt,role,professional_identity,status,token_version,project_limit,referral_code,referral_reward_count,admin_bonus from users limit 0`
+    await sql`select id,email,password_hash,password_salt,role,professional_identity,status,token_version,project_limit,referral_code,referred_by_user_id,referral_reward_count,admin_bonus from users limit 0`
     const jwtSecret = c.env.JWT_SECRET?.trim() ?? ''
     const jwtSecretConfigured = jwtSecret.length >= 32
     const probeToken = jwtSecretConfigured
@@ -135,7 +135,8 @@ app.post('/api/auth/register', async c => {
       for update
     ), new_user as (
       insert into users(email,password_hash,password_salt,role,professional_identity,project_limit,referred_by_user_id)
-      values(${email},${pw.hash},${pw.salt},${role},${professionalIdentity},3,(select id from inviter))
+      select ${email},${pw.hash},${pw.salt},${role},${professionalIdentity},3,(select id from inviter)
+      where ${inviteCode||null} is null or exists(select 1 from inviter)
       returning id,email,role,professional_identity,status,project_limit,token_version,created_at,referral_code,referral_reward_count
     ), accepted_policy as (
       insert into user_consents(user_id,terms_version,privacy_version,source)
@@ -159,7 +160,7 @@ app.post('/api/auth/register', async c => {
     )
     select u.* from new_user u join accepted_policy a on a.user_id=u.id`
     const user = rows[0] as {id:string;email:string;role:string;professional_identity:string;status:string;project_limit:number;token_version:number;referral_code:string;referral_reward_count:number}
-    if (!user?.id) throw new Error('User insert or consent record returned no row')
+    if (!user?.id) { if(inviteCode)return c.json({error:'邀请码已失效，请重新获取后再注册'},400); throw new Error('User insert or consent record returned no row') }
     stage = 'token_sign'
     const token = await sign({sub:user.id,email:user.email,ver:user.token_version??0,exp:Math.floor(Date.now()/1000)+60*60*24*7},c.env.JWT_SECRET)
     return c.json({user:{...user,professionalIdentity:user.professional_identity,referralCode:user.referral_code,referralRewardCount:user.referral_reward_count},token},201)
