@@ -920,7 +920,7 @@ function renderProduction(){
   state.sheets.push(created);state.activeId=created.id;wbScheduleSave("production");renderProduction()
  };
  var chooser=document.createElement("section");chooser.className="production-sheet-switch";
- chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row" '+(state.activeId?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(state.activeId?"":"disabled")+'>导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(state.activeId?"":"disabled")+'>清空</button><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
+ chooser.innerHTML='<div class="production-sheet-actions"><div class="production-actions-edit"><button class="btn" type="button" data-wb-action="add-row" '+(state.activeId?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(state.activeId?"":"disabled")+'>导出</button></div><div class="production-actions-manage"><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(state.activeId?"":"disabled")+'>清空当前表</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
  var legacyMode=isLegacyMode();
  var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.templateId===templateSelect.value&&(legacyMode?!item.projectId:item.projectId===state.projectId)});
  if(sheet){var currentProject=selectedProject();if(currentProject){sheet.projectName=currentProject.title;sheet.projectType=currentProject.type;sheet.category=wbProjectCategory(currentProject)||sheet.category}renderProductionSheet(root,sheet)}
@@ -1142,7 +1142,7 @@ function pitchPrint(){
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML='<section class="wb-print-page"><h1>'+esc(state.projectTitle||"创投项目材料")+'</h1><p>申报品牌：'+esc(PITCH_ORGS[state.target]?PITCH_ORGS[state.target].name:"未指定 / 通用")+'　申报类别：'+esc(pitchTrack().value||"通用材料整理")+'　项目阶段：'+esc(state.stage)+'</p>'+filled.map(function(f){return'<h2>'+esc(f.name)+'</h2><p>'+esc(state.fields[f.id]).replace(/\n/g,"<br>")+'</p>'}).join("")+'</section>';document.body.appendChild(box);window.print();box.remove()
 }
 async function openProduction(){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
-async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");wbData.pitch.target="";wbData.pitch.stage="";wbData.pitch.track="";renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
+async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
 
 // 投稿征集维护规则（长期规则）：
  // 1. 固定六类：电影、电视剧、网络剧、纪录片、动画、戏剧。
