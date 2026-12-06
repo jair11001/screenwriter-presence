@@ -17,24 +17,14 @@
 
 <section id="s-auth" hidden>
  <div class="login-layout">
-  <aside id="login-auth-panel">
-   <div class="formside"><div class="card login-card">
-    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
-    <h3 id="at">继续您的创作</h3>
-    <div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
-    <form id="af" novalidate>
-     <label for="em">邮箱</label><input class="in" id="em" type="email" autocomplete="email" required>
-     <label for="pw">密码</label>
-     <div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div>
-     <div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div>
-     <div class="err" id="ae" role="alert"></div>
-     <button class="btn pri" id="ab" type="submit">登录并进入创作空间</button>
-    </form><div class="demo">建议PC端登录·创作内容加密至个人云端·请及时导出保存</div>
-   </div></div>
-  </aside>
+  <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
   <section class="login-brand" aria-label="编剧在场专业创作平台">
    <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
-   <div class="login-scene-panel"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div>
+   <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
+    <div class="login-mobile-brand"><span class="login-kicker">SCREENWRITER PRESENCE</span><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div>
+    <h3 id="at">继续您的创作</h3><div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
+    <form id="af" novalidate><label for="em">邮箱</label><input class="in" id="em" type="email" autocomplete="email" required><label for="pw">密码</label><div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div><div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div><div class="err" id="ae" role="alert"></div><button class="btn pri" id="ab" type="submit">登录并进入创作空间</button></form><div class="demo">建议PC端登录·创作内容加密至个人云端·请及时导出保存</div>
+   </div></div></aside>
   </section>
  </div>
  <a class="login-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
@@ -486,7 +476,7 @@ function openResources(){
 }
 
 /* ---------- 制片专区与创投专区 ---------- */
-var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:""},pitch:{target:"",track:"",projectTitle:"",fields:{}}};
+var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:"",mode:"platform",customCategory:"电影",customProjectName:""},pitch:{target:"",track:"",projectTitle:"",fields:{}}};
 var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbSaveTimers={},wbSaveChains={production:Promise.resolve(),pitch:Promise.resolve()};
 var WB_PRODUCTION_TEMPLATES={
  "电影":[
@@ -735,11 +725,11 @@ function wbConfirmSave(key){
 function wbSave(key,createRevision){
  clearTimeout(wbSaveTimers[key]);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var tpl=document.querySelector("[data-wb-template]");if(tpl)wbData.production.composerTemplateId=tpl.value}
- if(!wbHasContent(key)&&!wbPersisted[key]){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
+ var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
-  try{await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
+  try{await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
   catch(e){if(status)status.textContent="同步失败："+e.message;toast("保存失败："+e.message)}
   finally{wbSaving[key]=false}
  });return wbSaveChains[key]
@@ -755,7 +745,7 @@ async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
  var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在读取云端资料…";
  var result=await A().workbench.get(key);var data=result.payload||{};
- if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0];wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:data.projectId||activeSheet&&activeSheet.projectId||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||""};}
+ if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0],hasProjects=!!(ST.ps&&ST.ps.length),savedProjectId=data.projectId||activeSheet&&activeSheet.projectId||"",savedMode=data.mode||(savedProjectId?"platform":hasProjects?"platform":"custom");if(savedMode==="platform"&&!hasProjects)savedMode="custom";wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:savedProjectId||(hasProjects?ST.ps[0].id:""),mode:savedMode,customCategory:data.customCategory||data.composerCategory||activeSheet&&activeSheet.category||"电影",customProjectName:data.customProjectName||(!activeSheet?.projectId&&activeSheet?.projectName)||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||""};}
  else{wbData.pitch=Object.assign({target:"",track:"",projectTitle:"",fields:{}},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
  wbLoaded[key]=true;wbPersisted[key]=wbHasContent(key);return wbData[key]
 }
@@ -873,78 +863,28 @@ function wbDateBounds(){var today=new Date(),max=new Date(today.getTime()),year=
 function wbChooseExport(sheet){modal('<h3>导出工作表</h3><label for="wb-export-kind">导出类别</label><select class="in" id="wb-export-kind"><option value="image">图片（SVG）</option><option value="xlsx">Excel 工作簿</option><option value="csv">CSV 表格</option><option value="print">打印 / PDF</option></select><div class="revision-preview-actions"><button class="btn" id="wb-export-cancel">取消</button><button class="btn" id="wb-export-confirm">导出</button></div>');$("wb-export-cancel").onclick=closeM;$("wb-export-confirm").onclick=function(){var kind=$("wb-export-kind").value;closeM();if(kind==="image")wbDownloadImage(sheet);if(kind==="xlsx")wbDownloadXlsx(sheet);if(kind==="csv")wbDownloadCsv(sheet);if(kind==="print")wbPrintTable(sheet)}}
 function renderProduction(){
  var root=$("production-content"),state=wbData.production;root.classList.add("production-workspace");root.replaceChildren();
- (state.sheets||[]).forEach(function(sheet){
-  if(sheet.projectId)return;
-  var match=(ST.ps||[]).find(function(project){return project.title===sheet.projectName});
-  if(match){var category=wbProjectCategory(match);if(wbTemplate(category,sheet.templateId)){sheet.projectId=match.id;sheet.projectType=match.type;sheet.category=category}}
- });
- var activeSheet=state.sheets.find(function(sheet){return sheet.id===state.activeId})||{};
- if(!state.projectId&&activeSheet.projectId)state.projectId=activeSheet.projectId;
- var project=(ST.ps||[]).find(function(item){return item.id===state.projectId})||null;
- if(project){var derivedCategory=wbProjectCategory(project);state.composerCategory=derivedCategory;if(activeSheet.projectId===project.id){activeSheet.projectType=project.type;activeSheet.projectName=project.title;activeSheet.category=derivedCategory}}
- var orphanSheets=(state.sheets||[]).filter(function(sheet){return !sheet.projectId});
- var legacyActive=!!(activeSheet.id&&!activeSheet.projectId&&orphanSheets.some(function(sheet){return sheet.id===activeSheet.id}));
+ var projects=(ST.ps||[]).slice().sort(function(a,b){return String(a.title||"").localeCompare(String(b.title||""),"zh-CN")}),categories=Object.keys(WB_PRODUCTION_TEMPLATES);
+ if(!state.mode)state.mode=projects.length?"platform":"custom";if(state.mode==="platform"&&!projects.length)state.mode="custom";if(state.mode==="platform"&&!projects.some(function(p){return p.id===state.projectId}))state.projectId=projects[0]?projects[0].id:"";
+ if(state.mode==="custom"&&!categories.includes(state.customCategory))state.customCategory=state.composerCategory&&categories.includes(state.composerCategory)?state.composerCategory:categories[0]||"电影";
+ var project=state.mode==="platform"?projects.find(function(p){return p.id===state.projectId})||null:null,category=project?wbProjectCategory(project):state.customCategory;state.composerCategory=category||"";
+ var activeSheet=state.sheets.find(function(sh){return sh.id===state.activeId})||null;if(activeSheet&&(state.mode==="platform"?activeSheet.projectId!==state.projectId:!!activeSheet.projectId||activeSheet.category!==category))activeSheet=null;if(!activeSheet){state.activeId="";state.composerTemplateId=""}
  var top=document.createElement("div");top.className="wb-toolbar production-toolbar";
- top.innerHTML='<div class="production-toolbar-fields"><label>项目<select class="in" data-wb-project><option value="">请选择已有项目</option>'+(ST.ps||[]).slice().sort(function(x,y){return String(x.title||"").localeCompare(String(y.title||""),"zh-CN")}).map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+(orphanSheets.length?'<option value="__legacy__" hidden>历史工作表恢复</option>':"")+'</select></label><label>工作表模板<select class="in" data-wb-template disabled><option value="">先选择项目</option></select></label>'+'</div>';
- root.appendChild(top);
- var recovery=null,legacySelect=null;
- if(orphanSheets.length){recovery=document.createElement("section");recovery.className="production-recovery";recovery.innerHTML='<div><b>历史工作表恢复</b><small>仅显示尚未关联项目的旧工作表；选择后进入独立恢复工作区</small></div><select class="in" data-wb-legacy><option value="">选择需要恢复的旧表</option>'+orphanSheets.map(function(sheet){return'<option value="'+esc(sheet.id)+'">'+esc(sheet.name||sheet.templateId)+' · '+esc(sheet.projectName||"原项目未匹配")+'</option>'}).join("")+'</select>';root.appendChild(recovery);legacySelect=recovery.querySelector("[data-wb-legacy]")}
- var projectSelect=top.querySelector("[data-wb-project]"),templateSelect=top.querySelector("[data-wb-template]");
- projectSelect.value=state.projectId|| (legacyActive?"__legacy__":"");
- if(legacySelect&&legacyActive)legacySelect.value=activeSheet.id;
- function isLegacyMode(){return projectSelect.value==="__legacy__"}
- function selectedProject(){return isLegacyMode()?null:(ST.ps||[]).find(function(item){return item.id===projectSelect.value})||null}
- function fillTemplates(preferred){
-  var current=selectedProject(),legacy=isLegacyMode(),legacySheet=legacy&&state.sheets.find(function(sheet){return sheet.id===state.activeId}),category=current?wbProjectCategory(current):legacySheet?legacySheet.category:"",local=category?WB_PRODUCTION_TEMPLATES[category]||[]:[];
-  var chosen=preferred||state.composerTemplateId||(legacySheet?legacySheet.templateId:activeSheet.projectId===state.projectId?activeSheet.templateId:"");
-  templateSelect.disabled=(!current&&!legacy)||!category||legacy;
-  templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+(local.length?'<optgroup label="项目专属表单">'+local.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>':'')+'<optgroup label="跨项目通用表单">'+WB_COMMON_TEMPLATES.map(function(template){return'<option value="'+esc(template.id)+'">'+esc(template.name)+'</option>'}).join("")+'</optgroup>';
-  if(!local.concat(WB_COMMON_TEMPLATES).some(function(template){return template.id===chosen}))chosen="";
-  templateSelect.value=chosen;state.composerCategory=category;state.composerTemplateId=chosen;
- }
- fillTemplates(legacyActive?activeSheet.templateId:state.composerTemplateId);
- if(legacySelect)legacySelect.onchange=function(){var old=state.sheets.find(function(sheet){return sheet.id===this.value});if(!old)return;projectSelect.value="__legacy__";state.projectId="";state.activeId=old.id;activeSheet=old;state.composerCategory=old.category;state.composerTemplateId=old.templateId;fillTemplates(old.templateId);renderProduction()};
- projectSelect.onchange=function(){
-  if(isLegacyMode()){
-   state.projectId="";var old=legacySelect&&state.sheets.find(function(sheet){return sheet.id===legacySelect.value})||orphanSheets[0];state.activeId=old?old.id:"";activeSheet=old||{};state.composerCategory=old?old.category:"";state.composerTemplateId=old?old.templateId:"";if(legacySelect&&old)legacySelect.value=old.id;fillTemplates(old&&old.templateId||"");renderProduction();return
-  }
-  var chosen=selectedProject();state.projectId=chosen?chosen.id:"";state.composerCategory=chosen?wbProjectCategory(chosen):"";state.composerTemplateId="";
-  var existing=chosen&&state.sheets.find(function(sheet){return sheet.projectId===chosen.id});
-  state.activeId=existing?existing.id:"";activeSheet=existing||{};
-  fillTemplates(existing&&existing.templateId||"");wbScheduleSave("production");renderProduction()
- };
- templateSelect.onchange=function(){
-  var chosen=selectedProject(),selected=wbTemplate(state.composerCategory,this.value);state.composerTemplateId=this.value;
-  if(!chosen||!selected){state.activeId="";renderProduction();return}
-  var existing=state.sheets.find(function(sheet){return sheet.projectId===chosen.id&&sheet.templateId===selected.id});
-  if(!existing)existing=state.sheets.find(function(sheet){return !sheet.projectId&&sheet.projectName===chosen.title&&sheet.category===state.composerCategory&&sheet.templateId===selected.id});
-  if(existing){existing.projectId=chosen.id;existing.projectType=chosen.type;existing.projectName=chosen.title;state.activeId=existing.id;renderProduction();return}
-  var now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-  var created={id:wbId(),projectId:chosen.id,projectType:chosen.type,category:state.composerCategory,templateId:selected.id,name:selected.name,projectName:chosen.title,date:today,preparedBy:"",rows:wbDefaultRows(selected)};
-  state.sheets.push(created);state.activeId=created.id;wbScheduleSave("production");renderProduction()
- };
- var chooser=document.createElement("section");chooser.className="production-sheet-switch";
- chooser.innerHTML='<div class="production-sheet-actions"><div class="production-actions-edit"><button class="btn" type="button" data-wb-action="add-row" '+(state.activeId?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(state.activeId?"":"disabled")+'>导出</button></div><div class="production-actions-manage"><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(state.activeId?"":"disabled")+'>清空当前表</button></div><span class="wb-save-status" data-wb-status="production">已加载云端资料</span></div>';
- var legacyMode=isLegacyMode();
- var sheet=state.sheets.find(function(item){return item.id===state.activeId&&item.templateId===templateSelect.value&&(legacyMode?!item.projectId:item.projectId===state.projectId)});
- if(sheet){var currentProject=selectedProject();if(currentProject){sheet.projectName=currentProject.title;sheet.projectType=currentProject.type;sheet.category=wbProjectCategory(currentProject)||sheet.category}renderProductionSheet(root,sheet)}
- else{
-  var empty=document.createElement("div");empty.className="wb-empty";
-  empty.innerHTML=legacyMode?'<b>选择需要恢复的历史工作表</b><p>旧工作表保留原始内容，可继续编辑、保存和导出；关联新项目后再使用项目专属表单。历史数据不会被自动删除。</p>':selectedProject()?'<b>选择一份工作表模板</b><p>已关联项目：'+esc(selectedProject().title)+'。选择项目专属表单或跨项目通用表单，系统会载入对应字段、单位和填写提示。</p>':'<b>先选择一个具体项目</b><p>制片工作表必须归属于项目档案。选择项目后，系统会自动识别项目类型，再呈现适用的专属表单与通用表单。</p>';
-  root.appendChild(empty)
- }
- root.appendChild(chooser);
- chooser.onclick=function(event){
-  var button=event.target.closest("[data-wb-action]");if(!button||button.disabled)return;
-  var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});
-  if(action==="history"){wbOpenHistory("production");return}
-  if(action==="add-row"&&selected){selected.rows.push({});wbScheduleSave("production");renderProductionSheet(root,selected);return}
-  if(action==="save"){wbSave("production",true);return}
-  if(action==="export"&&selected){wbChooseExport(selected);return}
-  if(action==="clear"&&selected&&confirm("确定清空当前工作表的填写内容？所属项目和工作表模板将保留，清空后可重新填写。")){
-   var template=wbTemplate(selected.category,selected.templateId);selected.date="";selected.preparedBy="";selected.rows=wbDefaultRows(template);wbScheduleSave("production");renderProduction()
-  }
- }
+ top.innerHTML='<div class="production-mode-switch" role="group" aria-label="项目来源"><button type="button" class="btn '+(state.mode==="platform"?"pri":"")+'" data-production-mode="platform" '+(!projects.length?'disabled':'')+'>平台项目</button><button type="button" class="btn '+(state.mode==="custom"?"pri":"")+'" data-production-mode="custom">自定义项目</button></div><div class="production-toolbar-fields"><label data-production-platform '+(state.mode!=="platform"?'hidden':'')+'>选择平台项目<select class="in" data-wb-project><option value="">请选择平台项目</option>'+projects.map(function(item){return'<option value="'+esc(item.id)+'">'+esc(item.title||"未命名项目")+' · '+esc(item.type||"未分类")+'</option>'}).join("")+'</select></label><label data-production-custom-category '+(state.mode!=="custom"?'hidden':'')+'>自定义项目类别<select class="in" data-wb-category>'+categories.map(function(value){return'<option value="'+esc(value)+'">'+esc(value)+'</option>'}).join("")+'</select></label><label data-production-custom-name '+(state.mode!=="custom"?'hidden':'')+'>项目名称<input class="in" data-wb-custom-name maxlength="120" placeholder="保存时填写项目名称" value="'+esc(state.customProjectName||"")+'"></label><label>工作表模版<select class="in" data-wb-template><option value="">请选择工作表模板</option></select></label></div>';root.appendChild(top);
+ var projectSelect=top.querySelector("[data-wb-project]"),categorySelect=top.querySelector("[data-wb-category]"),customNameInput=top.querySelector("[data-wb-custom-name]"),templateSelect=top.querySelector("[data-wb-template]");
+ if(projectSelect)projectSelect.value=state.projectId||"";if(categorySelect)categorySelect.value=category;
+ function currentCategory(){var p=state.mode==="platform"?projects.find(function(x){return x.id===state.projectId}):null;return p?wbProjectCategory(p):state.customCategory}
+ function fillTemplates(preferred){var cat=currentCategory(),local=WB_PRODUCTION_TEMPLATES[cat]||[],chosen=preferred||state.composerTemplateId||"";templateSelect.innerHTML='<option value="">请选择工作表模板</option>'+(local.length?'<optgroup label="项目专属表单">'+local.map(function(t){return'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join("")+'</optgroup>':'')+'<optgroup label="跨项目通用表单">'+WB_COMMON_TEMPLATES.map(function(t){return'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>'}).join("")+'</optgroup>';if(!local.concat(WB_COMMON_TEMPLATES).some(function(t){return t.id===chosen}))chosen="";templateSelect.value=chosen;state.composerCategory=cat;state.composerTemplateId=chosen}
+ fillTemplates(activeSheet&&activeSheet.templateId||state.composerTemplateId);
+ function setMode(mode){state.mode=mode==="platform"&&projects.length?"platform":"custom";if(state.mode==="platform"&&!projects.some(function(p){return p.id===state.projectId}))state.projectId=projects[0].id;state.activeId="";state.composerTemplateId="";if(state.mode==="custom"&&!categories.includes(state.customCategory))state.customCategory=categories[0]||"电影";wbScheduleSave("production");renderProduction()}
+ top.querySelectorAll("[data-production-mode]").forEach(function(button){button.onclick=function(){if(!button.disabled)setMode(button.dataset.productionMode)}});
+ if(projectSelect)projectSelect.onchange=function(){state.projectId=this.value;state.activeId="";state.composerTemplateId="";var existing=state.sheets.find(function(sh){return sh.projectId===state.projectId});if(existing){state.activeId=existing.id;state.composerTemplateId=existing.templateId}wbScheduleSave("production");renderProduction()};
+ if(categorySelect)categorySelect.onchange=function(){state.customCategory=this.value;state.composerCategory=this.value;state.activeId="";state.composerTemplateId="";var existing=state.sheets.find(function(sh){return !sh.projectId&&sh.category===state.customCategory&&sh.projectName===(state.customProjectName||"")});if(existing){state.activeId=existing.id;state.composerTemplateId=existing.templateId}wbScheduleSave("production");renderProduction()};
+ if(customNameInput)customNameInput.oninput=function(){state.customProjectName=this.value;var selected=state.sheets.find(function(sh){return sh.id===state.activeId});if(selected&&!selected.projectId){selected.projectName=this.value;wbScheduleSave("production")}};
+ templateSelect.onchange=function(){var selected=wbTemplate(currentCategory(),this.value);state.composerTemplateId=this.value;if(!selected){state.activeId="";renderProduction();return}var existing=state.sheets.find(function(sh){return state.mode==="platform"?sh.projectId===state.projectId&&sh.templateId===selected.id:!sh.projectId&&sh.category===currentCategory()&&sh.projectName===(state.customProjectName||"")&&sh.templateId===selected.id});if(existing){state.activeId=existing.id;renderProduction();return}var now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"),p=state.mode==="platform"?projects.find(function(x){return x.id===state.projectId}):null,projectName=p?p.title:(state.customProjectName||"");var created={id:wbId(),projectId:p?p.id:null,projectType:p?p.type:currentCategory(),category:currentCategory(),templateId:selected.id,name:projectName?projectName+"-"+selected.name:selected.name,projectName:projectName,date:today,preparedBy:"",rows:wbDefaultRows(selected)};state.sheets.push(created);state.activeId=created.id;wbScheduleSave("production");renderProduction()};
+ var sheet=state.sheets.find(function(sh){return sh.id===state.activeId&&sh.templateId===templateSelect.value&&(state.mode==="platform"?sh.projectId===state.projectId:!sh.projectId&&sh.category===currentCategory())});
+ if(sheet)renderProductionSheet(root,sheet);else{var empty=document.createElement("div");empty.className="wb-empty";empty.innerHTML=state.mode==="platform"?(project?'<b>请选择工作表模板</b><p>当前平台项目为“'+esc(project.title)+'”，可选择项目专属表单或跨项目通用表单。</p>':'<b>请选择平台项目</b><p>先选择一个平台项目，再载入对应类别的制片表单。</p>'):'<b>请选择工作表模板</b><p>自定义项目可选择项目类别；项目专属表单与跨项目通用表单会同时提供。</p>';root.appendChild(empty)}
+ var chooser=document.createElement("section");chooser.className="production-sheet-switch";chooser.innerHTML='<div class="production-sheet-actions"><button class="btn" type="button" data-wb-action="add-row" '+(sheet?"":"disabled")+'>新增一行</button><button class="btn" type="button" data-wb-action="save">保存</button><button class="btn" type="button" data-wb-action="export" '+(sheet?"":"disabled")+'>导出</button><button class="btn" type="button" data-wb-action="history">历史版本</button><button class="btn danger" type="button" data-wb-action="clear" '+(sheet?"":"disabled")+'>清空当前表</button><span class="wb-save-status" data-wb-status="production">已同步至云端</span></div>';root.appendChild(chooser);
+ chooser.onclick=function(event){var button=event.target.closest("[data-wb-action]");if(!button||button.disabled)return;var action=button.dataset.wbAction,selected=state.sheets.find(function(item){return item.id===state.activeId});if(action==="history"){wbOpenHistory("production");return}if(action==="add-row"&&selected){selected.rows.push({});wbScheduleSave("production");renderProductionSheet(root,selected);return}if(action==="save"){if(state.mode==="custom"&&selected&&!String(selected.projectName||"").trim()){modal('<h3>保存自定义项目</h3><label for="production-project-name">项目名称</label><input class="in" id="production-project-name" maxlength="120" placeholder="输入项目名称"><div class="revision-preview-actions"><button class="btn" id="production-name-cancel">取消</button><button class="btn pri" id="production-name-confirm">确认并保存</button></div>');$("production-name-cancel").onclick=closeM;$("production-name-confirm").onclick=function(){var name=$("production-project-name").value.trim();if(!name){toast("请填写项目名称");return}state.customProjectName=name;selected.projectName=name;selected.projectType=state.customCategory;selected.category=state.customCategory;var selectedTemplate=wbTemplate(selected.category,selected.templateId);selected.name=name+"-"+(selectedTemplate?selectedTemplate.name:selected.name);closeM();renderProduction();wbSave("production",true)};return}if(state.mode==="custom"&&selected){var name=String(state.customProjectName||selected.projectName||"").trim();if(!name){toast("请先填写项目名称");customNameInput&&customNameInput.focus();return}selected.projectName=name;selected.projectType=state.customCategory;selected.category=state.customCategory;var namedTemplate=wbTemplate(selected.category,selected.templateId);selected.name=name+"-"+(namedTemplate?namedTemplate.name:selected.name)}wbSave("production",true);return}if(action==="export"&&selected){wbChooseExport(selected);return}if(action==="clear"&&selected&&confirm("确定清空当前工作表的填写内容？所属项目和工作表模板将保留，清空后可重新填写。")){var template=wbTemplate(selected.category,selected.templateId);selected.date="";selected.preparedBy="";selected.rows=wbDefaultRows(template);wbScheduleSave("production");renderProduction()}}
 }
 function renderProductionSheet(root,sheet){
  var template=wbTemplate(sheet.category,sheet.templateId);if(!template)return;
@@ -1145,8 +1085,8 @@ function pitchPrint(){
  var state=wbData.pitch;if(state.target&&!state.track)return toast("请先选择申报类别");var filled=pitchVisibleFields(state).filter(function(f){return String(state.fields[f.id]||"").trim()});if(!filled.length)return toast("请先填写至少一项当前类别材料");
  var box=document.createElement("div");box.className="wb-print-root";box.innerHTML='<section class="wb-print-page"><h1>'+esc(state.projectTitle||"创投项目材料")+'</h1><p>申报品牌：'+esc(PITCH_ORGS[state.target]?PITCH_ORGS[state.target].name:"未指定 / 通用")+'　申报类别：'+esc(pitchTrack().value||"通用材料整理")+'</p>'+filled.map(function(f){return'<h2>'+esc(f.name)+'</h2><p>'+esc(state.fields[f.id]).replace(/\n/g,"<br>")+'</p>'}).join("")+'</section>';document.body.appendChild(box);window.print();box.remove()
 }
-async function openProduction(){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
-async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
+async function openProduction(){go("s-production");$("production-content").textContent="正在读取项目档案与制片工作表…";try{ST.ps=await A().projects.list();await wbLoad("production");wbData.production.mode=ST.ps.length?"platform":"custom";if(ST.ps.length&&!ST.ps.some(function(p){return p.id===wbData.production.projectId}))wbData.production.projectId=ST.ps[0].id;renderProduction()}catch(e){$("production-content").textContent="项目或云端工作表读取失败："+e.message}}
+async function openPitch(){go("s-pitch");$("pitch-content").textContent="正在读取创投材料…";try{await wbLoad("pitch");wbData.pitch.target="";wbData.pitch.track="";wbScheduleSave("pitch");renderPitch()}catch(e){$("pitch-content").textContent="云端创投材料读取失败："+e.message}}
 
 // 投稿征集维护规则（长期规则）：
  // 1. 固定六类：电影、电视剧、网络剧、纪录片、动画、戏剧。
@@ -1370,7 +1310,7 @@ function renderFestivalDetailContent(f){
  var back=document.createElement("button");back.className="btn festival-back";back.type="button";back.textContent="← 返回电影节展目录";back.onclick=renderFestivalCatalogue;root.appendChild(back);
  var editions=(f.awards||[]).slice().sort(function(a,b){return b.year-a.year}),latest=editions[0],latestInfo=f.latestEdition||null;var nonCompetitive=(f.subcategory||f.category||"").indexOf("非竞赛")>=0;
  var hero=document.createElement("section");hero.className="festival-detail-hero";
- hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(festivalDefinition(f))+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div></div><div class="festival-detail-links"><a href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
+ hero.innerHTML='<div class="festival-detail-topline"><span>'+esc(f.region)+' / '+esc(f.section||'电影节展')+' / '+esc(f.subcategory||f.category||'')+' / '+esc(f.tier)+'</span><span>FESTIVAL ARCHIVE</span></div><h2>'+esc(f.name)+'</h2><p class="festival-detail-intro">'+esc(festivalDefinition(f))+'</p><div class="festival-detail-facts"><div><small>创办年份</small><b>'+esc(f.startYear||"—")+'</b></div><div><small>最新资料年份</small><b>'+esc(f.latestVerifiedAwardYear||latestInfo&&latestInfo.year||"—")+'</b></div><a class="festival-official-link" href="'+esc(f.officialUrl)+'" target="_blank" rel="noopener noreferrer">官方网站 ↗</a></div>';
  root.appendChild(hero);
  if(nonCompetitive){var curation=document.createElement("section");curation.className="festival-curation-note";curation.innerHTML='<span>CURATED NON-COMPETITIVE FESTIVAL</span><h3>策展型展映</h3><p>该节展以策展选片、专题展映及影人交流为主要机制，相关活动与节目资料以官方发布为准。</p>';root.appendChild(curation)}
  var heading=document.createElement("header");heading.className="festival-archive-heading";heading.innerHTML='<div><span>OFFICIAL AWARDS / ARCHIVE</span><h3>历届主要荣誉</h3><p>默认展示最新届次；选择年份后查看对应届次档案。</p></div>';root.appendChild(heading);
@@ -1617,7 +1557,7 @@ function loadHome(){
  $("pg").innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>';
  A().projects.list().then(function(ps){
   ST.ps=ps;$("hc").textContent=ps.length+" 个项目 · 云端空间"+(ST.user&&ST.user.project_limit?" · 上限 "+ST.user.project_limit+" 个":"");
-  var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","历史项目"];
+  var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","分镜头创作","历史项目"];
   $("pg").innerHTML='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2></div></header><div class="project-archive-groups" id="project-archive-groups"></div></div>';
   var groupsRoot=$("project-archive-groups");
   function displayType(p){return order.indexOf(p.type)>=0&&p.type!=="历史项目"?p.type:"历史项目"}
