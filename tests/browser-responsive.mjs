@@ -237,6 +237,7 @@ try {
   assert.equal(desktopBrandLine.display, 'flex', 'desktop brand name and platform promise must sit side by side');
   assert.ok(parseFloat(desktopBrandLine.tagline) < parseFloat(desktopBrandLine.title), 'desktop platform promise must be smaller than the brand name');
   assert.equal(await page.locator('#typ.is-typing').count(), 1, 'screenplay typing must expose a dedicated live caret state');
+  await page.locator('#typ .login-typing-caret').waitFor({state:'attached',timeout:5_000});
   const typingCaret = await page.locator('#typ .login-typing-caret').evaluate(node => ({parent:node.parentElement.className,display:getComputedStyle(node).display}));
   assert.ok(/login-screenplay-(heading|action)/.test(typingCaret.parent), 'typing caret must remain inline at the current text position, not on a separate line');
   assert.equal(typingCaret.display, 'inline-block', 'typing caret must be an inline text cursor');
