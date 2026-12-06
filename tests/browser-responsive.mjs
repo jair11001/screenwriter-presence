@@ -771,13 +771,12 @@ try {
           }
         })
         assert.ok(filmLayout, 'festival archive must render long-strip film records')
-        const expectedRatio = width <= 420 ? 1 : width <= 760 ? 0.82 : 2/3
+        const expectedRatio = 1
         assert.ok(Math.abs(filmLayout.ratio - expectedRatio) < 0.035,
           'festival film strip width must match its responsive density at ' + width + 'px: ' + JSON.stringify(filmLayout))
         assert.ok(filmLayout.awardTags > 0, 'festival film strip must show its award information')
         assert.ok(filmLayout.cardScroll <= filmLayout.cardClient + 1, 'festival film strip content must not overflow')
-        if (width > 420) assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use available horizontal space')
-        if (width <= 420) assert.equal(filmLayout.creditsColumns, 1, 'festival film credits must stack cleanly on narrow phones')
+        assert.ok(filmLayout.creditsColumns >= 2, 'festival film credits must use horizontal space on desktop, tablet and mobile')
       }
       if (view === 's-production') {
         const productionLayout = await page.locator('.wb-sheet-editor').evaluateAll(editors => editors.map(editor => {
