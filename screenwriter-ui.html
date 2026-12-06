@@ -440,18 +440,18 @@ function renderScreenwritingLibrary(data){
    card.appendChild(body);grid.appendChild(card);
   });section.appendChild(grid);writerPanel.appendChild(section);
  });root.appendChild(writerPanel);
- var modulePanels={};
+ var modulePanels={},libraryResourceUrls=new Set();
  (data.modules||[]).forEach(function(module){
   var panel=document.createElement("section");panel.className="library-panel library-module-panel";panel.dataset.panel=module.id;panel.hidden=true;
-  var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3><p>'+esc(module.description||"")+'</p></div>';panel.appendChild(head);
+  var head=document.createElement("header");head.className="library-section-head";head.innerHTML='<div><h3>'+esc(module.name)+'</h3>'+(module.description?'<p>'+esc(module.description)+'</p>':"")+'</div>';panel.appendChild(head);
+  var moduleLinks=(module.resources||[]).filter(function(resource){if(!resource.url||libraryResourceUrls.has(resource.url))return false;libraryResourceUrls.add(resource.url);return true});
+  if(moduleLinks.length){var links=document.createElement("div");links.className="library-resource-links library-module-resources";moduleLinks.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});panel.appendChild(links)}
   (module.items||[]).forEach(function(item,index){
-   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.resources||[]).map(function(r){return r.label}).join(" ")+" "+(item.sample||"")).toLowerCase();
+   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-index">'+String(index+1).padStart(2,"0")+'</span><span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
-   var body=document.createElement("div");body.className="library-module-body";body.innerHTML='<p>'+esc(item.summary||"")+'</p>'+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");
+   var body=document.createElement("div");body.className="library-module-body";body.innerHTML=(item.summary?'<p>'+esc(item.summary)+'</p>':"")+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");
    if(item.sample){var sample=document.createElement("section");sample.className="library-sample";var sampleHead=document.createElement("div");sampleHead.className="library-sample-head";sampleHead.innerHTML='<b>'+esc(item.sampleTitle||"实用示例")+'</b>';sample.appendChild(sampleHead);var pre=document.createElement("pre");pre.textContent=item.sample;sample.appendChild(pre);body.appendChild(sample)}
-   if(item.resources&&item.resources.length){var links=document.createElement("div");links.className="library-resource-links";item.resources.forEach(function(resource){var a=document.createElement("a");a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.kind==="PDF下载"?"↓ ":"↗ ")+resource.label;links.appendChild(a)});body.appendChild(links)}
    if(item.downloadUrl){var download=document.createElement("a");download.className="library-template-download";download.href=item.downloadUrl;download.download="";download.textContent="下载可编辑模板 ↓";body.appendChild(download)}
-
    card.appendChild(body);panel.appendChild(card);
   });
   root.appendChild(panel);modulePanels[module.id]=panel;
