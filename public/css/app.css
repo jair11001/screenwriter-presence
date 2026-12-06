@@ -1365,7 +1365,8 @@ body.app-boot #skin-switch{display:none}
 .sb-scene .sb-cell input:focus{border-color:#b77f84}.sb-scene .sb-auto-number{color:#d9a6aa}
 .sb-row .sb-drag-handle{align-self:center;width:30px;height:34px}.sb-row .sb-delete{align-self:center;flex:none}
 .sb-drop-placeholder{min-height:68px;height:68px!important}.sb-drop-placeholder:after{content:"放置场次或镜头";font-size:11px}
-.sb-shot-entry .sb-cell-1{flex-basis:58px}.sb-shot-entry .sb-cell-2{flex-basis:62px}.sb-shot-entry .sb-cell-3{flex-basis:110px}
+.sb-shot-entry .sb-cell-1{flex-basis:58px}.sb-shot-entry .sb-cell-2{flex-basis:88px}.sb-shot-entry .sb-cell-3{flex-basis:110px}
+.sb-mode-industrial .sb-shot-entry .sb-cell-2{flex-basis:190px}.sb-mode-industrial .sb-shot-entry .sb-cell-5{flex-basis:130px}
 .sb-shot-entry .sb-cell-5,.sb-shot-entry .sb-cell-13,.sb-shot-entry .sb-cell-14,.sb-shot-entry .sb-cell-15,.sb-shot-entry .sb-cell-16,.sb-shot-entry .sb-cell-17,.sb-shot-entry .sb-cell-18,.sb-shot-entry .sb-cell-21,.sb-shot-entry .sb-cell-22{flex-basis:190px}
 .sb-shot-entry .sb-cell-6,.sb-shot-entry .sb-cell-7,.sb-shot-entry .sb-cell-8,.sb-shot-entry .sb-cell-9,.sb-shot-entry .sb-cell-10,.sb-shot-entry .sb-cell-11,.sb-shot-entry .sb-cell-12,.sb-shot-entry .sb-cell-19,.sb-shot-entry .sb-cell-20{flex-basis:130px}
 #sb-print-root{display:none}
