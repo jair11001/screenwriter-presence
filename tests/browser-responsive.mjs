@@ -733,7 +733,7 @@ try {
   await page.waitForSelector('#resource-content .library-tabs', { timeout: 15_000 })
   const resourceSites = await page.locator('.library-module-resources a').evaluateAll(nodes=>nodes.map(node=>new URL(node.href).hostname))
   assert.equal(new Set(resourceSites).size,resourceSites.length,'each reference website must appear only once in the library')
-  assert.ok(resourceSites.filter(host=>/\\.cn$/.test(host)).length>resourceSites.filter(host=>!/\\.cn$/.test(host)).length,'Chinese professional and official sources must outnumber foreign websites')
+  assert.ok(resourceSites.filter(host=>/\.cn$/.test(host)).length>resourceSites.filter(host=>!/\.cn$/.test(host)).length,'Chinese professional and official sources must outnumber foreign websites')
   await page.locator('[data-library-tab="formatTools"]').click()
   assert.equal(await page.locator('#resource-content [data-panel="formatTools"] .library-module-card').count(),4,'format library must contain the four real screenplay forms supplied by the user')
   const realFormatText = await page.locator('#resource-content [data-panel="formatTools"]').innerText()
