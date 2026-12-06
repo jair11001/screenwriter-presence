@@ -1415,6 +1415,14 @@
     {
       "title": "文化产业发展“十五五”规划",
       "url": "https://www.mct.gov.cn/wlbphone/wlbydd/xxfb/jiaodianxinwen/202609/t20260918_967186.html"
+    },
+    {
+      "title": "中国知网：电影与编剧研究文献",
+      "url": "https://www.cnki.net/"
+    },
+    {
+      "title": "国家图书馆：馆藏目录与文献检索",
+      "url": "https://www.nlc.cn/"
     }
   ],
   "policyUpdatedAt": "2026-12-04",
@@ -1973,7 +1981,16 @@
           "downloadUrl": "./downloads/narrative-data-dictionary.txt"
         }
       ],
-      "resources": []
+      "resources": [
+        {
+          "label": "中国知网：电影与编剧研究文献",
+          "url": "https://www.cnki.net/"
+        },
+        {
+          "label": "国家图书馆：馆藏目录与文献检索",
+          "url": "https://www.nlc.cn/"
+        }
+      ]
     }
   ]
 }
