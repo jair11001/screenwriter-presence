@@ -703,7 +703,6 @@ function wbHasContent(key){
  if(key==="production"){
   var state=wbData.production;
   return state.sheets.some(function(sheet){
-   if(String(sheet.projectName||"").trim()&&String(sheet.templateId||"").trim())return true;
    if(String(sheet.preparedBy||"").trim())return true;
    var template=wbTemplate(sheet.category,sheet.templateId),defaults=template?wbDefaultRows(template):[];
    return(sheet.rows||[]).some(function(row,index){return Object.keys(row||{}).some(function(field){
@@ -726,11 +725,11 @@ function wbConfirmSave(key){
 function wbSave(key,createRevision){
  clearTimeout(wbSaveTimers[key]);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var tpl=document.querySelector("[data-wb-template]");if(tpl)wbData.production.composerTemplateId=tpl.value}
- if(!wbHasContent(key)&&!wbPersisted[key]){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
+ var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
  wbSaveChains[key]=wbSaveChains[key].then(async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步…";
-  try{await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
+  try{await A().workbench.save(key,wbData[key]);if(createRevision)await A().workbench.createHistory(key);wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存并更新恢复快照":"已同步至云端"):"内容已清空，空白工作区不再计入使用量"}
   catch(e){if(status)status.textContent="同步失败："+e.message;toast("保存失败："+e.message)}
   finally{wbSaving[key]=false}
  });return wbSaveChains[key]
