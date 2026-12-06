@@ -1336,3 +1336,27 @@ body.app-boot #skin-switch{display:none}
 .festival-official-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:5px;color:var(--gold2);text-decoration:none;white-space:nowrap}
 .festival-official-link:hover{border-color:var(--gold);background:rgba(207,174,114,.05)}
 @media(max-width:760px){.festival-official-link{min-height:38px;padding:6px 7px;font-size:11px}}
+
+/* Login alignment and type scale */
+.login-layout{grid-template-columns:minmax(0,1.06fr) minmax(440px,.94fr);width:min(1440px,100%);align-items:center}
+.login-scene-left{align-self:stretch;align-items:center;padding:clamp(28px,4.2vw,62px);min-height:100%;border-right:1px solid rgba(240,222,176,.14)}
+.login-scene-panel{width:100%;max-width:680px;margin:0 auto;max-height:min(70vh,700px);padding:18px 12px 16px 0}
+.login-screenplay{font-size:clamp(12px,.98vw,14px);line-height:1.82;letter-spacing:.025em}
+.login-screenplay[data-length="short"]{font-size:clamp(13px,1.08vw,15px);line-height:1.86}
+.login-screenplay[data-length="medium"]{font-size:clamp(12px,1vw,14px);line-height:1.82}
+.login-screenplay[data-length="long"]{font-size:12px;line-height:1.78}
+.login-brand{align-items:center;gap:24px;padding:clamp(28px,4vw,58px)}
+.login-brand-copy{width:100%;max-width:520px;margin:0 auto}
+#login-auth-panel{justify-content:center}
+#login-auth-panel .formside{max-width:520px}
+#login-auth-panel .card{padding:clamp(24px,2.8vw,36px)}
+#login-auth-panel .card h3{margin-bottom:22px}
+@media(max-width:1000px) and (min-width:761px){.login-layout{grid-template-columns:minmax(0,1fr) minmax(380px,.95fr)}.login-scene-left{padding:28px}.login-brand{padding:28px}}
+#s-resources .library-module-body{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+#s-resources .library-sample{width:100%;margin-top:4px;border:1px solid var(--line2);border-radius:8px;background:rgba(0,0,0,.12);overflow:hidden}
+#s-resources .library-sample-head{padding:10px 13px;border-bottom:1px solid var(--line2);color:var(--gold2);font-size:12px}
+#s-resources .library-sample pre{margin:0;padding:14px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx)}
+#s-resources .library-resource-links{display:flex;flex-wrap:wrap;gap:8px 16px;width:100%}
+#s-resources .library-resource-links a,#s-resources .library-template-download{color:var(--gold2);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line2);padding:4px 0}
+#s-resources .library-resource-links a:hover,#s-resources .library-template-download:hover{text-decoration:underline}
+#s-resources .library-template-download{display:inline-flex;padding:8px 12px;border:1px solid var(--line2);border-radius:5px}
