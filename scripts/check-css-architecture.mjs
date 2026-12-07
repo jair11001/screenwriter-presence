@@ -123,7 +123,7 @@ function parseDeclarations(body) {
   return declarations
 }
 
-const rules = parseRules(css + '\\n' + componentsCss)
+const rules = parseRules(css + '\n' + componentsCss)
 const selectorGroups = new Map()
 for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector
