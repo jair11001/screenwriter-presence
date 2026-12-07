@@ -2166,14 +2166,16 @@ window.addEventListener("pagehide",function(){flushPendingSaves({keepalive:true}
 (function initSkinSwitcher(){
  var root=document.documentElement,key="sw_skin_preference_v1",button=document.getElementById("skin-switch"),label=document.getElementById("skin-switch-label");
  function applySkin(value,persist){
-  var skin=value==="paper"?"paper":"dark";
+  var skin=value==="light"||value==="paper"?"light":"dark";
   root.setAttribute("data-skin",skin);
-  if(label)label.textContent=skin==="paper"?"深色":"纸本";
-  if(button){button.setAttribute("aria-label",skin==="paper"?"切换到深色皮肤":"切换到纸本皮肤");button.setAttribute("aria-pressed",skin==="paper"?"true":"false");button.title=skin==="paper"?"切换到深色皮肤":"切换到纸本皮肤"}
+  if(typeof window.setAmbientTheme==="function")window.setAmbientTheme(skin);
+  if(label)label.textContent=skin==="light"?"深色":"浅色";
+  if(button){button.setAttribute("aria-label",skin==="light"?"切换到深色主题":"切换到浅色主题");button.setAttribute("aria-pressed",skin==="light"?"true":"false");button.title=skin==="light"?"切换到深色主题":"切换到浅色主题"}
   if(persist)SW_STORAGE.setItem(key,skin);
  }
- applySkin(SW_STORAGE.getItem(key)||"dark",false);
- if(button)button.addEventListener("click",function(){applySkin(root.getAttribute("data-skin")==="paper"?"dark":"paper",true)});
+ var savedSkin=SW_STORAGE.getItem(key)||"dark";
+ applySkin(savedSkin,false);
+ if(button)button.addEventListener("click",function(){applySkin(root.getAttribute("data-skin")==="light"?"dark":"light",true)});
 })();
 
 /* ---------- 启动 ---------- */
