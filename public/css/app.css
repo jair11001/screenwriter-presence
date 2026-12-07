@@ -1370,3 +1370,94 @@ html[data-skin="light"]{background:#ECEEF3}
   border-color:rgba(63,55,43,.18);
 }
 :root[data-skin="light"] .rail .mk{color:#9e610e;border-bottom-color:rgba(63,55,43,.12)}
+
+
+/* Light theme typography repair: make every shared text role resolve to readable ink. */
+:root[data-skin="light"] {
+  --text: #18181b;
+  --text-primary: #18181b;
+  --text-secondary: #55534f;
+  --text-muted: #77746f;
+  --tx: #18181b;
+  --mute: #55534f;
+  --gold: #9e610e;
+  --gold2: #87530d;
+}
+:root[data-skin="light"] body,
+:root[data-skin="light"] body button,
+:root[data-skin="light"] body input,
+:root[data-skin="light"] body select,
+:root[data-skin="light"] body textarea {
+  color: #24221e;
+}
+:root[data-skin="light"] .mute,
+:root[data-skin="light"] .crumb,
+:root[data-skin="light"] .st,
+:root[data-skin="light"] .mt small,
+:root[data-skin="light"] .demo,
+:root[data-skin="light"] .achievement-cabinet-foot,
+:root[data-skin="light"] .achievement-cabinet-intro small,
+:root[data-skin="light"] .achievement-trophy > small,
+:root[data-skin="light"] .achievement-unlit,
+:root[data-skin="light"] .account-note,
+:root[data-skin="light"] .account-panel p,
+:root[data-skin="light"] .account-details dt,
+:root[data-skin="light"] .account-quota-number span,
+:root[data-skin="light"] .account-link-label,
+:root[data-skin="light"] .account-invite-code span,
+:root[data-skin="light"] .archive-empty p,
+:root[data-skin="light"] .film-knowledge-entry .library-card-main small,
+:root[data-skin="light"] .film-knowledge-entry .library-module-body .library-note {
+  color: #625e56;
+}
+:root[data-skin="light"] .rail button,
+:root[data-skin="light"] .tb button,
+:root[data-skin="light"] .tabs button,
+:root[data-skin="light"] .ptabs button,
+:root[data-skin="light"] .chip,
+:root[data-skin="light"] .add,
+:root[data-skin="light"] .fd label,
+:root[data-skin="light"] label {
+  color: #514d46;
+}
+:root[data-skin="light"] .bar h1,
+:root[data-skin="light"] .sec,
+:root[data-skin="light"] .gp,
+:root[data-skin="light"] .pj b,
+:root[data-skin="light"] .project-archive-shell h2,
+:root[data-skin="light"] .project-group-head,
+:root[data-skin="light"] .film-knowledge-entry .library-card-main b,
+:root[data-skin="light"] .film-knowledge-entry .library-module-body,
+:root[data-skin="light"] .account-panel h2,
+:root[data-skin="light"] .account-details dd,
+:root[data-skin="light"] .achievement-trophy,
+:root[data-skin="light"] .achievement-trophy > b {
+  color: #24221e;
+}
+:root[data-skin="light"] .registration-consent-label,
+:root[data-skin="light"] .registration-consent-label a {
+  color: #34312b;
+}
+:root[data-skin="light"] .registration-consent-label a,
+:root[data-skin="light"] .account-footer-note a,
+:root[data-skin="light"] .workspace-page .resource-content article a {
+  color: #87530d;
+}
+:root[data-skin="light"] .btn:not(.pri),
+:root[data-skin="light"] .tb button,
+:root[data-skin="light"] .chip,
+:root[data-skin="light"] .add,
+:root[data-skin="light"] .project-delete {
+  color: #403b33;
+}
+:root[data-skin="light"] .btn.pri,
+:root[data-skin="light"] .card .btn.pri {
+  color: #fff;
+}
+:root[data-skin="light"] .in:disabled,
+:root[data-skin="light"] input:disabled,
+:root[data-skin="light"] select:disabled,
+:root[data-skin="light"] textarea:disabled {
+  color: #77746f;
+  opacity: 1;
+}
