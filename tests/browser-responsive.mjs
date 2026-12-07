@@ -566,6 +566,46 @@ try {
     wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
   })
 
+  // Real archive grouping regression: unknown project types must remain distinct instead of collapsing into "历史项目".
+  qaState.projects = [
+    { id: 'qa-archive-type-a', title: '类型甲项目', project_type: '新型影像项目甲', status: '创作中',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-archive-type-b', title: '类型乙项目', project_type: '新型影像项目乙', status: '创作中',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-archive-type-a-2', title: '类型甲项目二', project_type: '新型影像项目甲', status: '创作中',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+  ]
+  // Return to the visible project archive before asserting rendered project buttons.
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
+  await page.waitForSelector('[data-o="qa-archive-type-a"]', { timeout: 5_000 })
+  await page.waitForSelector('[data-o="qa-archive-type-b"]', { timeout: 5_000 })
+  const actualArchiveGrouping = await page.evaluate(() => {
+    const archiveRoot = Array.from(document.querySelectorAll('#project-archive-groups')).find(root =>
+      root.querySelector('[data-o="qa-archive-type-a"]') && root.querySelector('[data-o="qa-archive-type-b"]'))
+    const buttonA = archiveRoot?.querySelector('[data-o="qa-archive-type-a"]')
+    const buttonB = archiveRoot?.querySelector('[data-o="qa-archive-type-b"]')
+    const groupA = buttonA?.closest('.project-group')
+    const groupB = buttonB?.closest('.project-group')
+    const groups = archiveRoot ? Array.from(archiveRoot.children).filter(node => node.classList.contains('project-group')) : []
+    return {
+      typeAGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目甲').length,
+      typeBGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目乙').length,
+      historyGroupContainsUnknownTypes: groups.some(group => group.dataset.kind === '历史项目' &&
+        group.querySelector('[data-o="qa-archive-type-a"],[data-o="qa-archive-type-b"]')),
+      typeAProjectCount: groupA?.querySelectorAll('.project-card').length || 0,
+      groupsShareOneRowContainer: !!archiveRoot && !!groupA && !!groupB && groupA.parentElement === archiveRoot && groupB.parentElement === archiveRoot,
+      renderedGroupKinds: groups.map(group => group.dataset.kind),
+      renderedProjectKinds: [buttonA, buttonB].filter(Boolean).map(button => ({ id: button.dataset.o, type: button.dataset.type, group: button.closest('.project-group')?.dataset.kind })),
+    }
+  })
+  assert.equal(actualArchiveGrouping.typeAGroupCount, 1, 'same unknown project type must be grouped together; actual=' + JSON.stringify(actualArchiveGrouping))
+  assert.equal(actualArchiveGrouping.typeBGroupCount, 1, 'a different unknown project type must retain its own category row; actual=' + JSON.stringify(actualArchiveGrouping))
+  assert.equal(actualArchiveGrouping.groupsShareOneRowContainer, true, 'different project categories must be sibling rows in one archive container; actual=' + JSON.stringify(actualArchiveGrouping))
+  assert.equal(actualArchiveGrouping.historyGroupContainsUnknownTypes, false, 'unknown project types must not be collapsed into historical projects')
+  assert.equal(actualArchiveGrouping.typeAProjectCount, 2, 'all projects of the same unknown type must stay in their own category row')
+  qaState.projects = []
+
   // Archive layout regression: verify the actual archive CSS contract with two categories and multiple same-category projects.
   await page.evaluate(() => toHome())
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
@@ -586,12 +626,18 @@ try {
     const film = groups.find(group => group.dataset.kind === '电影')
     const short = groups.find(group => group.dataset.kind === '短片')
     const filmCards = Array.from(film.querySelectorAll('.project-card')).map(node => node.getBoundingClientRect())
+    const groupGrid = film.querySelector('.project-group-grid')
     return { rootDirection: getComputedStyle(root).flexDirection, groupDisplay: getComputedStyle(film).display,
-      filmCardCount: filmCards.length, filmCardsShareRow: filmCards.length >= 2 && Math.abs(filmCards[0].top-filmCards[1].top)<2,
+      groupGridColumn: getComputedStyle(film).gridColumn, cardsDirection: getComputedStyle(groupGrid).flexDirection,
+      cardsWrap: getComputedStyle(groupGrid).flexWrap, filmCardCount: filmCards.length,
+      filmCardsShareRow: filmCards.length >= 2 && Math.abs(filmCards[0].top-filmCards[1].top)<2,
       categoriesHaveSeparateRows: Math.abs(film.getBoundingClientRect().top-short.getBoundingClientRect().top)>2 }
   })
   assert.equal(archiveRows.rootDirection, 'column', 'project archive categories must use one authoritative vertical flow')
   assert.equal(archiveRows.groupDisplay, 'grid', 'each project category must render as one aligned row')
+  assert.equal(archiveRows.groupGridColumn, '1 / -1', 'each category group must occupy its own full archive row')
+  assert.equal(archiveRows.cardsDirection, 'row', 'projects within a category must flow horizontally')
+  assert.equal(archiveRows.cardsWrap, 'nowrap', 'projects in one category must never wrap into another visual row')
   assert.ok(archiveRows.filmCardCount >= 2 && archiveRows.filmCardsShareRow, 'projects in the same category must share one horizontal row')
   assert.ok(archiveRows.categoriesHaveSeparateRows, 'different project categories must never occupy the same row')
 
