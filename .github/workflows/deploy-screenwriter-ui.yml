@@ -148,7 +148,6 @@ jobs:
             local origin="$1"
             echo "Verifying HTML, CSS and login poster at $origin"
             fetch_asset "$origin/?verify=$GITHUB_SHA" /tmp/screenwriter-ui.html || return 1
-            require_match 'ScreenwriterAPI' /tmp/screenwriter-ui.js || return 1
             require_match 'contenteditable' /tmp/screenwriter-ui.html || return 1
             require_match 'id="admin-nav"' /tmp/screenwriter-ui.html || return 1
             require_match '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html || return 1
@@ -157,6 +156,7 @@ jobs:
             APP_JS_PATH=$(grep -Eo '/js/app\.js\?v=[a-f0-9]{16}' /tmp/screenwriter-ui.html | head -1)
             test -n "$APP_JS_PATH" || (echo "Fingerprint missing from application runtime URL" >&2; return 1)
             fetch_asset "$origin$APP_JS_PATH" /tmp/screenwriter-ui.js || return 1
+            require_match 'ScreenwriterAPI' /tmp/screenwriter-ui.js || return 1
             node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const html=fs.readFileSync("/tmp/screenwriter-ui.html","utf8"),js=fs.readFileSync("/tmp/screenwriter-ui.js");const version=html.match(/<script src="\/js\/app\.js\?v=([a-f0-9]{16})" defer><\/script>/)?.[1];const actual=crypto.createHash("sha256").update(js).digest("hex").slice(0,16);if(!version||version!==actual)throw Error("Frontend runtime fingerprint mismatch: html="+version+" asset="+actual);console.log("Fingerprint-matched frontend runtime verified.")' || return 1
             fetch_asset "$origin/fengmian/bailuyuan-01.webp?verify=$GITHUB_SHA" /tmp/login-poster.webp || return 1
             node -e 'const b=require("node:fs").readFileSync("/tmp/login-poster.webp");if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Login poster asset is missing or is not a valid WebP image");console.log("Login poster WebP asset verified.")' || return 1
