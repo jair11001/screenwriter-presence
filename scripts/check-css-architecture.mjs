@@ -140,11 +140,12 @@ for (const rule of rules) {
   }
 }
 
-const [uiMarkup, uiScript] = await Promise.all([
+const [uiMarkup, platformScript, uiScript] = await Promise.all([
   readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8'),
+  readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8'),
   readFile(new URL('../public/js/app.js', import.meta.url), 'utf8'),
 ])
-const ui = uiMarkup + '\n' + uiScript
+const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript
 const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
 const classNames = new Set()
 const idNames = new Set()
