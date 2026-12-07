@@ -493,8 +493,6 @@ function renderScreenwritingLibrary(data){
    card.appendChild(body);panel.appendChild(card);
   });
  }
- var moduleCount=function(id){var module=modulesById[id];return module?(module.items||[]).length:0};
- var policyCount=policies.length+(rightsModule?(rightsModule.items||[]).length:0);
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
  toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="filmKnowledge" role="tab" aria-selected="true">电影知识</button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">剧本格式示范</button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作教材</button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">代表编剧</button><button type="button" data-library-tab="policy" role="tab" aria-selected="false">政策、审查、合同</button></div><label class="library-search-wrap"><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);

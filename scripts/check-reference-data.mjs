@@ -169,7 +169,7 @@ assert.ok(ui.includes('id="admin-nav" data-view="s-admin"'), "admin navigation e
 assert.ok(ui.includes("function openAdminDashboard()"), "admin dashboard UI exists");
 assert.ok(!ui.includes("function startPresenceHeartbeat()") && !ui.includes("presenceTimer") && ui.includes('label:"近10分钟登录用户"'), "admin activity must use recent login counts without recurring heartbeat polling");
 assert.ok(ui.includes("festival-edition-meta") && ui.includes("festival-film-grid"), "festival detail uses responsive edition and film cards");
-assert.ok(css.includes("library-policy-grid") && css.includes("library-overview-grid"), "library uses grouped policy and overview layouts");
+assert.ok(css.includes("library-policy-grid") && css.includes("library-category-block") && css.includes("library-writer-grid"), "library uses active policy, category, and writer-group layouts");
 
 for (const id of ["cannes","berlin","venice"]) {
   const festival = festivals.festivals.find(f => f.id === id);

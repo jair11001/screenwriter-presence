@@ -74,8 +74,9 @@ assert.ok(html.includes("pa.querySelectorAll('.fd [contenteditable=\"true\"]')")
 assert.ok(html.includes('id="sv">保存</button>') && html.includes('id="ex">导出</button>') && !html.includes('导出与交付'), 'editor actions must use the concise 保存 / 导出 labels')
 assert.ok(html.includes('librarySourceHosts=new Set()') && html.includes('claimLibrarySource(resource.url)'), 'library reference websites must be deduplicated across all sections')
 assert.ok(css.includes('.login-typing-caret{display:inline-block') && !css.includes('.login-screenplay.is-typing:after'), 'login typing caret must follow the current text inline')
-assert.ok(css.includes('#s-storyboard #sb-back{display:none!important}') && css.includes('.submission-status.is-open{') && css.includes('animation:none') && !css.includes('@keyframes submissionOpenGlow'), 'mobile storyboard must hide the duplicate return action and open calls must glow')
+assert.ok(!html.includes('id="sb-back"') && !css.includes('#s-storyboard #sb-back') && css.includes('.submission-status.is-open{') && css.includes('animation:none') && !css.includes('@keyframes submissionOpenGlow'), 'obsolete storyboard return action must stay absent and open calls must retain their restrained state')
 assert.ok(!screenwritingLibrary.selectionNote && !screenwritingLibrary.policyStatusNote, 'library must not retain generic editorial selection disclaimers')
+assert.ok(!html.includes('var moduleCount=function') && !html.includes('var policyCount='), 'library renderer must not retain unused count helpers')
 const formatModule=screenwritingLibrary.modules.find(module=>module.id==='formatTools')
 assert.deepEqual(formatModule.items.map(item=>item.title), ['散文化 / 文学化的文学剧本','要素化的文学剧本（详列式）','场记式 / 分场标注格式','简洁 / 简明的对白本倾向'], 'format module must contain exactly the four supplied real screenplay forms')
 for (const title of ['《小城之春》','《悲情城市》','《霸王别姬》','《卧虎藏龙》','《牯岭街少年杀人事件》','《小武》']) assert.ok(formatModule.items.some(item=>item.sample.includes(title)), 'format module must retain user-supplied source excerpt '+title)
@@ -425,7 +426,7 @@ assert.ok(html.includes('function historyDownloadName(name)') && html.includes('
 assert.ok(worker.includes('historyVersionLabel(number,createdAt,material.title,category)') && worker.includes('history_counter=history_counter+1') && html.includes('第\'+number+\'版(\'+historyTimestamp(at)+\')'), 'history names must use the standardized version, timestamp, name and category format')
 assert.ok(worker.includes('revision_counter=revision_counter+1') && worker.includes("canInvite=c.get('role')!=='admin'&&limit<6"), 'history numbering must remain monotonic and quota guidance must stop inviting at six projects')
 
-assert.ok(html.includes("pitch-workspace") && css.includes("pitch-eligibility-note") && html.includes("pitch-material-grid") && html.includes("pitch-material-nav"), "pitch workspace must use its own application-material layout and navigation");
+assert.ok(html.includes("pitch-workspace") && css.includes(".pitch-material-card") && html.includes("pitch-material-grid") && html.includes("pitch-material-nav"), "pitch workspace must use its own application-material layout and navigation");
 assert.ok(css.includes("@media(max-width:1050px)") && css.includes("@media(max-width:760px)") && css.includes(".production-workspace .wb-table-wrap{width:100%;overflow:auto;") && css.includes(".production-workspace .wb-data-table{width:100%;min-width:960px;"), "production workspace must preserve an editable table with responsive overflow handling");
 assert.ok(html.includes('function F(l,ph,c)') && html.includes('label contenteditable="false" spellcheck="false"'), 'template field labels must be immutable inside the contenteditable writing canvas');
 assert.ok(html.includes('ACHIEVEMENT_AWARDS') && html.includes('achievement-trophy-grid') && html.includes('data-ach-extinguish') && html.includes('is-lit'), 'achievements must be an interactive trophy cabinet with editable award records and persistent lighting state')
@@ -443,7 +444,7 @@ assert.ok(new Set(screenplayLibrary.scenes.map(scene => scene.title)).size >= 13
 assert.ok(!screenplayLibrary.scenes.some(scene => scene.title === '《卧虎藏龙》'), 'the unified screenplay library must exclude 《卧虎藏龙》');
 assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《阳光灿烂的日子》'].every(title => screenplayLibrary.scenes.some(scene => scene.title === title)), 'all five retained legacy films must be migrated into the unified JSON library');
 assert.ok(screenplayLibrary.scenes.filter(scene => scene.writer).length >= 15, 'all credited screenplay excerpts must retain their attribution');
-assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
+assert.ok(css.includes('.login-brand-copy{') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('selected.rows=wbDefaultRows(template);wbPersisted.production=true;renderProduction();wbSave("production")'), 'clearing a production worksheet must immediately persist the empty-but-retained sheet')
 assert.ok(html.includes('label:"工作区数据"') && html.includes('成就专区的云端记录'), 'workbench summary must include production, pitch and achievement data')
