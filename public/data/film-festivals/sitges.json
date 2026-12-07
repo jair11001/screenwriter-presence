@@ -5,7 +5,7 @@
   "category": "类型电影专项",
   "tier": "FIAPF认证节展",
   "startYear": 1968,
-  "intro": "世界重要奇幻、科幻与恐怖电影节展，类型电影影响突出。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "西班牙加泰罗尼亚锡切斯国际奇幻电影节创办于1968年，最初以奇幻与恐怖电影周为名，是全球历史最悠久、影响力最大的类型电影节之一。官方奇幻竞赛以最佳影片、评审团、导演、表演、编剧、摄影和特效等奖项为核心，另设新视野、动画、短片、亚洲电影和观众奖。它不仅展示当年类型片新作，也通过专题回顾、致敬活动和产业交流梳理奇幻、恐怖、科幻电影的历史。节展短片奖具奥斯卡资格，扩大了其在类型短片领域的行业作用。大卫·林奇、昆汀·塔伦蒂诺、吉尔莫·德尔·托罗、朴赞郁、吴宇森等导演与其长期形成互相成就的类型电影文化关系。",
   "officialUrl": "https://sitgesfilmfestival.com/",
   "awards": [
     {
@@ -19,20 +19,15 @@
           "awards": [
             "Fantàstic主竞赛·最佳长片"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Drag",
           "awards": [
             "Fantàstic主竞赛·评审团特别奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Greg Yagolnitzer、Raviv Ullman",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Ghost in the Cell",
@@ -42,7 +37,7 @@
           "country": "印度尼西亚",
           "director": "Joko Anwar",
           "writer": "Joko Anwar",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Spiral",
@@ -51,38 +46,30 @@
           ],
           "country": "意大利、法国、比利时",
           "director": "Paolo Strippoli",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Birthday Party (Historias de la noche)",
           "awards": [
             "Fantàstic主竞赛·最佳男演员（Benoît Magimel）"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Buddy",
           "awards": [
             "Fantàstic主竞赛·最佳剧本（Casper Kelly、Jamie King）"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Casper Kelly、Jamie King",
           "writer": "Casper Kelly、Jamie King",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Mondo Boys",
           "awards": [
             "Fantàstic主竞赛·最佳摄影"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Colony",
@@ -91,68 +78,54 @@
           ],
           "country": "韩国",
           "director": "Hong Jeong-ho",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Man Eating Pussy",
           "awards": [
             "Fantàstic主竞赛·最佳特殊、视觉或化妆效果"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Emily Lawson",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Leviticus",
           "awards": [
             "Fantàstic主竞赛·最佳短片；Citizen Kane最佳新导演"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Adrian Chiarella",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Hen",
           "awards": [
             "Noves Visions单元·最佳影片"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Flesh Dress",
           "awards": [
             "Anima’t单元·最佳动画短片"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Joachim Hérissé",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "We Are Aliens",
           "awards": [
             "Anima’t单元·最佳动画长片"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Kohei Kadowaki",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Last Snow",
           "awards": [
             "Brigadoon·Paul Naschy最佳短片"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Rodolphe Bouquet-Populus",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Incomer",
@@ -162,7 +135,7 @@
           "country": "英国、爱尔兰",
           "director": "Louis Paxton",
           "writer": "Louis Paxton",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Wildwood",
@@ -171,8 +144,7 @@
           ],
           "country": "美国",
           "director": "Travis Knight",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         }
       ]
     }

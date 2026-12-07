@@ -5,7 +5,7 @@
   "category": "地区综合节展",
   "tier": "国际重要节展",
   "startYear": 1977,
-  "intro": "亚洲历史悠久的重要电影节展，关注华语电影、亚洲新作与世界电影经典。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "香港国际电影节创办于1977年，是亚洲历史悠久的重要电影节展，长期承担华语电影、亚洲电影与世界电影之间的交流功能。节目包含国际新片、华语电影、亚洲电影、纪录片、短片、动画、经典修复和专题回顾，火鸟大奖及新秀电影竞赛等荣誉关注不同阶段的创作力量。节展与香港电影业的国际发行和文化交流关系紧密，亦通过香港国际影视展等行业活动连接制作、融资和销售。它的特色在于兼顾商业类型、作者电影和电影史研究，持续记录香港电影工业的变化及亚洲电影的多样面貌。许鞍华、王家卫、杜琪峰、关锦鹏等华语导演的作品曾构成其重要节目和回顾脉络。",
   "officialUrl": "https://www.hkiff.org.hk/",
   "awards": [
     {
@@ -23,7 +23,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "All Apologies",
@@ -33,7 +33,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Longing for the Rain",
@@ -43,7 +43,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Roots",
@@ -53,7 +53,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Oh, the San Xia",
@@ -63,7 +63,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Redemption Impossible",
@@ -73,7 +73,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Night Shift",
@@ -83,7 +83,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Room 606",
@@ -93,7 +93,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -111,7 +111,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Tale of Iya",
@@ -121,7 +121,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Forma",
@@ -131,7 +131,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "My Name Is Salt",
@@ -141,7 +141,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Last Moose of Aoluguya",
@@ -151,7 +151,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Meat and Milk",
@@ -161,7 +161,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Butter Lamp",
@@ -171,7 +171,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Cold Snap",
@@ -181,7 +181,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Symphony no.42",
@@ -191,7 +191,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "10 Minutes",
@@ -201,7 +201,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -219,7 +219,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "K",
@@ -230,7 +230,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Coffin in the Mountain",
@@ -240,7 +240,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "I Am the People",
@@ -250,7 +250,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "A Young Patriot",
@@ -260,7 +260,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Listen",
@@ -270,7 +270,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "A Blue Room",
@@ -280,7 +280,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -298,7 +298,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Tomcat",
@@ -308,7 +308,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Behemoth",
@@ -318,7 +318,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Under the Sun",
@@ -328,7 +328,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Batrachian's Ballad",
@@ -338,7 +338,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Prelude to the General",
@@ -348,7 +348,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Island Funeral",
@@ -358,7 +358,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -376,7 +376,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Newton",
@@ -386,7 +386,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "House in the Fields",
@@ -396,7 +396,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Inmates",
@@ -406,7 +406,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Jukai",
@@ -416,7 +416,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Ten Mornings Ten Evenings And One Horizon",
@@ -426,7 +426,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Everything",
@@ -436,7 +436,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Happy Bus Day",
@@ -446,7 +446,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Mad World",
@@ -457,7 +457,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -476,7 +476,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Daughter of Mine",
@@ -486,7 +486,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Of Love & Law",
@@ -496,7 +496,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Distant Barking of Dogs",
@@ -506,7 +506,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Mama",
@@ -516,7 +516,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Wicked Girl",
@@ -526,7 +526,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Burden",
@@ -536,7 +536,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "An Elephant Sitting Still",
@@ -547,7 +547,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -565,7 +565,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "You Have the Night",
@@ -575,7 +575,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Midnight Family",
@@ -585,7 +585,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Advocate",
@@ -595,7 +595,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "All These Creatures",
@@ -605,7 +605,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Call",
@@ -615,7 +615,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Golden-Laden Sheep and the Sacred Mountain",
@@ -625,7 +625,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -643,7 +643,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "This Is Not a Burial, It's a Resurrection",
@@ -654,7 +654,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Painter and the Thief",
@@ -664,7 +664,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Once You Know",
@@ -674,7 +674,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Genius Loci",
@@ -684,7 +684,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Heading South",
@@ -694,7 +694,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -712,7 +712,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Wasteland",
@@ -722,7 +722,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Mr Bachmann and His Class",
@@ -732,7 +732,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Sabaya",
@@ -742,7 +742,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Motorcyclist's Happiness Won't Fit Into His Suit",
@@ -752,7 +752,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Vadim on a Walk",
@@ -762,7 +762,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Blessed Winter",
@@ -772,7 +772,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Story of Southern Islet",
@@ -782,7 +782,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -801,7 +801,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Mediterranean Fever",
@@ -811,7 +811,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "All That Breathes",
@@ -821,7 +821,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Children of the Mist",
@@ -831,7 +831,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Bestia",
@@ -841,7 +841,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "The Bones",
@@ -851,7 +851,7 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Sideral",
@@ -861,14 +861,13 @@
           "country": "历史获奖档案未列",
           "director": "历史获奖档案未列",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
     {
       "year": 2023,
       "edition": "第47届（2023）",
-      "jury": "火鸟奖按新秀电影竞赛（华语/世界）、纪录片及国际短片等分组设立独立评审团；完整评审名单待补录。",
       "theme": "火鸟奖竞赛获奖档案，含新秀电影竞赛、纪录片与国际短片单元。",
       "films": [
         {
@@ -880,8 +879,7 @@
           ],
           "country": "中国",
           "director": "黄骥、大塚龙治",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "海鸥来过的房间",
@@ -890,8 +888,7 @@
           ],
           "country": "中国澳门",
           "director": "孔庆辉",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "再团圆",
@@ -899,9 +896,7 @@
             "新秀电影竞赛（华语）·最佳男演员（李雪健）"
           ],
           "country": "中国",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "黑的教育",
@@ -910,8 +905,7 @@
           ],
           "country": "中国台湾",
           "director": "柯震东",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "女孩的成长图腾（Tótem）",
@@ -920,8 +914,7 @@
           ],
           "country": "墨西哥",
           "director": "莉拉·阿维莱斯",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "城堡（The Castle）",
@@ -930,8 +923,7 @@
           ],
           "country": "阿根廷",
           "director": "马丁·本奇莫尔",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "阿波罗尼亚，阿波罗尼亚",
@@ -940,8 +932,7 @@
           ],
           "country": "丹麦",
           "director": "莉雅·格洛",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "熊视眈眈（Bear）",
@@ -950,15 +941,13 @@
           ],
           "country": "瑞士",
           "director": "摩根·弗伦德",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
     {
       "year": 2024,
       "edition": "第48届（2024）",
-      "jury": "火鸟奖按新秀电影竞赛（华语/世界）、纪录片及国际短片等分组设立独立评审团；完整评审名单待补录。",
       "theme": "火鸟奖竞赛获奖档案，含新秀电影竞赛、纪录片与国际短片单元。",
       "films": [
         {
@@ -968,8 +957,7 @@
           ],
           "country": "马来西亚、中国台湾",
           "director": "张吉安",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "Sons",
@@ -978,8 +966,7 @@
           ],
           "country": "丹麦、瑞典",
           "director": "古斯塔夫·莫勒",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "春行（A Journey in Spring）",
@@ -988,15 +975,13 @@
           ],
           "country": "中国台湾",
           "director": "王品文、彭紫惠",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
     {
       "year": 2025,
       "edition": "第49届（2025）",
-      "jury": "火鸟奖按新秀电影竞赛（华语/世界）、纪录片及国际短片等分组设立独立评审团；完整评审名单待补录。",
       "theme": "火鸟奖竞赛获奖档案，含新秀电影竞赛、纪录片与国际短片单元。",
       "films": [
         {
@@ -1006,8 +991,7 @@
           ],
           "country": "中国",
           "director": "姜晓萱",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "植物学家",
@@ -1017,8 +1001,7 @@
           ],
           "country": "中国",
           "director": "景一",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "世界日出时",
@@ -1026,9 +1009,7 @@
             "新秀电影竞赛（华语）·最佳男演员（王科）"
           ],
           "country": "中国",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "蓝色太阳宫",
@@ -1036,9 +1017,7 @@
             "新秀电影竞赛（华语）·最佳女演员（吴可熙、徐海鹏）"
           ],
           "country": "中国台湾、美国",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "黑之牛（Black Ox）",
@@ -1047,8 +1026,7 @@
           ],
           "country": "日本",
           "director": "蔦哲一朗",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "五个小孩的魔烟（The Devil Smokes）",
@@ -1057,8 +1035,7 @@
           ],
           "country": "墨西哥",
           "director": "恩尼斯杜·马丁内斯·布西奥",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "加沙飞跃道（Yalla Parkour）",
@@ -1067,8 +1044,7 @@
           ],
           "country": "巴勒斯坦、瑞典、卡塔尔、沙特阿拉伯",
           "director": "雅蕾·祖艾特",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         },
         {
           "title": "我是你的眼（Their Eyes）",
@@ -1077,8 +1053,7 @@
           ],
           "country": "法国",
           "director": "尼古拉斯·古洛",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的火鸟奖结果。"
+          "status": "winner"
         }
       ]
     },
@@ -1096,7 +1071,7 @@
           "country": "中国（西藏）",
           "director": "崗珍 Kangdrun",
           "writer": "崗珍 Kangdrun",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "核 Amoeba",
@@ -1106,7 +1081,7 @@
           "country": "新加坡",
           "director": "陈思攸 Tan Si You",
           "writer": "陈思攸 Tan Si You",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "恨女的逆袭 A Dance With Rainbows",
@@ -1114,9 +1089,7 @@
             "新秀电影竞赛（华语）·最佳男演员（游安顺）"
           ],
           "country": "中国台湾",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "泡泡糖女孩 Ah Girl",
@@ -1126,7 +1099,7 @@
           "country": "新加坡",
           "director": "洪玉桔 Ang Geck Geck",
           "writer": "洪玉桔 Ang Geck Geck",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Rose",
@@ -1136,7 +1109,7 @@
           "country": "奥地利、德国",
           "director": "Markus Schleinzer",
           "writer": "Markus Schleinzer",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "How To Divorce During The War",
@@ -1146,7 +1119,7 @@
           "country": "立陶宛",
           "director": "Andrius Blaževičius",
           "writer": "Andrius Blaževičius",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Blue Heron",
@@ -1156,7 +1129,7 @@
           "country": "加拿大",
           "director": "Sophy Romvari",
           "writer": "Sophy Romvari",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "I Understand Your Displeasure",
@@ -1164,9 +1137,7 @@
             "新秀电影竞赛（世界）·最佳女演员（Sabine Thalau）"
           ],
           "country": "德国",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Past Future Continuous",
@@ -1175,8 +1146,7 @@
           ],
           "country": "伊朗",
           "director": "Morteza Ahmadvand、Firouzeh Khosrovani",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "The Ground Beneath Our Feet",
@@ -1186,7 +1156,7 @@
           "country": "冰岛",
           "director": "Yrsa Roca Fannberg",
           "writer": "Yrsa Roca Fannberg",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "God Is Shy",
@@ -1196,7 +1166,7 @@
           "country": "法国",
           "director": "Jocelyn Charles",
           "writer": "Jocelyn Charles",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Robert and June (And All the Time in the World)",
@@ -1206,7 +1176,7 @@
           "country": "美国",
           "director": "Jem Cohen",
           "writer": "Jem Cohen",
-          "synopsis": "官方获奖报道未提供完整剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         }
       ]
     }

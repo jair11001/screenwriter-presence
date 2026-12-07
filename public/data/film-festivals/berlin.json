@@ -5,7 +5,7 @@
   "category": "国际综合竞赛",
   "tier": "FIAPF A类（2026新体系）",
   "startYear": 1951,
-  "intro": "以金熊奖为核心，长期关注社会现实、政治议题与电影语言。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "德国柏林国际电影节创办于1951年，是欧洲重要的国际电影节展之一，以金熊奖和银熊奖闻名。柏林的策展传统长期将电影艺术与现实社会、政治历史和公共讨论联系起来，主竞赛之外设全景、论坛、新生代、短片及纪录片等板块，欧洲电影市场则承担发行、融资和行业交流功能。金熊奖表彰主竞赛最佳影片，银熊奖分别覆盖评审团、导演、表演、编剧和艺术贡献等领域。柏林对新作者、边缘题材和不同文化语境保持较高开放度，华语电影也曾在此获得重要国际认可；王全安、刁亦男、张元等导演的作品曾进入其重要竞赛或获奖序列。节展的社会议题意识是其区别于纯明星型盛会的鲜明特征。",
   "officialUrl": "https://www.berlinale.de/",
   "awards": [
     {
@@ -22,7 +22,8 @@
           "country": "历史获奖档案未列",
           "director": "Léopold Lindtberg",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Without Leaving an Address",
@@ -32,7 +33,8 @@
           "country": "历史获奖档案未列",
           "director": "Jean-Paul Le Chanois",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "In Beaver Valley",
@@ -42,7 +44,8 @@
           "country": "历史获奖档案未列",
           "director": "James Algar",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Justice Is Done",
@@ -52,7 +55,8 @@
           "country": "历史获奖档案未列",
           "director": "André Cayatte",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Cinderella",
@@ -62,7 +66,8 @@
           "country": "历史获奖档案未列",
           "director": "Wilfred Jackson; Hamilton Luske; Clyde Geronimi",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -80,7 +85,8 @@
           "country": "历史获奖档案未列",
           "director": "Arne Mattsson",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -98,7 +104,8 @@
           "country": "历史获奖档案未列",
           "director": "Henri-Georges Clouzot",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -116,7 +123,8 @@
           "country": "历史获奖档案未列",
           "director": "David Lean",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -134,7 +142,8 @@
           "country": "历史获奖档案未列",
           "director": "Robert Siodmak",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -152,7 +161,8 @@
           "country": "历史获奖档案未列",
           "director": "Gene Kelly",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -170,7 +180,8 @@
           "country": "历史获奖档案未列",
           "director": "Sidney Lumet",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -188,7 +199,8 @@
           "country": "历史获奖档案未列",
           "director": "Ingmar Bergman",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -206,7 +218,8 @@
           "country": "历史获奖档案未列",
           "director": "Claude Chabrol",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -224,7 +237,8 @@
           "country": "历史获奖档案未列",
           "director": "César Fernández-Ardavín",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -242,7 +256,8 @@
           "country": "历史获奖档案未列",
           "director": "Michelangelo Antonioni",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -260,7 +275,8 @@
           "country": "历史获奖档案未列",
           "director": "John Schlesinger",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -278,7 +294,8 @@
           "country": "历史获奖档案未列",
           "director": "Tadashi Imai",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "To Bed or Not to Bed",
@@ -288,7 +305,8 @@
           "country": "历史获奖档案未列",
           "director": "Gian Luigi Polidoro",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -306,7 +324,8 @@
           "country": "历史获奖档案未列",
           "director": "Metin Erksan",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -324,7 +343,8 @@
           "country": "历史获奖档案未列",
           "director": "Jean-Luc Godard",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -342,7 +362,8 @@
           "country": "历史获奖档案未列",
           "director": "Roman Polanski",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -360,7 +381,8 @@
           "country": "历史获奖档案未列",
           "director": "Jerzy Skolimowski",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -378,7 +400,8 @@
           "country": "历史获奖档案未列",
           "director": "Jan Troell",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -396,7 +419,8 @@
           "country": "历史获奖档案未列",
           "director": "Želimir Žilnik",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -421,7 +445,8 @@
           "country": "历史获奖档案未列",
           "director": "Vittorio De Sica",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -439,7 +464,8 @@
           "country": "历史获奖档案未列",
           "director": "Pier Paolo Pasolini",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -457,7 +483,8 @@
           "country": "历史获奖档案未列",
           "director": "Satyajit Ray",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -475,7 +502,8 @@
           "country": "历史获奖档案未列",
           "director": "Ted Kotcheff",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -493,7 +521,8 @@
           "country": "历史获奖档案未列",
           "director": "Márta Mészáros",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -511,7 +540,8 @@
           "country": "历史获奖档案未列",
           "director": "Robert Altman",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -529,7 +559,8 @@
           "country": "历史获奖档案未列",
           "director": "Larisa Shepitko",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -547,7 +578,8 @@
           "country": "历史获奖档案未列",
           "director": "Tomás Muñoz Torres",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Las truchas",
@@ -557,7 +589,8 @@
           "country": "历史获奖档案未列",
           "director": "José Luis García Sánchez",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "What Max Said",
@@ -567,7 +600,8 @@
           "country": "历史获奖档案未列",
           "director": "Emilio Martínez-Lázaro",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -585,7 +619,8 @@
           "country": "历史获奖档案未列",
           "director": "Peter Lilienthal",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -603,7 +638,8 @@
           "country": "历史获奖档案未列",
           "director": "Richard Pearce",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Palermo or Wolfsburg",
@@ -613,7 +649,8 @@
           "country": "历史获奖档案未列",
           "director": "Werner Schroeter",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -631,7 +668,8 @@
           "country": "历史获奖档案未列",
           "director": "Carlos Saura",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -649,7 +687,8 @@
           "country": "历史获奖档案未列",
           "director": "Rainer Werner Fassbinder",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -667,7 +706,8 @@
           "country": "历史获奖档案未列",
           "director": "Edward Bennett",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "La colmena",
@@ -677,7 +717,8 @@
           "country": "历史获奖档案未列",
           "director": "Mario Camus",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -695,7 +736,8 @@
           "country": "历史获奖档案未列",
           "director": "John Cassavetes",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -713,7 +755,8 @@
           "country": "历史获奖档案未列",
           "director": "David Hare",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "The Woman and the Stranger",
@@ -723,7 +766,8 @@
           "country": "历史获奖档案未列",
           "director": "Rainer Simon",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -741,7 +785,8 @@
           "country": "历史获奖档案未列",
           "director": "Reinhard Hauff",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -759,7 +804,8 @@
           "country": "历史获奖档案未列",
           "director": "Gleb Panfilov",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -777,7 +823,8 @@
           "country": "历史获奖档案未列",
           "director": "Zhang Yimou",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -795,7 +842,8 @@
           "country": "历史获奖档案未列",
           "director": "Barry Levinson",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -813,7 +861,8 @@
           "country": "历史获奖档案未列",
           "director": "Jiří Menzel",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Music Box",
@@ -823,7 +872,8 @@
           "country": "历史获奖档案未列",
           "director": "Costa-Gavras",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -841,7 +891,8 @@
           "country": "历史获奖档案未列",
           "director": "Marco Ferreri",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -859,7 +910,8 @@
           "country": "历史获奖档案未列",
           "director": "Lawrence Kasdan",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -877,7 +929,8 @@
           "country": "历史获奖档案未列",
           "director": "Ang Lee",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Woman Sesame Oil Maker",
@@ -887,7 +940,8 @@
           "country": "历史获奖档案未列",
           "director": "Xie Fei",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -905,7 +959,8 @@
           "country": "历史获奖档案未列",
           "director": "Jim Sheridan",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -923,7 +978,8 @@
           "country": "历史获奖档案未列",
           "director": "Bertrand Tavernier",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -941,7 +997,8 @@
           "country": "历史获奖档案未列",
           "director": "Ang Lee",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -959,7 +1016,8 @@
           "country": "历史获奖档案未列",
           "director": "Miloš Forman",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -977,7 +1035,8 @@
           "country": "历史获奖档案未列",
           "director": "Walter Salles",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -995,7 +1054,8 @@
           "country": "历史获奖档案未列",
           "director": "Terrence Malick",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1013,7 +1073,8 @@
           "country": "历史获奖档案未列",
           "director": "Paul Thomas Anderson",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1031,7 +1092,8 @@
           "country": "历史获奖档案未列",
           "director": "Patrice Chéreau",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1049,7 +1111,8 @@
           "country": "历史获奖档案未列",
           "director": "Paul Greengrass",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "Spirited Away",
@@ -1059,7 +1122,8 @@
           "country": "历史获奖档案未列",
           "director": "Hayao Miyazaki",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1077,7 +1141,8 @@
           "country": "历史获奖档案未列",
           "director": "Michael Winterbottom",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1095,7 +1160,8 @@
           "country": "历史获奖档案未列",
           "director": "Fatih Akin",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1113,7 +1179,8 @@
           "country": "历史获奖档案未列",
           "director": "Paul Weitz",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         },
         {
           "title": "U-Carmen eKhayelitsha",
@@ -1123,7 +1190,8 @@
           "country": "历史获奖档案未列",
           "director": "Mark Dornford-May",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1141,7 +1209,8 @@
           "country": "历史获奖档案未列",
           "director": "Jasmila Žbanić",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1159,7 +1228,8 @@
           "country": "历史获奖档案未列",
           "director": "Wang Quan'an",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1177,7 +1247,8 @@
           "country": "历史获奖档案未列",
           "director": "José Padilha",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1195,7 +1266,8 @@
           "country": "历史获奖档案未列",
           "director": "Claudia Llosa",
           "writer": "历史获奖档案未列",
-          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。"
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1213,7 +1285,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Semih Kaplanoğlu",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1231,7 +1304,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Asghar Farhadi",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1249,7 +1323,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Paolo and Vittorio Taviani",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1267,7 +1342,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Călin Peter Netzer",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1285,7 +1361,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Diao Yinan",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1303,7 +1380,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Jafar Panahi",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1321,7 +1399,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Gianfranco Rosi",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1339,7 +1418,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Ildikó Enyedi",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1357,7 +1437,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Adina Pintilie",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1375,7 +1456,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Nadav Lapid",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1393,7 +1475,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Mohammad Rasoulof",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1411,7 +1494,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Radu Jude",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1429,7 +1513,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Carla Simón",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1447,7 +1532,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Nicolas Philibert",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1465,7 +1551,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Mati Diop",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1483,7 +1570,8 @@
           "country": "官方历史页未逐项列出",
           "director": "Dag Johan Haugerud",
           "writer": "官方档案未列编剧",
-          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。"
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
+          "status": "winner"
         }
       ]
     },
@@ -1501,7 +1589,8 @@
           "country": "德国、法国、土耳其",
           "director": "İlker Çatak",
           "writer": "İlker Çatak、Ayda Meryem Çatak、Enis Köstepen",
-          "synopsis": "安卡拉一对知名艺术家夫妇因一次剧院事件遭到国家针对，失去工作与住所后迁往伊斯坦布尔。家庭在经济压力、政治立场与亲子关系之间逐渐出现裂痕。"
+          "synopsis": "安卡拉一对知名艺术家夫妇因一次剧院事件遭到国家针对，失去工作与住所后迁往伊斯坦布尔。家庭在经济压力、政治立场与亲子关系之间逐渐出现裂痕。",
+          "status": "winner"
         },
         {
           "title": "Kurtuluş (Salvation)",
@@ -1511,7 +1600,8 @@
           "country": "土耳其、法国、荷兰、希腊、瑞典、沙特阿拉伯",
           "director": "Emin Alper",
           "writer": "Emin Alper",
-          "synopsis": "土耳其山区偏远村庄里，一个被流放的家族归来，重新点燃延续数十年的土地争端。村中领袖的弟弟开始出现异象，并将其视为神谕，家族权力与宗教信念的冲突逐步升级。"
+          "synopsis": "土耳其山区偏远村庄里，一个被流放的家族归来，重新点燃延续数十年的土地争端。村中领袖的弟弟开始出现异象，并将其视为神谕，家族权力与宗教信念的冲突逐步升级。",
+          "status": "winner"
         },
         {
           "title": "Queen at Sea",
@@ -1522,7 +1612,8 @@
           "country": "英国、美国",
           "director": "Lance Hammer",
           "writer": "Lance Hammer",
-          "synopsis": "阿曼达与继父马丁围绕母亲莱斯利的晚期痴呆症展开争执：当她已无法为自身利益作出决定，究竟应由配偶、子女还是机构承担决定责任？"
+          "synopsis": "阿曼达与继父马丁围绕母亲莱斯利的晚期痴呆症展开争执：当她已无法为自身利益作出决定，究竟应由配偶、子女还是机构承担决定责任？",
+          "status": "winner"
         },
         {
           "title": "Everybody Digs Bill Evans",
@@ -1532,7 +1623,8 @@
           "country": "爱尔兰、英国",
           "director": "Grant Gee",
           "writer": "Mark O’Halloran",
-          "synopsis": "1961年纽约，爵士钢琴家比尔·埃文斯与三重奏迎来事业高峰，却在好友兼贝斯手斯科特·拉法罗意外去世后陷入悲痛，第一次停止演奏。影片追随他在哀伤、成瘾与亲密关系中的挣扎。"
+          "synopsis": "1961年纽约，爵士钢琴家比尔·埃文斯与三重奏迎来事业高峰，却在好友兼贝斯手斯科特·拉法罗意外去世后陷入悲痛，第一次停止演奏。影片追随他在哀伤、成瘾与亲密关系中的挣扎。",
+          "status": "winner"
         },
         {
           "title": "Rose",
@@ -1542,7 +1634,8 @@
           "country": "奥地利、德国",
           "director": "Markus Schleinzer",
           "writer": "Markus Schleinzer、Alexander Brom",
-          "synopsis": "17世纪德国，一名面容带疤的士兵来到偏远新教村庄，自称是废弃农庄的继承人。村民逐渐接纳他，却不知道他的身份建立在一场精心维持的谎言之上。"
+          "synopsis": "17世纪德国，一名面容带疤的士兵来到偏远新教村庄，自称是废弃农庄的继承人。村民逐渐接纳他，却不知道他的身份建立在一场精心维持的谎言之上。",
+          "status": "winner"
         },
         {
           "title": "Nina Roza",
@@ -1552,7 +1645,8 @@
           "country": "加拿大、意大利、保加利亚、比利时",
           "director": "Geneviève Dulude-de Celles",
           "writer": "Geneviève Dulude-de Celles",
-          "synopsis": "移居蒙特利尔多年的艺术品商人受托鉴定一名保加利亚乡村女孩的画作。他回到故乡后，女孩的成熟与神秘令他想起自己的女儿，也迫使他面对过去与艺术真伪的复杂问题。"
+          "synopsis": "移居蒙特利尔多年的艺术品商人受托鉴定一名保加利亚乡村女孩的画作。他回到故乡后，女孩的成熟与神秘令他想起自己的女儿，也迫使他面对过去与艺术真伪的复杂问题。",
+          "status": "winner"
         },
         {
           "title": "Yo (Love is a Rebellious Bird)",
@@ -1562,7 +1656,8 @@
           "country": "美国",
           "director": "Anna Fitch、Banker White",
           "writer": "纪录片；官方节目页未列独立编剧署名",
-          "synopsis": "在好友去世后，安娜花十年建造一座按三分之一比例复原的房屋模型，并在其中安放好友的木偶。影片交织好友生命最后一年的真实影像与安娜的艺术重构，追问记忆、哀悼与创造如何延续关系。"
+          "synopsis": "在好友去世后，安娜花十年建造一座按三分之一比例复原的房屋模型，并在其中安放好友的木偶。影片交织好友生命最后一年的真实影像与安娜的艺术重构，追问记忆、哀悼与创造如何延续关系。",
+          "status": "winner"
         },
         {
           "title": "Chronicles From the Siege",
@@ -1572,7 +1667,8 @@
           "country": "阿尔及利亚、法国、巴勒斯坦",
           "director": "Abdallah Alkhatib",
           "writer": "Abdallah Alkhatib",
-          "synopsis": "一座城市遭到围困，一群普通人被迫在饥饿、医疗匮乏、狙击与轰炸中寻找生存方式。影片通过群像呈现战争如何侵入日常生活，也呈现人们在极端处境中对友谊、爱情与尊严的坚持。"
+          "synopsis": "一座城市遭到围困，一群普通人被迫在饥饿、医疗匮乏、狙击与轰炸中寻找生存方式。影片通过群像呈现战争如何侵入日常生活，也呈现人们在极端处境中对友谊、爱情与尊严的坚持。",
+          "status": "winner"
         },
         {
           "title": "Forêt Ivre (Forest High)",
@@ -1582,7 +1678,8 @@
           "country": "比利时、法国",
           "director": "Manon Coubia",
           "writer": "Manon Coubia",
-          "synopsis": "在阿尔卑斯山北部，安妮、埃莱娜和苏珊轮流照看一间山间小屋。随着季节更替，徒步者来来往往，三位选择远离山谷社会生活的女性也逐渐面对各自的秘密与孤独。"
+          "synopsis": "在阿尔卑斯山北部，安妮、埃莱娜和苏珊轮流照看一间山间小屋。随着季节更替，徒步者来来往往，三位选择远离山谷社会生活的女性也逐渐面对各自的秘密与孤独。",
+          "status": "winner"
         },
         {
           "title": "If Pigeons Turned to Gold",
@@ -1593,7 +1690,8 @@
           "country": "捷克、斯洛伐克",
           "director": "Pepa Lubojacki",
           "writer": "Pepa Lubojacki",
-          "synopsis": "导演以五年时间记录自己的家庭，尤其是酗酒且无家可归的兄弟。影片将长期观察、日记式影像、文字装置与AI动画照片交织，呈现代际创伤、成瘾与亲情中的脆弱和修复可能。"
+          "synopsis": "导演以五年时间记录自己的家庭，尤其是酗酒且无家可归的兄弟。影片将长期观察、日记式影像、文字装置与AI动画照片交织，呈现代际创伤、成瘾与亲情中的脆弱和修复可能。",
+          "status": "winner"
         },
         {
           "title": "TUTU",
@@ -1604,7 +1702,8 @@
           "country": "英国",
           "director": "Sam Pollard",
           "writer": "纪录片；官方节目页未列独立编剧署名",
-          "synopsis": "影片通过此前未公开的档案影像与亲历者讲述，回望南非大主教德斯蒙德·图图如何成为反抗压迫、倡导正义与宽恕的重要声音。"
+          "synopsis": "影片通过此前未公开的档案影像与亲历者讲述，回望南非大主教德斯蒙德·图图如何成为反抗压迫、倡导正义与宽恕的重要声音。",
+          "status": "winner"
         },
         {
           "title": "Was an Empfindsamkeit bleibt (Sometimes, I Imagine Them All at a Party)",
@@ -1614,7 +1713,8 @@
           "country": "德国",
           "director": "Daniela Magnani Hüller",
           "writer": "Daniela Magnani Hüller",
-          "synopsis": "导演以自传性纪录片回望自己曾遭遇的性别暴力，重新走访相关人物与机构，追问当年事件中的沉默、失职与责任，并尝试夺回讲述自身经历的主动权。"
+          "synopsis": "导演以自传性纪录片回望自己曾遭遇的性别暴力，重新走访相关人物与机构，追问当年事件中的沉默、失职与责任，并尝试夺回讲述自身经历的主动权。",
+          "status": "winner"
         },
         {
           "title": "Yawman ma walad (Someday a Child)",
@@ -1624,7 +1724,8 @@
           "country": "法国、罗马尼亚、黎巴嫩",
           "director": "Marie-Rose Osta",
           "writer": "Marie-Rose Osta",
-          "synopsis": "在一座尚未完工的水泥房屋里，一个十一岁男孩尝试控制自己的超能力，年迈的叔叔却不断试图将他塑造成符合社会规范的孩子。战争飞机的轰鸣与惩罚让两人的冲突不断升级。"
+          "synopsis": "在一座尚未完工的水泥房屋里，一个十一岁男孩尝试控制自己的超能力，年迈的叔叔却不断试图将他塑造成符合社会规范的孩子。战争飞机的轰鸣与惩罚让两人的冲突不断升级。",
+          "status": "winner"
         },
         {
           "title": "A Woman’s Place Is Everywhere",
@@ -1634,7 +1735,8 @@
           "country": "美国",
           "director": "Fanny Texier",
           "writer": "纪录片；官方节目页未列独立编剧署名",
-          "synopsis": "一对双胞胎姐妹长期居住在纽约布鲁克林一间受租金管制的仓库阁楼。母亲去世后，她们面临驱逐，城市变迁、家庭记忆与其中一人意外怀孕交织成关于哀悼、姐妹情谊和母性的故事。"
+          "synopsis": "一对双胞胎姐妹长期居住在纽约布鲁克林一间受租金管制的仓库阁楼。母亲去世后，她们面临驱逐，城市变迁、家庭记忆与其中一人意外怀孕交织成关于哀悼、姐妹情谊和母性的故事。",
+          "status": "winner"
         },
         {
           "title": "Di san xian (Kleptomania)",
@@ -1644,7 +1746,8 @@
           "country": "中国",
           "director": "Jingkai Qu",
           "writer": "Jingkai Qu",
-          "synopsis": "在中国东北一座衰败的工业城市里，一个叛逆男孩试图寻找自己的位置，却不断遭遇成年世界的冷漠、粗暴与暴力。影片以碎片化影像描绘一幅阴郁的社会图景。"
+          "synopsis": "在中国东北一座衰败的工业城市里，一个叛逆男孩试图寻找自己的位置，却不断遭遇成年世界的冷漠、粗暴与暴力。影片以碎片化影像描绘一幅阴郁的社会图景。",
+          "status": "winner"
         },
         {
           "title": "Feito Pipa (Gugu’s World)",
@@ -1655,7 +1758,8 @@
           "country": "巴西",
           "director": "Allan Deberton",
           "writer": "André Araújo",
-          "synopsis": "接近十二岁的古古梦想成为足球运动员，和祖母迪尔玛生活在逐渐干涸的水库附近。祖母的包容给了他做自己的空间；当她日渐衰弱，古古开始努力守护自己唯一安全的世界。"
+          "synopsis": "接近十二岁的古古梦想成为足球运动员，和祖母迪尔玛生活在逐渐干涸的水库附近。祖母的包容给了他做自己的空间；当她日渐衰弱，古古开始努力守护自己唯一安全的世界。",
+          "status": "winner"
         },
         {
           "title": "Not a Hero",
@@ -1665,7 +1769,8 @@
           "country": "印度、新加坡",
           "director": "Rima Das",
           "writer": "Rima Das",
-          "synopsis": "十一岁的米万从城市被送回祖辈村庄，与年轻的姑姑帕希共同生活。起初他无法适应乡村节奏和疏离的亲属关系，后来逐渐融入日常、结识朋友，并重新理解归属与同理心。"
+          "synopsis": "十一岁的米万从城市被送回祖辈村庄，与年轻的姑姑帕希共同生活。起初他无法适应乡村节奏和疏离的亲属关系，后来逐渐融入日常、结识朋友，并重新理解归属与同理心。",
+          "status": "winner"
         },
         {
           "title": "Whale 52 – Suite for Man, Boy, and Whale",
@@ -1675,7 +1780,8 @@
           "country": "美国",
           "director": "Daniel Neiden",
           "writer": "Daniel Neiden、Edward Jordon",
-          "synopsis": "一位善良却沉浸在丧偶悲痛中的老人到学校做志愿者，遇见一个整学年都不曾开口的三年级男孩。一本日记和一支神奇的笔，让两人逐渐建立信任，也让男孩接近那个可能改变一切的词语。"
+          "synopsis": "一位善良却沉浸在丧偶悲痛中的老人到学校做志愿者，遇见一个整学年都不曾开口的三年级男孩。一本日记和一支神奇的笔，让两人逐渐建立信任，也让男孩接近那个可能改变一切的词语。",
+          "status": "winner"
         },
         {
           "title": "Under the Wave off Little Dragon",
@@ -1686,7 +1792,8 @@
           "country": "英国",
           "director": "Luo Jian",
           "writer": "Luo Jian",
-          "synopsis": "在威尔士海边小镇的一家中餐外卖店里，小女孩菲菲发现心爱的金鱼跳出了鱼缸。母亲讲述中国鱼跃龙门的传说，但菲菲并不相信。她独自走向海边，在一次探索中重新理解神话与现实。"
+          "synopsis": "在威尔士海边小镇的一家中餐外卖店里，小女孩菲菲发现心爱的金鱼跳出了鱼缸。母亲讲述中国鱼跃龙门的传说，但菲菲并不相信。她独自走向海边，在一次探索中重新理解神话与现实。",
+          "status": "winner"
         },
         {
           "title": "Atlasul universului (Atlas of the Universe)",
@@ -1696,7 +1803,8 @@
           "country": "罗马尼亚、保加利亚",
           "director": "Paul Negoescu",
           "writer": "Paul Negoescu、Mihai Mincan",
-          "synopsis": "十岁的菲利普和父亲去镇上买上学穿的新鞋。父亲被旧友耽搁后，菲利普只好独自寻找鞋店；一次买错鞋的失误让他在陌生环境中展开意外旅程，并逐渐学会独立。"
+          "synopsis": "十岁的菲利普和父亲去镇上买上学穿的新鞋。父亲被旧友耽搁后，菲利普只好独自寻找鞋店；一次买错鞋的失误让他在陌生环境中展开意外旅程，并逐渐学会独立。",
+          "status": "winner"
         },
         {
           "title": "Spî (White)",
@@ -1706,7 +1814,8 @@
           "country": "伊拉克（库尔德斯坦地区）",
           "director": "Navroz Shaban",
           "writer": "Navroz Shaban",
-          "synopsis": "库尔德斯坦一座小村庄里，一名小学教师偶尔会在黑板前挂起一张巨大的白布。孩子们已经习惯这个特别的课堂景象，直到大人突然将白布收走。几个好奇的孩子循着线索寻找原因，却发现了村民早已习以为常的真相。"
+          "synopsis": "库尔德斯坦一座小村庄里，一名小学教师偶尔会在黑板前挂起一张巨大的白布。孩子们已经习惯这个特别的课堂景象，直到大人突然将白布收走。几个好奇的孩子循着线索寻找原因，却发现了村民早已习以为常的真相。",
+          "status": "winner"
         },
         {
           "title": "Chicas Tristes (Sad Girlz)",
@@ -1717,7 +1826,8 @@
           "country": "墨西哥、西班牙、法国",
           "director": "Fernanda Tovar",
           "writer": "Fernanda Tovar",
-          "synopsis": "保拉和拉·马埃斯特拉是十六岁、形影不离的游泳队好友。一次派对后，保拉陷入难以言说的痛苦，两人试图理解发生的事情，却因对创伤的不同反应而面临友谊的考验。"
+          "synopsis": "保拉和拉·马埃斯特拉是十六岁、形影不离的游泳队好友。一次派对后，保拉陷入难以言说的痛苦，两人试图理解发生的事情，却因对创伤的不同反应而面临友谊的考验。",
+          "status": "winner"
         },
         {
           "title": "A Family",
@@ -1727,7 +1837,8 @@
           "country": "荷兰、比利时",
           "director": "Mees Peijnenburg",
           "writer": "Mees Peijnenburg、Bastiaan Kroeger",
-          "synopsis": "十四岁的伊莱和十六岁的妮娜因父母婚姻破裂而陷入不同的痛苦。在监护权争夺中，两人必须向法官表达各自的愿望与恐惧。影片以两个视角重复讲述同一段时间，呈现兄妹如何在冲突中重新看见彼此。"
+          "synopsis": "十四岁的伊莱和十六岁的妮娜因父母婚姻破裂而陷入不同的痛苦。在监护权争夺中，两人必须向法官表达各自的愿望与恐惧。影片以两个视角重复讲述同一段时间，呈现兄妹如何在冲突中重新看见彼此。",
+          "status": "winner"
         },
         {
           "title": "Memories of a Window",
@@ -1738,7 +1849,8 @@
           "country": "美国、伊朗",
           "director": "Mehraneh Salimian、Amin Pakparvar",
           "writer": "Mehraneh Salimian、Amin Pakparvar",
-          "synopsis": "伊朗街头抗议遭到镇压后，一群学生和市民从自家窗户与车窗后记录动荡。有人在拍摄时中弹身亡，一名电影学生写信给她，个人记忆与匿名影像交织成另一种档案，并追问革命能否从窗后发生。"
+          "synopsis": "伊朗街头抗议遭到镇压后，一群学生和市民从自家窗户与车窗后记录动荡。有人在拍摄时中弹身亡，一名电影学生写信给她，个人记忆与匿名影像交织成另一种档案，并追问革命能否从窗后发生。",
+          "status": "winner"
         },
         {
           "title": "Allá en el cielo (Nobody Knows the World)",
@@ -1748,7 +1860,8 @@
           "country": "秘鲁",
           "director": "Roddy Dextre",
           "writer": "Roddy Dextre",
-          "synopsis": "十一岁的奇托住在利马郊区，负责照看哥哥用于毒品交易的信鸽。哥哥和另一名男孩在足球比赛中遇害后，奇托在集体哀悼无法抚平的悲伤中逐渐萌生复仇念头。"
+          "synopsis": "十一岁的奇托住在利马郊区，负责照看哥哥用于毒品交易的信鸽。哥哥和另一名男孩在足球比赛中遇害后，奇托在集体哀悼无法抚平的悲伤中逐渐萌生复仇念头。",
+          "status": "winner"
         },
         {
           "title": "Matapanki",
@@ -1758,7 +1871,8 @@
           "country": "智利",
           "director": "Diego “Mapache” Fuentes",
           "writer": "Diego “Mapache” Fuentes",
-          "synopsis": "Ricardo是一个朋克青年，平日酗酒、听现场演出，也照顾着祖母。一次饮酒后，他获得了只有喝下秘密酿造的酒才能激活的超能力，开始幻想改变社会，却因酒精与愤怒做出无法挽回的决定。"
+          "synopsis": "Ricardo是一个朋克青年，平日酗酒、听现场演出，也照顾着祖母。一次饮酒后，他获得了只有喝下秘密酿造的酒才能激活的超能力，开始幻想改变社会，却因酒精与愤怒做出无法挽回的决定。",
+          "status": "winner"
         },
         {
           "title": "The Thread",
@@ -1768,15 +1882,15 @@
           "country": "英国",
           "director": "Fenn O’Meally",
           "writer": "Fenn O’Meally",
-          "synopsis": "2000年代中期，格蕾丝在白人英国母亲和黑人牙买加父亲组成的家庭中长大。随着年龄增长，她开始主动理解自己的双重文化身份，并在家庭经验中寻找作为年轻女性的自我位置。"
+          "synopsis": "2000年代中期，格蕾丝在白人英国母亲和黑人牙买加父亲组成的家庭中长大。随着年龄增长，她开始主动理解自己的双重文化身份，并在家庭经验中寻找作为年轻女性的自我位置。",
+          "status": "winner"
         }
       ]
     }
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第76届（2026）",
-    "note": "已录入官方主竞赛及主要平行单元获奖档案；评审团与奖项按官方届次资料整理。"
+    "edition": "第76届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
@@ -1787,7 +1901,6 @@
     "startYear": 1951,
     "endYear": 2026,
     "recordedEditions": 76,
-    "source": "Movicial historical Golden Bear list compiled from festival archive, Wikipedia and Wikidata",
     "officialArchive": "https://www.berlinale.de/en/archive/awards-juries/awards.html"
   }
 }
