@@ -308,7 +308,7 @@ try {
   assert.equal(loginHeaderAndCaret.headerWeight, '700', 'login screenplay header must be bold')
   assert.equal(loginHeaderAndCaret.titleWeight, '700', 'login screenplay title must be bold')
   assert.equal(loginHeaderAndCaret.headerColor, 'rgb(33, 29, 22)', 'login screenplay header must use a deep ink color')
-  assert.equal(loginHeaderAndCaret.caretBackground, 'rgb(152, 45, 56)', 'typing caret must be a solid, crisp dark red block')
+  assert.equal(loginHeaderAndCaret.caretBackground, 'rgb(211, 32, 39)', 'typing caret must be a solid, crisp Chinese-red block')
   assert.equal(loginHeaderAndCaret.caretWidth, '3.5px', 'typing caret must be visibly thicker than a hairline')
   assert.equal(loginHeaderAndCaret.caretAnimation, '1.5s', 'typing caret must blink at a slower pace')
   assert.equal(loginHeaderAndCaret.posterAnimation, '5.2s', 'poster reveal must use a longer, continuous fade')
