@@ -128,35 +128,54 @@ jobs:
           DEPLOYMENT_URL: ${{ steps.deploy_pages.outputs.url }}
           PRODUCTION_BRANCH: ${{ steps.pages_project.outputs.production_branch }}
         run: |
+          fetch_asset() {
+            local url="$1"
+            local output="$2"
+            if ! curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$url" -o "$output"; then
+              echo "Production verification request failed: $url" >&2
+              return 1
+            fi
+          }
+          require_match() {
+            local pattern="$1"
+            local file="$2"
+            if ! grep -q "$pattern" "$file"; then
+              echo "Production verification content missing: $pattern in $file" >&2
+              return 1
+            fi
+          }
           verify_origin() {
             local origin="$1"
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.html
-            grep -q 'ScreenwriterAPI' /tmp/screenwriter-ui.html
-            grep -q 'contenteditable' /tmp/screenwriter-ui.html
-            grep -q 'id="admin-nav"' /tmp/screenwriter-ui.html
-            grep -q '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/css/app.css?verify=$GITHUB_SHA" -o /tmp/screenwriter-ui.css
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/fengmian/bailuyuan-01.webp?verify=$GITHUB_SHA" -o /tmp/login-poster.webp
-            node -e 'const b=require("node:fs").readFileSync("/tmp/login-poster.webp");if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Login poster asset is missing or is not a valid WebP image");console.log("Login poster WebP asset verified.")'
-            grep -q '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.css
-            grep -q 'SW_STORAGE=(function' /tmp/screenwriter-ui.html
-            grep -q 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html
-            grep -q 'controller.abort()' /tmp/screenwriter-ui.html
-            grep -q 'const BASE=(location.hostname===' /tmp/screenwriter-ui.html
-            grep -q 'project-archive-shell' /tmp/screenwriter-ui.html
-            grep -q 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html
-            grep -q 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html
-            grep -q 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html
-            grep -q 'function wbLoadConfig(name,forceReload)' /tmp/screenwriter-ui.html
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/api/health?verify=$GITHUB_SHA" -o /tmp/api-health.json
-            node -e 'const h=JSON.parse(require("node:fs").readFileSync("/tmp/api-health.json","utf8"));if(!h.ok||h.database!=="connected"||h.users_table!=="ready"||!h.jwt_secret_configured||!h.jwt_round_trip)throw Error("Same-origin Pages API proxy health check failed: "+JSON.stringify(h));console.log("Same-origin Pages API proxy is healthy: "+h.service)'
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/film-festivals-index.json?verify=$GITHUB_SHA" -o /tmp/film-festivals-index.json
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/film-festivals/oscars.json?verify=$GITHUB_SHA" -o /tmp/festival-oscars.json
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/screenwriting-library.json?verify=$GITHUB_SHA" -o /tmp/screenwriting-library.json
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/production-templates.json?verify=$GITHUB_SHA" -o /tmp/production-templates.json
-            curl -fsS -H "Cache-Control: no-cache" -H "Pragma: no-cache" "$origin/data/pitch-config.json?verify=$GITHUB_SHA" -o /tmp/pitch-config.json
-            node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync("/tmp/production-templates.json","utf8"));const c=JSON.parse(fs.readFileSync("/tmp/pitch-config.json","utf8"));if(p.schemaVersion!==1||Object.keys(p.projectTemplates||{}).length<15||p.commonTemplates?.length!==32||c.schemaVersion!==1||c.tracks?.length!==16||c.fields?.length!==44||Object.keys(c.organizations||{}).length!==6)throw Error("Production / pitch JSON assets failed deployment verification");console.log("Production and pitch configuration assets verified.")'
-            node -e 'const fs=require("node:fs");const i=JSON.parse(fs.readFileSync("/tmp/film-festivals-index.json","utf8"));const o=JSON.parse(fs.readFileSync("/tmp/festival-oscars.json","utf8"));const oscar=o.awards.find(x=>x.year===2026);if(i.version!==2||i.festivals.length!==65||i.festivals.some(x=>Object.hasOwn(x,"awards")||Object.hasOwn(x,"archiveStatus")||["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(k=>Object.hasOwn(x,k)))||Object.hasOwn(i,"coverageNote")||Object.hasOwn(i,"pendingUpdatesCount")||Object.hasOwn(i,"festivalCount")||!oscar||!oscar.films.length)throw Error("Festival split archive verification failed");console.log("On-demand festival archive verified.")'
+            echo "Verifying HTML, CSS and login poster at $origin"
+            fetch_asset "$origin/?verify=$GITHUB_SHA" /tmp/screenwriter-ui.html || return 1
+            require_match 'ScreenwriterAPI' /tmp/screenwriter-ui.html || return 1
+            require_match 'contenteditable' /tmp/screenwriter-ui.html || return 1
+            require_match 'id="admin-nav"' /tmp/screenwriter-ui.html || return 1
+            require_match '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html || return 1
+            fetch_asset "$origin/css/app.css?verify=$GITHUB_SHA" /tmp/screenwriter-ui.css || return 1
+            fetch_asset "$origin/fengmian/bailuyuan-01.webp?verify=$GITHUB_SHA" /tmp/login-poster.webp || return 1
+            node -e 'const b=require("node:fs").readFileSync("/tmp/login-poster.webp");if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Login poster asset is missing or is not a valid WebP image");console.log("Login poster WebP asset verified.")' || return 1
+            require_match '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.css || return 1
+            require_match 'SW_STORAGE=(function' /tmp/screenwriter-ui.html || return 1
+            require_match 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html || return 1
+            require_match 'controller.abort()' /tmp/screenwriter-ui.html || return 1
+            require_match 'const BASE=(location.hostname===' /tmp/screenwriter-ui.html || return 1
+            require_match 'project-archive-shell' /tmp/screenwriter-ui.html || return 1
+            require_match 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html || return 1
+            require_match 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html || return 1
+            require_match 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html || return 1
+            require_match 'function wbLoadConfig(name,forceReload)' /tmp/screenwriter-ui.html || return 1
+            echo "Verifying same-origin API health at $origin"
+            fetch_asset "$origin/api/health?verify=$GITHUB_SHA" /tmp/api-health.json || return 1
+            node -e 'const h=JSON.parse(require("node:fs").readFileSync("/tmp/api-health.json","utf8"));if(!h.ok||h.database!=="connected"||h.users_table!=="ready"||!h.jwt_secret_configured||!h.jwt_round_trip)throw Error("Same-origin Pages API proxy health check failed: "+JSON.stringify(h));console.log("Same-origin Pages API proxy is healthy: "+h.service)' || return 1
+            echo "Verifying public archive and configuration data at $origin"
+            fetch_asset "$origin/data/film-festivals-index.json?verify=$GITHUB_SHA" /tmp/film-festivals-index.json || return 1
+            fetch_asset "$origin/data/film-festivals/oscars.json?verify=$GITHUB_SHA" /tmp/festival-oscars.json || return 1
+            fetch_asset "$origin/data/screenwriting-library.json?verify=$GITHUB_SHA" /tmp/screenwriting-library.json || return 1
+            fetch_asset "$origin/data/production-templates.json?verify=$GITHUB_SHA" /tmp/production-templates.json || return 1
+            fetch_asset "$origin/data/pitch-config.json?verify=$GITHUB_SHA" /tmp/pitch-config.json || return 1
+            node -e 'const fs=require("node:fs");const p=JSON.parse(fs.readFileSync("/tmp/production-templates.json","utf8"));const c=JSON.parse(fs.readFileSync("/tmp/pitch-config.json","utf8"));if(p.schemaVersion!==1||Object.keys(p.projectTemplates||{}).length<15||p.commonTemplates?.length!==32||c.schemaVersion!==1||c.tracks?.length!==16||c.fields?.length!==44||Object.keys(c.organizations||{}).length!==6)throw Error("Production / pitch JSON assets failed deployment verification");console.log("Production and pitch configuration assets verified.")' || return 1
+            node -e 'const fs=require("node:fs");const i=JSON.parse(fs.readFileSync("/tmp/film-festivals-index.json","utf8"));const o=JSON.parse(fs.readFileSync("/tmp/festival-oscars.json","utf8"));const oscar=o.awards.find(x=>x.year===2026);if(i.version!==2||i.festivals.length!==65||i.festivals.some(x=>Object.hasOwn(x,"awards")||Object.hasOwn(x,"archiveStatus")||["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(k=>Object.hasOwn(x,k)))||Object.hasOwn(i,"coverageNote")||Object.hasOwn(i,"pendingUpdatesCount")||Object.hasOwn(i,"festivalCount")||!oscar||!oscar.films.length)throw Error("Festival split archive verification failed");console.log("On-demand festival archive verified.")' || return 1
           }
           curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/deployments?per_page=20" -o /tmp/pages-deployments.json
           node <<'NODE'
@@ -169,13 +188,16 @@ jobs:
           if (deployment.environment !== "production") throw new Error("The uploaded deployment is not production; environment=" + deployment.environment);
           console.log("Verified Cloudflare production deployment: " + deployment.url + " (" + deployment.environment + ")");
           NODE
-          verify_origin "$DEPLOYMENT_URL"
-          for attempt in $(seq 1 18); do
-            if verify_origin "$PAGES_ORIGIN"; then
-              echo "Production alias $PAGES_ORIGIN serves the new deployment and current archive data."
-              exit 0
-            fi
-            sleep 5
-          done
-          echo "The production alias did not serve the verified deployment after 90 seconds." >&2
-          exit 1
+          verify_origin_with_retry() {
+            local origin="$1"
+            for attempt in $(seq 1 18); do
+              echo "Production verification attempt $attempt/18: $origin"
+              if verify_origin "$origin"; then return 0; fi
+              sleep 5
+            done
+            echo "Production origin did not pass verification after 90 seconds: $origin" >&2
+            return 1
+          }
+          verify_origin_with_retry "$DEPLOYMENT_URL"
+          verify_origin_with_retry "$PAGES_ORIGIN"
+          echo "Production alias $PAGES_ORIGIN serves the verified deployment and current archive data."
