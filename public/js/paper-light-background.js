@@ -9,9 +9,7 @@
   const damping = 0.045;
   const vertexSource = [
     "attribute vec2 a_position;",
-    "varying vec2 v_uv;",
     "void main() {",
-    "  v_uv = a_position * 0.5 + 0.5;",
     "  gl_Position = vec4(a_position, 0.0, 1.0);",
     "}"
   ].join("\n");
@@ -21,7 +19,6 @@
     "uniform float u_time;",
     "uniform vec2 u_mouse;",
     "uniform float u_pointer;",
-    "varying vec2 v_uv;",
     "float hash21(vec2 p) {",
     "  p = fract(p * vec2(123.34, 456.21));",
     "  p += dot(p, p + 45.32);",
@@ -37,11 +34,6 @@
     "  float d = hash21(cell + vec2(1.0, 1.0));",
     "  return mix(mix(a, b, local.x), mix(c, d, local.x), local.y);",
     "}",
-    "float softNoise(vec2 p) {",
-    "  float low = noise2d(p);",
-    "  float high = noise2d(p * 1.91 + 13.7);",
-    "  return low * 0.72 + high * 0.28;",
-    "}",
     "void main() {",
     "  vec2 uv = vec2(gl_FragCoord.x / u_resolution.x, 1.0 - gl_FragCoord.y / u_resolution.y);",
     "  float time = u_time * 0.65;",
@@ -56,7 +48,7 @@
     "  float secondaryWave = 0.5 + 0.5 * sin(diagonal * 3.05 - time * 0.72 + (fieldB - 0.5) * 0.8);",
     "  float softRibbon = smoothstep(0.30, 0.96, secondaryWave);",
     "  float falloff = 1.0 - smoothstep(0.78, 1.36, diagonal);",
-    "  float modulation = 0.86 + 0.14 * softNoise(uv * 2.25 + vec2(time * 0.012, -time * 0.009));",
+    "  float modulation = 0.88 + 0.12 * mix(fieldA, fieldB, 0.5);",
     "  float amberAmount = (broadRibbon * 0.34 + softRibbon * 0.10) * falloff * modulation;",
     "  float champagneAmount = champagneEdge * 0.25 * falloff * modulation;",
     "  vec3 paper = vec3(0.92549, 0.93333, 0.95294);",
