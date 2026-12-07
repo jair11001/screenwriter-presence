@@ -167,26 +167,25 @@
   background: rgba(223,184,94,.28);
 }
 /* Unified light & dark theme surface, glass, and selection state tokens */
-:root,
 :root[data-skin="light"],
 [data-theme="light"] {
   color-scheme: light;
   --ui-color-scheme: light;
 
   --fallback-bg: #eceef3;
-  --sidebar-bg: rgba(250, 248, 244, 0.72);
+  --sidebar-bg: rgba(250, 248, 244, 0.97);
   --sidebar-border: rgba(28, 25, 23, 0.07);
-  --panel-bg: rgba(255, 255, 255, 0.82);
+  --panel-bg: rgba(255, 255, 255, 0.95);
   --panel-border: rgba(255, 255, 255, 0.92);
   --panel-shadow: 0 20px 50px -15px rgba(32, 26, 18, 0.07), 0 4px 16px -4px rgba(32, 26, 18, 0.03);
-  --subcard-bg: rgba(255, 255, 255, 0.65);
+  --subcard-bg: rgba(255, 255, 255, 0.90);
   --subcard-hover: rgba(255, 255, 255, 0.96);
   --subcard-border: rgba(214, 158, 62, 0.34);
   --divider-color: rgba(28, 25, 23, 0.06);
 
   --text-primary: #18181b;
-  --text-secondary: #6e6d6b;
-  --text-muted: #9a9895;
+  --text-secondary: #55534f;
+  --text-muted: #77746f;
   --accent-color: #b87414;
 
   --btn-primary-bg: #1c1917;
@@ -203,6 +202,7 @@
   --selected-bar: #c47d18;
   --selected-bar-glow: 0 0 8px rgba(216, 150, 56, 0.38);
 
+  --workspace-backdrop: rgba(244, 242, 236, 0.76);
   --color-canvas: transparent;
   --color-canvas-raised: rgba(250, 248, 244, 0.76);
   --color-surface: var(--panel-bg);
@@ -261,19 +261,19 @@
   --ui-color-scheme: dark;
 
   --fallback-bg: #0a0b0e;
-  --sidebar-bg: rgba(13, 14, 18, 0.76);
+  --sidebar-bg: rgba(13, 14, 18, 0.97);
   --sidebar-border: rgba(255, 255, 255, 0.07);
-  --panel-bg: rgba(20, 22, 28, 0.68);
+  --panel-bg: rgba(20, 22, 28, 0.95);
   --panel-border: rgba(255, 255, 255, 0.08);
   --panel-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55), 0 4px 18px -2px rgba(0, 0, 0, 0.35);
-  --subcard-bg: rgba(32, 35, 44, 0.65);
+  --subcard-bg: rgba(32, 35, 44, 0.91);
   --subcard-hover: rgba(42, 46, 58, 0.88);
   --subcard-border: rgba(235, 173, 78, 0.25);
   --divider-color: rgba(255, 255, 255, 0.07);
 
   --text-primary: #f2efe9;
-  --text-secondary: #989ca6;
-  --text-muted: #666a73;
+  --text-secondary: #c5c8d0;
+  --text-muted: #9da2ad;
   --accent-color: #eab054;
 
   --btn-primary-bg: #d89638;
@@ -290,6 +290,7 @@
   --selected-bar: #eab054;
   --selected-bar-glow: 0 0 10px rgba(234, 176, 84, 0.48);
 
+  --workspace-backdrop: rgba(12, 14, 17, 0.76);
   --color-canvas: transparent;
   --color-canvas-raised: rgba(13, 14, 18, 0.76);
   --color-surface: var(--panel-bg);
