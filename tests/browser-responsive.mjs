@@ -525,12 +525,14 @@ try {
     renderer: canvas.dataset.renderer,
     width: canvas.width,
     height: canvas.height,
+    viewportWidth: document.documentElement.clientWidth,
+    viewportHeight: document.documentElement.clientHeight,
     bodyBackground: getComputedStyle(document.body).backgroundColor
   }))
   assert.equal(paperHomeBackground.visible, true, 'the light workbench must display the shared WebGL background')
   assert.equal(paperHomeBackground.renderer, 'webgl', 'the workbench must use the native WebGL renderer')
   assert.equal(paperHomeBackground.bodyBackground, 'rgb(236, 238, 243)', 'the light workbench base must use #ECEEF3')
-  assert.ok(paperHomeBackground.width >= 1440 && paperHomeBackground.height >= 900, 'desktop WebGL buffer must cover the full viewport')
+  assert.ok(paperHomeBackground.width >= paperHomeBackground.viewportWidth && paperHomeBackground.height >= paperHomeBackground.viewportHeight, 'workbench WebGL buffer must cover the full viewport')
   assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
   await page.reload({ waitUntil: 'networkidle' })
    await page.waitForSelector('#site-intro', { state: 'detached', timeout: 15_000 })
