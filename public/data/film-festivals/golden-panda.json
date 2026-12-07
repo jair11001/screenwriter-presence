@@ -306,7 +306,9 @@
           "originalTitle": "The Miracle Panda",
           "type": "纪录片",
           "director": "纳克雷莎·斯旺",
-          "awardRecipients": []
+          "awardRecipients": [],
+          "writer": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "小小少年",
@@ -320,7 +322,9 @@
           "director": "孙超",
           "awardRecipients": [
             "孙超"
-          ]
+          ],
+          "writer": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "雪豹的冰封王国",
@@ -338,7 +342,8 @@
           ],
           "director": "弗雷德里克·拉雷",
           "directorEn": "Frédéric Larrey",
-          "directorZh": "弗雷德里克·拉雷"
+          "directorZh": "弗雷德里克·拉雷",
+          "writer": "马克·弗莱彻、苏·霍顿、吴君、史慧"
         },
         {
           "title": "挪威儿童杯足球赛",
@@ -350,7 +355,10 @@
           "type": "纪录片",
           "awardRecipients": [
             "马蒂·纳格兰宁"
-          ]
+          ],
+          "director": "Line Hatland",
+          "writer": "Line Hatland",
+          "synopsis": "纪录片跟随来自巴勒斯坦、坦桑尼亚、美国、中国、巴西和挪威的青少年参加奥斯陆挪威杯足球赛，记录他们在比赛、异乡生活与团队协作中经历的挫折和成长。"
         },
         {
           "title": "中国奇谭",
@@ -376,7 +384,8 @@
           "directorEn": "Steve Box",
           "directorZh": "史蒂夫·博克",
           "type": "动画",
-          "director": "史蒂夫·博克"
+          "director": "Nigel Davies、Sara Barbas、Darren Robbie、Jay Grace",
+          "writer": "Mark Huckerby、Nick Ostler"
         },
         {
           "title": "深海",
@@ -695,7 +704,8 @@
           "directorEn": "Silje Evensmo Jacobsen",
           "directorZh": "西尔耶·埃文斯莫·雅各布森",
           "type": "纪录片",
-          "director": "西尔耶·埃文斯莫·雅各布森"
+          "director": "西尔耶·埃文斯莫·雅各布森",
+          "writer": "Silje Evensmo Jacobsen"
         },
         {
           "title": "故乡几万里",
@@ -709,7 +719,8 @@
           "director": "高松",
           "awardRecipients": [
             "高松"
-          ]
+          ],
+          "writer": "高松"
         },
         {
           "title": "二战记忆",
@@ -722,7 +733,11 @@
           "type": "纪录片",
           "awardRecipients": [
             "托马斯·马利"
-          ]
+          ],
+          "director": "Stéphane Miquel",
+          "writer": "资料未收录",
+          "synopsis": "影片以诺曼底民间摄影者在1939年至1945年间拍摄并留存的影像为线索，从平民视角呈现战争期间的日常生活、占领、破坏与解放。",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "野外父母：配对与诞辰",
@@ -738,7 +753,11 @@
             "马克斯·凯斯伯格",
             "延斯·克林格比尔",
             "马伦·胡德马克"
-          ]
+          ],
+          "director": "资料未收录",
+          "writer": "资料未收录",
+          "synopsis": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "哪吒之魔童闹海",
@@ -764,7 +783,8 @@
           "directorEn": "Alê Camargo、Jordan Nugem",
           "directorZh": "阿莱·卡马戈、乔丹·努根",
           "type": "动画",
-          "director": "阿莱·卡马戈、乔丹·努根"
+          "director": "阿莱·卡马戈、乔丹·努根",
+          "writer": "古斯塔沃·科伦坡"
         },
         {
           "title": "长安三万里",
@@ -787,7 +807,9 @@
           ],
           "status": "winner",
           "type": "纪录片",
-          "director": "徐洁勤"
+          "director": "徐洁勤",
+          "writer": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         }
       ],
       "nominations": [],
