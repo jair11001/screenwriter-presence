@@ -85,7 +85,7 @@ assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && librar
 assert.ok(library.modules.length >= 2, "library retains its current active practical resource modules and can be expanded");
 assert.equal(library.modules.some(module => ["scriptTexts","narrativeTools"].includes(module.id)), false, "retired script archive and narrative analysis modules must be removed");
 assert.equal(library.modules.some(module => module.id === "processArchives"), false, "process archives must not remain as a separate library module");
-assert.equal(library.modules.find(module => module.id === "formatTools").name, "剧本写作示范", "format tools are presented as screenplay-writing examples");
+assert.equal(library.modules.find(module => module.id === "formatTools").name, "剧本格式示范", "format tools are presented as screenplay format examples");
 assert.ok(!library.modules.some(module => module.id === "industryLinks"), "industry-link module is removed");
 assert.ok(library.modules.every(module => module.items.length && module.items.every(item => item.sample && (!item.resources || Array.isArray(item.resources))) && module.items.some(item => item.resources?.length)), "every practical module entry contains usable samples and source links attached to relevant resource cards");
 assert.ok(library.modules.find(module => module.id === "formatTools").items.every(item => item.sample) && library.modules.find(module => module.id === "formatTools").items.some(item => item.resources?.length), "format resources provide concrete source excerpts and links inside the relevant format cards");
@@ -143,8 +143,8 @@ assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.fi
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
 assert.ok(library.books.length >= 30, "thirty curated screenwriting books exist");
 assert.ok(library.writers.length >= 50, "fifty screenwriters exist");
-for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
-  const expected = group === "中国与华语" ? 20 : 10;
+for (const group of ["华语编剧","亚洲","美国","欧洲"]) {
+  const expected = group === "华语编剧" ? 20 : 10;
   assert.ok(library.writers.filter(w => w.group === group).length >= expected, "at least " + expected + " writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");

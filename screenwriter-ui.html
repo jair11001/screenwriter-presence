@@ -59,10 +59,10 @@
 
 <section id="s-storyboard" hidden>
  <div class="sb-shell">
-  <header class="sb-head"><button class="btn" id="sb-back">← 返回工作台</button><div><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
+  <header class="sb-head"><div><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
   <div class="sb-setup">
    <div class="sb-field sb-project-choice"><select class="in" id="sb-project" aria-label="选择项目"><option value="">选择项目</option><option value="__custom__">＋ 新建自定义项目 · 保存后命名</option></select></div>
-   <div class="sb-field sb-layout-choice"><label for="sb-layout-mode">分镜表版本</label><select class="in" id="sb-layout-mode"><option value="normal">常规版</option><option value="industrial">工业版</option></select></div>
+   <div class="sb-field sb-layout-choice"><select class="in" id="sb-layout-mode"><option value="normal">常规版</option><option value="industrial">工业版</option></select></div>
    <button class="btn pri" id="sb-open">开始创作</button>
   </div>
   <main class="sb-work" id="sb-work" hidden>
@@ -496,11 +496,11 @@ function renderScreenwritingLibrary(data){
  var moduleCount=function(id){var module=modulesById[id];return module?(module.items||[]).length:0};
  var policyCount=policies.length+(rightsModule?(rightsModule.items||[]).length:0);
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
- toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作教材 <small>'+books.length+'</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧代表 <small>'+writers.length+'</small></button><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策、审查、合同 <small>'+policyCount+'</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">剧本写作示范 <small>'+moduleCount("formatTools")+'</small></button><button type="button" data-library-tab="filmKnowledge" role="tab" aria-selected="false">电影知识</button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
+ toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="filmKnowledge" role="tab" aria-selected="true">电影知识</button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">剧本格式示范</button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作教材</button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">代表编剧</button><button type="button" data-library-tab="policy" role="tab" aria-selected="false">政策审查合同</button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);
  var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
- var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>政策、审查、合同</h3></div>';policyPanel.appendChild(pHead);
+ var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>政策审查合同</h3></div>';policyPanel.appendChild(pHead);
  var policyGroups=[];policies.forEach(function(doc){var group=policyGroups.find(function(x){return x.name===doc.category});if(!group){group={name:doc.category,items:[]};policyGroups.push(group)}group.items.push(doc)});
  policyGroups.forEach(function(group){
   var section=document.createElement("section");section.className="library-category-block";
@@ -539,7 +539,7 @@ function renderScreenwritingLibrary(data){
  });root.appendChild(bookPanel);
  var writerPanel=document.createElement("section");writerPanel.className="library-panel";writerPanel.dataset.panel="writers";writerPanel.hidden=true;
  var wHead=document.createElement("header");wHead.className="library-section-head";wHead.innerHTML='<div><h3>编剧代表</h3></div>';writerPanel.appendChild(wHead);
- var writerGroups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
+ var writerGroups=["华语编剧","亚洲","美国","欧洲"];
  writerGroups.forEach(function(group){
   var people=writers.filter(function(w){return w.group===group});if(!people.length)return;
   var section=document.createElement("section");section.className="library-writer-group";section.dataset.search=(group+" "+people.map(function(w){return w.name+" "+w.representativeWorks+" "+w.method+" "+w.introduction}).join(" ")).toLowerCase();
@@ -1651,7 +1651,7 @@ function openStoryboardHome(restore,route){
 function openStoryboardProject(project){if(!project)return;openStoryboardHome();var select=$("sb-project");select.value=project.id;$("sb-work").hidden=true;sbStatus("正在读取项目分镜头…");A().docs.list(project.id).then(function(docs){var doc=docs.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0)})[0]||{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};$("sb-work").hidden=false;return sbLoad(project,doc)}).catch(function(error){if(/PROJECT_LIMIT|项目数量上限|项目额度上限/.test(String(error&&error.message||error))){sbStatus("已达到项目额度上限");toast("已达到项目额度上限，需要删除旧项目后才能继续。");return}sbStatus("读取失败："+error.message);toast("项目分镜头打开失败："+error.message)})}
 $("sb-project").onchange=function(){if(this.value==="__custom__")sbStatus("开始创作后可先填写分镜头，点击保存时再为项目命名")};
 $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-production")openProduction();else if(v==="s-pitch")openPitch();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-account")openAccount();else if(v==="s-admin"){if(ST.user&&ST.user.role==="admin")openAdminDashboard();else openAdminAccessHelp()}});
-$("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
+
 $("sb-open").onclick=function(){
  var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",requestedMode=$("sb-layout-mode").value==="industrial"?"industrial":"normal",explicitMode=SB.modeExplicit;
  if(custom&&quotaIsFull()){showQuotaNotice();return}
