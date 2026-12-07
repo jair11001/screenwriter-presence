@@ -3,7 +3,7 @@ const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES.projectTypes as Reco
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
-import { constantTimeEqual, passwordHash, sign, verify } from './security.ts'
+import { constantTimeEqual, decodeBase64Url, passwordHash, sign, verify } from './security.ts'
 
 type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
@@ -174,8 +174,8 @@ app.post('/api/auth/login', async c => {
     return c.json({error:'邮箱或密码不正确'},401)
   }
   const user=rows[0] as {id:string;email:string;password_hash:string;password_salt:string;role:string;professional_identity:string|null;status:string;project_limit:number;token_version:number;referral_code:string;referral_reward_count:number}
-  const check=await passwordHash(password,unb64(user.password_salt))
-  if(!constantTimeEqual(unb64(check.hash),unb64(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
+  const check=await passwordHash(password,decodeBase64Url(user.password_salt))
+  if(!constantTimeEqual(decodeBase64Url(check.hash),decodeBase64Url(user.password_hash)))return c.json({error:'邮箱或密码不正确'},401)
   if(user.status!=='active')return c.json({error:'账户已停用，请联系平台管理员'},403)
   const role=user.role==='admin'&&user.email===PLATFORM_ADMIN_EMAIL?'admin':'user'
   // Every successful login advances the account session version. All previously issued
