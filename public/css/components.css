@@ -1,7 +1,8 @@
 /* Screenwriter Presence — shared component system.
-   This layer owns component surfaces and states only.
-   Module styles retain responsibility for layout, sizing and workflow-specific behavior. */
+   This layer owns visual surfaces and states only.
+   Module styles retain responsibility for layout, sizing and workflow behavior. */
 
+/* Stable component API for new and migrated UI. */
 .ui-card,
 .ui-card--primary {
   color: var(--color-text-primary);
@@ -67,41 +68,32 @@
   border-color: var(--component-selected-border);
 }
 
-/* Compatibility adapters: existing modules keep their DOM and JS contracts.
-   Only visual skin is centralized here; dimensions and interaction are untouched. */
+/* Compatibility adapters for existing module DOM.
+   No element structure, sizing, positioning, data attributes or event hooks change. */
 :is(
-  .archive-panel,
-  .project-archive-shell,
-  .it,
-  .revision-preview,
-  .library-sample,
-  .library-module-card,
-  .library-module-panel,
-  .sb-shot,
-  .sb-scene,
-  .sb-setup,
-  .sb-work-head,
-  .production-toolbar,
-  .production-sheet-switch,
-  .wb-sheet-editor,
-  .pitch-toolbar,
-  .pitch-material-card,
-  .submission-card,
-  .submission-item,
-  .submission-entry,
-  .submission-detail,
-  .submission-facts,
-  .festival-film,
-  .festival-edition,
-  .festival-detail-hero,
-  .festival-detail-facts,
-  .festival-edition-meta,
-  .festival-card-meta,
-  .account-panel,
-  .account-reward-step,
-  .admin-storage-panel,
-  .admin-panel,
-  .admin-card
+  #s-home .archive-panel,
+  #s-home .project-archive-shell,
+  #s-home .it,
+  #s-resources .library-sample,
+  #s-resources .library-module-card,
+  #s-storyboard .sb-shot,
+  #s-storyboard .sb-scene,
+  #s-production .production-toolbar,
+  #s-production .wb-sheet-editor,
+  #s-pitch .pitch-toolbar,
+  #s-pitch .pitch-material-card,
+  #s-submissions .submission-card,
+  #s-submissions .submission-item,
+  #s-submissions .submission-entry,
+  #s-festivals .festival-film,
+  #s-festivals .festival-edition,
+  #s-festivals .festival-detail-facts,
+  #s-account .account-panel,
+  #s-account .account-reward-step,
+  #s-admin .admin-storage-panel,
+  #s-admin .admin-panel,
+  #s-admin .admin-card,
+  #s-edit .revision-preview
 ) {
   color: var(--color-text-primary);
   background-color: var(--component-card-bg);
@@ -109,37 +101,39 @@
 }
 
 :is(
-  .archive-panel,
-  .project-archive-shell,
-  .it,
-  .revision-preview,
-  .library-sample,
-  .library-module-card,
-  .sb-shot,
-  .sb-scene,
-  .production-toolbar,
-  .wb-sheet-editor,
-  .pitch-toolbar,
-  .pitch-material-card,
-  .submission-card,
-  .submission-item,
-  .submission-entry,
-  .festival-film,
-  .festival-edition,
-  .festival-detail-hero,
-  .account-panel,
-  .admin-storage-panel,
-  .admin-panel,
-  .admin-card
+  #s-home .archive-panel,
+  #s-home .project-archive-shell,
+  #s-home .it,
+  #s-resources .library-sample,
+  #s-resources .library-module-card,
+  #s-production .production-toolbar,
+  #s-production .wb-sheet-editor,
+  #s-pitch .pitch-toolbar,
+  #s-pitch .pitch-material-card,
+  #s-submissions .submission-card,
+  #s-submissions .submission-item,
+  #s-submissions .submission-entry,
+  #s-festivals .festival-film,
+  #s-festivals .festival-edition,
+  #s-account .account-panel,
+  #s-admin .admin-storage-panel,
+  #s-admin .admin-panel,
+  #s-admin .admin-card,
+  #s-edit .revision-preview
 ) {
   box-shadow: var(--component-card-shadow);
 }
 
-:is(.sb-cell, .sb-label, .sb-index, .festival-film-credits, .festival-film-synopsis, .account-note, .account-details dt) {
-  color: var(--color-text-secondary);
+/* Secondary surfaces inherit the same theme tokens without flattening module hierarchy. */
+:is(
+  #s-storyboard .sb-scene,
+  #s-account .account-reward-step
+) {
+  background-color: var(--component-card-subtle-bg);
+  border-color: var(--component-card-border);
 }
 
-/* The script page has its own paper canvas; only its surrounding controls share UI surfaces. */
+/* The screenplay paper remains a distinct material; only editor chrome uses shared surfaces. */
 #s-edit :is(.side, .panel, .tb, .foot, .ptabs, .pb) {
   color: var(--color-text-primary);
   background-color: var(--component-card-subtle-bg);
