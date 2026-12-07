@@ -3,18 +3,14 @@
   "use strict";
 
   const CANVAS_ID = "ambientShaderCanvas";
-  const DEFAULT_THEME = "light";
+  const DEFAULT_THEME = "dark";
 
   function resolveInitialTheme() {
-    const attrTheme = document.documentElement.getAttribute("data-theme");
-    if (attrTheme === "dark" || attrTheme === "light") {
-      return attrTheme;
-    }
     const skin = document.documentElement.getAttribute("data-skin");
-    if (skin === "dark") {
-      return "dark";
-    }
-    return DEFAULT_THEME;
+    if (skin === "dark") return "dark";
+    if (skin === "light" || skin === "paper") return "light";
+    const attrTheme = document.documentElement.getAttribute("data-theme");
+    return attrTheme === "light" ? "light" : DEFAULT_THEME;
   }
 
   function ensureCanvas() {
