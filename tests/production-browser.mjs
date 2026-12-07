@@ -51,7 +51,7 @@ try {
   await page.goto(baseURL, { waitUntil: 'networkidle' })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 20_000 })
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
-  await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true && Array.isArray(window.CLASSIC_SCENES) && window.CLASSIC_SCENES.filter(scene => scene.writer).length >= 15, { timeout: 10_000 })
+  await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true && Array.isArray(window.CLASSIC_SCENES) && window.CLASSIC_SCENES.filter(scene => scene.writer).length >= 15, undefined,  { timeout: 10_000 })
   const creditedFilms = await page.evaluate(() => Array.from(new Set(window.CLASSIC_SCENES.filter(scene => scene.writer).map(scene => scene.title))))
   assert.ok(['《大象席地而坐》', '《孔雀》', '《白鹿原》', '《立春》', '《诗》', '《寄生虫》', '《任逍遥》', '《夜宴》'].every(title => creditedFilms.includes(title)), 'login showcase must retain all current credited film samples while allowing the catalogue to grow')
   await page.waitForSelector('#login-auth-panel:visible', { timeout: 5_000 })
@@ -77,7 +77,7 @@ try {
   await page.locator('#mats .mt').filter({ hasText: '文学剧本' }).click()
   await page.waitForFunction(() => document.querySelector('#pa')?.getAttribute('contenteditable') === 'true')
   await page.locator('#pa p[data-ph="动作与环境描写"]').fill('真实生产 API 自动化验收写入')
-  await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 20_000 })
+  await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', undefined,  { timeout: 20_000 })
   await page.locator('#bk').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 20_000 })
 
@@ -139,7 +139,7 @@ try {
   await page.locator('[data-cell="item"]').first().fill('生产 API QA 测试费用')
   page.once('dialog', dialog => dialog.accept())
   await page.locator('[data-wb-action="save"]').click()
-  await page.waitForFunction(() => document.querySelector('[data-wb-status="production"]')?.textContent.includes('历史备份已更新'), { timeout: 20_000 })
+  await page.waitForFunction(() => document.querySelector('[data-wb-status="production"]')?.textContent.includes('历史备份已更新'), undefined,  { timeout: 20_000 })
   await page.locator('[data-wb-action="history"]').click()
   await page.waitForSelector('#wb-history-download', { timeout: 10_000 })
   const [historyDownload] = await Promise.all([page.waitForEvent('download'), page.locator('#wb-history-download').click()])
@@ -166,18 +166,23 @@ try {
   assert.equal(await page.locator('.wb-sheet-editor [data-meta="date"]').count(), 1, 'clearing must preserve the selected worksheet and its template')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), 'film-budget', 'clearing must keep the selected template')
   assert.equal(await page.locator('[data-cell="item"]').first().inputValue(), '', 'clear must empty the current table rows')
-  await page.waitForFunction(async () => {
+  await page.waitForFunction(async previousUpdatedAt => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
-    const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
+    const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
+    if (!response.ok) return false
     const result = await response.json()
-    return !JSON.stringify(result.payload || {}).includes('生产 API QA 测试费用')
-  }, { timeout: 20_000 })
+    return Array.isArray(result.payload?.sheets) &&
+      result.updatedAt !== previousUpdatedAt &&
+      !JSON.stringify(result.payload).includes('生产 API QA 测试费用')
+  }, production.updatedAt, { timeout: 20_000 })
   const clearedProduction = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
-    const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token } })
-    return response.json()
+    const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
+    return { ok: response.ok, status: response.status, data: await response.json() }
   })
-  assert.ok(!JSON.stringify(clearedProduction.payload || {}).includes('生产 API QA 测试费用'), 'clear must persist the emptied worksheet without deleting its template')
+  assert.equal(clearedProduction.ok, true, 'cleared production worksheet must be readable from the API')
+  assert.ok(Array.isArray(clearedProduction.data.payload?.sheets), 'cleared production response must retain the worksheet payload')
+  assert.ok(!JSON.stringify(clearedProduction.data.payload).includes('生产 API QA 测试费用'), 'clear must persist the emptied worksheet without deleting its template')
   await page.locator('[data-wb-template]').selectOption('common-cashflow')
   await page.waitForSelector('.wb-sheet-editor [data-cell="opening"]', { timeout: 5_000 })
   assert.equal(await page.locator('.wb-sheet-editor [data-cell="opening"]').first().getAttribute('type'), 'number', 'cash-flow opening balance must be numeric and expressed in RMB')
@@ -206,7 +211,7 @@ try {
   await page.locator('#pitch-project-name').fill('生产环境创投 QA 项目')
   page.once('dialog', dialog => dialog.accept())
   await page.locator('#pitch-name-confirm').click()
-  await page.waitForFunction(() => document.querySelector('[data-wb-status="pitch"]')?.textContent.includes('历史备份已更新'), { timeout: 20_000 })
+  await page.waitForFunction(() => document.querySelector('[data-wb-status="pitch"]')?.textContent.includes('历史备份已更新'), undefined,  { timeout: 20_000 })
   const pitch = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/pitch', { headers: { Authorization: 'Bearer ' + token } })
@@ -226,7 +231,7 @@ try {
     ['场号','镜号','景别','运动方式','角度','画面内容','光线','声音','备注'], 'storyboard strip must expose eight requested fields in order')
   await page.locator('#sb-rows [aria-label="角度"]').fill('平视')
   await page.locator('#sb-rows [aria-label="画面内容"]').fill('生产 QA 镜头内容')
-  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 20_000 })
+  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', undefined,  { timeout: 20_000 })
 
   await page.locator('[data-view="s-achievements"]').click()
   await page.waitForSelector('#s-achievements:not([hidden]) .achievement-trophy', { timeout: 20_000 })
@@ -240,7 +245,7 @@ try {
     const response = await fetch('/api/workbench-tools/achievements', { headers: { Authorization: 'Bearer ' + token } })
     const data = await response.json()
     return data.payload?.records?.['golden-rooster']?.[0]?.work === '《隔离测试作品》'
-  }, { timeout: 20_000 })
+  }, undefined,  { timeout: 20_000 })
   await page.evaluate(() => {
     const key = 'sw_achievement_cabinet_v1:' + window.ST.user.id
     window.SW_STORAGE.removeItem(key)
@@ -252,7 +257,7 @@ try {
   await page.waitForSelector('#s-production:not([hidden])', { timeout: 20_000 })
   await page.locator('[data-view="s-achievements"]').click()
   await page.waitForSelector('#s-achievements:not([hidden])', { timeout: 20_000 })
-  await page.waitForFunction(() => document.querySelector('.achievement-trophy.is-lit .achievement-record')?.textContent.includes('《隔离测试作品》'), { timeout: 20_000 })
+  await page.waitForFunction(() => document.querySelector('.achievement-trophy.is-lit .achievement-record')?.textContent.includes('《隔离测试作品》'), undefined,  { timeout: 20_000 })
 
   for (const [view, selector] of [
     ['s-production', '#s-production'],
