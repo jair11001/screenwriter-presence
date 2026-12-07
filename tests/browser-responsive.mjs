@@ -581,19 +581,20 @@ try {
   await page.waitForSelector('[data-o="qa-archive-type-a"]', { timeout: 5_000 })
   await page.waitForSelector('[data-o="qa-archive-type-b"]', { timeout: 5_000 })
   const actualArchiveGrouping = await page.evaluate(() => {
-    const buttonA = document.querySelector('[data-o="qa-archive-type-a"]')
-    const buttonB = document.querySelector('[data-o="qa-archive-type-b"]')
+    const archiveRoot = Array.from(document.querySelectorAll('#project-archive-groups')).find(root =>
+      root.querySelector('[data-o="qa-archive-type-a"]') && root.querySelector('[data-o="qa-archive-type-b"]'))
+    const buttonA = archiveRoot?.querySelector('[data-o="qa-archive-type-a"]')
+    const buttonB = archiveRoot?.querySelector('[data-o="qa-archive-type-b"]')
     const groupA = buttonA?.closest('.project-group')
     const groupB = buttonB?.closest('.project-group')
-    const groupsRoot = groupA?.parentElement
-    const groups = groupsRoot ? Array.from(groupsRoot.children).filter(node => node.classList.contains('project-group')) : []
+    const groups = archiveRoot ? Array.from(archiveRoot.children).filter(node => node.classList.contains('project-group')) : []
     return {
       typeAGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目甲').length,
       typeBGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目乙').length,
       historyGroupContainsUnknownTypes: groups.some(group => group.dataset.kind === '历史项目' &&
         group.querySelector('[data-o="qa-archive-type-a"],[data-o="qa-archive-type-b"]')),
       typeAProjectCount: groupA?.querySelectorAll('.project-card').length || 0,
-      groupsShareOneRowContainer: !!groupA && !!groupB && groupA.parentElement === groupB.parentElement,
+      groupsShareOneRowContainer: !!archiveRoot && !!groupA && !!groupB && groupA.parentElement === archiveRoot && groupB.parentElement === archiveRoot,
       renderedGroupKinds: groups.map(group => group.dataset.kind),
       renderedProjectKinds: [buttonA, buttonB].filter(Boolean).map(button => ({ id: button.dataset.o, type: button.dataset.type, group: button.closest('.project-group')?.dataset.kind })),
     }
