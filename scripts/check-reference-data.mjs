@@ -54,7 +54,7 @@ assert.ok(worker.includes("PROJECT_MATERIAL_TEMPLATES.projectTypes"), "Worker mu
 assert.ok(festivals.festivals.length >= 65, "festival catalogue retains at least its current 65 curated entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
 assert.equal(festivalIndex.festivals.length, festivals.festivals.length, "public festival index must match the source catalogue");
-assert.ok(!hasPublicSourceFields(festivalIndex), "public festival index exposes only one official website destination per festival");
+assert.ok(!Object.hasOwn(festivalIndex, "sources") && festivalIndex.festivals.every(summary => !Object.hasOwn(summary, "source") && !Object.hasOwn(summary, "sources")), "public festival index exposes only approved public fields");
 assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details")
 assert.ok(festivalIndex.festivals.every(f => !["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(key => Object.hasOwn(f,key))), "public festival index must not expose aggregate record counts");
 assert.equal(festivalDetailNames.filter(name => name.endsWith(".json")).length, festivalIndex.festivals.length, "every indexed festival must have one on-demand detail file");
