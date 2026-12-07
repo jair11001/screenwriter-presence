@@ -45,6 +45,10 @@
   --color-screen: #f8f6ef;
   --color-screen-text: #292a28;
   --color-signal: var(--palette-chinese-red);
+  --color-action-primary: var(--palette-gold-500);
+  --color-action-primary-text: #191c1f;
+  --color-action-primary-hover: var(--palette-gold-300);
+  --color-action-primary-hover-text: #191c1f;
 
   /* Backward-compatible semantic aliases */
   --ink: var(--color-canvas);
@@ -176,6 +180,10 @@
   --color-screen: #fffefa;
   --color-screen-text: #292a28;
   --color-signal: #c8102e;
+  --color-action-primary: #292a28;
+  --color-action-primary-text: #faf9f5;
+  --color-action-primary-hover: #3c3d3a;
+  --color-action-primary-hover-text: #fffefa;
 
   /* Lightbox material language: cotton stock, diffused light and quiet ink edges */
   --material-grain-opacity: .016;
