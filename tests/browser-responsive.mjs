@@ -513,6 +513,17 @@ try {
   await page.locator('#ab').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
   await page.waitForSelector("#skin-switch", { state: "visible" })
+  await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+    document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl' &&
+    !document.querySelector('#paper-light-background').hidden)
+  assert.equal(await page.evaluate(() => document.documentElement.getAttribute('data-skin')), 'dark',
+    'the first authenticated workbench load must preserve the default dark skin preference')
+  const defaultSkinHome = await page.locator('#paper-light-background').evaluate(canvas => ({
+    visible: !canvas.hidden,
+    background: getComputedStyle(document.body).backgroundColor
+  }))
+  assert.equal(defaultSkinHome.visible, true, 'the light workbench must use the silk layer even before the paper skin is selected')
+  assert.equal(defaultSkinHome.background, 'rgb(236, 238, 243)', 'the default workbench surface must share the cold paper base')
   const switcher = page.locator('#skin-switch')
   await switcher.click()
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
