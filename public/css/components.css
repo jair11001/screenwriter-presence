@@ -48,13 +48,13 @@
 #s-home .project-card .pj .tag,#s-home .project-group-head{color:var(--group-color,var(--zone-dashboard-accent))}
 
 :is(#s-auth,#s-home,#s-edit,#s-storyboard,#s-resources,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin)
-:is(input,select,textarea,.in){color:var(--component-control-text);background:var(--component-control-bg);border-color:var(--component-control-border);color-scheme:var(--ui-color-scheme)}
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,.in){color:var(--component-control-text);background:var(--component-control-bg);border-color:var(--component-control-border);color-scheme:var(--ui-color-scheme)}
 :is(#s-auth,#s-home,#s-edit,#s-storyboard,#s-resources,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin)
 :is(input,textarea)::placeholder{color:var(--color-text-muted);opacity:1}
 :is(#s-storyboard .sb-shot,#s-storyboard .sb-row,#s-production .wb-sheet-editor,#s-pitch .pitch-material-card)
-:is(input,select,textarea,[contenteditable="true"]){color:var(--component-control-text);background:var(--component-control-bg);border-color:var(--component-control-border)}
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,[contenteditable="true"]){color:var(--component-control-text);background:var(--component-control-bg);border-color:var(--component-control-border)}
 :is(#s-auth,#s-home,#s-edit,#s-storyboard,#s-resources,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin)
-:is(input,select,textarea,.in):focus{border-color:var(--component-focus-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--component-focus-ring) 18%,transparent)}
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea,.in):focus{border-color:var(--component-focus-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--component-focus-ring) 18%,transparent)}
 
 :is(.rail,.sidebar){background:var(--material-rail-surface);border-color:var(--color-border);box-shadow:var(--material-rail-shadow);backdrop-filter:blur(20px) saturate(1.12);-webkit-backdrop-filter:blur(20px) saturate(1.12)}
 #s-edit :is(.top,.side,.panel,.tb,.foot,.ptabs,.pb){color:var(--color-text-primary);background:var(--component-card-secondary-bg);border-color:var(--component-card-border);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
