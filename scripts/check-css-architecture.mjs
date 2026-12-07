@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 assert.ok(css.trim(), 'the canonical external stylesheet must not be empty')
@@ -139,6 +141,34 @@ for (const rule of rules) {
     seen.add(signature)
   }
 }
+
+const ui = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
+const festivalSource = await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8')
+const dataRoot = fileURLToPath(new URL('../public/data/', import.meta.url))
+async function collectJsonFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true })
+  const files = []
+  for (const entry of entries) {
+    const path = join(directory, entry.name)
+    if (entry.isDirectory()) files.push(...await collectJsonFiles(path))
+    else if (entry.isFile() && entry.name.endsWith('.json')) files.push(await readFile(path, 'utf8'))
+  }
+  return files
+}
+const runtimeReferences = [ui, festivalSource, ...(await collectJsonFiles(dataRoot))].join('\\n')
+const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
+const classNames = new Set()
+const idNames = new Set()
+for (const rule of rules) {
+  if (/:(not|has|is|where)\\(/.test(rule.selector)) continue
+  for (const match of rule.selector.matchAll(/\\.([A-Za-z_][\\w-]*)/g)) classNames.add(match[1])
+  for (const match of rule.selector.matchAll(/#([A-Za-z_][\\w-]*)/g)) idNames.add(match[1])
+}
+const unusedClasses = [...classNames].filter(name => !runtimeReferences.includes(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
+const unusedIds = [...idNames].filter(name => !runtimeReferences.includes(name))
+assert.deepEqual(unusedClasses, [], 'every app.css class selector must be referenced by runtime UI/data or a documented dynamic prefix: ' + unusedClasses.join(', '))
+assert.deepEqual(unusedIds, [], 'every app.css ID selector must be referenced by runtime UI/data: ' + unusedIds.join(', '))
+
 const archiveRootRules = rules.filter(rule => rule.selector === '.project-archive-groups')
 assert.equal(archiveRootRules.length, 1, 'project archive must have one authoritative root layout rule')
 assert.ok(!rules.some(rule => /#s-home\s+\.project-group-grid/.test(rule.selector)), 'legacy #s-home project-grid overrides must be removed')
