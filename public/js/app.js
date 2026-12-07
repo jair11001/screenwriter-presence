@@ -171,7 +171,7 @@ function renderScreenwritingLibrary(data){
  function appendLibraryModuleContent(panel,module){
   function appendResourceLink(target,resource){if(!resource||!resource.url||!claimLibrarySource(resource.url))return;var a=document.createElement("a");a.className="library-inline-source";a.href=resource.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=(resource.label||"访问官方网站")+" ↗";target.appendChild(a)}
   (module.items||[]).forEach(function(item){
-   var card=document.createElement("details");card.className="library-module-card";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
+   var card=document.createElement("details");card.className="library-module-card ui-card ui-card--interactive";card.dataset.search=(module.name+" "+item.title+" "+item.type+" "+item.summary+" "+(item.fields||[]).join(" ")+" "+(item.sample||"")).toLowerCase();
    var summary=document.createElement("summary");summary.innerHTML='<span class="library-card-main"><b>'+esc(item.title)+'</b><small>'+esc(item.type||"资料条目")+'</small></span><span class="library-card-open">展开</span>';card.appendChild(summary);
    var body=document.createElement("div");body.className="library-module-body";body.innerHTML=(item.summary?'<p>'+esc(item.summary)+'</p>':"")+(item.fields&&item.fields.length?'<div class="library-field-tags">'+item.fields.map(function(field){return'<span>'+esc(field)+'</span>'}).join("")+'</div>':"");var itemUrl=item.sourceUrl||item.websiteUrl||item.url;if(itemUrl)appendResourceLink(body,{url:itemUrl,label:item.sourceLabel||"访问官方网站"});(item.resources||[]).forEach(function(resource){appendResourceLink(body,resource)});
    if(item.sample){var sample=document.createElement("section");sample.className="library-sample";var sampleHead=document.createElement("div");sampleHead.className="library-sample-head";sampleHead.innerHTML='<b>'+esc(item.sampleTitle||"实用示例")+'</b>';sample.appendChild(sampleHead);var pre=document.createElement("pre");pre.textContent=item.sample;sample.appendChild(pre);body.appendChild(sample)}
@@ -708,7 +708,7 @@ var submissionImportant=[
 function submissionIsOpen(deadline){if(!deadline)return true;var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai"}).format(new Date());return deadline>=today}
 function submissionDateLabel(date){if(!date)return"截止时间见公告";return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,"$1年$2月$3日")}
 function submissionCard(item,important){
- var card=document.createElement("article");card.className="submission-card"+(important?" submission-important":"");
+ var card=document.createElement("article");card.className="submission-card ui-card"+(important?" submission-important":"");
  var top=document.createElement("div");top.className="submission-card-top";
  var title=document.createElement("h3");title.textContent=item.title||"未命名征集";top.appendChild(title);
  var badge=document.createElement("span"),open=submissionIsOpen(item.deadline);badge.className="submission-status "+(item.status==="pending"?"is-pending":open?"is-open":"is-closed");badge.textContent=item.statusLabel||(open?"正在征集":"已截止");top.appendChild(badge);card.appendChild(top);
@@ -763,7 +763,7 @@ function festivalFilmsHtml(edition){
  return Object.keys(seen).map(function(k){
   var f=seen[k],credits=[["制片国家/地区",f.country],["导演",f.director],["编剧",f.writer]].filter(function(x){return visible(x[1])});
   var synopsis=visible(f.synopsis);
-  return'<article class="festival-film"><div class="festival-film-top"><h4>'+esc(f.title)+'</h4></div><div class="festival-award-tags">'+f.awards.map(function(a){return'<span>'+esc(a)+'</span>'}).join("")+'</div>'+(credits.length?'<dl class="festival-film-credits">'+credits.map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+esc(visible(x[1]))+'</dd></div>'}).join("")+'</dl>':"")+(synopsis?'<p class="festival-film-synopsis">'+esc(synopsis)+'</p>':"")+'</article>';
+  return'<article class="festival-film ui-card"><div class="festival-film-top"><h4>'+esc(f.title)+'</h4></div><div class="festival-award-tags">'+f.awards.map(function(a){return'<span>'+esc(a)+'</span>'}).join("")+'</div>'+(credits.length?'<dl class="festival-film-credits">'+credits.map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+esc(visible(x[1]))+'</dd></div>'}).join("")+'</dl>':"")+(synopsis?'<p class="festival-film-synopsis">'+esc(synopsis)+'</p>':"")+'</article>';
  }).join("");
 }
 function festivalWorksHtml(edition){
