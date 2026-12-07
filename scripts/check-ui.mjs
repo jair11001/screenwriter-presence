@@ -59,6 +59,8 @@ assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
 new vm.Script(stateScriptSource, { filename: 'public/js/state.js' })
+assert.ok(stateScriptSource.includes('var ST = window.ScreenwriterState') && ['proj','docs','cur','rev','user','ps','kind','pages','materialVirtual','hasPersistedContent','ap','pane'].every(key => stateScriptSource.includes(key + ':')), 'the canonical workspace state model must own every shared ST field')
+assert.ok(!appScriptSource.includes('ST={proj:null,docs:[]'), 'the UI runtime must consume, not redeclare, the shared workspace state')
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
