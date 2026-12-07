@@ -16,6 +16,9 @@
 /js/app.js
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
 
+/js/paper-light-background.js
+  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+
 /data/film-festivals-index.json
   Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
 
