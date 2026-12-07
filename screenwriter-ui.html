@@ -496,11 +496,11 @@ function renderScreenwritingLibrary(data){
  var moduleCount=function(id){var module=modulesById[id];return module?(module.items||[]).length:0};
  var policyCount=policies.length+(rightsModule?(rightsModule.items||[]).length:0);
  var toolbar=document.createElement("div");toolbar.className="library-toolbar";
- toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作教材 <small>'+books.length+'</small></button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">编剧代表 <small>'+writers.length+'</small></button><button type="button" class="on" data-library-tab="policy" role="tab" aria-selected="true">政策、审查、合同 <small>'+policyCount+'</small></button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">剧本写作示范 <small>'+moduleCount("formatTools")+'</small></button><button type="button" data-library-tab="filmKnowledge" role="tab" aria-selected="false">电影知识</button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
+ toolbar.innerHTML='<div class="library-tabs" role="tablist" aria-label="资料库分类"><button type="button" class="on" data-library-tab="filmKnowledge" role="tab" aria-selected="true">电影知识</button><button type="button" data-library-tab="formatTools" role="tab" aria-selected="false">剧本格式示范</button><button type="button" data-library-tab="books" role="tab" aria-selected="false">剧作教材</button><button type="button" data-library-tab="writers" role="tab" aria-selected="false">代表编剧</button><button type="button" data-library-tab="policy" role="tab" aria-selected="false">政策审查合同</button></div><label class="library-search-wrap"><span>检索当前分类</span><input class="in library-search" id="library-search" type="search" placeholder="输入关键词、作者或作品名称" aria-label="检索当前资料分类"></label>';
  root.appendChild(toolbar);
  var resultCount=document.createElement("div");resultCount.className="library-result-count";resultCount.hidden=true;root.appendChild(resultCount);
  var policyPanel=document.createElement("section");policyPanel.className="library-panel";policyPanel.dataset.panel="policy";
- var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>政策、审查、合同</h3></div>';policyPanel.appendChild(pHead);
+ var pHead=document.createElement("header");pHead.className="library-section-head";pHead.innerHTML='<div><h3>政策审查合同</h3></div>';policyPanel.appendChild(pHead);
  var policyGroups=[];policies.forEach(function(doc){var group=policyGroups.find(function(x){return x.name===doc.category});if(!group){group={name:doc.category,items:[]};policyGroups.push(group)}group.items.push(doc)});
  policyGroups.forEach(function(group){
   var section=document.createElement("section");section.className="library-category-block";
@@ -539,7 +539,7 @@ function renderScreenwritingLibrary(data){
  });root.appendChild(bookPanel);
  var writerPanel=document.createElement("section");writerPanel.className="library-panel";writerPanel.dataset.panel="writers";writerPanel.hidden=true;
  var wHead=document.createElement("header");wHead.className="library-section-head";wHead.innerHTML='<div><h3>编剧代表</h3></div>';writerPanel.appendChild(wHead);
- var writerGroups=["中国与华语","亚洲（不含中国）","美国","欧洲"];
+ var writerGroups=["华语编剧","亚洲","美国","欧洲"];
  writerGroups.forEach(function(group){
   var people=writers.filter(function(w){return w.group===group});if(!people.length)return;
   var section=document.createElement("section");section.className="library-writer-group";section.dataset.search=(group+" "+people.map(function(w){return w.name+" "+w.representativeWorks+" "+w.method+" "+w.introduction}).join(" ")).toLowerCase();
