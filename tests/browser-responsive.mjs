@@ -675,6 +675,32 @@ try {
   assert.ok(archiveRows.filmCardCount >= 2 && archiveRows.filmCardsShareRow, 'projects in the same category must share one horizontal row')
   assert.ok(archiveRows.categoriesHaveSeparateRows, 'different project categories must never occupy the same row')
 
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const responsiveArchive = await page.evaluate(() => {
+      const root = document.querySelector('#project-archive-groups')
+      const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
+      const film = groups.find(group => group.dataset.kind === '电影')
+      const short = groups.find(group => group.dataset.kind === '短片')
+      const cards = Array.from(film.querySelectorAll('.project-card')).map(card => card.getBoundingClientRect())
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        rootWidth: root.clientWidth,
+        rootScrollWidth: root.scrollWidth,
+        sameCategoryRow: cards.length >= 2 && Math.abs(cards[0].top - cards[1].top) < 2,
+        categoryRowsSeparate: Math.abs(film.getBoundingClientRect().top - short.getBoundingClientRect().top) > 2,
+      }
+    })
+    assert.ok(responsiveArchive.document <= responsiveArchive.viewport + 1,
+      'project archive must not create page overflow at ' + width + 'px: ' + JSON.stringify(responsiveArchive))
+    assert.ok(responsiveArchive.rootWidth > 0 && responsiveArchive.rootScrollWidth <= responsiveArchive.rootWidth + 1,
+      'project archive category container must fit its page at ' + width + 'px: ' + JSON.stringify(responsiveArchive))
+    assert.ok(responsiveArchive.sameCategoryRow && responsiveArchive.categoryRowsSeparate,
+      'category rows and same-category project rows must remain structurally distinct at ' + width + 'px')
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
+
   // Film knowledge titles must show Chinese first and English on the same compact row.
   await page.locator('[data-view="s-resources"]').click()
   await page.waitForSelector('#s-resources:not([hidden])', { timeout: 5_000 })
@@ -693,6 +719,29 @@ try {
   assert.ok(knowledgeTitleLayout.chineseText && knowledgeTitleLayout.englishText, 'film knowledge entry must retain both Chinese and English titles')
   assert.ok(knowledgeTitleLayout.sameLine && knowledgeTitleLayout.chineseFirst, 'Chinese title must precede English on the same line')
   assert.ok(knowledgeTitleLayout.widthRatio > 0.98, 'film knowledge entries must span the full available content width')
+
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const responsiveKnowledge = await page.locator('.film-knowledge-entry').first().evaluate(card => {
+      const results = card.parentElement
+      return {
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+        cardWidth: card.getBoundingClientRect().width,
+        resultsWidth: results.getBoundingClientRect().width,
+        cardClient: card.clientWidth,
+        cardScroll: card.scrollWidth,
+      }
+    })
+    assert.ok(responsiveKnowledge.document <= responsiveKnowledge.viewport + 1,
+      'film knowledge must not create page overflow at ' + width + 'px: ' + JSON.stringify(responsiveKnowledge))
+    assert.ok(responsiveKnowledge.resultsWidth > 0 &&
+      responsiveKnowledge.cardWidth / responsiveKnowledge.resultsWidth > 0.98,
+      'each film knowledge entry must occupy the full available content width at ' + width + 'px: ' + JSON.stringify(responsiveKnowledge))
+    assert.ok(responsiveKnowledge.cardScroll <= responsiveKnowledge.cardClient + 1,
+      'film knowledge entry content must not clip at ' + width + 'px: ' + JSON.stringify(responsiveKnowledge))
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
   await page.locator('[data-view="s-home"]').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
 
@@ -1087,7 +1136,7 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').last().locator('[aria-label="镜号"]').inputValue(), '01', 'shot numbering must restart at 01 for each scene')
   await page.setViewportSize({ width: 390, height: 844 })
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must omit repeated captions')
-  for (const width of [390, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     assert.equal(await page.locator('#sb-back').count(),0,'storyboard must not render a duplicate return control at '+width+'px')
     const stripLayout = await page.locator('#sb-rows').evaluate(root => {
@@ -1239,6 +1288,8 @@ try {
 
   // Exercise every high-density workspace at phone, tablet and desktop widths.
   for (const [view, selector] of [
+    ['s-home', '#s-home'],
+    ['s-resources', '#s-resources'],
     ['s-production', '#s-production'],
     ['s-pitch', '#s-pitch'],
     ['s-storyboard', '#s-storyboard'],
@@ -1258,7 +1309,7 @@ try {
       await page.locator('.festival-name[data-festival-id="golden-rooster"]').click()
       await page.waitForSelector('#festival-content .festival-film-grid .festival-film', { timeout: 15_000 })
     }
-    for (const width of [390, 768, 1024, 1440]) {
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.waitForTimeout(100)
       const metrics = await page.locator(selector).evaluate(node => {
@@ -1271,6 +1322,21 @@ try {
           width: rect.width,
           clientWidth: node.clientWidth,
           scrollWidth: node.scrollWidth,
+          overflowChildren: Array.from(node.querySelectorAll('*')).map(child => {
+            const style = getComputedStyle(child)
+            const box = child.getBoundingClientRect()
+            return {
+              tag: child.tagName.toLowerCase(),
+              id: child.id,
+              className: typeof child.className === 'string' ? child.className.slice(0, 100) : '',
+              left: Math.round(box.left * 10) / 10,
+              right: Math.round(box.right * 10) / 10,
+              clientWidth: child.clientWidth,
+              scrollWidth: child.scrollWidth,
+              overflowX: style.overflowX,
+              minWidth: style.minWidth,
+            }
+          }).filter(child => child.scrollWidth > child.clientWidth + 1 && !['auto', 'scroll'].includes(child.overflowX)).slice(0, 8),
         }
       })
       assert.ok(metrics.document <= metrics.viewport + 1,
