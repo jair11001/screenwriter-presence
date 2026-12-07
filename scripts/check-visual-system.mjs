@@ -92,4 +92,4 @@ const mediaCount = app.split('@media').length - 1
 const importantCount = (app.match(/!important/g) || []).length + (components.match(/!important/g) || []).length
 assert.ok(mediaCount > 0 && app.includes('@media(max-width:760px)') && app.includes('@media(max-width:1000px)'), 'responsive rules must remain')
 assert.ok(importantCount <= 140, 'reviewed !important budget exceeded: ' + importantCount)
-console.log('Visual system: opaque material roles, both themes, all 12 zones, keyboard focus, contrast and responsive rules verified; ' + importantCount + ' !important declarations.')
+console.log('Visual system: frosted material roles, both themes, all 12 zones, keyboard focus, contrast and responsive rules verified; ' + importantCount + ' !important declarations.')
