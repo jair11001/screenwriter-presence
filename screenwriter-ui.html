@@ -918,7 +918,7 @@ function pitchLimit(field,track){
  if(field.guidance&&field.guidance[track.target])return field.guidance[track.target];
  if(field.ranges&&field.ranges[track.target]){var range=field.ranges[track.target];return range.min.toLocaleString("zh-CN")+"—"+range.max.toLocaleString("zh-CN")+"字"}
  var n=field.limits&&field.limits[track.target];
- if(n==null)return"未设统一字数上限";
+ if(n==null)return"";
  if(field.measure==="lines")return"最多"+n+"项";
  return"不超过"+n+"字";
 }
@@ -963,7 +963,8 @@ function renderPitch(){
   var val=state.fields[field.id]||"",limit=pitchLimit(field,selectedTrack),count=pitchMeasure(val,field),isRequired=(selectedTrack.required||[]).indexOf(field.id)>=0,readOnly=["projectPlan","projectDeck","filing","studentProof","rights"].indexOf(field.id)>=0;
   var card=document.createElement("article");card.className="pitch-material-card";card.id="pitch-field-"+field.id;
   var content=readOnly?'<div class="pitch-readonly" aria-disabled="true">文件类材料展示项 · 当前不开放在线填写或上传</div>':'<textarea class="in" data-pitch-field="'+field.id+'" rows="'+(["outline","screenplay","projectPlan","projectDeck","documentaryStatement","shortFilmScript","longFeatureOutline","longFeatureScenes"].indexOf(field.id)>=0?8:4)+'" placeholder="在此撰写或粘贴文本…">'+esc(val)+'</textarea>';
-  card.innerHTML='<header><span class="pitch-index">'+String(index+1)+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired&&!selectedTrack.provisional?"required":"")+'">'+esc(general?"通用材料":pitchRequirement(field,selectedTrack))+'</b></header>'+content+'<footer><span>'+esc(limit)+'</span>'+(readOnly?'':'<b data-pitch-count="'+field.id+'">'+count+' '+pitchMeasureUnit(field)+(field.limits&&field.limits[selectedTrack.target]?" / "+esc(limit):"")+'</b>')+'</footer>';
+  var hasCountLimit=!!(field.limits&&field.limits[selectedTrack.target])||!!(field.ranges&&field.ranges[selectedTrack.target])||!!(limit&&/不超过|不少于|至少|最多/.test(limit));
+  card.innerHTML='<header><span class="pitch-index">'+String(index+1)+'</span><div><h3>'+esc(field.name)+'</h3><p>'+esc(field.about)+'</p></div><b class="pitch-flag '+(isRequired&&!selectedTrack.provisional?"required":"")+'">'+esc(general?"通用材料":pitchRequirement(field,selectedTrack))+'</b></header>'+content+'<footer>'+(limit?'<span>'+esc(limit)+'</span>':'')+(readOnly||!hasCountLimit?'':'<b data-pitch-count="'+field.id+'">'+count+' '+pitchMeasureUnit(field)+(field.limits&&field.limits[selectedTrack.target]?" / "+esc(limit):"")+(field.ranges&&field.ranges[selectedTrack.target]?" / "+esc(limit):"")+'</b>')+'</footer>';
   return card;
  }
  if(general){var commonHead=document.createElement("div");commonHead.className="pitch-section-heading";commonHead.innerHTML='<h3>通用材料</h3>';materialContent.appendChild(commonHead)}
