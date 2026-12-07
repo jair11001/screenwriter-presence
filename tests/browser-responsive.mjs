@@ -918,7 +918,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 })
   assert.ok(await page.locator('#sb-open').evaluate(node=>node.getBoundingClientRect().width) >= 340, 'mobile storyboard start button must use the full available row width')
   await page.setViewportSize({ width: 1440, height: 1000 })
-  assert.notEqual(await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display), 'none', 'desktop storyboard may retain the return action')
+  assert.equal(await page.locator('#sb-back').count(), 0, 'storyboard creation must not duplicate the top-level workspace navigation')
   await page.locator('#sb-project').selectOption('qa-project')
   await page.locator('#sb-layout-mode').selectOption('normal')
   await page.locator('#sb-open').click()
@@ -953,9 +953,7 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must omit repeated captions')
   for (const width of [390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 })
-    const backDisplay = await page.locator('#sb-back').evaluate(node=>getComputedStyle(node).display)
-    if(width<=760) assert.equal(backDisplay,'none','mobile storyboard must remove the redundant return-to-workbench control')
-    else assert.notEqual(backDisplay,'none','tablet and desktop storyboard may retain the return control')
+    assert.equal(await page.locator('#sb-back').count(),0,'storyboard must not render a duplicate return control at '+width+'px')
     const stripLayout = await page.locator('#sb-rows').evaluate(root => {
       const row = root.querySelector('.sb-shot-entry')
       const fields = row?.querySelector('.sb-strip-fields')
@@ -991,7 +989,7 @@ try {
   await page.locator('#sb-version').click()
   assert.match(storyboardSavePrompt, /最近1个版本/)
   assert.match(storyboardSavePrompt, /30天/)
-  await page.locator('#sb-back').click()
+  await page.locator('[data-view="s-home"]').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
   await page.locator('[data-view="s-storyboard"]').click()
@@ -1025,7 +1023,7 @@ try {
   assert.equal(qaState.materialCreates.length, 3, 'industrial storyboard must persist on its first meaningful edit')
   assert.equal(qaState.materialCreates[2].body.contentJson.mode, 'industrial')
   assert.equal(qaState.materialCreates[2].body.contentJson.l[0][1].values[14], '演员从门口走到窗边')
-  await page.locator('#sb-back').click()
+  await page.locator('[data-view="s-home"]').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
 
   for (const [view, selector] of [
