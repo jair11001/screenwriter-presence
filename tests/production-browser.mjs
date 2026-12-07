@@ -168,18 +168,32 @@ try {
   assert.equal(await page.locator('.wb-sheet-editor [data-meta="date"]').count(), 1, 'clearing must preserve the selected worksheet and its template')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), 'film-budget', 'clearing must keep the selected template')
   assert.equal(await page.locator('[data-cell="item"]').first().inputValue(), '', 'clear must empty the current table rows')
-  await page.waitForFunction(async expected => {
-    const token = window.SW_STORAGE.getItem('sw_session_token')
-    const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
-    if (!response.ok) return false
-    const result = await response.json()
-    const clearedSheet = result.payload?.sheets?.find(sheet => sheet.id === expected.sheetId)
-    return Array.isArray(result.payload?.sheets) &&
-      result.updatedAt !== expected.previousUpdatedAt &&
-      clearedSheet?.templateId === 'film-budget' &&
-      !JSON.stringify(clearedSheet).includes('生产 API QA 测试费用') &&
-      (clearedSheet.rows || []).length > 0
-  }, { previousUpdatedAt: production.updatedAt, sheetId: clearedSheetId }, { timeout: 20_000 })
+  await page.waitForFunction(() => {
+    const status = document.querySelector('[data-wb-status="production"]')?.textContent || ''
+    return status.includes('已同步至云端') || status.includes('内容已清空')
+  }, undefined, { timeout: 20_000 })
+
+  // Read PostgreSQL directly before trusting the API read-back. This distinguishes
+  // a failed/stale write from a stale or inconsistent API read and keeps the
+  // failure report tied to the exact worksheet that was cleared.
+  let databaseClearedPayload = null
+  let databaseUpdatedAt = null
+  const databaseDeadline = Date.now() + 20_000
+  while (Date.now() < databaseDeadline) {
+    const rows = await sql`select payload, to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at from workbench_tool_data where user_id=${registrationBody.user.id} and tool_key='production' limit 1`
+    const payload = rows[0]?.payload || null
+    const sheet = payload?.sheets?.find(item => item.id === clearedSheetId)
+    if (sheet?.templateId === 'film-budget' &&
+        !JSON.stringify(sheet).includes('生产 API QA 测试费用') &&
+        Array.isArray(sheet.rows) && sheet.rows.length > 0) {
+      databaseClearedPayload = payload
+      databaseUpdatedAt = rows[0].updated_at
+      break
+    }
+    await new Promise(resolve => setTimeout(resolve, 250))
+  }
+  assert.ok(databaseClearedPayload, 'clear must persist the emptied worksheet in PostgreSQL; databaseUpdatedAt=' + databaseUpdatedAt)
+
   const clearedProduction = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
@@ -190,7 +204,10 @@ try {
   const persistedClearedSheet = clearedProduction.data.payload.sheets.find(sheet => sheet.id === clearedSheetId)
   assert.ok(persistedClearedSheet, 'clear must retain the selected worksheet record')
   assert.equal(persistedClearedSheet.templateId, 'film-budget', 'clear must retain the selected worksheet template')
-  assert.ok(!JSON.stringify(persistedClearedSheet).includes('生产 API QA 测试费用'), 'clear must persist the emptied worksheet without deleting its template')
+  assert.ok(
+    !JSON.stringify(persistedClearedSheet).includes('生产 API QA 测试费用'),
+    'API read-after-write disagrees with PostgreSQL: apiUpdatedAt=' + clearedProduction.data.updatedAt + ', databaseUpdatedAt=' + databaseUpdatedAt
+  )
   await page.locator('[data-wb-template]').selectOption('common-cashflow')
   await page.waitForSelector('.wb-sheet-editor [data-cell="opening"]', { timeout: 5_000 })
   assert.equal(await page.locator('.wb-sheet-editor [data-cell="opening"]').first().getAttribute('type'), 'number', 'cash-flow opening balance must be numeric and expressed in RMB')
