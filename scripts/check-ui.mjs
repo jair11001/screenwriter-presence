@@ -444,7 +444,7 @@ assert.ok(new Set(screenplayLibrary.scenes.map(scene => scene.title)).size >= 13
 assert.ok(!screenplayLibrary.scenes.some(scene => scene.title === '《卧虎藏龙》'), 'the unified screenplay library must exclude 《卧虎藏龙》');
 assert.ok(['《小城之春》','《霸王别姬》','《悲情城市》','《牯岭街少年杀人事件》','《阳光灿烂的日子》'].every(title => screenplayLibrary.scenes.some(scene => scene.title === title)), 'all five retained legacy films must be migrated into the unified JSON library');
 assert.ok(screenplayLibrary.scenes.filter(scene => scene.writer).length >= 15, 'all credited screenplay excerpts must retain their attribution');
-assert.ok(css.includes('login-brand-intro') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
+assert.ok(css.includes('.login-brand-copy{') && html.includes('继续您的创作') && html.includes('开始您的创作') && !html.includes('登录请输入注册时的密码。') && !html.includes('忘记密码'), 'login showcase copy must retain the requested labels without a forgotten-password control');
 assert.ok(!html.includes('场景改写'), 'login must not label original screenplay scenes as rewritten scenes');
 assert.ok(html.includes('selected.rows=wbDefaultRows(template);wbPersisted.production=true;renderProduction();wbSave("production")'), 'clearing a production worksheet must immediately persist the empty-but-retained sheet')
 assert.ok(html.includes('label:"工作区数据"') && html.includes('成就专区的云端记录'), 'workbench summary must include production, pitch and achievement data')
