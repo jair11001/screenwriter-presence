@@ -581,19 +581,26 @@ try {
   await page.waitForSelector('[data-o="qa-archive-type-a"]', { timeout: 5_000 })
   await page.waitForSelector('[data-o="qa-archive-type-b"]', { timeout: 5_000 })
   const actualArchiveGrouping = await page.evaluate(() => {
-    const groups = Array.from(document.querySelectorAll('#project-archive-groups > .project-group'))
+    const buttonA = document.querySelector('[data-o="qa-archive-type-a"]')
+    const buttonB = document.querySelector('[data-o="qa-archive-type-b"]')
+    const groupA = buttonA?.closest('.project-group')
+    const groupB = buttonB?.closest('.project-group')
+    const groupsRoot = groupA?.parentElement
+    const groups = groupsRoot ? Array.from(groupsRoot.children).filter(node => node.classList.contains('project-group')) : []
     return {
       typeAGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目甲').length,
       typeBGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目乙').length,
       historyGroupContainsUnknownTypes: groups.some(group => group.dataset.kind === '历史项目' &&
         group.querySelector('[data-o="qa-archive-type-a"],[data-o="qa-archive-type-b"]')),
-      typeAProjectCount: groups.find(group => group.dataset.kind === '新型影像项目甲')?.querySelectorAll('.project-card').length || 0,
+      typeAProjectCount: groupA?.querySelectorAll('.project-card').length || 0,
+      groupsShareOneRowContainer: !!groupA && !!groupB && groupA.parentElement === groupB.parentElement,
       renderedGroupKinds: groups.map(group => group.dataset.kind),
-      renderedProjectKinds: Array.from(document.querySelectorAll('#project-archive-groups [data-o^="qa-archive-type-"]')).map(button => ({ id: button.dataset.o, type: button.dataset.type, group: button.closest('.project-group')?.dataset.kind })),
+      renderedProjectKinds: [buttonA, buttonB].filter(Boolean).map(button => ({ id: button.dataset.o, type: button.dataset.type, group: button.closest('.project-group')?.dataset.kind })),
     }
   })
   assert.equal(actualArchiveGrouping.typeAGroupCount, 1, 'same unknown project type must be grouped together; actual=' + JSON.stringify(actualArchiveGrouping))
   assert.equal(actualArchiveGrouping.typeBGroupCount, 1, 'a different unknown project type must retain its own category row; actual=' + JSON.stringify(actualArchiveGrouping))
+  assert.equal(actualArchiveGrouping.groupsShareOneRowContainer, true, 'different project categories must be sibling rows in one archive container; actual=' + JSON.stringify(actualArchiveGrouping))
   assert.equal(actualArchiveGrouping.historyGroupContainsUnknownTypes, false, 'unknown project types must not be collapsed into historical projects')
   assert.equal(actualArchiveGrouping.typeAProjectCount, 2, 'all projects of the same unknown type must stay in their own category row')
   qaState.projects = []
