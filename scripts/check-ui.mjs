@@ -63,7 +63,7 @@ assert.ok(!html.includes('sb-custom-name') && !html.includes('sb-custom-field') 
 assert.ok(css.includes('@media(min-width:1001px){#s-storyboard .sb-setup #sb-open{min-width:112px;') && css.includes('@media(max-width:760px)'), 'storyboard start button must be shortened only on desktop and preserve mobile rules')
 assert.ok(!html.includes('data-storyboard-nav'), 'storyboard must not be embedded in the project editor materials navigation')
 assert.ok(html.includes('p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)})'), 'only documentary projects may show storyboard in their material navigation')
-assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && /\\.rail #skin-switch::before,\\.rail #lo::before\\{content:none;display:none\\}/.test(css), 'paper and logout controls must share the rail without recording indicators');
+assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && css.includes('.rail #skin-switch::before,.rail #lo::before{content:none;display:none}'), 'paper and logout controls must share the rail without recording indicators');
 assert.ok(html.includes('class="global-credit" href="https://jszc2023.pages.dev/#hero"'), '晋师在场 credit must be anchored to the lower-right page corner')
 assert.ok(html.includes('id="professional-identity"') && html.includes('在职编剧') && html.includes('老师') && html.includes('学生'), 'registration must collect one of the three professional identities')
 assert.ok(worker.includes('professional_identity') && worker.includes('professionalIdentity'), 'registration identity must persist and return from the API')
