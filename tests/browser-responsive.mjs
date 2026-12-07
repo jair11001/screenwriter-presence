@@ -516,13 +516,30 @@ try {
   const switcher = page.locator('#skin-switch')
   await switcher.click()
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
+  await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+    document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl' &&
+    !document.querySelector('#paper-light-background').hidden)
   assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
+  const paperHomeBackground = await page.locator('#paper-light-background').evaluate(canvas => ({
+    visible: !canvas.hidden,
+    renderer: canvas.dataset.renderer,
+    width: canvas.width,
+    height: canvas.height,
+    bodyBackground: getComputedStyle(document.body).backgroundColor
+  }))
+  assert.equal(paperHomeBackground.visible, true, 'the light workbench must display the shared WebGL background')
+  assert.equal(paperHomeBackground.renderer, 'webgl', 'the workbench must use the native WebGL renderer')
+  assert.equal(paperHomeBackground.bodyBackground, 'rgb(236, 238, 243)', 'the light workbench base must use #ECEEF3')
+  assert.ok(paperHomeBackground.width >= 1440 && paperHomeBackground.height >= 900, 'desktop WebGL buffer must cover the full viewport')
   assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
   await page.reload({ waitUntil: 'networkidle' })
    await page.waitForSelector('#site-intro', { state: 'detached', timeout: 15_000 })
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  for (const width of [390, 360]) {
+   await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+     document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl' &&
+     !document.querySelector('#paper-light-background').hidden)
+   for (const width of [390, 360, 768, 1024]) {
     await page.setViewportSize({ width, height: 844 })
     const mobileSkin = await page.locator('#skin-switch').boundingBox()
     assert.ok(mobileSkin && mobileSkin.y > 844 * 0.7, 'mobile skin switch must remain in the bottom navigation')
@@ -1317,6 +1334,9 @@ try {
   ]) {
     await page.locator('[data-view="' + view + '"]').click()
     await page.waitForSelector(selector + ':not([hidden])', { timeout: 15_000 })
+     await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+       document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl' &&
+       !document.querySelector('#paper-light-background').hidden)
     if (view === 's-production' && await page.locator('.wb-sheet-editor').count() === 0) {
       const firstTemplate = await page.locator('[data-wb-template] option').nth(1).getAttribute('value')
       assert.ok(firstTemplate, 'production must expose at least one template for the selected project category')
