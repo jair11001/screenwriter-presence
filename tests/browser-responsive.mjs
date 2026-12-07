@@ -1322,6 +1322,21 @@ try {
           width: rect.width,
           clientWidth: node.clientWidth,
           scrollWidth: node.scrollWidth,
+          overflowChildren: Array.from(node.querySelectorAll('*')).map(child => {
+            const style = getComputedStyle(child)
+            const box = child.getBoundingClientRect()
+            return {
+              tag: child.tagName.toLowerCase(),
+              id: child.id,
+              className: typeof child.className === 'string' ? child.className.slice(0, 100) : '',
+              left: Math.round(box.left * 10) / 10,
+              right: Math.round(box.right * 10) / 10,
+              clientWidth: child.clientWidth,
+              scrollWidth: child.scrollWidth,
+              overflowX: style.overflowX,
+              minWidth: style.minWidth,
+            }
+          }).filter(child => child.scrollWidth > child.clientWidth + 1 && !['auto', 'scroll'].includes(child.overflowX)).slice(0, 8),
         }
       })
       assert.ok(metrics.document <= metrics.viewport + 1,
