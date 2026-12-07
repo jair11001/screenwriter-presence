@@ -286,18 +286,18 @@ try {
   assert.ok(Number(loginPaperSurface.fiberOpacity) <= 0.21 && Number(loginPaperSurface.grainOpacity) >= 0.1 && Number(loginPaperSurface.grainOpacity) <= 0.13,
     'paper texture must remain subtle, dry and finely grained rather than mottled')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
-  await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, { timeout: 10_000 })
+  await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, undefined,  { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
   await page.waitForFunction(() => {
     const poster = document.querySelector('#login-film-poster')
     return poster && !poster.hidden && poster.complete && poster.naturalWidth > 0
-  }, { timeout: 10_000 })
+  }, undefined,  { timeout: 10_000 })
   await page.waitForFunction(() => {
     const poster = document.querySelector('#login-film-poster')
     const typed = document.querySelector('#typ .login-screenplay-action')
     return poster && !poster.hidden && poster.getAnimations().some(animation => animation.animationName === 'loginPosterReveal') && typed && typed.textContent.length > 0
-  }, { timeout: 10_000 })
-  await page.waitForFunction(() => document.querySelector('#typ .login-typing-caret'), { timeout: 5_000 })
+  }, undefined,  { timeout: 10_000 })
+  await page.waitForFunction(() => document.querySelector('#typ .login-typing-caret'), undefined,  { timeout: 5_000 })
   const loginHeaderAndCaret = await page.evaluate(() => {
     const header = getComputedStyle(document.querySelector('.login-scene-meta'))
     const caret = getComputedStyle(document.querySelector('.login-typing-caret'))
@@ -340,7 +340,7 @@ try {
   await page.waitForFunction(() => {
     const poster = document.querySelector('#login-film-poster')
     return poster && poster.getAnimations().every(animation => animation.playState !== 'running')
-  }, { timeout: 5_000 })
+  }, undefined,  { timeout: 5_000 })
    const loginPoster = await page.locator('#login-film-poster').evaluate(node => {
      const style = getComputedStyle(node)
      const rect = node.getBoundingClientRect()
@@ -400,7 +400,7 @@ try {
     const node=document.querySelector('#typ .login-typing-caret');
     if(!node||!node.parentElement||!/login-screenplay-(heading|action)/.test(node.parentElement.className))return false;
     return {parent:node.parentElement.className,display:getComputedStyle(node).display};
-  }, {timeout:5_000});
+  }, undefined,  {timeout:5_000});
   const typingCaret = await typingCaretHandle.jsonValue();
   assert.ok(/login-screenplay-(heading|action)/.test(typingCaret.parent), 'typing caret must remain inline at the current text position, not on a separate line');
   assert.equal(typingCaret.display, 'inline-block', 'typing caret must be an inline text cursor');
@@ -591,7 +591,7 @@ try {
   await page.locator('#nt').fill('自动化 QA 项目')
   await page.locator('#ot button').filter({ hasText: 'Vlog' }).click()
   await page.locator('#nc').click()
-  await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, { timeout: 15_000 }).catch(async () => {
+  await page.waitForFunction(() => document.querySelector('#s-edit') && !document.querySelector('#s-edit').hidden, undefined,  { timeout: 15_000 }).catch(async () => {
     console.error('Project creation diagnostic:', JSON.stringify({ requests: qaState.requests, projects: qaState.projects, pageErrors, navigationCalls: await page.evaluate(() => ({ calls: window.__qaNavigationCalls, sequence: window.NAVIGATION_SEQUENCE, editHidden: document.querySelector('#s-edit')?.hidden, homeHidden: document.querySelector('#s-home')?.hidden, modalClass: document.querySelector('#md')?.className, toast: document.querySelector('#toast')?.textContent })) }))
     throw new Error('Project creation did not enter the editor; inspect isolated API and browser diagnostics.')
   })
@@ -747,7 +747,7 @@ try {
   assert.equal(await page.locator('#ex').textContent(), '导出', 'screenplay export action must use the concise label')
   await page.waitForTimeout(800)
   await page.locator('#pa p[data-ph="画面内容、人物行动、环境与镜头观察"]').fill('自动化 QA 写入的 Vlog 正文')
-  await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', { timeout: 10_000 })
+  await page.waitForFunction(() => document.querySelector('#st')?.dataset.s === 'synced', undefined,  { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 1, 'first meaningful edit must create exactly one material')
   assert.ok(qaState.materialCreates[0].body.plainText.includes('自动化 QA 写入的 Vlog 正文'),
     'the first material insert must include the actual content atomically')
@@ -801,7 +801,7 @@ try {
   // and pitch workspaces before writing any data.
   await page.locator('[data-view="s-production"]').click()
   await page.waitForSelector('#s-production:not([hidden]) [data-wb-project]', { timeout: 15_000 })
-  await page.waitForFunction(() => !!WB_CONFIG_CACHE.production && Object.keys(WB_CONFIG_CACHE.production.projectTemplates).length >= 15,
+  await page.waitForFunction(() => !!WB_CONFIG_CACHE.production && Object.keys(WB_CONFIG_CACHE.production.projectTemplates).length >= 15, undefined, 
     { timeout: 5_000 })
   assert.equal(await page.evaluate(() => WB_COMMON_TEMPLATES.length), 32, 'production must load the complete external common template library')
   await page.setViewportSize({ width: 390, height: 844 })
@@ -872,7 +872,7 @@ try {
 
   await page.locator('[data-view="s-pitch"]').click()
   await page.waitForSelector('#s-pitch:not([hidden]) [data-pitch-target]', { timeout: 15_000 })
-  await page.waitForFunction(() => !!WB_CONFIG_CACHE.pitch && WB_CONFIG_CACHE.pitch.tracks.length >= 16,
+  await page.waitForFunction(() => !!WB_CONFIG_CACHE.pitch && WB_CONFIG_CACHE.pitch.tracks.length >= 16, undefined, 
     { timeout: 5_000 })
   assert.ok(await page.evaluate(() => PITCH_FIELDS.length >= 44), 'pitch workspace must load at least all current external material fields')
   assert.ok(await page.evaluate(() => Object.keys(PITCH_ORGS).length >= 6), 'pitch workspace must load at least all current external organization records')
@@ -971,7 +971,7 @@ try {
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
   assert.equal(await page.locator('#s-storyboard').evaluate(node => node.scrollWidth > node.clientWidth), false, 'storyboard workspace must not overflow horizontally')
-  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
+  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', undefined,  { timeout: 10_000 })
   assert.equal(qaState.materialCreates.length, 2, 'the first meaningful storyboard entry must create one material')
   assert.equal(qaState.materialCreates[1].body.materialType, '分镜头创作')
   assert.equal(qaState.materialCreates[1].body.contentJson.v, 4, 'storyboard must persist the scene-aware schema version')
@@ -1009,7 +1009,7 @@ try {
   assert.deepEqual(await page.locator('#sb-rows .sb-shot-entry').first().locator('input,textarea,select').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))),
     ['场号','镜号','画面草图','景别','机位','角度','视点','焦段','景深/焦点','运镜方式','辅助器材','时长','帧率','画面','动作与走位','对白/人声','音乐属性与进出点','环境音/拟音','主光与色调','剪辑','转场','导演意图','制片/服化道/VFX备注'], 'industrial storyboard fields must follow the requested production order')
   await page.locator('#sb-rows .sb-shot-entry [aria-label="动作与走位"]').fill('演员从门口走到窗边')
-  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', { timeout: 10_000 })
+  await page.waitForFunction(() => document.querySelector('#sb-status')?.textContent === '已同步', undefined,  { timeout: 10_000 })
   const promptEvent = page.waitForEvent('dialog')
   const saveClick = page.locator('#sb-version').click()
   const namingDialog = await promptEvent
