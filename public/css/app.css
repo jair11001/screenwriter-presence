@@ -1761,3 +1761,30 @@ html[data-skin="light"]{background:#ECEEF3}
   background-color:#f3f1eb;
   border-color:#a99572;
 }
+
+
+/* Final coverage for dynamically generated archive/editor cards and module-specific class names. */
+:root[data-skin="light"] :is(#s-home,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]){
+  color:#292620;
+  border-color:#c9c4b9;
+}
+:root[data-skin="light"] :is(#s-home,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]):not(.achievement-trophy-art):not(.achievement-trophy-svg){
+  background-color:#fff;
+}
+:root[data-skin="light"] :is(#s-home,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]) :is(h1,h2,h3,h4,p,span,small,strong,label,dt,dd,th,td){
+  color:#38352f;
+}
+/* Script editor chrome is light; the screenplay paper itself retains its own page design. */
+:root[data-skin="light"] #s-edit :is(.side,.panel,.tb,.foot,.ptabs,.pb,.stage){
+  color:#292620;
+  background-color:#f7f5ef;
+  border-color:#c9c4b9;
+}
+:root[data-skin="light"] #s-edit :is(.side,.panel,.tb,.foot,.ptabs,.pb) :is(h1,h2,h3,p,span,small,label,button){
+  color:#38352f;
+}
+:root[data-skin="light"] #s-edit :is(.side,.panel,.tb,.foot,.ptabs,.pb) :is(input,select,textarea){
+  color:#24221e;
+  background:#fff;
+  border-color:#bdb8ad;
+}
