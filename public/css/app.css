@@ -1539,8 +1539,8 @@ html[data-skin="light"]{background:#ECEEF3}
 :root[data-skin="light"] input,
 :root[data-skin="light"] select,
 :root[data-skin="light"] textarea,
-:root[data-skin="light"] select option,
-:root[data-skin="light"] .search-input{
+:root[data-skin="light"] select option
+{
   color:#24221e!important;
   background:#fff!important;
   border-color:#bdb8ad!important;
