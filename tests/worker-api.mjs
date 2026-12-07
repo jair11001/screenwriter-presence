@@ -69,6 +69,19 @@ const plotResponse = await app.request(`/api/projects/${projectId}/plot-threads`
   body: JSON.stringify({ title: '人物失踪的原因', characterId: '11111111-1111-4111-8111-111111111111', plantedSceneId: '22222222-2222-4222-8222-222222222222', expectedPayoffSceneId: '33333333-3333-4333-8333-333333333333', actualPayoffSceneId: '44444444-4444-4444-8444-444444444444' }),
 }, { ...envBase, __testSql: plotSql })
 assert.equal(plotResponse.status, 201)
+
+const malformedProjectJsonResponse = await app.request(`/api/projects/${projectId}/plot-threads`, {
+  method: 'POST', headers: authHeaders, body: '{',
+}, { ...envBase, __testSql: async strings => {
+  const query = strings.join('?')
+  if (query.includes('select email,role,status,token_version from users')) {
+    return [{ email: 'writer@example.com', role: 'user', status: 'active', token_version: 0 }]
+  }
+  throw new Error('Malformed JSON must be rejected before route SQL: ' + query)
+} })
+assert.equal(malformedProjectJsonResponse.status, 400, 'malformed JSON in authenticated API routes must return 400, not 500')
+assert.deepEqual(await malformedProjectJsonResponse.json(), { error: '请求内容格式不正确', code: 'INVALID_JSON' },
+  'all malformed JSON routes must share the same safe error response')
 assert.equal(plotQueries.length, 3)
 assert.deepEqual(plotQueries[0].values, [projectId, userId], 'project and owner IDs must be bound SQL parameters')
 assert.deepEqual(plotQueries[1].values, [projectId, '11111111-1111-4111-8111-111111111111', projectId, '22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'], 'character and scene references must be bound parameters')
