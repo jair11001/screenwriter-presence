@@ -687,7 +687,7 @@ try {
 
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 })
-    await page.evaluate(() => {
+    const responsiveArchive = await page.evaluate(() => {
       const host = document.querySelector('#pg')
       if (!host) throw new Error('project archive host must exist during responsive layout QA')
       const shell = document.createElement('div')
@@ -699,9 +699,7 @@ try {
         '<section class="project-group" data-kind="短片"><div class="project-group-head"><span class="group-index">02</span><b>短片</b><span class="group-count">1 个项目</span></div><div class="project-group-grid">' +
         '<article class="project-card" data-kind="短片"><button class="pj"><span class="tag">创作中</span><b>另一类别项目</b><span class="mute">更新于今天</span></button></article></div></section></div>'
       host.replaceChildren(shell)
-    })
-    const responsiveArchive = await page.evaluate(() => {
-      const root = document.querySelector('#project-archive-groups')
+      const root = shell.querySelector('#project-archive-groups')
       const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
       const film = groups.find(group => group.dataset.kind === '电影')
       const short = groups.find(group => group.dataset.kind === '短片')
