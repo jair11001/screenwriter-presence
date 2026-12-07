@@ -12,6 +12,7 @@ on:
       - scripts/build-static.mjs
       - scripts/check-ui.mjs
       - scripts/check-css-architecture.mjs
+      - scripts/check-paper-silk-background.mjs
       - scripts/check-reference-data.mjs
       - scripts/submissions-weekly.mjs
       - scripts/festival-archive-weekly.mjs
