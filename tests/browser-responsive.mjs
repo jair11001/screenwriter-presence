@@ -831,6 +831,17 @@ try {
   await page.waitForSelector('#s-home:not([hidden])')
   await page.locator('[data-o="qa-project"]').click()
   await page.waitForSelector('#s-edit:not([hidden])', { timeout: 5_000 })
+  await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+    document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl' &&
+    !document.querySelector('#paper-light-background').hidden)
+  const editorBackground = await page.locator('#s-edit').evaluate(node => ({
+    surface: getComputedStyle(node).backgroundColor,
+    stage: getComputedStyle(node.querySelector('.stage')).backgroundColor,
+    canvas: document.querySelector('#paper-light-background').dataset.renderer
+  }))
+  assert.equal(editorBackground.surface, 'rgba(0, 0, 0, 0)', 'the editor shell must remain transparent over the shared silk background')
+  assert.equal(editorBackground.stage, 'rgba(0, 0, 0, 0)', 'the editor stage must not paint over the shared silk background')
+  assert.equal(editorBackground.canvas, 'webgl', 'the editor must retain the same native WebGL layer')
   assert.equal(await page.locator('#s-storyboard').isVisible(), false,
     'ordinary script project archive entries must remain in the screenplay editor')
   await page.waitForSelector('#mats .mt', { timeout: 10_000 })
