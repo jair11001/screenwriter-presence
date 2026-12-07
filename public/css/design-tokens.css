@@ -45,6 +45,10 @@
   --color-screen: #f8f6ef;
   --color-screen-text: #292a28;
   --color-signal: var(--palette-chinese-red);
+  --color-action-primary: var(--palette-gold-500);
+  --color-action-primary-text: #191c1f;
+  --color-action-primary-hover: var(--palette-gold-300);
+  --color-action-primary-hover-text: #191c1f;
 
   /* Backward-compatible semantic aliases */
   --ink: var(--color-canvas);
@@ -122,7 +126,7 @@
   --space-page: clamp(18px,4vw,54px);
   --type-page-title: var(--font-size-fluid-title);
   --ease: cubic-bezier(.2,.8,.2,1);
-  --ease-spring: cubic-bezier(.2,1.2,.35,1);
+  --ease-spring: cubic-bezier(.2,.75,.25,1);
   --motion-fast: 160ms;
   --motion-base: 260ms;
 
@@ -133,6 +137,23 @@
   --trophy-gold-shadow: #805c28;
   --paper-grain-opacity: .12;
   --film-overlay-opacity: .18;
+
+  /* Darkroom material language: static silver grain, graphite celluloid and anodized rails */
+  --material-grain-opacity: .028;
+  --material-base-line-opacity: .009;
+  --material-canvas-glow: radial-gradient(110% 82% at 50% -12%, rgba(255,255,255,.045), transparent 66%);
+  --material-workspace-glow: radial-gradient(92% 66% at 82% 0%, rgba(255,255,255,.035), transparent 64%), radial-gradient(70% 55% at 0% 100%, rgba(223,184,94,.018), transparent 72%);
+  --material-canvas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='17' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.55'/%3E%3C/svg%3E");
+  --material-base-lines: repeating-linear-gradient(90deg, transparent 0, transparent 23px, rgba(255,255,255,.12) 24px, transparent 25px);
+  --material-card-surface: linear-gradient(155deg, rgba(255,255,255,.025), transparent 42%), var(--color-surface);
+  --material-edge-highlight: rgba(240,212,138,.16);
+  --material-edge-shadow: rgba(0,0,0,.38);
+  --material-rail-surface: rgba(17,19,21,.94);
+  --material-rail-shadow: 12px 0 40px rgba(0,0,0,.18);
+  --material-control-surface: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.008));
+  --material-press-shadow: inset 0 1px 2px rgba(0,0,0,.3);
+  --material-screen-shadow: 0 0 0 1px rgba(0,0,0,.32), 0 14px 34px rgba(0,0,0,.46), 0 0 82px rgba(223,184,94,.055);
+  --material-vignette: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.075) 100%);
 }
 
 :root[data-skin="paper"] {
@@ -159,6 +180,27 @@
   --color-screen: #fffefa;
   --color-screen-text: #292a28;
   --color-signal: #c8102e;
+  --color-action-primary: #292a28;
+  --color-action-primary-text: #faf9f5;
+  --color-action-primary-hover: #3c3d3a;
+  --color-action-primary-hover-text: #fffefa;
+
+  /* Lightbox material language: cotton stock, diffused light and quiet ink edges */
+  --material-grain-opacity: .016;
+  --material-base-line-opacity: .006;
+  --material-canvas-glow: radial-gradient(110% 82% at 50% -12%, rgba(255,255,255,.82), transparent 68%);
+  --material-workspace-glow: radial-gradient(95% 72% at 80% 0%, rgba(255,255,255,.72), transparent 68%), radial-gradient(75% 58% at 0% 100%, rgba(154,116,46,.025), transparent 72%);
+  --material-canvas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='fiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .32' numOctaves='2' seed='29' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fiber)' opacity='.38'/%3E%3C/svg%3E");
+  --material-base-lines: repeating-linear-gradient(90deg, transparent 0, transparent 27px, rgba(51,42,35,.08) 28px, transparent 29px);
+  --material-card-surface: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.16)), var(--color-surface);
+  --material-edge-highlight: rgba(255,255,255,.96);
+  --material-edge-shadow: rgba(73,57,42,.12);
+  --material-rail-surface: rgba(248,247,242,.96);
+  --material-rail-shadow: 12px 0 36px rgba(54,45,35,.07);
+  --material-control-surface: linear-gradient(180deg, rgba(255,255,255,.78), rgba(239,236,228,.5));
+  --material-press-shadow: inset 0 1px 2px rgba(70,55,40,.12);
+  --material-screen-shadow: 0 0 0 1px rgba(82,68,49,.16), 0 14px 34px rgba(82,68,49,.14), 0 0 72px rgba(154,116,46,.045);
+  --material-vignette: radial-gradient(ellipse at center, transparent 62%, rgba(68,55,42,.035) 100%);
 }
 
 /* Shared component primitives use semantic tokens, never theme-specific literals. */
