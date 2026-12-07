@@ -8,6 +8,9 @@ const [css, componentsCss] = await Promise.all([
 assert.ok(css.trim(), 'the canonical application stylesheet must not be empty')
 assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be empty')
 
+assert.ok(!css.includes('Complete light-theme coverage for every workspace module'), 'workspace theme/component rules must live in components.css, not app.css')
+assert.ok(componentsCss.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component layer must own workspace theme adapters')
+
 function parseRules(source, context = 'root') {
   const rules = []
   let position = 0
