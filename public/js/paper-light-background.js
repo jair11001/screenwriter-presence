@@ -94,7 +94,7 @@
 
       void main() {
         vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-        float aspect = u_resolution.x / max(u_resolution.y, 1.0);
+        float aspect = u_resolution.x / u_resolution.y;
         vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
         vec2 m = vec2((u_mouse.x - 0.5) * aspect, u_mouse.y - 0.5);
 
