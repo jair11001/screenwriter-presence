@@ -568,9 +568,9 @@ try {
 
   // Archive layout regression: categories must be separate rows; projects of one category share that row.
   qaState.projects.push(
-    { id: 'qa-film-archive-a', title: '同类项目甲', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-    { id: 'qa-film-archive-b', title: '同类项目乙', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-    { id: 'qa-short-archive-a', title: '另一类别项目', project_type: '短片', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+    { id: 'qa-film-archive-a', title: '同类项目甲', type: '电影', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-film-archive-b', title: '同类项目乙', type: '电影', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-short-archive-a', title: '另一类别项目', type: '短片', project_type: '短片', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
   )
   await page.evaluate(() => toHome())
   await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 3)
