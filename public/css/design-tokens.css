@@ -15,7 +15,7 @@
   --palette-stone-400: #b9b4a9;
   --palette-stone-500: #918d84;
   --palette-gold-300: #f0d48a;
-  --palette-gold-500: #d4ad5c;
+  --palette-gold-500: #dfb85e;
   --palette-chinese-red: #d32027;
   --palette-danger: #d85a55;
   --palette-success: #7e9c82;
@@ -31,7 +31,7 @@
   --color-text-primary: var(--palette-paper-100);
   --color-text-secondary: #c7c5bd;
   --color-text-muted: #96958e;
-  --color-border: rgba(212,173,92,.24);
+  --color-border: rgba(223,184,94,.26);
   --color-border-subtle: rgba(250,249,245,.11);
   --color-brand: var(--palette-gold-500);
   --color-brand-strong: var(--palette-gold-300);
@@ -168,5 +168,5 @@
 }
 ::selection {
   color: var(--color-text-primary);
-  background: rgba(212,173,92,.28);
+  background: rgba(223,184,94,.28);
 }
