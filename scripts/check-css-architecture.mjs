@@ -9,7 +9,7 @@ const [css, componentsCss, designTokens] = await Promise.all([
 assert.ok(css.trim(), 'the canonical application stylesheet must not be empty')
 assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be empty')
 assert.ok(designTokens.trim(), 'the canonical design-token stylesheet must not be empty')
-const tokenRules = parseRules(designTokens)
+const tokenRules = parseRules(designTokens.replace(/\/\*[\s\S]*?\*\//g, ''))
 assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="light"], :root[data-theme="light"]'), 'light theme tokens must be a top-level root rule')
 assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="dark"], :root[data-theme="dark"]'), 'dark theme tokens must be a top-level root rule')
 assert.ok(tokenRules.every(rule => !rule.context.includes(':root[data-skin')), 'theme selectors must not be nested inside the base root declaration')

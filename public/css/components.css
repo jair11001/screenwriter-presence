@@ -126,7 +126,7 @@
 }
 
 /* Compatibility adapters for existing module DOM.
-   No element structure, sizing, positioning, data attributes or event hooks change. */
+   Explicit names keep theme surfaces predictable without touching special materials or layout. */
 :is(
   #s-home .archive-panel,
   #s-home .project-archive-shell,
@@ -134,108 +134,111 @@
   #s-home .subcard,
   #s-home .project-card .pj,
   #s-home .archive-summary,
-  #s-home .project-group,
-  #s-resources .film-knowledge-entry,
-  #s-production .production-sheet,
-  #s-production .production-card,
-  #s-production .wb-sheet,
-  #s-production .wb-preview,
-  #s-pitch .pitch-sheet,
-  #s-pitch .pitch-card,
-  #s-submissions .submission-detail,
-  #s-submissions .submission-facts,
-  #s-festivals .festival-card,
-  #s-festivals .festival-detail,
-  #s-account .account-stat,
-  #s-account .account-quota,
-  #s-account .account-invite-code,
-  #s-admin .admin-stat,
-  #s-admin .admin-table,
-  #s-admin .admin-section,
-  #s-achievements .achievement-cabinet,
-  #s-home .subcard,
-  #s-home .project-card .pj,
-  #s-home .archive-summary,
-  #s-home .project-group,
-  #s-resources .film-knowledge-entry,
-  #s-production .production-sheet,
-  #s-production .production-card,
-  #s-production .wb-sheet,
-  #s-production .wb-preview,
-  #s-pitch .pitch-sheet,
-  #s-pitch .pitch-card,
-  #s-submissions .submission-detail,
-  #s-submissions .submission-facts,
-  #s-submissions .submission-meta,
-  #s-festivals .festival-card,
-  #s-festivals .festival-detail,
-  #s-festivals .festival-other-awards article,
-  #s-account .account-stat,
-  #s-account .account-quota,
-  #s-account .account-invite-code,
-  #s-account .account-delete-panel,
-  #s-admin .admin-stat,
-  #s-admin .admin-table,
-  #s-admin .admin-row,
-  #s-admin .admin-section,
-  #s-achievements .achievement-cabinet,
   #s-resources .library-sample,
   #s-resources .library-module-card,
+  #s-resources .film-knowledge-entry,
   #s-storyboard .sb-shot,
   #s-storyboard .sb-scene,
   #s-production .production-toolbar,
+  #s-production .production-sheet,
+  #s-production .production-card,
   #s-production .wb-sheet-editor,
+  #s-production .wb-sheet,
+  #s-production .wb-preview,
   #s-pitch .pitch-toolbar,
+  #s-pitch .pitch-sheet,
+  #s-pitch .pitch-card,
   #s-pitch .pitch-material-card,
   #s-submissions .submission-card,
   #s-submissions .submission-item,
   #s-submissions .submission-entry,
+  #s-submissions .submission-detail,
+  #s-submissions .submission-facts,
+  #s-submissions .submission-meta,
   #s-festivals .festival-film,
+  #s-festivals .festival-card,
   #s-festivals .festival-edition,
+  #s-festivals .festival-detail,
   #s-festivals .festival-detail-facts,
+  #s-festivals .festival-other-awards article,
   #s-account .account-panel,
-  #s-account .account-reward-step,
+  #s-account .account-stat,
+  #s-account .account-quota,
+  #s-account .account-invite-code,
+  #s-account .account-delete-panel,
   #s-admin .admin-storage-panel,
   #s-admin .admin-panel,
   #s-admin .admin-card,
+  #s-admin .admin-stat,
+  #s-admin .admin-table,
+  #s-admin .admin-section,
+  #s-achievements .achievement-cabinet,
   #s-edit .revision-preview
 ) {
   color: var(--color-text-primary);
   background-color: var(--component-card-bg);
   border-color: var(--component-card-border);
 }
-
 :is(
   #s-home .archive-panel,
   #s-home .project-archive-shell,
   #s-home .it,
+  #s-home .subcard,
+  #s-home .project-card .pj,
+  #s-home .archive-summary,
   #s-resources .library-sample,
   #s-resources .library-module-card,
-  #s-production .production-toolbar,
+  #s-resources .film-knowledge-entry,
+  #s-storyboard .sb-shot,
+  #s-production .production-sheet,
+  #s-production .production-card,
   #s-production .wb-sheet-editor,
-  #s-pitch .pitch-toolbar,
+  #s-production .wb-sheet,
+  #s-production .wb-preview,
+  #s-pitch .pitch-sheet,
+  #s-pitch .pitch-card,
   #s-pitch .pitch-material-card,
   #s-submissions .submission-card,
   #s-submissions .submission-item,
   #s-submissions .submission-entry,
+  #s-submissions .submission-detail,
   #s-festivals .festival-film,
+  #s-festivals .festival-card,
   #s-festivals .festival-edition,
+  #s-festivals .festival-detail,
   #s-account .account-panel,
+  #s-account .account-stat,
+  #s-account .account-quota,
+  #s-account .account-invite-code,
   #s-admin .admin-storage-panel,
   #s-admin .admin-panel,
   #s-admin .admin-card,
+  #s-admin .admin-stat,
+  #s-admin .admin-table,
+  #s-admin .admin-section,
+  #s-achievements .achievement-cabinet,
   #s-edit .revision-preview
 ) {
   box-shadow: var(--component-card-shadow);
 }
-
-/* Secondary surfaces inherit the same theme tokens without flattening module hierarchy. */
+/* Secondary surfaces keep hierarchy inside larger workspaces. */
 :is(
   #s-storyboard .sb-scene,
+  #s-storyboard .sb-cell,
+  #s-storyboard .sb-row,
+  #s-production .wb-section,
+  #s-production .wb-block,
+  #s-production .wb-row,
+  #s-production .wb-field,
+  #s-pitch .pitch-readonly,
+  #s-festivals .festival-detail-facts,
+  #s-festivals .festival-edition-meta,
   #s-account .account-reward-step
 ) {
-  background-color: var(--component-card-subtle-bg);
+  color: var(--color-text-primary);
+  background-color: var(--component-card-secondary-bg);
   border-color: var(--component-card-border);
+  box-shadow: none;
 }
 
 /* The screenplay paper remains a distinct material; only editor chrome uses shared surfaces. */
