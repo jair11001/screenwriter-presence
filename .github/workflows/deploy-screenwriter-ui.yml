@@ -148,23 +148,25 @@ jobs:
             local origin="$1"
             echo "Verifying HTML, CSS and login poster at $origin"
             fetch_asset "$origin/?verify=$GITHUB_SHA" /tmp/screenwriter-ui.html || return 1
-            require_match 'ScreenwriterAPI' /tmp/screenwriter-ui.html || return 1
+            require_match 'ScreenwriterAPI' /tmp/screenwriter-ui.js || return 1
             require_match 'contenteditable' /tmp/screenwriter-ui.html || return 1
             require_match 'id="admin-nav"' /tmp/screenwriter-ui.html || return 1
             require_match '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html || return 1
+            require_match '<script src="/js/app.js" defer></script>' /tmp/screenwriter-ui.html || return 1
             fetch_asset "$origin/css/app.css?verify=$GITHUB_SHA" /tmp/screenwriter-ui.css || return 1
+            fetch_asset "$origin/js/app.js?verify=$GITHUB_SHA" /tmp/screenwriter-ui.js || return 1
             fetch_asset "$origin/fengmian/bailuyuan-01.webp?verify=$GITHUB_SHA" /tmp/login-poster.webp || return 1
             node -e 'const b=require("node:fs").readFileSync("/tmp/login-poster.webp");if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Login poster asset is missing or is not a valid WebP image");console.log("Login poster WebP asset verified.")' || return 1
             require_match '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.css || return 1
-            require_match 'SW_STORAGE=(function' /tmp/screenwriter-ui.html || return 1
-            require_match 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.html || return 1
-            require_match 'controller.abort()' /tmp/screenwriter-ui.html || return 1
-            require_match 'const BASE=(location.hostname===' /tmp/screenwriter-ui.html || return 1
-            require_match 'project-archive-shell' /tmp/screenwriter-ui.html || return 1
-            require_match 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.html || return 1
-            require_match 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.html || return 1
-            require_match 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.html || return 1
-            require_match 'function wbLoadConfig(name,forceReload)' /tmp/screenwriter-ui.html || return 1
+            require_match 'SW_STORAGE=(function' /tmp/screenwriter-ui.js || return 1
+            require_match 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.js || return 1
+            require_match 'controller.abort()' /tmp/screenwriter-ui.js || return 1
+            require_match 'const BASE=(location.hostname===' /tmp/screenwriter-ui.js || return 1
+            require_match 'project-archive-shell' /tmp/screenwriter-ui.js || return 1
+            require_match 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.js || return 1
+            require_match 'function renderFestivalCatalogue()' /tmp/screenwriter-ui.js || return 1
+            require_match 'function renderFestivalDetail(id)' /tmp/screenwriter-ui.js || return 1
+            require_match 'function wbLoadConfig(name,forceReload)' /tmp/screenwriter-ui.js || return 1
             echo "Verifying same-origin API health at $origin"
             fetch_asset "$origin/api/health?verify=$GITHUB_SHA" /tmp/api-health.json || return 1
             node -e 'const h=JSON.parse(require("node:fs").readFileSync("/tmp/api-health.json","utf8"));if(!h.ok||h.database!=="connected"||h.users_table!=="ready"||!h.jwt_secret_configured||!h.jwt_round_trip)throw Error("Same-origin Pages API proxy health check failed: "+JSON.stringify(h));console.log("Same-origin Pages API proxy is healthy: "+h.service)' || return 1
