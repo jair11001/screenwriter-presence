@@ -168,18 +168,18 @@ try {
   assert.equal(await page.locator('.wb-sheet-editor [data-meta="date"]').count(), 1, 'clearing must preserve the selected worksheet and its template')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), 'film-budget', 'clearing must keep the selected template')
   assert.equal(await page.locator('[data-cell="item"]').first().inputValue(), '', 'clear must empty the current table rows')
-  await page.waitForFunction(async previousUpdatedAt => {
+  await page.waitForFunction(async expected => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
     if (!response.ok) return false
     const result = await response.json()
-    const clearedSheet = result.payload?.sheets?.find(sheet => sheet.id === clearedSheetId)
+    const clearedSheet = result.payload?.sheets?.find(sheet => sheet.id === expected.sheetId)
     return Array.isArray(result.payload?.sheets) &&
-      result.updatedAt !== previousUpdatedAt &&
+      result.updatedAt !== expected.previousUpdatedAt &&
       clearedSheet?.templateId === 'film-budget' &&
       !JSON.stringify(clearedSheet).includes('生产 API QA 测试费用') &&
       (clearedSheet.rows || []).length > 0
-  }, production.updatedAt, { timeout: 20_000 })
+  }, { previousUpdatedAt: production.updatedAt, sheetId: clearedSheetId }, { timeout: 20_000 })
   const clearedProduction = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
