@@ -154,6 +154,21 @@
   --material-press-shadow: inset 0 1px 2px rgba(0,0,0,.3);
   --material-screen-shadow: 0 0 0 1px rgba(0,0,0,.32), 0 14px 34px rgba(0,0,0,.46), 0 0 82px rgba(223,184,94,.055);
   --material-vignette: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.075) 100%);
+
+  /* Cool paper stock and softly breathing celluloid light for the three primary work surfaces. */
+  --cold-paper-base: #edf1f2;
+  --cold-paper-raised: #e5eaec;
+  --cold-paper-surface: #f7f9f9;
+  --cold-paper-text: #28343b;
+  --cold-paper-muted: #687780;
+  --cold-paper-brand: #8d7650;
+  --cold-paper-line: rgba(63,82,93,.2);
+  --cold-paper-line-soft: rgba(63,82,93,.11);
+  --cold-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cfilter id='coldGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='41' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23coldGrain)' opacity='.28'/%3E%3C/svg%3E");
+  --cold-paper-edge: radial-gradient(ellipse at center, transparent 55%, rgba(72,91,101,.045) 78%, rgba(57,73,82,.105) 100%), linear-gradient(135deg, rgba(255,255,255,.56), transparent 32%, rgba(111,139,151,.035) 72%, rgba(255,255,255,.22));
+  --cold-film-leak: radial-gradient(ellipse 66% 42% at 8% 12%, rgba(180,215,227,.5), transparent 73%), radial-gradient(ellipse 58% 38% at 92% 22%, rgba(205,225,231,.42), transparent 76%), radial-gradient(ellipse 72% 46% at 72% 94%, rgba(159,194,207,.34), transparent 76%), radial-gradient(ellipse 48% 34% at 18% 82%, rgba(220,231,231,.48), transparent 76%);
+  --cold-paper-card: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.42)), var(--cold-paper-surface);
+  --cold-paper-control: linear-gradient(180deg, rgba(255,255,255,.88), rgba(226,233,235,.72));
 }
 
 :root[data-skin="paper"] {
