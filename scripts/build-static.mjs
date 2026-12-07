@@ -15,11 +15,14 @@ const [html, headerTemplate, redirects] = await Promise.all([
 const markup = html.replace(/<!--[\s\S]*?-->/g, '')
 const stylesheet = await readFile(resolve(root, 'public/css/app.css'), 'utf8')
 const platformScript = await readFile(resolve(root, 'public/js/platform.js'), 'utf8')
+const paperBackgroundScript = await readFile(resolve(root, 'public/js/paper-light-background.js'), 'utf8')
 const applicationScript = await readFile(resolve(root, 'public/js/app.js'), 'utf8')
 const platformScriptVersion = createHash('sha256').update(platformScript).digest('hex').slice(0, 16)
+const paperBackgroundScriptVersion = createHash('sha256').update(paperBackgroundScript).digest('hex').slice(0, 16)
 const appScriptVersion = createHash('sha256').update(applicationScript).digest('hex').slice(0, 16)
 const publishedHtml = html
   .replace('/js/platform.js?v=__PLATFORM_JS_VERSION__', '/js/platform.js?v=' + platformScriptVersion)
+  .replace('/js/paper-light-background.js?v=__PAPER_SILK_JS_VERSION__', '/js/paper-light-background.js?v=' + paperBackgroundScriptVersion)
   .replace('/js/app.js?v=__APP_JS_VERSION__', '/js/app.js?v=' + appScriptVersion)
 if (!html.includes('<link rel="stylesheet" href="/css/app.css">') || /<style\b/i.test(html) || !stylesheet.trim()) {
   throw new Error('The product must use one non-empty external canonical stylesheet.')
@@ -53,6 +56,7 @@ const requiredCacheRules = [
   '/data/pitch-config.json',
   '/data/achievement-awards.json',
   '/js/platform.js',
+  '/js/paper-light-background.js',
   '/js/app.js',
 ]
 for (const path of requiredCacheRules) {
@@ -73,7 +77,7 @@ if (!headers.includes('Content-Security-Policy:')) {
 if (redirects.trim().split(/\r?\n/).some(rule => /^\s*\/\*\s+\/index\.html\s+200\s*$/.test(rule))) {
   throw new Error('The Pages root route must not use a catch-all redirect that loops through /index.html.')
 }
-if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.length || externalScripts.length !== 2 || externalScripts[0][2] !== '/js/platform.js?v=__PLATFORM_JS_VERSION__' || externalScripts[1][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !platformScript.trim() || !applicationScript.trim()) {
+if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.length || externalScripts.length !== 3 || externalScripts[0][2] !== '/js/platform.js?v=__PLATFORM_JS_VERSION__' || externalScripts[1][2] !== '/js/paper-light-background.js?v=__PAPER_SILK_JS_VERSION__' || externalScripts[2][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !platformScript.trim() || !paperBackgroundScript.trim() || !applicationScript.trim()) {
   throw new Error('The application must use exactly one non-empty external runtime at /js/app.js and no inline application script.')
 }
 if (/id=["']root["']|src=["']\/src\/main\.tsx["']|@vite\/client/i.test(markup)) {
