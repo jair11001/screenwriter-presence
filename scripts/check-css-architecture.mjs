@@ -155,14 +155,14 @@ async function collectJsonFiles(directory) {
   }
   return files
 }
-const runtimeReferences = [ui, festivalSource, ...(await collectJsonFiles(dataRoot))].join('\\n')
+const runtimeReferences = [ui, festivalSource, ...(await collectJsonFiles(dataRoot))].join('\n')
 const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
 const classNames = new Set()
 const idNames = new Set()
 for (const rule of rules) {
-  if (/:(not|has|is|where)\\(/.test(rule.selector)) continue
-  for (const match of rule.selector.matchAll(/\\.([A-Za-z_][\\w-]*)/g)) classNames.add(match[1])
-  for (const match of rule.selector.matchAll(/#([A-Za-z_][\\w-]*)/g)) idNames.add(match[1])
+  if (/:(not|has|is|where)\(/.test(rule.selector)) continue
+  for (const match of rule.selector.matchAll(/\.([A-Za-z_][\w-]*)/g)) classNames.add(match[1])
+  for (const match of rule.selector.matchAll(/#([A-Za-z_][\w-]*)/g)) idNames.add(match[1])
 }
 const unusedClasses = [...classNames].filter(name => !runtimeReferences.includes(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
 const unusedIds = [...idNames].filter(name => !runtimeReferences.includes(name))
