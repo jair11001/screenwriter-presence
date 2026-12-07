@@ -30,7 +30,7 @@ function go(id,cb){
   if(previous.id==="s-production"&&typeof wbSave==="function"&&wbLoaded.production)wbSave("production",false,{keepalive:true});
   if(previous.id==="s-pitch"&&typeof wbSave==="function"&&wbLoaded.pitch)wbSave("pitch",false,{keepalive:true});
   var previousScroller=workspaceScrollNode(previous.id);if(previousScroller){if(workspaceHasMeaningfulContent(previous.id))WORKSPACE_SCROLL_POSITIONS[previous.id]=previousScroller.scrollTop;else delete WORKSPACE_SCROLL_POSITIONS[previous.id]}}
- var sequence=++NAVIGATION_SEQUENCE,w=$("wipe"),workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-account","s-admin"].indexOf(id)>=0;
+ var sequence=++NAVIGATION_SEQUENCE,workspace=["s-home","s-storyboard","s-resources","s-production","s-pitch","s-submissions","s-festivals","s-achievements","s-account","s-admin"].indexOf(id)>=0;
  function applyView(){
   if(sequence!==NAVIGATION_SEQUENCE)return;
   document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!==id});
@@ -40,8 +40,7 @@ function go(id,cb){
   var targetScroller=workspaceScrollNode(id);if(targetScroller){if(workspaceHasMeaningfulContent(id)&&Object.prototype.hasOwnProperty.call(WORKSPACE_SCROLL_POSITIONS,id))targetScroller.scrollTop=WORKSPACE_SCROLL_POSITIONS[id];else targetScroller.scrollTop=0}
   cb&&cb();
  }
- w.className="in";
- setTimeout(function(){applyView();if(sequence===NAVIGATION_SEQUENCE)w.className="out"},450);
+ applyView();
 }
 function modal(h){$("mc").innerHTML=h;$("md").classList.add("on")}function closeM(){$("md").classList.remove("on")}$("md").onclick=function(e){if(e.target==this)closeM()};
 var fmt=function(t){var d=new Date(t);return (d.getMonth()+1)+"月"+d.getDate()+"日 "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)};
@@ -2066,7 +2065,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 /* 生产环境不提供绕过认证的页面入口。 */
 /* ---------- 页面与会话恢复 ---------- */
 function showAuthentication(message){
- NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";
+ NAVIGATION_SEQUENCE++;
  syncLoginRegistrationHint();document.body.classList.remove("app-boot","workspace-open");$("app-boot").hidden=true;$("workspace-rail").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=true});
  var auth=$("s-auth"),panel=$("login-auth-panel"),credit=document.querySelector(".global-credit");
@@ -2103,47 +2102,16 @@ async function restoreWorkspaceRoute(){
  toHome();
 }
 function bootWorkspace(){
- var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot"),intro=$("site-intro");
- var entered=false,authenticated=false,animationStarted=false;
- function startIntroAnimation(){
-  if(animationStarted||!intro||!intro.isConnected)return;
-  animationStarted=true;
-  var script=document.createElement("script");
-  script.type="module";script.src="/js/kaichang.js";
-  script.onerror=function(){animationStarted=false};
-  document.head.appendChild(script);
- }
- function enterLogin(){
-  if(entered)return;
-  entered=true;
-  intro.classList.add("is-leaving");
-  setTimeout(function(){
-   if(intro.isConnected){intro.hidden=true;intro.remove()}
-   if(!authenticated)showAuthentication();
-  },220);
- }
- if(intro){
-  intro.addEventListener("click",enterLogin);
-  intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();enterLogin()}});
-  intro.focus({preventScroll:true});
- }
+ var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot");
  async function connect(){
   retry.hidden=true;status.textContent="正在验证登录状态…";
   try{
    var user=await A().auth.me();
-   if(!user){
-    if(intro&&!entered){startIntroAnimation();return}
-    if(entered)return;
-    showAuthentication();return;
-   }
-   authenticated=true;
-   if(intro&&intro.isConnected){intro.hidden=true;intro.remove()}
+   if(!user){showAuthentication();return}
    ST.user=user;updateAdminEntry();
    document.body.classList.remove("app-boot");boot.hidden=true;
    await restoreWorkspaceRoute();
   }catch(e){
-   if(intro&&!entered){startIntroAnimation();return}
-   if(entered)return;
    status.textContent="暂时无法连接创作服务，页面状态已保留。";
    retry.hidden=false;
   }
@@ -2181,5 +2149,4 @@ window.addEventListener("pagehide",function(){flushPendingSaves({keepalive:true}
 /* ---------- 启动 ---------- */
 addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()});
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
-setTimeout(function(){$("l1").classList.add("o");$("l2").classList.add("o")},120);
 bootWorkspace();
