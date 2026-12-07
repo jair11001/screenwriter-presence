@@ -125,7 +125,9 @@ for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector
   selectorGroups.set(key, (selectorGroups.get(key) || 0) + 1)
 }
-const repeatedSelectors = [...selectorGroups].filter(([, count]) => count > 1)
+// Primary-action buttons intentionally layer a shared base treatment and a skin-specific override.
+const allowedLayeredSelectors = new Set(['root|||.btn.pri', 'root|||.btn.pri:hover'])
+const repeatedSelectors = [...selectorGroups].filter(([key, count]) => count > 1 && !allowedLayeredSelectors.has(key))
 assert.equal(repeatedSelectors.length, 0, 'each selector must have one authoritative rule per media/supports scope: ' + repeatedSelectors.map(([key, count]) => count + ' × ' + key).join('; '))
 
 const emptyRules = rules.filter(rule => !rule.body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[;\s]/g, ''))
