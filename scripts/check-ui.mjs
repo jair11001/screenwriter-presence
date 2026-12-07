@@ -56,7 +56,7 @@ assert.ok(openingRuntime.includes('/kaichang/') && openingRuntime.includes('kaic
 assert.ok(staticBuild.includes("cp(openingSource, resolve(output, 'kaichang'), { recursive: true })") && staticBuild.includes("https://cdn.jsdelivr.net") && !staticBuild.includes("resolve(output, 'opening'"), 'the static build must publish all opening posters and permit the Three.js module CDN')
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
-assert.ok(css.includes(':root[data-skin="paper"]') && html.includes('切换到纸本皮肤'), 'the alternate paper skin must define a complete theme token set')
+assert.ok(css.includes(':root[data-skin="light"]') && html.includes('切换到浅色皮肤'), 'the alternate light skin must define a complete theme token set')
 assert.ok(css.includes('text-wrap:pretty') && css.includes('line-break:strict'), 'Chinese typography must use widow-aware wrapping and strict line breaking')
 assert.ok(css.includes('line-height:1.82') && css.includes('overflow-wrap:anywhere') && css.includes('width:100%;max-width:100%;padding:30px clamp(14px,5vw,22px)'), 'mobile screenplay pages must fit the viewport and keep readable line spacing')
 assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-password entry point must be removed from markup and script')
@@ -85,7 +85,7 @@ assert.ok(html.includes('aria-label="选择/自定义项目"') && html.includes(
 assert.ok(css.includes('@media(min-width:1001px){#s-storyboard .sb-setup #sb-open{min-height:42px;') && css.includes('@media(max-width:760px)'), 'storyboard start button must be shortened only on desktop and preserve mobile rules')
 assert.ok(!html.includes('data-storyboard-nav'), 'storyboard must not be embedded in the project editor materials navigation')
 assert.ok(html.includes('p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)})'), 'only documentary projects may show storyboard in their material navigation')
-assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && css.includes('.rail #skin-switch::before,.rail #lo::before{content:none;display:none}'), 'paper and logout controls must share the rail without recording indicators');
+assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && css.includes('.rail #skin-switch::before,.rail #lo::before{content:none;display:none}'), 'theme and logout controls must share the rail without recording indicators');
 assert.ok(html.includes('class="global-credit" href="https://jszc2023.pages.dev/#hero"'), '晋师在场 credit must be anchored to the lower-right page corner')
 assert.ok(html.includes('id="professional-identity"') && html.includes('在职编剧') && html.includes('老师') && html.includes('学生'), 'registration must collect one of the three professional identities')
 assert.ok(worker.includes('professional_identity') && worker.includes('professionalIdentity'), 'registration identity must persist and return from the API')
