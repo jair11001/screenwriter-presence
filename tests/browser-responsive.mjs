@@ -295,22 +295,19 @@ try {
   assert.doesNotMatch(loginPaperSurface.grainTexture, /baseFrequency=%27\.035/, 'paper must not use coarse, blotchy pulp noise')
   assert.ok(Number(loginPaperSurface.fiberOpacity) <= 0.21 && Number(loginPaperSurface.grainOpacity) >= 0.1 && Number(loginPaperSurface.grainOpacity) <= 0.13,
     'paper texture must remain subtle, dry and finely grained rather than mottled')
-  const filmLeak = await page.evaluate(() => {
-    const auth = document.querySelector('#s-auth')
-    const leak = getComputedStyle(auth, '::after')
+  const desktopAmbientBackground = await page.evaluate(() => {
+    const canvas = document.querySelector('#ambientShaderCanvas')
+    const script = [...document.scripts].find(item => item.src.includes('/js/paper-light-background.js'))
     return {
-      background: leak.backgroundImage,
-      opacity: Number(leak.opacity),
-      blend: leak.mixBlendMode,
-      animation: leak.animationName,
-      duration: leak.animationDuration
+      canvasPresent: !!canvas,
+      fixed: !!canvas && getComputedStyle(canvas).position === 'fixed',
+      viewportSized: !!canvas && Math.abs(canvas.getBoundingClientRect().width - innerWidth) <= 1 && Math.abs(canvas.getBoundingClientRect().height - innerHeight) <= 1,
+      nonInteractive: !!canvas && getComputedStyle(canvas).pointerEvents === 'none',
+      scriptLoaded: !!script
     }
   })
-  assert.match(filmLeak.background, /radial-gradient/i, 'film leak must render visible soft light pools')
-  assert.ok(filmLeak.opacity >= 0.3, 'film leak must retain enough opacity to be visible on the cold paper surface')
-  assert.equal(filmLeak.blend, 'normal', 'film leak must remain perceptible beneath the frosted paper and grain layers')
-  assert.equal(filmLeak.animation, 'coldFilmBreath', 'film leak must use its visible drifting animation')
-  assert.equal(filmLeak.duration, '18s', 'film leak must drift slowly as a restrained background texture')
+  assert.ok(desktopAmbientBackground.canvasPresent && desktopAmbientBackground.fixed && desktopAmbientBackground.viewportSized && desktopAmbientBackground.nonInteractive && desktopAmbientBackground.scriptLoaded,
+    'the shared WebGL paper background must remain mounted and viewport-sized on the desktop login page')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const reducedFilmLeak = await page.evaluate(() => {
     const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
