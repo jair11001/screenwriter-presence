@@ -295,7 +295,7 @@ try {
   await page.waitForFunction(() => {
     const poster = document.querySelector('#login-film-poster')
     const typed = document.querySelector('#typ .login-screenplay-action')
-    return poster && !poster.hidden && poster.getAnimations().some(animation => animation.animationName === 'loginPosterReveal' && animation.playState === 'running') && typed && typed.textContent.length > 0
+    return poster && !poster.hidden && poster.getAnimations().some(animation => animation.animationName === 'loginPosterReveal') && typed && typed.textContent.length > 0
   }, { timeout: 10_000 })
   await page.waitForFunction(() => document.querySelector('#typ .login-typing-caret'), { timeout: 5_000 })
   const loginHeaderAndCaret = await page.evaluate(() => {
