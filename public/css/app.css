@@ -530,7 +530,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
  .library-toolbar{align-items:stretch;flex-direction:column;gap:12px}
  .library-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .library-tabs button{justify-content:center;padding:9px 5px;font-size:var(--font-size-xs)}
- .library-search-wrap{min-width:0}.library-search{width:100%}
+ .library-search-wrap{display:block;width:100%;min-width:0}.library-search{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
  .library-policy-grid,.library-book-grid,.library-writer-grid{grid-template-columns:1fr}
  .library-book-reading{grid-template-columns:1fr}
  .festival-toolbar{align-items:stretch;flex-direction:column}
