@@ -1,0 +1,152 @@
+/* Screenwriter Presence — shared component system.
+   This layer owns component surfaces and states only.
+   Module styles retain responsibility for layout, sizing and workflow-specific behavior. */
+
+.ui-card,
+.ui-card--primary {
+  color: var(--color-text-primary);
+  background: var(--component-card-bg);
+  border: 1px solid var(--component-card-border);
+  border-radius: var(--component-card-radius);
+  box-shadow: var(--component-card-shadow);
+}
+
+.ui-card--subtle {
+  color: var(--color-text-primary);
+  background: var(--component-card-subtle-bg);
+  border: 1px solid var(--component-card-border);
+  border-radius: var(--component-card-radius);
+}
+
+.ui-card--flat {
+  color: var(--color-text-primary);
+  background: var(--component-card-bg);
+  border: 1px solid var(--component-card-border);
+  border-radius: var(--component-card-radius);
+  box-shadow: none;
+}
+
+.ui-card--interactive {
+  transition: background-color var(--motion-base) var(--ease), border-color var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease);
+}
+.ui-card--interactive:hover {
+  background: var(--component-hover-bg);
+  border-color: var(--component-hover-border);
+}
+
+.ui-toolbar {
+  color: var(--color-text-primary);
+  background: var(--component-card-subtle-bg);
+  border: 1px solid var(--component-card-border);
+  border-radius: var(--radius-md);
+}
+
+.ui-control {
+  color: var(--component-control-text);
+  background: var(--component-control-bg);
+  border: 1px solid var(--component-control-border);
+  border-radius: var(--radius-sm);
+}
+.ui-control:focus-visible {
+  outline: 2px solid var(--component-focus-ring);
+  outline-offset: 2px;
+}
+
+.ui-chip,
+.ui-status {
+  color: var(--color-text-secondary);
+  background: var(--component-card-subtle-bg);
+  border: 1px solid var(--component-card-border);
+  border-radius: var(--radius-pill);
+}
+.ui-chip[aria-pressed="true"],
+.ui-chip.is-active,
+.ui-status.is-active {
+  color: var(--component-selected-text);
+  background: var(--component-selected-bg);
+  border-color: var(--component-selected-border);
+}
+
+/* Compatibility adapters: existing modules keep their DOM and JS contracts.
+   Only visual skin is centralized here; dimensions and interaction are untouched. */
+:is(
+  .archive-panel,
+  .project-archive-shell,
+  .it,
+  .revision-preview,
+  .library-sample,
+  .library-module-card,
+  .library-module-panel,
+  .sb-shot,
+  .sb-scene,
+  .sb-setup,
+  .sb-work-head,
+  .production-toolbar,
+  .production-sheet-switch,
+  .wb-sheet-editor,
+  .pitch-toolbar,
+  .pitch-material-card,
+  .submission-card,
+  .submission-item,
+  .submission-entry,
+  .submission-detail,
+  .submission-facts,
+  .festival-film,
+  .festival-edition,
+  .festival-detail-hero,
+  .festival-detail-facts,
+  .festival-edition-meta,
+  .festival-card-meta,
+  .account-panel,
+  .account-reward-step,
+  .admin-storage-panel,
+  .admin-panel,
+  .admin-card
+) {
+  color: var(--color-text-primary);
+  background-color: var(--component-card-bg);
+  border-color: var(--component-card-border);
+}
+
+:is(
+  .archive-panel,
+  .project-archive-shell,
+  .it,
+  .revision-preview,
+  .library-sample,
+  .library-module-card,
+  .sb-shot,
+  .sb-scene,
+  .production-toolbar,
+  .wb-sheet-editor,
+  .pitch-toolbar,
+  .pitch-material-card,
+  .submission-card,
+  .submission-item,
+  .submission-entry,
+  .festival-film,
+  .festival-edition,
+  .festival-detail-hero,
+  .account-panel,
+  .admin-storage-panel,
+  .admin-panel,
+  .admin-card
+) {
+  box-shadow: var(--component-card-shadow);
+}
+
+:is(.sb-cell, .sb-label, .sb-index, .festival-film-credits, .festival-film-synopsis, .account-note, .account-details dt) {
+  color: var(--color-text-secondary);
+}
+
+/* The script page has its own paper canvas; only its surrounding controls share UI surfaces. */
+#s-edit :is(.side, .panel, .tb, .foot, .ptabs, .pb) {
+  color: var(--color-text-primary);
+  background-color: var(--component-card-subtle-bg);
+  border-color: var(--component-card-border);
+}
+#s-edit :is(.side, .panel, .tb, .foot, .ptabs, .pb) :is(input, select, textarea) {
+  color: var(--component-control-text);
+  background-color: var(--component-control-bg);
+  border-color: var(--component-control-border);
+}
