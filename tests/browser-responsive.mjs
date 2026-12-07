@@ -48,7 +48,7 @@ async function waitForServer() {
 try {
   await waitForServer()
   await mkdir('artifacts', { recursive: true })
-  browser = await chromium.launch({ headless: true, channel: 'chrome' })
+  browser = await chromium.launch({ headless: true, channel: 'chrome', args: ['--enable-webgl', '--ignore-gpu-blocklist', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 })
 
   // This identity exists only inside the isolated browser fixture. It is not a
