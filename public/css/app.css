@@ -8,7 +8,7 @@ body.app-boot>section{display:none!important}
 :root{color-scheme:var(--ui-color-scheme,dark);--ink:var(--color-canvas);--bg2:var(--color-canvas-raised);--panel:var(--color-surface);--panel2:var(--color-surface-raised);--line:var(--color-border);--line2:var(--color-border-subtle);--tx:var(--color-text-primary);--mute:var(--color-text-secondary);--gold:var(--color-accent);--gold2:var(--color-accent-soft);--bad:var(--color-danger);--ok:var(--color-success);--screen:var(--color-screen);--sc:var(--color-screen-text);--serif:var(--font-family-serif);--sans:var(--font-family-sans);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit}html,body{height:100%;margin:0;overflow:hidden}
-body{background-color:var(--fallback-bg);background-image:none;color:var(--tx);font:var(--font-size-base)/1.6 var(--sans)}
+body{background:transparent!important;color:var(--tx);font:var(--font-size-base)/1.6 var(--sans)}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
 
@@ -186,7 +186,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 #s-edit .top #et{max-width:22vw}#s-edit .top #im{display:inline-block;font-size:0}#s-edit .top #im::after{content:"导入";font-size:var(--font-size-sm)}#s-edit .top #ex{padding:6px 8px}
 #s-edit .tb{gap:2px}#s-edit .tb button{font-size:var(--font-size-md);padding:6px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html,body{scroll-behavior:auto!important}.rail .mk{background:none;color:var(--gold2)}.beam{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html,body{scroll-behavior:auto!important}.rail .mk{background:none;color:var(--gold2)}}
 #toast.act{pointer-events:auto}#toast button{margin-left:14px;padding:0 4px;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}.it[data-del]{pointer-events:none}
 
 /* v4 · 场次编号 / 真分页 / 页面管理 */
