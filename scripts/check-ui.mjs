@@ -63,7 +63,7 @@ assert.ok(!html.includes('sb-custom-name') && !html.includes('sb-custom-field') 
 assert.ok(css.includes('@media(min-width:1001px){#s-storyboard .sb-setup #sb-open{min-width:112px;') && css.includes('@media(max-width:760px)'), 'storyboard start button must be shortened only on desktop and preserve mobile rules')
 assert.ok(!html.includes('data-storyboard-nav'), 'storyboard must not be embedded in the project editor materials navigation')
 assert.ok(html.includes('p.type==="纪录片"?ST.docs:ST.docs.filter(function(d){return!isStoryboardDoc(d)})'), 'only documentary projects may show storyboard in their material navigation')
-assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && css.includes('.rail #skin-switch::before,.rail #lo::before{content:none!important'), 'paper and logout controls must share the rail without recording indicators');
+assert.ok(html.includes('id="skin-switch"') && html.includes('id="lo"') && html.includes('id="workspace-rail"') && css.includes('.rail #skin-switch::before,.rail #lo::before{content:none;display:none}'), 'paper and logout controls must share the rail without recording indicators');
 assert.ok(html.includes('class="global-credit" href="https://jszc2023.pages.dev/#hero"'), '晋师在场 credit must be anchored to the lower-right page corner')
 assert.ok(html.includes('id="professional-identity"') && html.includes('在职编剧') && html.includes('老师') && html.includes('学生'), 'registration must collect one of the three professional identities')
 assert.ok(worker.includes('professional_identity') && worker.includes('professionalIdentity'), 'registration identity must persist and return from the API')
@@ -451,8 +451,8 @@ assert.ok(html.includes('离开前，请确认您的内容已完成同步，并�
 assert.ok(html.includes('暂时还没有历史版本。保存正文后，就可以在这里下载查看。') && html.includes('!ST.docs.some(function(doc){return Number(doc.status)>0})'), 'empty unsaved projects must show an empty history state without requesting versions');
 assert.ok(html.includes('function showQuotaNotice()') && html.includes('function quotaCanInvite()') && worker.includes('projectCreationQuotaResponse(c)') && html.includes('if(quotaIsFull()){showQuotaNotice();return}'), 'all new creative content must be blocked at quota and the notice must distinguish invitation eligibility');
 assert.ok(css.includes('grid-template-columns:64px 132px minmax(130px,1fr) 100px 90px 150px') && css.includes('.sb-cell-5 select{width:100%'), 'scene interior/exterior and frame-rate selects must have full-size fields');
-assert.ok(css.includes('#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:14px;line-height:1.4;white-space:nowrap}'), 'storyboard version selector text must fit without clipping');
-assert.ok(css.includes('.registration-consent-label span{font-size:10px;white-space:nowrap;letter-spacing:-.35px}'), 'mobile registration consent must remain on one compact line');
+assert.ok(css.includes('#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:var(--font-size-base);line-height:1.4;white-space:nowrap}'), 'storyboard version selector text must fit without clipping');
+assert.ok(css.includes('.registration-consent-label span{font-size:var(--font-size-xs);white-space:nowrap;letter-spacing:-.35px}'), 'mobile registration consent must remain on one compact line');
 assert.ok(css.includes(".pitch-material-nav") && css.includes(".pitch-layout") && css.includes(".pitch-material-grid{display:flex;flex-direction:column;") && css.includes(".pitch-material-card textarea{width:100%"), "pitch materials must use a navigable two-column workspace with full-width editable fields");
 
 const externalProductionConfig = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
