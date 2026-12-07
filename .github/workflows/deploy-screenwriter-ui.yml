@@ -165,9 +165,18 @@ jobs:
             require_match 'SW_STORAGE=(function' /tmp/screenwriter-platform.js || return 1
             fetch_asset "$origin/fengmian/bailuyuan-01.webp?verify=$GITHUB_SHA" /tmp/login-poster.webp || return 1
             node -e 'const b=require("node:fs").readFileSync("/tmp/login-poster.webp");if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Login poster asset is missing or is not a valid WebP image");console.log("Login poster WebP asset verified.")' || return 1
+            require_match 'id="site-intro"' /tmp/screenwriter-ui.html || return 1
+            require_match 'id="stage"' /tmp/screenwriter-ui.html || return 1
+            require_match 'script.src="/js/kaichang.js"' /tmp/screenwriter-ui.js || return 1
+            fetch_asset "$origin/js/kaichang.js?verify=$GITHUB_SHA" /tmp/kaichang.js || return 1
+            require_match 'kaichang-' /tmp/kaichang.js || return 1
+            for poster_number in $(seq 1 38); do
+              fetch_asset "$origin/kaichang/kaichang-${poster_number}.webp?verify=$GITHUB_SHA" "/tmp/kaichang-${poster_number}.webp" || return 1
+            done
+            node -e 'const fs=require("node:fs");for(let i=1;i<=38;i++){const b=fs.readFileSync(`/tmp/kaichang-${i}.webp`);if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,12)!=="WEBP")throw Error("Opening poster "+i+" is missing or invalid");}console.log("All 38 opening poster WebP assets verified.")' || return 1
             require_match '@media(max-width:1000px){#admin-nav{display:none!important}}' /tmp/screenwriter-ui.css || return 1
             require_match 'function showAuthenticatedWorkspace()' /tmp/screenwriter-ui.js || return 1
-            require_match 'controller.abort()' /tmp/screenwriter-ui.js || return 1
+            require_match 'controller.abort()' /tmp/screenwriter-platform.js || return 1
             require_match 'const BASE=(location.hostname===' /tmp/screenwriter-platform.js || return 1
             require_match 'project-archive-shell' /tmp/screenwriter-ui.js || return 1
             require_match 'function renderScreenwritingLibrary(data)' /tmp/screenwriter-ui.js || return 1

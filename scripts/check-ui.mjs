@@ -39,6 +39,7 @@ assert.ok(registryMatch, 'the canonical project material template registry must 
 const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
 
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
+assert.ok(workflowFiles[1].includes("require_match 'controller.abort()' /tmp/screenwriter-platform.js") && workflowFiles[1].includes('seq 1 38') && workflowFiles[1].includes('/kaichang/kaichang-'), 'production deployment must verify the split platform adapter and every opening poster asset')
 const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
