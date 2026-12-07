@@ -28,10 +28,11 @@
 }
 
 .ui-card--interactive {
+  background: var(--component-card-bg);
   transition: background-color var(--motion-base) var(--ease), border-color var(--motion-base) var(--ease), box-shadow var(--motion-base) var(--ease);
 }
 .ui-card--interactive:hover {
-  background: var(--component-hover-bg);
+  background: var(--component-card-interactive-hover-bg);
   border-color: var(--component-hover-border);
 }
 
@@ -117,12 +118,6 @@
 .ui-card--subtle {
   background: var(--component-card-secondary-bg);
   box-shadow: none;
-}
-.ui-card--interactive {
-  background: var(--component-card-bg);
-}
-.ui-card--interactive:hover {
-  background: var(--component-card-interactive-hover-bg);
 }
 
 /* Compatibility adapters for existing module DOM.
@@ -240,6 +235,11 @@
   border-color: var(--component-card-border);
   box-shadow: none;
 }
+
+/* Dark-theme login brand typography remains an intentional, scoped exception. */
+:root[data-skin="dark"] #s-auth .login-brand-copy h1 { color: var(--color-text-primary); }
+:root[data-skin="dark"] #s-auth .login-brand-line > p { color: var(--color-text-secondary); }
+:root[data-skin="dark"] #s-auth .login-kicker { color: var(--color-accent-soft); }
 
 /* The screenplay paper remains a distinct material; only editor chrome uses shared surfaces. */
 #s-edit :is(.side, .panel, .tb, .foot, .ptabs, .pb) {
