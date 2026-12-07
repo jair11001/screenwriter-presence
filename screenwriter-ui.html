@@ -1524,7 +1524,7 @@ function loadHome(){
   var order=["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧","分镜头创作","制片表单","创投项目","历史项目"];
   $("pg").innerHTML='<div class="project-archive-shell"><header class="archive-summary"><div><span>PROJECT ARCHIVE / PERSONAL WORKSPACE</span><h2>项目档案</h2></div></header><div class="project-archive-groups" id="project-archive-groups"></div></div>';
   var groupsRoot=$("project-archive-groups");
-  function displayType(p){return order.indexOf(p.type)>=0&&p.type!=="历史项目"?p.type:"历史项目"}
+  function displayType(p){var type=String(p&&p.type||"").trim();return type||"其他项目"}
   var workspaces=await Promise.all(["production","pitch"].map(async function(key){try{var result=await A().workbench.get(key),payload=result.payload||{};if(!payload.archiveSavedAt)return null;if(key==="production"){var sheet=(payload.sheets||[]).find(function(item){return item.id===payload.activeId})||(payload.sheets||[])[0];if(!sheet)return null;return{id:"__workbench_production__",title:payload.archiveTitle||sheet.projectName||sheet.name||"制片工作表",type:"制片表单",updatedAt:payload.archiveSavedAt,special:"production"}}if(!payload.archiveSavedAt)return null;return{id:"__workbench_pitch__",title:payload.archiveTitle||payload.projectTitle||"创投项目",type:"创投项目",updatedAt:payload.archiveSavedAt,special:"pitch"}}catch(error){console.warn("读取"+key+"项目档案入口失败",error);return null}}));
   var archiveItems=ps.slice().concat(workspaces.filter(Boolean));
   if(!archiveItems.length){groupsRoot.innerHTML='<div class="archive-empty"><span>YOUR STORY STARTS HERE</span><h3>还没有项目档案</h3><p>新建一个项目，开始保存你的创作材料。</p></div>'}
