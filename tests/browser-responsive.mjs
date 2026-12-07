@@ -274,10 +274,10 @@ try {
     }
   })
   assert.ok(loginPaperSurface.animationName.includes('loginPaperReveal'), 'A4 screenplay paper must use its own entrance reveal')
-  assert.equal(loginPaperSurface.animationDuration, '0.8s', 'A4 paper must reveal gradually over about 0.8 seconds')
+  assert.equal(loginPaperSurface.animationDuration, '1.9s', 'A4 paper must reveal gradually through a long, restrained focus transition')
   assert.equal(String(loginPaperSurface.fromOpacity), '0', 'A4 paper must begin fully concealed rather than already sitting on screen')
   assert.match(loginPaperSurface.fromFilter, /blur/, 'A4 paper must emerge from a soft optical blur')
-  assert.match(loginPaperSurface.fromTransform, /translateY/, 'A4 paper must settle gently into its final position')
+  assert.match(loginPaperSurface.fromTransform, /scale/, 'A4 paper must move through a subtle optical focus rather than a sudden positional entrance')
   assert.match(loginPaperSurface.fiberTexture, /linear-gradient/, 'paper must use an even, restrained surface wash rather than blotchy patches')
   assert.doesNotMatch(loginPaperSurface.fiberTexture, /repeating-linear-gradient/, 'paper must not show regular directional striping')
   assert.equal(loginPaperSurface.fiberBlend, 'multiply', 'paper fibers must sit in the matte paper surface rather than appear glossy')
@@ -311,7 +311,7 @@ try {
   assert.equal(loginHeaderAndCaret.caretBackground, 'rgb(211, 32, 39)', 'typing caret must be a solid, crisp Chinese-red block')
   assert.equal(loginHeaderAndCaret.caretWidth, '3.5px', 'typing caret must be visibly thicker than a hairline')
   assert.equal(loginHeaderAndCaret.caretAnimation, '1.5s', 'typing caret must blink at a slower pace')
-  assert.equal(loginHeaderAndCaret.posterAnimation, '5.2s', 'poster reveal must use a longer, continuous fade')
+  assert.equal(loginHeaderAndCaret.posterAnimation, '5.6s', 'poster reveal must use a longer, continuous fade')
   assert.equal(loginHeaderAndCaret.posterTiming, 'linear', 'poster reveal must avoid stepped easing')
   const typingRhythm = await page.evaluate(async () => {
     const root = document.querySelector('#typ')
