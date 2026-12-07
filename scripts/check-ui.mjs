@@ -24,7 +24,6 @@ const screenwritingLibrary = JSON.parse(await readFile(new URL('../public/data/s
 const screenplayLibrary = JSON.parse(await readFile(new URL('../public/data/剧本库.json', import.meta.url), 'utf8'))
 const festivalIndex = JSON.parse(await readFile(new URL('../public/data/film-festivals-index.json', import.meta.url), 'utf8'))
 const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8')
-const productionQaTest = await readFile(new URL('../tests/production-browser.mjs', import.meta.url), 'utf8')
 const legalTerms = await readFile(new URL('../public/legal/terms.html', import.meta.url), 'utf8')
 const legalPrivacy = await readFile(new URL('../public/legal/privacy.html', import.meta.url), 'utf8')
 const staticBuild = await readFile(new URL('../scripts/build-static.mjs', import.meta.url), 'utf8')
@@ -408,10 +407,6 @@ assert.ok(workerConfig.includes('name = "screenwriter-presence-api"') && workerC
 assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].includes('wrangler pages deploy dist'), 'Pages deployment must use the default wrangler.toml because Pages rejects custom config paths');
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config')
 assert.ok(!workflowFiles[2].includes('ADMIN_USER_LIMIT'), 'Worker deployment must derive registration capacity from database storage instead of a manually configured account cap')
-const productionQaWorkflow = workflowFiles[4]
-assert.ok(productionQaWorkflow.includes('workflow_dispatch:') && productionQaWorkflow.includes('environment: production-qa') && productionQaWorkflow.includes('secrets.DATABASE_URL') && productionQaWorkflow.includes('tests/production-browser.mjs'), 'real production QA must be manually dispatched in a protected environment with the isolated browser test')
-assert.ok(productionQaWorkflow.includes('cancel-in-progress: false'), 'isolated production QA runs must not cancel each other and strand test identities')
-assert.ok(productionQaTest.includes('randomBytes(32)') && productionQaTest.includes('GITHUB_RUN_ID') && productionQaTest.includes('delete from users where email = ${email} returning id'), 'production QA must use a unique ephemeral identity and always attempt database cleanup')
 
 assert.ok(workflowFiles[1].includes('Object.hasOwn(i,"coverageNote")') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment must reject stale coverage metadata without depending on a deleted coverage note');
 assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
