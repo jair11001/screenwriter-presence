@@ -5,10 +5,11 @@ import vm from 'node:vm'
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
 const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
-const paperBackgroundScriptSource = await readFile(new URL('../public/js/paper-light-background.js', import.meta.url), 'utf8')
 const platformScript = platformScriptSource
 const appScript = appScriptSource
-const html = markup + '\n' + paperBackgroundScriptSource + '\n' + platformScriptSource + '\n' + appScriptSource
+const inlineBackgroundScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
+const ambientShaderScriptSource = inlineBackgroundScripts[0]?.[2] ?? ''
+const html = markup + '\n' + platformScriptSource + '\n' + appScriptSource
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
@@ -27,7 +28,6 @@ const productionQaTest = await readFile(new URL('../tests/production-browser.mjs
 const legalTerms = await readFile(new URL('../public/legal/terms.html', import.meta.url), 'utf8')
 const legalPrivacy = await readFile(new URL('../public/legal/privacy.html', import.meta.url), 'utf8')
 const staticBuild = await readFile(new URL('../scripts/build-static.mjs', import.meta.url), 'utf8')
-const openingRuntime = await readFile(new URL('../public/js/kaichang.js', import.meta.url), 'utf8')
 assert.ok(legalTerms.includes('运营主体：编剧在场') && legalTerms.includes('创作内容与知识产权') && legalTerms.includes('注销账户'), 'terms must identify the operator and explain service, ownership and account termination')
 assert.ok(legalPrivacy.includes('运营主体：编剧在场') && legalPrivacy.includes('第三方服务') && legalPrivacy.includes('查询、更正、复制或删除'), 'privacy policy must identify the operator and explain data processing and user rights')
 assert.ok(staticBuild.includes("cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })"), 'Pages build must publish both legal pages')
@@ -40,30 +40,28 @@ assert.ok(registryMatch, 'the canonical project material template registry must 
 const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
 
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
-assert.ok(workflowFiles[1].includes("require_match 'controller.abort()' /tmp/screenwriter-platform.js") && workflowFiles[1].includes('seq 1 38') && workflowFiles[1].includes('/kaichang/kaichang-'), 'production deployment must verify the split platform adapter and every opening poster asset')
+assert.ok(workflowFiles[1].includes('node scripts/check-ambient-background.mjs') && workflowFiles[1].includes('npm run build'), 'production deployment must validate the inline WebGL background and build the static interface')
 const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
-assert.equal(inlineScripts.length, 0, 'the product must not embed the application runtime in HTML')
-assert.equal(externalScripts.length, 3, 'the product must load the paper background, platform adapter and UI runtime as separate external assets')
-assert.equal(externalScripts[0][2], '/js/paper-light-background.js?v=__PAPER_BG_JS_VERSION__', 'the paper background URL must carry its build-generated content fingerprint')
-assert.equal(externalScripts[1][2], '/js/platform.js?v=__PLATFORM_JS_VERSION__', 'the platform adapter URL must carry its build-generated content fingerprint')
-assert.equal(externalScripts[2][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
+assert.equal(inlineScripts.length, 1, 'the product must embed exactly one inline WebGL background runtime')
+assert.equal(externalScripts.length, 2, 'the product must load only the platform adapter and UI runtime as external assets')
+assert.equal(externalScripts[0][2], '/js/platform.js?v=__PLATFORM_JS_VERSION__', 'the platform adapter URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[1][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
 assert.ok(markup.includes('<canvas id="ambientShaderCanvas"'), 'the shared WebGL background canvas must be mounted in the main document')
-assert.ok(markup.includes('id="site-intro"') && markup.includes('id="stage"') && markup.includes('aria-label="点击任意位置进入登录页面"'), 'the new full-screen opening must precede the existing authentication flow')
-assert.ok(appScriptSource.includes('intro.addEventListener("click",enterLogin)') && appScriptSource.includes('script.src="/js/kaichang.js"') && appScriptSource.includes('retry.onclick=connect') && appScriptSource.includes('await restoreWorkspaceRoute()'), 'opening dismissal must preserve the original authentication and workspace restoration flow')
-assert.ok(openingRuntime.includes('/kaichang/') && openingRuntime.includes('kaichang-') && openingRuntime.includes("document.getElementById('stage')?.isConnected") && openingRuntime.includes('stageEl.isConnected') && openingRuntime.includes("window.addEventListener('pointermove'"), 'the opening runtime must load the numbered poster assets, guard late loading and stop when the opening screen exits')
-assert.ok(staticBuild.includes("cp(openingSource, resolve(output, 'kaichang'), { recursive: true })") && staticBuild.includes("https://cdn.jsdelivr.net") && !staticBuild.includes("resolve(output, 'opening'"), 'the static build must publish all opening posters and permit the Three.js module CDN')
+assert.ok(ambientShaderScriptSource.includes('getContext("webgl"') && ambientShaderScriptSource.includes('window.setAmbientTheme') && ambientShaderScriptSource.includes('computeOpticalField'), 'the inline background must be the authoritative WebGL shader with theme synchronization')
+assert.ok(!markup.includes('id="site-intro"') && !markup.includes('id="wipe"') && !appScriptSource.includes('kaichang.js') && appScriptSource.includes('retry.onclick=connect') && appScriptSource.includes('await restoreWorkspaceRoute()'), 'legacy opening overlays must be removed without breaking authentication or workspace restoration')
+assert.ok(!staticBuild.includes("resolve(output, 'kaichang')"), 'the static build must not publish unused legacy opening-animation assets')
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
 assert.ok(css.includes(':root[data-skin="light"]') && html.includes('切换到浅色皮肤'), 'the alternate light skin must define a complete theme token set')
 assert.ok(css.includes('text-wrap:pretty') && css.includes('line-break:strict'), 'Chinese typography must use widow-aware wrapping and strict line breaking')
 assert.ok(css.includes('line-height:1.82') && css.includes('overflow-wrap:anywhere') && css.includes('width:100%;max-width:100%;padding:30px clamp(14px,5vw,22px)'), 'mobile screenplay pages must fit the viewport and keep readable line spacing')
 assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-password entry point must be removed from markup and script')
-assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";'), 'leaving the workspace must cancel pending route transitions')
+assert.ok(appScriptSource.includes('var sequence=++NAVIGATION_SEQUENCE,workspace=') && !appScriptSource.includes('wipe'), 'workspace navigation must no longer depend on full-screen transition overlays')
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
-new vm.Script(paperBackgroundScriptSource, { filename: 'public/js/paper-light-background.js' })
+new vm.Script(ambientShaderScriptSource, { filename: 'screenwriter-ui.html#ambient-background' })
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
