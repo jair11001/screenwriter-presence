@@ -303,3 +303,15 @@
   background: var(--component-card-bg);
   border-color: var(--component-control-border);
 }
+
+
+/* Dark-theme login brand typography: keep the identity block readable over the dark scene. */
+:root[data-skin="dark"] #s-auth .login-brand-copy h1 {
+  color: var(--color-text-primary);
+}
+:root[data-skin="dark"] #s-auth .login-brand-line > p {
+  color: var(--color-text-secondary);
+}
+:root[data-skin="dark"] #s-auth .login-kicker {
+  color: var(--color-accent-soft);
+}
