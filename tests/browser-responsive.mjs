@@ -285,6 +285,40 @@ try {
   assert.doesNotMatch(loginPaperSurface.grainTexture, /baseFrequency=%27\.035/, 'paper must not use coarse, blotchy pulp noise')
   assert.ok(Number(loginPaperSurface.fiberOpacity) <= 0.21 && Number(loginPaperSurface.grainOpacity) >= 0.1 && Number(loginPaperSurface.grainOpacity) <= 0.13,
     'paper texture must remain subtle, dry and finely grained rather than mottled')
+  const filmLeak = await page.evaluate(() => {
+    const auth = document.querySelector('#s-auth')
+    const leak = getComputedStyle(auth, '::after')
+    return {
+      background: leak.backgroundImage,
+      opacity: Number(leak.opacity),
+      blend: leak.mixBlendMode,
+      animation: leak.animationName,
+      duration: leak.animationDuration
+    }
+  })
+  assert.match(filmLeak.background, /radial-gradient/i, 'film leak must render visible soft light pools')
+  assert.ok(filmLeak.opacity >= 0.3, 'film leak must retain enough opacity to be visible on the cold paper surface')
+  assert.equal(filmLeak.blend, 'normal', 'film leak must remain visibly translucent over the interface surfaces')
+  assert.equal(filmLeak.animation, 'coldFilmBreath', 'film leak must use its visible drifting animation')
+  assert.equal(filmLeak.duration, '12s', 'film leak must move slowly enough to feel cinematic but fast enough to notice')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  const reducedFilmLeak = await page.evaluate(() => {
+    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
+    return { animation: leak.animationName, opacity: Number(leak.opacity) }
+  })
+  assert.equal(reducedFilmLeak.animation, 'none', 'reduced-motion preferences must disable movement')
+  assert.ok(reducedFilmLeak.opacity >= 0.45, 'reduced-motion preferences must preserve the visible static light leak')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const filmLeakMotionBefore = await page.evaluate(() => {
+    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
+    return leak.transform + '|' + leak.backgroundPosition
+  })
+  await page.waitForTimeout(900)
+  const filmLeakMotionAfter = await page.evaluate(() => {
+    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
+    return leak.transform + '|' + leak.backgroundPosition
+  })
+  assert.notEqual(filmLeakMotionAfter, filmLeakMotionBefore, 'film leak must visibly drift over time rather than merely declaring an animation name')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, undefined,  { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')

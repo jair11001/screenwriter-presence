@@ -166,7 +166,7 @@
   --cold-paper-line-soft: rgba(63,82,93,.11);
   --cold-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cfilter id='coldGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='41' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23coldGrain)' opacity='.28'/%3E%3C/svg%3E");
   --cold-paper-edge: radial-gradient(ellipse at center, transparent 55%, rgba(72,91,101,.045) 78%, rgba(57,73,82,.105) 100%), linear-gradient(135deg, rgba(255,255,255,.56), transparent 32%, rgba(111,139,151,.035) 72%, rgba(255,255,255,.22));
-  --cold-film-leak: radial-gradient(ellipse 66% 42% at 8% 12%, rgba(180,215,227,.5), transparent 73%), radial-gradient(ellipse 58% 38% at 92% 22%, rgba(205,225,231,.42), transparent 76%), radial-gradient(ellipse 72% 46% at 72% 94%, rgba(159,194,207,.34), transparent 76%), radial-gradient(ellipse 48% 34% at 18% 82%, rgba(220,231,231,.48), transparent 76%);
+  --cold-film-leak: radial-gradient(ellipse 38% 28% at 5% 8%, rgba(198,132,73,.62), transparent 74%), radial-gradient(ellipse 42% 30% at 96% 14%, rgba(83,158,190,.62), transparent 74%), radial-gradient(ellipse 44% 32% at 88% 100%, rgba(190,139,83,.56), transparent 74%), radial-gradient(ellipse 36% 27% at 12% 92%, rgba(84,157,190,.58), transparent 74%);
   --cold-paper-card: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.42)), var(--cold-paper-surface);
   --cold-paper-control: linear-gradient(180deg, rgba(255,255,255,.88), rgba(226,233,235,.72));
 }
