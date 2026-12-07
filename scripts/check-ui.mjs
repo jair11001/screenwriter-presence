@@ -4,10 +4,11 @@ import vm from 'node:vm'
 
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
+const paperBackgroundScriptSource = await readFile(new URL('../public/js/paper-light-background.js', import.meta.url), 'utf8')
 const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
 const platformScript = platformScriptSource
 const appScript = appScriptSource
-const html = markup + '\n' + platformScriptSource + '\n' + appScriptSource
+const html = markup + '\n' + platformScriptSource + '\n' + paperBackgroundScriptSource + '\n' + appScriptSource
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
@@ -44,9 +45,11 @@ const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
 assert.equal(inlineScripts.length, 0, 'the product must not embed the application runtime in HTML')
-assert.equal(externalScripts.length, 2, 'the product must load the platform adapter and UI runtime as separate external assets')
+assert.equal(externalScripts.length, 3, 'the product must load the platform adapter, WebGL background and UI runtime as separate external assets')
 assert.equal(externalScripts[0][2], '/js/platform.js?v=__PLATFORM_JS_VERSION__', 'the platform adapter URL must carry its build-generated content fingerprint')
-assert.equal(externalScripts[1][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[1][2], '/js/paper-light-background.js?v=__PAPER_SILK_JS_VERSION__', 'the WebGL background URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[2][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
+assert.ok(markup.includes('id="paper-light-background"') && paperBackgroundScriptSource.includes('const damping = 0.045') && paperBackgroundScriptSource.includes('u_time * 0.65'), 'the persistent paper silk renderer must be present with the requested motion constants')
 assert.ok(markup.includes('id="site-intro"') && markup.includes('id="stage"') && markup.includes('aria-label="点击任意位置进入登录页面"'), 'the new full-screen opening must precede the existing authentication flow')
 assert.ok(appScriptSource.includes('intro.addEventListener("click",enterLogin)') && appScriptSource.includes('script.src="/js/kaichang.js"') && appScriptSource.includes('retry.onclick=connect') && appScriptSource.includes('await restoreWorkspaceRoute()'), 'opening dismissal must preserve the original authentication and workspace restoration flow')
 assert.ok(openingRuntime.includes('/kaichang/') && openingRuntime.includes('kaichang-') && openingRuntime.includes("document.getElementById('stage')?.isConnected") && openingRuntime.includes('stageEl.isConnected') && openingRuntime.includes("window.addEventListener('pointermove'"), 'the opening runtime must load the numbered poster assets, guard late loading and stop when the opening screen exits')
@@ -61,6 +64,7 @@ assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.c
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
+new vm.Script(paperBackgroundScriptSource, { filename: 'public/js/paper-light-background.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
@@ -123,6 +127,7 @@ assert.ok(html.includes('max="10"') && html.includes('邀请码（选填）'), '
 assert.ok(html.includes('rel="preconnect" href="https://fonts.googleapis.com"') && html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'), 'font origins must be preconnected before the external stylesheet request')
 const staticCacheHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
+assert.ok(staticCacheHeaders.includes('/js/paper-light-background.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('paperBackgroundScriptVersion'), 'the WebGL renderer must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/js/platform.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('platformScriptVersion'), 'the fingerprinted platform adapter must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/data/film-festivals-index.json\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'public reference data should avoid revalidation on every page visit')
