@@ -1515,7 +1515,10 @@
             "亚洲新人单元最佳导演",
             "亚洲新人单元最佳男演员"
           ],
-          "status": "winner"
+          "status": "winner",
+          "director": "索波特·智德瓜索泼瑟",
+          "writer": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "猎人之月",
@@ -1529,7 +1532,9 @@
           "awards": [
             "亚洲新人单元最佳编剧"
           ],
-          "status": "winner"
+          "status": "winner",
+          "director": "里德哈姆·詹夫",
+          "writer": "里德哈姆·詹夫"
         },
         {
           "title": "别担心，爸爸！",
@@ -1540,7 +1545,9 @@
           "awards": [
             "最佳纪录片"
           ],
-          "status": "winner"
+          "status": "winner",
+          "writer": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "迷失的露西",
@@ -1554,7 +1561,10 @@
           "awards": [
             "最佳动画片"
           ],
-          "status": "winner"
+          "status": "winner",
+          "director": "奥利维尔·克莱尔特",
+          "writer": "资料未收录",
+          "creditNote": "公开获奖资料及可核实片方资料未完整列出该项主创信息，暂不作推断。"
         },
         {
           "title": "席地鸟",
