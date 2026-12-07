@@ -73,6 +73,7 @@
   --serif: var(--font-family-serif);
 
   /* Shared type scale */
+  --font-size-3xs: 8px;
   --font-size-2xs: 9px;
   --font-size-xs: 10px;
   --font-size-sm: 11px;
@@ -94,6 +95,8 @@
   --font-size-6xl: 26px;
   --font-size-7xl: 27px;
   --font-size-8xl: 28px;
+  --font-size-display-76: 76px;
+  --font-size-display-88: 88px;
   --font-size-display-sm: 34px;
   --font-size-display-md: 42px;
   --font-size-display-lg: 46px;
