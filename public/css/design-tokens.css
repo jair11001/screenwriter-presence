@@ -201,8 +201,6 @@
   --selected-text: #9e610e;
   --selected-bar: #c47d18;
   --selected-bar-glow: 0 0 8px rgba(216, 150, 56, 0.38);
-
-  --workspace-backdrop: rgba(244, 242, 236, 0.76);
   --color-canvas: transparent;
   --color-canvas-raised: rgba(250, 248, 244, 0.76);
   --color-surface: var(--panel-bg);
@@ -289,8 +287,6 @@
   --selected-text: #f3c472;
   --selected-bar: #eab054;
   --selected-bar-glow: 0 0 10px rgba(234, 176, 84, 0.48);
-
-  --workspace-backdrop: rgba(12, 14, 17, 0.76);
   --color-canvas: transparent;
   --color-canvas-raised: rgba(13, 14, 18, 0.76);
   --color-surface: var(--panel-bg);
