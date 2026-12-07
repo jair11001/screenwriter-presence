@@ -283,8 +283,8 @@ try {
   assert.equal(loginPaperSurface.fiberBlend, 'multiply', 'paper fibers must sit in the matte paper surface rather than appear glossy')
   assert.match(loginPaperSurface.grainTexture, /baseFrequency=%27\.78%27/, 'paper grain must use dense, fine-grain pulp noise')
   assert.doesNotMatch(loginPaperSurface.grainTexture, /baseFrequency=%27\.035/, 'paper must not use coarse, blotchy pulp noise')
-  assert.ok(Number(loginPaperSurface.fiberOpacity) >= 0.5 && Number(loginPaperSurface.grainOpacity) >= 0.2,
-    'paper texture strength must remain clearly visible after changing its material')
+  assert.ok(Number(loginPaperSurface.fiberOpacity) <= 0.21 && Number(loginPaperSurface.grainOpacity) >= 0.1 && Number(loginPaperSurface.grainOpacity) <= 0.13,
+    'paper texture must remain subtle, dry and finely grained rather than mottled')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
@@ -342,6 +342,7 @@ try {
      const rect = node.getBoundingClientRect()
      return {
        src: new URL(node.currentSrc).pathname,
+       animationDuration: style.animationDuration,
        display: style.display,
        visibility: style.visibility,
        opacity: Number(style.opacity),
