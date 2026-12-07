@@ -106,7 +106,11 @@
     if (!gl) throw new Error("WebGL is unavailable");
 
     const vertex = compileShader(gl.VERTEX_SHADER, vertexSource);
-    const fragment = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+    const precision = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+    const compatibleFragment = precision && precision.precision > 0
+      ? fragmentSource
+      : fragmentSource.replace("precision highp float;", "precision mediump float;");
+    const fragment = compileShader(gl.FRAGMENT_SHADER, compatibleFragment);
     program = gl.createProgram();
     gl.attachShader(program, vertex);
     gl.attachShader(program, fragment);
@@ -197,6 +201,7 @@
   }
 
   function isLightSurface() {
+    if (body.classList.contains("app-boot") || document.getElementById("site-intro")) return false;
     if (root.getAttribute("data-skin") === "paper" || body.classList.contains("auth-open")) return true;
     return !!document.querySelector("body > #s-home:not([hidden]), body > #s-edit:not([hidden])");
   }
@@ -249,6 +254,8 @@
   if (window.visualViewport) window.visualViewport.addEventListener("resize", resize, { passive: true });
   window.addEventListener("pointermove", setPointer, { passive: true });
   window.addEventListener("pointerleave", clearPointer, { passive: true });
+  window.addEventListener("pointerup", (event) => { if (event.pointerType === "touch") clearPointer(); }, { passive: true });
+  window.addEventListener("pointercancel", clearPointer, { passive: true });
   window.addEventListener("blur", clearPointer);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") stop();
