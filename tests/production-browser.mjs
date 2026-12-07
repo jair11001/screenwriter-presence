@@ -161,20 +161,25 @@ try {
     return response.json()
   })
   assert.ok(JSON.stringify(production.payload || {}).includes('生产 API QA 测试费用'), 'production workbench must persist to PostgreSQL')
+  const clearedSheetId = await page.evaluate(() => window.wbData.production.activeId)
+  assert.ok(clearedSheetId, 'clear QA must identify the selected worksheet before clearing')
   page.once('dialog', dialog => dialog.accept())
   await page.locator('[data-wb-action="clear"]').click()
   assert.equal(await page.locator('.wb-sheet-editor [data-meta="date"]').count(), 1, 'clearing must preserve the selected worksheet and its template')
   assert.equal(await page.locator('[data-wb-template]').inputValue(), 'film-budget', 'clearing must keep the selected template')
   assert.equal(await page.locator('[data-cell="item"]').first().inputValue(), '', 'clear must empty the current table rows')
-  await page.waitForFunction(async previousUpdatedAt => {
+  await page.waitForFunction(async expected => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
     if (!response.ok) return false
     const result = await response.json()
+    const clearedSheet = result.payload?.sheets?.find(sheet => sheet.id === expected.sheetId)
     return Array.isArray(result.payload?.sheets) &&
-      result.updatedAt !== previousUpdatedAt &&
-      !JSON.stringify(result.payload).includes('生产 API QA 测试费用')
-  }, production.updatedAt, { timeout: 20_000 })
+      result.updatedAt !== expected.previousUpdatedAt &&
+      clearedSheet?.templateId === 'film-budget' &&
+      !JSON.stringify(clearedSheet).includes('生产 API QA 测试费用') &&
+      (clearedSheet.rows || []).length > 0
+  }, { previousUpdatedAt: production.updatedAt, sheetId: clearedSheetId }, { timeout: 20_000 })
   const clearedProduction = await page.evaluate(async () => {
     const token = window.SW_STORAGE.getItem('sw_session_token')
     const response = await fetch('/api/workbench-tools/production', { headers: { Authorization: 'Bearer ' + token }, cache: 'no-store' })
@@ -182,7 +187,10 @@ try {
   })
   assert.equal(clearedProduction.ok, true, 'cleared production worksheet must be readable from the API')
   assert.ok(Array.isArray(clearedProduction.data.payload?.sheets), 'cleared production response must retain the worksheet payload')
-  assert.ok(!JSON.stringify(clearedProduction.data.payload).includes('生产 API QA 测试费用'), 'clear must persist the emptied worksheet without deleting its template')
+  const persistedClearedSheet = clearedProduction.data.payload.sheets.find(sheet => sheet.id === clearedSheetId)
+  assert.ok(persistedClearedSheet, 'clear must retain the selected worksheet record')
+  assert.equal(persistedClearedSheet.templateId, 'film-budget', 'clear must retain the selected worksheet template')
+  assert.ok(!JSON.stringify(persistedClearedSheet).includes('生产 API QA 测试费用'), 'clear must persist the emptied worksheet without deleting its template')
   await page.locator('[data-wb-template]').selectOption('common-cashflow')
   await page.waitForSelector('.wb-sheet-editor [data-cell="opening"]', { timeout: 5_000 })
   assert.equal(await page.locator('.wb-sheet-editor [data-cell="opening"]').first().getAttribute('type'), 'number', 'cash-flow opening balance must be numeric and expressed in RMB')
