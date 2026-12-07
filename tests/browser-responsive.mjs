@@ -707,7 +707,7 @@ try {
   // Archive layout regression: verify the actual archive CSS contract with two categories and multiple same-category projects.
   await page.evaluate(() => toHome())
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
-  await page.evaluate(() => {
+  const archiveRows = await page.evaluate(() => {
     const shell = document.createElement('div')
     shell.className = 'project-archive-shell'
     shell.innerHTML = '<div class="project-archive-groups" id="project-archive-groups">' +
@@ -717,8 +717,6 @@ try {
       '<section class="project-group" data-kind="短片"><div class="project-group-head"><span class="group-index">02</span><b>短片</b><span class="group-count">1 个项目</span></div><div class="project-group-grid">' +
       '<article class="project-card" data-kind="短片"><button class="pj"><span class="tag">创作中</span><b>另一类别项目</b><span class="mute">更新于今天</span></button></article></div></section></div>'
     document.querySelector('#pg').replaceChildren(shell)
-  })
-  const archiveRows = await page.evaluate(() => {
     const root = document.querySelector('#project-archive-groups')
     const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
     const film = groups.find(group => group.dataset.kind === '电影')
