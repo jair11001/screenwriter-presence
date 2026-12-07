@@ -5,7 +5,7 @@
   "category": "动画专项",
   "tier": "FIAPF A类（2026新体系）",
   "startYear": 1960,
-  "intro": "全球动画领域最具影响力的专业节展之一，涵盖长片、短片与学生作品。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "法国安纳西国际动画电影节1960年成为独立竞赛节展，是全球动画领域最具权威性的专业平台之一。水晶奖覆盖动画长片、短片、电视与委托制作、毕业作品及特别荣誉，节目还设动画纪录片、实验动画、沉浸式影像和回顾展。与普通电影节不同，安纳西把动画创作、技术研发和产业交易紧密连接：Mifa国际动画电影市场汇集制片公司、电视平台、发行商和项目开发团队，工作进展展示及大师班则直接面向创作者。它对动画作者的培养不仅通过奖项，也通过产业合作和教育交流实现。宫崎骏、今敏、米歇尔·欧斯洛、汤浅政明等动画作者的作品与安纳西的国际动画史相互映照。",
   "officialUrl": "https://www.annecyfestival.com/",
   "awards": [
     {
@@ -23,7 +23,8 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。"
+          "synopsis": "官方获奖页面未提供剧情简介。",
+          "status": "winner"
         },
         {
           "title": "A New Dawn",
@@ -33,7 +34,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Ball Face",
@@ -43,7 +45,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Because Today Is Saturday",
@@ -53,7 +56,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Blaise",
@@ -63,7 +67,8 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。"
+          "synopsis": "官方获奖页面未提供剧情简介。",
+          "status": "winner"
         },
         {
           "title": "Brave Cat",
@@ -73,7 +78,8 @@
           "country": "智利",
           "director": "Gabriel Osorio",
           "writer": "Gabriel Osorio",
-          "synopsis": "森林猫Kona踏上寻找失踪母亲的旅程，并与小狗和离群的熊结伴，在危险中学习信任。"
+          "synopsis": "森林猫Kona踏上寻找失踪母亲的旅程，并与小狗和离群的熊结伴，在危险中学习信任。",
+          "status": "winner"
         },
         {
           "title": "CORE DUMP",
@@ -83,7 +89,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Creation",
@@ -93,7 +100,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Decorado",
@@ -103,7 +111,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Dying Embers",
@@ -113,7 +122,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Eclosión",
@@ -123,7 +133,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Eco Beat",
@@ -133,7 +144,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Gently",
@@ -143,7 +155,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "God Is Shy",
@@ -155,7 +168,8 @@
           "country": "法国",
           "director": "Jocelyn Charles",
           "writer": "Jocelyn Charles",
-          "synopsis": "官方获奖页面未提供剧情简介。"
+          "synopsis": "官方获奖页面未提供剧情简介。",
+          "status": "winner"
         },
         {
           "title": "Hold It Together",
@@ -165,7 +179,8 @@
           "country": "冰岛、法国、比利时",
           "director": "Fan Sissoko",
           "writer": "Fan Sissoko",
-          "synopsis": "移民冰岛的年轻女性Neema每周去游泳池时，总觉得自己格格不入；她在努力保持自我时发现，孤独与悲伤并非只属于她一人。"
+          "synopsis": "移民冰岛的年轻女性Neema每周去游泳池时，总觉得自己格格不入；她在努力保持自我时发现，孤独与悲伤并非只属于她一人。",
+          "status": "winner"
         },
         {
           "title": "I Have a",
@@ -175,7 +190,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Into the Forest",
@@ -185,7 +201,8 @@
           "country": "瑞士",
           "director": "Antonin Niclass",
           "writer": "Cécile Vargaftig、Antonin Niclass",
-          "synopsis": "一只小猴子在静止的工作室里醒来，看到屏幕中的丛林后，与伙伴们用想象力创造自己的森林。"
+          "synopsis": "一只小猴子在静止的工作室里醒来，看到屏幕中的丛林后，与伙伴们用想象力创造自己的森林。",
+          "status": "winner"
         },
         {
           "title": "Iron Boy",
@@ -197,7 +214,8 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。"
+          "synopsis": "官方获奖页面未提供剧情简介。",
+          "status": "winner"
         },
         {
           "title": "My Bellyaching Skin",
@@ -207,7 +225,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Paper Trail",
@@ -217,7 +236,8 @@
           "country": "美国",
           "director": "Don Hertzfeldt",
           "writer": "Don Hertzfeldt",
-          "synopsis": "官方获奖页面未提供剧情简介。"
+          "synopsis": "官方获奖页面未提供剧情简介。",
+          "status": "winner"
         },
         {
           "title": "Piccolo Piccolo",
@@ -227,7 +247,8 @@
           "country": "法国、瑞士",
           "director": "Marta Gennari",
           "writer": "Marta Gennari",
-          "synopsis": "一只小老鼠想暂时摆脱烦恼，于是决定攀登一座很高的山。"
+          "synopsis": "一只小老鼠想暂时摆脱烦恼，于是决定攀登一座很高的山。",
+          "status": "winner"
         },
         {
           "title": "Please",
@@ -237,7 +258,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Song of the Storms",
@@ -247,7 +269,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Takopi’s Original Sin",
@@ -257,7 +280,8 @@
           "country": "日本",
           "director": "Shingo Natsume",
           "writer": "Shingo Natsume",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "The 12 Inch Pianist",
@@ -267,7 +291,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "The Broos",
@@ -277,7 +302,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "The Violinist",
@@ -288,7 +314,8 @@
           "country": "官方获奖页面未列",
           "director": "官方获奖页面未列",
           "writer": "官方获奖页面未列",
-          "synopsis": "官方获奖页面未提供剧情简介。"
+          "synopsis": "官方获奖页面未提供剧情简介。",
+          "status": "winner"
         },
         {
           "title": "Uka-uka",
@@ -298,7 +325,8 @@
           "country": "爱沙尼亚",
           "director": "Henri Veermäe",
           "writer": "Henri Veermäe",
-          "synopsis": "一个男孩在无聊中钻进汽车后备箱，出来时却已不再是原来的自己。"
+          "synopsis": "一个男孩在无聊中钻进汽车后备箱，出来时却已不再是原来的自己。",
+          "status": "winner"
         },
         {
           "title": "Unloved",
@@ -308,7 +336,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "Voooooo---Peeeeee---",
@@ -318,7 +347,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "You Are Not Part of the Cake",
@@ -328,7 +358,8 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         },
         {
           "title": "The Great Dreamscape",
@@ -338,15 +369,15 @@
           "country": "官方影片资料未单列",
           "director": "官方影片资料未单列",
           "writer": "官方影片资料未单列",
-          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。"
+          "synopsis": "官方获奖页面未提供剧情简介；本条仅记录获奖信息。",
+          "status": "winner"
         }
       ]
     }
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "2026届",
-    "note": "已录入长片、短片、TV与委托制作、毕业作品、沉浸式及特别奖项；获奖信息以官方年度奖项页为准，部分影片主创字段以官方影片页补充。"
+    "edition": "2026届"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "动画专项",

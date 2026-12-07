@@ -5,7 +5,7 @@
   "category": "国际综合竞赛",
   "tier": "FIAPF A类（2026新体系）",
   "startYear": 1997,
-  "intro": "波罗的海地区重要国际电影节，关注国际新片、类型电影与新锐作者。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "爱沙尼亚塔林黑夜电影节创办于1997年，是北欧地区具有国际竞赛资格的重要节展，也是波罗的海电影工业的关键平台。主竞赛以最佳影片和导演等荣誉为核心，节目覆盖剧情长片、短片、动画、儿童电影及地区电影；Just Film、动画电影节和行业平台Industry@Tallinn & Baltic构成伞状节展体系。它把国际新片、类型电影和波罗的海地区创作放在同一城市节庆中，既服务本地观众，也吸引大量国际制片、销售和媒体从业者。节展以十一月的北方冬夜为文化标识，选片强调类型多样和地理视野。其影响力主要体现在北欧与东欧电影的跨区域传播及地区产业网络的建设。",
   "officialUrl": "https://poff.ee/",
   "awards": [
     {
@@ -22,7 +22,8 @@
           "country": "墨西哥、秘鲁、瑞士",
           "director": "Enrica Perez",
           "writer": "Enrica Perez",
-          "synopsis": "1950年代利马，一所位于太平洋悬崖上的天主教女子寄宿学校里，虔诚的Ana因新同学Rebecca到来而开始面对欲望、信仰与纪律之间的冲突。"
+          "synopsis": "1950年代利马，一所位于太平洋悬崖上的天主教女子寄宿学校里，虔诚的Ana因新同学Rebecca到来而开始面对欲望、信仰与纪律之间的冲突。",
+          "status": "winner"
         },
         {
           "title": "A Job Well Done",
@@ -31,8 +32,8 @@
           ],
           "country": "瑞士",
           "director": "Fred Baillif",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审肯定影片对多条人物线索的编织，以及职业演员与非职业演员之间自然流畅的融合。"
+          "synopsis": "官方评审肯定影片对多条人物线索的编织，以及职业演员与非职业演员之间自然流畅的融合。",
+          "status": "winner"
         },
         {
           "title": "One Sweet Hour",
@@ -40,9 +41,8 @@
             "官方竞赛·最佳摄影（Owen McPolin）"
           ],
           "country": "爱尔兰",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审强调影片以平静的田园影像和黑白、色彩变化，表现人物内在情绪与疗愈过程。"
+          "synopsis": "官方评审强调影片以平静的田园影像和黑白、色彩变化，表现人物内在情绪与疗愈过程。",
+          "status": "winner"
         },
         {
           "title": "The Matriarch",
@@ -50,9 +50,9 @@
             "官方竞赛·最佳剧本（Alison Kuhn）"
           ],
           "country": "德国",
-          "director": "官方获奖公告未单列",
           "writer": "Alison Kuhn",
-          "synopsis": "影片进入一个较少被银幕呈现的社群，以细腻方式讨论母女关系、照护、残酷与生存规则之间的边界。"
+          "synopsis": "影片进入一个较少被银幕呈现的社群，以细腻方式讨论母女关系、照护、残酷与生存规则之间的边界。",
+          "status": "winner"
         },
         {
           "title": "The Assignment",
@@ -60,9 +60,8 @@
             "官方竞赛·最佳男演员（Mathisse De Sutter）"
           ],
           "country": "比利时、德国、荷兰",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审赞扬一位首次出演电影的年轻演员，以细腻表演呈现战后创伤与男性气质的复杂关系。"
+          "synopsis": "官方评审赞扬一位首次出演电影的年轻演员，以细腻表演呈现战后创伤与男性气质的复杂关系。",
+          "status": "winner"
         },
         {
           "title": "Caballé",
@@ -70,9 +69,8 @@
             "官方竞赛·最佳原创配乐及最佳艺术指导"
           ],
           "country": "西班牙、比利时",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审称影片围绕歌剧院构建完整的艺术世界，音乐与空间设计共同服务于人物与历史。"
+          "synopsis": "官方评审称影片围绕歌剧院构建完整的艺术世界，音乐与空间设计共同服务于人物与历史。",
+          "status": "winner"
         },
         {
           "title": "When She Hears the Bells",
@@ -82,7 +80,8 @@
           "country": "法国、德国、比利时",
           "director": "Chabname Zariab",
           "writer": "Chabname Zariab",
-          "synopsis": "官方评审称影片以充满张力的方式讲述抵抗与勇气，呈现一部规模与能量俱足的导演首作。"
+          "synopsis": "官方评审称影片以充满张力的方式讲述抵抗与勇气，呈现一部规模与能量俱足的导演首作。",
+          "status": "winner"
         },
         {
           "title": "Lionheart",
@@ -91,8 +90,8 @@
           ],
           "country": "丹麦",
           "director": "Nagieb Khaja",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审肯定影片对救赎与改变的描绘，以及演员群体所呈现的情感力量。"
+          "synopsis": "官方评审肯定影片对救赎与改变的描绘，以及演员群体所呈现的情感力量。",
+          "status": "winner"
         },
         {
           "title": "Exotic",
@@ -101,8 +100,8 @@
           ],
           "country": "波兰",
           "director": "Sonia Orlewicz-Zakrzewska",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审称影片以温柔、有人情味的方式带领观众进入一个独特的世界。"
+          "synopsis": "官方评审称影片以温柔、有人情味的方式带领观众进入一个独特的世界。",
+          "status": "winner"
         },
         {
           "title": "Oblivion",
@@ -111,8 +110,8 @@
           ],
           "country": "立陶宛",
           "director": "Danielius Minkevičius",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审肯定影片对家庭、缺席与面对过往秘密的细腻探索。"
+          "synopsis": "官方评审肯定影片对家庭、缺席与面对过往秘密的细腻探索。",
+          "status": "winner"
         },
         {
           "title": "One Month",
@@ -122,7 +121,8 @@
           "country": "保加利亚、罗马尼亚、西班牙",
           "director": "Maya Vitkova-Kosev",
           "writer": "Maya Vitkova-Kosev",
-          "synopsis": "官方评审赞赏影片以独特的视觉、音乐与叙事方式，温柔地描绘一个不愿被打扰的主人公。"
+          "synopsis": "官方评审赞赏影片以独特的视觉、音乐与叙事方式，温柔地描绘一个不愿被打扰的主人公。",
+          "status": "winner"
         },
         {
           "title": "The Great Family",
@@ -131,8 +131,8 @@
           ],
           "country": "墨西哥、意大利",
           "director": "Matías Meyer",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片以接近纪录片的现实主义方式，讲述一处本应拯救街头儿童的家庭空间如何逐渐成为控制与困境的迷宫。"
+          "synopsis": "影片以接近纪录片的现实主义方式，讲述一处本应拯救街头儿童的家庭空间如何逐渐成为控制与困境的迷宫。",
+          "status": "winner"
         },
         {
           "title": "Pop Pop",
@@ -142,7 +142,8 @@
           "country": "美国",
           "director": "Dylan Stephen Levers",
           "writer": "Dylan Stephen Levers",
-          "synopsis": "官方评审肯定影片以大胆、独立的视觉语言回应当代议题，在娱乐性与批判性之间形成鲜明表达。"
+          "synopsis": "官方评审肯定影片以大胆、独立的视觉语言回应当代议题，在娱乐性与批判性之间形成鲜明表达。",
+          "status": "winner"
         },
         {
           "title": "Night Vision",
@@ -151,8 +152,8 @@
           ],
           "country": "比利时",
           "director": "Christopher Yates",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审称影片以梦境、失落与被压抑的记忆为线索，结合视觉效果与中心人物表演，形成实验性的影像表达。"
+          "synopsis": "官方评审称影片以梦境、失落与被压抑的记忆为线索，结合视觉效果与中心人物表演，形成实验性的影像表达。",
+          "status": "winner"
         },
         {
           "title": "How to Divorce during the War",
@@ -162,7 +163,8 @@
           "country": "立陶宛、卢森堡、爱尔兰、捷克",
           "director": "Andrius Blaževičius",
           "writer": "Andrius Blaževičius",
-          "synopsis": "官方评审肯定影片在艰难处境中寻找幽默感，并以日常细节交织个人与政治。"
+          "synopsis": "官方评审肯定影片在艰难处境中寻找幽默感，并以日常细节交织个人与政治。",
+          "status": "winner"
         },
         {
           "title": "The Child",
@@ -171,8 +173,8 @@
           ],
           "country": "拉脱维亚、立陶宛",
           "director": "Linda Olte",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审强调导演以坚定而温和的视角跟随主人公，始终保持对人物的同理与理解。"
+          "synopsis": "官方评审强调导演以坚定而温和的视角跟随主人公，始终保持对人物的同理与理解。",
+          "status": "winner"
         },
         {
           "title": "Vesna",
@@ -180,9 +182,8 @@
             "波罗的海电影竞赛·最佳联合制片人奖"
           ],
           "country": "法国、立陶宛、爱沙尼亚",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审称影片以有力的影像呈现处境艰难的社群，记录在严酷环境中失去人性与等待春天的经验。"
+          "synopsis": "官方评审称影片以有力的影像呈现处境艰难的社群，记录在严酷环境中失去人性与等待春天的经验。",
+          "status": "winner"
         },
         {
           "title": "The War We Carry",
@@ -191,8 +192,8 @@
           ],
           "country": "丹麦",
           "director": "Kaspar Astrup Schröder",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片历时多年拍摄，跟随一个不断迁徙的家庭，在战争与流离中寻找安宁和可以耕种的土地。"
+          "synopsis": "影片历时多年拍摄，跟随一个不断迁徙的家庭，在战争与流离中寻找安宁和可以耕种的土地。",
+          "status": "winner"
         },
         {
           "title": "Child of Sinai",
@@ -200,9 +201,8 @@
             "Doc@PÖFF国际竞赛·最佳摄影（Loup Bureau）"
           ],
           "country": "埃及、法国",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审赞赏影片对光线、色彩、构图与广阔地景的运用，使景观成为叙事与人物经验的一部分。"
+          "synopsis": "官方评审赞赏影片对光线、色彩、构图与广阔地景的运用，使景观成为叙事与人物经验的一部分。",
+          "status": "winner"
         },
         {
           "title": "Father's House",
@@ -211,8 +211,8 @@
           ],
           "country": "丹麦",
           "director": "Adam Nielsen、Andreas Koefoed、Eva Mulvad",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片通过重演与表演，揭示操控、虐待与权力滥用如何侵蚀信任关系。"
+          "synopsis": "影片通过重演与表演，揭示操控、虐待与权力滥用如何侵蚀信任关系。",
+          "status": "winner"
         },
         {
           "title": "La Pietà",
@@ -221,18 +221,17 @@
           ],
           "country": "冰岛、立陶宛、西班牙",
           "director": "Pepe Andreu、Rafa Molés",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审称影片以诗意方式考古式地回望一个家庭及人类对自然的干预，摄影与声音构成一曲受伤地球的挽歌。"
+          "synopsis": "官方评审称影片以诗意方式考古式地回望一个家庭及人类对自然的干预，摄影与声音构成一曲受伤地球的挽歌。",
+          "status": "winner"
         },
         {
           "title": "Riga, My Love",
           "awards": [
             "Doc@PÖFF波罗的海竞赛·特别奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Karolina Peterson",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审将其描述为个人与政治大胆交汇的视觉日记，记录一位艺术家对归属感的追寻。"
+          "synopsis": "官方评审将其描述为个人与政治大胆交汇的视觉日记，记录一位艺术家对归属感的追寻。",
+          "status": "winner"
         },
         {
           "title": "White as Salt",
@@ -241,8 +240,8 @@
           ],
           "country": "土耳其",
           "director": "Murat Eroğlu",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审肯定影片对企业贪婪与环境损失之下人类尊严的富有同理心的呈现。"
+          "synopsis": "官方评审肯定影片对企业贪婪与环境损失之下人类尊严的富有同理心的呈现。",
+          "status": "winner"
         },
         {
           "title": "Princess",
@@ -251,8 +250,8 @@
           ],
           "country": "厄瓜多尔、墨西哥、阿根廷、秘鲁、玻利维亚",
           "director": "Christian Rojas",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审称影片以近距离观察和细腻动作，呈现自由、身份、平等与温柔的力量。"
+          "synopsis": "官方评审称影片以近距离观察和细腻动作，呈现自由、身份、平等与温柔的力量。",
+          "status": "winner"
         },
         {
           "title": "The Incomer",
@@ -262,7 +261,8 @@
           "country": "英国、爱尔兰",
           "director": "Louis Paxton",
           "writer": "Louis Paxton",
-          "synopsis": "一部围绕两名隐居岛民与一位不速之客展开的喜剧。"
+          "synopsis": "一部围绕两名隐居岛民与一位不速之客展开的喜剧。",
+          "status": "winner"
         },
         {
           "title": "No Paradise If You Are Killed by a Woman",
@@ -272,7 +272,7 @@
           "country": "挪威、伊拉克、阿联酋、瑞典",
           "director": "Halkawt Mustafa",
           "writer": "Halkawt Mustafa",
-          "synopsis": "官方获奖公告未提供剧情简介；本条记录自由世界奖获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Arrow for a Stone Heart",
@@ -281,8 +281,8 @@
           ],
           "country": "巴西",
           "director": "Luiza Calagian",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方评审肯定影片将宇宙观、社群与政治议题交织的表达。"
+          "synopsis": "官方评审肯定影片将宇宙观、社群与政治议题交织的表达。",
+          "status": "winner"
         },
         {
           "title": "If Only",
@@ -292,7 +292,8 @@
           "country": "比利时",
           "director": "Ada Güvenir",
           "writer": "Ada Güvenir",
-          "synopsis": "官方评审称影片以富有想象力的方式探索日常生活中的多重现实、幽默与矛盾。"
+          "synopsis": "官方评审称影片以富有想象力的方式探索日常生活中的多重现实、幽默与矛盾。",
+          "status": "winner"
         }
       ]
     }

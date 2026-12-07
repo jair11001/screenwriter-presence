@@ -5,7 +5,7 @@
   "category": "类型电影专项",
   "tier": "国际重要节展",
   "startYear": 2005,
-  "intro": "美国重要类型电影节展，聚焦奇幻、恐怖、科幻、动作与cult电影。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "美国奥斯汀Fantastic Fest创办于2005年，是以奇幻、恐怖、科幻、动作和邪典电影为核心的类型节展。它以观众社群和现场活动著称，除剧情长片、纪录片和短片放映外，还设置类型竞赛、观众奖、特别荣誉和具有现场表演属性的Fantastic Debates。节展选片强调大胆、惊奇和类型创新，常把新导演作品、国际类型电影与经典邪典片并置。与传统艺术电影节不同，Fantastic Fest重视观影现场的参与感和类型文化的社群属性，同时通过行业交流为独立类型片寻找发行机会。它在美国类型电影文化中具有鲜明辨识度，是观察恐怖、科幻和奇幻电影新趋势的重要场域。",
   "officialUrl": "https://fantasticfest.com/",
   "awards": [
     {
@@ -19,20 +19,16 @@
           "awards": [
             "Main Competition · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Luka Marčetić",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Roma Elastica",
           "awards": [
             "Main Competition · Best Director — Bertrand Mandico"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Bertrand Mandico",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Five More Minutes",
@@ -40,20 +36,16 @@
             "Main Competition · Special Mention",
             "Audience Award（按官方新闻稿转载文本记录，仍待直接官方页面核验）"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Javier Ruiz Caldera",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Adult Supervision",
           "awards": [
             "Next Wave · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Alex Schulman",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Sick",
@@ -61,120 +53,95 @@
             "Next Wave · Best Director — Agata Trzebuchowska",
             "Next Wave · Best Performance Special Mention — Konrad Karol、Katarzyna Lubik"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Agata Trzebuchowska",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Jollyface",
           "awards": [
             "Next Wave · Special Mention"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Justin Floyd",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Phreaker",
           "awards": [
             "Next Wave · Best Performance Special Mention — Cole Asher Phillips"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Ghost in the Cell",
           "awards": [
             "Horror · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Joko Anwar",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Bloody Tennis",
           "awards": [
             "Horror · Best Director — Nikias Chryssos"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Nikias Chryssos",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Cycle",
           "awards": [
             "Horror · Special Mention"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Jordan Downey",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Jimmy’s Custom Coffin",
           "awards": [
             "Fantastic Shorts · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "James P. Gannon",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Richard Goes on a Date",
           "awards": [
             "Fantastic Shorts · Best Actor — Richard Perez"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Johnny Frohman",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Bagman",
           "awards": [
             "Short Fuse · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Connor Gaston、Vaughn Gaston",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Sinkpisser",
           "awards": [
             "Shorts with Legs · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Connor Wiles",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Pre-Parenting",
           "awards": [
             "Drawn and Quartered · Best Picture"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Yu Yu",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Magician",
           "awards": [
             "Best WTF Short"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Joe Garber",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         }
       ],
       "otherAwards": [

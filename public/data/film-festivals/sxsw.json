@@ -5,7 +5,7 @@
   "category": "综合节展",
   "tier": "国际重要节展",
   "startYear": 1987,
-  "intro": "融合电影、电视、音乐与科技文化，强调新锐内容和跨媒介创新。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "美国西南偏南电影与电视节1987年在奥斯汀创办，最初以音乐活动为核心，随后扩展为电影、电视、互动科技和创意产业相互交织的综合文化节。电影与电视板块设叙事长片、纪录片、短片、剧集和沉浸式内容，奖项包括评审团、观众和表演类荣誉。它的独特性在于把电影首映与科技产品发布、音乐演出、行业论坛和创业网络放在同一周内，适合观察媒介融合和新型传播方式。节展重视年轻观众、独立制作和跨界叙事，作品往往在此获得社交媒体与产业关注。它不仅展示影片，也讨论电影内容如何进入流媒体、互动体验和新的商业模式。",
   "officialUrl": "https://www.sxsw.com/festivals/film/",
   "awards": [
     {
@@ -22,7 +22,8 @@
           "country": "美国",
           "director": "Graham Parkes",
           "writer": "Graham Parkes",
-          "synopsis": "一对拥有强烈吸引力的情侣逐渐发现，他们之间的化学反应会对外部世界产生巨大影响。"
+          "synopsis": "一对拥有强烈吸引力的情侣逐渐发现，他们之间的化学反应会对外部世界产生巨大影响。",
+          "status": "winner"
         },
         {
           "title": "The Snake",
@@ -30,9 +31,7 @@
             "叙事长片竞赛·评审团表演特别奖（Susan Kent）"
           ],
           "country": "爱尔兰",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Plantman & Blondie: A Dress Up Gang Film",
@@ -44,7 +43,8 @@
           "country": "美国",
           "director": "Robb Boardman",
           "writer": "Robb Boardman、Cory Loykasek、Donny Divianian、Frankie Quinones",
-          "synopsis": "一部以荒诞喜剧讨论社会孤立、邻里关系与人与自然联结的群像作品。"
+          "synopsis": "一部以荒诞喜剧讨论社会孤立、邻里关系与人与自然联结的群像作品。",
+          "status": "winner"
         },
         {
           "title": "Summer 2000: The X-Cetra Story",
@@ -53,8 +53,8 @@
           ],
           "country": "美国",
           "director": "Ayden Mayeri",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片追踪四位女性的关系与童年创造力，观察成长如何改变她们的友谊和自我认知。"
+          "synopsis": "影片追踪四位女性的关系与童年创造力，观察成长如何改变她们的友谊和自我认知。",
+          "status": "winner"
         },
         {
           "title": "The Last Critic",
@@ -63,8 +63,7 @@
           ],
           "country": "美国",
           "director": "Matty Wishnow",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Stormbound",
@@ -73,8 +72,7 @@
           ],
           "country": "美国",
           "director": "Miko Lim",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Over Your Dead Body",
@@ -84,7 +82,7 @@
           "country": "美国",
           "director": "Jorma Taccone",
           "writer": "Nick Kocher、Brian McElhaney",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "The Ascent",
@@ -93,8 +91,7 @@
           ],
           "country": "美国",
           "director": "Edward Drake、Scott Veltri、Francis Cronin",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Campeón Gabacho",
@@ -104,7 +101,7 @@
           "country": "墨西哥",
           "director": "Jonás Cuarón",
           "writer": "Jonás Cuarón、Aura Xilonen",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Ceremony",
@@ -114,7 +111,7 @@
           "country": "加拿大",
           "director": "Banchi Hanuse",
           "writer": "Banchi Hanuse",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Never After Dark",
@@ -124,27 +121,25 @@
           "country": "美国、日本",
           "director": "Dave Boyle",
           "writer": "Dave Boyle",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Daughters of the Forest",
           "awards": [
             "Visions·观众奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Otilia Portillo Padua",
           "writer": "Otilia Portillo Padua",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Mickey",
           "awards": [
             "Global·观众奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Dano García",
           "writer": "Dano García、Tonatiuh Israel",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Noah Kahan: Out of Body",
@@ -153,8 +148,7 @@
           ],
           "country": "美国",
           "director": "Nick Sweeney",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Cookie Queens",
@@ -163,8 +157,7 @@
           ],
           "country": "美国",
           "director": "Alysa Nahmias",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Souvenir",
@@ -174,7 +167,8 @@
           "country": "美国",
           "director": "Renée Marie Petropoulos",
           "writer": "Renée Marie Petropoulos",
-          "synopsis": "官方评审称影片以亲密视角处理爱情、信任与被观看的脆弱感。"
+          "synopsis": "官方评审称影片以亲密视角处理爱情、信任与被观看的脆弱感。",
+          "status": "winner"
         },
         {
           "title": "Supper",
@@ -184,7 +178,7 @@
           "country": "美国",
           "director": "Savannah Braswell",
           "writer": "Savannah Braswell",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "In The Morning Sun",
@@ -193,8 +187,8 @@
           ],
           "country": "菲律宾、美国",
           "director": "Serville Poblete",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片通过回乡经验呈现一个家庭的幽默、恐惧、失落与情感牵连。"
+          "synopsis": "影片通过回乡经验呈现一个家庭的幽默、恐惧、失落与情感牵连。",
+          "status": "winner"
         },
         {
           "title": "Eructation",
@@ -204,7 +198,7 @@
           "country": "美国",
           "director": "Victoria Trow",
           "writer": "Victoria Trow",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Paper Trail",
@@ -215,7 +209,8 @@
           "country": "美国",
           "director": "Don Hertzfeldt",
           "writer": "Don Hertzfeldt",
-          "synopsis": "影片从一张空白纸页出发，以手绘涂鸦记录一个人物的一生。"
+          "synopsis": "影片从一张空白纸页出发，以手绘涂鸦记录一个人物的一生。",
+          "status": "winner"
         },
         {
           "title": "Hag",
@@ -225,7 +220,7 @@
           "country": "英国",
           "director": "Anna Ginsburg",
           "writer": "Anna Ginsburg",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Tongue",
@@ -235,7 +230,7 @@
           "country": "韩国",
           "director": "Lim Da-seul",
           "writer": "Lim Da-seul",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Man Eating Pussy",
@@ -245,7 +240,7 @@
           "country": "美国",
           "director": "Emily Lawson",
           "writer": "Emily Lawson",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Forcefield of Love",
@@ -255,7 +250,7 @@
           "country": "美国",
           "director": "Liz Moskowitz、Riley Engemoen",
           "writer": "Liz Moskowitz、Riley Engemoen",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Stalin Boys",
@@ -264,8 +259,7 @@
           ],
           "country": "美国",
           "director": "Ora DeKornfeld、Bianca Giaever",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "We Were Here",
@@ -276,7 +270,8 @@
           "country": "印度",
           "director": "Pranav Bhasin",
           "writer": "Pranav Bhasin",
-          "synopsis": "官方评审称影片以简洁幽默的视角观察科技如何进入日常生活。"
+          "synopsis": "官方评审称影片以简洁幽默的视角观察科技如何进入日常生活。",
+          "status": "winner"
         },
         {
           "title": "I Got My Brother",
@@ -285,8 +280,7 @@
           ],
           "country": "美国",
           "director": "Victor K. Gabriel",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "The Seeing Eye Dog Who Saw Too Much",
@@ -296,7 +290,7 @@
           "country": "美国",
           "director": "Eric Jackowitz",
           "writer": "Eric Jackowitz",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Stages",
@@ -306,7 +300,7 @@
           "country": "美国",
           "director": "Ryan Booth",
           "writer": "Ryan Booth",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "The Peril at Pincer Point",
@@ -316,7 +310,7 @@
           "country": "美国",
           "director": "Jake Kuhn、Noah Stratton-Twine",
           "writer": "Jake Kuhn、Noah Stratton-Twine",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Body Proxy",
@@ -325,8 +319,7 @@
           ],
           "country": "美国",
           "director": "Danny Cannizzaro、Samantha Gorman",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "The Forgotten War",
@@ -336,7 +329,7 @@
           "country": "韩国、法国",
           "director": "Hayoun Kwon",
           "writer": "Hayoun Kwon",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "A Long Goodbye",
@@ -345,8 +338,7 @@
           ],
           "country": "比利时、荷兰、卢森堡",
           "director": "Kate Voet、Victor Maes",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         }
       ]
     }
