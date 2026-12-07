@@ -1,0 +1,172 @@
+/* Screenwriter Presence — canonical design tokens.
+   All shared UI colors, type, spacing and motion values live here.
+   Component-specific illustration/material values may remain locally scoped. */
+:root,
+:root[data-skin="dark"] {
+  color-scheme: dark;
+
+  /* Core palette: ink, oxblood, warm ivory and champagne */
+  --palette-ink-950: #171316;
+  --palette-ink-900: #20191e;
+  --palette-ink-850: #292027;
+  --palette-ink-800: #33262e;
+  --palette-ivory-100: #f5efe5;
+  --palette-ivory-200: #e9dfd2;
+  --palette-stone-400: #b7a9a2;
+  --palette-stone-500: #9b8c87;
+  --palette-burgundy-300: #b97885;
+  --palette-burgundy-500: #874657;
+  --palette-burgundy-600: #713546;
+  --palette-burgundy-700: #572735;
+  --palette-champagne-300: #dfc49a;
+  --palette-champagne-500: #c5a575;
+  --palette-mineral-400: #9bb0a3;
+  --palette-mineral-600: #718b7e;
+  --palette-danger: #d8897f;
+  --palette-success: #91b79d;
+  --palette-warning: #d9b77c;
+  --palette-info: #91adbf;
+
+  /* Semantic dark theme */
+  --color-canvas: var(--palette-ink-950);
+  --color-canvas-raised: var(--palette-ink-900);
+  --color-surface: var(--palette-ink-900);
+  --color-surface-raised: var(--palette-ink-850);
+  --color-surface-overlay: var(--palette-ink-800);
+  --color-text-primary: var(--palette-ivory-100);
+  --color-text-secondary: #c2b5ad;
+  --color-text-muted: #a2938d;
+  --color-border: rgba(197,165,117,.22);
+  --color-border-subtle: rgba(233,223,210,.11);
+  --color-brand: var(--palette-burgundy-500);
+  --color-brand-strong: var(--palette-burgundy-300);
+  --color-accent: var(--palette-champagne-500);
+  --color-accent-soft: var(--palette-champagne-300);
+  --color-success: var(--palette-success);
+  --color-danger: var(--palette-danger);
+  --color-warning: var(--palette-warning);
+  --color-info: var(--palette-info);
+  --color-screen: #eee8dc;
+  --color-screen-text: #30252a;
+
+  /* Backward-compatible semantic aliases */
+  --ink: var(--color-canvas);
+  --bg2: var(--color-canvas-raised);
+  --panel: var(--color-surface);
+  --panel2: var(--color-surface-raised);
+  --line: var(--color-border);
+  --line2: var(--color-border-subtle);
+  --tx: var(--color-text-primary);
+  --mute: var(--color-text-secondary);
+  --gold: var(--color-accent);
+  --gold2: var(--color-accent-soft);
+  --bad: var(--color-danger);
+  --ok: var(--color-success);
+  --screen: var(--color-screen);
+  --sc: var(--color-screen-text);
+
+  /* Type families */
+  --font-family-sans: "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  --font-family-serif: "Noto Serif SC", "Songti SC", serif;
+  --font-family-mono: "SFMono-Regular", Menlo, monospace;
+  --sans: var(--font-family-sans);
+  --serif: var(--font-family-serif);
+
+  /* Shared type scale */
+  --font-size-2xs: 9px;
+  --font-size-xs: 10px;
+  --font-size-sm: 11px;
+  --font-size-md: 12px;
+  --font-size-body-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-body-lg: 15px;
+  --font-size-lg: 16px;
+  --font-size-lg-plus: 16.5px;
+  --font-size-xl: 17px;
+  --font-size-2xl: 18px;
+  --font-size-2xl-plus: 19px;
+  --font-size-3xl: 20px;
+  --font-size-3xl-plus: 21px;
+  --font-size-4xl: 22px;
+  --font-size-4xl-plus: 23px;
+  --font-size-5xl: 24px;
+  --font-size-5xl-plus: 25px;
+  --font-size-6xl: 26px;
+  --font-size-7xl: 27px;
+  --font-size-8xl: 28px;
+  --font-size-display-sm: 34px;
+  --font-size-display-md: 42px;
+  --font-size-display-lg: 46px;
+  --font-size-watermark: 110px;
+  --font-size-fluid-label: clamp(11px,1.1vw,14px);
+  --font-size-fluid-body: clamp(12px,1vw,14px);
+  --font-size-fluid-reading: clamp(13px,1.08vw,15px);
+  --font-size-fluid-title: clamp(24px,2.3vw,32px);
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.3;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+  --line-height-reading: 1.9;
+
+  /* Shared shape, spacing and motion */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 9px;
+  --radius-pill: 999px;
+  --space-page: clamp(18px,4vw,54px);
+  --type-page-title: var(--font-size-fluid-title);
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --ease-spring: cubic-bezier(.2,1.2,.35,1);
+  --motion-fast: 160ms;
+  --motion-base: 260ms;
+
+  /* Special materials: deliberately independent from UI colors */
+  --trophy-gold-highlight: #fff2c9;
+  --trophy-gold-light: #e7c879;
+  --trophy-gold-mid: #b98b43;
+  --trophy-gold-shadow: #704c22;
+  --paper-grain-opacity: .12;
+  --film-overlay-opacity: .18;
+}
+
+:root[data-skin="paper"] {
+  color-scheme: light;
+  --color-canvas: #f0e9df;
+  --color-canvas-raised: #e8dfd4;
+  --color-surface: #fbf8f2;
+  --color-surface-raised: #f4eee5;
+  --color-surface-overlay: #eee5da;
+  --color-text-primary: #33252b;
+  --color-text-secondary: #66565d;
+  --color-text-muted: #806f74;
+  --color-border: rgba(87,39,53,.19);
+  --color-border-subtle: rgba(87,39,53,.11);
+  --color-brand: #713546;
+  --color-brand-strong: #874657;
+  --color-accent: #9a7951;
+  --color-accent-soft: #b18d62;
+  --color-success: #547b64;
+  --color-danger: #a84f4b;
+  --color-warning: #946c37;
+  --color-info: #55778d;
+  --color-screen: #fffdf8;
+  --color-screen-text: #33252b;
+}
+
+/* Shared component primitives use semantic tokens, never theme-specific literals. */
+:where(button, input, select, textarea) {
+  font-family: var(--font-family-sans);
+}
+:where(input, select, textarea, .in) {
+  color: var(--color-text-primary);
+}
+::selection {
+  color: var(--color-text-primary);
+  background: rgba(135,70,87,.28);
+}
