@@ -1632,9 +1632,9 @@ function sbLoad(project,doc){
 function openStoryboardHome(restore,route){
  clearTimeout(SB.timer);
  if(!restore){SB.projectId="";SB.docId="";SB.rev=0;SB.updatedAt=null;SB.shots=[];SB.mode="normal";SB.modeExplicit=false;SB.saving=false;SB.dirty=false;SB.inflight=null}
- var select=$("sb-project");select.innerHTML='<option value="">选择已有项目，或新建自定义项目</option><option value="__custom__">＋ 新建自定义项目（保存后命名）</option>';
+ var select=$("sb-project");select.innerHTML='<option value="">选择项目</option><option value="__custom__">＋ 新建自定义项目</option>';
  (ST.ps||[]).forEach(function(p){var o=document.createElement("option");o.value=p.id;o.textContent=p.title+" · "+p.type;select.insertBefore(o,select.querySelector('option[value="__custom__"]'))});
- $("sb-work").hidden=true;$("sb-layout-mode").value="normal";$("sb-layout-mode").disabled=false;SB.modeExplicit=false;sbStatus("选择已有项目，或新建自定义项目后开始创作");
+ $("sb-work").hidden=true;$("sb-layout-mode").value="normal";$("sb-layout-mode").disabled=false;SB.modeExplicit=false;sbStatus("选择项目与版本后开始创作");
  go("s-storyboard");
  if(restore&&route&&route.storyboardProjectId&&route.storyboardDocId){
   var project=(ST.ps||[]).find(function(p){return p.id===route.storyboardProjectId});
