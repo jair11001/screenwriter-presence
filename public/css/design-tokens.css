@@ -155,7 +155,7 @@
   --material-screen-shadow: 0 0 0 1px rgba(0,0,0,.32), 0 14px 34px rgba(0,0,0,.46), 0 0 82px rgba(223,184,94,.055);
   --material-vignette: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.075) 100%);
 
-  /* Cool paper stock and softly breathing celluloid light for the three primary work surfaces. */
+  /* Cool paper palette shared by the WebGL silk canvas and primary work surfaces. */
   --cold-paper-base: #ECEEF3;
   --cold-paper-raised: #e5eaec;
   --cold-paper-surface: #f7f9f9;
