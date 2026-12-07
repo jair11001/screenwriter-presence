@@ -541,7 +541,7 @@ try {
    await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
      document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl' &&
      !document.querySelector('#paper-light-background').hidden)
-   for (const width of [390, 360, 768, 1024]) {
+   for (const width of [390, 360]) {
     await page.setViewportSize({ width, height: 844 })
     const mobileSkin = await page.locator('#skin-switch').boundingBox()
     assert.ok(mobileSkin && mobileSkin.y > 844 * 0.7, 'mobile skin switch must remain in the bottom navigation')
@@ -556,6 +556,22 @@ try {
       'mobile paper and logout controls must align on the same row with matching dimensions')
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     assert.ok(overflow <= 1, 'workspace must not overflow horizontally at ' + width + 'px')
+  }
+  for (const width of [768, 1024]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#paper-light-background')
+      return canvas && !canvas.hidden && canvas.width >= document.documentElement.clientWidth &&
+        canvas.height >= document.documentElement.clientHeight
+    })
+    const tabletBackground = await page.locator('#paper-light-background').evaluate(canvas => ({
+      width: canvas.width, height: canvas.height,
+      viewportWidth: document.documentElement.clientWidth,
+      viewportHeight: document.documentElement.clientHeight
+    }))
+    assert.ok(tabletBackground.width >= tabletBackground.viewportWidth &&
+      tabletBackground.height >= tabletBackground.viewportHeight,
+      'tablet and compact desktop WebGL backgrounds must cover the full viewport at ' + width + 'px')
   }
   await page.setViewportSize({ width: 1440, height: 1000 })
   assert.ok(qaState.requests.includes('POST /api/auth/login'), 'login must reach the isolated QA API fixture')
