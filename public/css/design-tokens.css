@@ -155,70 +155,7 @@
   --material-screen-shadow: 0 0 0 1px rgba(0,0,0,.32), 0 14px 34px rgba(0,0,0,.46), 0 0 82px rgba(223,184,94,.055);
   --material-vignette: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.075) 100%);
 
-  /* Cool paper stock and softly breathing celluloid light for the three primary work surfaces. */
-  --cold-paper-base: #edf1f2;
-  --cold-paper-raised: #e5eaec;
-  --cold-paper-surface: #f7f9f9;
-  --cold-paper-text: #28343b;
-  --cold-paper-muted: #687780;
-  --cold-paper-brand: #8d7650;
-  --cold-paper-line: rgba(63,82,93,.2);
-  --cold-paper-line-soft: rgba(63,82,93,.11);
-  --cold-paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='190' viewBox='0 0 190 190'%3E%3Cfilter id='coldGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='41' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23coldGrain)' opacity='.28'/%3E%3C/svg%3E");
-  --cold-paper-edge: radial-gradient(ellipse at center, transparent 55%, rgba(72,91,101,.045) 78%, rgba(57,73,82,.105) 100%), linear-gradient(135deg, rgba(255,255,255,.56), transparent 32%, rgba(111,139,151,.035) 72%, rgba(255,255,255,.22));
-  --cold-film-leak: radial-gradient(ellipse 38% 28% at 5% 8%, rgba(198,132,73,.31), transparent 74%), radial-gradient(ellipse 42% 30% at 96% 14%, rgba(83,158,190,.29), transparent 74%), radial-gradient(ellipse 44% 32% at 88% 100%, rgba(190,139,83,.28), transparent 74%), radial-gradient(ellipse 36% 27% at 12% 92%, rgba(84,157,190,.29), transparent 74%);
-  --cold-paper-card: linear-gradient(145deg, rgba(255,255,255,.88), rgba(255,255,255,.42)), var(--cold-paper-surface);
-  --cold-paper-control: linear-gradient(180deg, rgba(255,255,255,.88), rgba(226,233,235,.72));
-}
-
-:root[data-skin="paper"] {
-  color-scheme: light;
-  --ui-color-scheme: light;
-  --color-canvas: #f7f6f1;
-  --color-canvas-raised: #efeee8;
-  --color-surface: #fffefa;
-  --color-surface-raised: #f8f7f2;
-  --color-surface-overlay: #eeece5;
-  --color-text-primary: #292a28;
-  --color-text-secondary: #5e5e58;
-  --color-text-muted: #85847d;
-  --color-border: rgba(154,116,46,.24);
-  --color-border-subtle: rgba(54,52,46,.10);
-  --color-brand: #9a742e;
-  --color-brand-strong: #79591f;
-  --color-accent: #b88b3b;
-  --color-accent-soft: #d3ad60;
-  --color-success: #547b64;
-  --color-danger: #b83b38;
-  --color-warning: #946c37;
-  --color-info: #55778d;
-  --color-screen: #fffefa;
-  --color-screen-text: #292a28;
-  --color-signal: #c8102e;
-  --color-action-primary: #292a28;
-  --color-action-primary-text: #faf9f5;
-  --color-action-primary-hover: #3c3d3a;
-  --color-action-primary-hover-text: #fffefa;
-
-  /* Lightbox material language: cotton stock, diffused light and quiet ink edges */
-  --material-grain-opacity: .016;
-  --material-base-line-opacity: .006;
-  --material-canvas-glow: radial-gradient(110% 82% at 50% -12%, rgba(255,255,255,.82), transparent 68%);
-  --material-workspace-glow: radial-gradient(95% 72% at 80% 0%, rgba(255,255,255,.72), transparent 68%), radial-gradient(75% 58% at 0% 100%, rgba(154,116,46,.025), transparent 72%);
-  --material-canvas-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='fiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045 .32' numOctaves='2' seed='29' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fiber)' opacity='.38'/%3E%3C/svg%3E");
-  --material-base-lines: repeating-linear-gradient(90deg, transparent 0, transparent 27px, rgba(51,42,35,.08) 28px, transparent 29px);
-  --material-card-surface: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.16)), var(--color-surface);
-  --material-edge-highlight: rgba(255,255,255,.96);
-  --material-edge-shadow: rgba(73,57,42,.12);
-  --material-rail-surface: rgba(248,247,242,.96);
-  --material-rail-shadow: 12px 0 36px rgba(54,45,35,.07);
-  --material-control-surface: linear-gradient(180deg, rgba(255,255,255,.78), rgba(239,236,228,.5));
-  --material-press-shadow: inset 0 1px 2px rgba(70,55,40,.12);
-  --material-screen-shadow: 0 0 0 1px rgba(82,68,49,.16), 0 14px 34px rgba(82,68,49,.14), 0 0 72px rgba(154,116,46,.045);
-  --material-vignette: radial-gradient(ellipse at center, transparent 62%, rgba(68,55,42,.035) 100%);
-}
-
-/* Shared component primitives use semantic tokens, never theme-specific literals. */
+  /* Shared component primitives use semantic tokens, never theme-specific literals. */
 :where(button, input, select, textarea) {
   font-family: var(--font-family-sans);
 }
@@ -228,4 +165,179 @@
 ::selection {
   color: var(--color-text-primary);
   background: rgba(223,184,94,.28);
+}
+/* Unified light & dark theme surface, glass, and selection state tokens */
+:root,
+:root[data-skin="light"],
+[data-theme="light"] {
+  color-scheme: light;
+  --ui-color-scheme: light;
+
+  --fallback-bg: #eceef3;
+  --sidebar-bg: rgba(250, 248, 244, 0.72);
+  --sidebar-border: rgba(28, 25, 23, 0.07);
+  --panel-bg: rgba(255, 255, 255, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.92);
+  --panel-shadow: 0 20px 50px -15px rgba(32, 26, 18, 0.07), 0 4px 16px -4px rgba(32, 26, 18, 0.03);
+  --subcard-bg: rgba(255, 255, 255, 0.65);
+  --subcard-hover: rgba(255, 255, 255, 0.96);
+  --subcard-border: rgba(214, 158, 62, 0.34);
+  --divider-color: rgba(28, 25, 23, 0.06);
+
+  --text-primary: #18181b;
+  --text-secondary: #6e6d6b;
+  --text-muted: #9a9895;
+  --accent-color: #b87414;
+
+  --btn-primary-bg: #1c1917;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #33291d;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.78);
+  --btn-secondary-border: rgba(28, 25, 23, 0.10);
+  --watermark-color: rgba(28, 25, 23, 0.045);
+
+  --selected-bg: linear-gradient(90deg, rgba(235, 173, 78, 0.22) 0%, rgba(248, 224, 178, 0.09) 100%);
+  --selected-border: rgba(184, 116, 20, 0.24);
+  --selected-inset: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 2px 8px -2px rgba(184, 116, 20, 0.14);
+  --selected-text: #9e610e;
+  --selected-bar: #c47d18;
+  --selected-bar-glow: 0 0 8px rgba(216, 150, 56, 0.38);
+
+  --color-canvas: transparent;
+  --color-canvas-raised: rgba(250, 248, 244, 0.76);
+  --color-surface: var(--panel-bg);
+  --color-surface-raised: var(--subcard-bg);
+  --color-surface-overlay: var(--subcard-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--subcard-border);
+  --color-border-subtle: var(--divider-color);
+  --color-brand: #b87414;
+  --color-brand-strong: #9e610e;
+  --color-accent: var(--accent-color);
+  --color-accent-soft: #9e610e;
+  --color-screen: #fffefa;
+  --color-screen-text: #18181b;
+  --color-signal: #c8102e;
+  --color-action-primary: var(--btn-primary-bg);
+  --color-action-primary-text: var(--btn-primary-text);
+  --color-action-primary-hover: var(--btn-primary-hover);
+  --color-action-primary-hover-text: var(--btn-primary-text);
+
+  --ink: var(--color-canvas);
+  --bg2: var(--color-canvas-raised);
+  --panel: var(--panel-bg);
+  --panel2: var(--subcard-bg);
+  --line: var(--sidebar-border);
+  --line2: var(--divider-color);
+  --tx: var(--text-primary);
+  --mute: var(--text-secondary);
+  --gold: var(--accent-color);
+  --gold2: var(--selected-text);
+  --screen: var(--color-screen);
+  --sc: var(--color-screen-text);
+
+  --material-grain-opacity: 0;
+  --material-base-line-opacity: 0;
+  --material-canvas-glow: none;
+  --material-workspace-glow: none;
+  --material-canvas-grain: none;
+  --material-base-lines: none;
+  --material-card-surface: var(--panel-bg);
+  --material-edge-highlight: rgba(255, 255, 255, 0.92);
+  --material-edge-shadow: rgba(32, 26, 18, 0.08);
+  --material-rail-surface: var(--sidebar-bg);
+  --material-rail-shadow: var(--panel-shadow);
+  --material-control-surface: var(--btn-secondary-bg);
+  --material-press-shadow: inset 0 1px 2px rgba(32, 26, 18, 0.12);
+  --material-screen-shadow: var(--panel-shadow);
+  --material-vignette: none;
+}
+
+:root[data-skin="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ui-color-scheme: dark;
+
+  --fallback-bg: #0a0b0e;
+  --sidebar-bg: rgba(13, 14, 18, 0.76);
+  --sidebar-border: rgba(255, 255, 255, 0.07);
+  --panel-bg: rgba(20, 22, 28, 0.68);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55), 0 4px 18px -2px rgba(0, 0, 0, 0.35);
+  --subcard-bg: rgba(32, 35, 44, 0.65);
+  --subcard-hover: rgba(42, 46, 58, 0.88);
+  --subcard-border: rgba(235, 173, 78, 0.25);
+  --divider-color: rgba(255, 255, 255, 0.07);
+
+  --text-primary: #f2efe9;
+  --text-secondary: #989ca6;
+  --text-muted: #666a73;
+  --accent-color: #eab054;
+
+  --btn-primary-bg: #d89638;
+  --btn-primary-text: #12100e;
+  --btn-primary-hover: #e6a649;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.06);
+  --btn-secondary-border: rgba(255, 255, 255, 0.10);
+  --watermark-color: rgba(255, 255, 255, 0.04);
+
+  --selected-bg: linear-gradient(90deg, rgba(221, 144, 50, 0.24) 0%, rgba(221, 144, 50, 0.05) 100%);
+  --selected-border: rgba(234, 176, 84, 0.28);
+  --selected-inset: inset 0 1px 0 rgba(251, 215, 149, 0.24), 0 4px 12px -2px rgba(0, 0, 0, 0.38);
+  --selected-text: #f3c472;
+  --selected-bar: #eab054;
+  --selected-bar-glow: 0 0 10px rgba(234, 176, 84, 0.48);
+
+  --color-canvas: transparent;
+  --color-canvas-raised: rgba(13, 14, 18, 0.76);
+  --color-surface: var(--panel-bg);
+  --color-surface-raised: var(--subcard-bg);
+  --color-surface-overlay: var(--subcard-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--subcard-border);
+  --color-border-subtle: var(--divider-color);
+  --color-brand: #d89638;
+  --color-brand-strong: #f3c472;
+  --color-accent: var(--accent-color);
+  --color-accent-soft: #f3c472;
+  --color-screen: #f8f6ef;
+  --color-screen-text: #18181b;
+  --color-signal: var(--palette-chinese-red);
+  --color-action-primary: var(--btn-primary-bg);
+  --color-action-primary-text: var(--btn-primary-text);
+  --color-action-primary-hover: var(--btn-primary-hover);
+  --color-action-primary-hover-text: var(--btn-primary-text);
+
+  --ink: var(--color-canvas);
+  --bg2: var(--color-canvas-raised);
+  --panel: var(--panel-bg);
+  --panel2: var(--subcard-bg);
+  --line: var(--sidebar-border);
+  --line2: var(--divider-color);
+  --tx: var(--text-primary);
+  --mute: var(--text-secondary);
+  --gold: var(--accent-color);
+  --gold2: var(--selected-text);
+  --screen: var(--color-screen);
+  --sc: var(--color-screen-text);
+
+  --material-grain-opacity: 0;
+  --material-base-line-opacity: 0;
+  --material-canvas-glow: none;
+  --material-workspace-glow: none;
+  --material-canvas-grain: none;
+  --material-base-lines: none;
+  --material-card-surface: var(--panel-bg);
+  --material-edge-highlight: rgba(251, 215, 149, 0.24);
+  --material-edge-shadow: rgba(0, 0, 0, 0.45);
+  --material-rail-surface: var(--sidebar-bg);
+  --material-rail-shadow: var(--panel-shadow);
+  --material-control-surface: var(--btn-secondary-bg);
+  --material-press-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  --material-screen-shadow: var(--panel-shadow);
+  --material-vignette: none;
 }
