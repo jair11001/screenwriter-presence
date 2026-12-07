@@ -1309,7 +1309,7 @@ try {
       await page.locator('.festival-name[data-festival-id="golden-rooster"]').click()
       await page.waitForSelector('#festival-content .festival-film-grid .festival-film', { timeout: 15_000 })
     }
-    for (const width of [390, 768, 1024, 1440]) {
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.waitForTimeout(100)
       const metrics = await page.locator(selector).evaluate(node => {
