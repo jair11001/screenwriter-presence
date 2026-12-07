@@ -1984,7 +1984,7 @@ $("asl").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;var p=
  if(k=="io")scn(p,0,v);else if(k=="tm")scn(p,2,v);else if(k=="lc")scn(p,1,v);else if(k=="c"||k=="t")p.textContent=v;else if(k=="b")p.textContent="（"+v+"）";
  else{if(curP()!==p)focusP(p);insText(v)}
  var ap=ST.ap;fixDoc();if(k!="a")focusP(p);else mark(p);ST.ap=ap;record(false);dirty();clearTimeout(tl);tl=setTimeout(scenes,300)};
-document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".it,.pj");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}document.documentElement.style.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3))});
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".it,.pj");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",e.clientX-r.left+"px");c.style.setProperty("--my",e.clientY-r.top+"px")}});
 /* ---------- v4：场次编号 / 真分页 / 页面管理 ----------
    场次号与页码都由排版实时计算，不写入存储；只有“手动分页”是文档内容（类型 pb）。
    页面按 A4 比例排版，整块下推：场景标题/人物/括号不会孤悬在页底，且各设备页数一致（整页等比缩放）。 */
