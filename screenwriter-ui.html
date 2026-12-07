@@ -59,7 +59,7 @@
 
 <section id="s-storyboard" hidden>
  <div class="sb-shell">
-  <header class="sb-head"><button class="btn" id="sb-back">← 返回工作台</button><div><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
+  <header class="sb-head"><div><h1>分镜头创作</h1></div><div class="sp"></div><span class="sb-status" id="sb-status">尚未选择项目</span></header>
   <div class="sb-setup">
    <div class="sb-field sb-project-choice"><select class="in" id="sb-project" aria-label="选择项目"><option value="">选择项目</option><option value="__custom__">＋ 新建自定义项目 · 保存后命名</option></select></div>
    <div class="sb-field sb-layout-choice"><select class="in" id="sb-layout-mode"><option value="normal">常规版</option><option value="industrial">工业版</option></select></div>
@@ -1651,7 +1651,7 @@ function openStoryboardHome(restore,route){
 function openStoryboardProject(project){if(!project)return;openStoryboardHome();var select=$("sb-project");select.value=project.id;$("sb-work").hidden=true;sbStatus("正在读取项目分镜头…");A().docs.list(project.id).then(function(docs){var doc=docs.filter(isStoryboardDoc).sort(function(a,b){return Date.parse(b.updatedAt||0)-Date.parse(a.updatedAt||0)})[0]||{id:"virtual-storyboard",name:"分镜头",materialType:"分镜头创作",kind:"storyboard",virtual:true};$("sb-work").hidden=false;return sbLoad(project,doc)}).catch(function(error){if(/PROJECT_LIMIT|项目数量上限|项目额度上限/.test(String(error&&error.message||error))){sbStatus("已达到项目额度上限");toast("已达到项目额度上限，需要删除旧项目后才能继续。");return}sbStatus("读取失败："+error.message);toast("项目分镜头打开失败："+error.message)})}
 $("sb-project").onchange=function(){if(this.value==="__custom__")sbStatus("开始创作后可先填写分镜头，点击保存时再为项目命名")};
 $("workspace-rail").addEventListener("click",function(e){var b=e.target.closest("[data-view]");if(!b)return;var v=b.dataset.view;if(v==="s-home")toHome();else if(v==="s-storyboard")openStoryboardHome();else if(v==="s-resources")openResources();else if(v==="s-production")openProduction();else if(v==="s-pitch")openPitch();else if(v==="s-submissions")openSubmissions();else if(v==="s-festivals")openFestivals();else if(v==="s-achievements")openAchievements();else if(v==="s-account")openAccount();else if(v==="s-admin"){if(ST.user&&ST.user.role==="admin")openAdminDashboard();else openAdminAccessHelp()}});
-$("sb-back").onclick=function(){clearTimeout(SB.timer);sbSave().then(function(ok){if(ok)toHome()})};
+
 $("sb-open").onclick=function(){
  var b=$("sb-open"),project=sbProject(),custom=$("sb-project").value==="__custom__",requestedMode=$("sb-layout-mode").value==="industrial"?"industrial":"normal",explicitMode=SB.modeExplicit;
  if(custom&&quotaIsFull()){showQuotaNotice();return}
