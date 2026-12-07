@@ -603,14 +603,16 @@ try {
     const main = card.querySelector('.library-card-main')
     const chinese = main.querySelector('b').getBoundingClientRect()
     const english = main.querySelector('small').getBoundingClientRect()
+    const cardWidth = card.getBoundingClientRect().width
+    const resultsWidth = card.parentElement.getBoundingClientRect().width
     return { display: getComputedStyle(main).display, chineseText: main.querySelector('b').textContent,
       englishText: main.querySelector('small').textContent, sameLine: Math.min(chinese.bottom,english.bottom)-Math.max(chinese.top,english.top)>0,
-      chineseFirst: chinese.left <= english.left, cardWidth: card.getBoundingClientRect().width }
+      chineseFirst: chinese.left <= english.left, cardWidth, resultsWidth, widthRatio: cardWidth / resultsWidth }
   })
   assert.equal(knowledgeTitleLayout.display, 'flex', 'film knowledge Chinese and English terms must use a horizontal title row')
   assert.ok(knowledgeTitleLayout.chineseText && knowledgeTitleLayout.englishText, 'film knowledge entry must retain both Chinese and English titles')
   assert.ok(knowledgeTitleLayout.sameLine && knowledgeTitleLayout.chineseFirst, 'Chinese title must precede English on the same line')
-  assert.ok(knowledgeTitleLayout.cardWidth <= 901, 'film knowledge entry cards must remain compact instead of spanning the full workspace')
+  assert.ok(knowledgeTitleLayout.widthRatio > 0.98, 'film knowledge entries must span the full available content width')
   await page.locator('[data-view="s-home"]').click()
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
 
