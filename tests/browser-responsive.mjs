@@ -1087,7 +1087,7 @@ try {
   assert.equal(await page.locator('#sb-rows .sb-shot-entry').last().locator('[aria-label="镜号"]').inputValue(), '01', 'shot numbering must restart at 01 for each scene')
   await page.setViewportSize({ width: 390, height: 844 })
   assert.equal(await page.locator('#sb-rows .sb-cell > span').count(), 0, 'mobile storyboard fields must omit repeated captions')
-  for (const width of [390, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 })
     assert.equal(await page.locator('#sb-back').count(),0,'storyboard must not render a duplicate return control at '+width+'px')
     const stripLayout = await page.locator('#sb-rows').evaluate(root => {
@@ -1239,6 +1239,8 @@ try {
 
   // Exercise every high-density workspace at phone, tablet and desktop widths.
   for (const [view, selector] of [
+    ['s-home', '#s-home'],
+    ['s-resources', '#s-resources'],
     ['s-production', '#s-production'],
     ['s-pitch', '#s-pitch'],
     ['s-storyboard', '#s-storyboard'],
