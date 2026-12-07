@@ -420,6 +420,7 @@ function loadLoginScriptLibrary(){
  return LOGIN_SCRIPT_LIBRARY_REQUEST;
 }
 var LOGIN_SCENE_TIMER=null;
+var LOGIN_PAPER_REVEAL_MS=800,LOGIN_PAPER_SETTLE_MS=180,LOGIN_POSTER_REVEAL_MS=2200,LOGIN_POSTER_TYPE_BUFFER_MS=700,LOGIN_TYPE_SPEED_FACTOR=4/3;
 function startLoginScene(){
  var box=$("typ"),title=$("login-film-title"),poster=$("login-film-poster");
  if(!box||!title)return;
@@ -434,12 +435,21 @@ function startLoginScene(){
   if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
   LOGIN_SCENE_TIMER=setTimeout(typeNext,delay);
  }
+ function revealPoster(){
+  if(!poster||!posterLoaded)return;
+  poster.hidden=false;poster.classList.remove("poster-reveal");void poster.offsetWidth;poster.classList.add("poster-reveal");
+  beginTyping(LOGIN_POSTER_REVEAL_MS+LOGIN_POSTER_TYPE_BUFFER_MS);
+ }
+ function schedulePaperOnlyTyping(){
+  beginTyping(LOGIN_PAPER_REVEAL_MS+LOGIN_PAPER_SETTLE_MS+700);
+ }
  if(poster){
   poster.onload=function(){
-   posterLoaded=true;poster.hidden=false;poster.classList.remove("poster-reveal");void poster.offsetWidth;poster.classList.add("poster-reveal");
-   beginTyping(1550);
+   posterLoaded=true;
+   if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
+   LOGIN_SCENE_TIMER=setTimeout(revealPoster,LOGIN_PAPER_REVEAL_MS+LOGIN_PAPER_SETTLE_MS);
   };
-  poster.onerror=function(){posterFailed=true;poster.hidden=true;beginTyping(900)};
+  poster.onerror=function(){posterFailed=true;poster.hidden=true;schedulePaperOnlyTyping()};
   if(posterFiles.length){
    poster.src="/fengmian/"+posterFiles[Math.floor(Math.random()*posterFiles.length)];
   }else{poster.removeAttribute("src");posterFailed=true}
@@ -464,15 +474,18 @@ function startLoginScene(){
    cursor=document.createElement("span");cursor.className="login-typing-caret";cursor.setAttribute("aria-hidden","true");task.node.appendChild(cursor);
    var pause=/[。！？；：]/.test(ch)?749+Math.floor(Math.random()*260):/[，、]/.test(ch)?375+Math.floor(Math.random()*160):/[“”‘’（）]/.test(ch)?216+Math.floor(Math.random()*116):65+Math.floor(Math.random()*39);
    if(/[。！？；：，、]/.test(ch)){rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}else if(!/\s/.test(ch)&&++rhythmCount>=rhythmPauseAt){pause+=150+Math.floor(Math.random()*130);rhythmCount=0;rhythmPauseAt=7+Math.floor(Math.random()*6)}
+   pause=Math.round(pause*LOGIN_TYPE_SPEED_FACTOR);
    LOGIN_SCENE_TIMER=setTimeout(typeNext,pause);return;
   }
   if(taskIndex===tasks.length-1){LOGIN_SCENE_TIMER=null;box.classList.remove("is-typing");return}
   removeCursor();taskIndex++;charIndex=0;chars=[];
-  LOGIN_SCENE_TIMER=setTimeout(typeNext,taskIndex===1?504:312);
+  LOGIN_SCENE_TIMER=setTimeout(typeNext,Math.round((taskIndex===1?504:312)*LOGIN_TYPE_SPEED_FACTOR));
  }
- if(!poster||posterFailed)beginTyping(900);
+ if(!poster||posterFailed)schedulePaperOnlyTyping();
  else if(posterLoaded||(poster.complete&&poster.naturalWidth>0)){
-  posterLoaded=true;poster.hidden=false;poster.classList.remove("poster-reveal");void poster.offsetWidth;poster.classList.add("poster-reveal");beginTyping(1550);
+  posterLoaded=true;
+  if(LOGIN_SCENE_TIMER!==null)clearTimeout(LOGIN_SCENE_TIMER);
+  LOGIN_SCENE_TIMER=setTimeout(revealPoster,LOGIN_PAPER_REVEAL_MS+LOGIN_PAPER_SETTLE_MS);
  }
 }
 var screenwritingLibraryData=null;
