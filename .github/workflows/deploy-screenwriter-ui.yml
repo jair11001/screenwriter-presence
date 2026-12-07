@@ -12,7 +12,7 @@ on:
       - scripts/build-static.mjs
       - scripts/check-ui.mjs
       - scripts/check-css-architecture.mjs
-      - scripts/check-paper-silk-background.mjs
+      - scripts/check-ambient-background.mjs
       - scripts/check-reference-data.mjs
       - scripts/submissions-weekly.mjs
       - scripts/festival-archive-weekly.mjs
@@ -90,7 +90,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Check frontend JavaScript syntax
-        run: node --check public/js/app.js && node --check public/js/platform.js && node --check public/js/paper-light-background.js && node --check scripts/build-static.mjs
+        run: node --check public/js/app.js && node --check public/js/platform.js && node --check scripts/check-ambient-background.mjs && node scripts/check-ambient-background.mjs && node --check scripts/build-static.mjs
 
       - name: Build the static interface
         run: npm run build
