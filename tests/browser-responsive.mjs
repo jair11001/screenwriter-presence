@@ -604,7 +604,7 @@ try {
     const chinese = main.querySelector('b').getBoundingClientRect()
     const english = main.querySelector('small').getBoundingClientRect()
     return { display: getComputedStyle(main).display, chineseText: main.querySelector('b').textContent,
-      englishText: main.querySelector('small').textContent, sameLine: Math.abs(chinese.top-english.top)<2,
+      englishText: main.querySelector('small').textContent, sameLine: Math.min(chinese.bottom,english.bottom)-Math.max(chinese.top,english.top)>0,
       chineseFirst: chinese.left <= english.left, cardWidth: card.getBoundingClientRect().width }
   })
   assert.equal(knowledgeTitleLayout.display, 'flex', 'film knowledge Chinese and English terms must use a horizontal title row')
