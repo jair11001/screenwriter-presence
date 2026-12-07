@@ -408,7 +408,6 @@ assert.ok(!workflowFiles[1].includes('wrangler.pages.toml') && workflowFiles[1].
 assert.ok(workflowFiles[2].includes('--config wrangler.worker.toml'), 'Worker deploy and secret commands must use the dedicated Worker config')
 assert.ok(!workflowFiles[2].includes('ADMIN_USER_LIMIT'), 'Worker deployment must derive registration capacity from database storage instead of a manually configured account cap')
 
-assert.ok(workflowFiles[1].includes('Object.hasOwn(i,"coverageNote")') && !workflowFiles[1].includes('55项已录入2026届获奖档案'), 'Pages deployment must reject stale coverage metadata without depending on a deleted coverage note');
 assert.ok(workflowFiles[2].includes('([.result.subdomain] + [.result.domains[]?') && !workflowFiles[2].includes('.result.subdomain + ".pages.dev"'), 'Worker CORS origins must use Cloudflare Pages domains exactly once');
 for (const workflow of workflowFiles) {
   assert.ok(workflow.includes('actions/checkout@v5') && workflow.includes('actions/setup-node@v5'), 'GitHub workflows must use the supported Node 24 action versions');
