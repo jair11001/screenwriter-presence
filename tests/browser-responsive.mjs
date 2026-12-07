@@ -596,6 +596,9 @@ try {
       typeAProjectCount: groupA?.querySelectorAll('.project-card').length || 0,
       groupsShareOneRowContainer: !!archiveRoot && !!groupA && !!groupB && groupA.parentElement === archiveRoot && groupB.parentElement === archiveRoot,
       renderedGroupKinds: groups.map(group => group.dataset.kind),
+      groupAParent: groupA?.parentElement?.outerHTML.slice(0, 1800),
+      groupBParent: groupB?.parentElement?.outerHTML.slice(0, 1800),
+      archiveRootCount: document.querySelectorAll('#project-archive-groups').length,
       renderedProjectKinds: [buttonA, buttonB].filter(Boolean).map(button => ({ id: button.dataset.o, type: button.dataset.type, group: button.closest('.project-group')?.dataset.kind })),
     }
   })
