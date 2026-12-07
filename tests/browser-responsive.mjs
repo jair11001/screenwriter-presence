@@ -298,12 +298,13 @@ try {
     const header = getComputedStyle(document.querySelector('.login-scene-meta'))
     const caret = getComputedStyle(document.querySelector('.login-typing-caret'))
     const title = getComputedStyle(document.querySelector('#login-film-title'))
-    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretColor: caret.backgroundColor }
+    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretBackground: caret.backgroundImage, caretWidth: caret.width }
   })
   assert.equal(loginHeaderAndCaret.headerWeight, '700', 'login screenplay header must be bold')
   assert.equal(loginHeaderAndCaret.titleWeight, '700', 'login screenplay title must be bold')
   assert.equal(loginHeaderAndCaret.headerColor, 'rgb(33, 29, 22)', 'login screenplay header must use a deep ink color')
-  assert.equal(loginHeaderAndCaret.caretColor, 'rgb(128, 80, 82)', 'typing caret must use a muted dark burgundy')
+  assert.match(loginHeaderAndCaret.caretBackground, /linear-gradient/, 'typing caret must use a layered dark red finish')
+  assert.equal(loginHeaderAndCaret.caretWidth, '3.5px', 'typing caret must be visibly thicker than a hairline')
   const typingRhythm = await page.evaluate(async () => {
     const root = document.querySelector('#typ')
     const baselineLength = root.textContent.length
