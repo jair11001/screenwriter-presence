@@ -588,10 +588,12 @@ try {
       historyGroupContainsUnknownTypes: groups.some(group => group.dataset.kind === '历史项目' &&
         group.querySelector('[data-o="qa-archive-type-a"],[data-o="qa-archive-type-b"]')),
       typeAProjectCount: groups.find(group => group.dataset.kind === '新型影像项目甲')?.querySelectorAll('.project-card').length || 0,
+      renderedGroupKinds: groups.map(group => group.dataset.kind),
+      renderedProjectKinds: Array.from(document.querySelectorAll('#project-archive-groups [data-o^="qa-archive-type-"]')).map(button => ({ id: button.dataset.o, type: button.dataset.type, group: button.closest('.project-group')?.dataset.kind })),
     }
   })
-  assert.equal(actualArchiveGrouping.typeAGroupCount, 1, 'same unknown project type must be grouped together')
-  assert.equal(actualArchiveGrouping.typeBGroupCount, 1, 'a different unknown project type must retain its own category row')
+  assert.equal(actualArchiveGrouping.typeAGroupCount, 1, 'same unknown project type must be grouped together; actual=' + JSON.stringify(actualArchiveGrouping))
+  assert.equal(actualArchiveGrouping.typeBGroupCount, 1, 'a different unknown project type must retain its own category row; actual=' + JSON.stringify(actualArchiveGrouping))
   assert.equal(actualArchiveGrouping.historyGroupContainsUnknownTypes, false, 'unknown project types must not be collapsed into historical projects')
   assert.equal(actualArchiveGrouping.typeAProjectCount, 2, 'all projects of the same unknown type must stay in their own category row')
   qaState.projects = []
