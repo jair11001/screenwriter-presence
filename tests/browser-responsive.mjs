@@ -196,6 +196,18 @@ try {
    await mobileEntryPage.waitForSelector('#site-intro', { timeout: 15_000 })
    await mobileEntryPage.locator('#site-intro').click({ position: { x: 24, y: 24 } })
   await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
+  await mobileEntryPage.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+    document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl', undefined, { timeout: 10_000 })
+  const mobileSilk = await mobileEntryPage.locator('#paper-light-background').evaluate(canvas => ({
+    visible: !canvas.hidden,
+    width: canvas.width,
+    height: canvas.height,
+    viewportWidth: document.documentElement.clientWidth,
+    viewportHeight: document.documentElement.clientHeight
+  }))
+  assert.equal(mobileSilk.visible, true, 'mobile login must use the same native WebGL background')
+  assert.ok(mobileSilk.width >= mobileSilk.viewportWidth && mobileSilk.height >= mobileSilk.viewportHeight,
+    'mobile WebGL backing buffer must cover the viewport')
   assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), true,
     'mobile login card must be immediately available')
   assert.equal(await mobileEntryPage.locator('.login-scene-left').isVisible(), false,
@@ -289,40 +301,41 @@ try {
   assert.doesNotMatch(loginPaperSurface.grainTexture, /baseFrequency=%27\.035/, 'paper must not use coarse, blotchy pulp noise')
   assert.ok(Number(loginPaperSurface.fiberOpacity) <= 0.21 && Number(loginPaperSurface.grainOpacity) >= 0.1 && Number(loginPaperSurface.grainOpacity) <= 0.13,
     'paper texture must remain subtle, dry and finely grained rather than mottled')
-  const filmLeak = await page.evaluate(() => {
+  await page.waitForFunction(() => document.body.classList.contains('paper-silk-active') &&
+    document.querySelector('#paper-light-background')?.dataset.renderer === 'webgl', undefined, { timeout: 10_000 })
+  const paperSilkSurface = await page.evaluate(() => {
+    const canvas = document.querySelector('#paper-light-background')
     const auth = document.querySelector('#s-auth')
-    const leak = getComputedStyle(auth, '::after')
+    const style = getComputedStyle(canvas)
     return {
-      background: leak.backgroundImage,
-      opacity: Number(leak.opacity),
-      blend: leak.mixBlendMode,
-      animation: leak.animationName,
-      duration: leak.animationDuration
+      active: document.body.classList.contains('paper-silk-active'),
+      visible: !canvas.hidden && style.display !== 'none',
+      renderer: canvas.dataset.renderer,
+      position: style.position,
+      zIndex: style.zIndex,
+      width: canvas.width,
+      height: canvas.height,
+      viewportWidth: document.documentElement.clientWidth,
+      viewportHeight: document.documentElement.clientHeight,
+      pixelRatio: Number(canvas.dataset.pixelRatio),
+      bodyBackground: getComputedStyle(document.body).backgroundColor,
+      authBackground: getComputedStyle(auth).backgroundColor
     }
   })
-  assert.match(filmLeak.background, /radial-gradient/i, 'film leak must render visible soft light pools')
-  assert.ok(filmLeak.opacity >= 0.3, 'film leak must retain enough opacity to be visible on the cold paper surface')
-  assert.equal(filmLeak.blend, 'normal', 'film leak must remain perceptible beneath the frosted paper and grain layers')
-  assert.equal(filmLeak.animation, 'coldFilmBreath', 'film leak must use its visible drifting animation')
-  assert.equal(filmLeak.duration, '18s', 'film leak must drift slowly as a restrained background texture')
+  assert.equal(paperSilkSurface.active, true, 'the login page must activate the shared paper silk surface')
+  assert.equal(paperSilkSurface.visible, true, 'the native WebGL background must be visible on the login page')
+  assert.equal(paperSilkSurface.renderer, 'webgl', 'the background must render through a real WebGL context')
+  assert.equal(paperSilkSurface.position, 'fixed', 'the background canvas must remain fixed to the viewport')
+  assert.equal(paperSilkSurface.zIndex, '-1', 'the background must remain behind all interactive page content')
+  assert.ok(paperSilkSurface.width >= paperSilkSurface.viewportWidth && paperSilkSurface.height >= paperSilkSurface.viewportHeight,
+    'the WebGL drawing buffer must cover the full viewport')
+  assert.ok(paperSilkSurface.pixelRatio > 0 && paperSilkSurface.pixelRatio <= 2, 'high-DPI rendering must be capped at two device pixels per CSS pixel')
+  assert.equal(paperSilkSurface.bodyBackground, 'rgb(236, 238, 243)', 'the WebGL base must be the requested cold paper white')
+  assert.equal(paperSilkSurface.authBackground, 'rgba(0, 0, 0, 0)', 'the login shell must not cover the WebGL layer with a second opaque background')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  const reducedFilmLeak = await page.evaluate(() => {
-    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
-    return { animation: leak.animationName, opacity: Number(leak.opacity) }
-  })
-  assert.equal(reducedFilmLeak.animation, 'none', 'reduced-motion preferences must disable movement')
-  assert.ok(reducedFilmLeak.opacity >= 0.6 && reducedFilmLeak.opacity <= 0.7, 'reduced-motion preferences must preserve the visible but softened static light leak')
+  await page.waitForFunction(() => document.querySelector('#paper-light-background')?.dataset.motion === 'reduced')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
-  const filmLeakMotionBefore = await page.evaluate(() => {
-    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
-    return leak.transform + '|' + leak.backgroundPosition
-  })
-  await page.waitForTimeout(900)
-  const filmLeakMotionAfter = await page.evaluate(() => {
-    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
-    return leak.transform + '|' + leak.backgroundPosition
-  })
-  assert.notEqual(filmLeakMotionAfter, filmLeakMotionBefore, 'film leak must visibly drift over time rather than merely declaring an animation name')
+  await page.waitForFunction(() => document.querySelector('#paper-light-background')?.dataset.motion === 'animated')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, undefined,  { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
