@@ -295,20 +295,24 @@ try {
   await page.waitForFunction(() => {
     const poster = document.querySelector('#login-film-poster')
     const typed = document.querySelector('#typ .login-screenplay-action')
-    return poster && !poster.hidden && poster.getAnimations().some(animation => animation.animationName === 'loginPosterReveal' && animation.playState === 'running') && typed && typed.textContent.length > 0
+    return poster && !poster.hidden && poster.getAnimations().some(animation => animation.animationName === 'loginPosterReveal') && typed && typed.textContent.length > 0
   }, { timeout: 10_000 })
   await page.waitForFunction(() => document.querySelector('#typ .login-typing-caret'), { timeout: 5_000 })
   const loginHeaderAndCaret = await page.evaluate(() => {
     const header = getComputedStyle(document.querySelector('.login-scene-meta'))
     const caret = getComputedStyle(document.querySelector('.login-typing-caret'))
     const title = getComputedStyle(document.querySelector('#login-film-title'))
-    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretBackground: caret.backgroundImage, caretWidth: caret.width }
+    const poster = getComputedStyle(document.querySelector('#login-film-poster'))
+    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretBackground: caret.backgroundColor, caretWidth: caret.width, caretAnimation: caret.animationDuration, posterAnimation: poster.animationDuration, posterTiming: poster.animationTimingFunction }
   })
   assert.equal(loginHeaderAndCaret.headerWeight, '700', 'login screenplay header must be bold')
   assert.equal(loginHeaderAndCaret.titleWeight, '700', 'login screenplay title must be bold')
   assert.equal(loginHeaderAndCaret.headerColor, 'rgb(33, 29, 22)', 'login screenplay header must use a deep ink color')
-  assert.match(loginHeaderAndCaret.caretBackground, /linear-gradient/, 'typing caret must use a layered dark red finish')
+  assert.equal(loginHeaderAndCaret.caretBackground, 'rgb(152, 45, 56)', 'typing caret must be a solid, crisp dark red block')
   assert.equal(loginHeaderAndCaret.caretWidth, '3.5px', 'typing caret must be visibly thicker than a hairline')
+  assert.equal(loginHeaderAndCaret.caretAnimation, '1.5s', 'typing caret must blink at a slower pace')
+  assert.equal(loginHeaderAndCaret.posterAnimation, '5.2s', 'poster reveal must use a longer, continuous fade')
+  assert.equal(loginHeaderAndCaret.posterTiming, 'linear', 'poster reveal must avoid stepped easing')
   const typingRhythm = await page.evaluate(async () => {
     const root = document.querySelector('#typ')
     const baselineLength = root.textContent.length
@@ -355,7 +359,7 @@ try {
    assert.ok(loginPoster.src.startsWith('/fengmian/'), 'login must load a real WebP poster from the fengmian asset directory')
    assert.notEqual(loginPoster.display, 'none', 'desktop login poster must not be hidden by CSS')
    assert.equal(loginPoster.visibility, 'visible', 'desktop login poster must remain visible')
-    assert.equal(loginPoster.animationDuration, '4s', 'poster must develop slowly and continuously over four seconds')
+    assert.equal(loginPoster.animationDuration, '5.2s', 'poster must develop through a longer, continuous fade')
    assert.ok(loginPoster.opacity >= 0.55 && loginPoster.opacity <= 0.57, 'desktop login poster must retain a subdued, aged-film print density')
    assert.ok(loginPoster.width > 100 && loginPoster.height >= loginPoster.panelHeight * 0.95, 'desktop login poster must cover the A4 page so the full poster composition can fade downward')
    assert.match(loginPoster.mask, /gradient/i, 'login poster must fade smoothly into the A4 paper')
