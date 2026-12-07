@@ -14,12 +14,16 @@ const [html, headerTemplate, redirects] = await Promise.all([
 
 const markup = html.replace(/<!--[\s\S]*?-->/g, '')
 const stylesheet = await readFile(resolve(root, 'public/css/app.css'), 'utf8')
+const applicationScript = await readFile(resolve(root, 'public/js/app.js'), 'utf8')
+const appScriptVersion = createHash('sha256').update(applicationScript).digest('hex').slice(0, 16)
+const publishedHtml = html.replace('/js/app.js?v=__APP_JS_VERSION__', '/js/app.js?v=' + appScriptVersion)
 if (!html.includes('<link rel="stylesheet" href="/css/app.css">') || /<style\b/i.test(html) || !stylesheet.trim()) {
   throw new Error('The product must use one non-empty external canonical stylesheet.')
 }
 const hashes = new Set()
 const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter((match) => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
+const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
 
 for (const match of inlineScripts) {
   hashes.add(createHash('sha256').update(match[2]).digest('base64'))
@@ -44,6 +48,7 @@ const requiredCacheRules = [
   '/data/production-templates.json',
   '/data/pitch-config.json',
   '/data/achievement-awards.json',
+  '/js/app.js',
 ]
 for (const path of requiredCacheRules) {
   if (!headerTemplate.includes(path + '\n  Cache-Control:')) {
@@ -63,8 +68,8 @@ if (!headers.includes('Content-Security-Policy:')) {
 if (redirects.trim().split(/\r?\n/).some(rule => /^\s*\/\*\s+\/index\.html\s+200\s*$/.test(rule))) {
   throw new Error('The Pages root route must not use a catch-all redirect that loops through /index.html.')
 }
-if (!html.trimStart().startsWith('<!DOCTYPE html>') || !inlineScripts.length) {
-  throw new Error('The sole HTML application source is invalid or has no inline application script.')
+if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.length || externalScripts.length !== 1 || externalScripts[0][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !applicationScript.trim()) {
+  throw new Error('The application must use exactly one non-empty external runtime at /js/app.js and no inline application script.')
 }
 if (/id=["']root["']|src=["']\/src\/main\.tsx["']|@vite\/client/i.test(markup)) {
   throw new Error('A secondary React/Vite application entry was found.')
@@ -73,12 +78,13 @@ if (/id=["']root["']|src=["']\/src\/main\.tsx["']|@vite\/client/i.test(markup)) 
 await rm(output, { recursive: true, force: true })
 await mkdir(output, { recursive: true })
 await Promise.all([
-  writeFile(resolve(output, 'index.html'), html),
+  writeFile(resolve(output, 'index.html'), publishedHtml),
   writeFile(resolve(output, '_headers'), headers),
   writeFile(resolve(output, '_redirects'), redirects),
 ])
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
+await cp(resolve(root, 'public/js'), resolve(output, 'js'), { recursive: true })
 await cp(resolve(root, 'public/fengmian'), resolve(output, 'fengmian'), { recursive: true })
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
@@ -179,7 +185,7 @@ for (const file of ['terms.html', 'privacy.html']) {
 }
 
 const builtHtml = await readFile(resolve(output, 'index.html'), 'utf8')
-if (builtHtml !== html) {
+if (builtHtml !== publishedHtml) {
   throw new Error('The Pages output must be an exact copy of screenwriter-ui.html.')
 }
 

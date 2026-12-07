@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import vm from 'node:vm'
 
-const html = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
+const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
+const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
+const appScript = appScriptSource
+const html = markup + '\n' + appScriptSource
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
@@ -33,8 +36,12 @@ assert.ok(registryMatch, 'the canonical project material template registry must 
 const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
 
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-assert.equal(scripts.length, 1, 'the product must have exactly one inline application script')
+const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
+const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
+assert.equal(inlineScripts.length, 0, 'the product must not embed the application runtime in HTML')
+assert.equal(externalScripts.length, 1, 'the product must load exactly one external application runtime')
+assert.equal(externalScripts[0][2], '/js/app.js?v=__APP_JS_VERSION__', 'the canonical runtime URL must carry the build-generated content fingerprint')
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
 assert.ok(css.includes(':root[data-skin="paper"]') && html.includes('切换到纸本皮肤'), 'the alternate paper skin must define a complete theme token set')
@@ -44,7 +51,7 @@ assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-p
 assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";'), 'leaving the workspace must cancel pending route transitions')
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
-new vm.Script(scripts[0][1], { filename: 'screenwriter-ui.html' })
+new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
   assert.ok(!html.includes(forbidden), 'production UI must not contain demo bypass: ' + forbidden)
@@ -106,6 +113,7 @@ assert.ok(html.includes('max="10"') && html.includes('邀请码（选填）'), '
 assert.ok(html.includes('rel="preconnect" href="https://fonts.googleapis.com"') && html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'), 'font origins must be preconnected before the external stylesheet request')
 const staticCacheHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
+assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/data/film-festivals-index.json\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'public reference data should avoid revalidation on every page visit')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
 assert.ok(!worker.includes('ADMIN_EMAILS'), 'administrator identity must not be a multi-email environment list')
@@ -120,7 +128,6 @@ assert.ok(html.includes('id="sb-version"') && html.includes('id="sb-history"') &
 assert.ok(html.includes('function workspaceHasMeaningfulContent(id)') && html.includes('WORKSPACE_SCROLL_POSITIONS') && html.includes('targetScroller.scrollTop=0'), 'workspace navigation must restore scroll only when meaningful user work exists and reset empty sections');
 assert.ok(html.includes('accept=".txt,.docx"') && html.includes('function docxHasNonTextParts(buffer)') && html.includes('仅支持 Word（DOCX）和纯文本（TXT）文件') && !html.includes('FDX/XML 文件解析失败'), 'script import must accept only plain TXT and text-only DOCX and reject embedded media');
 assert.ok(html.includes('function parsePlainScript(text,formatType)') && html.includes('SCRIPT_FORMATS[formatType]') && html.includes('model.unmappedLines') && html.includes('无法可靠归类，已留空'), 'script import must map text against the active format and leave unrecognized lines unmapped');
-const appScript = scripts[0][1]
 const parserStart = appScript.indexOf('function parsePlainScript(text,formatType){')
 const parserEnd = appScript.indexOf('function docxHasNonTextParts(buffer){', parserStart)
 assert.ok(parserStart >= 0 && parserEnd > parserStart, 'format-aware parser source must be extractable for focused tests')
