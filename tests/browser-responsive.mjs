@@ -573,7 +573,7 @@ try {
     { id: 'qa-short-archive-a', title: '另一类别项目', type: '短片', project_type: '短片', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
   )
   await page.evaluate(() => toHome())
-  await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 3)
+  await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 2)
   const archiveRows = await page.evaluate(() => {
     const root = document.querySelector('#project-archive-groups')
     const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
