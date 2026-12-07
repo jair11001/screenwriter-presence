@@ -247,7 +247,11 @@ try {
     window.ACHIEVEMENT_RECORDS_CACHE = null
     window.ACHIEVEMENT_RECORDS_CACHE_USER = null
   })
+  // Leave and re-enter the view so the persistence check forces a fresh server read.
+  await page.locator('[data-view="s-production"]').click()
+  await page.waitForSelector('#s-production:not([hidden])', { timeout: 20_000 })
   await page.locator('[data-view="s-achievements"]').click()
+  await page.waitForSelector('#s-achievements:not([hidden])', { timeout: 20_000 })
   await page.waitForFunction(() => document.querySelector('.achievement-trophy.is-lit .achievement-record')?.textContent.includes('《隔离测试作品》'), { timeout: 20_000 })
 
   for (const [view, selector] of [
