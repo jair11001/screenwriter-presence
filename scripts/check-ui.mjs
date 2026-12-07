@@ -425,7 +425,7 @@ assert.ok(html.includes('最近2个版本') && html.includes('每个专区保留
 assert.ok(worker.includes("const role='user'") && worker.includes("const role=user.role==='admin'&&user.email===PLATFORM_ADMIN_EMAIL?'admin':'user'") && worker.includes("account.role==='admin'&&account.email===PLATFORM_ADMIN_EMAIL?'admin':'user'"), 'administrator privileges must come only from the persisted database role, never from a public email address')
 console.log('UI source test passed: inline JavaScript parses and production auth, import, export, drafts, deletion and admin workflows are present.')
 
-assert.ok(css.includes('body>section{position:absolute;inset:0;') && !/(^|[},])\s*section\s*\{\s*position\s*:\s*absolute/i.test(css), 'only direct body-level application screens may be positioned as full-screen layers');
+assert.ok(css.includes('body>section{position:absolute;z-index:1;inset:0;') && !/(^|[},])\s*section\s*\{\s*position\s*:\s*absolute/i.test(css), 'only direct body-level application screens may be positioned as full-screen layers');
 assert.ok(css.includes('.workspace-page .resource-content{display:block;width:100%;min-width:0;') && !css.includes('.resource-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))'), 'library, submissions and festival roots must not inherit the legacy two-column grid');
 assert.ok(css.includes('.resource-content>section{') && !css.includes('.resource-content section{'), 'generic resource card styling must not leak into nested region and edition sections');
 assert.ok(html.includes('$("af").addEventListener("submit",async function(e){') && html.includes('form.setAttribute("aria-busy","true")') && html.includes('服务端未返回有效账户信息'), 'mobile login must use an explicit, observable submit lifecycle and validate the returned session');
