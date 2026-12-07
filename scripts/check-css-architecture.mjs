@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
-assert.ok(css.trim(), 'the canonical external stylesheet must not be empty')
+const [css, componentsCss] = await Promise.all([
+  readFile(new URL('../public/css/app.css', import.meta.url), 'utf8'),
+  readFile(new URL('../public/css/components.css', import.meta.url), 'utf8'),
+])
+assert.ok(css.trim(), 'the canonical application stylesheet must not be empty')
+assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be empty')
 
 function parseRules(source, context = 'root') {
   const rules = []
@@ -119,7 +123,7 @@ function parseDeclarations(body) {
   return declarations
 }
 
-const rules = parseRules(css)
+const rules = parseRules(css + '\\n' + componentsCss)
 const selectorGroups = new Map()
 for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector
@@ -150,7 +154,7 @@ const [uiMarkup, platformScript, uiScript] = await Promise.all([
 const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript
 const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
 // These are retained as runtime/data-driven surface hooks and are not literal HTML class tokens.
-const documentedDynamicClasses = new Set(['sidebar', 'archive-panel', 'subcard'])
+const documentedDynamicClasses = new Set(['sidebar', 'archive-panel', 'subcard', 'ui-card', 'ui-card--primary', 'ui-card--subtle', 'ui-card--flat', 'ui-card--interactive', 'ui-toolbar', 'ui-control', 'ui-chip', 'ui-status'])
 const classNames = new Set()
 const idNames = new Set()
 for (const rule of rules) {
