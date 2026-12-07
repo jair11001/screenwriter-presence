@@ -1629,3 +1629,135 @@ html[data-skin="light"]{background:#ECEEF3}
   opacity:1;
 }
 
+
+
+/* ---------- Complete light-theme coverage for every workspace module ---------- */
+:root[data-skin="light"]{
+  --line:#c9c4b9;
+  --line2:#d8d4ca;
+  --mute:#514e47;
+  --tx:#24221e;
+  --text:#24221e;
+  --gold:#865b19;
+  --gold2:#75490f;
+  --panel:#ffffff;
+  --panel2:#f3f1eb;
+  --ink:#e9e7e1;
+  --bg2:#f7f5ef;
+  --color-text-primary:#24221e;
+  --color-text-secondary:#514e47;
+  --color-text-muted:#625e56;
+  --color-border:#c9c4b9;
+  --color-border-subtle:#d8d4ca;
+}
+/* All non-script workspaces share the same readable paper-and-ink baseline. */
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin){
+  color:#24221e;
+}
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,th,td,label,legend,figcaption){
+  color:#292620;
+}
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(small,.mute,.muted,.hint,.help,.description,.subtitle,.meta,.note,.empty,.status-text){
+  color:#575249;
+}
+/* Storyboard: shot cards, scene separators, cells and setup controls. */
+:root[data-skin="light"] #s-storyboard :is(.sb-setup,.sb-work-head,.sb-shot,.sb-card,.sb-scene,.sb-cell,.sb-row,.sb-field,.sb-empty,.sb-status){
+  color:#292620;
+  background-color:#fff;
+  border-color:#c9c4b9;
+}
+:root[data-skin="light"] #s-storyboard :is(.sb-shot,.sb-card,.sb-scene){
+  box-shadow:0 5px 16px rgba(45,39,28,.065);
+}
+:root[data-skin="light"] #s-storyboard :is(.sb-shot,.sb-card,.sb-scene) :is(input,select,textarea){
+  color:#24221e;
+  background:#fff;
+  border-color:#bdb8ad;
+}
+:root[data-skin="light"] #s-storyboard .sb-shot :is(.sb-cell-label,.sb-label,.sb-index,.sb-drag-handle){
+  color:#625b50;
+}
+/* Production and pitch: template sheets, work areas, toolbars and nested materials. */
+:root[data-skin="light"] :is(#s-production,#s-pitch) :is(.production-toolbar,.pitch-toolbar,.production-sheet,.pitch-sheet,.wb-sheet-editor,.production-sheet-switch,.pitch-material-card,.production-card,.pitch-card,.wb-sheet,.wb-section,.wb-block,.wb-row,.wb-field,.wb-preview,.pitch-readonly,.production-empty,.pitch-empty){
+  color:#292620;
+  background:#fff;
+  border-color:#c9c4b9;
+  box-shadow:0 5px 18px rgba(45,39,28,.055);
+}
+:root[data-skin="light"] :is(#s-production,#s-pitch) :is(.production-toolbar,.pitch-toolbar,.production-sheet,.pitch-sheet,.wb-sheet-editor,.production-sheet-switch,.pitch-material-card,.production-card,.pitch-card,.wb-sheet,.wb-section,.wb-block,.wb-row,.wb-field,.wb-preview) :is(h1,h2,h3,h4,p,span,label,small,strong,em,dt,dd){
+  color:#38352f;
+}
+:root[data-skin="light"] :is(#s-production,#s-pitch) :is(.wb-sheet-editor,.pitch-material-card,.production-sheet,.pitch-sheet) :is(input,select,textarea,[contenteditable="true"]){
+  color:#24221e;
+  background:#fff;
+  border-color:#bdb8ad;
+}
+/* Submissions and festivals: listing cards, facts, filters and metadata. */
+:root[data-skin="light"] :is(#s-submissions,#s-festivals) :is(.submission-card,.submission-item,.submission-entry,.submission-detail,.submission-facts,.submission-meta,.festival-card,.festival-film,.festival-detail,.festival-detail-facts,.festival-edition-meta,.festival-card-meta,.festival-toolbar,.festival-search-wrap,.festival-region-tab,.festival-empty,.library-empty){
+  color:#292620;
+  background:#fff;
+  border-color:#c9c4b9;
+}
+:root[data-skin="light"] :is(#s-submissions,#s-festivals) :is(.submission-card,.submission-item,.submission-entry,.festival-card,.festival-film){
+  box-shadow:0 5px 18px rgba(45,39,28,.06);
+}
+:root[data-skin="light"] :is(#s-submissions,#s-festivals) :is(.submission-card,.submission-item,.submission-entry,.submission-detail,.festival-card,.festival-film,.festival-detail,.festival-detail-facts,.festival-edition-meta,.festival-card-meta) :is(h2,h3,h4,p,span,small,strong,label,dt,dd){
+  color:#38352f;
+}
+:root[data-skin="light"] :is(#s-submissions,#s-festivals) :is(.festival-region-tab:hover,.festival-region-tab.is-active,.submission-filter.is-active){
+  color:#75490f;
+  background:#eee3ce;
+  border-color:#b58a49;
+}
+/* Achievement cabinet: readable inactive trophies and their supporting labels. */
+:root[data-skin="light"] #s-achievements :is(.achievement-cabinet,.achievement-cabinet-intro,.achievement-group,.achievement-trophy,.achievement-unlit,.achievement-cabinet-foot){
+  color:#292620;
+  border-color:#c9c4b9;
+}
+:root[data-skin="light"] #s-achievements .achievement-trophy{
+  background:linear-gradient(155deg,#fff,#f3f1eb);
+  box-shadow:0 7px 20px rgba(45,39,28,.07);
+}
+:root[data-skin="light"] #s-achievements :is(.achievement-cabinet-intro,.achievement-group>header){
+  background:#f7f5ef;
+  border-color:#d0c8b9;
+}
+:root[data-skin="light"] #s-achievements :is(.achievement-group h2,.achievement-cabinet-intro p,.achievement-trophy>b,.achievement-trophy strong){
+  color:#75490f;
+}
+:root[data-skin="light"] #s-achievements :is(.achievement-trophy small,.achievement-cabinet-intro small,.achievement-cabinet-foot,.achievement-unlit){
+  color:#575249;
+}
+/* Account and admin: every data panel, quota block, table and status row. */
+:root[data-skin="light"] :is(#s-account,#s-admin) :is(.account-panel,.account-stat,.account-quota,.account-reward-step,.account-invite-code,.account-delete-panel,.admin-panel,.admin-card,.admin-stat,.admin-storage-panel,.admin-table,.admin-row,.admin-account-row,.admin-section){
+  color:#292620;
+  background:#fff;
+  border-color:#c9c4b9;
+  box-shadow:0 5px 16px rgba(45,39,28,.05);
+}
+:root[data-skin="light"] :is(#s-account,#s-admin) :is(.account-panel,.account-stat,.account-quota,.account-reward-step,.account-invite-code,.admin-panel,.admin-card,.admin-stat,.admin-storage-panel,.admin-table,.admin-row,.admin-account-row,.admin-section) :is(h2,h3,p,span,small,strong,label,dt,dd,th,td){
+  color:#38352f;
+}
+:root[data-skin="light"] :is(#s-account,#s-admin) :is(.account-details dt,.account-note,.account-panel p,.account-footer-note,.admin-note,.admin-muted){
+  color:#575249;
+}
+/* All workspace form controls, including controls rendered dynamically by module scripts. */
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(input,select,textarea,option){
+  color:#24221e;
+  background-color:#fff;
+  border-color:#bdb8ad;
+  color-scheme:light;
+}
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(input,textarea)::placeholder{
+  color:#716b61;
+  opacity:1;
+}
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(button:not(.pri),.btn:not(.pri),.chip,.tag,.status-pill){
+  color:#403b33;
+  border-color:#c5beb1;
+}
+:root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(button:not(.pri),.btn:not(.pri),.chip):hover{
+  color:#75490f;
+  background-color:#f3f1eb;
+  border-color:#a99572;
+}
