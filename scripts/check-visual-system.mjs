@@ -59,6 +59,7 @@ for (const role of ['.ui-button--primary','.ui-button--secondary','.ui-button--t
   assert.ok(components.includes(role), 'missing component role adapter ' + role)
 }
 assert.match(components, /:focus-visible[\s\S]{0,180}outline:\s*2px/, 'keyboard focus must have a visible outline')
+assert.doesNotMatch(app + components, /outline\\s*:\\s*(?:0|none)\\s*;/i, 'interactive controls must not suppress keyboard focus outlines')
 
 function luminance(hex) {
   const rgb = hex.replace('#','').match(/.{2}/g).map(v => parseInt(v,16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
