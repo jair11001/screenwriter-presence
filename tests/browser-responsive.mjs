@@ -689,7 +689,7 @@ try {
     await page.setViewportSize({ width, height: 900 })
     await page.evaluate(() => {
       const host = document.querySelector('#pg')
-      if (!host || document.querySelector('#project-archive-groups')) return
+      if (!host) throw new Error('project archive host must exist during responsive layout QA')
       const shell = document.createElement('div')
       shell.className = 'project-archive-shell'
       shell.innerHTML = '<div class="project-archive-groups" id="project-archive-groups">' +
