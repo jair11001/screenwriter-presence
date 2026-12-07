@@ -46,7 +46,7 @@ label{display:block;font-size:var(--font-size-md);color:var(--mute);margin:16px 
 .rail button.on,.rail button:hover{color:var(--gold2);background:rgba(207,174,114,.09)}
 .rail button[data-view].on::before{border-color:#8f2525;background:#8f2525;box-shadow:0 0 5px rgba(143,37,37,.55),inset 0 0 2px rgba(255,220,210,.35);animation:recordingPulse 1.8s ease-in-out infinite}
 .rail #skin-switch,.rail #lo{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
-.rail #skin-switch::before,.rail #lo::before{content:none!important;display:none!important}
+.rail #skin-switch::before,.rail #lo::before{content:none;display:none}
 @keyframes recordingPulse{0%,100%{opacity:.72;box-shadow:0 0 3px rgba(143,37,37,.35),inset 0 0 2px rgba(255,220,210,.2)}50%{opacity:1;box-shadow:0 0 8px rgba(143,37,37,.8),0 0 14px rgba(143,37,37,.22),inset 0 0 3px rgba(255,220,210,.45)}}
 .rail .sp{flex:1}
 body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace-open > #s-resources,body.workspace-open > #s-production,body.workspace-open > #s-pitch,body.workspace-open > #s-submissions,body.workspace-open > #s-festivals,body.workspace-open > #s-achievements,body.workspace-open > #s-account,body.workspace-open > #s-admin{margin-left:142px}
@@ -329,7 +329,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
  .resources-shell{padding:24px 14px 42px}.resources-top{grid-template-columns:1fr;gap:14px}.resources-top>div{grid-row:1}.resources-top>button{grid-row:2;justify-self:start}.resource-content{grid-template-columns:1fr}.shot-row{min-width:1080px}
  #s-edit .panel{max-height:65dvh;overflow:auto}
  #s-edit .panel .pb{overflow:auto;min-height:0}
- input,select,textarea,.in{font-size:16px!important}
+ input,select,textarea,.in{font-size:var(--font-size-lg)!important}
  button,.btn{touch-action:manipulation}
 }
 @media(max-width:420px){
@@ -529,7 +529,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .library-sources>summary::-webkit-details-marker{display:none}
 .library-sources-body{padding-top:10px}
 .library-sources-body p{margin:6px 0}
-.library-note,.library-caution{color:var(--mute)!important;font-size:10px!important;line-height:1.8}
+.library-note,.library-caution{color:var(--mute)!important;font-size:var(--font-size-xs)!important;line-height:1.8}
 .library-empty,.festival-empty{padding:22px;border:1px dashed var(--line2);border-radius:6px;color:var(--mute);font-size:var(--font-size-sm);text-align:center}
 .festival-editorial-intro{grid-template-columns:minmax(0,1fr) 220px}
 .festival-intro-index{display:flex;flex-direction:column;align-items:flex-start}
@@ -1431,7 +1431,7 @@ body.app-boot #skin-switch{display:none}
 #s-account .account-invite-code strong{font:500 var(--font-size-2xl) var(--serif);letter-spacing:.14em;color:var(--gold2)}
 #s-account .account-link-label{display:block;margin:6px 0}
 #s-account .account-link-row{display:flex;gap:9px;align-items:center}
-#s-account .account-link-row .in{min-width:0;flex:1;font-size:12px!important}
+#s-account .account-link-row .in{min-width:0;flex:1;font-size:var(--font-size-md)!important}
 #s-account .account-footer-note{margin:18px 2px 0;color:var(--mute);font-size:var(--font-size-md);line-height:1.8}
 #s-account .account-footer-note a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .rail #my-account-nav{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
@@ -1459,3 +1459,63 @@ body.app-boot #skin-switch{display:none}
 
 
 @keyframes loginPosterReveal{0%{opacity:0}100%{opacity:.56}}
+
+
+/* Premium palette application: shared controls and active states. */
+.btn.pri,
+.tb button.on {
+  color: var(--color-text-primary);
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+.btn.pri:hover {
+  color: var(--color-text-primary);
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+.rail button.on,
+.rail button:hover,
+.tabs button.on,
+.ptabs button.on {
+  color: var(--color-brand-strong);
+}
+.rail button.on,
+.rail button:hover {
+  background: color-mix(in srgb, var(--color-brand) 18%, transparent);
+}
+:root[data-skin="paper"] .btn.pri,
+:root[data-skin="paper"] .tb button.on {
+  color: #fffaf4;
+  background: var(--color-brand);
+  border-color: var(--color-brand);
+}
+:root[data-skin="paper"] .btn.pri:hover {
+  color: #fffaf4;
+  background: var(--color-brand-strong);
+  border-color: var(--color-brand-strong);
+}
+:root[data-skin="paper"] .rail button.on,
+:root[data-skin="paper"] .rail button:hover,
+:root[data-skin="paper"] .tabs button.on,
+:root[data-skin="paper"] .ptabs button.on,
+:root[data-skin="paper"] .gp,
+:root[data-skin="paper"] .tag,
+:root[data-skin="paper"] .gl2,
+:root[data-skin="paper"] .fd label {
+  color: var(--color-brand);
+}
+:root[data-skin="paper"] .rail button.on,
+:root[data-skin="paper"] .rail button:hover,
+:root[data-skin="paper"] .mt:hover,
+:root[data-skin="paper"] .mt.on {
+  background: color-mix(in srgb, var(--color-brand) 9%, white);
+}
+:root[data-skin="paper"] .in:focus,
+:root[data-skin="paper"] .btn:hover,
+:root[data-skin="paper"] .chip:hover,
+:root[data-skin="paper"] .add:hover {
+  border-color: var(--color-brand-strong);
+}
+:root[data-skin="paper"] .in::placeholder {
+  color: var(--color-text-muted);
+}
