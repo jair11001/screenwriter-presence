@@ -39,7 +39,7 @@ for (const match of eventHandlers) {
   if (value) hashes.add(createHash('sha256').update(value).digest('base64'))
 }
 
-const scriptSources = ["'self'"]
+const scriptSources = ["'self'", 'https://cdn.jsdelivr.net']
 if (eventHandlers.length) scriptSources.push("'unsafe-hashes'")
 for (const hash of hashes) scriptSources.push("'sha256-" + hash + "'")
 
@@ -91,6 +91,14 @@ await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: tru
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 await cp(resolve(root, 'public/js'), resolve(output, 'js'), { recursive: true })
 await cp(resolve(root, 'public/fengmian'), resolve(output, 'fengmian'), { recursive: true })
+const openingSource = resolve(root, 'public/kaichang')
+const openingFiles = (await readdir(openingSource)).filter(name => /^kaichang-\d+\.webp$/i.test(name)).sort((a, b) => Number(a.match(/(\d+)/)[1]) - Number(b.match(/(\d+)/)[1]))
+const expectedOpeningFiles = Array.from({ length: 38 }, (_, index) => `kaichang-${index + 1}.webp`)
+if (JSON.stringify(openingFiles) !== JSON.stringify(expectedOpeningFiles)) {
+  throw new Error('The opening animation requires all 38 kaichang-1.webp through kaichang-38.webp assets.')
+}
+await cp(openingSource, resolve(output, 'kaichang'), { recursive: true })
+await cp(resolve(root, 'kaichang.html'), resolve(output, 'kaichang.html'))
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
 await cp(resolve(root, 'public/og-image.svg'), resolve(output, 'og-image.svg'))

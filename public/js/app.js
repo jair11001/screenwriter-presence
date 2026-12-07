@@ -2103,7 +2103,7 @@ async function restoreWorkspaceRoute(){
  toHome();
 }
 function bootWorkspace(){
- var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot");
+ var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot"),intro=$("site-intro"),introFrame=$("site-intro-frame");
  async function connect(){
   retry.hidden=true;status.textContent="正在验证登录状态…";
   try{
@@ -2117,7 +2117,24 @@ function bootWorkspace(){
    retry.hidden=false;
   }
  }
- retry.onclick=connect;connect();
+ retry.onclick=connect;
+ if(!intro){connect();return}
+ var entered=false;
+ function enterLogin(){
+  if(entered)return;
+  entered=true;
+  intro.classList.add("is-leaving");
+  setTimeout(function(){intro.hidden=true;intro.remove();connect()},220);
+ }
+ intro.addEventListener("click",enterLogin);
+ intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();enterLogin()}});
+ intro.addEventListener("pointermove",function(e){
+  if(introFrame&&introFrame.contentWindow)introFrame.contentWindow.postMessage({type:"intro-pointer",x:(e.clientX/window.innerWidth)*2-1,y:-((e.clientY/window.innerHeight)*2-1)},location.origin);
+ });
+ intro.addEventListener("pointerleave",function(){
+  if(introFrame&&introFrame.contentWindow)introFrame.contentWindow.postMessage({type:"intro-pointer-leave"},location.origin);
+ });
+ intro.focus({preventScroll:true});
 }
 
 function flushPendingSaves(options){
