@@ -586,12 +586,18 @@ try {
     const film = groups.find(group => group.dataset.kind === '电影')
     const short = groups.find(group => group.dataset.kind === '短片')
     const filmCards = Array.from(film.querySelectorAll('.project-card')).map(node => node.getBoundingClientRect())
+    const groupGrid = film.querySelector('.project-group-grid')
     return { rootDirection: getComputedStyle(root).flexDirection, groupDisplay: getComputedStyle(film).display,
-      filmCardCount: filmCards.length, filmCardsShareRow: filmCards.length >= 2 && Math.abs(filmCards[0].top-filmCards[1].top)<2,
+      groupGridColumn: getComputedStyle(film).gridColumn, cardsDirection: getComputedStyle(groupGrid).flexDirection,
+      cardsWrap: getComputedStyle(groupGrid).flexWrap, filmCardCount: filmCards.length,
+      filmCardsShareRow: filmCards.length >= 2 && Math.abs(filmCards[0].top-filmCards[1].top)<2,
       categoriesHaveSeparateRows: Math.abs(film.getBoundingClientRect().top-short.getBoundingClientRect().top)>2 }
   })
   assert.equal(archiveRows.rootDirection, 'column', 'project archive categories must use one authoritative vertical flow')
   assert.equal(archiveRows.groupDisplay, 'grid', 'each project category must render as one aligned row')
+  assert.equal(archiveRows.groupGridColumn, '1 / -1', 'each category group must occupy its own full archive row')
+  assert.equal(archiveRows.cardsDirection, 'row', 'projects within a category must flow horizontally')
+  assert.equal(archiveRows.cardsWrap, 'nowrap', 'projects in one category must never wrap into another visual row')
   assert.ok(archiveRows.filmCardCount >= 2 && archiveRows.filmCardsShareRow, 'projects in the same category must share one horizontal row')
   assert.ok(archiveRows.categoriesHaveSeparateRows, 'different project categories must never occupy the same row')
 
