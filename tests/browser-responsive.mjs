@@ -589,6 +589,25 @@ try {
   assert.ok(archiveRows.filmCardCount >= 2 && archiveRows.filmCardsShareRow, 'projects in the same category must share one horizontal row')
   assert.ok(archiveRows.categoriesHaveSeparateRows, 'different project categories must never occupy the same row')
 
+  // Film knowledge titles must show Chinese first and English on the same compact row.
+  await page.locator('[data-view="s-resources"]').click()
+  await page.waitForSelector('#s-resources:not([hidden])', { timeout: 5_000 })
+  await page.waitForSelector('.film-knowledge-entry', { timeout: 10_000 })
+  const knowledgeTitleLayout = await page.locator('.film-knowledge-entry').first().evaluate(card => {
+    const main = card.querySelector('.library-card-main')
+    const chinese = main.querySelector('b').getBoundingClientRect()
+    const english = main.querySelector('small').getBoundingClientRect()
+    return { display: getComputedStyle(main).display, chineseText: main.querySelector('b').textContent,
+      englishText: main.querySelector('small').textContent, sameLine: Math.abs(chinese.top-english.top)<2,
+      chineseFirst: chinese.left <= english.left, cardWidth: card.getBoundingClientRect().width }
+  })
+  assert.equal(knowledgeTitleLayout.display, 'flex', 'film knowledge Chinese and English terms must use a horizontal title row')
+  assert.ok(knowledgeTitleLayout.chineseText && knowledgeTitleLayout.englishText, 'film knowledge entry must retain both Chinese and English titles')
+  assert.ok(knowledgeTitleLayout.sameLine && knowledgeTitleLayout.chineseFirst, 'Chinese title must precede English on the same line')
+  assert.ok(knowledgeTitleLayout.cardWidth <= 901, 'film knowledge entry cards must remain compact instead of spanning the full workspace')
+  await page.locator('[data-view="s-home"]').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
+
   // A storyboard project opens directly in the storyboard workspace.
   qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
     project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),
