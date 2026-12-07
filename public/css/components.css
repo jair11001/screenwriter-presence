@@ -127,7 +127,8 @@
   cursor:not-allowed;
 }
 
-/* Workspace modules share surface physics without flattening their own material identity. */
+/* Theme-aware surfaces and workspace compatibility adapters.
+   Workspace modules share surface physics without flattening their own material identity. */
 :is(
  #s-home .archive-panel,#s-home .project-archive-shell,#s-home .project-card .pj,#s-home .subcard,#s-home .it,
  #s-resources .resource-content article,#s-resources .library-policy-card,#s-resources .library-book,#s-resources .library-writer,#s-resources .library-sample,#s-resources .library-module-card,#s-resources .film-knowledge-entry,
