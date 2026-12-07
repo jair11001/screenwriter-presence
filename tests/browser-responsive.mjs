@@ -964,8 +964,8 @@ try {
   // The rebuilt paper skin must cover the writing canvas, not just recolor a few
   // shell panels; mobile template labels must have deliberate separation.
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
-  const paperCanvas = await page.locator('#s-edit .paper').evaluate(node => getComputedStyle(node).backgroundColor)
-  assert.equal(paperCanvas, 'rgb(255, 255, 255)', 'paper skin must provide a clean white writing surface')
+  const paperPageSurface = await page.locator('#pgs .sheet').first().evaluate(node => getComputedStyle(node).backgroundImage)
+  assert.match(paperPageSurface, /linear-gradient/, 'paper skin must render the A4 writing page with its dedicated paper surface')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.setViewportSize({ width: 390, height: 844 })
   const mobileScriptLayout = await page.locator('#s-edit .paper.script').evaluate(node => {
