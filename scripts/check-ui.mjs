@@ -4,10 +4,12 @@ import vm from 'node:vm'
 
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
+const stateScriptSource = await readFile(new URL('../public/js/state.js', import.meta.url), 'utf8')
 const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
 const platformScript = platformScriptSource
+const stateScript = stateScriptSource
 const appScript = appScriptSource
-const html = markup + '\n' + platformScriptSource + '\n' + appScriptSource
+const html = markup + '\n' + platformScriptSource + '\n' + stateScriptSource + '\n' + appScriptSource
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
@@ -42,9 +44,10 @@ const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
 assert.equal(inlineScripts.length, 0, 'the product must not embed the application runtime in HTML')
-assert.equal(externalScripts.length, 2, 'the product must load the platform adapter and UI runtime as separate external assets')
+assert.equal(externalScripts.length, 3, 'the product must load platform, state and UI runtimes as separate external assets')
 assert.equal(externalScripts[0][2], '/js/platform.js?v=__PLATFORM_JS_VERSION__', 'the platform adapter URL must carry its build-generated content fingerprint')
-assert.equal(externalScripts[1][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[1][2], '/js/state.js?v=__STATE_JS_VERSION__', 'the shared state URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[2][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
 assert.ok(css.includes(':root[data-skin="paper"]') && html.includes('切换到纸本皮肤'), 'the alternate paper skin must define a complete theme token set')
@@ -55,6 +58,7 @@ assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.c
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
+new vm.Script(stateScriptSource, { filename: 'public/js/state.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
 for (const forbidden of ['MOCK API', 'demo@x.com', '任意邮箱 + 任意密码', 'id="dev"']) {
@@ -119,6 +123,7 @@ const staticCacheHeaders = await readFile(new URL('../public/_headers', import.m
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
 assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/js/platform.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('platformScriptVersion'), 'the fingerprinted platform adapter must use an immutable cache policy tied to its content hash')
+assert.ok(staticCacheHeaders.includes('/js/state.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('stateScriptVersion'), 'the fingerprinted shared state model must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/data/film-festivals-index.json\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'public reference data should avoid revalidation on every page visit')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
 assert.ok(!worker.includes('ADMIN_EMAILS'), 'administrator identity must not be a multi-email environment list')
