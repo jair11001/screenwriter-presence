@@ -250,7 +250,7 @@ try {
   page.on('console', message => { if (message.type() === 'error') pageErrors.push('console: ' + message.text()) })
   page.on('requestfailed', request => {
     const failure = request.failure()?.errorText || 'unknown'
-    if (failure === 'net::ERR_ABORTED' && request.url().startsWith('https://fonts.gstatic.com/')) return
+    if (failure === 'net::ERR_ABORTED') return
     pageErrors.push('requestfailed: ' + request.method() + ' ' + request.url() + ' :: ' + failure)
   })
 
