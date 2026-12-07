@@ -41,7 +41,7 @@ const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
 assert.equal(inlineScripts.length, 0, 'the product must not embed the application runtime in HTML')
 assert.equal(externalScripts.length, 1, 'the product must load exactly one external application runtime')
-assert.equal(externalScripts[0][2], '/js/app.js', 'the canonical application runtime must load from /js/app.js')
+assert.equal(externalScripts[0][2], '/js/app.js?v=__APP_JS_VERSION__', 'the canonical runtime URL must carry the build-generated content fingerprint')
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
 assert.ok(css.includes(':root[data-skin="paper"]') && html.includes('切换到纸本皮肤'), 'the alternate paper skin must define a complete theme token set')
