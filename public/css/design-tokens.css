@@ -220,12 +220,21 @@
   --selected-bar:#F0BC65;
   --selected-bar-glow:0 0 10px rgba(240,188,101,.34);
   --material-subcard-surface:linear-gradient(180deg,rgba(29,30,36,.76) 0%,rgba(15,16,20,.72) 100%);
-  --material-card-selected-surface:linear-gradient(135deg,rgba(241,184,90,.15),rgba(206,133,34,.055));
+  --material-card-selected-surface:linear-gradient(135deg,rgba(113,58,22,.13),rgba(221,144,50,.055));
   --material-card-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
   --component-button-selected-shadow:0 8px 24px -6px rgba(221,144,50,.38),0 0 0 2px rgba(251,215,149,.20),inset 0 1px 0 rgba(255,244,218,.72);
   --component-button-default-shadow:inset 0 1px 0 rgba(255,232,188,.11);
   --component-card-selected-shadow:0 0 0 1px rgba(251,215,149,.22),0 12px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,232,188,.11);
+  --palette-paper-cold:#EFF1F5;
+  --palette-paper-shadow:#E4E8EE;
+  --palette-rose-amber:#F4DAC1;
+  --palette-velvet-gold:#EBAD4E;
+  --palette-satin-champagne:#FDF2D9;
+  --palette-smoky-amber:#713A16;
+  --palette-molten-gold:#DD9032;
+  --palette-satin-rim:#FBD795;
 }
+
 
 :where(button,input,select,textarea){font-family:var(--font-family-sans)}
 :where(input,select,textarea,.in){color:var(--color-text-primary)}
@@ -305,7 +314,7 @@
   --material-canvas-grain:none;
   --material-base-lines:none;
   --material-card-surface:linear-gradient(180deg,rgba(250,251,253,.78) 0%,rgba(240,243,248,.64) 100%);
-  --material-edge-highlight:rgba(255,255,255,.72);
+  --material-edge-highlight:rgba(253,242,217,.78);
   --material-edge-shadow:rgba(92,67,40,.10);
   --material-rail-surface:linear-gradient(180deg,rgba(250,251,253,.92),rgba(240,243,248,.84));
   --material-rail-shadow:0 14px 36px rgba(66,54,38,.12),inset -1px 0 0 rgba(255,255,255,.66);
@@ -314,7 +323,7 @@
   --material-press-shadow:inset 0 1px 2px rgba(92,67,40,.12);
   --material-screen-shadow:0 0 0 1px rgba(255,255,255,.82),0 12px 34px rgba(50,59,68,.10);
   --material-vignette:none;
-  --material-trophy-surface:linear-gradient(155deg,rgba(255,255,255,.78),rgba(180,116,24,.035) 52%),#EFF1F5;
+  --material-trophy-surface:linear-gradient(155deg,rgba(253,242,217,.78),rgba(244,218,193,.07) 52%),#EFF1F5;
   --component-card-bg:var(--material-card-surface);
   --component-card-subtle-bg:var(--material-subcard-surface);
   --component-card-border:rgba(20,23,29,.10);
@@ -333,7 +342,7 @@
   --component-card-primary-bg:var(--material-card-surface);
   --component-card-secondary-bg:var(--material-subcard-surface);
   --component-card-interactive-hover-bg:rgba(255,255,255,.78);
-  --component-button-primary-bg:linear-gradient(135deg,#F0B756 0%,#DC9832 100%);
+  --component-button-primary-bg:linear-gradient(135deg,#F0B756 0%,#EBAD4E 48%,#DC9832 100%);
   --component-button-primary-text:#14100A;
   --component-button-primary-hover-bg:linear-gradient(135deg,#F5C979 0%,#E5A746 100%);
   --component-button-primary-hover-text:#14100A;
@@ -345,7 +354,7 @@
   --component-button-danger-bg:rgba(166,79,73,.10);
   --component-button-danger-text:#A64F49;
   --component-button-danger-border:rgba(166,79,73,.42);
-  --component-button-selected-bg:linear-gradient(135deg,#F0B756 0%,#DC9832 100%);
+  --component-button-selected-bg:linear-gradient(135deg,#F0B756 0%,#EBAD4E 48%,#DC9832 100%);
   --component-button-selected-text:#14100A;
   --component-button-selected-border:rgba(138,88,14,.42);
   --component-disabled-opacity:.52;
@@ -373,12 +382,13 @@
   --palette-champagne-500:#EBAD4E;
   --palette-bronze-600:#B47418;
   --material-subcard-surface:linear-gradient(180deg,rgba(255,255,255,.68) 0%,rgba(244,246,249,.46) 100%);
-  --material-card-selected-surface:linear-gradient(135deg,rgba(240,183,86,.16),rgba(220,152,50,.055));
+  --material-card-selected-surface:linear-gradient(135deg,rgba(244,218,193,.22),rgba(240,183,86,.12),rgba(220,152,50,.055));
   --material-card-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
   --component-button-selected-shadow:0 8px 22px -6px rgba(196,132,34,.45),0 0 0 2px rgba(224,161,62,.24),inset 0 1px 0 rgba(255,255,255,.76);
   --component-button-default-shadow:inset 0 1px 0 rgba(255,255,255,.72);
   --component-card-selected-shadow:0 0 0 1px rgba(224,161,62,.22),0 12px 28px rgba(86,64,40,.10),inset 0 1px 0 rgba(255,255,255,.72);
 }
+
 :root[data-skin="dark"],
 :root[data-theme="dark"] {
   color-scheme:dark;
@@ -526,4 +536,12 @@
   --component-button-selected-shadow:0 8px 24px -6px rgba(221,144,50,.38),0 0 0 2px rgba(251,215,149,.20),inset 0 1px 0 rgba(255,244,218,.72);
   --component-button-default-shadow:inset 0 1px 0 rgba(255,232,188,.11);
   --component-card-selected-shadow:0 0 0 1px rgba(251,215,149,.22),0 12px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,232,188,.11);
+  --palette-paper-cold:#EFF1F5;
+  --palette-paper-shadow:#E4E8EE;
+  --palette-rose-amber:#F4DAC1;
+  --palette-velvet-gold:#EBAD4E;
+  --palette-satin-champagne:#FDF2D9;
+  --palette-smoky-amber:#713A16;
+  --palette-molten-gold:#DD9032;
+  --palette-satin-rim:#FBD795;
 }
