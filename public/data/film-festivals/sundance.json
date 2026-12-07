@@ -5,7 +5,7 @@
   "category": "独立电影专项",
   "tier": "国际重要节展",
   "startYear": 1978,
-  "intro": "美国独立电影的重要发现平台，推动独立制作与新导演进入国际视野。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "美国圣丹斯电影节源于1978年的美国电影节，1985年起与圣丹斯学院的独立电影扶持体系紧密结合，是北美独立电影最重要的发现平台之一。剧情片、纪录片、世界电影、短片和新边界等板块设评审团大奖、观众奖、导演、编剧及摄影等荣誉。它的独特之处在于电影节与实验室、编剧工作坊、导演培育和项目融资形成长期链条，创作者不必等到作品完成才进入其生态。昆汀·塔伦蒂诺、史蒂文·索德伯格、达伦·阿罗诺夫斯基、赵婷、瑞恩·库格勒等导演的职业路径，都与圣丹斯的独立电影发现机制有重要关联。",
   "officialUrl": "https://www.sundance.org/festivals/sundance-film-festival/",
   "awards": [
     {
@@ -23,7 +23,8 @@
           "country": "美国",
           "director": "Beth de Araújo",
           "writer": "Beth de Araújo",
-          "synopsis": "八岁的约瑟芬在旧金山金门公园意外目击犯罪，此后试图通过行动重新获得安全感，成年人却难以安抚她的恐惧。"
+          "synopsis": "八岁的约瑟芬在旧金山金门公园意外目击犯罪，此后试图通过行动重新获得安全感，成年人却难以安抚她的恐惧。",
+          "status": "winner"
         },
         {
           "title": "Nuisance Bear",
@@ -32,28 +33,22 @@
           ],
           "country": "美国、加拿大、英国",
           "director": "Gabriela Osio Vanden、Jack Weisman",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片以北极熊与人类社区的相遇为线索，讨论野生动物、环境与人类活动之间的冲突。"
+          "synopsis": "影片以北极熊与人类社区的相遇为线索，讨论野生动物、环境与人类活动之间的冲突。",
+          "status": "winner"
         },
         {
           "title": "Shame and Money",
           "awards": [
             "世界电影剧情片竞赛·评审团大奖"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "To Hold a Mountain",
           "awards": [
             "世界电影纪录片竞赛·评审团大奖"
           ],
-          "country": "官方获奖公告未单列",
-          "director": "官方获奖公告未单列",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "American Pachuco: The Legend of Luis Valdez",
@@ -63,7 +58,8 @@
           "country": "美国",
           "director": "David Alvarado",
           "writer": "David Alvarado",
-          "synopsis": "影片记录奇卡诺戏剧与电影创作者路易斯·巴尔德斯的艺术实践，呈现其如何拓展美国文化叙事。"
+          "synopsis": "影片记录奇卡诺戏剧与电影创作者路易斯·巴尔德斯的艺术实践，呈现其如何拓展美国文化叙事。",
+          "status": "winner"
         },
         {
           "title": "HOLD ONTO ME (Κράτα Με)",
@@ -73,7 +69,8 @@
           "country": "塞浦路斯、丹麦、希腊",
           "director": "Myrsini Aristidou",
           "writer": "Myrsini Aristidou",
-          "synopsis": "十一岁的艾丽丝得知疏远的父亲回到镇上参加祖父葬礼，决定主动寻找他，两人逐渐建立起脆弱而真切的联系。"
+          "synopsis": "十一岁的艾丽丝得知疏远的父亲回到镇上参加祖父葬礼，决定主动寻找他，两人逐渐建立起脆弱而真切的联系。",
+          "status": "winner"
         },
         {
           "title": "One In A Million",
@@ -82,18 +79,16 @@
           ],
           "country": "英国",
           "director": "Itab Azzam、Jack MacInnes",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "影片跟随一名女孩及其家庭十年间从叙利亚迁往德国又返回的经历，记录战争、流亡与家庭生活。"
+          "synopsis": "影片跟随一名女孩及其家庭十年间从叙利亚迁往德国又返回的经历，记录战争、流亡与家庭生活。",
+          "status": "winner"
         },
         {
           "title": "The Incomer",
           "awards": [
             "NEXT单元·创新奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Louis Paxton",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         }
       ]
     }

@@ -4,8 +4,8 @@
   "region": "亚洲",
   "category": "地区综合节展",
   "tier": "FIAPF认证节展",
-  "startYear": 1996,
-  "intro": "印度重要公共电影文化节展，关注世界电影、亚洲电影和独立作者。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "startYear": 1994,
+  "intro": "印度喀拉拉邦国际电影节首届于1994年在科泽科德举行，现由喀拉拉邦国家电影学院主办，是南亚具有鲜明公共文化立场的国际节展。国际竞赛重点面向亚洲、非洲和拉丁美洲电影，同时展映世界电影、马拉雅拉姆语电影、印度新作和导演回顾。金乌鸦雉奖授予最佳影片，银乌鸦雉奖覆盖导演和新人导演，另有观众奖、NETPAC、FIPRESCI及印度新人导演荣誉。节展以开放讨论、公共论坛和广泛观众参与见长，常把社会现实、殖民历史、阶层与身份议题带入放映现场。它为全球南方电影提供重要交流平台，也持续扶持印度区域电影和新导演。",
   "officialUrl": "https://www.iffk.in/",
   "awards": [
     {
@@ -22,7 +22,8 @@
           "country": "日本",
           "director": "Sho Miyake",
           "writer": "Sho Miyake",
-          "synopsis": "一名编剧在不同季节与生活关系中试图理解情绪、孤独与人生方向。"
+          "synopsis": "一名编剧在不同季节与生活关系中试图理解情绪、孤独与人生方向。",
+          "status": "winner"
         },
         {
           "title": "Before the Body",
@@ -31,8 +32,8 @@
           ],
           "country": "阿根廷",
           "director": "Karina Piazza、Lucía Bracelis",
-          "writer": "官方公告未单列",
-          "synopsis": "影片围绕一位母亲在社会压力下保护孩子的努力展开。"
+          "synopsis": "影片围绕一位母亲在社会压力下保护孩子的努力展开。",
+          "status": "winner"
         },
         {
           "title": "Baksho Bondi",
@@ -42,7 +43,8 @@
           "country": "印度",
           "director": "Tanushree Das、Saumyananda Sahi",
           "writer": "Tanushree Das、Saumyananda Sahi",
-          "synopsis": "影片围绕一位女性在家庭责任与自我生活之间的困境展开。"
+          "synopsis": "影片围绕一位女性在家庭责任与自我生活之间的困境展开。",
+          "status": "winner"
         },
         {
           "title": "തന്തപ്പേര് (Thantapper)",
@@ -52,7 +54,7 @@
           "country": "印度",
           "director": "Unnikrishnan Avala",
           "writer": "Unnikrishnan Avala",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Khidki Gaav",
@@ -62,17 +64,16 @@
           "country": "印度",
           "director": "Sanju Surendran",
           "writer": "Sanju Surendran",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Cinema Jazireh",
           "awards": [
             "NETPAC最佳亚洲影片"
           ],
-          "country": "官方公告未单列",
           "director": "Gözde Kural",
           "writer": "Gözde Kural",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         },
         {
           "title": "Black Rabbit, White Rabbit",
@@ -82,7 +83,7 @@
           "country": "伊朗",
           "director": "Shahram Mokri",
           "writer": "Shahram Mokri",
-          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。"
+          "status": "winner"
         }
       ]
     }

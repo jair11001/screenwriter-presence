@@ -5,7 +5,7 @@
   "category": "地区综合节展",
   "tier": "国际重要节展",
   "startYear": 1960,
-  "intro": "希腊重要国际电影节，关注欧洲及地中海地区电影与新导演。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "希腊塞萨洛尼基国际电影节创办于1960年，最初名为希腊电影周，1992年转向国际化选片，成为东南欧重要电影文化机构。金亚历山大奖是其主要竞赛荣誉，节目同时覆盖希腊本土电影、国际竞赛、纪录片、短片和专题回顾。节展以巴尔干、地中海和欧洲电影为文化坐标，也为希腊新导演提供作品首映和行业交流空间；全年运营的电影资料馆、教育项目和专题活动，使其影响超出年度节期。它的策展特色是将地区电影史与世界电影新作并置，观察小语种电影如何进入国际传播。节展长期关注西奥·安哲罗普洛斯之后的希腊电影代际变化，也持续引入新一代作者。",
   "officialUrl": "https://www.filmfestival.gr/",
   "awards": [
     {
@@ -22,7 +22,7 @@
           "country": "希腊",
           "director": "Jacqueline Lentzou",
           "writer": "Jacqueline Lentzou",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Dua",
@@ -32,27 +32,23 @@
           "country": "科索沃",
           "director": "Blerta Basholli",
           "writer": "Blerta Basholli",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "I Plant My Hand in the Garden",
           "awards": [
             "Film Forward国际竞赛·金亚历山大奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Boris Hadžija、Hoda Taheri",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Les Indes",
           "awards": [
             "Arrivals国际竞赛·最佳导演（Pauline Julier、Nicolas Chapoulier）"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Pauline Julier、Nicolas Chapoulier",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         }
       ]
     }

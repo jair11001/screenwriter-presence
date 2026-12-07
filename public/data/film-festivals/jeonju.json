@@ -5,7 +5,7 @@
   "category": "独立与实验电影",
   "tier": "国际重要节展",
   "startYear": 2000,
-  "intro": "韩国重要独立电影节，关注实验影像、数字电影与亚洲作者创作。可从竞赛单元、非竞赛展映、策展主题与影人交流等维度理解；不同单元对首映状态、片长、制作年份和地区资格的要求可能不同。历届资料用于了解其定位和评价方向，不代表当届申报规则。参评前请以官网当届章程为准，核对资格、作品年份、材料版本、费用和截止日期；未公布事项以官方通知为准。具体要求可能随届次变化，往届结果仅供研究，不可替代当届公告。",
+  "intro": "韩国全州国际电影节创办于2000年，定位于独立电影、实验影像和替代性电影文化。它从创办之初便强调部分竞赛与策展并行，关注不依赖主流工业体系的创作者，以及数字影像、形式实验和跨媒介叙事。国际竞赛、韩国竞赛、短片和特别展映构成节目，JEONJU Cinema Project则直接参与长片项目的开发与制作，另有项目市场和独立电影发行支持。节展的重要性在于把展映、制作扶持和发行探索连接起来，为独立作者建立可持续的生产环境。它长期关注韩国及亚洲新锐导演，也通过实验电影和经典回顾扩大观众对电影形式的理解。",
   "officialUrl": "https://www.jeonjufest.kr/",
   "awards": [
     {
@@ -21,18 +21,15 @@
           ],
           "country": "阿根廷",
           "director": "Ezequiel Salinas、Ramiro Sonzini",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Chronovisor",
           "awards": [
             "国际竞赛·最佳影片奖"
           ],
-          "country": "官方获奖公告未单列",
           "director": "Jack Auen、Kevin Walker",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Visitor",
@@ -42,7 +39,7 @@
           "country": "立陶宛",
           "director": "Vytautas Katkus",
           "writer": "Vytautas Katkus",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Michiyuki - Voices of Time",
@@ -51,8 +48,7 @@
           ],
           "country": "日本",
           "director": "Nakao Hiromichi",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Summer That Slipped Away",
@@ -61,8 +57,7 @@
           ],
           "country": "韩国",
           "director": "Lee Seonyeon",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Karma",
@@ -71,8 +66,7 @@
           ],
           "country": "韩国",
           "director": "Kim Myunwoo",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Water Deer",
@@ -81,8 +75,7 @@
           ],
           "country": "韩国",
           "director": "Yu Soyoung",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "INSOMNIA",
@@ -91,8 +84,7 @@
           ],
           "country": "韩国",
           "director": "So Seong-seop",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Living Through the Same Season",
@@ -101,8 +93,7 @@
           ],
           "country": "韩国",
           "director": "Goh Seng-hyeon",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Touch, took",
@@ -111,8 +102,7 @@
           ],
           "country": "韩国",
           "director": "Tae Jiwon",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Memil",
@@ -121,8 +111,7 @@
           ],
           "country": "韩国",
           "director": "Kim Jungmin",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Sales log",
@@ -131,8 +120,7 @@
           ],
           "country": "韩国",
           "director": "Kang Mina",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Post poo drop",
@@ -141,8 +129,7 @@
           ],
           "country": "韩国",
           "director": "Kang Seungho",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Whale Hunting",
@@ -151,8 +138,7 @@
           ],
           "country": "韩国",
           "director": "Ryu Dohyeon",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Dark Beginnings",
@@ -161,8 +147,7 @@
           ],
           "country": "韩国",
           "director": "Mun Jeonghyun",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Numb",
@@ -171,8 +156,7 @@
           ],
           "country": "日本",
           "director": "Uchiyama Takuya",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "Halo",
@@ -181,8 +165,7 @@
           ],
           "country": "韩国",
           "director": "Roh Youngwan",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         },
         {
           "title": "The Yearbook: Waiting for the Teacher",
@@ -191,8 +174,7 @@
           ],
           "country": "韩国",
           "director": "Kim Jongkwan",
-          "writer": "官方获奖公告未单列",
-          "synopsis": "官方获奖公告未提供剧情简介。"
+          "status": "winner"
         }
       ]
     }
