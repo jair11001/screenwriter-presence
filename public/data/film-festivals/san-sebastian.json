@@ -24,6 +24,7 @@
           "country": "英国",
           "director": "Mike Leigh",
           "writer": "Mike Leigh",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -33,6 +34,8 @@
           ],
           "country": "中国香港、美国、韩国",
           "director": "Ah Biao",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -43,6 +46,7 @@
           "country": "瑞典、挪威、丹麦、冰岛、保加利亚",
           "director": "Amanda Kernell",
           "writer": "Amanda Kernell",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -51,6 +55,9 @@
             "银贝壳奖·最佳主演表演（Asta Kamma August）"
           ],
           "country": "挪威、丹麦、德国",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -59,6 +66,9 @@
             "银贝壳奖·最佳配角表演（Javier Cámara）"
           ],
           "country": "西班牙",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方主竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -68,6 +78,8 @@
           ],
           "country": "德国、法国",
           "director": "Naëmi Ada",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方新导演单元获奖信息。",
           "status": "winner"
         },
         {
@@ -77,6 +89,8 @@
           ],
           "country": "阿根廷、美国",
           "director": "Alessandra Sanguinetti",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖页面未提供剧情简介；本条记录官方单元获奖信息。",
           "status": "winner"
         }
       ]
@@ -84,8 +98,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第74届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "第74届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

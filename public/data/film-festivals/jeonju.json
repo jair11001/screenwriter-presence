@@ -21,6 +21,8 @@
           ],
           "country": "阿根廷",
           "director": "Ezequiel Salinas、Ramiro Sonzini",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -28,7 +30,10 @@
           "awards": [
             "国际竞赛·最佳影片奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Jack Auen、Kevin Walker",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -39,6 +44,7 @@
           "country": "立陶宛",
           "director": "Vytautas Katkus",
           "writer": "Vytautas Katkus",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -48,6 +54,8 @@
           ],
           "country": "日本",
           "director": "Nakao Hiromichi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -57,6 +65,8 @@
           ],
           "country": "韩国",
           "director": "Lee Seonyeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -66,6 +76,8 @@
           ],
           "country": "韩国",
           "director": "Kim Myunwoo",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -75,6 +87,8 @@
           ],
           "country": "韩国",
           "director": "Yu Soyoung",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -84,6 +98,8 @@
           ],
           "country": "韩国",
           "director": "So Seong-seop",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -93,6 +109,8 @@
           ],
           "country": "韩国",
           "director": "Goh Seng-hyeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -102,6 +120,8 @@
           ],
           "country": "韩国",
           "director": "Tae Jiwon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -111,6 +131,8 @@
           ],
           "country": "韩国",
           "director": "Kim Jungmin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -120,6 +142,8 @@
           ],
           "country": "韩国",
           "director": "Kang Mina",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -129,6 +153,8 @@
           ],
           "country": "韩国",
           "director": "Kang Seungho",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -138,6 +164,8 @@
           ],
           "country": "韩国",
           "director": "Ryu Dohyeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -147,6 +175,8 @@
           ],
           "country": "韩国",
           "director": "Mun Jeonghyun",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -156,6 +186,8 @@
           ],
           "country": "日本",
           "director": "Uchiyama Takuya",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -165,6 +197,8 @@
           ],
           "country": "韩国",
           "director": "Roh Youngwan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -174,6 +208,8 @@
           ],
           "country": "韩国",
           "director": "Kim Jongkwan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -181,8 +217,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第27届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
+    "edition": "第27届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "独立与实验电影",

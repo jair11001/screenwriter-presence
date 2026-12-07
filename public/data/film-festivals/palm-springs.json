@@ -22,6 +22,7 @@
           "country": "西班牙",
           "director": "Oliver Laxe",
           "writer": "Oliver Laxe、Santiago Fillol",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -32,6 +33,7 @@
           "country": "挪威",
           "director": "Joachim Trier",
           "writer": "Eskil Vogt、Joachim Trier",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -42,6 +44,7 @@
           "country": "埃及",
           "director": "Sarah Goher",
           "writer": "Sarah Goher",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -52,6 +55,7 @@
           "country": "中国台湾",
           "director": "Shih-Ching Tsou",
           "writer": "Shih-Ching Tsou、Sean Baker",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -62,6 +66,7 @@
           "country": "斯洛伐克",
           "director": "Tereza Nvotová",
           "writer": "Tereza Nvotová",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -72,6 +77,7 @@
           "country": "美国",
           "director": "Paige Bethmann",
           "writer": "Paige Bethmann",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -82,6 +88,7 @@
           "country": "巴拿马",
           "director": "Ana Endara",
           "writer": "Ana Endara",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -92,6 +99,7 @@
           "country": "韩国",
           "director": "Joonho Park",
           "writer": "Joonho Park",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -102,6 +110,7 @@
           "country": "美国",
           "director": "Suzannah Herbert",
           "writer": "Suzannah Herbert",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -122,6 +131,8 @@
           ],
           "country": "新加坡",
           "director": "Jen Nee Lim",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -131,6 +142,8 @@
           ],
           "country": "克罗地亚、斯洛文尼亚",
           "director": "Maida Srabović",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -140,6 +153,8 @@
           ],
           "country": "美国",
           "director": "Emma V.F.",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -149,6 +164,8 @@
           ],
           "country": "墨西哥、美国、多米尼加共和国",
           "director": "Gabriela Ortega",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -158,6 +175,8 @@
           ],
           "country": "印度",
           "director": "Pranav Bhasin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -167,6 +186,8 @@
           ],
           "country": "菲律宾、法国",
           "director": "Arvin Belarmino、Kyla Romero",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         }
       ]
@@ -174,8 +195,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第37届（2026）",
-    "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。"
+    "edition": "第37届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际电影展映",

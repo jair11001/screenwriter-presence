@@ -21,6 +21,8 @@
           ],
           "country": "缅甸、捷克、法国",
           "director": "Aung Phyoe",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方届次档案未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -29,7 +31,10 @@
             "评审团特别奖",
             "最佳导演（Mads Mengel）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Mads Mengel",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方届次档案未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -37,6 +42,10 @@
           "awards": [
             "最佳女演员（Anna Schinz）"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方届次档案未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -44,6 +53,10 @@
           "awards": [
             "最佳男演员（Ghassan Saad）"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方届次档案未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -52,6 +65,9 @@
             "Právo观众奖"
           ],
           "country": "捷克",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方届次档案未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -59,8 +75,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第60届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "第60届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

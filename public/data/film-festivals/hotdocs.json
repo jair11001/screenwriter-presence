@@ -32,6 +32,7 @@
           ],
           "country": "巴西、美国、英国",
           "director": "Pirata Waurá、Heloisa Passos",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片将技术与原住民知识相结合，围绕记忆、身份、失落与再生展开。",
           "status": "winner"
         },
@@ -53,6 +54,7 @@
           ],
           "country": "韩国",
           "director": "Chul Young Cho、Shin Wan Kim、Jong Woo Kim",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片以现场报道式影像记录首尔市民在戒严宣布后走上街头、守护民主的经历。",
           "status": "winner"
         },
@@ -107,6 +109,7 @@
           ],
           "country": "荷兰、巴勒斯坦",
           "director": "Marjolein Busstra",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片记录约旦河西岸一所由夫妇经营的小学，呈现教育者在不确定环境中坚持非暴力与人性尊严的日常。",
           "status": "winner"
         }
@@ -115,8 +118,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "2026届",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
+    "edition": "2026届"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "纪录片专项",

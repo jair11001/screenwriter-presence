@@ -22,6 +22,7 @@
           "country": "中国香港、荷兰、韩国、瑞典",
           "director": "Dongnan Chen",
           "writer": "Dongnan Chen",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -32,6 +33,7 @@
           "country": "法国",
           "director": "Nolwenn Hervé",
           "writer": "Nolwenn Hervé",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -42,6 +44,7 @@
           "country": "中国香港、英国",
           "director": "Rico Wong",
           "writer": "Rico Wong",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -52,6 +55,7 @@
           "country": "泰国",
           "director": "Tulapop Saenjaroen",
           "writer": "Tulapop Saenjaroen",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -61,6 +65,8 @@
           ],
           "country": "美国、丹麦",
           "director": "Emma Wall、Betsy Hershey",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -70,6 +76,8 @@
           ],
           "country": "美国、墨西哥",
           "director": "Stephen Maing、Eric Daniel Metzgar",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -79,6 +87,8 @@
           ],
           "country": "西班牙、黎巴嫩",
           "director": "Irene Bartolomé",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -88,6 +98,8 @@
           ],
           "country": "瑞典、挪威",
           "director": "Maryam Embrahimi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -97,6 +109,8 @@
           ],
           "country": "芬兰、挪威",
           "director": "Shakiba Adil、Elina Hirvonen",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -106,6 +120,8 @@
           ],
           "country": "瑞典、丹麦、法国",
           "director": "Nathan Grossman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -113,8 +129,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "2026届",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "2026届"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "纪录片专项",

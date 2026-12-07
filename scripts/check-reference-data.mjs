@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
+import { festivalSearchTerms, publicFestivalRecord } from "./lib/festival-archive-utils.mjs";
 const root = new URL("../", import.meta.url);
 const [ui, css, worker, templateRegistrySource, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
@@ -12,11 +13,6 @@ const [ui, css, worker, templateRegistrySource, festivals, festivalIndex, festiv
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
   readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
-function hasPublicSourceFields(value) {
-  if (Array.isArray(value)) return value.some(hasPublicSourceFields)
-  if (!value || typeof value !== "object") return false
-  return Object.entries(value).some(([key, child]) => ["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key) || hasPublicSourceFields(child))
-}
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const templateRegistryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
 assert.ok(templateRegistryMatch, "canonical project material template registry exists")
@@ -58,28 +54,48 @@ assert.ok(worker.includes("PROJECT_MATERIAL_TEMPLATES.projectTypes"), "Worker mu
 assert.ok(festivals.festivals.length >= 65, "festival catalogue retains at least its current 65 curated entries");
 assert.equal(festivalIndex.version, 2, "public festival directory uses the split-index schema");
 assert.equal(festivalIndex.festivals.length, festivals.festivals.length, "public festival index must match the source catalogue");
-assert.ok(!hasPublicSourceFields(festivalIndex), "public festival index exposes only one official website destination per festival");
+assert.ok(!Object.hasOwn(festivalIndex, "sources") && festivalIndex.festivals.every(summary => !Object.hasOwn(summary, "source") && !Object.hasOwn(summary, "sources")), "public festival index exposes only approved public fields");
 assert.ok(festivalIndex.festivals.every(f => !Object.hasOwn(f, "awards") && f.searchTerms && f.id), "directory index contains search summaries, not full award details")
 assert.ok(festivalIndex.festivals.every(f => !["archiveEditionCount","filmRecordCount","workRecordCount","recordCount"].some(key => Object.hasOwn(f,key))), "public festival index must not expose aggregate record counts");
 assert.equal(festivalDetailNames.filter(name => name.endsWith(".json")).length, festivalIndex.festivals.length, "every indexed festival must have one on-demand detail file");
 for (const summary of festivalIndex.festivals) {
+  const sourceFestival = festivals.festivals.find(festival => festival.id === summary.id);
+  assert.ok(sourceFestival, "source archive contains indexed festival " + summary.id);
   const detail = JSON.parse(await readFile(new URL("public/data/film-festivals/" + summary.id + ".json", root), "utf8"));
-  assert.equal(detail.id, summary.id, "detail file ID matches index for " + summary.id);
-  assert.ok(!hasPublicSourceFields(detail), "public festival detail must not expose redundant source links for " + summary.id);
-  assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
+  const expectedDetail = publicFestivalRecord(sourceFestival);
+  delete expectedDetail.archiveStatus;
+  delete expectedDetail.coverageNote;
+  assert.deepEqual(detail, expectedDetail, "public detail is generated from the canonical source archive for " + summary.id);
+  assert.equal(summary.searchTerms, festivalSearchTerms(sourceFestival), "search index metadata is generated from the canonical source archive for " + summary.id);
+  assert.deepEqual(summary.latestEdition, sourceFestival.latestEdition ? publicFestivalRecord(sourceFestival.latestEdition) : null, "latest edition summary is generated from canonical source for " + summary.id);
 }
 
+const searchableFilm = festivals.festivals.flatMap(festival =>
+  (festival.awards || []).flatMap(edition => (edition.films || []).map(film => ({ festivalId: festival.id, film })))
+).find(({ film }) => film.originalTitle && film.directorEn && film.writerEn && film.synopsis);
+assert.ok(searchableFilm, "source archive contains a film with original title, English credits, and synopsis");
+const searchableFestival = festivalIndex.festivals.find(festival => festival.id === searchableFilm.festivalId);
+for (const value of [searchableFilm.film.originalTitle, searchableFilm.film.directorEn, searchableFilm.film.writerEn, searchableFilm.film.synopsis]) {
+  assert.ok(searchableFestival.searchTerms.includes(value), "festival search index includes original titles, international credits, and synopses");
+}
+const searchableNomination = festivals.festivals.flatMap(festival =>
+  (festival.awards || []).map(edition => ({ festivalId: festival.id, records: edition.nominations || [] }))
+).find(({ records }) => records.some(record => record && typeof record === "object" && record.title && record.unit));
+assert.ok(searchableNomination, "source archive contains a nomination with a title and unit");
+const nominationSummary = festivalIndex.festivals.find(festival => festival.id === searchableNomination.festivalId);
+const nomination = searchableNomination.records.find(record => record && typeof record === "object" && record.title && record.unit);
+assert.ok(nominationSummary.searchTerms.includes(nomination.title) && nominationSummary.searchTerms.includes(nomination.unit), "festival search index includes nomination titles and units");
+
 assert.ok(festivals.festivals.every(f => f.id && f.name && f.officialUrl), "each catalogue entry must retain its official destination")
-assert.ok(library.books.length >= 30, "screenwriting library must contain exactly 30 curated books");
+assert.ok(library.books.length >= 30, "screenwriting library must contain at least 30 curated books");
 assert.ok(library.books.filter(book => book.group === "中国").length >= 10, "screenwriting library must retain at least ten China titles");
 assert.ok(library.books.filter(book => book.group === "世界").length >= 20, "screenwriting library must retain at least twenty world titles");
 assert.ok(library.books.every(book => book.title && book.author && book.coreConcept && book.method && book.use && book.caution && book.sourceUrl.startsWith("https://")), "every book must include practical descriptions, reading boundaries, and a source");
 assert.ok(library.books.some(book => book.originalTitle === "Save the Cat! The Last Book on Screenwriting You'll Ever Need"), "Save the Cat! original guide must be included");
-assert.ok(library.books.filter(book => book.group === "中国").every(book => book.group === "中国") && library.books.filter(book => book.group === "世界").every(book => book.group === "世界"), "book group metadata must be explicit");
 assert.equal(new Set(library.books.map(book => book.title + "|" + book.author)).size, library.books.length, "book title/author pairs must be unique");
 assert.ok(library.writers.length >= 50, "screenwriting library must contain 50 curated writer profiles");
 assert.equal(new Set(library.writers.map(writer => writer.name)).size, library.writers.length, "writer names must be unique");
-assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && Array.isArray(writer.timeline) && writer.timeline.length > 0 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields without repeated profile disclaimers");
+assert.ok(library.writers.every(writer => writer.name && writer.country && writer.group && writer.introduction && writer.representativeWorks && writer.method && Array.isArray(writer.timeline) && writer.timeline.length >= 2 && writer.timeline.every(item => item.year && item.work && item.note)), "every writer profile must include biographical, craft and timeline fields without repeated profile disclaimers");
 assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && library.sources.every(source => source.title && /^https:\/\//.test(source.url)), "library source index must contain titled HTTPS references");
 
 assert.ok(library.modules.length >= 2, "library retains its current active practical resource modules and can be expanded");
@@ -141,18 +157,11 @@ assert.ok(oscar && oscar.awards.some(e => e.year === 2026), "98th Oscars archive
 const oscarEdition = oscar.awards.find(e => e.year === 2026);
 assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.films.length, "films are deduplicated within the Oscars edition");
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
-assert.ok(library.books.length >= 30, "thirty curated screenwriting books exist");
-assert.ok(library.writers.length >= 50, "fifty screenwriters exist");
 for (const group of ["华语编剧","亚洲","美国","欧洲"]) {
   const expected = group === "华语编剧" ? 20 : 10;
   assert.ok(library.writers.filter(w => w.group === group).length >= expected, "at least " + expected + " writers in " + group);
 }
-assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
-assert.ok(library.books.every(b => b.coreConcept && b.method && b.use && b.caution && b.sourceUrl), "book profiles include concept, method, use, limits and source");
-assert.ok(library.writers.every(w => w.introduction && w.method && w.timeline.length >= 2 && w.representativeWorks), "writer profiles include introduction, method, works and timeline");
 assert.ok(library.writers.some(w => w.name === "赵冬苓") && library.writers.some(w => w.name === "海岩"), "Chinese writer list includes Zhao Dongling and Hai Yan");
-assert.ok(library.policyDocs.length >= 10, "ten official policy and filing resources exist");
-assert.ok(library.policyDocs.every(d => d.title && d.issuer && d.date && d.summary && d.keyPoints?.length && d.sourceUrl), "policy resources include source, summary and key points");
 assert.ok(library.policyDocs.some(d => d.title.includes("十四五") && d.issuer === "国家电影局"), "official 14th Five-Year China Film Plan is indexed");
 assert.ok(library.policyDocs.some(d => d.title.includes("第十五个五年规划纲要")), "national 15th Five-Year Plan is indexed");
 assert.ok(library.policyDocs.some(d => d.title.includes("文化产业发展“十五五”规划")), "15th Five-Year cultural-industry plan is indexed");

@@ -12,6 +12,7 @@
       "year": 1946,
       "edition": "第1届（1946）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Die Letzte Chance",
@@ -21,6 +22,7 @@
           "country": "历史获奖档案未列",
           "director": "Léopold Lindtberg",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -31,6 +33,7 @@
           "country": "历史获奖档案未列",
           "director": "Alf Sjöberg",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -41,6 +44,7 @@
           "country": "历史获奖档案未列",
           "director": "Frantisek Cap",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -51,6 +55,7 @@
           "country": "历史获奖档案未列",
           "director": "Roberto Rossellini",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -61,6 +66,7 @@
           "country": "历史获奖档案未列",
           "director": "Friedrich Ermler",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -71,6 +77,7 @@
           "country": "历史获奖档案未列",
           "director": "Billy Wilder",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -81,6 +88,7 @@
           "country": "历史获奖档案未列",
           "director": "David Lean",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -91,6 +99,7 @@
           "country": "历史获奖档案未列",
           "director": "Bodil Ipsen; Lau Lauritzen",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -101,6 +110,7 @@
           "country": "历史获奖档案未列",
           "director": "Chetan Anand",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -111,6 +121,7 @@
           "country": "历史获奖档案未列",
           "director": "Jean Delannoy",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -121,6 +132,7 @@
           "country": "历史获奖档案未列",
           "director": "Emilio Fernandez",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -131,6 +143,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "René Clément",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         }
       ]
@@ -149,6 +162,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "Vincente Minnelli",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         },
         {
@@ -159,6 +173,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "Ben Sharpsteen",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         },
         {
@@ -169,6 +184,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "Jerzy Bossak、Wacław Kaźmierczak",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         },
         {
@@ -179,6 +195,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "René Clément",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         },
         {
@@ -189,6 +206,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "Jacques Becker",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         },
         {
@@ -199,6 +217,7 @@
           "country": "官方历史档案未列制片地区",
           "director": "Edward Dmytryk",
           "writer": "官方历史档案未列编剧",
+          "synopsis": "官方历史档案未提供剧情简介；本条仅记录历史获奖结果。",
           "status": "winner"
         }
       ]
@@ -214,6 +233,7 @@
       "year": 1949,
       "edition": "第3届（1949）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Third Man",
@@ -223,6 +243,7 @@
           "country": "历史获奖档案未列",
           "director": "Carol Reed",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -238,6 +259,7 @@
       "year": 1951,
       "edition": "第4届（1951）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Miracolo a Milano",
@@ -247,6 +269,7 @@
           "country": "历史获奖档案未列",
           "director": "Vittorio de Sica",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -257,6 +280,7 @@
           "country": "历史获奖档案未列",
           "director": "Alf Sjöberg",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -265,6 +289,7 @@
       "year": 1952,
       "edition": "第5届（1952）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Tragedy of Othello: The Moor of Venice",
@@ -274,6 +299,7 @@
           "country": "历史获奖档案未列",
           "director": "Orson Welles",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -284,6 +310,7 @@
           "country": "历史获奖档案未列",
           "director": "Renato Castellani",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -292,6 +319,7 @@
       "year": 1953,
       "edition": "第6届（1953）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Le Salaire de la Peur",
@@ -301,6 +329,7 @@
           "country": "历史获奖档案未列",
           "director": "Henri-Georges Clouzot",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -309,6 +338,7 @@
       "year": 1954,
       "edition": "第7届（1954）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Jigoku-Mon",
@@ -318,6 +348,7 @@
           "country": "历史获奖档案未列",
           "director": "Teinosuke Kinugasa",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -326,6 +357,7 @@
       "year": 1955,
       "edition": "第8届（1955）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Marty",
@@ -335,6 +367,7 @@
           "country": "历史获奖档案未列",
           "director": "Delbert Mann",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -343,6 +376,7 @@
       "year": 1956,
       "edition": "第9届（1956）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Silent World",
@@ -352,6 +386,7 @@
           "country": "历史获奖档案未列",
           "director": "Louis Malle; Jacques-Yves Cousteau",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -360,6 +395,7 @@
       "year": 1957,
       "edition": "第10届（1957）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Friendly Persuasion",
@@ -369,6 +405,7 @@
           "country": "历史获奖档案未列",
           "director": "William Wyler",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -377,6 +414,7 @@
       "year": 1958,
       "edition": "第11届（1958）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Letjat Zuravli",
@@ -386,6 +424,7 @@
           "country": "历史获奖档案未列",
           "director": "Mikhaïl Kalatozov",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -394,6 +433,7 @@
       "year": 1959,
       "edition": "第12届（1959）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Black Orpheus",
@@ -403,6 +443,7 @@
           "country": "历史获奖档案未列",
           "director": "Marcel Camus",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -411,6 +452,7 @@
       "year": 1960,
       "edition": "第13届（1960）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "La Dolce Vita",
@@ -420,6 +462,7 @@
           "country": "历史获奖档案未列",
           "director": "Federico Fellini",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -428,6 +471,7 @@
       "year": 1961,
       "edition": "第14届（1961）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Viridiana",
@@ -437,6 +481,7 @@
           "country": "历史获奖档案未列",
           "director": "Luis Buñuel",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -447,6 +492,7 @@
           "country": "历史获奖档案未列",
           "director": "Henri Colpi",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -455,6 +501,7 @@
       "year": 1962,
       "edition": "第15届（1962）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Keeper of Promises (O Pagador de Promessas)",
@@ -464,6 +511,7 @@
           "country": "历史获奖档案未列",
           "director": "Anselmo Duarte",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -472,6 +520,7 @@
       "year": 1963,
       "edition": "第16届（1963）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Leopard",
@@ -481,6 +530,7 @@
           "country": "历史获奖档案未列",
           "director": "Luchino Visconti",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -489,6 +539,7 @@
       "year": 1964,
       "edition": "第17届（1964）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Umbrellas of Cherbourg",
@@ -498,6 +549,7 @@
           "country": "历史获奖档案未列",
           "director": "Jacques Demy",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -506,6 +558,7 @@
       "year": 1965,
       "edition": "第18届（1965）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Knack… and How to Get It",
@@ -515,6 +568,7 @@
           "country": "历史获奖档案未列",
           "director": "Richard Lester",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -523,6 +577,7 @@
       "year": 1966,
       "edition": "第19届（1966）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Signore E Signori",
@@ -532,6 +587,7 @@
           "country": "历史获奖档案未列",
           "director": "Pietro Germi",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -542,6 +598,7 @@
           "country": "历史获奖档案未列",
           "director": "Claude Lelouch",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -550,6 +607,7 @@
       "year": 1967,
       "edition": "第20届（1967）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Blow-Up",
@@ -559,6 +617,7 @@
           "country": "历史获奖档案未列",
           "director": "Michelangelo Antonioni",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -574,6 +633,7 @@
       "year": 1969,
       "edition": "第22届（1969）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "If",
@@ -583,6 +643,7 @@
           "country": "历史获奖档案未列",
           "director": "Lindsay Anderson",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -591,6 +652,7 @@
       "year": 1970,
       "edition": "第23届（1970）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "M*A*S*H",
@@ -600,6 +662,7 @@
           "country": "历史获奖档案未列",
           "director": "Robert Altman",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -608,6 +671,7 @@
       "year": 1971,
       "edition": "第24届（1971）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Go-Between",
@@ -617,6 +681,7 @@
           "country": "历史获奖档案未列",
           "director": "Joseph Losey",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -625,6 +690,7 @@
       "year": 1972,
       "edition": "第25届（1972）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "La Classe Operaia Va in Paradiso",
@@ -634,6 +700,7 @@
           "country": "历史获奖档案未列",
           "director": "Elio Petri",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -644,6 +711,7 @@
           "country": "历史获奖档案未列",
           "director": "Francesco Rosi",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -652,6 +720,7 @@
       "year": 1973,
       "edition": "第26届（1973）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Scarecrow",
@@ -661,6 +730,7 @@
           "country": "历史获奖档案未列",
           "director": "Jerry Schatzberg",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -671,6 +741,7 @@
           "country": "历史获奖档案未列",
           "director": "Alan Bridges",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -679,6 +750,7 @@
       "year": 1974,
       "edition": "第27届（1974）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Conversation",
@@ -688,6 +760,7 @@
           "country": "历史获奖档案未列",
           "director": "Francis Ford Coppola",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -696,6 +769,7 @@
       "year": 1975,
       "edition": "第28届（1975）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Chronique des Années de Braise",
@@ -705,6 +779,7 @@
           "country": "历史获奖档案未列",
           "director": "Mohamed Lakhdar Hamina",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -713,6 +788,7 @@
       "year": 1976,
       "edition": "第29届（1976）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Taxi Driver",
@@ -722,6 +798,7 @@
           "country": "历史获奖档案未列",
           "director": "Martin Scorsese",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -730,6 +807,7 @@
       "year": 1977,
       "edition": "第30届（1977）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Padre Padrone",
@@ -739,6 +817,7 @@
           "country": "历史获奖档案未列",
           "director": "Paolo Taviani; Vittorio Taviani",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -747,6 +826,7 @@
       "year": 1978,
       "edition": "第31届（1978）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "L’Albero Degli Zoccoli",
@@ -756,6 +836,7 @@
           "country": "历史获奖档案未列",
           "director": "Ermanno Olmi",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -764,6 +845,7 @@
       "year": 1979,
       "edition": "第32届（1979）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Tin Drum",
@@ -773,6 +855,7 @@
           "country": "历史获奖档案未列",
           "director": "Volker Schlöndorff",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -783,6 +866,7 @@
           "country": "历史获奖档案未列",
           "director": "Francis Ford Coppola",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -791,6 +875,7 @@
       "year": 1980,
       "edition": "第33届（1980）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "All That Jazz",
@@ -800,6 +885,7 @@
           "country": "历史获奖档案未列",
           "director": "Bob Fosse",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -810,6 +896,7 @@
           "country": "历史获奖档案未列",
           "director": "Akira Kurosawa",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -818,6 +905,7 @@
       "year": 1981,
       "edition": "第34届（1981）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Man of Iron",
@@ -827,6 +915,7 @@
           "country": "历史获奖档案未列",
           "director": "Andrzej Wajda",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -835,6 +924,7 @@
       "year": 1982,
       "edition": "第35届（1982）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Missing",
@@ -844,6 +934,7 @@
           "country": "历史获奖档案未列",
           "director": "Costa-Gavras",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -854,6 +945,7 @@
           "country": "历史获奖档案未列",
           "director": "Yılmaz Güney; Şerif Gören",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -862,6 +954,7 @@
       "year": 1983,
       "edition": "第36届（1983）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Narayama-Bushi-Ko",
@@ -871,6 +964,7 @@
           "country": "历史获奖档案未列",
           "director": "Shōhei Imamura",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -879,6 +973,7 @@
       "year": 1984,
       "edition": "第37届（1984）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Paris, Texas",
@@ -888,6 +983,7 @@
           "country": "历史获奖档案未列",
           "director": "Wim Wenders",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -896,6 +992,7 @@
       "year": 1985,
       "edition": "第38届（1985）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "When Father Was Away on Business",
@@ -905,6 +1002,7 @@
           "country": "历史获奖档案未列",
           "director": "Emir Kusturica",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -913,6 +1011,7 @@
       "year": 1986,
       "edition": "第39届（1986）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Mission",
@@ -922,6 +1021,7 @@
           "country": "历史获奖档案未列",
           "director": "Roland Joffé",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -930,6 +1030,7 @@
       "year": 1987,
       "edition": "第40届（1987）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Sous le Soleil de Satan",
@@ -939,6 +1040,7 @@
           "country": "历史获奖档案未列",
           "director": "Maurice Pialat",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -947,6 +1049,7 @@
       "year": 1988,
       "edition": "第41届（1988）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Pelle the Conqueror",
@@ -956,6 +1059,7 @@
           "country": "历史获奖档案未列",
           "director": "Bille August",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -964,6 +1068,7 @@
       "year": 1989,
       "edition": "第42届（1989）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Sex, Lies & Videotape",
@@ -973,6 +1078,7 @@
           "country": "历史获奖档案未列",
           "director": "Steven Soderbergh",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -981,6 +1087,7 @@
       "year": 1990,
       "edition": "第43届（1990）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Wild at Heart",
@@ -990,6 +1097,7 @@
           "country": "历史获奖档案未列",
           "director": "David Lynch",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -998,6 +1106,7 @@
       "year": 1991,
       "edition": "第44届（1991）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Barton Fink",
@@ -1007,6 +1116,7 @@
           "country": "历史获奖档案未列",
           "director": "Joel Coen; Ethan Coen",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1015,6 +1125,7 @@
       "year": 1992,
       "edition": "第45届（1992）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Den Goda Viljan",
@@ -1024,6 +1135,7 @@
           "country": "历史获奖档案未列",
           "director": "Bille August",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1032,6 +1144,7 @@
       "year": 1993,
       "edition": "第46届（1993）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Piano",
@@ -1041,6 +1154,7 @@
           "country": "历史获奖档案未列",
           "director": "Jane Campion",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -1051,6 +1165,7 @@
           "country": "历史获奖档案未列",
           "director": "Chen Kaige",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1059,6 +1174,7 @@
       "year": 1994,
       "edition": "第47届（1994）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Pulp Fiction",
@@ -1068,6 +1184,7 @@
           "country": "历史获奖档案未列",
           "director": "Quentin Tarantino",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1076,6 +1193,7 @@
       "year": 1995,
       "edition": "第48届（1995）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Underground",
@@ -1085,6 +1203,7 @@
           "country": "历史获奖档案未列",
           "director": "Emir Kusturica",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1093,6 +1212,7 @@
       "year": 1996,
       "edition": "第49届（1996）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Secrets & Lies",
@@ -1102,6 +1222,7 @@
           "country": "历史获奖档案未列",
           "director": "Mike Leigh",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1110,6 +1231,7 @@
       "year": 1997,
       "edition": "第50届（1997）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Unagi",
@@ -1119,6 +1241,7 @@
           "country": "历史获奖档案未列",
           "director": "Shōhei Imamura",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         },
         {
@@ -1129,6 +1252,7 @@
           "country": "历史获奖档案未列",
           "director": "Abbas Kiarostami",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1137,6 +1261,7 @@
       "year": 1998,
       "edition": "第51届（1998）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Mia Eoniotita Ke Mia Mera",
@@ -1146,6 +1271,7 @@
           "country": "历史获奖档案未列",
           "director": "Theo Angelopoulos",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1154,6 +1280,7 @@
       "year": 1999,
       "edition": "第52届（1999）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Rosetta",
@@ -1163,6 +1290,7 @@
           "country": "历史获奖档案未列",
           "director": "Jean-Pierre Dardenne; Luc Dardenne",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1171,6 +1299,7 @@
       "year": 2000,
       "edition": "第53届（2000）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Dancer in the Dark",
@@ -1180,6 +1309,7 @@
           "country": "历史获奖档案未列",
           "director": "Lars von Trier",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1188,6 +1318,7 @@
       "year": 2001,
       "edition": "第54届（2001）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "La Stanza del Figlio",
@@ -1197,6 +1328,7 @@
           "country": "历史获奖档案未列",
           "director": "Nanni Moretti",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1205,6 +1337,7 @@
       "year": 2002,
       "edition": "第55届（2002）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Pianist",
@@ -1214,6 +1347,7 @@
           "country": "历史获奖档案未列",
           "director": "Roman Polanski",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1222,6 +1356,7 @@
       "year": 2003,
       "edition": "第56届（2003）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Elephant",
@@ -1231,6 +1366,7 @@
           "country": "历史获奖档案未列",
           "director": "Gus Van Sant",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1239,6 +1375,7 @@
       "year": 2004,
       "edition": "第57届（2004）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Fahrenheit 9/11",
@@ -1248,6 +1385,7 @@
           "country": "历史获奖档案未列",
           "director": "Michael Moore",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1256,6 +1394,7 @@
       "year": 2005,
       "edition": "第58届（2005）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "L’Enfant",
@@ -1265,6 +1404,7 @@
           "country": "历史获奖档案未列",
           "director": "Jean-Pierre Dardenne; Luc Dardenne",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1273,6 +1413,7 @@
       "year": 2006,
       "edition": "第59届（2006）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Wind That Shakes the Barley",
@@ -1282,6 +1423,7 @@
           "country": "历史获奖档案未列",
           "director": "Ken Loach",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1290,6 +1432,7 @@
       "year": 2007,
       "edition": "第60届（2007）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "4 Luni, 3 Saptamini Si 2 Zile",
@@ -1299,6 +1442,7 @@
           "country": "历史获奖档案未列",
           "director": "Cristian Mungiu",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1307,6 +1451,7 @@
       "year": 2008,
       "edition": "第61届（2008）",
       "jury": "完整评审团名单待逐届补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Class",
@@ -1316,6 +1461,7 @@
           "country": "历史获奖档案未列",
           "director": "Laurent Cantet",
           "writer": "历史获奖档案未列",
+          "synopsis": "历史获奖档案未提供剧情简介；本条仅记录该届最高奖结果。",
           "status": "winner"
         }
       ]
@@ -1324,6 +1470,7 @@
       "year": 2009,
       "edition": "第62届（2009）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The White Ribbon",
@@ -1333,6 +1480,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Michael Haneke",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1341,6 +1489,7 @@
       "year": 2010,
       "edition": "第63届（2010）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Uncle Boonmee Who Can Recall His Past Lives",
@@ -1350,6 +1499,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Apichatpong Weerasethakul",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1358,6 +1508,7 @@
       "year": 2011,
       "edition": "第64届（2011）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Tree of Life",
@@ -1367,6 +1518,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Terrence Malick",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1375,6 +1527,7 @@
       "year": 2012,
       "edition": "第65届（2012）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Amour",
@@ -1384,6 +1537,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Michael Haneke",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1392,6 +1546,7 @@
       "year": 2013,
       "edition": "第66届（2013）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Blue Is the Warmest Colour",
@@ -1401,6 +1556,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Abdellatif Kechiche",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1409,6 +1565,7 @@
       "year": 2014,
       "edition": "第67届（2014）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Winter Sleep",
@@ -1418,6 +1575,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Nuri Bilge Ceylan",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1426,6 +1584,7 @@
       "year": 2015,
       "edition": "第68届（2015）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Dheepan",
@@ -1435,6 +1594,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Jacques Audiard",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1443,6 +1603,7 @@
       "year": 2016,
       "edition": "第69届（2016）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "I, Daniel Blake",
@@ -1452,6 +1613,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Ken Loach",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1460,6 +1622,7 @@
       "year": 2017,
       "edition": "第70届（2017）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "The Square",
@@ -1469,6 +1632,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Ruben Östlund",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1477,6 +1641,7 @@
       "year": 2018,
       "edition": "第71届（2018）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Shoplifters",
@@ -1486,6 +1651,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Hirokazu Kore-eda",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1494,6 +1660,7 @@
       "year": 2019,
       "edition": "第72届（2019）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Parasite",
@@ -1503,6 +1670,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Bong Joon-ho",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1518,6 +1686,7 @@
       "year": 2021,
       "edition": "第74届（2021）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Titane",
@@ -1527,6 +1696,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Julia Ducournau",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1535,6 +1705,7 @@
       "year": 2022,
       "edition": "第75届（2022）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Triangle of Sadness",
@@ -1544,6 +1715,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Ruben Östlund",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1552,6 +1724,7 @@
       "year": 2023,
       "edition": "第76届（2023）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Anatomy of a Fall",
@@ -1561,6 +1734,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Justine Triet",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1569,6 +1743,7 @@
       "year": 2024,
       "edition": "第77届（2024）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "Anora",
@@ -1578,6 +1753,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Sean Baker",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1586,6 +1762,7 @@
       "year": 2025,
       "edition": "第78届（2025）",
       "jury": "完整评审团名单待按官方届次档案补录。",
+      "theme": "官方未公布统一年度主题。",
       "films": [
         {
           "title": "It Was Just an Accident",
@@ -1595,6 +1772,7 @@
           "country": "官方历史页未逐项列出",
           "director": "Jafar Panahi",
           "writer": "官方档案未列编剧",
+          "synopsis": "官方获奖档案未提供剧情简介；本条仅录入可核验的获奖结果。",
           "status": "winner"
         }
       ]
@@ -1603,6 +1781,7 @@
       "year": 2026,
       "edition": "第79届（2026年5月12日至23日）",
       "jury": "主竞赛评审团：主席朴赞郁（Park Chan-wook）；成员 Demi Moore、Ruth Negga、Laura Wandel、赵婷（Chloé Zhao）、Diego Céspedes、Isaach De Bankolé、Paul Laverty、Stellan Skarsgård。一种关注单元评审团：主席 Leïla Bekhti；成员 Angèle Diabang、Khaled Mouzanar、Laura Samani、Thomas Cailley。短片与电影基石评审团：主席 Carla Simón；成员 Park Ji-Min、Ali Asgari、Salim Kechiouche、Magnus von Horn。金摄影机奖评审团：主席 Monia Chokri；成员 Michel Benjamin、Cedric Coppola、Marine Francen、Christophe Massie。",
+      "theme": "官方未公布统一年度主题。本记录收录主竞赛、一种关注、短片竞赛、电影基石（La Cinef）、金摄影机奖及技术委员会公布的影片相关奖项；影评人周、导演双周、独立评审团和沉浸式作品奖另行统计。",
       "films": [
         {
           "title": "FJORD",
@@ -1830,8 +2009,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第79届（2026）",
-    "note": "已录入官方主竞赛、导演双周、影评人周等获奖档案；影片奖项按官方公布单元分别归档。"
+    "edition": "第79届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",
@@ -1842,7 +2020,6 @@
     "startYear": 1946,
     "endYear": 2026,
     "recordedYears": 81,
-    "source": "Festival de Cannes official retrospective and Palme d'Or archive",
     "officialHistory": "https://www.festival-cannes.com/en/the-festival/the-palme-d-or/"
   }
 }

@@ -22,6 +22,7 @@
           "country": "南非、荷兰、卡塔尔",
           "director": "Jason Jacobs、Devon Delmar",
           "writer": "Jason Jacobs、Devon Delmar",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -31,6 +32,8 @@
           ],
           "country": "孟加拉国",
           "director": "Rezwan Shahriar Sumit",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -40,6 +43,8 @@
           ],
           "country": "瑞典、挪威",
           "director": "Angelica Ruffier",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -49,6 +54,8 @@
           ],
           "country": "格鲁吉亚、爱沙尼亚、土耳其、瑞士、美国",
           "director": "Ana Urushadze",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -67,8 +74,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第55届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "第55届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

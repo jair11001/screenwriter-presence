@@ -33,6 +33,7 @@
           ],
           "country": "美国、加拿大、英国",
           "director": "Gabriela Osio Vanden、Jack Weisman",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片以北极熊与人类社区的相遇为线索，讨论野生动物、环境与人类活动之间的冲突。",
           "status": "winner"
         },
@@ -41,6 +42,10 @@
           "awards": [
             "世界电影剧情片竞赛·评审团大奖"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -48,6 +53,10 @@
           "awards": [
             "世界电影纪录片竞赛·评审团大奖"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -79,6 +88,7 @@
           ],
           "country": "英国",
           "director": "Itab Azzam、Jack MacInnes",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片跟随一名女孩及其家庭十年间从叙利亚迁往德国又返回的经历，记录战争、流亡与家庭生活。",
           "status": "winner"
         },
@@ -87,7 +97,10 @@
           "awards": [
             "NEXT单元·创新奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Louis Paxton",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         }
       ]
@@ -95,8 +108,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第42届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "第42届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "独立电影专项",
