@@ -76,6 +76,7 @@ assert.ok(html.includes('librarySourceHosts=new Set()') && html.includes('claimL
 assert.ok(css.includes('.login-typing-caret{display:inline-block') && !css.includes('.login-screenplay.is-typing:after'), 'login typing caret must follow the current text inline')
 assert.ok(!html.includes('id="sb-back"') && !css.includes('#s-storyboard #sb-back') && css.includes('.submission-status.is-open{') && css.includes('animation:none') && !css.includes('@keyframes submissionOpenGlow'), 'obsolete storyboard return action must stay absent and open calls must retain their restrained state')
 assert.ok(!screenwritingLibrary.selectionNote && !screenwritingLibrary.policyStatusNote, 'library must not retain generic editorial selection disclaimers')
+assert.ok(!appScript.includes('var moduleCount=function') && !appScript.includes('var policyCount='), 'library renderer must not retain unused count helpers')
 const formatModule=screenwritingLibrary.modules.find(module=>module.id==='formatTools')
 assert.deepEqual(formatModule.items.map(item=>item.title), ['散文化 / 文学化的文学剧本','要素化的文学剧本（详列式）','场记式 / 分场标注格式','简洁 / 简明的对白本倾向'], 'format module must contain exactly the four supplied real screenplay forms')
 for (const title of ['《小城之春》','《悲情城市》','《霸王别姬》','《卧虎藏龙》','《牯岭街少年杀人事件》','《小武》']) assert.ok(formatModule.items.some(item=>item.sample.includes(title)), 'format module must retain user-supplied source excerpt '+title)
