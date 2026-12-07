@@ -442,7 +442,7 @@ function startLoginScene(){
   else{poster.removeAttribute("src");poster.hidden=true}
  }
  title.textContent=scene.title+" · "+[scene.year,scene.writer||LOGIN_FILM_WRITERS[scene.title]].filter(Boolean).join(" · ");
- var paragraphs=scene.excerpt.split(/\\n\\s*\\n/).filter(Boolean);
+ var paragraphs=scene.excerpt.split(/\n\s*\n/).filter(Boolean);
  var total=scene.excerpt.length;
  box.dataset.length=total>650?"long":total>300?"medium":"short";
  box.replaceChildren();box.classList.add("is-typing");
