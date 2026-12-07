@@ -1,4 +1,4 @@
-var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)},ST={proj:null,docs:[],cur:null,rev:0,user:null,ps:[]};
+var A=function(){return window.ScreenwriterAPI},$=function(i){return document.getElementById(i)};
 /* ---------- 通用 ---------- */
 function toast(t,act){var e=$("toast");e.textContent=t;e.classList.toggle("act",!!act);if(act){var b=document.createElement("button");b.textContent=act.label;b.onclick=function(){e.classList.remove("on");act.fn()};e.appendChild(b)}e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},act?6000:2400)}
 var NAVIGATION_SEQUENCE=0,WORKSPACE_ROUTE_KEY="sw_route_state_v1";
