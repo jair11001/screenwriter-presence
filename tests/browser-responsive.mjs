@@ -566,6 +566,29 @@ try {
     wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
   })
 
+  // Archive layout regression: categories must be separate rows; projects of one category share that row.
+  qaState.projects.push(
+    { id: 'qa-film-archive-a', title: '同类项目甲', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-film-archive-b', title: '同类项目乙', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-short-archive-a', title: '另一类别项目', project_type: '短片', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
+  )
+  await page.evaluate(() => toHome())
+  await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 3)
+  const archiveRows = await page.evaluate(() => {
+    const root = document.querySelector('#project-archive-groups')
+    const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
+    const film = groups.find(group => group.dataset.kind === '电影')
+    const short = groups.find(group => group.dataset.kind === '短片')
+    const filmCards = Array.from(film.querySelectorAll('.project-card')).map(node => node.getBoundingClientRect())
+    return { rootDirection: getComputedStyle(root).flexDirection, groupDisplay: getComputedStyle(film).display,
+      filmCardCount: filmCards.length, filmCardsShareRow: filmCards.length >= 2 && Math.abs(filmCards[0].top-filmCards[1].top)<2,
+      categoriesHaveSeparateRows: Math.abs(film.getBoundingClientRect().top-short.getBoundingClientRect().top)>2 }
+  })
+  assert.equal(archiveRows.rootDirection, 'column', 'project archive categories must use one authoritative vertical flow')
+  assert.equal(archiveRows.groupDisplay, 'grid', 'each project category must render as one aligned row')
+  assert.ok(archiveRows.filmCardCount >= 2 && archiveRows.filmCardsShareRow, 'projects in the same category must share one horizontal row')
+  assert.ok(archiveRows.categoriesHaveSeparateRows, 'different project categories must never occupy the same row')
+
   // A storyboard project opens directly in the storyboard workspace.
   qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
     project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),

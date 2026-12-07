@@ -139,4 +139,9 @@ for (const rule of rules) {
     seen.add(signature)
   }
 }
+const archiveRootRules = rules.filter(rule => rule.selector === '.project-archive-groups')
+assert.equal(archiveRootRules.length, 1, 'project archive must have one authoritative root layout rule')
+assert.ok(!rules.some(rule => /#s-home\s+\.project-group-grid/.test(rule.selector)), 'legacy #s-home project-grid overrides must be removed')
+const knowledgeTitleRule = rules.find(rule => rule.selector === '.film-knowledge-entry .library-card-main')
+assert.ok(knowledgeTitleRule, 'film knowledge Chinese/English title row must have one scoped layout rule')
 console.log('CSS architecture: ' + rules.length + ' rules; no repeated selectors, empty blocks, or identical declarations.')
