@@ -278,7 +278,8 @@ try {
   assert.equal(String(loginPaperSurface.fromOpacity), '0', 'A4 paper must begin fully concealed rather than already sitting on screen')
   assert.match(loginPaperSurface.fromFilter, /blur/, 'A4 paper must emerge from a soft optical blur')
   assert.match(loginPaperSurface.fromTransform, /translateY/, 'A4 paper must settle gently into its final position')
-  assert.match(loginPaperSurface.fiberTexture, /repeating-linear-gradient/, 'paper must retain visible fine fiber texture')
+  assert.match(loginPaperSurface.fiberTexture, /radial-gradient/, 'paper must retain irregular pulp-fiber variation')
+  assert.doesNotMatch(loginPaperSurface.fiberTexture, /repeating-linear-gradient/, 'paper must not show regular directional striping')
   assert.equal(loginPaperSurface.fiberBlend, 'multiply', 'paper fibers must sit in the matte paper surface rather than appear glossy')
   assert.match(loginPaperSurface.grainTexture, /feTurbulence/, 'paper grain must use irregular fine-grain noise instead of a regular dot grid')
   assert.ok(Number(loginPaperSurface.fiberOpacity) >= 0.5 && Number(loginPaperSurface.grainOpacity) >= 0.2,
@@ -297,12 +298,13 @@ try {
     const header = getComputedStyle(document.querySelector('.login-scene-meta'))
     const caret = getComputedStyle(document.querySelector('.login-typing-caret'))
     const title = getComputedStyle(document.querySelector('#login-film-title'))
-    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretColor: caret.backgroundColor }
+    return { headerWeight: header.fontWeight, headerColor: header.color, titleWeight: title.fontWeight, caretBackground: caret.backgroundImage, caretWidth: caret.width }
   })
   assert.equal(loginHeaderAndCaret.headerWeight, '700', 'login screenplay header must be bold')
   assert.equal(loginHeaderAndCaret.titleWeight, '700', 'login screenplay title must be bold')
   assert.equal(loginHeaderAndCaret.headerColor, 'rgb(33, 29, 22)', 'login screenplay header must use a deep ink color')
-  assert.equal(loginHeaderAndCaret.caretColor, 'rgb(128, 80, 82)', 'typing caret must use a muted dark burgundy')
+  assert.match(loginHeaderAndCaret.caretBackground, /linear-gradient/, 'typing caret must use a layered dark red finish')
+  assert.equal(loginHeaderAndCaret.caretWidth, '3.5px', 'typing caret must be visibly thicker than a hairline')
   const typingRhythm = await page.evaluate(async () => {
     const root = document.querySelector('#typ')
     const baselineLength = root.textContent.length
