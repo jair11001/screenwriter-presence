@@ -1376,7 +1376,7 @@ body.app-boot #skin-switch{display:none}
 
 
 /* Storyboard scene bars and horizontal production strips */
-.sb-setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(127px,160px) auto;gap:12px 16px;align-items:end;max-width:800px;padding:28px 0}
+.sb-setup{display:grid;grid-template-columns:220px 120px auto;gap:12px 16px;align-items:end;max-width:480px;padding:28px 0}
 .sb-layout-choice{min-width:0}.sb-layout-choice .in{height:42px}#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:var(--font-size-base);line-height:1.4;white-space:nowrap}
 .sb-work-actions #sb-export{width:auto;min-width:0;min-height:38px;padding:8px 14px}
 .sb-work-actions #sb-add-scene{color:#e05252;border-color:rgba(211,32,39,.42);background:rgba(211,32,39,.12)}
@@ -1401,7 +1401,7 @@ body.app-boot #skin-switch{display:none}
 .sb-shot-entry .sb-cell-5,.sb-shot-entry .sb-cell-13,.sb-shot-entry .sb-cell-14,.sb-shot-entry .sb-cell-15,.sb-shot-entry .sb-cell-16,.sb-shot-entry .sb-cell-17,.sb-shot-entry .sb-cell-18,.sb-shot-entry .sb-cell-21,.sb-shot-entry .sb-cell-22{flex-basis:190px}
 .sb-shot-entry .sb-cell-6,.sb-shot-entry .sb-cell-7,.sb-shot-entry .sb-cell-8,.sb-shot-entry .sb-cell-9,.sb-shot-entry .sb-cell-10,.sb-shot-entry .sb-cell-11,.sb-shot-entry .sb-cell-12,.sb-shot-entry .sb-cell-19,.sb-shot-entry .sb-cell-20{flex-basis:130px}
 #sb-print-root{display:none}
-@media(max-width:900px){.sb-setup{grid-template-columns:minmax(0,1fr) minmax(180px,240px)}.sb-setup #sb-open{grid-column:1/-1;justify-self:end;min-width:150px}}
+@media(max-width:900px) and (min-width:761px){.sb-setup{grid-template-columns:220px 120px auto;max-width:480px}.sb-setup #sb-open{grid-column:auto;justify-self:start;min-width:0}}
 @media(max-width:760px){#s-storyboard .sb-shell .sb-setup{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}#s-storyboard .sb-shell .sb-setup #sb-open{grid-column:auto;justify-self:stretch;width:100%;min-height:44px}#s-storyboard .sb-shell .sb-work-actions{gap:7px}#s-storyboard .sb-shell .sb-work-actions #sb-export{flex:1;min-width:90px}.sb-row{padding:7px;gap:6px}.sb-row .sb-cell{flex-basis:128px}.sb-scene .sb-cell{flex-basis:140px}.sb-row .sb-cell-0{flex-basis:52px}.sb-row .sb-cell-1{flex-basis:58px}.sb-row .sb-cell-2{flex-basis:88px}}
 @media print{@page{size:A4 landscape;margin:8mm}body:has(#sb-print-root)>*:not(#sb-print-root){display:none!important}#sb-print-root{display:block!important;color:#111;background:#fff;font:7pt/1.35 Arial,"Microsoft YaHei",sans-serif}#sb-print-root h1{text-align:center;font-size:16pt;margin:0 0 4mm}#sb-print-root>p{text-align:center;margin:0 0 4mm;color:#555}#sb-print-root table{width:100%;border-collapse:collapse;table-layout:fixed}#sb-print-root th,#sb-print-root td{border:.35pt solid #777;padding:2px 3px;vertical-align:top;overflow-wrap:anywhere}#sb-print-root th{background:#e9ece8!important;font-weight:700}#sb-print-root .sb-print-scene td{background:#f8eeee!important;font-weight:700;color:#9a242a}}
 /* Release sync: resource-item sources, mobile editor headings, pitch action grid, and storyboard controls. */
