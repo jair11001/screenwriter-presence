@@ -566,6 +566,34 @@ try {
     wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
   })
 
+  // Real archive grouping regression: unknown project types must remain distinct instead of collapsing into "历史项目".
+  qaState.projects = [
+    { id: 'qa-archive-type-a', title: '类型甲项目', project_type: '新型影像项目甲', status: '创作中',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-archive-type-b', title: '类型乙项目', project_type: '新型影像项目乙', status: '创作中',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+    { id: 'qa-archive-type-a-2', title: '类型甲项目二', project_type: '新型影像项目甲', status: '创作中',
+      created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
+  ]
+  await page.evaluate(() => loadHome())
+  await page.waitForSelector('[data-o="qa-archive-type-a"]', { timeout: 5_000 })
+  await page.waitForSelector('[data-o="qa-archive-type-b"]', { timeout: 5_000 })
+  const actualArchiveGrouping = await page.evaluate(() => {
+    const groups = Array.from(document.querySelectorAll('#project-archive-groups > .project-group'))
+    return {
+      typeAGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目甲').length,
+      typeBGroupCount: groups.filter(group => group.dataset.kind === '新型影像项目乙').length,
+      historyGroupContainsUnknownTypes: groups.some(group => group.dataset.kind === '历史项目' &&
+        group.querySelector('[data-o="qa-archive-type-a"],[data-o="qa-archive-type-b"]')),
+      typeAProjectCount: groups.find(group => group.dataset.kind === '新型影像项目甲')?.querySelectorAll('.project-card').length || 0,
+    }
+  })
+  assert.equal(actualArchiveGrouping.typeAGroupCount, 1, 'same unknown project type must be grouped together')
+  assert.equal(actualArchiveGrouping.typeBGroupCount, 1, 'a different unknown project type must retain its own category row')
+  assert.equal(actualArchiveGrouping.historyGroupContainsUnknownTypes, false, 'unknown project types must not be collapsed into historical projects')
+  assert.equal(actualArchiveGrouping.typeAProjectCount, 2, 'all projects of the same unknown type must stay in their own category row')
+  qaState.projects = []
+
   // Archive layout regression: verify the actual archive CSS contract with two categories and multiple same-category projects.
   await page.evaluate(() => toHome())
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
