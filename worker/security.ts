@@ -7,7 +7,7 @@ const encodeBase64Url = (bytes: Uint8Array) =>
     .replace(/\//g, '_')
     .replace(/=+$/g, '')
 
-const decodeBase64Url = (value: string) => {
+export const decodeBase64Url = (value: string) => {
   const normalized = value.replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/g, '')
   const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4)
   return Uint8Array.from(atob(padded), character => character.charCodeAt(0))
