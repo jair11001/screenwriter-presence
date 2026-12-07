@@ -13,12 +13,12 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 :focus-visible{outline:2px solid var(--component-focus-ring,var(--gold));outline-offset:2px}[hidden]{display:none!important}
 
 body>section{position:absolute;z-index:1;inset:0;min-width:0;min-height:0;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box;background:transparent!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.35;vertical-align:middle;padding:8px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:var(--font-size-body-sm);background:var(--material-control-surface);transition:background var(--motion-base) var(--ease),border-color var(--motion-base) var(--ease),color var(--motion-base) var(--ease),filter var(--motion-base) var(--ease),transform var(--motion-fast) var(--ease);white-space:nowrap}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn:disabled{opacity:.5;pointer-events:none}.btn:active,button:active{transform:translateY(1px);box-shadow:var(--material-press-shadow)}.btn.pri:hover{color:var(--color-action-primary-hover-text);background:var(--color-action-primary-hover);border-color:var(--color-action-primary-hover);transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.35;vertical-align:middle;padding:8px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);font-size:var(--font-size-body-sm);background:var(--component-button-secondary-bg);transition:background var(--motion-base) var(--ease),border-color var(--motion-base) var(--ease),color var(--motion-base) var(--ease),filter var(--motion-base) var(--ease),transform var(--motion-fast) var(--ease);white-space:nowrap}.btn:hover{border-color:var(--gold);color:var(--gold2)}.btn:disabled{opacity:.5;pointer-events:none}.btn:active,button:active{transform:translateY(1px);box-shadow:var(--material-press-shadow)}.btn.pri:hover{color:var(--color-action-primary-hover-text);background:var(--color-action-primary-hover);border-color:var(--color-action-primary-hover);transform:none}
 .mute{color:var(--mute)}.serif{font-family:var(--serif)}
 /* transitions */
 /* AUTH FORM */
 .formside{display:grid;place-items:center;min-width:0;padding:0}
-.card{width:min(440px,100%);padding:clamp(30px,3.2vw,48px);background:var(--material-card-surface);border:1px solid var(--line);border-top-color:var(--material-edge-highlight);border-radius:var(--radius-lg);backdrop-filter:blur(22px);box-shadow:inset 0 1px 0 var(--material-edge-highlight),inset 0 -1px 0 var(--material-edge-shadow),0 28px 76px rgba(0,0,0,.24)}
+.card{width:min(440px,100%);padding:clamp(30px,3.2vw,48px);background:var(--component-card-bg);border:1px solid var(--component-card-border);border-top-color:var(--material-edge-highlight);border-radius:var(--radius-lg);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--component-card-shadow)}
 .card h3{font:500 var(--font-size-8xl) var(--serif);margin:0 0 6px;letter-spacing:.08em}.tabs{display:flex;gap:24px;margin:26px 0 20px;border-bottom:1px solid var(--line2);position:relative}
 .tabs button{padding:8px 0;color:var(--mute);transition:.3s}.tabs button.on{color:var(--tx)}.tabs i{position:absolute;bottom:-1px;height:2px;width:32px;background:var(--gold);transition:transform .45s var(--ease)}
 label{display:block;font-size:var(--font-size-md);color:var(--mute);margin:16px 0 6px;letter-spacing:.08em}.in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(223,184,94,.12)}
@@ -1166,21 +1166,6 @@ body.app-boot #skin-switch{display:none}
 
 @keyframes loginPosterReveal{0%{opacity:0}100%{opacity:.42}}
 
-/* Premium palette application: shared controls and active states. */
-.tabs button.on,
-.ptabs button.on {
-  color: var(--color-brand-strong);
-}
-:root[data-skin="light"] .rail button.on, :root[data-skin="light"] .rail button:hover, :root[data-skin="light"] .tabs button.on, :root[data-skin="light"] .ptabs button.on, :root[data-skin="light"] .gp, :root[data-skin="light"] .tag, :root[data-skin="light"] .fd label {
-  color: var(--color-brand);
-}
-:root[data-skin="light"] .in:focus,
-:root[data-skin="light"] .btn:hover,
-:root[data-skin="light"] .chip:hover,
-:root[data-skin="light"] .add:hover {
-  border-color: var(--color-brand-strong);
-}
-
 /* Canonical project archive and film-knowledge presentation. */
 .project-archive-shell{position:relative;clear:both;display:block;width:100%;min-width:0;margin:26px 0 18px;padding:clamp(14px,1.8vw,24px);border:1px solid var(--line2);border-radius:10px;background:var(--material-card-surface);box-sizing:border-box}
 .project-archive-shell .archive-summary{margin:0 0 16px;padding:0 0 13px;border-bottom:1px solid var(--line2)}
@@ -1243,89 +1228,6 @@ body.app-boot #skin-switch{display:none}
 .project-card[data-kind="电影"]{--type:#dfb85e}.project-card[data-kind="电视剧"]{--type:#8ca9bd}.project-card[data-kind="网络剧"]{--type:#a99ac8}.project-card[data-kind="网络微短剧"]{--type:#c98e8e}.project-card[data-kind="纪录片"]{--type:#87a98c}.project-card[data-kind="短片"]{--type:#c4a27e}.project-card[data-kind="动画"]{--type:#d0a3c3}.project-card[data-kind="综艺"]{--type:#d3a66f}.project-card[data-kind="Vlog"]{--type:#8da9bd}.project-card[data-kind="广告短片"]{--type:#c68e8e}.project-card[data-kind="分镜头创作"]{--type:#8b9fc1}.project-card[data-kind="制片表单"]{--type:#c28f75}.project-card[data-kind="创投项目"]{--type:#9b9acb}
 
 @media(hover:none){.project-delete{opacity:1}}
-
-/* Unified glass surfaces & optical selection state across sidebar/rail */
-.sidebar,
-.rail,
-.side,
-.panel,
-.top,
-.foot {
-  background: var(--sidebar-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-color: var(--sidebar-border);
-}
-
-.archive-panel,
-.project-archive-shell,
-.card,
-.wb-sheet-editor,
-.production-toolbar,
-.pitch-toolbar,
-.pitch-material-card,
-.admin-storage-panel {
-  background: var(--panel-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-color: var(--panel-border);
-  box-shadow: var(--panel-shadow);
-}
-
-.project-card .pj,
-.subcard {
-  background: var(--subcard-bg);
-  border-color: var(--subcard-border);
-}
-
-.project-card .pj:hover,
-.subcard:hover {
-  background: var(--subcard-hover);
-  border-color: var(--accent-color);
-}
-
-.btn.pri {
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  border-color: var(--btn-primary-bg);
-}
-
-.btn.pri:hover {
-  background: var(--btn-primary-hover);
-  color: var(--btn-primary-text);
-  border-color: var(--btn-primary-hover);
-}
-
-.rail button.on,
-.nav-item.active {
-  position: relative;
-  background: var(--selected-bg);
-  border: 1px solid var(--selected-border);
-  box-shadow: var(--selected-inset);
-  color: var(--selected-text);
-  font-weight: 600;
-}
-
-.rail button.on::before,
-.nav-item.active::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 58%;
-  border-radius: 0 3px 3px 0;
-  background: var(--selected-bar);
-  box-shadow: var(--selected-bar-glow);
-}
-
-.rail button.on .nav-icon,
-.nav-item.active svg {
-  color: var(--selected-text);
-  filter: drop-shadow(0 0 4px rgba(234, 176, 84, 0.28));
-}
-
 
 /* ---------- Authoritative WebGL global background ---------- */
 html[data-skin="light"]{background:#ECEEF3}
