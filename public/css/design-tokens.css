@@ -67,8 +67,9 @@
   --sc: var(--color-screen-text);
 
   /* Type families */
-  --font-family-sans: "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
-  --font-family-serif: "Noto Serif SC", "Songti SC", serif;
+  /* System font stacks: no remote webfont swap or per-glyph loading. */
+  --font-family-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  --font-family-serif: "Songti SC", "STSong", "SimSun", "宋体", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", serif;
   --font-family-mono: "SFMono-Regular", Menlo, monospace;
   --sans: var(--font-family-sans);
   --serif: var(--font-family-serif);
