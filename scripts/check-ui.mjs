@@ -5,9 +5,10 @@ import vm from 'node:vm'
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
 const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
+const paperBackgroundScriptSource = await readFile(new URL('../public/js/paper-light-background.js', import.meta.url), 'utf8')
 const platformScript = platformScriptSource
 const appScript = appScriptSource
-const html = markup + '\n' + platformScriptSource + '\n' + appScriptSource
+const html = markup + '\n' + paperBackgroundScriptSource + '\n' + platformScriptSource + '\n' + appScriptSource
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
@@ -44,9 +45,11 @@ const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
 assert.equal(inlineScripts.length, 0, 'the product must not embed the application runtime in HTML')
-assert.equal(externalScripts.length, 2, 'the product must load the platform adapter and UI runtime as separate external assets')
-assert.equal(externalScripts[0][2], '/js/platform.js?v=__PLATFORM_JS_VERSION__', 'the platform adapter URL must carry its build-generated content fingerprint')
-assert.equal(externalScripts[1][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts.length, 3, 'the product must load the paper background, platform adapter and UI runtime as separate external assets')
+assert.equal(externalScripts[0][2], '/js/paper-light-background.js?v=__PAPER_BG_JS_VERSION__', 'the paper background URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[1][2], '/js/platform.js?v=__PLATFORM_JS_VERSION__', 'the platform adapter URL must carry its build-generated content fingerprint')
+assert.equal(externalScripts[2][2], '/js/app.js?v=__APP_JS_VERSION__', 'the UI runtime URL must carry its build-generated content fingerprint')
+assert.ok(markup.includes('<canvas id="ambientShaderCanvas"'), 'the shared WebGL background canvas must be mounted in the main document')
 assert.ok(markup.includes('id="site-intro"') && markup.includes('id="stage"') && markup.includes('aria-label="点击任意位置进入登录页面"'), 'the new full-screen opening must precede the existing authentication flow')
 assert.ok(appScriptSource.includes('intro.addEventListener("click",enterLogin)') && appScriptSource.includes('script.src="/js/kaichang.js"') && appScriptSource.includes('retry.onclick=connect') && appScriptSource.includes('await restoreWorkspaceRoute()'), 'opening dismissal must preserve the original authentication and workspace restoration flow')
 assert.ok(openingRuntime.includes('/kaichang/') && openingRuntime.includes('kaichang-') && openingRuntime.includes("document.getElementById('stage')?.isConnected") && openingRuntime.includes('stageEl.isConnected') && openingRuntime.includes("window.addEventListener('pointermove'"), 'the opening runtime must load the numbered poster assets, guard late loading and stop when the opening screen exits')
@@ -60,6 +63,7 @@ assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-p
 assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";'), 'leaving the workspace must cancel pending route transitions')
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
+new vm.Script(paperBackgroundScriptSource, { filename: 'public/js/paper-light-background.js' })
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
