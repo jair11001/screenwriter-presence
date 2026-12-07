@@ -3,6 +3,7 @@ const projectMaterialTemplates = PROJECT_MATERIAL_TEMPLATES.projectTypes as Reco
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { neon } from '@neondatabase/serverless'
+import { constantTimeEqual, passwordHash, sign, verify } from './security.ts'
 
 type Env = { DATABASE_URL: string; JWT_SECRET: string; ALLOWED_ORIGIN?: string; ALLOWED_ORIGINS?: string; ADMIN_STORAGE_LIMIT_BYTES?: string; __testSql?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<any[]> }
 type Vars = { userId: string; email: string; role: string }
@@ -38,7 +39,6 @@ async function projectCreationQuotaResponse(c: any) {
     : '您的项目名额已用完。请先导出备份，再删除一个已有项目后继续创建内容。'
   return c.json({error:message,code:'PROJECT_LIMIT',projectLimit:limit,projectCount:count,canInvite},403)
 }
-const enc = new TextEncoder()
 const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'
 const TERMS_POLICY_VERSION = '2026-12-06-v1'
 const PRIVACY_POLICY_VERSION = '2026-12-06-v1'
@@ -47,44 +47,6 @@ const PRIVACY_POLICY_VERSION = '2026-12-06-v1'
 const NEON_FREE_DATABASE_LIMIT_BYTES = 1_000_000_000
 const MIN_ESTIMATED_BYTES_PER_USER = 64 * 1024
 const USER_CAPACITY_OVERHEAD_FACTOR = 1.5
-const PASSWORD_HASH_ITERATIONS = 100000
-const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
-const unb64 = (s: string) => {
-  const normalized = s.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'')
-  const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4)
-  return Uint8Array.from(atob(padded), c => c.charCodeAt(0))
-}
-async function passwordHash(password: string, salt = crypto.getRandomValues(new Uint8Array(16))) {
-  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits'])
-  const saltBuffer = salt.buffer.slice(salt.byteOffset, salt.byteOffset + salt.byteLength) as ArrayBuffer
-  const bits = await crypto.subtle.deriveBits({ name:'PBKDF2', salt:saltBuffer, iterations:PASSWORD_HASH_ITERATIONS, hash:'SHA-256' }, key, 256)
-  return { salt:b64(salt), hash:b64(new Uint8Array(bits)) }
-}
-async function sign(payload: Record<string, unknown>, secret: string) {
-  const header = b64(enc.encode(JSON.stringify({alg:'HS256',typ:'JWT'})))
-  const body = b64(enc.encode(JSON.stringify(payload)))
-  const data = header+'.'+body
-  const key = await crypto.subtle.importKey('raw', enc.encode(secret.trim()), {name:'HMAC',hash:'SHA-256'}, false, ['sign'])
-  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(data)))
-  return data+'.'+b64(sig)
-}
-async function verify(token: string, secret: string) {
-  try {
-    const parts=token.split('.')
-    if(parts.length!==3||parts.some(part=>!part))return null
-    const [h,p,s]=parts
-    const header=JSON.parse(new TextDecoder().decode(unb64(h))) as {alg?:string;typ?:string}
-    if(header.alg!=='HS256'||header.typ!=='JWT')return null
-    const key=await crypto.subtle.importKey('raw',enc.encode(secret.trim()),{name:'HMAC',hash:'SHA-256'},false,['verify'])
-    const valid=await crypto.subtle.verify('HMAC',key,unb64(s),enc.encode(h+'.'+p))
-    if(!valid)return null
-    const payload=JSON.parse(new TextDecoder().decode(unb64(p))) as {sub?:unknown;exp?:unknown;email?:unknown;ver?:unknown}
-    if(typeof payload.sub!=='string'||!payload.sub||typeof payload.email!=='string'||!Number.isFinite(payload.exp))return null
-    return Number(payload.exp)>Math.floor(Date.now()/1000)?{sub:payload.sub,exp:Number(payload.exp),email:payload.email,ver:Number(payload.ver??0)}:null
-  } catch {
-    return null
-  }
-}
 app.use('/api/*', async (c,next) => {
   if (['/api/health','/api/auth/register','/api/auth/login'].includes(new URL(c.req.url).pathname)) return next()
   const token = c.req.header('Authorization')?.replace(/^Bearer\s+/i,'')
@@ -198,12 +160,6 @@ app.post('/api/auth/register', async c => {
     return c.json({error:'注册暂时失败，请稍后重试',code,...detail},500)
   }
 })
-function constantTimeEqual(left: Uint8Array, right: Uint8Array) {
-  if(left.length!==right.length)return false
-  let difference=0
-  for(let i=0;i<left.length;i++)difference|=left[i]^right[i]
-  return difference===0
-}
 app.post('/api/auth/login', async c => {
   let body:{email?:string;password?:string}
   try { body=await c.req.json<{email?:string;password?:string}>() }
