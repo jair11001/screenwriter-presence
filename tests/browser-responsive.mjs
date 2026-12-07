@@ -575,7 +575,14 @@ try {
   await page.evaluate(() => toHome())
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
   await page.evaluate(() => loadHome())
-  await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 2)
+  await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 2, undefined, { timeout: 30_000 }).catch(async error => {
+    const archiveDiagnostic = await page.evaluate(() => ({ homeHidden: document.querySelector('#s-home')?.hidden,
+      archiveRoot: document.querySelector('#project-archive-groups')?.outerHTML.slice(0, 1800),
+      pageContent: document.querySelector('#pg')?.textContent.slice(0, 500),
+      projectsVisible: document.querySelectorAll('#project-archive-groups > .project-group').length }))
+    console.error('Archive layout fixture diagnostic:', JSON.stringify({ projects: qaState.projects, requests: qaState.requests.slice(-8), archiveDiagnostic, pageErrors }))
+    throw error
+  })
   const archiveRows = await page.evaluate(() => {
     const root = document.querySelector('#project-archive-groups')
     const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
