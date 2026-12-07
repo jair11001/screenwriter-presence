@@ -367,7 +367,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 #s-storyboard{overflow:auto;background:var(--material-workspace-glow),var(--material-canvas-grain)}
 .sb-shell{min-height:100%;padding:30px clamp(20px,4vw,72px) 64px;max-width:1760px;margin:0 auto}
 .sb-head{display:flex;align-items:center;gap:22px;border-bottom:1px solid var(--line);padding-bottom:22px}
-.sb-head>div:nth-child(2)>span{font-size:var(--font-size-xs);letter-spacing:.22em;color:var(--gold)}
+.sb-heading-line{display:flex;align-items:baseline;gap:18px;min-width:0;flex-wrap:wrap}
 .sb-head h1{font:400 var(--font-size-8xl) var(--serif);letter-spacing:.1em;margin:2px 0}
 .sb-status{font-size:var(--font-size-md);color:var(--mute)}
 
@@ -1188,6 +1188,7 @@ body.app-boot #skin-switch{display:none}
 @media(max-width:760px){#s-production .production-sheet-actions .btn{padding:8px 10px;font-size:var(--font-size-md)}}
 /* Final storyboard field sizing. */
 #s-storyboard .sb-strip-fields{display:grid;grid-template-columns:76px 112px 132px 100px 320px 104px 140px 220px;min-width:0}
+@media(min-width:761px){#s-home .project-group-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}}
 @media(max-width:760px){
  #s-home .project-group-grid{grid-template-columns:minmax(0,1fr)!important;gap:8px}
  #s-home .project-card .pj{height:auto;min-height:76px;padding:10px 42px 10px 12px;gap:3px}
