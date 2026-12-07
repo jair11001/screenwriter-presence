@@ -575,7 +575,9 @@ try {
     { id: 'qa-archive-type-a-2', title: '类型甲项目二', project_type: '新型影像项目甲', status: '创作中',
       created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
   ]
-  await page.evaluate(() => loadHome())
+  // Return to the visible project archive before asserting rendered project buttons.
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
   await page.waitForSelector('[data-o="qa-archive-type-a"]', { timeout: 5_000 })
   await page.waitForSelector('[data-o="qa-archive-type-b"]', { timeout: 5_000 })
   const actualArchiveGrouping = await page.evaluate(() => {
