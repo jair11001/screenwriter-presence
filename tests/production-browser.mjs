@@ -49,6 +49,8 @@ try {
   page.on('pageerror', error => pageErrors.push(error.message))
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
+   await page.waitForSelector('#site-intro', { timeout: 20_000 })
+   await page.locator('#site-intro').click({ position: { x: 24, y: 24 } })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 20_000 })
   await page.waitForSelector('#typ .login-screenplay-action:not(:empty)', { timeout: 10_000 })
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true && Array.isArray(window.CLASSIC_SCENES) && window.CLASSIC_SCENES.filter(scene => scene.writer).length >= 15, undefined,  { timeout: 10_000 })

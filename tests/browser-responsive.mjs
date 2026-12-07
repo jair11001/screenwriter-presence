@@ -193,6 +193,8 @@ try {
   const mobileEntryPage = await context.newPage()
   await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
   await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
+   await mobileEntryPage.waitForSelector('#site-intro', { timeout: 15_000 })
+   await mobileEntryPage.locator('#site-intro').click({ position: { x: 24, y: 24 } })
   await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
   assert.equal(await mobileEntryPage.locator('#login-auth-panel').isVisible(), true,
     'mobile login card must be immediately available')
@@ -247,6 +249,8 @@ try {
   })
 
   await page.goto(baseURL, { waitUntil: 'networkidle' })
+   await page.waitForSelector('#site-intro', { timeout: 15_000 })
+   await page.locator('#site-intro').click({ position: { x: 24, y: 24 } })
   await page.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
   const loginPaperSurface = await page.evaluate(() => {
     const auth = document.querySelector('#s-auth')
