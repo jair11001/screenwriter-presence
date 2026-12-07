@@ -278,7 +278,8 @@ try {
   assert.equal(String(loginPaperSurface.fromOpacity), '0', 'A4 paper must begin fully concealed rather than already sitting on screen')
   assert.match(loginPaperSurface.fromFilter, /blur/, 'A4 paper must emerge from a soft optical blur')
   assert.match(loginPaperSurface.fromTransform, /translateY/, 'A4 paper must settle gently into its final position')
-  assert.match(loginPaperSurface.fiberTexture, /repeating-linear-gradient/, 'paper must retain visible fine fiber texture')
+  assert.match(loginPaperSurface.fiberTexture, /radial-gradient/, 'paper must retain irregular pulp-fiber variation')
+  assert.doesNotMatch(loginPaperSurface.fiberTexture, /repeating-linear-gradient/, 'paper must not show regular directional striping')
   assert.equal(loginPaperSurface.fiberBlend, 'multiply', 'paper fibers must sit in the matte paper surface rather than appear glossy')
   assert.match(loginPaperSurface.grainTexture, /feTurbulence/, 'paper grain must use irregular fine-grain noise instead of a regular dot grid')
   assert.ok(Number(loginPaperSurface.fiberOpacity) >= 0.5 && Number(loginPaperSurface.grainOpacity) >= 0.2,
