@@ -85,7 +85,7 @@ assert.ok(Array.isArray(library.sources) && library.sources.length > 0 && librar
 assert.ok(library.modules.length >= 2, "library retains its current active practical resource modules and can be expanded");
 assert.equal(library.modules.some(module => ["scriptTexts","narrativeTools"].includes(module.id)), false, "retired script archive and narrative analysis modules must be removed");
 assert.equal(library.modules.some(module => module.id === "processArchives"), false, "process archives must not remain as a separate library module");
-assert.equal(library.modules.find(module => module.id === "formatTools").name, "剧本写作示范", "format tools are presented as screenplay-writing examples");
+assert.equal(library.modules.find(module => module.id === "formatTools").name, "剧本格式示范", "format tools are presented as screenplay format examples");
 assert.ok(!library.modules.some(module => module.id === "industryLinks"), "industry-link module is removed");
 assert.ok(library.modules.every(module => module.items.length && module.items.every(item => item.sample && (!item.resources || Array.isArray(item.resources))) && module.items.some(item => item.resources?.length)), "every practical module entry contains usable samples and source links attached to relevant resource cards");
 assert.ok(library.modules.find(module => module.id === "formatTools").items.every(item => item.sample) && library.modules.find(module => module.id === "formatTools").items.some(item => item.resources?.length), "format resources provide concrete source excerpts and links inside the relevant format cards");
