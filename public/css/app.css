@@ -1490,3 +1490,14 @@ body.app-boot #skin-switch{display:none}
 .workspace-page .resources-top h1{order:1;margin:0;font:500 var(--type-page-title)/1.25 var(--serif);letter-spacing:.1em}
 .workspace-page .resources-top p{order:3;flex:0 0 100%;margin:7px 0 0;color:var(--mute);font-size:var(--font-size-body-sm);line-height:1.75}
 @media(max-width:760px){.workspace-page .resources-top>div{column-gap:9px;row-gap:3px}.workspace-page .resources-top>div>span{font-size:9px;letter-spacing:.1em}.workspace-page .resources-top h1{font-size:clamp(21px,6vw,27px)}.workspace-page .resource-content{padding-top:16px}}
+
+/* Compact bilingual section headings in submission and archive modules. */
+.submission-section-head>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;min-width:0}
+.submission-section-head h2{order:1;margin:0}
+.submission-kicker{order:2;margin:0}
+.submission-section-head p{order:3;flex:0 0 100%;margin:5px 0 0}
+.archive-summary>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;min-width:0}
+.archive-summary>div>span{order:2}
+.archive-summary h2{order:1;margin:0}
+.archive-summary p{order:3;flex:0 0 100%;margin-top:4px}
+@media(max-width:760px){.submission-section-head{align-items:flex-start;gap:10px}.submission-section-head>div{column-gap:8px}.submission-kicker{font-size:9px;letter-spacing:.1em}.archive-summary{align-items:flex-start;gap:10px}.archive-summary>div{column-gap:8px}}
