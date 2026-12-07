@@ -113,6 +113,7 @@ assert.ok(html.includes('max="10"') && html.includes('邀请码（选填）'), '
 assert.ok(html.includes('rel="preconnect" href="https://fonts.googleapis.com"') && html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'), 'font origins must be preconnected before the external stylesheet request')
 const staticCacheHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
+assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/data/film-festivals-index.json\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'public reference data should avoid revalidation on every page visit')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
 assert.ok(!worker.includes('ADMIN_EMAILS'), 'administrator identity must not be a multi-email environment list')
