@@ -15,6 +15,7 @@ const browserTest = await readFile(new URL('../tests/browser-responsive.mjs', im
 const workerTests = await readFile(new URL('../tests/worker-api.mjs', import.meta.url), 'utf8')
 const apiProxy = await readFile(new URL('../functions/api/[[path]].js', import.meta.url), 'utf8')
 const headers = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
+assert.ok(headers.includes('X-Frame-Options: SAMEORIGIN') && headers.includes("frame-ancestors 'self'"), 'the same-origin opening animation frame must be allowed without permitting external framing')
 const pagesConfig = await readFile(new URL('../wrangler.toml', import.meta.url), 'utf8')
 const workerConfig = await readFile(new URL('../wrangler.worker.toml', import.meta.url), 'utf8')
 const festivalData = JSON.parse(await readFile(new URL('../data/film-festivals.json', import.meta.url), 'utf8'))
