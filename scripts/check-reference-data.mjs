@@ -143,8 +143,8 @@ assert.equal(new Set(oscarEdition.films.map(f => f.title)).size, oscarEdition.fi
 assert.ok(oscarEdition.films.every(f => f.awards && f.awards.length), "every Oscars film has grouped awards");
 assert.ok(library.books.length >= 30, "thirty curated screenwriting books exist");
 assert.ok(library.writers.length >= 50, "fifty screenwriters exist");
-for (const group of ["中国与华语","亚洲（不含中国）","美国","欧洲"]) {
-  const expected = group === "中国与华语" ? 20 : 10;
+for (const group of ["华语编剧","亚洲","美国","欧洲"]) {
+  const expected = group === "华语编剧" ? 20 : 10;
   assert.ok(library.writers.filter(w => w.group === group).length >= expected, "at least " + expected + " writers in " + group);
 }
 assert.ok(library.writers.every(w => w.timeline.length >= 2 && w.method && w.representativeWorks), "writer profiles include method and timeline");
