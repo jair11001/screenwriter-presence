@@ -298,7 +298,7 @@ try {
   })
   assert.match(filmLeak.background, /radial-gradient/i, 'film leak must render visible soft light pools')
   assert.ok(filmLeak.opacity >= 0.3, 'film leak must retain enough opacity to be visible on the cold paper surface')
-  assert.equal(filmLeak.blend, 'soft-light', 'film leak must blend subtly beneath the frosted interface surfaces')
+  assert.equal(filmLeak.blend, 'normal', 'film leak must remain perceptible beneath the frosted paper and grain layers')
   assert.equal(filmLeak.animation, 'coldFilmBreath', 'film leak must use its visible drifting animation')
   assert.equal(filmLeak.duration, '18s', 'film leak must drift slowly as a restrained background texture')
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -307,7 +307,7 @@ try {
     return { animation: leak.animationName, opacity: Number(leak.opacity) }
   })
   assert.equal(reducedFilmLeak.animation, 'none', 'reduced-motion preferences must disable movement')
-  assert.ok(reducedFilmLeak.opacity >= 0.35 && reducedFilmLeak.opacity <= 0.45, 'reduced-motion preferences must preserve only a faint static light leak')
+  assert.ok(reducedFilmLeak.opacity >= 0.6 && reducedFilmLeak.opacity <= 0.7, 'reduced-motion preferences must preserve the visible but softened static light leak')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const filmLeakMotionBefore = await page.evaluate(() => {
     const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
