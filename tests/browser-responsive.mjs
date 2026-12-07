@@ -566,6 +566,54 @@ try {
     wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
   })
 
+  // Archive layout regression: verify the actual archive CSS contract with two categories and multiple same-category projects.
+  await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
+  await page.evaluate(() => {
+    const shell = document.createElement('div')
+    shell.className = 'project-archive-shell'
+    shell.innerHTML = '<div class="project-archive-groups" id="project-archive-groups">' +
+      '<section class="project-group" data-kind="电影"><div class="project-group-head"><span class="group-index">01</span><b>电影</b><span class="group-count">2 个项目</span></div><div class="project-group-grid">' +
+      '<article class="project-card" data-kind="电影"><button class="pj"><span class="tag">创作中</span><b>同类项目甲</b><span class="mute">更新于今天</span></button></article>' +
+      '<article class="project-card" data-kind="电影"><button class="pj"><span class="tag">创作中</span><b>同类项目乙</b><span class="mute">更新于今天</span></button></article></div></section>' +
+      '<section class="project-group" data-kind="短片"><div class="project-group-head"><span class="group-index">02</span><b>短片</b><span class="group-count">1 个项目</span></div><div class="project-group-grid">' +
+      '<article class="project-card" data-kind="短片"><button class="pj"><span class="tag">创作中</span><b>另一类别项目</b><span class="mute">更新于今天</span></button></article></div></section></div>'
+    document.querySelector('#pg').replaceChildren(shell)
+  })
+  const archiveRows = await page.evaluate(() => {
+    const root = document.querySelector('#project-archive-groups')
+    const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
+    const film = groups.find(group => group.dataset.kind === '电影')
+    const short = groups.find(group => group.dataset.kind === '短片')
+    const filmCards = Array.from(film.querySelectorAll('.project-card')).map(node => node.getBoundingClientRect())
+    return { rootDirection: getComputedStyle(root).flexDirection, groupDisplay: getComputedStyle(film).display,
+      filmCardCount: filmCards.length, filmCardsShareRow: filmCards.length >= 2 && Math.abs(filmCards[0].top-filmCards[1].top)<2,
+      categoriesHaveSeparateRows: Math.abs(film.getBoundingClientRect().top-short.getBoundingClientRect().top)>2 }
+  })
+  assert.equal(archiveRows.rootDirection, 'column', 'project archive categories must use one authoritative vertical flow')
+  assert.equal(archiveRows.groupDisplay, 'grid', 'each project category must render as one aligned row')
+  assert.ok(archiveRows.filmCardCount >= 2 && archiveRows.filmCardsShareRow, 'projects in the same category must share one horizontal row')
+  assert.ok(archiveRows.categoriesHaveSeparateRows, 'different project categories must never occupy the same row')
+
+  // Film knowledge titles must show Chinese first and English on the same compact row.
+  await page.locator('[data-view="s-resources"]').click()
+  await page.waitForSelector('#s-resources:not([hidden])', { timeout: 5_000 })
+  await page.waitForSelector('.film-knowledge-entry', { timeout: 10_000 })
+  const knowledgeTitleLayout = await page.locator('.film-knowledge-entry').first().evaluate(card => {
+    const main = card.querySelector('.library-card-main')
+    const chinese = main.querySelector('b').getBoundingClientRect()
+    const english = main.querySelector('small').getBoundingClientRect()
+    return { display: getComputedStyle(main).display, chineseText: main.querySelector('b').textContent,
+      englishText: main.querySelector('small').textContent, sameLine: Math.min(chinese.bottom,english.bottom)-Math.max(chinese.top,english.top)>0,
+      chineseFirst: chinese.left <= english.left, cardWidth: card.getBoundingClientRect().width }
+  })
+  assert.equal(knowledgeTitleLayout.display, 'flex', 'film knowledge Chinese and English terms must use a horizontal title row')
+  assert.ok(knowledgeTitleLayout.chineseText && knowledgeTitleLayout.englishText, 'film knowledge entry must retain both Chinese and English titles')
+  assert.ok(knowledgeTitleLayout.sameLine && knowledgeTitleLayout.chineseFirst, 'Chinese title must precede English on the same line')
+  assert.ok(knowledgeTitleLayout.cardWidth <= 901, 'film knowledge entry cards must remain compact instead of spanning the full workspace')
+  await page.locator('[data-view="s-home"]').click()
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
+
   // A storyboard project opens directly in the storyboard workspace.
   qaState.projects.push({ id: 'qa-storyboard-project', title: '归档分镜项目',
     project_type: '分镜头创作', status: '创作中', created_at: new Date().toISOString(),
