@@ -41,7 +41,7 @@ for (const [source, label] of [[tokens,'design-tokens.css'],[components,'compone
 
 assert.match(tokens, /:root\[data-skin="light"\],\s*:root\[data-theme="light"\]\s*\{/, 'light theme variables must be scoped to the document root')
 assert.match(tokens, /:root\[data-skin="dark"\],\s*:root\[data-theme="dark"\]\s*\{/, 'dark theme variables must be scoped to the document root')
-assert.doesNotMatch(tokens, /:root\s*,\s*:root\[data-skin="dark"\]\s*\{[\s\S]*?:where\(/, 'base root token block must close before global component selectors')
+assert.match(tokens, /--material-vignette:[^;]+;\s*}\s*\/\* Shared component primitives/, 'base root token block must close before global component selectors')
 assert.doesNotMatch(components, /\[class\*=/, 'component styling must use named adapters, not broad substring selectors')
 assert.doesNotMatch(app + components, /(?:^|[;{])\s*!important\s*(?:;|})/m, 'orphan !important declarations are invalid CSS')
 
