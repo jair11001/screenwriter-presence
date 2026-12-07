@@ -725,7 +725,11 @@ app.delete('/api/plot-threads/:id', async c => {
 })
 
 
-app.onError((err,c) => { console.error('API error',err); return c.json({error:'服务器暂时无法处理请求'},500) })
+app.onError((err,c) => {
+  if (err instanceof SyntaxError) return c.json({error:'请求内容格式不正确',code:'INVALID_JSON'},400)
+  console.error('API error',err)
+  return c.json({error:'服务器暂时无法处理请求',code:'INTERNAL_ERROR'},500)
+})
 export { app }
 export default {
   fetch: app.fetch,
