@@ -451,8 +451,8 @@ assert.ok(html.includes('离开前，请确认您的内容已完成同步，并�
 assert.ok(html.includes('暂时还没有历史版本。保存正文后，就可以在这里下载查看。') && html.includes('!ST.docs.some(function(doc){return Number(doc.status)>0})'), 'empty unsaved projects must show an empty history state without requesting versions');
 assert.ok(html.includes('function showQuotaNotice()') && html.includes('function quotaCanInvite()') && worker.includes('projectCreationQuotaResponse(c)') && html.includes('if(quotaIsFull()){showQuotaNotice();return}'), 'all new creative content must be blocked at quota and the notice must distinguish invitation eligibility');
 assert.ok(css.includes('grid-template-columns:64px 132px minmax(130px,1fr) 100px 90px 150px') && css.includes('.sb-cell-5 select{width:100%'), 'scene interior/exterior and frame-rate selects must have full-size fields');
-assert.ok(css.includes('#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:14px;line-height:1.4;white-space:nowrap}'), 'storyboard version selector text must fit without clipping');
-assert.ok(css.includes('.registration-consent-label span{font-size:10px;white-space:nowrap;letter-spacing:-.35px}'), 'mobile registration consent must remain on one compact line');
+assert.ok(css.includes('#sb-layout-mode{width:100%;min-width:0;padding:8px 34px 8px 12px;font-size:var(--font-size-base);line-height:1.4;white-space:nowrap}'), 'storyboard version selector text must fit without clipping');
+assert.ok(css.includes('.registration-consent-label span{font-size:var(--font-size-xs);white-space:nowrap;letter-spacing:-.35px}'), 'mobile registration consent must remain on one compact line');
 assert.ok(css.includes(".pitch-material-nav") && css.includes(".pitch-layout") && css.includes(".pitch-material-grid{display:flex;flex-direction:column;") && css.includes(".pitch-material-card textarea{width:100%"), "pitch materials must use a navigable two-column workspace with full-width editable fields");
 
 const externalProductionConfig = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
