@@ -51,7 +51,7 @@ assert.ok(markup.includes('<canvas id="ambientShaderCanvas"'), 'the shared WebGL
 assert.ok(ambientShaderScriptSource.includes('getContext("webgl"') && ambientShaderScriptSource.includes('window.setAmbientTheme') && ambientShaderScriptSource.includes('computeOpticalField'), 'the inline background must be the authoritative WebGL shader with theme synchronization')
 assert.ok(!markup.includes('id="site-intro"') && !markup.includes('id="wipe"') && !appScriptSource.includes('kaichang.js') && appScriptSource.includes('retry.onclick=connect') && appScriptSource.includes('await restoreWorkspaceRoute()'), 'legacy opening overlays must be removed without breaking authentication or workspace restoration')
 assert.ok(!staticBuild.includes("resolve(output, 'kaichang')"), 'the static build must not publish unused legacy opening-animation assets')
-assert.rejects(access(new URL('../kaichang.html', import.meta.url)), 'the obsolete standalone kaichang opening page must be removed')
+await assert.rejects(access(new URL('../kaichang.html', import.meta.url)), 'the obsolete standalone kaichang opening page must be removed')
 const retainedKaichangPosters = (await readdir(new URL('../public/kaichang/', import.meta.url))).filter(name => /^kaichang-\\d+\\.webp$/i.test(name))
 assert.equal(retainedKaichangPosters.length, 38, 'all 38 kaichang poster images must remain preserved in the source repository')
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
