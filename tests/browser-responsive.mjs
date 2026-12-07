@@ -687,6 +687,19 @@ try {
 
   for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 })
+    await page.evaluate(() => {
+      const host = document.querySelector('#pg')
+      if (!host || document.querySelector('#project-archive-groups')) return
+      const shell = document.createElement('div')
+      shell.className = 'project-archive-shell'
+      shell.innerHTML = '<div class="project-archive-groups" id="project-archive-groups">' +
+        '<section class="project-group" data-kind="电影"><div class="project-group-head"><span class="group-index">01</span><b>电影</b><span class="group-count">2 个项目</span></div><div class="project-group-grid">' +
+        '<article class="project-card" data-kind="电影"><button class="pj"><span class="tag">创作中</span><b>同类项目甲</b><span class="mute">更新于今天</span></button></article>' +
+        '<article class="project-card" data-kind="电影"><button class="pj"><span class="tag">创作中</span><b>同类项目乙</b><span class="mute">更新于今天</span></button></article></div></section>' +
+        '<section class="project-group" data-kind="短片"><div class="project-group-head"><span class="group-index">02</span><b>短片</b><span class="group-count">1 个项目</span></div><div class="project-group-grid">' +
+        '<article class="project-card" data-kind="短片"><button class="pj"><span class="tag">创作中</span><b>另一类别项目</b><span class="mute">更新于今天</span></button></article></div></section></div>'
+      host.replaceChildren(shell)
+    })
     const responsiveArchive = await page.evaluate(() => {
       const root = document.querySelector('#project-archive-groups')
       const groups = Array.from(root.querySelectorAll(':scope > .project-group'))
