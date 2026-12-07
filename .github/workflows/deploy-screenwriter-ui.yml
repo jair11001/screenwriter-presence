@@ -12,6 +12,7 @@ on:
       - scripts/build-static.mjs
       - scripts/check-ui.mjs
       - scripts/check-css-architecture.mjs
+      - scripts/check-paper-silk-background.mjs
       - scripts/check-reference-data.mjs
       - scripts/submissions-weekly.mjs
       - scripts/festival-archive-weekly.mjs
@@ -151,15 +152,20 @@ jobs:
             require_match 'contenteditable' /tmp/screenwriter-ui.html || return 1
             require_match 'id="admin-nav"' /tmp/screenwriter-ui.html || return 1
             require_match '<link rel="stylesheet" href="/css/app.css">' /tmp/screenwriter-ui.html || return 1
+            require_match '<script src="/js/paper-light-background.js?v=' /tmp/screenwriter-ui.html || return 1
             require_match '<script src="/js/platform.js?v=' /tmp/screenwriter-ui.html || return 1
             require_match '<script src="/js/app.js?v=' /tmp/screenwriter-ui.html || return 1
             fetch_asset "$origin/css/app.css?verify=$GITHUB_SHA" /tmp/screenwriter-ui.css || return 1
             PLATFORM_JS_PATH=$(grep -Eo '/js/platform\.js\?v=[a-f0-9]{16}' /tmp/screenwriter-ui.html | head -1)
             APP_JS_PATH=$(grep -Eo '/js/app\.js\?v=[a-f0-9]{16}' /tmp/screenwriter-ui.html | head -1)
             test -n "$PLATFORM_JS_PATH" || (echo "Fingerprint missing from platform adapter URL" >&2; return 1)
+            PAPER_BG_JS_PATH=$(grep -Eo '/js/paper-light-background\.js\?v=[a-f0-9]{16}' /tmp/screenwriter-ui.html | head -1)
             test -n "$APP_JS_PATH" || (echo "Fingerprint missing from application runtime URL" >&2; return 1)
+            test -n "$PAPER_BG_JS_PATH" || (echo "Fingerprint missing from paper background URL" >&2; return 1)
             fetch_asset "$origin$PLATFORM_JS_PATH" /tmp/screenwriter-platform.js || return 1
             fetch_asset "$origin$APP_JS_PATH" /tmp/screenwriter-ui.js || return 1
+            fetch_asset "$origin$PAPER_BG_JS_PATH" /tmp/paper-light-background.js || return 1
+            node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const html=fs.readFileSync("/tmp/screenwriter-ui.html","utf8"),bg=fs.readFileSync("/tmp/paper-light-background.js");const version=html.match(/<script src="\\/js\\/paper-light-background\\.js\\?v=([a-f0-9]{16})"><\\/script>/)?.[1],actual=crypto.createHash("sha256").update(bg).digest("hex").slice(0,16);if(!version||version!==actual)throw Error("Paper background asset fingerprint mismatch");console.log("Fingerprint-matched WebGL paper background verified.")' || return 1
             node -e 'const fs=require("node:fs"),crypto=require("node:crypto");const html=fs.readFileSync("/tmp/screenwriter-ui.html","utf8"),platform=fs.readFileSync("/tmp/screenwriter-platform.js"),app=fs.readFileSync("/tmp/screenwriter-ui.js");const platformVersion=html.match(/<script src="\/js\/platform\.js\?v=([a-f0-9]{16})" defer><\/script>/)?.[1],appVersion=html.match(/<script src="\/js\/app\.js\?v=([a-f0-9]{16})" defer><\/script>/)?.[1],platformActual=crypto.createHash("sha256").update(platform).digest("hex").slice(0,16),appActual=crypto.createHash("sha256").update(app).digest("hex").slice(0,16);if(!platformVersion||platformVersion!==platformActual||!appVersion||appVersion!==appActual)throw Error("Frontend asset fingerprint mismatch");console.log("Fingerprint-matched platform and UI runtimes verified.")' || return 1
             require_match 'ScreenwriterAPI' /tmp/screenwriter-platform.js || return 1
             require_match 'SW_STORAGE=(function' /tmp/screenwriter-platform.js || return 1
