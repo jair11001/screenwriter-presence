@@ -58,6 +58,7 @@
   --line: var(--color-border);
   --line2: var(--color-border-subtle);
   --tx: var(--color-text-primary);
+  --text: var(--color-text-primary);
   --mute: var(--color-text-secondary);
   --gold: var(--color-accent);
   --gold2: var(--color-accent-soft);
@@ -169,8 +170,29 @@
   --component-selected-border: var(--selected-border);
   --component-selected-text: var(--selected-text);
   --component-focus-ring: var(--color-accent);
+  --component-card-primary-bg: var(--color-surface);
+  --component-card-secondary-bg: var(--color-surface-raised);
+  --component-card-interactive-hover-bg: var(--color-surface-overlay);
+  --component-button-primary-bg: var(--color-action-primary);
+  --component-button-primary-text: var(--color-action-primary-text);
+  --component-button-primary-hover-bg: var(--color-action-primary-hover);
+  --component-button-primary-hover-text: var(--color-action-primary-hover-text);
+  --component-button-secondary-bg: var(--color-surface-raised);
+  --component-button-secondary-text: var(--color-text-primary);
+  --component-button-secondary-border: var(--color-border);
+  --component-button-secondary-hover-bg: var(--color-surface-overlay);
+  --component-button-text: var(--color-text-secondary);
+  --component-button-danger-bg: rgba(216,90,85,.12);
+  --component-button-danger-text: var(--color-danger);
+  --component-button-danger-border: var(--color-danger);
+  --component-button-selected-bg: var(--selected-bg);
+  --component-button-selected-text: var(--selected-text);
+  --component-button-selected-border: var(--selected-border);
+  --component-disabled-opacity: .52;
   --material-screen-shadow: 0 0 0 1px rgba(0,0,0,.32), 0 14px 34px rgba(0,0,0,.46), 0 0 82px rgba(223,184,94,.055);
   --material-vignette: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.075) 100%);
+
+}
 
   /* Shared component primitives use semantic tokens, never theme-specific literals. */
 :where(button, input, select, textarea) {
@@ -185,7 +207,7 @@
 }
 /* Unified light & dark theme surface, glass, and selection state tokens */
 :root[data-skin="light"],
-[data-theme="light"] {
+:root[data-theme="light"] {
   color-scheme: light;
   --ui-color-scheme: light;
 
@@ -202,7 +224,7 @@
 
   --text-primary: #242729;
   --text-secondary: #555D61;
-  --text-muted: #777E80;
+  --text-muted: #625E56;
   --accent-color: #A77D32;
 
   --btn-primary-bg: #242729;
@@ -284,7 +306,7 @@
 }
 
 :root[data-skin="dark"],
-[data-theme="dark"] {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --ui-color-scheme: dark;
 
@@ -301,7 +323,7 @@
 
   --text-primary: #F5F2EA;
   --text-secondary: #C2C2BB;
-  --text-muted: #929A9F;
+  --text-muted: #AEB4B8;
   --accent-color: #DDBB70;
 
   --btn-primary-bg: #C39A4A;

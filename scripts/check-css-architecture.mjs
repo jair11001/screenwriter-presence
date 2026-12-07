@@ -1,12 +1,25 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-const [css, componentsCss] = await Promise.all([
+const [css, componentsCss, designTokens] = await Promise.all([
   readFile(new URL('../public/css/app.css', import.meta.url), 'utf8'),
   readFile(new URL('../public/css/components.css', import.meta.url), 'utf8'),
+  readFile(new URL('../public/css/design-tokens.css', import.meta.url), 'utf8'),
 ])
 assert.ok(css.trim(), 'the canonical application stylesheet must not be empty')
 assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be empty')
+assert.ok(designTokens.trim(), 'the canonical design-token stylesheet must not be empty')
+const tokenRules = parseRules(designTokens)
+assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="light"], :root[data-theme="light"]'), 'light theme tokens must be a top-level root rule')
+assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="dark"], :root[data-theme="dark"]'), 'dark theme tokens must be a top-level root rule')
+assert.ok(tokenRules.every(rule => !rule.context.includes(':root[data-skin')), 'theme selectors must not be nested inside the base root declaration')
+assert.ok(!/\[class\*=/i.test(componentsCss), 'shared adapters must not target arbitrary class-name substrings')
+for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-primary-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
+  assert.ok(designTokens.includes(token + ':'), 'missing canonical visual role token: ' + token)
+}
+assert.ok(componentsCss.includes('.ui-button--primary') && componentsCss.includes('.ui-button--secondary') && componentsCss.includes('.ui-button--text') && componentsCss.includes('.ui-button--danger') && componentsCss.includes('.ui-button--selected'), 'five button roles must have shared adapters')
+assert.ok(componentsCss.includes('.ui-card--primary') && componentsCss.includes('.ui-card--secondary') && componentsCss.includes('.ui-card--interactive'), 'three card tiers must have shared adapters')
+assert.ok(componentsCss.includes(':focus-visible') && componentsCss.includes('var(--component-focus-ring)'), 'keyboard focus must use the canonical focus token')
 
 assert.ok(!css.includes('Complete light-theme coverage for every workspace module'), 'workspace theme/component rules must live in components.css, not app.css')
 assert.ok(componentsCss.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component layer must own workspace theme adapters')
@@ -167,7 +180,7 @@ assert.ok(ui.includes('festival-film ui-card'), 'festival film cards must consum
 assert.ok(ui.includes('library-module-card ui-card ui-card--interactive'), 'interactive library cards must consume the shared interactive card primitive')
 const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
 // These are retained as runtime/data-driven surface hooks and are not literal HTML class tokens.
-const documentedDynamicClasses = new Set(['sidebar', 'archive-panel', 'subcard', 'ui-card', 'ui-card--primary', 'ui-card--subtle', 'ui-card--flat', 'ui-card--interactive', 'ui-toolbar', 'ui-control', 'ui-chip', 'ui-status'])
+const documentedDynamicClasses = new Set(['sidebar', 'archive-panel', 'subcard', 'ui-card', 'ui-card--primary', 'ui-card--secondary', 'ui-card--subtle', 'ui-card--flat', 'ui-card--interactive', 'ui-toolbar', 'ui-control', 'ui-chip', 'ui-status', 'ui-button--primary', 'ui-button--secondary', 'ui-button--text', 'ui-button--danger', 'ui-button--selected'])
 const classNames = new Set()
 const idNames = new Set()
 for (const rule of rules) {

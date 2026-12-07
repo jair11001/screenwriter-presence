@@ -68,12 +68,117 @@
   border-color: var(--component-selected-border);
 }
 
+
+/* Canonical five-role button system. Existing module classes are adapters; layout remains module-owned. */
+:where(.btn:not(.pri):not(.danger):not(.is-danger), .ui-button--secondary) {
+  color: var(--component-button-secondary-text);
+  background: var(--component-button-secondary-bg);
+  border-color: var(--component-button-secondary-border);
+}
+:where(.btn.pri, .ui-button--primary, [data-variant="primary"]) {
+  color: var(--component-button-primary-text);
+  background: var(--component-button-primary-bg);
+  border-color: var(--component-button-primary-bg);
+}
+:where(.btn.pri:hover, .ui-button--primary:hover, [data-variant="primary"]:hover) {
+  color: var(--component-button-primary-hover-text);
+  background: var(--component-button-primary-hover-bg);
+  border-color: var(--component-button-primary-hover-bg);
+}
+:where(.ui-button--text, .tabs button, .ptabs button, .tb button, .opt button, .library-tabs button) {
+  color: var(--component-button-text);
+  background: transparent;
+  border-color: transparent;
+}
+:where(.project-delete, .btn.danger, .btn.is-danger, .ui-button--danger, [data-variant="danger"]) {
+  color: var(--component-button-danger-text);
+  background: var(--component-button-danger-bg);
+  border-color: var(--component-button-danger-border);
+}
+:where(.chip[aria-pressed="true"], .chip.is-active, .ui-button--selected, .tabs button.on, .ptabs button.on) {
+  color: var(--component-button-selected-text);
+  background: var(--component-button-selected-bg);
+  border-color: var(--component-button-selected-border);
+}
+:where(button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--component-focus-ring);
+  outline-offset: 2px;
+}
+:where(button:disabled, input:disabled, select:disabled, textarea:disabled) {
+  opacity: var(--component-disabled-opacity);
+  cursor: not-allowed;
+}
+
+/* Canonical three-tier card API. */
+.ui-card--primary {
+  background: var(--component-card-primary-bg);
+}
+.ui-card--secondary,
+.ui-card--subtle {
+  background: var(--component-card-secondary-bg);
+  box-shadow: none;
+}
+.ui-card--interactive {
+  background: var(--component-card-bg);
+}
+.ui-card--interactive:hover {
+  background: var(--component-card-interactive-hover-bg);
+}
+
 /* Compatibility adapters for existing module DOM.
    No element structure, sizing, positioning, data attributes or event hooks change. */
 :is(
   #s-home .archive-panel,
   #s-home .project-archive-shell,
   #s-home .it,
+  #s-home .subcard,
+  #s-home .project-card .pj,
+  #s-home .archive-summary,
+  #s-home .project-group,
+  #s-resources .film-knowledge-entry,
+  #s-production .production-sheet,
+  #s-production .production-card,
+  #s-production .wb-sheet,
+  #s-production .wb-preview,
+  #s-pitch .pitch-sheet,
+  #s-pitch .pitch-card,
+  #s-submissions .submission-detail,
+  #s-submissions .submission-facts,
+  #s-festivals .festival-card,
+  #s-festivals .festival-detail,
+  #s-account .account-stat,
+  #s-account .account-quota,
+  #s-account .account-invite-code,
+  #s-admin .admin-stat,
+  #s-admin .admin-table,
+  #s-admin .admin-section,
+  #s-achievements .achievement-cabinet,
+  #s-home .subcard,
+  #s-home .project-card .pj,
+  #s-home .archive-summary,
+  #s-home .project-group,
+  #s-resources .film-knowledge-entry,
+  #s-production .production-sheet,
+  #s-production .production-card,
+  #s-production .wb-sheet,
+  #s-production .wb-preview,
+  #s-pitch .pitch-sheet,
+  #s-pitch .pitch-card,
+  #s-submissions .submission-detail,
+  #s-submissions .submission-facts,
+  #s-submissions .submission-meta,
+  #s-festivals .festival-card,
+  #s-festivals .festival-detail,
+  #s-festivals .festival-other-awards article,
+  #s-account .account-stat,
+  #s-account .account-quota,
+  #s-account .account-invite-code,
+  #s-account .account-delete-panel,
+  #s-admin .admin-stat,
+  #s-admin .admin-table,
+  #s-admin .admin-row,
+  #s-admin .admin-section,
+  #s-achievements .achievement-cabinet,
   #s-resources .library-sample,
   #s-resources .library-module-card,
   #s-storyboard .sb-shot,
@@ -147,24 +252,6 @@
 
 /* ---------- Theme-aware surfaces and workspace compatibility adapters ---------- */
 /* Legacy module adapters now consume semantic component tokens; layout and specialty artwork remain module-owned. */
-:root[data-skin="light"]{
-  --line:#c9c4b9;
-  --line2:#d8d4ca;
-  --mute:#514e47;
-  --tx:#24221e;
-  --text:#24221e;
-  --gold:#865b19;
-  --gold2:#75490f;
-  --panel:#ffffff;
-  --panel2:#f3f1eb;
-  --ink:#e9e7e1;
-  --bg2:#f7f5ef;
-  --color-text-primary:#24221e;
-  --color-text-secondary:#514e47;
-  --color-text-muted:#625e56;
-  --color-border:#c9c4b9;
-  --color-border-subtle:#d8d4ca;
-}
 /* All non-script workspaces share the same readable paper-and-ink baseline. */
 :root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin){
   color: var(--color-text-primary);
@@ -268,71 +355,11 @@
   opacity:1;
 }
 :root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(button:not(.pri),.btn:not(.pri),.chip,.tag,.status-pill){
-  color:#403b33;
-  border-color: var(--component-control-border);
+  color: var(--component-button-secondary-text);
+  border-color: var(--component-button-secondary-border);
 }
 :root[data-skin="light"] :is(#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(button:not(.pri),.btn:not(.pri),.chip):hover{
   color: var(--component-selected-text);
   background-color: var(--component-card-subtle-bg);
   border-color: var(--component-hover-border);
-}
-
-
-/* Final coverage for dynamically generated archive/editor cards and module-specific class names. */
-:root[data-skin="light"] :is(#s-home,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]){
-  color: var(--color-text-primary);
-  border-color: var(--component-card-border);
-}
-:root[data-skin="light"] :is(#s-home,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]):not(.achievement-trophy-art):not(.achievement-trophy-svg){
-  background-color: var(--component-card-bg);
-}
-:root[data-skin="light"] :is(#s-home,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]) :is(h1,h2,h3,h4,p,span,small,strong,label,dt,dd,th,td){
-  color: var(--color-text-secondary);
-}
-/* Script editor chrome is light; the screenplay paper itself retains its own page design. */
-:root[data-skin="light"] #s-edit :is(.side,.panel,.tb,.foot,.ptabs,.pb,.stage){
-  color: var(--color-text-primary);
-  background-color: var(--component-card-subtle-bg);
-  border-color: var(--component-card-border);
-}
-:root[data-skin="light"] #s-edit :is(.side,.panel,.tb,.foot,.ptabs,.pb) :is(h1,h2,h3,p,span,small,label,button){
-  color: var(--color-text-secondary);
-}
-:root[data-skin="light"] #s-edit :is(.side,.panel,.tb,.foot,.ptabs,.pb) :is(input,select,textarea){
-  color: var(--color-text-primary);
-  background: var(--component-card-bg);
-  border-color: var(--component-control-border);
-}
-
-
-/* Dark-theme login brand typography: keep the identity block readable over the dark scene. */
-:root[data-skin="dark"] #s-auth .login-brand-copy h1 {
-  color: var(--color-text-primary);
-}
-:root[data-skin="dark"] #s-auth .login-brand-line > p {
-  color: var(--color-text-secondary);
-}
-:root[data-skin="dark"] #s-auth .login-kicker {
-  color: var(--color-accent-soft);
-}
-
-
-/* Dark-theme module card coverage: distinct graphite surfaces, never near-black-on-black. */
-:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]):not(.achievement-trophy-art):not(.achievement-trophy-svg){
-  color:var(--color-text-primary);
-  background-color:var(--component-card-bg);
-  border-color:var(--component-card-border);
-}
-:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]) :is(h1,h2,h3,h4,p,span,small,strong,label,dt,dd,th,td){
-  color:var(--color-text-secondary);
-}
-:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(input,select,textarea,option){
-  color:var(--component-control-text);
-  background-color:var(--component-control-bg);
-  border-color:var(--component-control-border);
-  color-scheme:dark;
-}
-:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(input,textarea)::placeholder{
-  color:var(--color-text-muted);
-  opacity:1;
 }
