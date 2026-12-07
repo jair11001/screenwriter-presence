@@ -4,7 +4,7 @@
 
 ## 产品架构
 
-- **唯一界面文档：** `screenwriter-ui.html`；唯一权威样式表：`public/css/app.css`。模板元数据由 `shared/project-material-templates.ts` 统一维护，Worker API 返回模板名称、字段提示和渲染器标识。
+- **唯一界面文档：** `screenwriter-ui.html`；样式采用三层结构：`design-tokens.css` 管理浅/深色语义令牌，`app.css` 管理页面布局与专区结构，`components.css` 管理共享材质、卡片和交互状态。各专区共享层级规则，剧本纸张、海报与奖杯保留独立材质。模板元数据由 `shared/project-material-templates.ts` 统一维护，Worker API 返回模板名称、字段提示和渲染器标识。
 - **静态站点：** Cloudflare Pages，发布唯一 HTML 页面及 `public/**` 静态资源。
 - **业务 API：** Cloudflare Workers + Hono；生产浏览器统一通过 Pages 同源 `/api/*` 入口访问。
 - **数据：** Neon PostgreSQL；当前平台容量估算按现有项目配置的 **1GB 数据库存储** 口径展示，CU-hours、网络传输与实际用量以 Neon 控制台为准。
