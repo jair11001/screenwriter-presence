@@ -11,6 +11,11 @@ assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be emp
 assert.ok(!css.includes('Complete light-theme coverage for every workspace module'), 'workspace theme/component rules must live in components.css, not app.css')
 assert.ok(componentsCss.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component layer must own workspace theme adapters')
 
+const moduleAdapterBlock = componentsCss.slice(componentsCss.indexOf('Theme-aware surfaces and workspace compatibility adapters'))
+assert.ok(!/\b(?:background|background-color):\s*#(?:fff|ffffff|f7f5ef|f3f1eb)\b/i.test(moduleAdapterBlock), 'module surface adapters must use semantic component surface tokens')
+assert.ok(!/\b(?:border-color):\s*#(?:c9c4b9|bdb8ad|c5beb1)\b/i.test(moduleAdapterBlock), 'module borders must use semantic component border tokens')
+assert.ok(!/\bbox-shadow:\s*0\s+\d+px\s+\d+px\s+rgba\(45,\s*39,\s*28/i.test(moduleAdapterBlock), 'module cards must use shared component shadow tokens')
+
 function parseRules(source, context = 'root') {
   const rules = []
   let position = 0
