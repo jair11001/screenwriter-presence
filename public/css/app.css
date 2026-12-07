@@ -10,7 +10,7 @@ body.app-boot>section{display:none!important}
 :root{color-scheme:var(--ui-color-scheme,dark);--ink:var(--color-canvas);--bg2:var(--color-canvas-raised);--panel:var(--color-surface);--panel2:var(--color-surface-raised);--line:var(--color-border);--line2:var(--color-border-subtle);--tx:var(--color-text-primary);--mute:var(--color-text-secondary);--gold:var(--color-accent);--gold2:var(--color-accent-soft);--bad:var(--color-danger);--ok:var(--color-success);--screen:var(--color-screen);--sc:var(--color-screen-text);--serif:var(--font-family-serif);--sans:var(--font-family-sans);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:inherit}html,body{height:100%;margin:0;overflow:hidden}
-body{position:relative;isolation:isolate;background:var(--ink);background-image:var(--material-canvas-glow);color:var(--tx);font:var(--font-size-base)/1.6 var(--sans)}
+body{isolation:isolate;background:var(--ink);background-image:var(--material-canvas-glow);color:var(--tx);font:var(--font-size-base)/1.6 var(--sans)}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}[hidden]{display:none!important}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0}
