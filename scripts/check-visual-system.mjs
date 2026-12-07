@@ -71,9 +71,11 @@ function contrast(a,b) {
 assert.ok(contrast('#625E56','#FFFFFF') >= 4.5, 'light muted text must meet WCAG AA on primary paper cards')
 assert.ok(contrast('#AEB4B8','#252A2E') >= 4.5, 'dark muted text must meet WCAG AA on graphite cards')
 
-const mediaCount = (app.match(/@media\b/gi) || []).length
-const breakpoints = [...new Set([...app.matchAll(/(?:max|min)-width\s*:\s*([\d.]+)px/gi)].map(match => match[1] + 'px'))].sort((a,b) => parseFloat(a)-parseFloat(b))
+const mediaHeaders = [...app.matchAll(/@media\s*([^\{]+)/gi)].map(match => match[1].trim().replace(/\s+/g, ' '))
+const mediaCount = mediaHeaders.length
+const uniqueMediaConditions = new Set(mediaHeaders).size
+const breakpoints = [...new Set(mediaHeaders.flatMap(header => [...header.matchAll(/(?:max|min)-width\s*:\s*([\d.]+)px/gi)].map(match => match[1] + 'px')))].sort((a,b) => parseFloat(a)-parseFloat(b))
 const importantCount = (app.match(/!important/gi) || []).length + (components.match(/!important/gi) || []).length
 assert.ok(importantCount <= 140, 'reviewed !important budget exceeded: ' + importantCount)
-assert.ok(mediaCount > 0 && breakpoints.length > 0, 'responsive rules must remain present and inspectable')
-console.log('Visual system: root theme scopes valid; semantic button/card roles present; muted-text contrast passes; ' + mediaCount + ' media queries across ' + breakpoints.length + ' breakpoint values; ' + importantCount + ' !important declarations within budget.')
+assert.ok(mediaCount > 0 && uniqueMediaConditions > 0 && breakpoints.length > 0, 'responsive rules must remain present and inspectable')
+console.log('Visual system: root theme scopes valid; semantic button/card roles present; muted-text contrast passes; ' + mediaCount + ' media queries across ' + uniqueMediaConditions + ' distinct conditions and ' + breakpoints.length + ' viewport cutoffs; ' + importantCount + ' !important declarations within budget.')
