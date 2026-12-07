@@ -309,6 +309,16 @@ try {
   assert.equal(reducedFilmLeak.animation, 'none', 'reduced-motion preferences must disable movement')
   assert.ok(reducedFilmLeak.opacity >= 0.45, 'reduced-motion preferences must preserve the visible static light leak')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const filmLeakMotionBefore = await page.evaluate(() => {
+    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
+    return leak.transform + '|' + leak.backgroundPosition
+  })
+  await page.waitForTimeout(900)
+  const filmLeakMotionAfter = await page.evaluate(() => {
+    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
+    return leak.transform + '|' + leak.backgroundPosition
+  })
+  assert.notEqual(filmLeakMotionAfter, filmLeakMotionBefore, 'film leak must visibly drift over time rather than merely declaring an animation name')
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, undefined,  { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
