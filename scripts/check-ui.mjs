@@ -54,6 +54,7 @@ assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-p
 assert.ok(html.includes('NAVIGATION_SEQUENCE++;var wipe=$("wipe");if(wipe)wipe.className="out";'), 'leaving the workspace must cancel pending route transitions')
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
+assert.ok(css.includes('.library-search-wrap{display:block;flex:0 1 340px;width:min(340px,100%);min-width:0}') && css.includes('.library-search{width:100%;max-width:100%;min-width:0;margin:0}'), 'resource search must shrink with its toolbar instead of forcing horizontal overflow')
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
