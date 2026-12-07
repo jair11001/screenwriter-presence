@@ -10,6 +10,8 @@ assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be emp
 
 assert.ok(!css.includes('Complete light-theme coverage for every workspace module'), 'workspace theme/component rules must live in components.css, not app.css')
 assert.ok(componentsCss.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component layer must own workspace theme adapters')
+assert.ok(componentsCss.includes(':root[data-skin="dark"] #s-auth .login-brand-copy h1'), 'dark login brand title must use an explicit high-contrast theme override')
+assert.ok(componentsCss.includes(':root[data-skin="dark"] #s-auth .login-brand-line > p'), 'dark login tagline must use an explicit high-contrast theme override')
 
 const moduleAdapterBlock = componentsCss.slice(componentsCss.indexOf('Theme-aware surfaces and workspace compatibility adapters'))
 assert.ok(!/\b(?:background|background-color):\s*#(?:fff|ffffff|f7f5ef|f3f1eb)\b/i.test(moduleAdapterBlock), 'module surface adapters must use semantic component surface tokens')
