@@ -57,7 +57,7 @@ npm run build
 ```
 
 - `check:worker`：Worker 类型检查、API 回归测试和数据库迁移语句测试。
-- `check:pages`：唯一 HTML 内联脚本语法、产品源码断言、静态数据校验及 Pages 构建。
+- `check:pages`：唯一 HTML 内联脚本语法、产品源码断言、CSS 结构与孤儿选择器、设计令牌、静态数据校验及 Pages 构建。
 - `tests/browser-responsive.mjs`：隔离浏览器环境中的多视口交互回归。
 - `tests/production-browser.mjs`：使用临时自动化身份执行生产 API 与浏览器验收；必须配置 `DATABASE_URL`，测试结束清理临时身份。
 
