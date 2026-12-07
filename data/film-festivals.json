@@ -6427,7 +6427,10 @@
             }
           ],
           "nominations": [],
-          "selections": []
+          "selections": [],
+          "sourceUrl": "https://www.scpo.cn/News/Detail/a8c6d1a9-7656-4001-aa7b-108a9f3709cf",
+          "jury": "张艺谋担任终评委员会主席；电影、电视剧、纪录片、动画片四个单元共27位评委。",
+          "theme": "荣耀光影·你我同行"
         },
         {
           "year": 2025,
@@ -6831,7 +6834,10 @@
               "award": "评委会特别奖·国际传播特别贡献奖",
               "category": "机构"
             }
-          ]
+          ],
+          "sourceUrl": "https://www.xinhuanet.com/20250914/635b8ad56dc64467a9a8480114a279c3/c.html",
+          "jury": "陈凯歌担任评委会主席，评委会由27人组成。",
+          "theme": "光影之约 遇见美好"
         }
       ],
       "latestEdition": {
