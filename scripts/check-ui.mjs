@@ -39,7 +39,7 @@ const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIA
 assert.ok(registryMatch, 'the canonical project material template registry must be parseable')
 const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
 
-const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml','production-qa.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
+const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 assert.ok(workflowFiles[1].includes('node scripts/check-ambient-background.mjs') && workflowFiles[1].includes('npm run build'), 'production deployment must validate the inline WebGL background and build the static interface')
 const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
