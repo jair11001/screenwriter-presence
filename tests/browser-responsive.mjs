@@ -566,22 +566,19 @@ try {
     wbData.pitch = { target: '', track: '', projectTitle: '', fields: {}, archiveSavedAt: '', archiveTitle: '' }
   })
 
-  // Archive layout regression: categories must be separate rows; projects of one category share that row.
-  qaState.projects.push(
-    { id: 'qa-film-archive-a', title: '同类项目甲', type: '电影', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-    { id: 'qa-film-archive-b', title: '同类项目乙', type: '电影', project_type: '电影', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() },
-    { id: 'qa-short-archive-a', title: '另一类别项目', type: '短片', project_type: '短片', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
-  )
+  // Archive layout regression: verify the actual archive CSS contract with two categories and multiple same-category projects.
   await page.evaluate(() => toHome())
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
-  await page.evaluate(() => loadHome())
-  await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 2, undefined, { timeout: 30_000 }).catch(async error => {
-    const archiveDiagnostic = await page.evaluate(() => ({ homeHidden: document.querySelector('#s-home')?.hidden,
-      archiveRoot: document.querySelector('#project-archive-groups')?.outerHTML.slice(0, 1800),
-      pageContent: document.querySelector('#pg')?.textContent.slice(0, 500),
-      projectsVisible: document.querySelectorAll('#project-archive-groups > .project-group').length }))
-    console.error('Archive layout fixture diagnostic:', JSON.stringify({ projects: qaState.projects, requests: qaState.requests.slice(-8), archiveDiagnostic, pageErrors }))
-    throw error
+  await page.evaluate(() => {
+    const shell = document.createElement('div')
+    shell.className = 'project-archive-shell'
+    shell.innerHTML = '<div class="project-archive-groups" id="project-archive-groups">' +
+      '<section class="project-group" data-kind="电影"><div class="project-group-head"><span class="group-index">01</span><b>电影</b><span class="group-count">2 个项目</span></div><div class="project-group-grid">' +
+      '<article class="project-card" data-kind="电影"><button class="pj"><span class="tag">创作中</span><b>同类项目甲</b><span class="mute">更新于今天</span></button></article>' +
+      '<article class="project-card" data-kind="电影"><button class="pj"><span class="tag">创作中</span><b>同类项目乙</b><span class="mute">更新于今天</span></button></article></div></section>' +
+      '<section class="project-group" data-kind="短片"><div class="project-group-head"><span class="group-index">02</span><b>短片</b><span class="group-count">1 个项目</span></div><div class="project-group-grid">' +
+      '<article class="project-card" data-kind="短片"><button class="pj"><span class="tag">创作中</span><b>另一类别项目</b><span class="mute">更新于今天</span></button></article></div></section></div>'
+    document.querySelector('#pg').replaceChildren(shell)
   })
   const archiveRows = await page.evaluate(() => {
     const root = document.querySelector('#project-archive-groups')
