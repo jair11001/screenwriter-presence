@@ -4,6 +4,7 @@
 :root,
 :root[data-skin="dark"] {
   color-scheme: dark;
+  --ui-color-scheme: dark;
 
   /* Core palette: neutral graphite, clean paper and bright champagne gold */
   --palette-graphite-950: #111315;
@@ -136,6 +137,7 @@
 
 :root[data-skin="paper"] {
   color-scheme: light;
+  --ui-color-scheme: light;
   --color-canvas: #f7f6f1;
   --color-canvas-raised: #efeee8;
   --color-surface: #fffefa;
