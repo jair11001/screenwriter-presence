@@ -62,8 +62,11 @@ for (const zone of [
 
 assert.ok(components.includes(':focus-visible') && components.includes('outline:2px solid var(--component-focus-ring)'), 'keyboard focus must remain visible')
 assert.ok(!components.includes('[class*='), 'component styling must use explicit adapters')
-assert.ok(app.includes('.card{') && app.includes('backdrop-filter:none;-webkit-backdrop-filter:none'), 'main content cards must be opaque, not glass')
-assert.ok(components.includes(':is(.rail,.sidebar)') && components.includes('backdrop-filter:blur(20px)'), 'navigation is the designated frosted-glass layer')
+assert.ok(app.includes('.card{') && components.includes(':is(.card,.ui-card,.ui-card--primary)') && components.includes('backdrop-filter:blur(16px) saturate(112%)'), 'primary containers must use restrained frosted material')
+assert.ok(components.includes(':is(.rail,.sidebar)') && components.includes('backdrop-filter:blur(16px) saturate(112%)'), 'navigation must share the restrained frosted material')
+assert.ok(components.includes('.is-selected') && components.includes('[aria-pressed="true"]') && components.includes('.library-module-card[open]'), 'interactive controls and cards must expose explicit selected states')
+assert.ok(components.includes('prefers-reduced-motion:reduce'), 'motion must respect the reduced-motion preference')
+for (const palette of ['#EFF1F5','#E4E8EE','#F4DAC1','#EBAD4E','#FDF2D9','#060608','#0A0B0E','#713A16','#DD9032','#FBD795']) assert.ok(tokens.includes(palette), 'missing approved theme palette value: '+palette)
 assert.ok(components.includes('#s-edit .paper.script{color:var(--color-screen-text);background:var(--material-archive-paper)}'), 'screenplay paper must remain an independent archival material')
 assert.ok(app.includes('#ambientShaderCanvas{position:fixed!important'), 'the existing WebGL background canvas must remain mounted')
 
@@ -76,17 +79,17 @@ function contrast(a,b) {
   const x = luminance(a), y = luminance(b)
   return (Math.max(x,y) + .05) / (Math.min(x,y) + .05)
 }
-assert.ok(contrast('#596575','#F5F3EE') >= 4.5, 'light secondary text must meet WCAG AA on porcelain')
-assert.ok(contrast('#B8C0CA','#191E25') >= 4.5, 'dark secondary text must meet WCAG AA on obsidian')
-assert.ok(contrast('#273342','#F5F3EE') >= 7, 'light primary text must have strong contrast')
-assert.ok(contrast('#F3F1EC','#191E25') >= 7, 'dark primary text must have strong contrast')
-assert.ok(contrast('#778287','#E6E7E3') >= 3, 'light control boundaries must meet 3:1')
-assert.ok(contrast('#778287','#E8E7E1') >= 3, 'light secondary button boundaries must meet 3:1')
-assert.ok(contrast('#65717D','#151A20') >= 3, 'dark control boundaries must meet 3:1')
-assert.ok(contrast('#6A7682','#222830') >= 3, 'dark secondary button boundaries must meet 3:1')
+assert.ok(contrast('#545D6B','#EFF1F5') >= 4.5, 'light secondary text must meet WCAG AA on cold porcelain')
+assert.ok(contrast('#A39B8F','#0A0B0E') >= 4.5, 'dark secondary text must meet WCAG AA on obsidian')
+assert.ok(contrast('#14171D','#EFF1F5') >= 7, 'light primary text must have strong contrast')
+assert.ok(contrast('#EFE9DF','#0A0B0E') >= 7, 'dark primary text must have strong contrast')
+assert.ok(contrast('#262C36','#F4F6F9') >= 3, 'light control labels must remain legible')
+assert.ok(contrast('#545D6B','#F4F6F9') >= 3, 'light secondary controls must remain legible')
+assert.ok(contrast('#C2BBB0','#17171C') >= 3, 'dark secondary controls must remain legible')
+assert.ok(contrast('#A39B8F','#16171C') >= 3, 'dark secondary labels must remain legible')
 
 const mediaCount = app.split('@media').length - 1
 const importantCount = (app.match(/!important/g) || []).length + (components.match(/!important/g) || []).length
 assert.ok(mediaCount > 0 && app.includes('@media(max-width:760px)') && app.includes('@media(max-width:1000px)'), 'responsive rules must remain')
 assert.ok(importantCount <= 140, 'reviewed !important budget exceeded: ' + importantCount)
-console.log('Visual system: opaque material roles, both themes, all 12 zones, keyboard focus, contrast and responsive rules verified; ' + importantCount + ' !important declarations.')
+console.log('Visual system: frosted material roles, both themes, all 12 zones, keyboard focus, contrast and responsive rules verified; ' + importantCount + ' !important declarations.')
