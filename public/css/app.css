@@ -1431,7 +1431,7 @@ body.app-boot #skin-switch{display:none}
 #s-account .account-invite-code strong{font:500 var(--font-size-2xl) var(--serif);letter-spacing:.14em;color:var(--gold2)}
 #s-account .account-link-label{display:block;margin:6px 0}
 #s-account .account-link-row{display:flex;gap:9px;align-items:center}
-#s-account .account-link-row .in{min-width:0;flex:1;font-size:var(--font-size-md)!important}
+#s-account .account-link-row .in{min-width:0;flex:1}
 #s-account .account-footer-note{margin:18px 2px 0;color:var(--mute);font-size:var(--font-size-md);line-height:1.8}
 #s-account .account-footer-note a{color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
 .rail #my-account-nav{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px}
