@@ -315,3 +315,24 @@
 :root[data-skin="dark"] #s-auth .login-kicker {
   color: var(--color-accent-soft);
 }
+
+
+/* Dark-theme module card coverage: distinct graphite surfaces, never near-black-on-black. */
+:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]):not(.achievement-trophy-art):not(.achievement-trophy-svg){
+  color:var(--color-text-primary);
+  background-color:var(--component-card-bg);
+  border-color:var(--component-card-border);
+}
+:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is([class*="card"],[class*="panel"],[class*="sheet"],[class*="editor"],[class*="preview"],[class*="entry"],[class*="item"]) :is(h1,h2,h3,h4,p,span,small,strong,label,dt,dd,th,td){
+  color:var(--color-text-secondary);
+}
+:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(input,select,textarea,option){
+  color:var(--component-control-text);
+  background-color:var(--component-control-bg);
+  border-color:var(--component-control-border);
+  color-scheme:dark;
+}
+:root[data-skin="dark"] :is(#s-home,#s-resources,#s-storyboard,#s-production,#s-pitch,#s-submissions,#s-festivals,#s-achievements,#s-account,#s-admin) :is(input,textarea)::placeholder{
+  color:var(--color-text-muted);
+  opacity:1;
+}

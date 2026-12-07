@@ -121,7 +121,7 @@ assert.ok(worker.includes('referral_reward_count=least(u.referral_reward_count+1
 assert.ok(worker.includes('project_limit=least(10,3+least(u.referral_reward_count+1,3)+least(u.admin_bonus'), 'referral and administrator quota bonuses must compose without exceeding ten')
 assert.ok(worker.includes('projectLimit>10'), 'administrator quota adjustments must reject values above ten')
 assert.ok(html.includes('max="10"') && html.includes('邀请码（选填）'), 'registration and account controls must expose the referral and quota workflow')
-assert.ok(html.includes('rel="preconnect" href="https://fonts.googleapis.com"') && html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'), 'font origins must be preconnected before the external stylesheet request')
+assert.ok(!html.includes('fonts.googleapis.com') && !html.includes('fonts.gstatic.com'), 'the interface must use stable local system font stacks without remote font swapping')
 const staticCacheHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
 assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
