@@ -506,6 +506,7 @@ try {
   assert.equal(await page.locator('#skin-switch').getAttribute('aria-pressed'), 'true')
   assert.equal(await page.evaluate(() => localStorage.getItem('sw_skin_preference_v1')), 'paper')
   await page.reload({ waitUntil: 'networkidle' })
+   await page.waitForSelector('#site-intro', { state: 'detached', timeout: 15_000 })
   await page.waitForSelector('#s-home:not([hidden])', { timeout: 15_000 })
   await page.waitForFunction(() => document.documentElement.getAttribute('data-skin') === 'paper')
   for (const width of [390, 360]) {
