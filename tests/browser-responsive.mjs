@@ -193,6 +193,12 @@ try {
   const mobileEntryPage = await context.newPage()
   await mobileEntryPage.setViewportSize({ width: 390, height: 844 })
   await mobileEntryPage.goto(baseURL, { waitUntil: 'networkidle' })
+  const ambientBackground = await mobileEntryPage.evaluate(() => {
+    const canvas = document.querySelector('#ambientShaderCanvas')
+    const script = [...document.scripts].find(item => item.src.includes('/js/paper-light-background.js'))
+    return { canvasPresent: !!canvas, fixed: !!canvas && getComputedStyle(canvas).position === 'fixed', viewportSized: !!canvas && Math.abs(canvas.getBoundingClientRect().width - innerWidth) <= 1 && Math.abs(canvas.getBoundingClientRect().height - innerHeight) <= 1, nonInteractive: !!canvas && getComputedStyle(canvas).pointerEvents === 'none', scriptLoaded: !!script }
+  })
+  assert.ok(ambientBackground.canvasPresent && ambientBackground.fixed && ambientBackground.viewportSized && ambientBackground.nonInteractive && ambientBackground.scriptLoaded, 'the shared background must load as a fixed, viewport-sized, non-interactive canvas')
    await mobileEntryPage.waitForSelector('#site-intro', { timeout: 15_000 })
    await mobileEntryPage.locator('#site-intro').click({ position: { x: 24, y: 24 } })
   await mobileEntryPage.waitForSelector('#s-auth:not([hidden])', { timeout: 15_000 })
