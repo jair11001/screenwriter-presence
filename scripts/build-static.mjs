@@ -98,7 +98,8 @@ if (JSON.stringify(openingFiles) !== JSON.stringify(expectedOpeningFiles)) {
   throw new Error('The opening animation requires all 38 kaichang-1.webp through kaichang-38.webp assets.')
 }
 await cp(openingSource, resolve(output, 'kaichang'), { recursive: true })
-await cp(resolve(root, 'kaichang.html'), resolve(output, 'opening.html'))
+await mkdir(resolve(output, 'opening'), { recursive: true })
+await cp(resolve(root, 'kaichang.html'), resolve(output, 'opening', 'index.html'))
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
 await cp(resolve(root, 'public/og-image.svg'), resolve(output, 'og-image.svg'))
