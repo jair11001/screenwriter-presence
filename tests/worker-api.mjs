@@ -1,11 +1,38 @@
 import assert from 'node:assert/strict'
 import worker, { app } from '../worker/index.ts'
 import { PROJECT_MATERIAL_TEMPLATES } from '../shared/project-material-templates.ts'
+import { constantTimeEqual, passwordHash, sign, verify } from '../worker/security.ts'
 
 const secret = 'worker-api-test-secret-with-at-least-32-characters'
 const userId = '00000000-0000-4000-8000-000000000001'
 const projectId = '00000000-0000-4000-8000-000000000002'
 const updatedAt = '2026-12-04T01:02:03.000Z'
+
+const securitySalt = Uint8Array.from({ length: 16 }, (_, index) => index + 1)
+const firstPasswordHash = await passwordHash('correct horse battery staple', securitySalt)
+const repeatedPasswordHash = await passwordHash('correct horse battery staple', securitySalt)
+assert.deepEqual(firstPasswordHash, repeatedPasswordHash, 'password hashing must be deterministic for a supplied salt')
+assert.notEqual((await passwordHash('different password', securitySalt)).hash, firstPasswordHash.hash,
+  'different passwords must not produce the same derived hash')
+assert.notEqual(firstPasswordHash.salt, '', 'password hashing must return the encoded salt')
+assert.ok(constantTimeEqual(Uint8Array.of(1, 2, 3), Uint8Array.of(1, 2, 3)),
+  'constant-time comparison must accept equal byte sequences')
+assert.equal(constantTimeEqual(Uint8Array.of(1, 2, 3), Uint8Array.of(1, 2, 4)), false,
+  'constant-time comparison must reject different byte sequences')
+assert.equal(constantTimeEqual(Uint8Array.of(1), Uint8Array.of(1, 0)), false,
+  'constant-time comparison must reject different lengths')
+const securityPayload = { sub: userId, email: 'writer@example.com', exp: Math.floor(Date.now() / 1000) + 60, ver: 7 }
+const signedSecurityToken = await sign(securityPayload, secret)
+assert.deepEqual(await verify(signedSecurityToken, secret), securityPayload,
+  'signed HS256 tokens must round-trip with the exact session claims')
+assert.equal(await verify(signedSecurityToken, secret + '-wrong'), null,
+  'tokens signed with another secret must be rejected')
+assert.equal(await verify('not-a-jwt', secret), null, 'malformed tokens must be rejected without throwing')
+assert.equal(await verify(await sign({ ...securityPayload, exp: 1 }, secret), secret), null,
+  'expired tokens must be rejected')
+assert.equal(await verify(await sign({ sub: userId, exp: securityPayload.exp }, secret), secret), null,
+  'tokens without a required email claim must be rejected')
+console.log('Security primitives passed: salted PBKDF2, constant-time byte comparison and strict HS256 verification.')
 
 const encodeBytes = bytes => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
 const encodeText = value => encodeBytes(new TextEncoder().encode(value))
