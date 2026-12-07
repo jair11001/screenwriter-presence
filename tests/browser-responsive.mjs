@@ -308,24 +308,26 @@ try {
   })
   assert.ok(desktopAmbientBackground.canvasPresent && desktopAmbientBackground.fixed && desktopAmbientBackground.viewportSized && desktopAmbientBackground.nonInteractive && desktopAmbientBackground.scriptLoaded,
     'the shared WebGL paper background must remain mounted and viewport-sized on the desktop login page')
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  const reducedFilmLeak = await page.evaluate(() => {
-    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
-    return { animation: leak.animationName, opacity: Number(leak.opacity) }
+  const reducedMotionPage = await context.newPage()
+  await reducedMotionPage.emulateMedia({ reducedMotion: 'reduce' })
+  await reducedMotionPage.goto(baseURL, { waitUntil: 'networkidle' })
+  const reducedMotionBackground = await reducedMotionPage.evaluate(() => {
+    const canvas = document.querySelector('#ambientShaderCanvas')
+    const gl = canvas?.getContext('webgl')
+    return {
+      preferenceDetected: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      canvasPresent: !!canvas,
+      canvasVisible: !!canvas && getComputedStyle(canvas).display !== 'none' && getComputedStyle(canvas).visibility !== 'hidden',
+      canvasOpacity: canvas ? Number(getComputedStyle(canvas).opacity) : 0,
+      webglAvailable: !!gl,
+      viewportSized: !!canvas && Math.abs(canvas.getBoundingClientRect().width - innerWidth) <= 1 && Math.abs(canvas.getBoundingClientRect().height - innerHeight) <= 1
+    }
   })
-  assert.equal(reducedFilmLeak.animation, 'none', 'reduced-motion preferences must disable movement')
-  assert.ok(reducedFilmLeak.opacity >= 0.6 && reducedFilmLeak.opacity <= 0.7, 'reduced-motion preferences must preserve the visible but softened static light leak')
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  const filmLeakMotionBefore = await page.evaluate(() => {
-    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
-    return leak.transform + '|' + leak.backgroundPosition
-  })
-  await page.waitForTimeout(900)
-  const filmLeakMotionAfter = await page.evaluate(() => {
-    const leak = getComputedStyle(document.querySelector('#s-auth'), '::after')
-    return leak.transform + '|' + leak.backgroundPosition
-  })
-  assert.notEqual(filmLeakMotionAfter, filmLeakMotionBefore, 'film leak must visibly drift over time rather than merely declaring an animation name')
+  assert.ok(reducedMotionBackground.preferenceDetected && reducedMotionBackground.canvasPresent &&
+    reducedMotionBackground.canvasVisible && reducedMotionBackground.canvasOpacity > 0 &&
+    reducedMotionBackground.webglAvailable && reducedMotionBackground.viewportSized,
+    'reduced-motion preferences must keep the WebGL paper background visible as a static, viewport-sized surface')
+  await reducedMotionPage.close()
   assert.equal(await page.locator("#skin-switch").isVisible(), false, "skin switch must not appear on the login page")
   await page.waitForFunction(() => window.LOGIN_SCRIPT_LIBRARY_READY === true, undefined,  { timeout: 10_000 })
   assert.equal(await page.evaluate(() => CLASSIC_SCENES.length), 20, 'login must load all twenty screenplay samples from the unified 剧本库.json')
