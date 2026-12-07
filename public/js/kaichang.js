@@ -1,5 +1,7 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
 
+if (document.getElementById('stage')?.isConnected) {
+
     const CONFIG = {
       bgHex: 0xf5f5f3,
       fov: 40,
@@ -882,7 +884,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
 
     const coverRepo = new CoverRepository(studioPipeline.maxAnisotropy, (count) => {
       orbitController.syncTextures();
-      statusLabelEl.textContent = `STUDIO ORBIT · ${count} COVERS · ${CONFIG.minActive}–${CONFIG.maxActive} ACTIVE`;
+      if (statusLabelEl) statusLabelEl.textContent = `STUDIO ORBIT · ${count} COVERS · ${CONFIG.minActive}–${CONFIG.maxActive} ACTIVE`;
     });
 
     const orbitController = new CuratedOrbitController(studioPipeline.scene, coverRepo);
@@ -893,11 +895,11 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
     let pointerInside = false;
     let speedFactor = 1.0;
 
-    loadFolderBtn.addEventListener('click', () => folderInput.click());
-    folderInput.addEventListener('change', (e) => {
+    if (loadFolderBtn && folderInput) loadFolderBtn.addEventListener('click', () => folderInput.click());
+    if (folderInput) folderInput.addEventListener('change', (e) => {
       coverRepo.loadFiles(e.target.files);
     });
-    resetLoopBtn.addEventListener('click', () => orbitController.reset());
+    if (resetLoopBtn) resetLoopBtn.addEventListener('click', () => orbitController.reset());
 
     window.addEventListener('pointerenter', () => {
       pointerInside = true;
@@ -907,14 +909,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
       pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
       pointer.y = -((e.clientY / window.innerHeight) * 2 - 1);
     });
-    window.addEventListener('message', (event) => {
-      if (event.origin !== window.location.origin) return;
-      if (event.data?.type === 'intro-pointer-leave') { pointerInside = false; return; }
-      if (event.data?.type !== 'intro-pointer') return;
-      pointerInside = true;
-      pointer.x = THREE.MathUtils.clamp(Number(event.data.x) || 0, -1, 1);
-      pointer.y = THREE.MathUtils.clamp(Number(event.data.y) || 0, -1, 1);
-    });
+;
     window.addEventListener('pointerleave', () => {
       pointerInside = false;
     });
@@ -928,6 +923,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
     const penPos = { x: 0, y: 0, z: 0 };
 
     function loop() {
+      if (!stageEl.isConnected) return;
       requestAnimationFrame(loop);
 
       const elapsed = clock.getElapsedTime();
@@ -959,3 +955,4 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.m
     }
 
     loop();
+}

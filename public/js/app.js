@@ -2103,8 +2103,16 @@ async function restoreWorkspaceRoute(){
  toHome();
 }
 function bootWorkspace(){
- var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot"),intro=$("site-intro"),introFrame=$("site-intro-frame");
- var entered=false,authenticated=false;
+ var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot"),intro=$("site-intro");
+ var entered=false,authenticated=false,animationStarted=false;
+ function startIntroAnimation(){
+  if(animationStarted||!intro||!intro.isConnected)return;
+  animationStarted=true;
+  var script=document.createElement("script");
+  script.type="module";script.src="/js/kaichang.js";
+  script.onerror=function(){animationStarted=false};
+  document.head.appendChild(script);
+ }
  function enterLogin(){
   if(entered)return;
   entered=true;
@@ -2117,12 +2125,6 @@ function bootWorkspace(){
  if(intro){
   intro.addEventListener("click",enterLogin);
   intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();enterLogin()}});
-  intro.addEventListener("pointermove",function(e){
-   if(introFrame&&introFrame.contentWindow)introFrame.contentWindow.postMessage({type:"intro-pointer",x:(e.clientX/window.innerWidth)*2-1,y:-((e.clientY/window.innerHeight)*2-1)},location.origin);
-  });
-  intro.addEventListener("pointerleave",function(){
-   if(introFrame&&introFrame.contentWindow)introFrame.contentWindow.postMessage({type:"intro-pointer-leave"},location.origin);
-  });
   intro.focus({preventScroll:true});
  }
  async function connect(){
@@ -2130,7 +2132,7 @@ function bootWorkspace(){
   try{
    var user=await A().auth.me();
    if(!user){
-    if(intro&&!entered)return;
+    if(intro&&!entered){startIntroAnimation();return}
     if(entered)return;
     showAuthentication();return;
    }
@@ -2140,7 +2142,7 @@ function bootWorkspace(){
    document.body.classList.remove("app-boot");boot.hidden=true;
    await restoreWorkspaceRoute();
   }catch(e){
-   if(intro&&!entered)return;
+   if(intro&&!entered){startIntroAnimation();return}
    if(entered)return;
    status.textContent="暂时无法连接创作服务，页面状态已保留。";
    retry.hidden=false;
