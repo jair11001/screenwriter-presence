@@ -22,6 +22,7 @@
           "country": "德国、格鲁吉亚",
           "director": "Aleksandre Koberidze",
           "writer": "Aleksandre Koberidze",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -31,6 +32,8 @@
           ],
           "country": "美国",
           "director": "William Greaves、David Greaves",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -41,6 +44,7 @@
           "country": "法国",
           "director": "Marine Atlan",
           "writer": "Marine Atlan",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         }
       ]
@@ -48,8 +52,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第26届（2026）",
-    "note": "已录入官方国际竞赛Grand Prix、特别提及及观众奖。"
+    "edition": "第26届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "作者电影专项",

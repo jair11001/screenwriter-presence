@@ -19,8 +19,10 @@
           "awards": [
             "Sydney Film Prize·最佳影片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Andrey Zvyagintsev",
           "writer": "Andrey Zvyagintsev",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -30,6 +32,8 @@
           ],
           "country": "澳大利亚",
           "director": "Cristabel Sved",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -40,6 +44,7 @@
           "country": "澳大利亚",
           "director": "Dario Russo",
           "writer": "Dario Russo",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -48,6 +53,9 @@
             "GIO Audience Award·最佳澳大利亚纪录片"
           ],
           "country": "澳大利亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -58,6 +66,7 @@
           "country": "西班牙、法国",
           "director": "Javier Calvo、Javier Ambrossi",
           "writer": "Javier Calvo、Javier Ambrossi",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -68,6 +77,7 @@
           "country": "美国、巴勒斯坦、马来西亚、卡塔尔",
           "director": "Poh Si Teng",
           "writer": "Poh Si Teng",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         }
       ]
@@ -75,8 +85,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第73届（2026）",
-    "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。"
+    "edition": "第73届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "地区综合节展",

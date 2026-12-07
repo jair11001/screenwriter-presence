@@ -19,7 +19,10 @@
           "awards": [
             "国际纪录片竞赛·Golden Dove最佳长片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Andrei Kutsila",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -29,6 +32,8 @@
           ],
           "country": "美国",
           "director": "Laura Poitras、Rachel Lauren Mueller",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -36,7 +41,10 @@
           "awards": [
             "国际纪录片竞赛·Silver Dove最佳长片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Asmahan Bkerat",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -44,8 +52,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第69届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
+    "edition": "第69届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "纪录片与动画",

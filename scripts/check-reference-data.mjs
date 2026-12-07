@@ -15,7 +15,7 @@ const [ui, css, worker, templateRegistrySource, festivals, festivalIndex, festiv
 function hasPublicSourceFields(value) {
   if (Array.isArray(value)) return value.some(hasPublicSourceFields)
   if (!value || typeof value !== "object") return false
-  return Object.entries(value).some(([key, child]) => ["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key) || hasPublicSourceFields(child))
+  return Object.entries(value).some(([key, child]) => ["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl","source","sources","sourceLabel","sourceName","sourceType","sourceList","sourceDescription","sourceNote"].includes(key) || hasPublicSourceFields(child))
 }
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const templateRegistryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
@@ -68,6 +68,22 @@ for (const summary of festivalIndex.festivals) {
   assert.ok(!hasPublicSourceFields(detail), "public festival detail must not expose redundant source links for " + summary.id);
   assert.ok(summary.searchTerms.includes(summary.name), "search index includes festival name for " + summary.id);
 }
+
+const searchableFilm = festivals.festivals.flatMap(festival =>
+  (festival.awards || []).flatMap(edition => (edition.films || []).map(film => ({ festivalId: festival.id, film })))
+).find(({ film }) => film.originalTitle && film.directorEn && film.writerEn && film.synopsis);
+assert.ok(searchableFilm, "source archive contains a film with original title, English credits, and synopsis");
+const searchableFestival = festivalIndex.festivals.find(festival => festival.id === searchableFilm.festivalId);
+for (const value of [searchableFilm.film.originalTitle, searchableFilm.film.directorEn, searchableFilm.film.writerEn, searchableFilm.film.synopsis]) {
+  assert.ok(searchableFestival.searchTerms.includes(value), "festival search index includes original titles, international credits, and synopses");
+}
+const searchableNomination = festivals.festivals.flatMap(festival =>
+  (festival.awards || []).map(edition => ({ festivalId: festival.id, records: edition.nominations || [] }))
+).find(({ records }) => records.some(record => record && typeof record === "object" && record.title && record.unit));
+assert.ok(searchableNomination, "source archive contains a nomination with a title and unit");
+const nominationSummary = festivalIndex.festivals.find(festival => festival.id === searchableNomination.festivalId);
+const nomination = searchableNomination.records.find(record => record && typeof record === "object" && record.title && record.unit);
+assert.ok(nominationSummary.searchTerms.includes(nomination.title) && nominationSummary.searchTerms.includes(nomination.unit), "festival search index includes nomination titles and units");
 
 assert.ok(festivals.festivals.every(f => f.id && f.name && f.officialUrl), "each catalogue entry must retain its official destination")
 assert.ok(library.books.length >= 30, "screenwriting library must contain exactly 30 curated books");

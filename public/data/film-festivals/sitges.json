@@ -19,6 +19,10 @@
           "awards": [
             "Fantàstic主竞赛·最佳长片"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -26,7 +30,10 @@
           "awards": [
             "Fantàstic主竞赛·评审团特别奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Greg Yagolnitzer、Raviv Ullman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -37,6 +44,7 @@
           "country": "印度尼西亚",
           "director": "Joko Anwar",
           "writer": "Joko Anwar",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -46,6 +54,8 @@
           ],
           "country": "意大利、法国、比利时",
           "director": "Paolo Strippoli",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -53,6 +63,10 @@
           "awards": [
             "Fantàstic主竞赛·最佳男演员（Benoît Magimel）"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -60,8 +74,10 @@
           "awards": [
             "Fantàstic主竞赛·最佳剧本（Casper Kelly、Jamie King）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Casper Kelly、Jamie King",
           "writer": "Casper Kelly、Jamie King",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -69,6 +85,10 @@
           "awards": [
             "Fantàstic主竞赛·最佳摄影"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -78,6 +98,8 @@
           ],
           "country": "韩国",
           "director": "Hong Jeong-ho",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -85,7 +107,10 @@
           "awards": [
             "Fantàstic主竞赛·最佳特殊、视觉或化妆效果"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Emily Lawson",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -93,7 +118,10 @@
           "awards": [
             "Fantàstic主竞赛·最佳短片；Citizen Kane最佳新导演"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Adrian Chiarella",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -101,6 +129,10 @@
           "awards": [
             "Noves Visions单元·最佳影片"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -108,7 +140,10 @@
           "awards": [
             "Anima’t单元·最佳动画短片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Joachim Hérissé",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -116,7 +151,10 @@
           "awards": [
             "Anima’t单元·最佳动画长片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Kohei Kadowaki",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -124,7 +162,10 @@
           "awards": [
             "Brigadoon·Paul Naschy最佳短片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Rodolphe Bouquet-Populus",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -135,6 +176,7 @@
           "country": "英国、爱尔兰",
           "director": "Louis Paxton",
           "writer": "Louis Paxton",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -144,6 +186,8 @@
           ],
           "country": "美国",
           "director": "Travis Knight",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -151,8 +195,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第59届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
+    "edition": "第59届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "类型电影专项",

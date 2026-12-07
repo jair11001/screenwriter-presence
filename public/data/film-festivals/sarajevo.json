@@ -22,6 +22,7 @@
           "country": "奥地利、德国",
           "director": "Sandra Wollner",
           "writer": "Sandra Wollner",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -31,6 +32,8 @@
           ],
           "country": "格鲁吉亚、爱沙尼亚、土耳其",
           "director": "Ana Urushadze",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -39,6 +42,9 @@
             "Heart of Sarajevo·最佳女演员（Eva Kostić）"
           ],
           "country": "北马其顿、塞尔维亚、斯洛文尼亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -47,6 +53,9 @@
             "Heart of Sarajevo·最佳男演员（Adrian Văncică）"
           ],
           "country": "罗马尼亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -56,6 +65,8 @@
           ],
           "country": "塞尔维亚、法国",
           "director": "Biljana Tutorov、Petar Glomazić",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -66,6 +77,7 @@
           "country": "克罗地亚",
           "director": "Karla Jelić",
           "writer": "Karla Jelić",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -73,7 +85,10 @@
           "awards": [
             "Heart of Sarajevo·评审团特别奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Zhora Papoian",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -81,7 +96,10 @@
           "awards": [
             "Heart of Sarajevo·最佳短片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Tamara Todorović",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -89,7 +107,10 @@
           "awards": [
             "Heart of Sarajevo·短片特别提及"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Sis Gurdal",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -97,7 +118,10 @@
           "awards": [
             "Heart of Sarajevo·最佳学生影片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Reka Pinczes",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -108,6 +132,7 @@
           "country": "北马其顿、比利时、斯洛文尼亚、克罗地亚",
           "director": "Dina Duma",
           "writer": "Dina Duma",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -118,6 +143,7 @@
           "country": "罗马尼亚、荷兰、德国、乌克兰",
           "director": "Helena Maksyom",
           "writer": "Helena Maksyom",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -125,8 +151,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第32届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
+    "edition": "第32届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "地区综合节展",

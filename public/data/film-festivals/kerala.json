@@ -32,6 +32,7 @@
           ],
           "country": "阿根廷",
           "director": "Karina Piazza、Lucía Bracelis",
+          "writer": "官方公告未单列",
           "synopsis": "影片围绕一位母亲在社会压力下保护孩子的努力展开。",
           "status": "winner"
         },
@@ -54,6 +55,7 @@
           "country": "印度",
           "director": "Unnikrishnan Avala",
           "writer": "Unnikrishnan Avala",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -64,6 +66,7 @@
           "country": "印度",
           "director": "Sanju Surendran",
           "writer": "Sanju Surendran",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -71,8 +74,10 @@
           "awards": [
             "NETPAC最佳亚洲影片"
           ],
+          "country": "官方公告未单列",
           "director": "Gözde Kural",
           "writer": "Gözde Kural",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -83,6 +88,7 @@
           "country": "伊朗",
           "director": "Shahram Mokri",
           "writer": "Shahram Mokri",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         }
       ]
@@ -90,8 +96,7 @@
   ],
   "latestEdition": {
     "year": 2025,
-    "edition": "第30届（2025）",
-    "note": "已录入第30届官方获奖档案；第31届（2026）定于12月举行，截至2026年12月5日尚未形成可核验的本届获奖名单。"
+    "edition": "第30届（2025）"
   },
   "latestVerifiedAwardYear": 2025,
   "subcategory": "地区综合节展",

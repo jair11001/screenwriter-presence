@@ -21,6 +21,8 @@
           ],
           "country": "伊朗",
           "director": "Arian Vazirdaftari",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -31,6 +33,8 @@
           ],
           "country": "巴西",
           "director": "Ricardo Alves Jr.",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -38,8 +42,10 @@
           "awards": [
             "国际竞赛·最佳编剧"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Muriel d’Ansembourg",
           "writer": "Muriel d’Ansembourg",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -49,6 +55,8 @@
           ],
           "country": "阿根廷",
           "director": "Luis Fernández",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -58,6 +66,8 @@
           ],
           "country": "阿根廷",
           "director": "Gerardo Tassan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -67,6 +77,8 @@
           ],
           "country": "阿根廷",
           "director": "Gustavo Postiglione",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -77,6 +89,7 @@
           "country": "法国",
           "director": "Mathilde Bédouet",
           "writer": "Mathilde Bédouet",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -84,8 +97,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第41届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
+    "edition": "第41届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

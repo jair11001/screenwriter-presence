@@ -34,6 +34,7 @@
           ],
           "country": "喀麦隆、美国",
           "director": "Dione Roach、Steve Happi",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片记录喀麦隆一所拥挤监狱内建立的音乐录音室，呈现被监禁者通过音乐表达自我的经历。",
           "status": "winner"
         },
@@ -44,6 +45,9 @@
             "美国剧情长片·最佳剧本"
           ],
           "country": "波多黎各",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -54,6 +58,7 @@
           "country": "马耳他、德国、卡塔尔",
           "director": "Alex Camilleri",
           "writer": "Alex Camilleri",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -63,6 +68,8 @@
           ],
           "country": "尼日利亚、新西兰",
           "director": "The Critics、Pietra Brettkelly",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -73,6 +80,7 @@
           "country": "埃及",
           "director": "Mohamed Taher",
           "writer": "Mohamed Taher",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -80,8 +88,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第25届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
+    "edition": "第25届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "综合节展",

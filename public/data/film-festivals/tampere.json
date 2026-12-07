@@ -32,6 +32,8 @@
           ],
           "country": "瑞典",
           "director": "Leona Cauklija",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -42,6 +44,7 @@
           "country": "爱尔兰",
           "director": "Róisín Kelly",
           "writer": "Róisín Kelly",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -52,6 +55,7 @@
           "country": "法国、蒙古",
           "director": "Lkhagvadulam Purev-Ochir",
           "writer": "Lkhagvadulam Purev-Ochir",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -72,6 +76,8 @@
           ],
           "country": "巴勒斯坦",
           "director": "Antonia Colodro、Alaa Hathleen",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -93,6 +99,7 @@
           "country": "法国",
           "director": "Jocelyn Charles",
           "writer": "Jocelyn Charles",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -100,8 +107,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "2026届",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
+    "edition": "2026届"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "短片专项",

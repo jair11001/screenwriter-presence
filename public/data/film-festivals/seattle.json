@@ -21,6 +21,8 @@
           ],
           "country": "美国",
           "director": "Megan Rico、Kade Atwood",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -31,6 +33,7 @@
           "country": "美国",
           "director": "JJ Gerber",
           "writer": "JJ Gerber",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -41,6 +44,7 @@
           "country": "德国、匈牙利",
           "director": "Ildikó Enyedi",
           "writer": "Ildikó Enyedi",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -51,6 +55,7 @@
           "country": "美国",
           "director": "Curry Barker",
           "writer": "Curry Barker",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -61,6 +66,7 @@
           "country": "加拿大",
           "director": "Louise Flaherty",
           "writer": "Louise Flaherty",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -71,6 +77,7 @@
           "country": "美国",
           "director": "Sara Joe Wolansky",
           "writer": "Sara Joe Wolansky",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -80,6 +87,8 @@
           ],
           "country": "新西兰",
           "director": "Taratoa Stappard",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -90,6 +99,7 @@
           "country": "日本",
           "director": "Makoto Nagahisa",
           "writer": "Makoto Nagahisa",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -97,6 +107,10 @@
           "awards": [
             "Ibero-American Competition·评审团大奖"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -104,6 +118,10 @@
           "awards": [
             "New Directors Competition·评审团大奖"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -111,6 +129,10 @@
           "awards": [
             "New American Cinema·评审团大奖"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -118,6 +140,10 @@
           "awards": [
             "纪录片竞赛·评审团大奖"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -125,8 +151,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第52届（2026）",
-    "note": "已录入官方获奖资料；未公开的影片字段明确标注。"
+    "edition": "第52届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "地区综合节展",

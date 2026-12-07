@@ -22,6 +22,7 @@
           "country": "北马其顿、保加利亚、塞尔维亚、阿尔巴尼亚、意大利、英国",
           "director": "Milcho Manchevski",
           "writer": "Milcho Manchevski",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -32,6 +33,7 @@
           "country": "新加坡",
           "director": "Sun Xun",
           "writer": "Sun Xun",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -42,6 +44,7 @@
           "country": "智利、阿根廷、卢森堡、德国、英国",
           "director": "Lisandro Alonso",
           "writer": "Lisandro Alonso",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -50,6 +53,9 @@
             "最佳女演员奖（Hu Ling）"
           ],
           "country": "法国、中国香港",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -58,6 +64,9 @@
             "最佳男演员奖（Narita Ryo）"
           ],
           "country": "日本",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -68,6 +77,7 @@
           "country": "塞尔维亚、保加利亚、斯洛文尼亚、黑山、克罗地亚、德国",
           "director": "Jelena Maksimović",
           "writer": "Jelena Maksimović",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         },
         {
@@ -77,6 +87,8 @@
           ],
           "country": "比利时、荷兰、德国",
           "director": "Teodora Ana Mihai",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
           "status": "winner"
         }
       ]
@@ -84,8 +96,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第39届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "第39届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

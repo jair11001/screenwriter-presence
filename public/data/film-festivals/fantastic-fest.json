@@ -19,7 +19,10 @@
           "awards": [
             "Main Competition · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Luka Marčetić",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -27,7 +30,10 @@
           "awards": [
             "Main Competition · Best Director — Bertrand Mandico"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Bertrand Mandico",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -36,7 +42,10 @@
             "Main Competition · Special Mention",
             "Audience Award（按官方新闻稿转载文本记录，仍待直接官方页面核验）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Javier Ruiz Caldera",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -44,7 +53,10 @@
           "awards": [
             "Next Wave · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Alex Schulman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -53,7 +65,10 @@
             "Next Wave · Best Director — Agata Trzebuchowska",
             "Next Wave · Best Performance Special Mention — Konrad Karol、Katarzyna Lubik"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Agata Trzebuchowska",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -61,7 +76,10 @@
           "awards": [
             "Next Wave · Special Mention"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Justin Floyd",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -69,6 +87,10 @@
           "awards": [
             "Next Wave · Best Performance Special Mention — Cole Asher Phillips"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -76,7 +98,10 @@
           "awards": [
             "Horror · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Joko Anwar",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -84,7 +109,10 @@
           "awards": [
             "Horror · Best Director — Nikias Chryssos"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Nikias Chryssos",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -92,7 +120,10 @@
           "awards": [
             "Horror · Special Mention"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Jordan Downey",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -100,7 +131,10 @@
           "awards": [
             "Fantastic Shorts · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "James P. Gannon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -108,7 +142,10 @@
           "awards": [
             "Fantastic Shorts · Best Actor — Richard Perez"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Johnny Frohman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -116,7 +153,10 @@
           "awards": [
             "Short Fuse · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Connor Gaston、Vaughn Gaston",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -124,7 +164,10 @@
           "awards": [
             "Shorts with Legs · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Connor Wiles",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -132,7 +175,10 @@
           "awards": [
             "Drawn and Quartered · Best Picture"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Yu Yu",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -140,7 +186,10 @@
           "awards": [
             "Best WTF Short"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Joe Garber",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ],
@@ -162,8 +211,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第21届（2026）",
-    "note": "2026届主竞赛、Next Wave、Horror及短片单元的获奖信息已依据可追溯报道整理；Audience Award的不同报道结果分别保留来源，具体以主办方最终公告为准。"
+    "edition": "第21届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "类型电影专项",

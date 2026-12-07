@@ -10,7 +10,7 @@ const detailDirectory = resolve(publicData, "film-festivals");
 function publicFestivalRecord(value) {
   if (Array.isArray(value)) return value.map(publicFestivalRecord);
   if (!value || typeof value !== "object") return value;
-  return Object.fromEntries(Object.entries(value).filter(([key]) => !["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl"].includes(key)).map(([key, child]) => [key, publicFestivalRecord(child)]));
+  return Object.fromEntries(Object.entries(value).filter(([key]) => !["sourceUrl","officialSourceUrl","officialAudienceSourceUrl","officialArchiveUrl","officialSource","archiveUrl","source","sources","sourceLabel","sourceName","sourceType","sourceList","sourceDescription","sourceNote"].includes(key)).map(([key, child]) => [key, publicFestivalRecord(child)]));
 }
 
 function searchTerms(festival) {
@@ -24,7 +24,18 @@ function searchTerms(festival) {
   for (const edition of festival.awards || []) {
     values.push(edition.year, edition.edition, edition.jury, edition.theme);
     for (const film of edition.films || []) {
-      values.push(film.title, ...(film.awards || []), film.country, film.director, film.writer);
+      values.push(
+        film.title, film.originalTitle, ...(film.awards || []), film.country,
+        film.director, film.directorEn, film.directorZh,
+        film.writer, film.writerEn, film.writerZh,
+        film.synopsis, film.synopsisZh, ...(film.awardRecipients || []),
+      );
+    }
+    for (const record of edition.nominations || []) {
+      values.push(typeof record === "string" ? record : record.title, typeof record === "string" ? "" : record.unit);
+    }
+    for (const record of edition.selections || []) {
+      values.push(typeof record === "string" ? record : record.title, typeof record === "string" ? "" : record.unit);
     }
     for (const work of edition.works || []) values.push(work.title, work.category, work.author, work.publisher, work.summary);
     for (const award of edition.otherAwards || []) {

@@ -22,6 +22,7 @@
           "country": "法国",
           "director": "Sarah Arnold",
           "writer": "Sarah Arnold",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -32,6 +33,7 @@
           "country": "克罗地亚",
           "director": "Luka Marčetić",
           "writer": "Luka Marčetić",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -39,6 +41,10 @@
           "awards": [
             "长片竞赛·最佳表演1（Renate Reinsve、Helene Bjørnebye）"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -46,6 +52,10 @@
           "awards": [
             "长片竞赛·最佳表演2（Alicia Vikander、Victoria Pedretti）"
           ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -53,8 +63,10 @@
           "awards": [
             "长片竞赛·最佳剧本（Jérémy Comte、Will Niava）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Jérémy Comte",
           "writer": "Jérémy Comte、Will Niava",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -62,8 +74,10 @@
           "awards": [
             "长片竞赛·特别提及"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Muriel d’Ansembourg",
           "writer": "Muriel d’Ansembourg",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -82,7 +96,10 @@
           "awards": [
             "纪录片竞赛·评审团特别奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Christophe Dimitri Réveille",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -90,7 +107,10 @@
           "awards": [
             "短片竞赛·最佳影片（并列）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Carolina Meza Torres",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -98,7 +118,10 @@
           "awards": [
             "短片竞赛·最佳影片（并列）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Justice Rutikara",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -106,7 +129,10 @@
           "awards": [
             "短片竞赛·评审团特别奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Mónica G. Carter",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -117,6 +143,7 @@
           "country": "法国",
           "director": "Chabname Zariab",
           "writer": "Chabname Zariab",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         }
       ]
@@ -124,8 +151,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第44届（2026）",
-    "note": "已录入官方获奖公告中的主要奖项；未公开字段明确标注。"
+    "edition": "第44届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "作者电影专项",

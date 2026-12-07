@@ -24,6 +24,7 @@
           "country": "荷兰、中国",
           "director": "Louis HotHotHot",
           "writer": "Louis HotHotHot",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -35,6 +36,7 @@
           "country": "法国、意大利",
           "director": "Riccardo Giacconi",
           "writer": "Riccardo Giacconi",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -45,6 +47,7 @@
           "country": "摩洛哥",
           "director": "Tala Hadid",
           "writer": "Tala Hadid",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -54,6 +57,8 @@
           ],
           "country": "波兰",
           "director": "Michał Stankiewicz",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -64,6 +69,7 @@
           "country": "荷兰、比利时",
           "director": "Ant Hampton",
           "writer": "Ant Hampton",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -74,6 +80,7 @@
           "country": "荷兰、印度尼西亚",
           "director": "Sabine Groenewegen",
           "writer": "Sabine Groenewegen",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -85,6 +92,8 @@
           ],
           "country": "比利时、澳大利亚、德国",
           "director": "Khadim Dai",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
           "status": "winner"
         },
         {
@@ -92,7 +101,10 @@
           "awards": [
             "国际竞赛·最佳导演（Joël Richmond Mathieu Akafou）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Joël Richmond Mathieu Akafou",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -100,7 +112,10 @@
           "awards": [
             "Envision竞赛·最佳导演（Yuula Benivolski）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Yuula Benivolski",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -108,7 +123,10 @@
           "awards": [
             "Envision竞赛·特别提及"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Anna Falguères",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -116,7 +134,10 @@
           "awards": [
             "最佳短纪录片"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Izdihar Afyouni、Gelare Khoshgozaran",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -124,7 +145,10 @@
           "awards": [
             "最佳荷兰影片·特别提及"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Raluca Lupaşcu",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -132,7 +156,10 @@
           "awards": [
             "ReFrame Award·特别提及"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Mohanad Yaqubi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -140,8 +167,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第39届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方获奖公告及节目资料填写，未公开项目明确标注。"
+    "edition": "第39届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "纪录片专项",

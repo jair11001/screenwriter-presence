@@ -22,6 +22,7 @@
           "country": "波兰",
           "director": "Grzegorz Dębowski",
           "writer": "Grzegorz Dębowski",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -32,6 +33,7 @@
           "country": "中国",
           "director": "Cai Chengjie",
           "writer": "Cai Chengjie",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -39,7 +41,10 @@
           "awards": [
             "评审团特别奖·表演"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Maria Dębska",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -58,8 +63,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第42届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
+    "edition": "第42届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

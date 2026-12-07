@@ -21,6 +21,7 @@
           ],
           "country": "葡萄牙、法国",
           "director": "Tiago Guedes",
+          "writer": "官方公告未单列",
           "synopsis": "在一个人们重新开始生活、没有过去记忆的世界里，Simón照顾遇见的男孩David，并为他寻找一位母亲。Simón找到Inés后，三人逐渐组成非传统家庭，并在孩子的好奇心与社会规范之间重新理解亲职关系。",
           "status": "winner"
         },
@@ -29,7 +30,10 @@
           "awards": [
             "主竞赛·银孔雀奖最佳导演（Volker Schlöndorff）"
           ],
+          "country": "官方公告未单列",
           "director": "Volker Schlöndorff",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -39,6 +43,9 @@
             "主竞赛·特别提及"
           ],
           "country": "印度",
+          "director": "官方公告未单列",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -46,6 +53,10 @@
           "awards": [
             "主竞赛·银孔雀奖最佳女演员（Maya O’Rourke）"
           ],
+          "country": "官方公告未单列",
+          "director": "官方公告未单列",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -55,6 +66,8 @@
           ],
           "country": "阿根廷",
           "director": "Lorenzo Ferro、Lucas A. Vignale",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -62,7 +75,10 @@
           "awards": [
             "主竞赛·银孔雀奖最佳导演首作"
           ],
+          "country": "官方公告未单列",
           "director": "Bérenger Thouin",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -72,6 +88,8 @@
           ],
           "country": "印度",
           "director": "Vishal Chaturvedi",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -81,6 +99,8 @@
           ],
           "country": "土耳其",
           "director": "Faysal Soysal",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ],
@@ -96,8 +116,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第57届（2026）",
-    "note": "2026年11月20日至28日举行，主题为“Stories Without Borders”。已录入主竞赛、印度全景与ICFT-UNESCO Gandhi Medal获奖作品；网络剧（OTT）奖另列于其他视听奖项。部分影片的编剧、制片国家与剧情简介未在官方获奖公告中列出，已明确标注。"
+    "edition": "第57届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

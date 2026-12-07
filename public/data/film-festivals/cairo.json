@@ -23,6 +23,7 @@
           ],
           "country": "奥地利、德国",
           "director": "Adrian Goiginger",
+          "writer": "官方获奖公告未单列",
           "synopsis": "一位职业小丑在车祸失去家人后，努力在悲痛中维持对生活与笑声的信念。",
           "status": "winner"
         },
@@ -33,6 +34,8 @@
           ],
           "country": "法国",
           "director": "Rudi Rosenberg",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -42,6 +45,7 @@
           ],
           "country": "埃及、荷兰、比利时、沙特阿拉伯",
           "director": "Ashgan El-Hamus",
+          "writer": "官方获奖公告未单列",
           "synopsis": "一部围绕开罗郊区家庭关系展开的剧情长片。",
           "status": "winner"
         },
@@ -53,6 +57,7 @@
           "country": "摩洛哥、法国、西班牙、比利时",
           "director": "Laïla Marrakchi",
           "writer": "Laïla Marrakchi、Delphine Agut",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -64,6 +69,7 @@
           ],
           "country": "比利时、荷兰、德国",
           "director": "Teodora Ana Mihai",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片以1985年布鲁塞尔海瑟尔球场灾难为背景，回望体育赛事、群体情绪与历史创伤。",
           "status": "winner"
         },
@@ -75,6 +81,7 @@
           ],
           "country": "黎巴嫩、沙特阿拉伯、卡塔尔",
           "director": "Rania Rafei",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片梳理黎巴嫩的黎波里自20世纪40年代至今的政治动荡与社会记忆。",
           "status": "winner"
         },
@@ -85,6 +92,8 @@
           ],
           "country": "埃及、比利时",
           "director": "Sara Shazli",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -95,6 +104,7 @@
           "country": "摩洛哥、意大利",
           "director": "Mohamed Zineddaine",
           "writer": "Mohamed Zineddaine",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -107,6 +117,7 @@
           "country": "埃及、比利时",
           "director": "Naël Khleifi、Lisa Debauche",
           "writer": "Naël Khleifi、Lisa Debauche",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -116,6 +127,7 @@
           ],
           "country": "德国、埃及",
           "director": "Ahmad Abdalla",
+          "writer": "官方获奖公告未单列",
           "synopsis": "影片交织三位阿拉伯裔人物在柏林的生活经验。",
           "status": "winner"
         },
@@ -126,6 +138,8 @@
           ],
           "country": "阿根廷",
           "director": "Lorenzo Ferro、Lucas A. Vignale",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -135,6 +149,8 @@
           ],
           "country": "哈萨克斯坦",
           "director": "Azamat Shargyn",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -144,6 +160,8 @@
           ],
           "country": "孟加拉国、德国",
           "director": "Ishtiyak Ahmad Zihad",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -154,6 +172,7 @@
           "country": "美国、中国",
           "director": "Lenti Liang",
           "writer": "Lenti Liang",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -163,6 +182,8 @@
           ],
           "country": "印度",
           "director": "Pranav Bhasin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         },
         {
@@ -172,6 +193,8 @@
           ],
           "country": "巴勒斯坦、荷兰",
           "director": "Sabrine Khoury",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
           "status": "winner"
         }
       ]
@@ -179,8 +202,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第47届（2026）",
-    "note": "已录入主要获奖名单；奖项报道来自Ahram Online，届次、15个展映单元及影片目录由电影节官方第47届档案交叉核验。"
+    "edition": "第47届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "国际综合竞赛",

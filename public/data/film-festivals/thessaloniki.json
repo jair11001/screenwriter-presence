@@ -22,6 +22,7 @@
           "country": "希腊",
           "director": "Jacqueline Lentzou",
           "writer": "Jacqueline Lentzou",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -32,6 +33,7 @@
           "country": "科索沃",
           "director": "Blerta Basholli",
           "writer": "Blerta Basholli",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -39,7 +41,10 @@
           "awards": [
             "Film Forward国际竞赛·金亚历山大奖"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Boris Hadžija、Hoda Taheri",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         },
         {
@@ -47,7 +52,10 @@
           "awards": [
             "Arrivals国际竞赛·最佳导演（Pauline Julier、Nicolas Chapoulier）"
           ],
+          "country": "官方获奖公告未单列",
           "director": "Pauline Julier、Nicolas Chapoulier",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
           "status": "winner"
         }
       ]
@@ -55,8 +63,7 @@
   ],
   "latestEdition": {
     "year": 2026,
-    "edition": "第67届（2026）",
-    "note": "已录入官方获奖名单；影片字段仅按官方公告填写，未公开项目明确标注。"
+    "edition": "第67届（2026）"
   },
   "latestVerifiedAwardYear": 2026,
   "subcategory": "地区综合节展",
