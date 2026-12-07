@@ -80,6 +80,10 @@ assert.ok(contrast('#596575','#F5F3EE') >= 4.5, 'light secondary text must meet 
 assert.ok(contrast('#B8C0CA','#191E25') >= 4.5, 'dark secondary text must meet WCAG AA on obsidian')
 assert.ok(contrast('#273342','#F5F3EE') >= 7, 'light primary text must have strong contrast')
 assert.ok(contrast('#F3F1EC','#191E25') >= 7, 'dark primary text must have strong contrast')
+assert.ok(contrast('#778287','#E6E7E3') >= 3, 'light control boundaries must meet 3:1')
+assert.ok(contrast('#778287','#E8E7E1') >= 3, 'light secondary button boundaries must meet 3:1')
+assert.ok(contrast('#65717D','#151A20') >= 3, 'dark control boundaries must meet 3:1')
+assert.ok(contrast('#6A7682','#222830') >= 3, 'dark secondary button boundaries must meet 3:1')
 
 const mediaCount = app.split('@media').length - 1
 const importantCount = (app.match(/!important/g) || []).length + (components.match(/!important/g) || []).length

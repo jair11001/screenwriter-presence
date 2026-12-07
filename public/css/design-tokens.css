@@ -174,7 +174,7 @@
   --component-card-radius:var(--radius-lg);
   --component-card-padding:16px;
   --component-control-bg:#151A20;
-  --component-control-border:#414A54;
+  --component-control-border:#65717D;
   --component-control-text:#F3F1EC;
   --component-hover-bg:var(--color-surface-overlay);
   --component-hover-border:var(--color-brand);
@@ -196,7 +196,7 @@
   --component-button-text:var(--color-text-secondary);
   --component-button-danger-bg:rgba(210,122,114,.12);
   --component-button-danger-text:#E59A92;
-  --component-button-danger-border:rgba(210,122,114,.56);
+  --component-button-danger-border:#D27A72;
   --component-button-selected-bg:var(--selected-bg);
   --component-button-selected-text:var(--selected-text);
   --component-button-selected-border:var(--selected-border);
@@ -246,7 +246,7 @@
   --btn-primary-text:#F5F3EE;
   --btn-primary-hover:#46515C;
   --selected-bg:linear-gradient(90deg,rgba(181,139,89,.17),rgba(181,139,89,.055));
-  --selected-border:#B58B59;
+  --selected-border:#A98258;
   --selected-inset:inset 0 1px 0 rgba(255,255,255,.88),0 3px 10px -2px rgba(120,91,56,.12);
   --selected-text:#765A3B;
   --selected-bar:#A98258;
@@ -315,7 +315,7 @@
   --component-card-radius:var(--radius-lg);
   --component-card-padding:16px;
   --component-control-bg:#E6E7E3;
-  --component-control-border:#B8C0C2;
+  --component-control-border:#778287;
   --component-control-text:#273342;
   --component-hover-bg:#DADDDC;
   --component-hover-border:#A98258;
@@ -332,15 +332,15 @@
   --component-button-primary-hover-text:#FFFFFF;
   --component-button-secondary-bg:#E8E7E1;
   --component-button-secondary-text:#303943;
-  --component-button-secondary-border:#C3C7C8;
+  --component-button-secondary-border:#778287;
   --component-button-secondary-hover-bg:#DADDDC;
   --component-button-text:#536473;
   --component-button-danger-bg:rgba(166,79,73,.10);
   --component-button-danger-text:#A64F49;
-  --component-button-danger-border:rgba(166,79,73,.48);
+  --component-button-danger-border:#A64F49;
   --component-button-selected-bg:var(--selected-bg);
   --component-button-selected-text:#765A3B;
-  --component-button-selected-border:#B58B59;
+  --component-button-selected-border:#A98258;
   --component-disabled-opacity:.52;
   --zone-dashboard-accent:#566C78;
   --zone-library-accent:#725D44;
@@ -463,7 +463,7 @@
   --component-button-primary-hover-text:#171B22;
   --component-button-secondary-bg:#222830;
   --component-button-secondary-text:#F3F1EC;
-  --component-button-secondary-border:#414A54;
+  --component-button-secondary-border:#6A7682;
   --component-button-secondary-hover-bg:#2D353E;
   --component-button-text:#B8C0CA;
   --component-button-danger-bg:rgba(210,122,114,.12);
