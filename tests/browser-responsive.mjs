@@ -573,6 +573,8 @@ try {
     { id: 'qa-short-archive-a', title: '另一类别项目', type: '短片', project_type: '短片', status: '创作中', created_at: new Date().toISOString(), updated_at: new Date().toISOString() }
   )
   await page.evaluate(() => toHome())
+  await page.waitForSelector('#s-home:not([hidden])', { timeout: 5_000 })
+  await page.evaluate(() => loadHome())
   await page.waitForFunction(() => document.querySelectorAll('#project-archive-groups > .project-group').length >= 2)
   const archiveRows = await page.evaluate(() => {
     const root = document.querySelector('#project-archive-groups')
