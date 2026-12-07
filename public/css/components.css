@@ -33,7 +33,7 @@
   transition:background var(--motion-base) var(--ease),border-color var(--motion-base) var(--ease),box-shadow var(--motion-base) var(--ease),transform var(--motion-base) var(--ease);
 }
 .ui-card--interactive:hover{
-  background-image:var(--material-card-texture),var(--component-card-interactive-hover-bg);
+  background-image:var(--material-card-texture),linear-gradient(180deg,var(--component-card-interactive-hover-bg),var(--component-card-interactive-hover-bg));
   border-color:var(--component-hover-border);
   box-shadow:var(--component-card-shadow);
   transform:translateY(-1px);
@@ -94,16 +94,12 @@
   border:1px solid var(--component-button-selected-border);
   box-shadow:var(--component-button-selected-shadow);
 }
-:is(.ui-button--selected,.btn.is-selected,.btn[aria-pressed="true"],.ui-chip[aria-pressed="true"],.ui-chip.is-active,.chip[aria-pressed="true"],.chip.is-active,.opt button.on,.tb button.on,.library-tabs button.on,.festival-region-tab.is-active,.festival-region-tab[aria-pressed="true"],#skin-switch[aria-pressed="true"])::before{
-  content:"";
-}
 :is(.tabs button.on,.ptabs button.on){
   color:var(--component-selected-text);
   background:transparent;
   border-color:transparent;
+  box-shadow:inset 0 -2px 0 var(--selected-bar);
 }
-.tabs button.on{box-shadow:inset 0 -2px 0 var(--selected-bar)}
-.ptabs button.on{box-shadow:inset 0 -2px 0 var(--selected-bar)}
 .rail button.on{
   color:var(--component-selected-text);
   background:linear-gradient(90deg,rgba(240,188,101,.13),rgba(240,188,101,.035));
@@ -215,7 +211,7 @@
   -webkit-backdrop-filter:blur(12px) saturate(108%);
   backdrop-filter:blur(12px) saturate(108%);
 }
-#toast{
+:is(#toast){
   color:var(--color-text-primary);
   background:var(--material-floating-surface);
   border-color:var(--component-card-border);
