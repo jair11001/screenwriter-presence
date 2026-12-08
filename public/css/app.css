@@ -1580,8 +1580,6 @@ body.app-boot #skin-switch{display:none}
  #s-production .wb-data-table tr:not(.wb-guidance-row)>td{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
  #s-production .wb-data-table tr:not(.wb-guidance-row)>td .in{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
  #s-production .wb-data-table tr.wb-guidance-row{display:none!important}
- #s-production .wb-meta-grid .in{box-sizing:border-box;width:100%;height:42px;min-height:42px;max-width:100%;padding:8px 10px;line-height:1.4}
-  #s-production .wb-meta-grid input[type="date"],#s-production .wb-data-table input[type="date"]{display:block;box-sizing:border-box;width:100%;height:42px;min-height:42px;min-width:0;max-width:100%;padding:0 10px;font-size:var(--font-size-sm);line-height:normal;vertical-align:middle}
  #s-production .wb-remove-row{font:500 var(--font-size-sm)/1.4 var(--sans);white-space:nowrap}
 }
 
@@ -1656,6 +1654,18 @@ body.app-boot #skin-switch{display:none}
  #s-festivals #s-festivals .festival-film-credits dd{font-size:var(--font-size-md);line-height:1.55}
  #s-festivals .festival-film-synopsis{font-size:var(--font-size-md);line-height:1.7}
  #s-festivals .festival-other-awards article{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+  /* Festival card copy uses the full inner width; work labels stack above their values. */
+  #s-festivals .festival-card>p,
+  #s-festivals .festival-edition-meta p,
+  #s-festivals .festival-film-credits,
+  #s-festivals .festival-film-credits>div,
+  #s-festivals .festival-film-credits dd,
+  #s-festivals .festival-film-synopsis,
+  #s-festivals .festival-work,
+  #s-festivals .festival-work>p,
+  #s-festivals .festival-other-awards article>*{box-sizing:border-box;width:100%;max-width:none;min-width:0}
+  #s-festivals .festival-work>p{display:block}
+  #s-festivals .festival-work>p span{display:block;margin:0 0 3px}
 }
 @media(prefers-reduced-motion:reduce){.login-typing-caret{animation:none;opacity:1}}
 
@@ -1837,13 +1847,7 @@ html[data-skin="light"]{background:#ECEEF3}
 .admin-db-ledger>div span{min-width:0;color:var(--tx);font-size:var(--font-size-sm);overflow-wrap:anywhere}
 .admin-db-ledger>div small{color:var(--mute);font-size:var(--font-size-xs)}
 .admin-db-ledger>div b{flex:none;color:var(--gold2);font-size:var(--font-size-sm);font-weight:600;font-variant-numeric:tabular-nums}
-/* Focused contrast corrections for the production rail and dark editor panel. */
-
-#s-production .production-page-head h1{color:var(--tx)}
-#workspace-rail button[data-view="s-production"],
-#workspace-rail button[data-view="s-production"].on,
-#workspace-rail button[data-view="s-production"]:hover{color:var(--gold2)}
-#workspace-rail button[data-view="s-production"] .nav-icon{color:var(--gold2)}
+/* Production navigation color is governed exclusively by the active .on state. */
 html[data-skin="dark"] #s-edit .ptabs button{color:var(--tx)}
 html[data-skin="dark"] #s-edit .ptabs button.on{color:var(--gold2)}
 html[data-skin="dark"] #s-edit .ptabs button:hover{color:var(--gold);background:rgba(223,184,94,.07)}
