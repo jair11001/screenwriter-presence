@@ -675,17 +675,23 @@ export function start(onComplete) {
 
     function spawnFromBottom(bottomOffset = 0.0) {
       if (!posters.length) return null;
-      if (spawnIdx >= posterOrder.length) {
-        if (activePostersCount() > 0) return null;
-        shufflePosterOrder();
+      if (!posterOrder.length) shufflePosterOrder();
+
+      // 循环扫描整个海报池，跳过仍在场内的海报，只复用已经退出的实例。
+      // 队列走完即可重新洗牌，不再等待全部活动海报同时离场。
+      for (let scanned = 0; scanned < posterOrder.length; scanned++) {
+        if (spawnIdx >= posterOrder.length) shufflePosterOrder();
+
+        const p = posters[posterOrder[spawnIdx]];
+        spawnIdx++;
+        if (!p || p.active) continue;
+
+        p.active = true;
+        p.mesh.visible = true;
+        enterFromBottomStream(p, bottomOffset);
+        return p;
       }
-      const p = posters[posterOrder[spawnIdx]];
-      if (!p || p.active) return null;
-      spawnIdx++;
-      p.active = true;
-      p.mesh.visible = true;
-      enterFromBottomStream(p, bottomOffset);
-      return p;
+      return null;
     }
 
     function ensureConcurrentPosters(dt, flowSpeed) {
