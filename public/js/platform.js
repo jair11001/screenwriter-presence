@@ -211,7 +211,7 @@ var SW_STORAGE=(function(){
   config:{load:configLoad},
   forms:{validate:validateForm,submit:withFormSubmit},
   ui:{renderError:renderError,saveStatus:saveStatus},
-  exportCore:{zipStore:zipStore,crc32:crc32,xml:xml,download:download,csvCell:function(value){return '"'+String(value==null?"":value).replace(/"/g,'""')+'"'}},
+  exportCore:{zipStore:zipStore,crc32:crc32,xml:xml,download:download,csvCell:function(value){var text=String(value==null?"":value);if(/^[\s\uFEFF]*[=+\-@]/.test(text)||/^[\t\r\n]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'}},
   history:{
    material:{
     listCurrent:async function(){return(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions")).revisions.map(function(v){return{id:v.id,n:v.revision_number,note:v.change_note||v.version_label,label:v.version_label,plainText:v.plain_text||"",at:v.created_at,expiresAt:v.expires_at}})},
