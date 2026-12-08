@@ -19,7 +19,7 @@ function sbNormalizeShots(model){
  return entries
 }
 function sbProject(){return(ST.ps||[]).find(function(p){return p.id===$("sb-project").value})}
-function sbStatus(t){$("sb-status").textContent=t}
+function sbStatus(t){var state=/冲突/.test(t)?"conflict":/失败/.test(t)?"error":/正在同步/.test(t)?"syncing":/已保存在本机|等待云端/.test(t)?"local":/已同步/.test(t)?"synced":/读取/.test(t)?"loading":"idle";A().ui.saveStatus($("sb-status"),state,t)}
 function sbRenumberShots(){if(SB.shots.length&&SB.shots[0].type!=="scene")SB.shots.unshift({type:"scene",values:["1","","","","",""]});var scene=0,shot=0;SB.shots.forEach(function(x){x.values=x.values||[];if(x.type==="scene"){scene++;shot=0;x.values[0]=String(scene);while(x.values.length<6)x.values.push("")}else{if(!scene)scene=1;shot++;x.values[0]=String(scene);x.values[1]=String(shot).padStart(2,"0");while(x.values.length<sbShotFields().length)x.values.push("")}})}
 function sbRender(){
  var root=$("sb-rows");root.textContent="";root.className="sb-strip-list sb-mode-"+SB.mode;if(!SB.shots.length){root.innerHTML='<div class="sb-empty">尚未添加场次。点击“添加新场”开始，再添加镜头。</div>';return}
