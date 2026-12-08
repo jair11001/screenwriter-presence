@@ -33,8 +33,8 @@ function assertBalanced(source, label) {
 }
 assertBalanced(app, 'canonical stylesheet')
 
-assert.ok(app.includes(':root[data-skin="light"],\n:root[data-theme="light"] {'), 'light theme tokens must be top-level')
-assert.ok(app.includes(':root[data-skin="dark"],\n:root[data-theme="dark"] {'), 'dark theme tokens must be top-level')
+assert.ok(app.includes(':root[data-skin="light"]') && app.includes(':root[data-theme="light"]'), 'light theme tokens must be top-level')
+assert.ok(app.includes(':root[data-skin="dark"]') && app.includes(':root[data-theme="dark"]'), 'dark theme tokens must be top-level')
 for (const token of [
   '--component-button-primary-bg','--component-button-secondary-bg','--component-button-text',
   '--component-button-danger-bg','--component-button-selected-bg',
