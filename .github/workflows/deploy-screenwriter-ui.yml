@@ -27,8 +27,6 @@ on:
       - db/migrations/**
       - db/schema.sql
       - scripts/migrate.mjs
-      - tests/production-browser.mjs
-      - tests/browser-responsive.mjs
       - tests/worker-api.mjs
       - tests/migration-smoke.mjs
       - wrangler.worker.toml

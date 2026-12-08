@@ -58,8 +58,7 @@ npm run build
 
 - `check:worker`：Worker 类型检查、API 回归测试和数据库迁移语句测试。
 - `check:pages`：唯一 HTML 内联脚本语法、产品源码断言、CSS 结构与孤儿选择器、设计令牌、静态数据校验及 Pages 构建。
-- `tests/browser-responsive.mjs`：隔离浏览器环境中的多视口交互回归。
-- `tests/production-browser.mjs`：使用临时自动化身份执行生产 API 与浏览器验收；必须配置 `DATABASE_URL`，测试结束清理临时身份。
+- 常规 CI 和部署不执行浏览器自动化或生产账户端到端测试；如确有高风险验收需求，应单独建立隔离测试任务，不阻塞普通发布。
 
 CI 通过不代表生产部署和真实业务验收完成。数据库迁移、Worker、Pages、同源 API、登录及真实业务流程必须分别验证。
 
