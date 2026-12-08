@@ -141,6 +141,23 @@ function parseDeclarations(body) {
 }
 
 const rules = parseRules(css)
+const importantDeclarations = rules.flatMap(rule => parseDeclarations(rule.body)
+  .filter(declaration => declaration.important)
+  .map(declaration => ({ context: rule.context, selector: rule.selector, property: declaration.property })))
+const isIntentionalImportant = declaration =>
+  (declaration.context === 'root' && declaration.selector === '[hidden]' && declaration.property === 'display') ||
+  (declaration.context.includes('prefers-reduced-motion:reduce') && (
+    (declaration.selector === '*,*::before,*::after' && ['animation','transition'].includes(declaration.property)) ||
+    (declaration.selector === 'html,body' && declaration.property === 'scroll-behavior')
+  )) ||
+  (declaration.context.includes('max-width:700px') && declaration.selector === 'input,select,textarea,.in' && declaration.property === 'font-size') ||
+  (declaration.context.includes('@media print') && (
+    (declaration.selector === 'body>*:not(.wb-print-root)' && declaration.property === 'display') ||
+    (['#s-edit .paper.script','#s-edit .paper.script p','#s-edit .paper.board *'].includes(declaration.selector) && declaration.property === 'color')
+  ))
+const unexpectedImportant = importantDeclarations.filter(declaration => !isIntentionalImportant(declaration))
+assert.deepEqual(unexpectedImportant, [], 'only documented hidden-state, accessibility, touch-zoom and print-isolation exceptions may use !important: ' + JSON.stringify(unexpectedImportant))
+assert.ok(importantDeclarations.length <= 9, 'intentional !important exception count must not grow without review')
 const selectorGroups = new Map()
 for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector
