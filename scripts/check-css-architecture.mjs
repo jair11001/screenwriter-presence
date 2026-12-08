@@ -152,6 +152,8 @@ assert.equal(repeatedSelectors.length, 0, 'each selector must have one authorita
 const sharedSystemStart = css.indexOf('/* Shared material, component and interaction primitives. */')
 const openingSequenceStart = css.indexOf('/* Opening sequence presentation, scoped to the intro overlay. */')
 assert.ok(sharedSystemStart >= 0 && openingSequenceStart > sharedSystemStart, 'shared design-system section boundaries must be explicit')
+const sharedSystemCss = css.slice(sharedSystemStart, openingSequenceStart)
+assert.ok(!/!important/i.test(sharedSystemCss), 'shared design-system primitives must not rely on !important overrides')
 assert.ok(!/!important/i.test(css.slice(sharedSystemStart, openingSequenceStart)), 'shared design-system primitives must not rely on !important overrides')
 
 const emptyRules = rules.filter(rule => !rule.body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[;\s]/g, ''))
