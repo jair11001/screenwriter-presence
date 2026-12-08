@@ -514,7 +514,7 @@ const workbenchSql=async(strings,...values)=>{
  if(query.includes('select payload,revision_number,to_char(created_at'))return [{payload:{sheets:[{id:'sheet-old'}]},revision_number:2,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
  if(query.includes('with current as materialized'))return [{payload:{projectTitle:'已恢复'},updated_at:updatedAt}]
  if(query.includes('insert into workbench_tool_revisions'))return [{revision_number:3,created_at:updatedAt,expires_at:'2027-01-03T01:02:03.000Z'}]
- if(query.includes('insert into workbench_tool_data')){workbenchWrite={query,values};return [{payload:JSON.parse(values[2]),updated_at:updatedAt}]}
+ if(query.includes('insert into workbench_tool_data')){workbenchWrite={query,values};if(values.includes('stale-version'))return [];return [{payload:JSON.parse(values[2]),updated_at:updatedAt}]}
  throw new Error('Unexpected workbench SQL: '+query)
 }
 const wbGet=await app.request('/api/workbench-tools/production',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
@@ -529,6 +529,9 @@ assert.ok(workbenchWrite.query.includes('on conflict(user_id,tool_key) do update
 const wbConcurrent=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:wbPayload,expectedUpdatedAt:updatedAt})},{...envBase,__testSql:workbenchSql})
 assert.equal(wbConcurrent.status,200,'workbench writes with a matching updatedAt must succeed')
 assert.ok(workbenchWrite.query.includes('workbench_tool_data.updated_at='),'workbench writes must compare the loaded version before replacing a snapshot')
+const wbConflict=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:{sheets:[{id:'other-version'}]},expectedUpdatedAt:'stale-version'})},{...envBase,__testSql:workbenchSql})
+assert.equal(wbConflict.status,409,'stale workbench versions must be rejected without overwriting newer content')
+assert.equal((await wbConflict.json()).conflict,true,'workbench conflicts must be explicit and recoverable')
 
 const achievementRead=await app.request('/api/workbench-tools/achievements',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
 assert.equal(achievementRead.status,200)
