@@ -211,8 +211,9 @@ for (const rule of rules) {
   for (const match of rule.selector.matchAll(/\.([A-Za-z_][\w-]*)/g)) classNames.add(match[1])
   for (const match of rule.selector.matchAll(/#([A-Za-z_][\w-]*)/g)) idNames.add(match[1])
 }
-const unusedClasses = [...classNames].filter(name => !ui.includes(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
-const unusedIds = [...idNames].filter(name => !ui.includes(name))
+const hasSourceToken = token => new RegExp('(^|[^A-Za-z0-9_-])' + token + '(?=$|[^A-Za-z0-9_-])').test(ui)
+const unusedClasses = [...classNames].filter(name => !hasSourceToken(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
+const unusedIds = [...idNames].filter(name => !hasSourceToken(name))
 assert.deepEqual(unusedClasses, [], 'every app.css class selector must be referenced by the runtime UI or a documented dynamic prefix: ' + unusedClasses.join(', '))
 assert.deepEqual(unusedIds, [], 'every app.css ID selector must be referenced by the runtime UI: ' + unusedIds.join(', '))
 
