@@ -1207,8 +1207,8 @@ body.app-boot #skin-switch{display:none}
 .film-knowledge-entry .library-card-main b{font-size:var(--font-size-base);font-weight:600;line-height:1.45}
 .film-knowledge-entry .library-card-main small{color:var(--mute);font-size:var(--font-size-sm);line-height:1.45}
 .film-knowledge-entry .library-card-open{flex:none;font-size:var(--font-size-xs)}
-.film-knowledge-entry .library-module-body{padding:0 0 13px;color:var(--tx);font-size:var(--font-size-base);line-height:1.58}
-.film-knowledge-entry .library-module-body p{white-space:pre-wrap;margin:0 0 3px;line-height:1.58}
+.film-knowledge-entry .library-module-body{padding:0 0 8px;color:var(--tx);font-size:var(--font-size-base);line-height:1.5}
+.film-knowledge-entry .library-module-body p{white-space:pre-wrap;margin:0 0 1px;line-height:1.5}
 .film-knowledge-entry .library-module-body p:last-child{margin-bottom:0}
 .film-knowledge-entry .library-module-body .library-note{display:block;margin-top:8px;color:var(--mute)}
 @media(max-width:760px){
@@ -1260,3 +1260,8 @@ html[data-skin="dark"] #s-edit .pb .scn .li small,
 html[data-skin="dark"] #s-edit .pb .pgr small{color:var(--mute)}
 html[data-skin="dark"] #s-edit .pb .scn.cur .li,
 html[data-skin="dark"] #s-edit .pb .pgr.cur{border-color:var(--gold);background:rgba(223,184,94,.12)}
+
+
+/* Workspace page titles use the established warm-gold identity, never browser/legacy blue. */
+#s-production .production-page-head h1,
+#s-storyboard .sb-head h1{color:var(--gold2)!important}
