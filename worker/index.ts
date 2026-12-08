@@ -302,15 +302,49 @@ app.get('/api/admin/metrics/:section', async c => {
     const count=await sqlFor(c.env)`select count(*)::int as total from workbench_tool_revisions r join users u on u.id=r.user_id where u.deleted_at is null and r.expires_at>now()`
     total=Number(count[0]?.total??0)
   }else if(section==='database'){
-    const [tableRows,summaryRows]=await Promise.all([
-      sqlFor(c.env)`select schemaname as schema_name,relname as table_name,n_live_tup::text as estimated_rows,pg_relation_size(relid)::text as table_bytes,pg_indexes_size(relid)::text as index_bytes,greatest(pg_total_relation_size(relid)-pg_relation_size(relid)-pg_indexes_size(relid),0)::text as toast_bytes,pg_total_relation_size(relid)::text as total_bytes from pg_stat_user_tables order by pg_total_relation_size(relid) desc limit 50`,
-      sqlFor(c.env)`select pg_database_size(current_database())::text as database_bytes,coalesce(sum(pg_total_relation_size(relid)),0)::text as user_tables_bytes,coalesce(sum(pg_relation_size(relid)),0)::text as user_table_heap_bytes,coalesce(sum(pg_indexes_size(relid)),0)::text as user_table_index_bytes,count(*)::int as user_table_count from pg_stat_user_tables`
+    // Account for every physical relation exactly once. Unlike pg_total_relation_size,
+    // summing each pg_class relation's forks does not count an index or TOAST twice.
+    const relationCte=`with relation_sizes as (
+      select n.nspname as schema_name,c.relname as object_name,c.relkind,
+        case
+          when n.nspname like 'pg_toast%' or c.relkind='t' then 'toast'
+          when n.nspname in ('pg_catalog','information_schema') or n.nspname like 'pg_temp_%' or n.nspname like 'pg_toast_temp_%' then 'system'
+          when c.relkind in ('i','I') then 'index'
+          when c.relkind='S' then 'sequence'
+          when c.relkind in ('r','p') then 'table'
+          when c.relkind='m' then 'materialized_view'
+          when c.relkind='v' then 'view'
+          when c.relkind='f' then 'foreign_table'
+          else 'other'
+        end as category,
+        case when c.relkind in ('r','p','m','f') then greatest(c.reltuples,0)::bigint else null end as estimated_rows,
+        coalesce(pg_relation_size(c.oid,'main'),0)::bigint as main_bytes,
+        coalesce(pg_relation_size(c.oid,'fsm'),0)::bigint as fsm_bytes,
+        coalesce(pg_relation_size(c.oid,'vm'),0)::bigint as vm_bytes,
+        coalesce(pg_relation_size(c.oid,'init'),0)::bigint as init_bytes
+      from pg_class c join pg_namespace n on n.oid=c.relnamespace
+      where c.relkind in ('r','p','i','I','S','t','m','v','f')
+    )
+    select *, (main_bytes+fsm_bytes+vm_bytes+init_bytes)::text as total_bytes
+    from relation_sizes
+    where main_bytes+fsm_bytes+vm_bytes+init_bytes>0`
+    const [objectRows,categoryRows,schemaRows,summaryRows]=await Promise.all([
+      sqlFor(c.env)`select schema_name,object_name,relkind,category,estimated_rows::text as estimated_rows,main_bytes::text as main_bytes,fsm_bytes::text as fsm_bytes,vm_bytes::text as vm_bytes,init_bytes::text as init_bytes,total_bytes from ${sqlFor(c.env).raw(relationCte)} order by (main_bytes+fsm_bytes+vm_bytes+init_bytes) desc limit 200`,
+      sqlFor(c.env)`select category,count(*)::int as object_count,sum(main_bytes+fsm_bytes+vm_bytes+init_bytes)::text as total_bytes from ${sqlFor(c.env).raw(relationCte)} group by category order by sum(main_bytes+fsm_bytes+vm_bytes+init_bytes) desc`,
+      sqlFor(c.env)`select schema_name,count(*)::int as object_count,sum(main_bytes+fsm_bytes+vm_bytes+init_bytes)::text as total_bytes from ${sqlFor(c.env).raw(relationCte)} group by schema_name order by sum(main_bytes+fsm_bytes+vm_bytes+init_bytes) desc`,
+      sqlFor(c.env)`select pg_database_size(current_database())::text as database_bytes,coalesce(sum(main_bytes+fsm_bytes+vm_bytes+init_bytes),0)::text as relation_bytes,count(*)::int as relation_count from ${sqlFor(c.env).raw(relationCte)}`
     ])
-    items=tableRows
-    total=Number(summaryRows[0]?.user_table_count??items.length)
+    items=objectRows
+    total=Number(summaryRows[0]?.relation_count??items.length)
     const summary=summaryRows[0]??{}
-    const databaseBytes=Number(summary.database_bytes??0),userTablesBytes=Number(summary.user_tables_bytes??0)
-    databaseOverview={databaseBytes,userTablesBytes,otherBytes:Math.max(0,databaseBytes-userTablesBytes),userTableHeapBytes:Number(summary.user_table_heap_bytes??0),userTableIndexBytes:Number(summary.user_table_index_bytes??0),userTableCount:total,shownTables:items.length}
+    const databaseBytes=Number(summary.database_bytes??0),relationBytes=Number(summary.relation_bytes??0)
+    databaseOverview={
+      databaseBytes,relationBytes,unaccountedBytes:Math.max(0,databaseBytes-relationBytes),
+      relationCount:total,shownRelations:items.length,
+      categoryBreakdown:categoryRows.map(row=>({category:row.category,objectCount:Number(row.object_count??0),bytes:Number(row.total_bytes??0)})),
+      schemaBreakdown:schemaRows.map(row=>({schema:row.schema_name,objectCount:Number(row.object_count??0),bytes:Number(row.total_bytes??0)})),
+      accountingMethod:'逐个统计 pg_class 中物理关系的 main、FSM、VM、init 四类文件；表、索引、TOAST、序列分别列账，不使用会重复包含关联索引和 TOAST 的 pg_total_relation_size 汇总。数据库总量与关系文件合计之间的差额单独列示。'
+    }
   }else return c.json({error:'统计明细类型不存在'},404)
   return c.json({section,total,items,limit,hasMore:total>items.length,databaseOverview})
 })
