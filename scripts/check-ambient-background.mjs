@@ -30,7 +30,7 @@ for (const opticalParameter of ['interleavedGradientNoise', 'computeOpticalField
 assert.ok(app.includes('window.setAmbientTheme(skin)'), 'the existing skin switch must synchronize the shader theme')
 assert.ok(!html.includes('id="site-intro"') && !html.includes('id="wipe"') && !html.includes('paper-light-background.js'), 'legacy global background layers and external shader source must be absent')
 assert.ok(!css.includes('workspace-backdrop') && !css.includes('#site-intro{') && !css.includes('.lb{') && !css.includes('#wipe{') && !css.includes('.beam{'), 'legacy global background CSS must be absent')
-assert.ok(css.includes('body{background:transparent!important') && css.includes('background:#0B0C0E') && css.includes('background:#ECEEF3'), 'page shells must be transparent with only the required light/dark fallback colors')
+assert.ok(css.includes('html body{background:transparent;') && !css.includes('background-image:none!important') && css.includes('background:#0B0C0E') && css.includes('background:#ECEEF3'), 'page shells must be transparent through a specificity-correct body rule with only the required light/dark fallback colors')
 assert.ok(!headers.includes('/js/paper-light-background.js'), 'obsolete paper-light shader cache rule must be removed')
 new vm.Script(shader, { filename: 'screenwriter-ui.html#ambient-background' })
 console.log('Ambient WebGL background integration checks passed.')
