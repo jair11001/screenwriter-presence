@@ -24,8 +24,8 @@ export function start(onComplete) {
     const INITIAL_POSTERS_READY = 5;
     const INITIAL_POSTER_WAIT_TIMEOUT = 8000;
     const POSTER_SOURCE_TIMEOUT = 10000;
-    const MOBILE_CAMERA_HOLD_DURATION = 3.0;
-    const MOBILE_CAMERA_PUSH_DURATION = 2.5;
+    const MOBILE_CAMERA_HOLD_DURATION = 1.8;
+    const MOBILE_CAMERA_PUSH_DURATION = 2.0;
     const MOBILE_CAMERA_START_Z = 22.5;
     const SHARED_FINAL_CAMERA_Z = 12.6;
     // 在 0.68 基础上缩小 15%
@@ -634,7 +634,8 @@ export function start(onComplete) {
             tex.colorSpace = THREE.SRGBColorSpace;
             tex.anisotropy = maxAniso;
             tex.needsUpdate = true;
-            if (typeof renderer.initTexture === 'function') renderer.initTexture(tex);
+            // 桌面端保持原有纹理初始化行为；移动端仅在实际开场顺序确定后预热首批五张。
+            if (!compactOpening && typeof renderer.initTexture === 'function') renderer.initTexture(tex);
             mat.uniforms.uMap.value = tex;
 
             const ratio = w && h ? w / h : 2 / 3;
@@ -776,6 +777,14 @@ export function start(onComplete) {
 
       const readyN = posters.reduce((count, poster) => count + (poster.loaded ? 1 : 0), 0);
       const initialN = Math.min(MIN_CONCURRENT, readyN);
+      if (compactOpening && typeof renderer.initTexture === 'function') {
+        const preloadCount = Math.min(INITIAL_POSTERS_READY, initialN);
+        for (let k = 0; k < preloadCount; k++) {
+          const poster = posters[posterOrder[k]];
+          const texture = poster && poster.mat.uniforms.uMap.value;
+          if (texture) renderer.initTexture(texture);
+        }
+      }
       spawnIdx = initialN;
       for (let k = 0; k < initialN; k++) {
         const p = posters[posterOrder[k]];
@@ -1364,21 +1373,25 @@ export function start(onComplete) {
         introCamZ = THREE.MathUtils.lerp(15.8, 12.6, Math.min(1, (introElapsed - SURGE_WINDOW) / 1.6));
       }
 
-      const mouseDepthPull = compactOpening && introElapsed < MOBILE_CAMERA_HOLD_DURATION
+      const mobileCameraIntro = compactOpening && introElapsed < MOBILE_CAMERA_HOLD_DURATION + MOBILE_CAMERA_PUSH_DURATION;
+      const mouseDepthPull = mobileCameraIntro
         ? 0.0
         : smoothPointer.y * (compactOpening ? 0.58 : 0.96) - Math.abs(smoothPointer.x) * (compactOpening ? 0.24 : 0.45);
       const warpCamPush = exitFactor * exitFactor * (compactOpening ? 6.8 : 8.4);
       const targetCamZ = (selectedPosterId >= 0 ? (compactOpening ? 15.8 : 9.4) : introCamZ + mouseDepthPull) - warpCamPush;
 
-      const mobileCameraHolding = compactOpening && introElapsed < MOBILE_CAMERA_HOLD_DURATION;
-      const pointerCameraX = mobileCameraHolding ? 0 : smoothPointer.x * (compactOpening ? 0.62 : 0.86);
-      const pointerCameraY = mobileCameraHolding ? 0 : smoothPointer.y * (compactOpening ? 0.42 : 0.58);
+      const pointerCameraX = mobileCameraIntro ? 0 : smoothPointer.x * (compactOpening ? 0.62 : 0.86);
+      const pointerCameraY = mobileCameraIntro ? 0 : smoothPointer.y * (compactOpening ? 0.42 : 0.58);
       camera.position.x += (pointerCameraX - camera.position.x) * 0.068;
       camera.position.y += (pointerCameraY - camera.position.y) * 0.068;
-      camera.position.z += (targetCamZ - camera.position.z) * 0.075;
+      if (mobileCameraIntro) {
+        camera.position.z = targetCamZ;
+      } else {
+        camera.position.z += (targetCamZ - camera.position.z) * 0.075;
+      }
       camera.lookAt(
-        mobileCameraHolding ? 0 : smoothPointer.x * (compactOpening ? 0.15 : 0.22),
-        mobileCameraHolding ? 0 : smoothPointer.y * (compactOpening ? 0.10 : 0.14),
+        mobileCameraIntro ? 0 : smoothPointer.x * (compactOpening ? 0.15 : 0.22),
+        mobileCameraIntro ? 0 : smoothPointer.y * (compactOpening ? 0.10 : 0.14),
         -1.2
       );
 
