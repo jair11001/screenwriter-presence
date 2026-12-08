@@ -15,7 +15,26 @@ const [html, headerTemplate, redirects] = await Promise.all([
 const markup = html.replace(/<!--[\s\S]*?-->/g, '')
 const stylesheet = await readFile(resolve(root, 'public/css/app.css'), 'utf8')
 const platformScript = await readFile(resolve(root, 'public/js/platform.js'), 'utf8')
-const applicationScript = await readFile(resolve(root, 'public/js/app.js'), 'utf8')
+const [workbenchModule, achievementsModule, storyboardModule, applicationSource] = await Promise.all([
+  readFile(resolve(root, 'src/modules/workbench.js'), 'utf8'),
+  readFile(resolve(root, 'src/modules/achievements.js'), 'utf8'),
+  readFile(resolve(root, 'src/modules/storyboard.js'), 'utf8'),
+  readFile(resolve(root, 'public/js/app.js'), 'utf8'),
+])
+let applicationScript = applicationSource
+for (const [marker, moduleSource] of [
+  ['/*__WORKBENCH_MODULE__*/', workbenchModule],
+  ['/*__ACHIEVEMENTS_MODULE__*/', achievementsModule],
+  ['/*__STORYBOARD_MODULE__*/', storyboardModule],
+]) {
+  if (applicationScript.split(marker).length !== 2 || !moduleSource.trim()) {
+    throw new Error('A frontend business module is missing or its assembly marker is not unique: ' + marker)
+  }
+  applicationScript = applicationScript.replace(marker, moduleSource)
+}
+if (/__WORKBENCH_MODULE__|__ACHIEVEMENTS_MODULE__|__STORYBOARD_MODULE__/.test(applicationScript)) {
+  throw new Error('A frontend business module marker remained in the published runtime.')
+}
 const platformScriptVersion = createHash('sha256').update(platformScript).digest('hex').slice(0, 16)
 const appScriptVersion = createHash('sha256').update(applicationScript).digest('hex').slice(0, 16)
 const publishedHtml = html
@@ -90,6 +109,7 @@ await Promise.all([
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 await cp(resolve(root, 'public/js'), resolve(output, 'js'), { recursive: true })
+await writeFile(resolve(output, 'js/app.js'), applicationScript)
 await cp(resolve(root, 'public/fengmian'), resolve(output, 'fengmian'), { recursive: true })
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))

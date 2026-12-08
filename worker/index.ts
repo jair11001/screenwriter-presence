@@ -401,7 +401,7 @@ app.post('/api/workbench-tools/:toolKey/history', async c => {
 app.put('/api/workbench-tools/:toolKey', async c => {
   const toolKey=c.req.param('toolKey')
   if(!['production','pitch','achievements'].includes(toolKey))return c.json({error:'工作台工具类型不正确'},404)
-  const body=await c.req.json<{payload?:unknown}>()
+  const body=await c.req.json<{payload?:unknown;expectedUpdatedAt?:string|null}>()
   if(!body.payload||typeof body.payload!=='object'||Array.isArray(body.payload))return c.json({error:'保存内容必须是对象'},400)
   const encoded=JSON.stringify(body.payload)
   if(encoded.length>2000000)return c.json({error:'工作区内容不能超过 2 MB'},413)
@@ -421,7 +421,9 @@ app.put('/api/workbench-tools/:toolKey', async c => {
       }
     }
   }
-  const rows=await sqlFor(c.env)`insert into workbench_tool_data(user_id,tool_key,payload,updated_at) values(${c.get('userId')},${toolKey},${encoded}::jsonb,now()) on conflict(user_id,tool_key) do update set payload=excluded.payload,updated_at=now() returning payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
+  if(body.expectedUpdatedAt!==undefined&&body.expectedUpdatedAt!==null&&(typeof body.expectedUpdatedAt!=='string'||!Number.isFinite(Date.parse(body.expectedUpdatedAt))))return c.json({error:'工作区版本标记无效'},400)
+  const rows=await sqlFor(c.env)`insert into workbench_tool_data(user_id,tool_key,payload,updated_at) values(${c.get('userId')},${toolKey},${encoded}::jsonb,now()) on conflict(user_id,tool_key) do update set payload=excluded.payload,updated_at=now() where ${body.expectedUpdatedAt===undefined} or workbench_tool_data.updated_at=${body.expectedUpdatedAt}::timestamptz returning payload,to_char(updated_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as updated_at`
+  if(!rows.length&&body.expectedUpdatedAt!==undefined)return c.json({error:'工作区已在其他位置更新，本地草稿已保留，请刷新或对照后再保存',conflict:true},409)
   return c.json({payload:rows[0].payload,updatedAt:rows[0].updated_at})
 })
 

@@ -169,11 +169,23 @@ for (const rule of rules) {
   }
 }
 
-const [uiMarkup, platformScript, uiScript] = await Promise.all([
+const [uiMarkup, platformScript, workbenchModule, achievementsModule, storyboardModule, appSource] = await Promise.all([
   readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8'),
   readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/workbench.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/achievements.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/storyboard.js', import.meta.url), 'utf8'),
   readFile(new URL('../public/js/app.js', import.meta.url), 'utf8'),
 ])
+let uiScript = appSource
+for (const [marker, moduleSource] of [
+  ['/*__WORKBENCH_MODULE__*/', workbenchModule],
+  ['/*__ACHIEVEMENTS_MODULE__*/', achievementsModule],
+  ['/*__STORYBOARD_MODULE__*/', storyboardModule],
+]) {
+  assert.equal(uiScript.split(marker).length, 2, 'each business module must be represented once in the CSS runtime audit')
+  uiScript = uiScript.replace(marker, moduleSource)
+}
 const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript
 assert.ok(ui.includes('submission-card ui-card'), 'submission cards must consume the shared card primitive')
 assert.ok(ui.includes('festival-film ui-card'), 'festival film cards must consume the shared card primitive')

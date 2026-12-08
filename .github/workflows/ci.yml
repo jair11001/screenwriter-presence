@@ -14,5 +14,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Run frontend static checks and build
-        run: npm run check:pages
+      - name: Run Worker and frontend checks and build
+        run: npm run check

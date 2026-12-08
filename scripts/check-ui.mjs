@@ -4,7 +4,23 @@ import vm from 'node:vm'
 
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
-const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
+const [workbenchModuleSource, achievementsModuleSource, storyboardModuleSource, appSource] = await Promise.all([
+  readFile(new URL('../src/modules/workbench.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/achievements.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/storyboard.js', import.meta.url), 'utf8'),
+  readFile(new URL('../public/js/app.js', import.meta.url), 'utf8'),
+])
+let appScriptSource = appSource
+for (const [marker, moduleSource] of [
+  ['/*__WORKBENCH_MODULE__*/', workbenchModuleSource],
+  ['/*__ACHIEVEMENTS_MODULE__*/', achievementsModuleSource],
+  ['/*__STORYBOARD_MODULE__*/', storyboardModuleSource],
+]) {
+  assert.equal(appScriptSource.split(marker).length, 2, 'each business module must have exactly one assembly marker')
+  assert.ok(moduleSource.trim(), 'each business module source must be present')
+  appScriptSource = appScriptSource.replace(marker, moduleSource)
+}
+assert.ok(!/__WORKBENCH_MODULE__|__ACHIEVEMENTS_MODULE__|__STORYBOARD_MODULE__/.test(appScriptSource), 'the assembled runtime must not retain module markers')
 const platformScript = platformScriptSource
 const appScript = appScriptSource
 const inlineBackgroundScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
@@ -32,6 +48,14 @@ assert.ok(legalPrivacy.includes('运营主体：编剧在场') && legalPrivacy.i
 assert.ok(staticBuild.includes("cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })"), 'Pages build must publish both legal pages')
 assert.ok(!html.includes('presenceTimer') && !html.includes('startPresenceHeartbeat') && !html.includes('stopPresenceHeartbeat') && !html.includes('/api/presence/heartbeat') && !worker.includes("app.post('/api/presence/heartbeat'") && worker.includes("interval '10 minutes'") && html.includes('label:"近10分钟登录用户"'), 'activity metrics must use successful logins within ten minutes and no recurring heartbeat')
 assert.ok(html.includes('CLOUD_SAVE_DEBOUNCE_MS=1200') && html.includes('keepaliveSafe(body)') && html.includes('visibilitychange') && html.includes('pagehide') && html.includes('wbDraftKey'), 'editable workspaces must keep local drafts, debounce cloud saves consistently, and flush pending changes on exit')
+assert.ok(platformScriptSource.includes('saveQueue:{run:runSave,schedule:scheduleSave') && platformScriptSource.includes('function retryableSaveError') && platformScriptSource.includes('function stableJson'), 'all workspace save requests must share one serialized retry and idempotency coordinator')
+assert.ok(platformScriptSource.includes('saveStatus:saveStatus') && appScriptSource.includes('A().ui.saveStatus') && platformScriptSource.includes('node.dataset.saveState'), 'script, storyboard and workbench status updates must share accessible save-state semantics')
+assert.ok(appScriptSource.includes('achievementMergeRecords') && appScriptSource.includes('achievementSyncMetaKey') && appScriptSource.includes('dirty:true'), 'achievement records must preserve unsynced local changes and merge them with remote changes')
+assert.ok(appScriptSource.includes('A().config.load("workbench:"+name') && platformScriptSource.includes('config:{load:configLoad}'), 'production and pitch templates must use the shared validated configuration loader')
+assert.ok(appScriptSource.includes('A().forms.validate(form') && appScriptSource.includes('A().forms.submit(') && platformScriptSource.includes('forms:{validate:validateForm,submit:withFormSubmit}'), 'achievement entry forms must use shared validation and async submit state')
+assert.ok(appScriptSource.includes('A().history.material') && appScriptSource.includes('A().history.workbench') && !appScriptSource.includes('A().versions.'), 'script, storyboard and workbench history calls must use the shared history interface')
+assert.ok(appScriptSource.includes('A().exportCore.zipStore(files)') && platformScriptSource.includes('function zipStore(files)') && appScriptSource.includes('function wbCsvCell(v){return A().exportCore.csvCell(v)}'), 'DOCX/XLSX package generation and CSV escaping must reuse shared export primitives')
+assert.ok(worker.includes('expectedUpdatedAt') && worker.includes('workbench_tool_data.updated_at=') && worker.includes('conflict:true},409'), 'workbench API writes must reject stale versions without overwriting newer snapshots')
 assert.ok(html.includes('rel="icon" type="image/svg+xml" href="/favicon.svg"') && html.includes('property="og:image"') && html.includes('twitter:card') && html.includes('nav-icon'), 'the website must provide SVG icons and social sharing metadata')
 
 const registryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)
@@ -66,6 +90,9 @@ assert.ok(appScriptSource.includes('var sequence=++NAVIGATION_SEQUENCE,workspace
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
 new vm.Script(ambientShaderScriptSource, { filename: 'screenwriter-ui.html#ambient-background' })
+new vm.Script(workbenchModuleSource, { filename: 'src/modules/workbench.js' })
+new vm.Script(achievementsModuleSource, { filename: 'src/modules/achievements.js' })
+new vm.Script(storyboardModuleSource, { filename: 'src/modules/storyboard.js' })
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
@@ -130,6 +157,7 @@ assert.ok(!html.includes('fonts.googleapis.com') && !html.includes('fonts.gstati
 const staticCacheHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
 assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
+assert.ok(staticBuild.includes("src/modules/workbench.js") && staticBuild.includes("src/modules/achievements.js") && staticBuild.includes("src/modules/storyboard.js"), 'the static build must assemble separated business modules into the single fingerprinted runtime')
 assert.ok(staticCacheHeaders.includes('/js/platform.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('platformScriptVersion'), 'the fingerprinted platform adapter must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/data/film-festivals-index.json\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'public reference data should avoid revalidation on every page visit')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
@@ -140,8 +168,8 @@ assert.ok(worker.includes('databaseOverview') && worker.includes('pg_database_si
 assert.ok(worker.includes("when n.nspname like 'pg_toast%' or c.relkind='t' then 'toast'") && worker.includes("when c.relkind in ('i','I') then 'index'") && worker.includes('unaccountedBytes'), 'admin database ledger must separate TOAST, indexes and database-level unaccounted bytes without double counting')
 assert.ok(appScript.includes('数据库物理空间账目') && appScript.includes('逐对象物理文件合计') && appScript.includes('尚未归入关系文件的差额') && appScript.includes('不执行删除、VACUUM、压缩或任何写入'), 'admin database detail must display the read-only physical storage ledger and its accounting gap')
 assert.ok(css.includes('.admin-database-summary{display:grid;') && css.includes('var(--material-subcard-surface)'), 'database detail summary must use the shared material surface system')
-assert.ok(html.includes('data-wb-action="history">历史备份</button>') && html.includes('data-pitch-history>历史备份</button>') && html.includes('function wbConfirmSave(key)') && html.includes('每个专区保留最近1份备份') && html.includes('function wbOpenHistory(key)') && html.includes('wb-history-download') && html.includes('if(createRevision)await A().workbench.createHistory(key)'), 'workbench history must be a single downloadable read-only backup')
-assert.ok(html.includes('id="home-history"') && html.includes('function openProjectVersionArchive()') && html.includes('A().versions.listForMaterial(item.doc.id)') && html.includes('data-version-download') && html.includes('A().versions.get(selected.id)'), 'project archive history must download complete screenplay revision records')
+assert.ok(html.includes('data-wb-action="history">历史备份</button>') && html.includes('data-pitch-history>历史备份</button>') && html.includes('function wbConfirmSave(key)') && html.includes('每个专区保留最近1份备份') && html.includes('function wbOpenHistory(key)') && html.includes('wb-history-download') && html.includes('if(createRevision)await A().history.workbench.create(key)'), 'workbench history must be a single downloadable read-only backup')
+assert.ok(html.includes('id="home-history"') && html.includes('function openProjectVersionArchive()') && html.includes('A().history.material.list(item.doc.id)') && html.includes('data-version-download') && html.includes('A().history.material.get(selected.id)'), 'project archive history must download complete screenplay revision records')
 assert.ok(!html.includes('id="lastw"') && !html.includes('id="hr"') && !html.includes('id="np"') && !html.includes('class="pj new"') && !html.includes('最近在场'), 'home must remove recent creation, refresh and secondary new-story controls')
 assert.ok(html.includes('class="festival-region-tabs"') && html.includes('data-region=""') && html.includes('activeRegion=button.dataset.region||""') && !html.includes('festival-category-filter') && !html.includes('festival-region-filter'), 'festival directory must use region tabs only with all regions selected by default')
 assert.ok(html.includes('data-wb-action="export"') && html.includes('function wbChooseExport(sheet)') && css.includes('.production-sheet-actions{display:flex;align-items:center;flex-wrap:nowrap'), 'production must expose one unified export picker and a single-line action toolbar')
@@ -499,6 +527,6 @@ assert.ok(externalPitchConfig.fields.length >= 44, 'all current pitch material f
 assert.ok(Object.keys(externalPitchConfig.organizations).length >= 6, 'all current pitch organizations must be externalized')
 assert.ok(!html.includes('var WB_PRODUCTION_TEMPLATES={') && !html.includes('var WB_COMMON_TEMPLATES=[') && !html.includes('var PITCH_TRACKS=[') && !html.includes('var PITCH_FIELDS=[') && !html.includes('var PITCH_ORGS={'), 'large production and pitch data literals must not remain embedded in the HTML')
 assert.ok(html.includes('function wbLoadConfig(name,forceReload)') && html.includes('/data/production-templates.json') && html.includes('/data/pitch-config.json'), 'workbench data must load from dedicated static JSON files')
-assert.ok(html.includes('WB_CONFIG_CACHE') && html.includes('WB_CONFIG_PROMISES') && html.includes('cache:"no-store"'), 'workbench data loading must deduplicate requests, cache success and retry without stale cache')
-assert.ok(html.includes('function wbRenderLoadError(root,message,retry)') && html.includes('textContent="重新加载"'), 'workbench data failures must provide a safe visible retry action')
+assert.ok(html.includes('function configLoad(key,path,validate,options)') && html.includes('configLoad.pending[key]') && html.includes('configLoad.cache[key]') && html.includes('cache:"no-store"'), 'workbench data loading must deduplicate requests, cache validated success and retry without stale cache')
+assert.ok(html.includes('function wbRenderLoadError(root,message,retry)') && html.includes('buttonText:"重新加载"') && html.includes('setAttribute("role","alert")'), 'workbench data failures must provide a safe visible retry action')
 assert.ok(html.indexOf('await wbLoadConfig("production")') < html.indexOf('await wbLoad("production")') && html.indexOf('await wbLoadConfig("pitch")') < html.indexOf('await wbLoad("pitch")'), 'workbench configuration must load before cloud payloads that depend on it')

@@ -2,9 +2,12 @@ import { readFile, readdir } from "node:fs/promises";
 import assert from "node:assert/strict";
 import { festivalSearchTerms, publicFestivalRecord } from "./lib/festival-archive-utils.mjs";
 const root = new URL("../", import.meta.url);
-const [uiMarkup, platformScript, appScript, css, worker, templateRegistrySource, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
+const [uiMarkup, platformScript, workbenchModule, achievementsModule, storyboardModule, appSource, css, worker, templateRegistrySource, festivals, festivalIndex, festivalDetailNames, library, weekly] = await Promise.all([
   readFile(new URL("screenwriter-ui.html", root), "utf8"),
   readFile(new URL("public/js/platform.js", root), "utf8"),
+  readFile(new URL("src/modules/workbench.js", root), "utf8"),
+  readFile(new URL("src/modules/achievements.js", root), "utf8"),
+  readFile(new URL("src/modules/storyboard.js", root), "utf8"),
   readFile(new URL("public/js/app.js", root), "utf8"),
   readFile(new URL("public/css/app.css", root), "utf8"),
   readFile(new URL("worker/index.ts", root), "utf8"),
@@ -15,6 +18,15 @@ const [uiMarkup, platformScript, appScript, css, worker, templateRegistrySource,
   readFile(new URL("public/data/screenwriting-library.json", root), "utf8").then(JSON.parse),
   readFile(new URL("scripts/festival-archive-weekly.mjs", root), "utf8"),
 ]);
+let appScript = appSource
+for (const [marker, moduleSource] of [
+  ["/*__WORKBENCH_MODULE__*/", workbenchModule],
+  ["/*__ACHIEVEMENTS_MODULE__*/", achievementsModule],
+  ["/*__STORYBOARD_MODULE__*/", storyboardModule],
+]) {
+  assert.equal(appScript.split(marker).length, 2, "each business module must be assembled once for reference-data checks")
+  appScript = appScript.replace(marker, moduleSource)
+}
 const ui = uiMarkup + "\n" + platformScript + "\n" + appScript;
 const expectedTypes = ["电影","电视剧","网络剧","网络微短剧","纪录片","短片","动画","综艺","Vlog","广告短片","话剧","戏曲剧本","音乐剧","广播剧"];
 const templateRegistryMatch = templateRegistrySource.match(/export const PROJECT_MATERIAL_TEMPLATES = ([\s\S]+) as const/)

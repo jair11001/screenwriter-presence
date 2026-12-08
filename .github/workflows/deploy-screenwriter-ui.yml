@@ -9,6 +9,7 @@ on:
       - screenwriter-ui.html
       - functions/**
       - public/**
+      - src/modules/**
       - scripts/build-static.mjs
       - scripts/check-ui.mjs
       - scripts/check-css-architecture.mjs
@@ -79,7 +80,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Check frontend JavaScript syntax
-        run: node --check public/js/app.js && node --check public/js/platform.js && node --check scripts/check-ambient-background.mjs && node scripts/check-ambient-background.mjs && node --check scripts/check-visual-system.mjs && node scripts/check-visual-system.mjs && node --check scripts/build-static.mjs
+        run: node --check public/js/app.js && node --check src/modules/workbench.js && node --check src/modules/achievements.js && node --check src/modules/storyboard.js && node --check public/js/platform.js && node --check scripts/check-ambient-background.mjs && node scripts/check-ambient-background.mjs && node --check scripts/check-visual-system.mjs && node scripts/check-visual-system.mjs && node --check scripts/build-static.mjs
 
       - name: Build the static interface
         run: npm run build
