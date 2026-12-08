@@ -272,6 +272,7 @@ app.get('/api/admin/metrics/:section', async c => {
   const limit=100
   let items:Record<string,unknown>[]=[]
   let total=0
+  let databaseOverview:Record<string,unknown>|null=null
   if(section==='online'){
     items=await sqlFor(c.env)`select u.email,u.professional_identity,u.role,p.last_seen_at as last_login_at from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '10 minutes' and u.deleted_at is null order by p.last_seen_at desc limit ${limit}`
     const count=await sqlFor(c.env)`select count(*)::int as total from user_presence p join users u on u.id=p.user_id where p.last_seen_at>=now()-interval '10 minutes' and u.deleted_at is null`
@@ -301,10 +302,17 @@ app.get('/api/admin/metrics/:section', async c => {
     const count=await sqlFor(c.env)`select count(*)::int as total from workbench_tool_revisions r join users u on u.id=r.user_id where u.deleted_at is null and r.expires_at>now()`
     total=Number(count[0]?.total??0)
   }else if(section==='database'){
-    items=await sqlFor(c.env)`select relname as table_name,n_live_tup::text as estimated_rows,pg_relation_size(relid)::text as table_bytes,pg_indexes_size(relid)::text as index_bytes,pg_total_relation_size(relid)::text as total_bytes from pg_stat_user_tables order by pg_total_relation_size(relid) desc limit 50`
-    total=items.length
+    const [tableRows,summaryRows]=await Promise.all([
+      sqlFor(c.env)`select schemaname as schema_name,relname as table_name,n_live_tup::text as estimated_rows,pg_relation_size(relid)::text as table_bytes,pg_indexes_size(relid)::text as index_bytes,greatest(pg_total_relation_size(relid)-pg_relation_size(relid)-pg_indexes_size(relid),0)::text as toast_bytes,pg_total_relation_size(relid)::text as total_bytes from pg_stat_user_tables order by pg_total_relation_size(relid) desc limit 50`,
+      sqlFor(c.env)`select pg_database_size(current_database())::text as database_bytes,coalesce(sum(pg_total_relation_size(relid)),0)::text as user_tables_bytes,coalesce(sum(pg_relation_size(relid)),0)::text as user_table_heap_bytes,coalesce(sum(pg_indexes_size(relid)),0)::text as user_table_index_bytes,count(*)::int as user_table_count from pg_stat_user_tables`
+    ])
+    items=tableRows
+    total=Number(summaryRows[0]?.user_table_count??items.length)
+    const summary=summaryRows[0]??{}
+    const databaseBytes=Number(summary.database_bytes??0),userTablesBytes=Number(summary.user_tables_bytes??0)
+    databaseOverview={databaseBytes,userTablesBytes,otherBytes:Math.max(0,databaseBytes-userTablesBytes),userTableHeapBytes:Number(summary.user_table_heap_bytes??0),userTableIndexBytes:Number(summary.user_table_index_bytes??0),userTableCount:total,shownTables:items.length}
   }else return c.json({error:'统计明细类型不存在'},404)
-  return c.json({section,total,items,limit,hasMore:total>items.length})
+  return c.json({section,total,items,limit,hasMore:total>items.length,databaseOverview})
 })
 app.get('/api/admin/users', async c => {
   if(c.get('role')!=='admin')return c.json({error:'需要平台管理员权限'},403)
