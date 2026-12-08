@@ -10,6 +10,7 @@ on:
       - functions/**
       - public/**
       - src/modules/**
+      - src/kaichang-runtime.js
       - scripts/build-static.mjs
       - scripts/check-ui.mjs
       - scripts/check-css-architecture.mjs
