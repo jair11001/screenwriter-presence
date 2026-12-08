@@ -947,12 +947,10 @@ function saveAchievementRecords(records){
  var owner=achievementStorageOwner(),key=achievementStorageKey(),snapshot=JSON.stringify(records);
  ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=owner;
  SW_STORAGE.setItem(key,snapshot);SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:true,updatedAt:Date.now()}));
- return A().saveQueue.run("workbench:achievements:"+owner,function(){
-  return A().workbench.save("achievements",{records:records},{retry:true}).then(function(response){
-   if(owner===achievementStorageOwner()&&SW_STORAGE.getItem(key)===snapshot){SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));SW_STORAGE.setItem(achievementBaseKey(),snapshot)}
-   return response
-  })
- },{retry:true})
+ return A().workbench.save("achievements",{records:records},{retry:true}).then(function(response){
+  if(owner===achievementStorageOwner()&&SW_STORAGE.getItem(key)===snapshot){SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));SW_STORAGE.setItem(achievementBaseKey(),snapshot)}
+  return response
+ })
 }
 function achievementTrophySvg(kind,symbol,isLit){
  achievementTrophySvg.uid=(achievementTrophySvg.uid||0)+1;
