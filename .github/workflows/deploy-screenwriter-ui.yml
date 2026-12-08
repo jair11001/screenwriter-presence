@@ -18,19 +18,9 @@ on:
       - scripts/submissions-weekly.mjs
       - scripts/festival-archive-weekly.mjs
       - scripts/split-festival-archive.mjs
-      - scripts/sql-splitter.mjs
       - package.json
       - package-lock.json
       - wrangler.toml
-      - worker/**
-      - shared/**
-      - db/migrations/**
-      - db/schema.sql
-      - scripts/migrate.mjs
-      - tests/worker-api.mjs
-      - tests/migration-smoke.mjs
-      - wrangler.worker.toml
-      - .github/workflows/deploy-worker.yml
       - .github/workflows/deploy-screenwriter-ui.yml
 
 concurrency:
