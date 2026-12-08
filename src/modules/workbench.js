@@ -75,7 +75,7 @@ function wbSave(key,createRevision,options){
  options=options||{};
  clearTimeout(wbSaveTimers[key]);wbSaveTimers[key]=null;A().saveQueue.cancel("workbench:"+key);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var tpl=document.querySelector("[data-wb-template]");if(tpl)wbData.production.composerTemplateId=tpl.value}
- var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
+ var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');A().ui.saveStatus(emptyStatus,"idle","尚无填写内容，不会保存空白工作区");return Promise.resolve(false)}
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
  return A().saveQueue.run("workbench-ui:"+key,async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');A().ui.saveStatus(status,"syncing","正在同步云端…");
