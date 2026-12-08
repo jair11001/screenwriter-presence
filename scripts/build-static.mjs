@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'dist')
-const kaichangScript = brotliDecompressSync(await readFile(resolve(root, 'src/kaichang-runtime.br'))).toString('utf8')
+const kaichangParts = await Promise.all([1, 2, 3, 4].map(index => readFile(resolve(root, 'src/kaichang-runtime.part' + index))))
+const kaichangScript = brotliDecompressSync(Buffer.concat(kaichangParts)).toString('utf8')
 const kaichangScriptVersion = createHash('sha256').update(kaichangScript).digest('hex').slice(0, 16)
 
 const [html, headerTemplate, redirects] = await Promise.all([
