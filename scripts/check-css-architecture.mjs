@@ -188,6 +188,7 @@ const customPropertyDefinitions = new Set(rules.flatMap(rule => parseDeclaration
 const customPropertyReferences = new Set(rules.flatMap(rule => parseDeclarations(rule.body).flatMap(declaration => [...declaration.value.matchAll(/var\(\s*(--[-\w]+)/g)].map(match => match[1]))))
 const unusedCustomProperties = [...customPropertyDefinitions].filter(property => !customPropertyReferences.has(property))
 assert.deepEqual(unusedCustomProperties, [], 'unused CSS custom properties must be removed: ' + unusedCustomProperties.join(', '))
+// Only these six custom properties are intentionally authored at runtime; every other var() must resolve to a stylesheet token.
 const dynamicCustomPropertyWriters = {
   '--mx': 'style.setProperty("--mx"',
   '--my': 'style.setProperty("--my"',
