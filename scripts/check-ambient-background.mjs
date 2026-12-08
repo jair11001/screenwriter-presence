@@ -16,7 +16,7 @@ assert.match(firstElement, /^<canvas\s+id="ambientShaderCanvas"/, 'WebGL canvas 
 assert.match(firstElement, /position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block/, 'canvas must remain fixed, full viewport and non-interactive')
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
+  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim() && !/\btype=["']importmap["']/i.test(match[1]))
 assert.equal(inlineScripts.length, 1, 'the document must contain exactly one inline authoritative background script')
 const shader = inlineScripts[0][2]
 assert.ok(html.indexOf(inlineScripts[0][0]) > html.lastIndexOf('<canvas id="ambientShaderCanvas"') && html.indexOf(inlineScripts[0][0]) < bodyEnd, 'the shader must initialize after the canvas and before body close')
