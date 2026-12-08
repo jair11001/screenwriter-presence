@@ -1643,15 +1643,15 @@ body.app-boot #skin-switch{display:none}
  #s-festivals .festival-year-nav button{flex:0 0 auto;min-width:52px;padding:8px 11px;scroll-snap-align:start}
  #s-festivals .festival-edition{padding:13px 12px;margin:10px 0 14px}
  #s-festivals .festival-edition-meta{grid-template-columns:minmax(0,1fr);gap:7px}
- #s-festivals #s-festivals .festival-edition-meta>div{padding:10px}
- #s-festivals #s-festivals .festival-edition-meta p{font-size:var(--font-size-md);line-height:1.7}
+ #s-festivals .festival-edition-meta>div{padding:10px}
+ #s-festivals .festival-edition-meta p{font-size:var(--font-size-md);line-height:1.7}
  #s-festivals .festival-card-grid,#s-festivals .festival-film-grid,#s-festivals .festival-work-grid,#s-festivals .festival-other-awards{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
   #s-festivals .festival-card,#s-festivals .festival-film,#s-festivals .festival-work,#s-festivals .festival-other-awards article{box-sizing:border-box;width:100%;max-width:none;min-width:0;margin-left:0;margin-right:0}
   #s-festivals .festival-film-grid{gap:9px;margin-top:10px}
  #s-festivals .festival-film{width:100%;max-width:none;margin:0;padding:13px 12px}
  #s-festivals .festival-film h4{font-size:var(--font-size-body-lg);line-height:1.45}
  #s-festivals .festival-film-credits{grid-template-columns:minmax(0,1fr);gap:8px 0}
- #s-festivals #s-festivals .festival-film-credits dd{font-size:var(--font-size-md);line-height:1.55}
+ #s-festivals .festival-film-credits dd{font-size:var(--font-size-md);line-height:1.55}
  #s-festivals .festival-film-synopsis{font-size:var(--font-size-md);line-height:1.7}
  #s-festivals .festival-other-awards article{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
   /* Festival card copy uses the full inner width; work labels stack above their values. */
