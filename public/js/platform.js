@@ -144,7 +144,7 @@ var SW_STORAGE=(function(){
  }
  function stableJson(value){if(Array.isArray(value))return "["+value.map(stableJson).join(",")+"]";if(value&&typeof value==="object")return "{"+Object.keys(value).sort().map(function(key){return JSON.stringify(key)+":"+stableJson(value[key])}).join(",")+"}";return JSON.stringify(value)}
  var saveChains=Object.create(null),saveTimers=Object.create(null),saveTasks=Object.create(null);
- function retryableSaveError(error){var status=Number(error&&error.status||0);return status===408||status===425||status===429||status>=500||(!status&&error instanceof TypeError)}
+ function retryableSaveError(error){var status=Number(error&&error.status||0),message=String(error&&error.message||"");return status===408||status===425||status===429||status>=500||(!status&&(error instanceof TypeError||/无法连接|离线状态|连接超时|network|fetch failed/i.test(message)))}
  function runSave(key,task,options){
   options=options||{};var previous=saveChains[key]||Promise.resolve();
   var current=previous.catch(function(){}).then(async function(){
