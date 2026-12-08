@@ -20,7 +20,7 @@ export function start(onComplete) {
     // 在 0.68 基础上缩小 15%
     const PEN_BASE_SCALE = 0.68 * 0.85;
     // IMAX 银幕永久锁定在最远景后方（零遮挡）
-    const IMAX_BASE_Z = -38.0;
+    const IMAX_BASE_Z = -40.0;
 
     // 视锥上下边界流形常量
     const STREAM_BOTTOM_Y = -8.2;
@@ -664,10 +664,24 @@ export function start(onComplete) {
       return count;
     }
 
+    function shufflePosterOrder() {
+      posterOrder = posters.map((_, index) => index);
+      for (let i = posterOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [posterOrder[i], posterOrder[j]] = [posterOrder[j], posterOrder[i]];
+      }
+      spawnIdx = 0;
+    }
+
     function spawnFromBottom(bottomOffset = 0.0) {
       if (!posters.length) return null;
+      if (spawnIdx >= posterOrder.length) {
+        if (activePostersCount() > 0) return null;
+        shufflePosterOrder();
+      }
       const p = posters[posterOrder[spawnIdx]];
-      spawnIdx = (spawnIdx + 1) % posterOrder.length;
+      if (!p || p.active) return null;
+      spawnIdx++;
       p.active = true;
       p.mesh.visible = true;
       enterFromBottomStream(p, bottomOffset);
@@ -682,13 +696,14 @@ export function start(onComplete) {
       let count = activePostersCount();
 
       while (count < minN) {
-        spawnFromBottom((count / minN) * 2.2);
+        const spawned = spawnFromBottom((count / minN) * 2.2);
+        if (!spawned) break;
         count++;
       }
 
       if (count < maxN && spawnCooldown <= 0) {
-        spawnFromBottom(0.0);
-        spawnCooldown = 0.28;
+        const spawned = spawnFromBottom(0.0);
+        if (spawned) spawnCooldown = 0.28;
       }
     }
 
@@ -744,15 +759,11 @@ export function start(onComplete) {
         p.revealElapsed = 0;
         p.revealOpacity = 0;
       }
-      posterOrder = posters.map((_, index) => index);
-      for (let i = posterOrder.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [posterOrder[i], posterOrder[j]] = [posterOrder[j], posterOrder[i]];
-      }
-      spawnIdx = 0;
+      shufflePosterOrder();
       spawnCooldown = 0;
 
       const initialN = Math.min(MIN_CONCURRENT, posters.length);
+      spawnIdx = initialN;
       for (let k = 0; k < initialN; k++) {
         const p = posters[posterOrder[k]];
         const frac = k / initialN;
@@ -1025,7 +1036,7 @@ export function start(onComplete) {
         const pScale = PEN_BASE_SCALE * THREE.MathUtils.lerp(1.22, 2.65, warpAccel);
         penGroup.scale.setScalar(pScale);
 
-        cinemaScreenGroup.position.z = THREE.MathUtils.lerp(IMAX_BASE_Z, -54.0, warpAccel);
+        cinemaScreenGroup.position.z = THREE.MathUtils.lerp(IMAX_BASE_Z, -56.0, warpAccel);
         const sScale = THREE.MathUtils.lerp(1.0, 1.18, warpAccel);
         cinemaScreenGroup.scale.set(sScale, sScale, 1.0);
 
@@ -1143,9 +1154,16 @@ export function start(onComplete) {
 
         const prevY = p.streamY;
         const nextRawY = p.streamY + dt * p.riseRate * flowSpeed;
-        if (nextRawY > STREAM_TOP_Y) {
-          p.streamY = STREAM_BOTTOM_Y + ((nextRawY - STREAM_BOTTOM_Y) % STREAM_SPAN_Y);
-          p.angle += 0.35 * p.lane;
+        if (flowSpeed > 0 && nextRawY > STREAM_TOP_Y) {
+          p.active = false;
+          p.mesh.visible = false;
+          p.mat.uniforms.uOpacity.value = 0;
+          p.mat.depthWrite = false;
+          if (selectedPosterId === p.id) {
+            selectedPosterId = -1;
+            sharedUniforms.uFocusId.value = -1.0;
+          }
+          continue;
         } else if (nextRawY < STREAM_BOTTOM_Y) {
           p.streamY = STREAM_TOP_Y - ((STREAM_TOP_Y - nextRawY) % STREAM_SPAN_Y);
           p.angle -= 0.35 * p.lane;
