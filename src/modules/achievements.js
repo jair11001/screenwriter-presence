@@ -104,7 +104,7 @@ function openAchievementEditor(award,records){
  var list=Array.isArray(records[award.id])?records[award.id]:(records[award.id]?[records[award.id]]:[]);list.push(entry);records[award.id]=list;
  var submit=form.querySelector('[type="submit"]');
  A().forms.submit(submit,function(){return saveAchievementRecords(records)},"正在保存…").then(function(){closeM();renderAchievementCabinet();toast("获奖记录已保存至云端")}).catch(function(error){closeM();renderAchievementCabinet();toast("已保存在本机，云端同步失败："+error.message)})
-};if(!entry.edition||!entry.category||!entry.work)return;var list=Array.isArray(records[award.id])?records[award.id]:(records[award.id]?[records[award.id]]:[]);list.push(entry);records[award.id]=list;var submit=form.querySelector('[type="submit"]');submit.disabled=true;saveAchievementRecords(records).then(function(){closeM();renderAchievementCabinet();toast("获奖记录已保存至云端")}).catch(function(error){closeM();renderAchievementCabinet();toast("已保存在本机，云端同步失败："+error.message)})};
+};
 }
 function renderAchievementCabinet(){
  var root=$("achievement-content"),records=loadAchievementRecords();root.replaceChildren();
