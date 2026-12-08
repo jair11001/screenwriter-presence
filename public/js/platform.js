@@ -142,7 +142,7 @@ var SW_STORAGE=(function(){
   if(opt.format==="docx"){if(ST.kind!=="script")error("DOCX 文学剧本导出仅适用于剧本正文");var summaryDoc=ST.docs.find(function(x){return x.kind==="submission"})||ST.docs.find(function(x){return x.kind==="synopsis"}),summary="";if(summaryDoc){var sm=(await req("/api/materials/"+encodeURIComponent(summaryDoc.id))).material;summary=plain(sm.content_json)}download(title+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",makeDocx(title,blocks,summary));return{downloaded:true}}
   error("不支持该导出格式，未生成伪格式文件")
  }
- var saveChains=Object.create(null),saveTimers=Object.create(null);
+ var saveChains=Object.create(null),saveTimers=Object.create(null),saveTasks=Object.create(null);
  function retryableSaveError(error){var status=Number(error&&error.status||0);return status===408||status===425||status===429||status>=500||(!status&&error instanceof TypeError)}
  function runSave(key,task,options){
   options=options||{};var previous=saveChains[key]||Promise.resolve();
@@ -153,10 +153,10 @@ var SW_STORAGE=(function(){
   saveChains[key]=current.catch(function(){});return current
  }
  function scheduleSave(key,task,delay){
-  clearTimeout(saveTimers[key]);var timer=setTimeout(function(){delete saveTimers[key];Promise.resolve().then(task).catch(function(error){console.warn("Scheduled save failed",key,error)})},Math.max(0,Number(delay)||0));saveTimers[key]=timer;return timer
+  clearTimeout(saveTimers[key]);saveTasks[key]=task;var timer=setTimeout(function(){delete saveTimers[key];var pending=saveTasks[key];delete saveTasks[key];if(pending)Promise.resolve().then(pending).catch(function(error){console.warn("Scheduled save failed",key,error)})},Math.max(0,Number(delay)||0));saveTimers[key]=timer;return timer
  }
- function cancelScheduledSave(key){if(saveTimers[key])clearTimeout(saveTimers[key]);delete saveTimers[key]}
- function flushScheduledSave(key){var timer=saveTimers[key];if(!timer)return Promise.resolve(false);clearTimeout(timer);delete saveTimers[key];return Promise.resolve().then(timer._task||function(){return false})}
+ function cancelScheduledSave(key){if(saveTimers[key])clearTimeout(saveTimers[key]);delete saveTimers[key];delete saveTasks[key]}
+ function flushScheduledSave(key){var timer=saveTimers[key],task=saveTasks[key];if(timer)clearTimeout(timer);delete saveTimers[key];delete saveTasks[key];return task?Promise.resolve().then(task):Promise.resolve(false)}
  function configLoad(key,path,validate,options){
   options=options||{};configLoad.cache=configLoad.cache||Object.create(null);configLoad.pending=configLoad.pending||Object.create(null);
   if(!options.force&&Object.prototype.hasOwnProperty.call(configLoad.cache,key))return Promise.resolve(configLoad.cache[key]);
@@ -214,7 +214,7 @@ var SW_STORAGE=(function(){
    createForMaterial:async function(id,note){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions",{method:"POST",body:JSON.stringify({label:note||"分镜头历史版本",changeNote:note||"分镜头历史版本"})})).revision},
    get:async function(revision){return(await req("/api/revisions/"+encodeURIComponent(revision))).revision}
   },
-  saveQueue:{run:runSave,schedule:scheduleSave,cancel:cancelScheduledSave,flush:function(key){var timer=saveTimers[key];if(!timer)return Promise.resolve(false);clearTimeout(timer);delete saveTimers[key];return Promise.resolve(false)}},
+  saveQueue:{run:runSave,schedule:scheduleSave,cancel:cancelScheduledSave,flush:flushScheduledSave},
   config:{load:configLoad},
   forms:{validate:validateForm,submit:withFormSubmit},
   ui:{renderError:renderError},
