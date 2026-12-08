@@ -273,7 +273,7 @@ function openResources(){
 
 /* ---------- 制片专区与创投专区 ---------- */
 var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:"",mode:"platform",customCategory:"电影",customProjectName:"",archiveSavedAt:"",archiveTitle:""},pitch:{target:"",track:"",projectTitle:"",fields:{},archiveSavedAt:"",archiveTitle:""}};
-var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbSaveTimers={},wbSaveChains={production:Promise.resolve(),pitch:Promise.resolve()};
+var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbUpdatedAt={production:null,pitch:null},wbSaveTimers={},wbSaveChains={production:Promise.resolve(),pitch:Promise.resolve()};
 
 var WB_CONFIG_CACHE=Object.create(null),WB_CONFIG_PROMISES=Object.create(null);
 async function wbLoadConfig(name,forceReload){
@@ -348,7 +348,7 @@ function wbArchiveTitle(key){if(key==="pitch")return String(wbData.pitch.project
 function wbDraftKey(key){return "sw_workbench_draft_"+(ST.user&&ST.user.id||"anonymous")+":"+key}
 function wbSave(key,createRevision,options){
  options=options||{};
- clearTimeout(wbSaveTimers[key]);wbSaveTimers[key]=null;
+ clearTimeout(wbSaveTimers[key]);wbSaveTimers[key]=null;A().saveQueue.cancel("workbench:"+key);
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var tpl=document.querySelector("[data-wb-template]");if(tpl)wbData.production.composerTemplateId=tpl.value}
  var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
@@ -358,7 +358,7 @@ function wbSave(key,createRevision,options){
   try{
    if(createRevision){wbData[key].archiveSavedAt=new Date().toISOString();wbData[key].archiveTitle=wbArchiveTitle(key)}
    snapshot=JSON.stringify(wbData[key]);
-   await A().workbench.save(key,JSON.parse(snapshot),{keepalive:!!options.keepalive&&keepaliveSafe(snapshot)});
+   var saved=await A().workbench.save(key,JSON.parse(snapshot),{keepalive:!!options.keepalive&&keepaliveSafe(snapshot),expectedUpdatedAt:wbUpdatedAt[key]});wbUpdatedAt[key]=saved.updatedAt||wbUpdatedAt[key];
    if(createRevision)await A().history.workbench.create(key);
    wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);
    if(JSON.stringify(wbData[key])===snapshot){
@@ -385,7 +385,7 @@ function wbScheduleSave(key){
 async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
  var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在读取云端资料…";
- var result=await A().workbench.get(key);var data=result.payload||{},localDraft=null,restoreLocalDraft=false;
+ var result=await A().workbench.get(key);wbUpdatedAt[key]=result.updatedAt||null;var data=result.payload||{},localDraft=null,restoreLocalDraft=false;
  try{localDraft=JSON.parse(SW_STORAGE.getItem(wbDraftKey(key))||"null");if(localDraft&&localDraft.payload&&Number(localDraft.at||0)>(Date.parse(result.updatedAt||"")||0)){data=localDraft.payload;restoreLocalDraft=true}}catch(_){localDraft=null}
  if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0],hasProjects=!!(ST.ps&&ST.ps.length),savedProjectId=data.projectId||activeSheet&&activeSheet.projectId||"",savedMode=data.mode||(savedProjectId?"platform":hasProjects?"platform":"custom");if(savedMode==="platform"&&!hasProjects)savedMode="custom";wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:savedProjectId||(hasProjects?ST.ps[0].id:""),mode:savedMode,customCategory:data.customCategory||data.composerCategory||activeSheet&&activeSheet.category||"电影",customProjectName:data.customProjectName||(!activeSheet?.projectId&&activeSheet?.projectName)||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||"",archiveSavedAt:data.archiveSavedAt||"",archiveTitle:data.archiveTitle||""};}
  else{wbData.pitch=Object.assign({target:"",track:"",projectTitle:"",fields:{},archiveSavedAt:"",archiveTitle:""},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
@@ -2151,15 +2151,15 @@ function bootWorkspace(){
 }
 
 function flushPendingSaves(options){
- options=options||{};
- if(ST.cur)flush(options).catch(function(){});
- if(typeof SB!=="undefined"&&SB&&SB.dirty&&typeof sbSave==="function")sbSave(options);
- ["production","pitch"].forEach(function(key){
-  if(typeof wbLoaded!=="undefined"&&wbLoaded[key]&&(wbSaveTimers[key]||SW_STORAGE.getItem(wbDraftKey(key))))wbSave(key,false,options);
- });
+ options=options||{};var tasks=[];
+ if(ST.cur)tasks.push(flush(options));
+ if(typeof SB!=="undefined"&&SB&&SB.dirty&&typeof sbSave==="function")tasks.push(sbSave(options));
+ ["production","pitch"].forEach(function(key){if(typeof wbLoaded!=="undefined"&&wbLoaded[key]&&(wbSaveTimers[key]||SW_STORAGE.getItem(wbDraftKey(key))))tasks.push(wbSave(key,false,options))});
+ return Promise.allSettled(tasks)
 }
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flushPendingSaves({keepalive:true})});
 window.addEventListener("pagehide",function(){flushPendingSaves({keepalive:true})});
+window.addEventListener("online",function(){flushPendingSaves({keepalive:false})});
 /* ---------- 全站皮肤状态：单一持久化入口 ---------- */
 (function initSkinSwitcher(){
  var root=document.documentElement,key="sw_skin_preference_v1",button=document.getElementById("skin-switch"),label=document.getElementById("skin-switch-label");
