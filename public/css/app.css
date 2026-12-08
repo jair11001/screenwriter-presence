@@ -1244,3 +1244,25 @@ html[data-skin="light"]{background:#ECEEF3}
 .admin-db-ledger>div span{min-width:0;color:var(--tx);font-size:var(--font-size-sm);overflow-wrap:anywhere}
 .admin-db-ledger>div small{color:var(--mute);font-size:var(--font-size-xs)}
 .admin-db-ledger>div b{flex:none;color:var(--gold2);font-size:var(--font-size-sm);font-weight:600;font-variant-numeric:tabular-nums}
+
+
+/* Focused readability and spacing refinements. */
+.film-knowledge-entry .library-module-body{line-height:1.58}
+.film-knowledge-entry .library-module-body p{margin:0 0 3px;line-height:1.58}
+.film-knowledge-entry .library-module-body p:last-child{margin-bottom:0}
+.pitch-material-nav h3{font-size:var(--font-size-body-lg);letter-spacing:.02em}
+.project-archive-shell .archive-summary{padding-bottom:0;border-bottom:0}
+#s-production .production-page-head h1{color:var(--tx)}
+#workspace-rail button[data-view="s-production"],
+#workspace-rail button[data-view="s-production"].on,
+#workspace-rail button[data-view="s-production"]:hover{color:var(--gold2)}
+#workspace-rail button[data-view="s-production"] .nav-icon{color:var(--gold2)}
+html[data-skin="dark"] #s-edit .ptabs button{color:var(--tx)}
+html[data-skin="dark"] #s-edit .ptabs button.on{color:var(--gold2)}
+html[data-skin="dark"] #s-edit .ptabs button:hover{color:var(--gold);background:rgba(223,184,94,.07)}
+html[data-skin="dark"] #s-edit .pb .scn .li,
+html[data-skin="dark"] #s-edit .pb .pgr{color:var(--tx);border-color:var(--line2);background:var(--material-control-surface)}
+html[data-skin="dark"] #s-edit .pb .scn .li small,
+html[data-skin="dark"] #s-edit .pb .pgr small{color:var(--mute)}
+html[data-skin="dark"] #s-edit .pb .scn.cur .li,
+html[data-skin="dark"] #s-edit .pb .pgr.cur{border-color:var(--gold);background:rgba(223,184,94,.12)}

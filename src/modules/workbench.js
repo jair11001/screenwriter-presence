@@ -348,7 +348,7 @@ function renderPitch(){
  if(!general&&!state.track){var noTrack=document.createElement("p");noTrack.className="pitch-empty-materials";noTrack.textContent="该创投品牌暂未配置创投类别。";root.appendChild(noTrack);return}
  var layout=document.createElement("div");layout.className="pitch-layout"+(general?" pitch-general-layout":"");
  var nav=document.createElement("aside");nav.className="pitch-material-nav";nav.setAttribute("aria-label","申报材料目录");
- var navTitle=document.createElement("h3");navTitle.textContent="材料目录";nav.appendChild(navTitle);
+ var navTitle=document.createElement("h3");navTitle.textContent="材料目录（点击可定位）";nav.appendChild(navTitle);
  var materialContent=document.createElement("div");materialContent.className="pitch-material-content";
  layout.appendChild(nav);layout.appendChild(materialContent);root.appendChild(layout);
  var visibleIds=general?(selectedTrack.shared||[]):[].concat(selectedTrack.required||[],selectedTrack.optional||[]);

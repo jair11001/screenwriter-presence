@@ -1244,10 +1244,9 @@ function insertBreak(){if(ST.kind!="script")return;var p=curP()||pa.lastElementC
  else if(o>=L){p.after(b);n=mkP("","");b.after(n)}
  else{n=split(p,p.dataset.t||"");n.before(b)}
  fixDoc();record(false);dirty();focusP(n);toast("已在此处分页")}
-function addPageEnd(){if(ST.kind!="script")return;var last=pa.lastElementChild,prev=last&&last.previousElementSibling,n,b;
- if(last&&last.dataset.t!="pb"&&!last.textContent.trim()&&prev&&prev.dataset.t=="pb"){n=last;toast("末尾已经有一页空白页")}
- else{b=newPb();n=mkP("","");if(last&&last.dataset.t!="pb"&&!last.textContent.trim())last.replaceWith(b);else if(last)last.after(b);else pa.appendChild(b);b.after(n)}
- fixDoc();record(false);dirty();focusP(n)}
+function addPageEnd(){if(ST.kind!="script")return;var last=pa.lastElementChild,n=mkP("",""),b=newPb();
+ if(last&&last.dataset.t!="pb"&&!last.textContent.trim())last.replaceWith(b);else if(last)last.after(b);else pa.appendChild(b);
+ b.after(n);fixDoc();record(false);dirty();reflow(true);focusP(n);n.scrollIntoView({behavior:"smooth",block:"center"})}
 function goPage(k){var g=GEO,idx=-1;[].some.call(pa.children,function(p,i){if(p.dataset.t!="pb"&&Math.floor((p.offsetTop+2)/g.step)==k){idx=i;return true}});
  $("sc").scrollTo({top:pa.offsetTop+k*g.step-16,behavior:"smooth"});if(idx>=0)setCaret({i:idx,o:0})}
 function pagesPane(){if(ST.pane!="pgs")return;var pb=$("pb");if(ST.kind!="script"){pb.innerHTML='<div class="mute">页面只在“剧本正文”中使用。</div>';return}
