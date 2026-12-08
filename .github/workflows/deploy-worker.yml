@@ -8,16 +8,11 @@ on:
       - worker/**
       - shared/**
       - db/migrations/**
-      - db/schema.sql
       - scripts/migrate.mjs
       - scripts/sql-splitter.mjs
-      - tests/worker-api.mjs
-      - tests/migration-smoke.mjs
       - wrangler.worker.toml
-      - tsconfig.worker.json
       - package.json
       - package-lock.json
-      - .github/workflows/deploy-worker.yml
 
 concurrency:
   group: worker-api-production
