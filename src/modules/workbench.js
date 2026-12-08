@@ -1,7 +1,6 @@
 var wbData={production:{sheets:[],activeId:"",projectId:"",composerCategory:"电影",composerTemplateId:"",mode:"platform",customCategory:"电影",customProjectName:"",archiveSavedAt:"",archiveTitle:""},pitch:{target:"",track:"",projectTitle:"",fields:{},archiveSavedAt:"",archiveTitle:""}};
-var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbUpdatedAt={production:null,pitch:null},wbSaveTimers={},wbSaveChains={production:Promise.resolve(),pitch:Promise.resolve()};
+var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:false},wbPersisted={production:false,pitch:false},wbUpdatedAt={production:null,pitch:null},wbSaveTimers={};
 
-var WB_CONFIG_CACHE=Object.create(null),WB_CONFIG_PROMISES=Object.create(null);
 async function wbLoadConfig(name,forceReload){
  var paths={production:"/data/production-templates.json",pitch:"/data/pitch-config.json"},path=paths[name];
  if(!path)throw new Error("未知的工作区配置："+name);
@@ -78,7 +77,7 @@ function wbSave(key,createRevision,options){
  if(key==="production"){wbData.production.activeId=wbData.production.activeId||"";var tpl=document.querySelector("[data-wb-template]");if(tpl)wbData.production.composerTemplateId=tpl.value}
  var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
- wbSaveChains[key]=wbSaveChains[key].then(async function(){
+ return A().saveQueue.run("workbench-ui:"+key,async function(){
   wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步云端…";
   var snapshot;
   try{
@@ -98,7 +97,7 @@ function wbSave(key,createRevision,options){
    if(status)status.textContent=e&&e.status===409?"版本冲突，本机草稿已保留":"云端同步失败，本机草稿已保留";
    if(e&&e.message&&/PROJECT_LIMIT|项目名额已用完/.test(e.message))showQuotaNotice();else toast("暂时没有保存成功，请检查网络后重试。");
   }finally{wbSaving[key]=false}
- });return wbSaveChains[key]
+ },{retry:false})
 }
 function wbScheduleSave(key){
  clearTimeout(wbSaveTimers[key]);
