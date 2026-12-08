@@ -655,7 +655,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .production-workspace .wb-budget-total b{color:var(--gold2);font-variant-numeric:tabular-nums}
 .pitch-layout{display:grid;grid-template-columns:minmax(190px,240px) minmax(0,1fr);gap:22px;align-items:start}
 .pitch-material-nav{position:sticky;top:18px;display:flex;flex-direction:column;gap:5px;padding:14px;border:1px solid var(--line2);border-radius:7px;background:var(--material-card-surface)}
-.pitch-material-nav h3{margin:0 0 8px;color:var(--gold2);font:500 var(--font-size-body-lg) var(--serif)}
+.pitch-material-nav h3{margin:0 0 8px;color:var(--gold2);font:500 var(--font-size-body-lg) var(--serif);letter-spacing:.02em}
 .pitch-material-nav-item{width:100%;padding:9px 10px;border-radius:4px;text-align:left;color:var(--mute);font-size:var(--font-size-md);line-height:1.5}
 .pitch-material-nav-item:hover,.pitch-material-nav-item.on{background:rgba(223,184,94,.08);color:var(--gold2)}
 .pitch-material-content{min-width:0}
@@ -1172,7 +1172,7 @@ body.app-boot #skin-switch{display:none}
 
 /* Canonical project archive and film-knowledge presentation. */
 .project-archive-shell{position:relative;clear:both;display:block;width:100%;min-width:0;margin:26px 0 18px;padding:clamp(14px,1.8vw,24px);border:1px solid var(--line2);border-radius:10px;background:var(--material-card-surface);box-sizing:border-box}
-.project-archive-shell .archive-summary{margin:0 0 16px;padding:0 0 13px;border-bottom:1px solid var(--line2)}
+.project-archive-shell .archive-summary{margin:0 0 16px;padding:0;border-bottom:0}
 .archive-summary>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;min-width:0}
 .archive-summary>div>span{order:2;font:400 var(--font-size-xs) var(--sans);letter-spacing:.2em;color:var(--gold)}
 .archive-summary h2{order:1;margin:0;font:500 var(--font-size-3xl-plus) var(--serif);letter-spacing:.1em}
@@ -1207,8 +1207,8 @@ body.app-boot #skin-switch{display:none}
 .film-knowledge-entry .library-card-main b{font-size:var(--font-size-base);font-weight:600;line-height:1.45}
 .film-knowledge-entry .library-card-main small{color:var(--mute);font-size:var(--font-size-sm);line-height:1.45}
 .film-knowledge-entry .library-card-open{flex:none;font-size:var(--font-size-xs)}
-.film-knowledge-entry .library-module-body{padding:0 0 13px;color:var(--tx);font-size:var(--font-size-base);line-height:1.8}
-.film-knowledge-entry .library-module-body p{white-space:pre-wrap;margin:0 0 7px}
+.film-knowledge-entry .library-module-body{padding:0 0 13px;color:var(--tx);font-size:var(--font-size-base);line-height:1.58}
+.film-knowledge-entry .library-module-body p{white-space:pre-wrap;margin:0 0 3px;line-height:1.58}
 .film-knowledge-entry .library-module-body p:last-child{margin-bottom:0}
 .film-knowledge-entry .library-module-body .library-note{display:block;margin-top:8px;color:var(--mute)}
 @media(max-width:760px){
@@ -1244,14 +1244,8 @@ html[data-skin="light"]{background:#ECEEF3}
 .admin-db-ledger>div span{min-width:0;color:var(--tx);font-size:var(--font-size-sm);overflow-wrap:anywhere}
 .admin-db-ledger>div small{color:var(--mute);font-size:var(--font-size-xs)}
 .admin-db-ledger>div b{flex:none;color:var(--gold2);font-size:var(--font-size-sm);font-weight:600;font-variant-numeric:tabular-nums}
+/* Focused contrast corrections for the production rail and dark editor panel. */
 
-
-/* Focused readability and spacing refinements. */
-.film-knowledge-entry .library-module-body{line-height:1.58}
-.film-knowledge-entry .library-module-body p{margin:0 0 3px;line-height:1.58}
-.film-knowledge-entry .library-module-body p:last-child{margin-bottom:0}
-.pitch-material-nav h3{font-size:var(--font-size-body-lg);letter-spacing:.02em}
-.project-archive-shell .archive-summary{padding-bottom:0;border-bottom:0}
 #s-production .production-page-head h1{color:var(--tx)}
 #workspace-rail button[data-view="s-production"],
 #workspace-rail button[data-view="s-production"].on,
