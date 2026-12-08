@@ -4,7 +4,23 @@ import vm from 'node:vm'
 
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
-const appScriptSource = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
+const [workbenchModuleSource, achievementsModuleSource, storyboardModuleSource, appSource] = await Promise.all([
+  readFile(new URL('../src/modules/workbench.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/achievements.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/modules/storyboard.js', import.meta.url), 'utf8'),
+  readFile(new URL('../public/js/app.js', import.meta.url), 'utf8'),
+])
+let appScriptSource = appSource
+for (const [marker, moduleSource] of [
+  ['/*__WORKBENCH_MODULE__*/', workbenchModuleSource],
+  ['/*__ACHIEVEMENTS_MODULE__*/', achievementsModuleSource],
+  ['/*__STORYBOARD_MODULE__*/', storyboardModuleSource],
+]) {
+  assert.equal(appScriptSource.split(marker).length, 2, 'each business module must have exactly one assembly marker')
+  assert.ok(moduleSource.trim(), 'each business module source must be present')
+  appScriptSource = appScriptSource.replace(marker, moduleSource)
+}
+assert.ok(!/__WORKBENCH_MODULE__|__ACHIEVEMENTS_MODULE__|__STORYBOARD_MODULE__/.test(appScriptSource), 'the assembled runtime must not retain module markers')
 const platformScript = platformScriptSource
 const appScript = appScriptSource
 const inlineBackgroundScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim())
@@ -73,6 +89,9 @@ assert.ok(appScriptSource.includes('var sequence=++NAVIGATION_SEQUENCE,workspace
 assert.ok(html.includes('ST.user=null;ST.proj=null;ST.docs=[];ST.cur=null;ST.ps=[];updateAdminEntry();showAuthentication();'), 'logout must clear local session state and return to authentication without waiting for a request')
 assert.ok(css.includes('scrollbar-width:none'), 'the canonical stylesheet must retain the hidden scrollbar utility')
 new vm.Script(ambientShaderScriptSource, { filename: 'screenwriter-ui.html#ambient-background' })
+new vm.Script(workbenchModuleSource, { filename: 'src/modules/workbench.js' })
+new vm.Script(achievementsModuleSource, { filename: 'src/modules/achievements.js' })
+new vm.Script(storyboardModuleSource, { filename: 'src/modules/storyboard.js' })
 new vm.Script(platformScriptSource, { filename: 'public/js/platform.js' })
 new vm.Script(appScriptSource, { filename: 'public/js/app.js' })
 
@@ -137,6 +156,7 @@ assert.ok(!html.includes('fonts.googleapis.com') && !html.includes('fonts.gstati
 const staticCacheHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8')
 assert.ok(staticCacheHeaders.includes('/css/app.css\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'canonical CSS should be browser/CDN cached briefly')
 assert.ok(staticCacheHeaders.includes('/js/app.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('appScriptVersion'), 'the fingerprinted application runtime must use an immutable cache policy tied to its content hash')
+assert.ok(staticBuild.includes("src/modules/workbench.js") && staticBuild.includes("src/modules/achievements.js") && staticBuild.includes("src/modules/storyboard.js"), 'the static build must assemble separated business modules into the single fingerprinted runtime')
 assert.ok(staticCacheHeaders.includes('/js/platform.js\n  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable') && staticBuild.includes('platformScriptVersion'), 'the fingerprinted platform adapter must use an immutable cache policy tied to its content hash')
 assert.ok(staticCacheHeaders.includes('/data/film-festivals-index.json\n  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate'), 'public reference data should avoid revalidation on every page visit')
 assert.ok(worker.includes("const PLATFORM_ADMIN_EMAIL = '2301659986@qq.com'"), 'only the fixed platform administrator email may receive admin privileges')
