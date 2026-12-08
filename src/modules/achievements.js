@@ -121,7 +121,8 @@ function openAchievements(){
   renderAchievementCabinet();
   return A().workbench.get("achievements").then(function(response){
    if(owner!==achievementStorageOwner())return;
-   ACHIEVEMENT_CLOUD_UPDATED_AT=response&&response.updatedAt||null;\n   var remote=response&&response.payload&&response.payload.records;
+   ACHIEVEMENT_CLOUD_UPDATED_AT=response&&response.updatedAt||null;
+   var remote=response&&response.payload&&response.payload.records;
    if(!remote||typeof remote!=="object"||Array.isArray(remote))remote={};
    var local=loadAchievementRecords(),meta=null,base={};
    try{meta=JSON.parse(SW_STORAGE.getItem(achievementSyncMetaKey())||"null");base=JSON.parse(SW_STORAGE.getItem(achievementBaseKey())||"{}")||{}}catch(_){}
