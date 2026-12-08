@@ -236,7 +236,8 @@
 }
 
 /* Archival paper and real-metal award objects remain independent materials. */
-#s-edit .paper.script{color:var(--color-screen-text);background:var(--material-archive-paper)}
+/* The editor text layer stays transparent; individual A4 sheets are painted by #pgs .sheet beneath it. */
+#s-edit .paper.script{color:var(--color-screen-text);background:transparent;box-shadow:none}
 #s-edit .paper.board{color:var(--color-text-primary)}
 #s-achievements .achievement-trophy{
   color:var(--color-text-primary);
