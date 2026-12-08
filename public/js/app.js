@@ -1356,4 +1356,4 @@ window.addEventListener("online",function(){var status=$("st");if(status&&status
 /* ---------- 启动 ---------- */
 addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()});
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
-bootWorkspace();
+import("/js/kaichang.js?v=__KAICHANG_JS_VERSION__").then(function(opening){opening.start(bootWorkspace)}).catch(function(error){console.error("银幕开场载入失败，进入原认证流程。",error);bootWorkspace()});

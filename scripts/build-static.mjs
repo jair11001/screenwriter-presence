@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto'
+import { brotliDecompressSync } from 'node:zlib'
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'dist')
+const kaichangScript = brotliDecompressSync(await readFile(resolve(root, 'src/kaichang-runtime.br'))).toString('utf8')
+const kaichangScriptVersion = createHash('sha256').update(kaichangScript).digest('hex').slice(0, 16)
 
 const [html, headerTemplate, redirects] = await Promise.all([
   readFile(resolve(root, 'screenwriter-ui.html'), 'utf8'),
@@ -36,6 +39,7 @@ if (/__WORKBENCH_MODULE__|__ACHIEVEMENTS_MODULE__|__STORYBOARD_MODULE__/.test(ap
   throw new Error('A frontend business module marker remained in the published runtime.')
 }
 const platformScriptVersion = createHash('sha256').update(platformScript).digest('hex').slice(0, 16)
+applicationScript = applicationScript.replace('/js/kaichang.js?v=__KAICHANG_JS_VERSION__', '/js/kaichang.js?v=' + kaichangScriptVersion)
 const appScriptVersion = createHash('sha256').update(applicationScript).digest('hex').slice(0, 16)
 const publishedHtml = html
   .replace('/js/platform.js?v=__PLATFORM_JS_VERSION__', '/js/platform.js?v=' + platformScriptVersion)
@@ -73,6 +77,7 @@ const requiredCacheRules = [
   '/data/achievement-awards.json',
   '/js/platform.js',
   '/js/app.js',
+  '/js/kaichang.js',
 ]
 for (const path of requiredCacheRules) {
   if (!headerTemplate.includes(path + '\n  Cache-Control:')) {
@@ -92,8 +97,8 @@ if (!headers.includes('Content-Security-Policy:')) {
 if (redirects.trim().split(/\r?\n/).some(rule => /^\s*\/\*\s+\/index\.html\s+200\s*$/.test(rule))) {
   throw new Error('The Pages root route must not use a catch-all redirect that loops through /index.html.')
 }
-if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.length !== 1 || externalScripts.length !== 2 || externalScripts[0][2] !== '/js/platform.js?v=__PLATFORM_JS_VERSION__' || externalScripts[1][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !inlineScripts[0][2].includes('getContext("webgl"') || !platformScript.trim() || !applicationScript.trim()) {
-  throw new Error('The application must contain one inline authoritative WebGL background and load the platform adapter and UI runtime as fingerprinted external scripts.')
+if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.filter(match => match[2].includes('getContext("webgl"')).length !== 1 || inlineScripts.filter(match => /\\btype=["']importmap["']/i.test(match[1])).length !== 1 || externalScripts.length !== 2 || externalScripts[0][2] !== '/js/platform.js?v=__PLATFORM_JS_VERSION__' || externalScripts[1][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !platformScript.trim() || !applicationScript.trim() || !kaichangScript.trim()) {
+  throw new Error('The application must retain its authoritative WebGL background, load one Three.js import map, and preserve the fingerprinted platform and UI runtimes.');
 }
 if (/id=["']root["']|src=["']\/src\/main\.tsx["']|@vite\/client/i.test(markup)) {
   throw new Error('A secondary React/Vite application entry was found.')
@@ -110,8 +115,10 @@ await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: tru
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 await cp(resolve(root, 'public/js'), resolve(output, 'js'), { recursive: true })
 await writeFile(resolve(output, 'js/app.js'), applicationScript)
+await writeFile(resolve(output, 'js/kaichang.js'), kaichangScript)
 await cp(resolve(root, 'public/fengmian'), resolve(output, 'fengmian'), { recursive: true })
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
+await cp(resolve(root, 'public/kaichang'), resolve(output, 'kaichang'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
 await cp(resolve(root, 'public/og-image.svg'), resolve(output, 'og-image.svg'))
 
