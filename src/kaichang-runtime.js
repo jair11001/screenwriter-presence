@@ -140,7 +140,7 @@ export function start(onComplete) {
       cinemaScreenGroup.add(bar);
     });
 
-    const projectionBeamLight = new THREE.DirectionalLight(0xf2f0ea, 3.2);
+    const projectionBeamLight = new THREE.DirectionalLight(0xf2f0ea, 3.2 * 0.85);
     projectionBeamLight.position.set(0, 0.6, -24.0);
     projectionBeamLight.target = realScreenMesh;
     scene.add(projectionBeamLight);
@@ -737,7 +737,7 @@ export function start(onComplete) {
       screenMat.emissiveIntensity = 0.34;
       cinemaScreenGroup.position.set(0, 0.2, IMAX_BASE_Z);
       cinemaScreenGroup.scale.set(1, 1, 1);
-      projectionBeamLight.intensity = 3.2;
+      projectionBeamLight.intensity = 3.2 * 0.85;
       neutralHemisphereLight.intensity = 1.05;
 
       penGroup.visible = false;
@@ -1069,7 +1069,7 @@ export function start(onComplete) {
         const tick = Math.floor(introElapsed / 0.12);
         if (tick !== lastStrobeTick) {
           lastStrobeTick = tick;
-          screenFlash.style.opacity = tick % 2 === 0 ? '0.32' : '0.14';
+          screenFlash.style.opacity = tick % 2 === 0 ? String(0.32 * 0.85) : String(0.14 * 0.85);
         }
         const rawDecay = 1.0 - introElapsed / SURGE_WINDOW;
         surge = Math.pow(rawDecay, 1.35) * 3.0;
@@ -1077,7 +1077,7 @@ export function start(onComplete) {
 
       const cruiseFactor = THREE.MathUtils.smoothstep(introElapsed, SURGE_WINDOW - 0.2, SURGE_WINDOW + 1.2);
       const targetBeamIntensity = THREE.MathUtils.lerp(3.2, 1.95, cruiseFactor) + surge * 0.85 - exitFactor * 0.65;
-      projectionBeamLight.intensity = THREE.MathUtils.lerp(projectionBeamLight.intensity, Math.max(0.9, targetBeamIntensity), 0.08);
+      projectionBeamLight.intensity = THREE.MathUtils.lerp(projectionBeamLight.intensity, Math.max(0.9, targetBeamIntensity) * 0.85, 0.08);
 
       neutralHemisphereLight.intensity = THREE.MathUtils.lerp(1.05, 0.74, cruiseFactor) + surge * 0.22;
 
