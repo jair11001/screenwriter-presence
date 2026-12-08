@@ -142,6 +142,42 @@ var SW_STORAGE=(function(){
   if(opt.format==="docx"){if(ST.kind!=="script")error("DOCX 文学剧本导出仅适用于剧本正文");var summaryDoc=ST.docs.find(function(x){return x.kind==="submission"})||ST.docs.find(function(x){return x.kind==="synopsis"}),summary="";if(summaryDoc){var sm=(await req("/api/materials/"+encodeURIComponent(summaryDoc.id))).material;summary=plain(sm.content_json)}download(title+".docx","application/vnd.openxmlformats-officedocument.wordprocessingml.document",makeDocx(title,blocks,summary));return{downloaded:true}}
   error("不支持该导出格式，未生成伪格式文件")
  }
+ var saveChains=Object.create(null),saveTimers=Object.create(null);
+ function retryableSaveError(error){var status=Number(error&&error.status||0);return status===408||status===425||status===429||status>=500||(!status&&error instanceof TypeError)}
+ function runSave(key,task,options){
+  options=options||{};var previous=saveChains[key]||Promise.resolve();
+  var current=previous.catch(function(){}).then(async function(){
+   var attempts=options.retry===true?Math.max(0,Math.min(2,Number(options.retries==null?2:options.retries))):0;
+   for(var attempt=0;;attempt++){try{return await task()}catch(error){if(attempt>=attempts||!retryableSaveError(error))throw error;await new Promise(function(resolve){setTimeout(resolve,250*Math.pow(2,attempt))})}}
+  });
+  saveChains[key]=current.catch(function(){});return current
+ }
+ function scheduleSave(key,task,delay){
+  clearTimeout(saveTimers[key]);var timer=setTimeout(function(){delete saveTimers[key];Promise.resolve().then(task).catch(function(error){console.warn("Scheduled save failed",key,error)})},Math.max(0,Number(delay)||0));saveTimers[key]=timer;return timer
+ }
+ function cancelScheduledSave(key){if(saveTimers[key])clearTimeout(saveTimers[key]);delete saveTimers[key]}
+ function flushScheduledSave(key){var timer=saveTimers[key];if(!timer)return Promise.resolve(false);clearTimeout(timer);delete saveTimers[key];return Promise.resolve().then(timer._task||function(){return false})}
+ function configLoad(key,path,validate,options){
+  options=options||{};configLoad.cache=configLoad.cache||Object.create(null);configLoad.pending=configLoad.pending||Object.create(null);
+  if(!options.force&&Object.prototype.hasOwnProperty.call(configLoad.cache,key))return Promise.resolve(configLoad.cache[key]);
+  if(!options.force&&configLoad.pending[key])return configLoad.pending[key];
+  var request=fetch(path,{cache:options.force?"reload":"default",credentials:"same-origin"}).then(function(response){if(!response.ok)throw new Error("HTTP "+response.status);return response.json()}).catch(function(first){return fetch(path,{cache:"no-store",credentials:"same-origin"}).then(function(response){if(!response.ok)throw new Error("HTTP "+response.status);return response.json()}).catch(function(second){throw new Error("配置文件读取失败（"+(second.message||first.message)+"）")})}).then(function(data){if(typeof validate==="function")validate(data);configLoad.cache[key]=data;return data}).catch(function(error){delete configLoad.pending[key];throw error});
+  configLoad.pending[key]=request;return request.finally(function(){delete configLoad.pending[key]})
+ }
+ function validateForm(form,requiredNames){
+  var missing=(requiredNames||[]).map(function(name){var field=form&&form.elements&&form.elements.namedItem(name);return field&&!String(field.value||"").trim()?field:null}).filter(Boolean);
+  if(missing.length){missing[0].focus();missing[0].setAttribute("aria-invalid","true");return{valid:false,missing:missing}}
+  (requiredNames||[]).forEach(function(name){var field=form&&form.elements&&form.elements.namedItem(name);if(field)field.removeAttribute("aria-invalid")});
+  return{valid:true,missing:[]}
+ }
+ function withFormSubmit(button,task,busyText){
+  if(!button||button.disabled)return Promise.resolve(false);var original=button.textContent;button.disabled=true;button.setAttribute("aria-busy","true");if(busyText)button.textContent=busyText;
+  return Promise.resolve().then(task).finally(function(){button.disabled=false;button.removeAttribute("aria-busy");button.textContent=original})
+ }
+ function renderError(root,message,retry,options){
+  options=options||{};if(!root)return;root.replaceChildren();var note=document.createElement("p");note.className=options.className||"library-note";note.setAttribute("role","alert");note.textContent=message;root.appendChild(note);
+  if(typeof retry==="function"){var button=document.createElement("button");button.type="button";button.className=options.buttonClass||"btn";button.textContent=options.buttonText||"重新加载";button.addEventListener("click",retry);root.appendChild(button)}
+ }
  window.ScreenwriterAPI={
   materialGroup:group,
   auth:{
@@ -177,6 +213,24 @@ var SW_STORAGE=(function(){
    listForMaterial:async function(id){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions")).revisions},
    createForMaterial:async function(id,note){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions",{method:"POST",body:JSON.stringify({label:note||"分镜头历史版本",changeNote:note||"分镜头历史版本"})})).revision},
    get:async function(revision){return(await req("/api/revisions/"+encodeURIComponent(revision))).revision}
+  },
+  saveQueue:{run:runSave,schedule:scheduleSave,cancel:cancelScheduledSave,flush:function(key){var timer=saveTimers[key];if(!timer)return Promise.resolve(false);clearTimeout(timer);delete saveTimers[key];return Promise.resolve(false)}},
+  config:{load:configLoad},
+  forms:{validate:validateForm,submit:withFormSubmit},
+  ui:{renderError:renderError},
+  exportCore:{zipStore:zipStore,crc32:crc32,xml:xml,download:download,csvCell:function(value){return '"'+String(value==null?"":value).replace(/"/g,'""')+'"'}},
+  history:{
+   material:{
+    listCurrent:async function(){return(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions")).revisions.map(function(v){return{id:v.id,n:v.revision_number,note:v.change_note||v.version_label,label:v.version_label,plainText:v.plain_text||"",at:v.created_at,expiresAt:v.expires_at}})},
+    createCurrent:async function(id,value){var x=(await req("/api/materials/"+encodeURIComponent(ST.cur)+"/revisions",{method:"POST",body:JSON.stringify({label:value.note||"手动版本",changeNote:value.note||""})})).revision;return{id:x.id,n:x.revision_number,note:x.change_note,label:x.version_label,at:x.created_at}},
+    list:async function(id){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions")).revisions},
+    create:async function(id,note){return(await req("/api/materials/"+encodeURIComponent(id)+"/revisions",{method:"POST",body:JSON.stringify({label:note||"历史版本",changeNote:note||"历史版本"})})).revision},
+    get:async function(revision){return(await req("/api/revisions/"+encodeURIComponent(revision))).revision}
+   },
+   workbench:{
+    get:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/history")},
+    create:async function(key){return req("/api/workbench-tools/"+encodeURIComponent(key)+"/history",{method:"POST",body:"{}"})}
+   }
   },
   export:exportDoc,
   admin:{
