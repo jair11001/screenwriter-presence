@@ -541,7 +541,7 @@ function renderFestivalDetailContent(f){
   editionHost.appendChild(card);
  }
  editions.forEach(function(e){var b=document.createElement("button");b.type="button";b.textContent=String(e.year);b.dataset.year=String(e.year);b.setAttribute("aria-pressed","false");b.onclick=function(){yearNav.querySelectorAll("button").forEach(function(x){var active=x===b;x.classList.toggle("is-active",active);x.setAttribute("aria-pressed",active?"true":"false")});renderEdition(e)};yearNav.appendChild(b)});
- var initial=latest||editions[0],initialButton=yearNav.querySelector('[data-year="'+initial.year+'"]');if(initialButton){initialButton.classList.add("is-active");initialButton.setAttribute("aria-pressed","true")}renderEdition(initial);
+ var initial=editions[0],initialButton=yearNav.querySelector('[data-year="'+initial.year+'"]');if(initialButton){initialButton.classList.add("is-active");initialButton.setAttribute("aria-pressed","true")}renderEdition(initial);
 }
 function openFestivals(){
  var route=readWorkspaceRoute();
