@@ -2,28 +2,24 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
-const componentsCss = css
-const designTokens = css
-assert.ok(css.trim(), 'the canonical application stylesheet must not be empty')
-assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be empty')
-assert.ok(designTokens.trim(), 'the canonical design-token stylesheet must not be empty')
-const tokenRules = parseRules(designTokens.replace(/\/\*[\s\S]*?\*\//g, ''))
+assert.ok(css.trim(), 'the canonical stylesheet must not be empty')
+const tokenRules = parseRules(css.replace(/\/\*[\s\S]*?\*\//g, ''))
 assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="light"], :root[data-theme="light"]'), 'light theme tokens must be a top-level root rule')
 assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="dark"], :root[data-theme="dark"]'), 'dark theme tokens must be a top-level root rule')
 assert.ok(tokenRules.every(rule => !rule.context.includes(':root[data-skin')), 'theme selectors must not be nested inside the base root declaration')
-assert.ok(!/\[class\*=/i.test(componentsCss), 'shared adapters must not target arbitrary class-name substrings')
+assert.ok(!/\[class\*=/i.test(css), 'shared adapters must not target arbitrary class-name substrings')
 for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-primary-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
-  assert.ok(designTokens.includes(token + ':'), 'missing canonical visual role token: ' + token)
+  assert.ok(css.includes(token + ':'), 'missing canonical visual role token: ' + token)
 }
-assert.ok(componentsCss.includes('.ui-button--primary') && componentsCss.includes('.ui-button--secondary') && componentsCss.includes('.ui-button--text') && componentsCss.includes('.ui-button--danger') && componentsCss.includes('.ui-button--selected'), 'five button roles must have shared adapters')
-assert.ok(componentsCss.includes('.ui-card--primary') && componentsCss.includes('.ui-card--secondary') && componentsCss.includes('.ui-card--interactive'), 'three card tiers must have shared adapters')
-assert.ok(componentsCss.includes(':focus-visible') && componentsCss.includes('var(--component-focus-ring)'), 'keyboard focus must use the canonical focus token')
+assert.ok(css.includes('.ui-button--primary') && css.includes('.ui-button--secondary') && css.includes('.ui-button--text') && css.includes('.ui-button--danger') && css.includes('.ui-button--selected'), 'five button roles must have shared adapters')
+assert.ok(css.includes('.ui-card--primary') && css.includes('.ui-card--secondary') && css.includes('.ui-card--interactive'), 'three card tiers must have shared adapters')
+assert.ok(css.includes(':focus-visible') && css.includes('var(--component-focus-ring)'), 'keyboard focus must use the canonical focus token')
 
 assert.ok(css.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component adapters must live in the canonical stylesheet')
-assert.ok(componentsCss.includes(':root[data-skin="dark"] #s-auth .login-brand-copy h1'), 'dark login brand title must use an explicit high-contrast theme override')
-assert.ok(componentsCss.includes(':root[data-skin="dark"] #s-auth .login-brand-line > p'), 'dark login tagline must use an explicit high-contrast theme override')
+assert.ok(css.includes(':root[data-skin="dark"] #s-auth .login-brand-copy h1'), 'dark login brand title must use an explicit high-contrast theme override')
+assert.ok(css.includes(':root[data-skin="dark"] #s-auth .login-brand-line > p'), 'dark login tagline must use an explicit high-contrast theme override')
 
-const moduleAdapterBlock = componentsCss.slice(componentsCss.indexOf('Theme-aware surfaces and workspace compatibility adapters'))
+const moduleAdapterBlock = css.slice(css.indexOf('Theme-aware surfaces and workspace compatibility adapters'))
 assert.ok(!/\b(?:background|background-color):\s*#(?:fff|ffffff|f7f5ef|f3f1eb)\b/i.test(moduleAdapterBlock), 'module surface adapters must use semantic component surface tokens')
 assert.ok(!/\b(?:border-color):\s*#(?:c9c4b9|bdb8ad|c5beb1)\b/i.test(moduleAdapterBlock), 'module borders must use semantic component border tokens')
 assert.ok(!/\bbox-shadow:\s*0\s+\d+px\s+\d+px\s+rgba\(45,\s*39,\s*28/i.test(moduleAdapterBlock), 'module cards must use shared component shadow tokens')

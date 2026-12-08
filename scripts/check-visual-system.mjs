@@ -2,8 +2,6 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
 const app = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
-const tokens = app
-const components = app
 const appScript = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
 
 function assertBalanced(source, label) {
@@ -35,8 +33,8 @@ function assertBalanced(source, label) {
 }
 assertBalanced(app, 'canonical stylesheet')
 
-assert.ok(tokens.includes(':root[data-skin="light"],\n:root[data-theme="light"] {'), 'light theme tokens must be top-level')
-assert.ok(tokens.includes(':root[data-skin="dark"],\n:root[data-theme="dark"] {'), 'dark theme tokens must be top-level')
+assert.ok(app.includes(':root[data-skin="light"],\n:root[data-theme="light"] {'), 'light theme tokens must be top-level')
+assert.ok(app.includes(':root[data-skin="dark"],\n:root[data-theme="dark"] {'), 'dark theme tokens must be top-level')
 for (const token of [
   '--component-button-primary-bg','--component-button-secondary-bg','--component-button-text',
   '--component-button-danger-bg','--component-button-selected-bg','--component-card-primary-bg',
@@ -46,25 +44,25 @@ for (const token of [
   '--zone-screenplay-accent','--zone-storyboard-accent','--zone-production-accent',
   '--zone-pitch-accent','--zone-submissions-accent','--zone-festivals-accent',
   '--zone-account-accent','--zone-admin-accent','--zone-navigation-accent'
-]) assert.ok(tokens.includes(token + ':'), 'missing design token: ' + token)
+]) assert.ok(app.includes(token + ':'), 'missing design token: ' + token)
 
 for (const role of [
   '.ui-button--primary','.ui-button--secondary','.ui-button--text','.ui-button--danger','.ui-button--selected',
   '.ui-card--primary','.ui-card--secondary','.ui-card--interactive'
-]) assert.ok(components.includes(role), 'missing shared component role: ' + role)
+]) assert.ok(app.includes(role), 'missing shared component role: ' + role)
 for (const zone of [
   '#s-home','#s-resources','#s-storyboard','#s-production','#s-pitch','#s-submissions',
   '#s-festivals','#s-achievements','#s-account','#s-admin','#s-edit','#s-auth'
-]) assert.ok(components.includes(zone), 'missing module material mapping: ' + zone)
+]) assert.ok(app.includes(zone), 'missing module material mapping: ' + zone)
 
-assert.ok(components.includes(':focus-visible') && components.includes('outline:2px solid var(--component-focus-ring)'), 'keyboard focus must remain visible')
-assert.ok(!components.includes('[class*='), 'component styling must use explicit adapters')
-assert.ok(app.includes('.card{') && components.includes(':is(.card,.ui-card,.ui-card--primary)') && components.includes('backdrop-filter:blur(16px) saturate(112%)'), 'primary containers must use restrained frosted material')
-assert.ok(components.includes(':is(.rail,.sidebar)') && components.includes('backdrop-filter:blur(16px) saturate(112%)'), 'navigation must share the restrained frosted material')
-assert.ok(components.includes('.is-selected') && components.includes('[aria-pressed="true"]') && components.includes('.library-module-card[open]'), 'interactive controls and cards must expose explicit selected states')
-assert.ok(components.includes('prefers-reduced-motion:reduce'), 'motion must respect the reduced-motion preference')
-for (const palette of ['#EFF1F5','#E4E8EE','#F4DAC1','#EBAD4E','#FDF2D9','#060608','#0A0B0E','#713A16','#DD9032','#FBD795']) assert.ok(tokens.includes(palette), 'missing approved theme palette value: '+palette)
-assert.ok(/\.paper\.script\{[^}]*background:transparent;box-shadow:none;/.test(app) && app.includes('.page-stack{position:relative;isolation:isolate;') && app.includes('#pgs .sheet{position:absolute;left:0;right:0;display:block;box-sizing:border-box;border:1px solid') && app.includes('background:var(--material-archive-paper);') && appScript.includes('var A4_LAYOUT={widthMm:210,heightMm:297,pageGap:36}') && appScript.includes('G=A4_LAYOUT.pageGap') && appScript.includes('s.dataset.page=String(k+1)'), 'A4 pages must use opaque independent sheets, a transparent text layer, 36px page gap and numbered page elements')
+assert.ok(app.includes(':focus-visible') && app.includes('outline:2px solid var(--component-focus-ring)'), 'keyboard focus must remain visible')
+assert.ok(!app.includes('[class*='), 'component styling must use explicit adapters')
+assert.ok(app.includes('.card{') && app.includes(':is(.card,.ui-card,.ui-card--primary)') && app.includes('backdrop-filter:blur(16px) saturate(112%)'), 'primary containers must use restrained frosted material')
+assert.ok(app.includes(':is(.rail,.sidebar)') && app.includes('backdrop-filter:blur(16px) saturate(112%)'), 'navigation must share the restrained frosted material')
+assert.ok(app.includes('.is-selected') && app.includes('[aria-pressed="true"]') && app.includes('.library-module-card[open]'), 'interactive controls and cards must expose explicit selected states')
+assert.ok(app.includes('prefers-reduced-motion:reduce'), 'motion must respect the reduced-motion preference')
+for (const palette of ['#EFF1F5','#E4E8EE','#F4DAC1','#EBAD4E','#FDF2D9','#060608','#0A0B0E','#713A16','#DD9032','#FBD795']) assert.ok(app.includes(palette), 'missing approved theme palette value: '+palette)
+assert.ok(/\.paper\.script\{[^}]*background:transparent;box-shadow:none;/.test(app) && app.includes('.page-stack{position:relative;isolation:isolate;') && app.includes('#pgs .sheet{position:absolute;left:0;right:0;display:block;box-sizing:border-box;border:1px solid') && app.includes('background:var(--material-archive-paper);') && appScript.includes('var A4_LAYOUT={widthMm:210,heightMm:297,pageGap:36}') && appScript.includes('G=A4_LAYOUT.pageGap') && appScript.includes('s.dataset.page=String(k+1)') && appScript.includes('s.style.top=k*g.step+\"px\"') && appScript.includes('s.style.height=g.PH+\"px\"'), 'A4 pages must use opaque independent sheets, a transparent text layer, 36px page gap and numbered page elements')
 assert.ok(app.includes('#ambientShaderCanvas{position:fixed!important'), 'the existing WebGL background canvas must remain mounted')
 
 function luminance(hex) {
