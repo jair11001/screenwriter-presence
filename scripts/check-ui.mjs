@@ -11,6 +11,7 @@ const inlineBackgroundScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)
 const ambientShaderScriptSource = inlineBackgroundScripts[0]?.[2] ?? ''
 const html = markup + '\n' + platformScriptSource + '\n' + appScriptSource
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
+const componentCss = await readFile(new URL('../public/css/components.css', import.meta.url), 'utf8')
 const worker = await readFile(new URL('../worker/index.ts', import.meta.url), 'utf8')
 const templateRegistrySource = await readFile(new URL('../shared/project-material-templates.ts', import.meta.url), 'utf8')
 const workerTests = await readFile(new URL('../tests/worker-api.mjs', import.meta.url), 'utf8')
@@ -56,6 +57,7 @@ assert.equal(retainedKaichangPosters.length, 38, 'all 38 kaichang poster images 
 assert.ok(html.includes('<link rel="stylesheet" href="/css/app.css">') && !html.includes('<style'), 'the product must load one external canonical stylesheet and no inline style blocks')
 assert.ok(html.includes('id="skin-switch"') && html.includes('sw_skin_preference_v1'), 'all product sections must share one persistent skin switch')
 assert.ok(css.includes(':root[data-skin="light"]') && html.includes('切换到浅色皮肤'), 'the alternate light skin must define a complete theme token set')
+assert.ok(!componentCss.includes('#s-resources .library-toolbar') && !componentCss.includes('#s-storyboard .sb-setup') && !componentCss.includes('#s-storyboard .sb-field') && !componentCss.includes('#s-festivals .festival-toolbar') && !componentCss.includes('#s-festivals .festival-search-wrap') && !css.includes('border-bottom:1px solid var(--line);margin-bottom:14px'), 'library, storyboard and festival top controls must not have decorative outer frames')
 assert.ok(css.includes('text-wrap:pretty') && css.includes('line-break:strict'), 'Chinese typography must use widow-aware wrapping and strict line breaking')
 assert.ok(css.includes('line-height:1.82') && css.includes('overflow-wrap:anywhere') && css.includes('width:100%;max-width:100%;padding:30px clamp(14px,5vw,22px)'), 'mobile screenplay pages must fit the viewport and keep readable line spacing')
 assert.ok(!html.includes('忘记密码') && !html.includes('id="fg"'), 'forgot-password entry point must be removed from markup and script')
