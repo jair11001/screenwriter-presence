@@ -1226,13 +1226,14 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .production-workspace .wb-sheet-heading h2{margin:2px 0 5px;font:500 var(--font-size-2xl) var(--serif);color:var(--gold2)}
 .production-workspace .wb-sheet-heading p{margin:0;color:var(--mute);font-size:var(--font-size-md);line-height:1.7}
 .production-workspace .wb-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.production-workspace .wb-meta-grid label{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:var(--font-size-md);min-width:0}
-.production-workspace .wb-meta-grid .in{display:block;box-sizing:border-box;width:100%;min-width:0;height:42px;min-height:42px;padding:0 12px;line-height:normal}
-.production-workspace .wb-meta-grid .wb-date{color-scheme:var(--ui-color-scheme,dark);appearance:auto;-webkit-appearance:auto;text-align:left}
-.production-workspace .wb-date::-webkit-date-and-time-value{min-height:1.4em;margin:0;padding:0;text-align:left}
-.production-workspace .wb-date::-webkit-datetime-edit{padding:0}
-.production-workspace .wb-date::-webkit-calendar-picker-indicator{margin:0;padding:0;cursor:pointer}
-.production-workspace .wb-table-wrap{width:100%;overflow:auto;border:1px solid var(--line2);border-radius:6px}
+.production-workspace .wb-meta-field{display:grid;grid-template-rows:auto 42px;align-content:start;gap:6px;min-width:0}
+.production-workspace .wb-meta-field>label{display:block;margin:0;color:var(--mute);font-size:var(--font-size-md);line-height:1.4}
+.production-workspace .wb-meta-field>.in{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:42px;min-height:42px;margin:0;padding:0 12px;line-height:normal}
+.production-workspace .wb-meta-field>.wb-date{color-scheme:var(--ui-color-scheme,dark);appearance:auto;-webkit-appearance:auto;text-align:left;font-variant-numeric:tabular-nums}
+.production-workspace .wb-date::-webkit-date-and-time-value{display:inline-flex;min-height:1.4em;margin:0;padding:0;text-align:left}
+.production-workspace .wb-date::-webkit-datetime-edit{display:flex;align-items:center;padding:0;text-align:left}
+.production-workspace .wb-date::-webkit-datetime-edit-fields-wrapper{display:flex;align-items:center;padding:0}
+.production-workspace .wb-date::-webkit-calendar-picker-indicator{flex:none;margin:0;padding:0;cursor:pointer}
 .production-workspace .wb-data-table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0;table-layout:auto}
 .production-workspace .wb-data-table th{padding:12px 10px;background:var(--panel2);color:var(--gold2);font-size:var(--font-size-md);line-height:1.5;text-align:left;white-space:normal}
 .production-workspace .wb-data-table td{padding:7px;border-top:1px solid var(--line2);vertical-align:middle}
@@ -1379,7 +1380,7 @@ button.admin-metric:hover,button.admin-metric:focus-visible{border-color:var(--g
 }
 @media(max-width:1000px){#admin-nav{display:none!important}}
 @media print{body>*:not(.wb-print-root){display:none!important}.wb-print-root{display:block!important;position:static!important;background:#fff!important;color:#111!important;padding:18mm!important}.wb-print-page{font-family:"Noto Sans SC",sans-serif;color:#111}.wb-print-page h1{text-align:center;font-size:20pt;margin:0 0 8mm}.wb-print-page h2{font-size:14pt;margin:8mm 0 3mm;page-break-after:avoid}.wb-print-page p{font-size:10pt;line-height:1.8;white-space:normal}.wb-print-page .wb-print-meta{margin:0 0 7mm}.wb-print-page .wb-print-meta p{display:flex;gap:6px;flex-wrap:wrap;margin:2mm 0}.wb-print-page .wb-print-meta span{margin-right:3mm}.wb-print-page table{width:100%;border-collapse:collapse;font-size:8pt}.wb-print-page th,.wb-print-page td{border:1px solid #555;padding:5px;text-align:left;vertical-align:top}.wb-print-page .wb-print-guidance td{font-size:7pt;color:#555;background:#f1f1f1}}
-.festival-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.festival-work-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:16px 0}
 .festival-work{min-width:0;padding:15px;border:1px solid var(--line2);border-radius:5px;background:rgba(255,255,255,.018)}
 .festival-work-top{display:grid;gap:6px;padding-bottom:9px;border-bottom:1px solid var(--line2)}
 .festival-work-top span{color:var(--gold2);font-size:var(--font-size-xs)}
