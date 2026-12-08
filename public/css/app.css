@@ -2170,5 +2170,5 @@ body.ending #kaichang-intro .hud{opacity:0;pointer-events:none}
 }
 #kaichang-intro .opening-title{max-width:none;text-align:left;opacity:0;transform:translateY(14px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .95s cubic-bezier(.16,1,.3,1)}
 #kaichang-intro .opening-title.visible{opacity:1;transform:translateY(0)}
-#kaichang-intro .opening-title h1{margin:0;color:rgba(232,220,197,.9);font-size:clamp(14px,1.15vw,17px);font-weight:400;letter-spacing:.12em;line-height:1.5;white-space:pre;text-shadow:0 2px 18px rgba(0,0,0,.82)}
+#kaichang-intro .opening-title h1{margin:0;color:rgba(232,220,197,.94);background:linear-gradient(180deg,#f2e4c6 0%,#d9c294 48%,#b99863 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;font-size:clamp(14px,1.15vw,17px);font-weight:600;letter-spacing:.10em;line-height:1.5;white-space:pre;-webkit-text-stroke:.22px rgba(246,222,178,.24);text-shadow:0 1px 0 rgba(255,246,220,.12),0 2px 18px rgba(0,0,0,.84),0 0 16px rgba(205,161,88,.16)}
 @media(max-width:760px){#kaichang-intro .opening-title h1{font-size:14px;letter-spacing:.08em}}
