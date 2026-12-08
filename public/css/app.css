@@ -778,7 +778,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .paper.script[data-format="纪录片"] p[data-t=c],.paper.script[data-format="综艺"] p[data-t=c],.paper.script[data-format="Vlog"] p[data-t=c],.paper.script[data-format="广告短片"] p[data-t=c]{text-align:left;letter-spacing:normal;margin-top:.36em}
 .paper.script[data-format="纪录片"] p[data-t=d],.paper.script[data-format="综艺"] p[data-t=d],.paper.script[data-format="Vlog"] p[data-t=d],.paper.script[data-format="广告短片"] p[data-t=d]{text-align:left;padding-left:0;padding-right:0}
 .paper.script p[data-t=pb]{min-height:0;height:0;margin:0;border:0;user-select:none;-webkit-user-select:none}
-.paper.script p[data-t=pb]::before,.paper.script p[data-t=pb]::after{content:none!important;display:none!important}
+.paper.script p[data-t=pb]::before,.paper.script p[data-t=pb]::after{content:none;display:none}
 #pgs{position:absolute;inset:0 auto auto 0;width:100%;z-index:0;pointer-events:none;font-size:var(--fs,16.5px);transition:opacity .4s var(--ease)}#pgs.cut{opacity:0}
 #pgs .sheet{position:absolute;left:0;right:0;display:block;box-sizing:border-box;border:1px solid rgba(125,104,72,.26);border-radius:2px;background:var(--material-archive-paper);box-shadow:0 14px 32px rgba(0,0,0,.20),0 2px 7px rgba(0,0,0,.12)}
 .sheet .ph,.sheet .pn{position:absolute;color:#9a9684;font-family:var(--sans);user-select:none}
