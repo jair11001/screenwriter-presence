@@ -369,7 +369,7 @@ function wbSave(key,createRevision,options){
     wbScheduleSave(key);
    }
   }catch(e){
-   if(status)status.textContent="云端同步失败，本机草稿已保留";
+   if(status)status.textContent=e&&e.status===409?"版本冲突，本机草稿已保留":"云端同步失败，本机草稿已保留";
    if(e&&e.message&&/PROJECT_LIMIT|项目名额已用完/.test(e.message))showQuotaNotice();else toast("暂时没有保存成功，请检查网络后重试。");
   }finally{wbSaving[key]=false}
  });return wbSaveChains[key]
