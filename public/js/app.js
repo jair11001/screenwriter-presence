@@ -1189,7 +1189,7 @@ pa.addEventListener("click",function(e){
 function parts(t){var o={0:0,1:0,2:0};t.split("·").map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){if(/^(内景|外景|内外景)$/.test(x))o[0]=x;else if(/^(日|夜|晨|黄昏|清晨|傍晚|凌晨)$/.test(x))o[2]=x;else o[1]=x});return o}
 function scn(p,i,v){var o=parts(p.textContent);o[i]=v;p.textContent=[o[0],o[1],o[2]].filter(Boolean).join(" · ")}
 function cen(p){var c=$("sc"),a=p.getBoundingClientRect(),b=c.getBoundingClientRect();c.scrollBy({top:a.top-b.top-b.height/2+a.height/2,behavior:"smooth"})}
-function focusP(p,noScroll){reflow(true);var r=document.createRange();r.selectNodeContents(p);r.collapse(false);var s=getSelection();pa.focus();s.removeAllRanges();s.addRange(r);mark(p);if(!noScroll)cen(p);p.classList.remove("pls");void p.offsetWidth;p.classList.add("pls")}
+function focusP(p){reflow(true);var r=document.createRange();r.selectNodeContents(p);r.collapse(false);var s=getSelection();pa.focus();s.removeAllRanges();s.addRange(r);mark(p);cen(p);p.classList.remove("pls");void p.offsetWidth;p.classList.add("pls")}
 function tbClick(k){if(ST.kind!="script")return;var p=curP()||[].filter.call(pa.children,function(x){return x.dataset.t!="pb"}).pop();if(!p)return;if(p.textContent.trim()&&(p.dataset.t||"")!=k){var n=mkP(k,"");p.after(n);p=n;record(false);dirty()}else setT(p,k);ST.ap=0;focusP(p)}
 function asst(p){
  var a=$("asl");if(ST.kind!=="script"){a.innerHTML="";a.style.display="none";ST.ap=null;return}
@@ -1230,7 +1230,7 @@ var A4_LAYOUT={widthMm:210,heightMm:297,minPageGap:72,gapFontScale:6.5},GEO={PH:
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fit(){var sc=$("sc"),mobile=matchMedia("(max-width:1000px)").matches,w=sc.clientWidth-(mobile?24:40),fs=mobile?Math.max(13,Math.min(16.5,w/25)):Math.max(7,Math.min(16.5,w/41.82));if(Math.abs(fs-(fit.v||0))>.005){fit.v=fs;sc.style.setProperty("--fs",fs.toFixed(3)+"px")}}
 function geo(){var cs=getComputedStyle(pa),fs=parseFloat(cs.fontSize),W=pa.getBoundingClientRect().width,PH=W*A4_LAYOUT.heightMm/A4_LAYOUT.widthMm,PT=parseFloat(cs.paddingTop),PB=parseFloat(cs.paddingBottom),G=Math.max(A4_LAYOUT.minPageGap,fs*A4_LAYOUT.gapFontScale);GEO={PH:PH,PT:PT,PB:PB,G:G,step:PH+G,cw:PH-PT-PB};return GEO}
-function pageIndexOf(p){var r=p.getBoundingClientRect(),a=pa.getBoundingClientRect();return Math.max(0,Math.floor((r.top-a.top-GEO.PT+2)/GEO.step))}function pageOf(p){return Math.max(1,Math.min(ST.pages||1,pageIndexOf(p)+1))}
+function pageOf(p){return Math.max(1,Math.min(ST.pages||1,Math.floor((p.offsetTop+2)/GEO.step)+1))}
 function renumber(){var n=0,unit=SCRIPT_ACTIVE.unitKey||"s";[].forEach.call(pa.children,function(p){var v=p.dataset.t==unit&&p.textContent.trim()?String(++n):null;if(v){if(p.getAttribute("data-n")!==v)p.setAttribute("data-n",v)}else if(p.hasAttribute("data-n"))p.removeAttribute("data-n")});return n}
 function paginate(){var ps=[].slice.call(pa.children),N=ps.length,g=geo();if(!N)return 1;
  ps.forEach(function(p){if(p.style.marginTop)p.style.marginTop=""});
@@ -1249,7 +1249,8 @@ function paginate(){var ps=[].slice.call(pa.children),N=ps.length,g=geo();if(!N)
  ps.forEach(function(p,k){if(mt[k]>.5)p.style.marginTop=mt[k].toFixed(2)+"px"});
  return page+1}
 function sheets(n){var pg=$("pgs"),g=GEO,Ht=n*g.PH+(n-1)*g.G,ti=ST.proj?ST.proj.title+" · 剧本":"";
- var sc=$("sc"),sr=sc.getBoundingClientRect(),pr=pa.getBoundingClientRect();pg.hidden=false;pg.style.display="block";pg.style.left=(pr.left-sr.left+sc.scrollLeft-sc.clientLeft)+"px";pg.style.top=(pr.top-sr.top+sc.scrollTop-sc.clientTop)+"px";pg.style.width=pr.width+"px";pg.style.height=Ht+"px";
+ /* #pgs is absolutely positioned against #sc (.scroll is position:relative). Keep all coordinates in that scroll-content space; viewport rects would double-count scrollTop after scrolling. */
+ pg.hidden=false;pg.style.display="block";pg.style.left=pa.offsetLeft+"px";pg.style.top=pa.offsetTop+"px";pg.style.width=pa.getBoundingClientRect().width+"px";pg.style.height=Ht+"px";
  pa.style.minHeight=Ht+"px";
  while(pg.children.length>n)pg.lastChild.remove();
  while(pg.children.length<n){var s=document.createElement("div");s.className="sheet";s.innerHTML='<span class="ph"></span><span class="pn"></span>';pg.appendChild(s)}
@@ -1277,17 +1278,16 @@ function insertBreak(){if(ST.kind!="script")return;var p=curP()||pa.lastElementC
  else if(o>=L){p.after(b);n=mkP("","");b.after(n)}
  else{n=split(p,p.dataset.t||"");n.before(b)}
  fixDoc();record(false);dirty();focusP(n);toast("已在此处分页")}
-function scrollToPage(k,behavior){var sc=$("sc"),sr=sc.getBoundingClientRect(),sheet=$("pgs").children[k-1],rr=sheet&&sheet.getBoundingClientRect(),top=rr?sc.scrollTop+rr.top-sr.top-sc.clientTop-16:sc.scrollTop+pa.getBoundingClientRect().top-sr.top+(k-1)*GEO.step-16;sc.scrollTo({top:Math.max(0,top),behavior:behavior||"smooth"})}
 function addPageEnd(){if(ST.kind!="script")return;var last=pa.lastElementChild,b,n;
  if(last&&last.dataset.t=="pb"){b=last;n=mkP("","");b.after(n)}
  else{b=newPb();n=mkP("","");if(last&&!last.textContent.trim())last.replaceWith(b);else if(last)last.after(b);else pa.appendChild(b);b.after(n)}
  fixDoc();record(false);dirty();
- requestAnimationFrame(function(){reflow(true);focusP(n,true);var page=pageOf(n);scrollToPage(page,"smooth");pagesPane()})}
-function goPage(k){var g=GEO,idx=-1;[].some.call(pa.children,function(p,i){if(p.dataset.t!="pb"&&pageIndexOf(p)==k){idx=i;return true}});
- scrollToPage(k,"smooth");if(idx>=0)setCaret({i:idx,o:0})}
+ requestAnimationFrame(function(){reflow(true);focusP(n);var page=pageOf(n);$("sc").scrollTo({top:pa.offsetTop+(page-1)*GEO.step-16,behavior:"smooth"});pagesPane()})}
+function goPage(k){var g=GEO,idx=-1;[].some.call(pa.children,function(p,i){if(p.dataset.t!="pb"&&Math.floor((p.offsetTop+2)/g.step)==k){idx=i;return true}});
+ $("sc").scrollTo({top:pa.offsetTop+k*g.step-16,behavior:"smooth"});if(idx>=0)setCaret({i:idx,o:0})}
 function pagesPane(){if(ST.pane!="pgs")return;var pb=$("pb");if(ST.kind!="script"){pb.innerHTML='<div class="mute">页面只在“剧本正文”中使用。</div>';return}
  var g=GEO,n=ST.pages||1,pg=[],cp=curP(),cur=cp?pageOf(cp)-1:-1,i;for(i=0;i<n;i++)pg.push({t:"",s:[],f:0});
- [].forEach.call(pa.children,function(p){if(p.dataset.t=="pb")return;var k=Math.min(n-1,pageIndexOf(p)),o=pg[k],tx=p.textContent.trim();if(!o.t&&tx)o.t=tx;if(p.dataset.n)o.s.push(+p.dataset.n);var pr=p.getBoundingClientRect(),ar=pa.getBoundingClientRect(),b=pr.bottom-ar.top-k*g.step-g.PT;if(b>o.f)o.f=b});
+ [].forEach.call(pa.children,function(p){if(p.dataset.t=="pb")return;var k=Math.min(n-1,Math.max(0,Math.floor((p.offsetTop+2)/g.step))),o=pg[k],tx=p.textContent.trim();if(!o.t&&tx)o.t=tx;if(p.dataset.n)o.s.push(+p.dataset.n);var b=p.offsetTop+p.offsetHeight-k*g.step-g.PT;if(b>o.f)o.f=b});
  var estimate=["电影","短片","电视剧","网络剧","网络微短剧","动画"].indexOf(ST.proj.type)>=0?"按行业惯例 1 页 ≈ 1 分钟估算。":"分页用于整理稿件版式，不代表固定时长。";var h='<div class="acts"><button class="btn pri" id="pgadd">＋ 末尾添加新页</button><button class="btn" id="pgbrk" title="⌘/Ctrl+Shift+Enter">在光标处分页</button></div><div class="mute" style="font-size:12px;margin:0 0 12px">页面按 A4 排版自动计算，'+estimate+'需要强制换页时插入分页符。</div>';
  pg.forEach(function(o,k){var f=Math.round(Math.max(0,Math.min(1,o.f/g.cw))*100),sc=o.s.length?SCRIPT_ACTIVE.segmentLabel+" "+o.s[0]+(o.s.length>1?"–"+o.s[o.s.length-1]:""):"续";h+='<button class="pgr'+(k==cur?" cur":"")+'" data-pg="'+k+'"><i>'+(k+1)+'</i><span><b>'+(esc(o.t.slice(0,26))||"空白页")+'</b><small>'+sc+' · 已用 '+f+'%</small></span><em style="--f:'+f+'%"></em></button>'});
  pb.innerHTML=h}
