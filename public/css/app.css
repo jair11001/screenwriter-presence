@@ -931,7 +931,7 @@ input.in[list],select.in{appearance:none;-webkit-appearance:none;color:var(--tx)
 .sb-drop-placeholder.sb-drop-active{border-style:solid;background:rgba(223,184,94,.1);box-shadow:inset 0 0 0 1px rgba(223,184,94,.2)}
 .sb-empty{padding:36px 12px;text-align:center;color:var(--mute);border-top:1px solid var(--line2)}
 @media(max-width:900px){.sb-cards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.sb-head{gap:12px;flex-wrap:wrap}.sb-head>div:nth-child(2){min-width:0}.sb-head h1{font-size:var(--font-size-4xl);white-space:nowrap}.sb-work-head{align-items:flex-start;flex-direction:column}.sb-work-actions{width:100%;flex-wrap:wrap}.sb-work-actions .btn{flex:1;width:auto;min-width:calc(50% - 8px)}.sb-status{margin-left:auto}.sb-shot{padding:14px;gap:13px}}
+@media(max-width:760px){.sb-head{gap:12px;flex-wrap:wrap}.sb-head>div:nth-child(2){min-width:0}.sb-head h1{font-size:var(--font-size-4xl);white-space:nowrap}#s-storyboard .sb-work-head{align-items:flex-start;flex-direction:column;width:100%;gap:12px;margin:0 0 14px;padding:14px;border:1px solid var(--line2);border-radius:9px;background:var(--material-card-surface);box-shadow:inset 0 1px 0 var(--material-edge-highlight),0 8px 22px rgba(0,0,0,.14)}#s-storyboard .sb-work-head>div{min-width:0;width:100%}#s-storyboard .sb-work-head h2{font-size:var(--font-size-2xl)}#s-storyboard .sb-work-actions{width:100%;flex-wrap:wrap;gap:7px}#s-storyboard .sb-work-actions .btn{flex:1 1 calc(50% - 7px);width:auto;min-width:0}.sb-status{margin-left:auto}.sb-shot{padding:14px;gap:13px}}
 /* Native scrolling without visible scrollbar tracks */
 @media(max-width:1000px){#s-edit .side .storyboard-nav{min-width:180px;max-width:240px}}
 html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style:none!important}
@@ -1575,7 +1575,9 @@ body.app-boot #skin-switch{display:none}
  #s-production .wb-data-table tr:not(.wb-guidance-row){display:grid;box-sizing:border-box;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:100%;min-width:0;}
  #s-production .wb-data-table tr:not(.wb-guidance-row)>td{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
  #s-production .wb-data-table tr:not(.wb-guidance-row)>td .in{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
- #s-production .wb-data-table tr.wb-guidance-row{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+ #s-production .wb-data-table tr.wb-guidance-row{display:none!important}
+ #s-production .wb-meta-grid input[type="date"],#s-production .wb-data-table input[type="date"]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:var(--font-size-sm);padding-inline:8px}
+ #s-production .wb-remove-row{font:500 var(--font-size-sm)/1.4 var(--sans);white-space:nowrap}
 }
 
 /* Login, archive and achievement responsive architecture */
@@ -1643,7 +1645,7 @@ body.app-boot #skin-switch{display:none}
  #s-festivals .festival-film-grid{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:10px}
  #s-festivals .festival-film{width:100%;max-width:none;margin:0;padding:13px 12px}
  #s-festivals .festival-film h4{font-size:var(--font-size-body-lg);line-height:1.45}
- #s-festivals .festival-film-credits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+ #s-festivals .festival-film-credits{grid-template-columns:minmax(0,1fr);gap:8px 0}
  #s-festivals #s-festivals .festival-film-credits dd{font-size:var(--font-size-md);line-height:1.55}
  #s-festivals .festival-film-synopsis{font-size:var(--font-size-md);line-height:1.7}
  #s-festivals .festival-other-awards article{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
@@ -1972,6 +1974,9 @@ html[data-skin="dark"] #s-edit .pb .pgr.cur{border-color:var(--gold);background:
 #workspace-rail button.on .nav-icon{
   color:var(--navigation-selected-icon);
   opacity:1;
+}
+@media(max-width:760px){
+ #workspace-rail button.on,#workspace-rail button.on:hover{border-left:1px solid var(--navigation-selected-border);border-top:2px solid var(--selected-bar)}
 }
 
 /* Selectable cards expose a real state hook; expanded library cards use native open state. */
