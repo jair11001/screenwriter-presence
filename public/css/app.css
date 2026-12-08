@@ -690,6 +690,10 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 button.admin-metric{display:block;width:100%;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:border-color .18s ease,background .18s ease}
 button.admin-metric:hover,button.admin-metric:focus-visible{border-color:var(--gold);background:rgba(223,184,94,.07)}
 .admin-metric .admin-metric-hint{display:block;margin-top:8px;color:var(--gold2);font-size:var(--font-size-xs)}
+.admin-database-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:4px}
+.admin-database-summary>div{min-width:0;display:grid;gap:4px;padding:12px;border:1px solid var(--component-card-border);border-radius:5px;background:var(--material-subcard-surface)}
+.admin-database-summary span{color:var(--mute);font-size:var(--font-size-xs)}
+.admin-database-summary b{color:var(--gold2);font-size:var(--font-size-lg);font-weight:600;overflow-wrap:anywhere}
 .admin-detail-content{max-height:min(62vh,680px);overflow:auto;display:grid;gap:8px}
 .admin-detail-total{margin:0 0 4px;color:var(--mute);font-size:var(--font-size-sm)}
 .admin-detail-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;padding:12px;border:1px solid var(--line2);border-radius:5px;background:var(--panel)}

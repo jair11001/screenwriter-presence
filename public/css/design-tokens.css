@@ -219,6 +219,11 @@
   --selected-text:#0C0A07;
   --selected-bar:#F0BC65;
   --selected-bar-glow:0 0 10px rgba(240,188,101,.34);
+  --navigation-selected-bg:linear-gradient(112deg,rgba(240,188,101,.20) 0%,rgba(196,132,54,.13) 58%,rgba(255,255,255,.045) 100%),linear-gradient(180deg,rgba(43,39,34,.94),rgba(22,23,28,.94));
+  --navigation-selected-text:#F5EBDD;
+  --navigation-selected-icon:#FBD795;
+  --navigation-selected-border:rgba(240,188,101,.38);
+  --navigation-selected-shadow:inset 0 1px 0 rgba(255,244,218,.14),0 7px 18px rgba(0,0,0,.22),0 0 0 1px rgba(240,188,101,.06);
   --material-subcard-surface:linear-gradient(180deg,rgba(29,30,36,.76) 0%,rgba(15,16,20,.72) 100%);
   --material-card-selected-surface:linear-gradient(135deg,rgba(113,58,22,.13),rgba(221,144,50,.055));
   --material-card-texture:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
@@ -267,6 +272,11 @@
   --selected-text:#14100A;
   --selected-bar:#B47418;
   --selected-bar-glow:0 0 8px rgba(180,116,24,.22);
+  --navigation-selected-bg:linear-gradient(112deg,rgba(255,255,255,.96) 0%,rgba(250,241,225,.94) 58%,rgba(241,229,207,.88) 100%);
+  --navigation-selected-text:#49351D;
+  --navigation-selected-icon:#8D5814;
+  --navigation-selected-border:rgba(157,105,39,.34);
+  --navigation-selected-shadow:inset 0 1px 0 rgba(255,255,255,.94),0 5px 14px rgba(77,59,35,.10),0 0 0 1px rgba(157,105,39,.05);
   --color-canvas:#EFF1F5;
   --color-canvas-raised:#E4E8EE;
   --color-surface:rgba(250,251,253,.78);
