@@ -2206,6 +2206,7 @@ body.ending #kaichang-intro .hud{opacity:0;pointer-events:none}
  #s-festivals .festival-edition-host .festival-edition .festival-work-grid{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;box-sizing:border-box;width:100%;max-width:100%;min-width:0}
  #s-festivals .festival-edition-host .festival-edition .festival-work-grid>.festival-work{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:0}
  #s-festivals .festival-edition-host .festival-edition .festival-work-grid>.festival-work>p{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+ #s-production .production-workspace .wb-meta-field>.wb-date{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:42px;min-height:42px;margin:0;padding:0 6px;line-height:normal;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
  #s-production .production-workspace .wb-data-table td input.wb-date{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:38px;min-height:38px;margin:0;padding:0 6px;line-height:normal;direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
  #s-production .production-workspace .wb-date::-webkit-date-and-time-value{display:inline-flex;justify-content:flex-start;min-height:1.4em;width:100%;margin:0;padding:0;text-align:left}
  #s-production .production-workspace .wb-date::-webkit-datetime-edit{display:flex;align-items:center;justify-content:flex-start;padding:0;text-align:left}
