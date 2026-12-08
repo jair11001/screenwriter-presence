@@ -4,8 +4,9 @@ import { readFile } from 'node:fs/promises'
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 assert.ok(css.trim(), 'the canonical stylesheet must not be empty')
 const tokenRules = parseRules(css.replace(/\/\*[\s\S]*?\*\//g, ''))
-assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="light"], :root[data-theme="light"]'), 'light theme tokens must be a top-level root rule')
-assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="dark"], :root[data-theme="dark"]'), 'dark theme tokens must be a top-level root rule')
+const hasTopLevelThemeRoot = theme => tokenRules.some(rule => rule.context === 'root' && rule.selector.split(',').map(selector => selector.trim()).includes(`:root[data-skin="${theme}"]`) && rule.selector.split(',').map(selector => selector.trim()).includes(`:root[data-theme="${theme}"]`))
+assert.ok(hasTopLevelThemeRoot('light'), 'light theme tokens must be a top-level root rule')
+assert.ok(hasTopLevelThemeRoot('dark'), 'dark theme tokens must be a top-level root rule')
 assert.ok(tokenRules.every(rule => !rule.context.includes(':root[data-skin')), 'theme selectors must not be nested inside the base root declaration')
 assert.ok(!/\[class\*=/i.test(css), 'shared adapters must not target arbitrary class-name substrings')
 for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
