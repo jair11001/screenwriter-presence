@@ -7,11 +7,12 @@
 
 
 export function start(onComplete) {
-    // 预留 80 张海报槽位：./kaichang/kaichang-1.webp ~ ./kaichang/kaichang-80.webp
+    // 真实资源清单由构建阶段注入；不创建占位槽位，也不循环复用海报。
     const POSTER_SLOT_PATHS = __POSTER_SLOT_PATHS__;
 
-    const MIN_CONCURRENT = 22;
-    const MAX_CONCURRENT = 30;
+    // 至少 30 张真实海报同时参与银幕空间流动；峰值扩展到 38 张。
+    const MIN_CONCURRENT = 30;
+    const MAX_CONCURRENT = 38;
     const BASE_H = 1.72;
     const BASE_W = 1.15;
     const SURGE_WINDOW = 3.0;
@@ -736,7 +737,7 @@ export function start(onComplete) {
       spawnIdx = 0;
       spawnCooldown = 0;
 
-      const initialN = Math.min(Math.max(24, MIN_CONCURRENT), posters.length);
+      const initialN = Math.min(MIN_CONCURRENT, posters.length);
       for (let k = 0; k < initialN; k++) {
         const p = posters[posterOrder[k]];
         const frac = k / initialN;
@@ -754,7 +755,7 @@ export function start(onComplete) {
       spawnIdx = initialN % Math.max(1, posters.length);
     }
 
-    // 预留 80 张海报槽位并初始化
+    // 按仓库中的真实海报资源清单建立纹理池并初始化
     buildPosterPool(
       POSTER_SLOT_PATHS.map((url) => ({ url }))
     );

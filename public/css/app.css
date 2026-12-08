@@ -202,7 +202,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 
 /* v4 · 场次编号 / 真分页 / 页面管理 */
 .scroll{scrollbar-gutter:stable}
-.paper.script{width:min(41.82em,100%);max-width:100%;min-width:0;min-height:0;padding:clamp(24px,5em,80px) clamp(14px,5vw,84px) clamp(28px,4.6em,76px);margin:0 auto;background-color:transparent;background-image:repeating-linear-gradient(to bottom,#f4f2e9 0,var(--screen) var(--a4-page-height,1200px),transparent var(--a4-page-height,1200px),transparent var(--a4-page-step,1290px));background-repeat:repeat-y;background-position:0 0;box-shadow:none;font:300 var(--fs,16.5px)/2.05 var(--serif);overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict;z-index:1;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .4s var(--ease)}
+.paper.script{width:min(41.82em,100%);max-width:100%;min-width:0;min-height:0;padding:clamp(24px,5em,80px) clamp(14px,5vw,84px) clamp(28px,4.6em,76px);margin:0 auto;background:transparent!important;background-image:none!important;box-shadow:none;font:300 var(--fs,16.5px)/2.05 var(--serif);overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict;position:relative;z-index:1;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .4s var(--ease)}
 .paper.script p{position:relative;margin:.36em 0 0}
 @media(max-width:760px){
  .registration-consent{font-size:var(--font-size-xs);line-height:1.3;white-space:nowrap}.registration-consent-label{grid-template-columns:12px minmax(0,1fr);gap:5px;white-space:nowrap}.registration-consent-label input{width:12px;height:12px;margin-top:1px}.registration-consent-label span{font-size:var(--font-size-xs);white-space:nowrap;letter-spacing:-.35px}
@@ -222,7 +222,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .paper.script p[data-t=pb]::after{content:"分页 · 点击移除";position:absolute;right:0;top:.55em;font:400 .6em/1 var(--sans);letter-spacing:.14em;padding:.6em 1.1em;border-radius:99px;color:var(--color-signal);background:rgba(211,32,39,.08);cursor:pointer;opacity:.65;transition:opacity .25s}
 .paper.script p[data-t=pb]:hover::after{opacity:1}
 #pgs{position:absolute;z-index:0;pointer-events:none;font-size:var(--fs,16.5px);transition:opacity .4s var(--ease)}#pgs.cut{opacity:0}
-.sheet{position:absolute;left:0;right:0;border:1px solid rgba(125,104,72,.18);border-radius:2px;background:linear-gradient(180deg,#f4f2e9,var(--screen) 60%);box-shadow:0 18px 40px rgba(0,0,0,.22),0 3px 9px rgba(0,0,0,.12);animation:ent .7s var(--ease) both}
+#pgs .sheet{position:absolute;left:0;right:0;box-sizing:border-box;border:1px solid rgba(125,104,72,.22);border-radius:2px;background:linear-gradient(180deg,#f7f5ed 0%,#f4f2e9 58%,var(--screen) 100%);box-shadow:0 18px 40px rgba(0,0,0,.22),0 3px 9px rgba(0,0,0,.12);animation:ent .7s var(--ease) both}
 .sheet .ph,.sheet .pn{position:absolute;color:#9a9684;font-family:var(--sans);user-select:none}
 .sheet .ph{left:8.2em;top:3.3em;font-size:.62em;letter-spacing:.22em;max-width:55%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sheet .pn{right:5.8em;bottom:3.2em;top:auto;font:400 .82em/1 var(--serif);letter-spacing:0;font-variant-numeric:tabular-nums}
