@@ -162,13 +162,14 @@ for (const rule of rules) {
   }
 }
 
-const [uiMarkup, platformScript, workbenchModule, achievementsModule, storyboardModule, appSource] = await Promise.all([
+const [uiMarkup, platformScript, workbenchModule, achievementsModule, storyboardModule, appSource, kaichangRuntimeSource] = await Promise.all([
   readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8'),
   readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8'),
   readFile(new URL('../src/modules/workbench.js', import.meta.url), 'utf8'),
   readFile(new URL('../src/modules/achievements.js', import.meta.url), 'utf8'),
   readFile(new URL('../src/modules/storyboard.js', import.meta.url), 'utf8'),
   readFile(new URL('../public/js/app.js', import.meta.url), 'utf8'),
+  readFile(new URL('../src/kaichang-runtime.js', import.meta.url), 'utf8'),
 ])
 let uiScript = appSource
 for (const [marker, moduleSource] of [
