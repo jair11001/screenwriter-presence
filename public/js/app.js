@@ -1079,13 +1079,22 @@ function openAdminMetricDetail(section){
   revisions:{title:"历史版本明细",unit:"份",fields:[["版本名称","version_label"],["版本序号","revision_number"],["材料名称","material_title"],["所属项目","project_title"],["账户邮箱","owner_email"],["保存时间","created_at"]]},
   workbench:{title:"工作区数据明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["数据大小","payload_bytes"],["最近更新","updated_at"]]},
   snapshots:{title:"工作区历史快照明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["版本序号","revision_number"],["数据大小","payload_bytes"],["保存时间","created_at"],["到期时间","expires_at"]]},
-  database:{title:"数据库占用明细",unit:"张表",fields:[["数据表","table_name"],["估算行数","estimated_rows"],["数据表大小","table_bytes"],["索引大小","index_bytes"],["合计占用","total_bytes"]]}
+  database:{title:"数据库占用明细",unit:"张表",fields:[["Schema","schema_name"],["数据表","table_name"],["估算行数","estimated_rows"],["数据页大小","table_bytes"],["索引大小","index_bytes"],["TOAST / 大字段","toast_bytes"],["合计占用","total_bytes"]]}
  };
  var definition=definitions[section];if(!definition)return;
- modal('<h3>'+definition.title+'</h3><p class="library-note">只读数据明细。为控制查询与页面负担，最多展示最近100条记录；此处不提供编辑、删除或账户操作。</p><div id="admin-detail-content" class="admin-detail-content">正在读取数据…</div>');
+ modal('<h3>'+definition.title+'</h3><p class="library-note">'+(section==="database"?"数据库总占用包含所有用户数据表、索引、TOAST 大字段存储，以及系统目录和数据库内部开销；各表明细用于定位主要占用，不应把正文净估算重复相加。行数为 PostgreSQL 统计估值。":"只读数据明细。为控制查询与页面负担，最多展示最近100条记录；此处不提供编辑、删除或账户操作。")+'</p><div id="admin-detail-content" class="admin-detail-content">正在读取数据…</div>');
  A().admin.details(section).then(function(data){
   var root=$("admin-detail-content");if(!root)return;
   var items=Array.isArray(data.items)?data.items:[];
+  if(section==="database"){
+   var overview=data.databaseOverview||{},databaseBytes=Number(overview.databaseBytes||0),userTablesBytes=Number(overview.userTablesBytes||0);
+   var summaryHtml='<div class="admin-database-summary">'+[
+    ["整个数据库",databaseBytes],["用户数据表合计（含索引及 TOAST）",userTablesBytes],["其他数据库开销",Number(overview.otherBytes||0)]
+   ].map(function(row){return'<div><span>'+row[0]+'</span><b>'+formatBytes(row[1])+'</b></div>'}).join("")+'<div><span>用户数据表数量</span><b>'+Number(overview.userTableCount||0).toLocaleString("zh-CN")+' 张</b></div></div>';
+   var rowsHtml=items.length?items.map(function(item){return'<article class="admin-detail-row">'+definition.fields.map(function(field){return'<div><span>'+field[0]+'</span><b>'+esc(adminDetailValue(item[field[1]],field[1]))+'</b></div>'}).join("")+'</article>'}).join(""):'<p class="library-note">当前没有可展示的用户数据表。</p>';
+   root.innerHTML=summaryHtml+'<p class="admin-detail-total">共 '+Number(data.total||items.length).toLocaleString("zh-CN")+' 张用户数据表'+(data.hasMore?'，以下为占用最大的前50张':'')+'；TOAST 是 PostgreSQL 用于存放超大字段的内部存储。</p>'+rowsHtml;
+   return;
+  }
   if(!items.length){root.innerHTML='<p class="library-note">当前没有可展示的记录。</p>';return}
   root.innerHTML='<p class="admin-detail-total">共 '+Number(data.total||items.length).toLocaleString("zh-CN")+' '+definition.unit+(data.hasMore?'，以下为最近100条':'')+'</p>'+
    items.map(function(item){return'<article class="admin-detail-row">'+definition.fields.map(function(field){return'<div><span>'+field[0]+'</span><b>'+esc(adminDetailValue(item[field[1]],field[1]))+'</b></div>'}).join("")+'</article>'}).join("");
