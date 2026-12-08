@@ -1155,7 +1155,7 @@ export function start(onComplete) {
 
         const prevY = p.streamY;
         const nextRawY = p.streamY + dt * p.riseRate * flowSpeed;
-        if (p.transitionState !== 'exiting' && flowSpeed > 0 && nextRawY > STREAM_TOP_Y) {
+        if (p.transitionState !== 'exiting' && flowSpeed > 0 && nextRawY > STREAM_TOP_Y + BASE_H * p.baseScale * 0.5) {
           p.transitionState = 'exiting';
           p.transitionElapsed = 0;
           p.transitionOpacity = 1;
@@ -1200,7 +1200,7 @@ export function start(onComplete) {
             p.mat.depthWrite = true;
           }
         } else if (p.transitionState === 'entering') {
-          if (p.streamY >= STREAM_BOTTOM_Y) {
+          if (p.streamY >= STREAM_BOTTOM_Y - BASE_H * p.baseScale * 0.5) {
             p.transitionElapsed = Math.min(POSTER_TRANSITION_DURATION, p.transitionElapsed + dt);
             const enterT = p.transitionElapsed / POSTER_TRANSITION_DURATION;
             p.transitionOpacity = enterT * enterT * enterT * (enterT * (enterT * 6.0 - 15.0) + 10.0);
