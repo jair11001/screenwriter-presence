@@ -1277,13 +1277,14 @@ function insertBreak(){if(ST.kind!="script")return;var p=curP()||pa.lastElementC
  else if(o>=L){p.after(b);n=mkP("","");b.after(n)}
  else{n=split(p,p.dataset.t||"");n.before(b)}
  fixDoc();record(false);dirty();focusP(n);toast("已在此处分页")}
+function scrollToPage(k,behavior){var sc=$("sc"),sr=sc.getBoundingClientRect(),pr=pa.getBoundingClientRect(),top=sc.scrollTop+(pr.top-sr.top)+(k-1)*GEO.step-16;sc.scrollTo({top:Math.max(0,top),behavior:behavior||"smooth"})}
 function addPageEnd(){if(ST.kind!="script")return;var last=pa.lastElementChild,b,n;
  if(last&&last.dataset.t=="pb"){b=last;n=mkP("","");b.after(n)}
  else{b=newPb();n=mkP("","");if(last&&!last.textContent.trim())last.replaceWith(b);else if(last)last.after(b);else pa.appendChild(b);b.after(n)}
  fixDoc();record(false);dirty();
- requestAnimationFrame(function(){reflow(true);focusP(n);var page=pageOf(n);$("sc").scrollTo({top:pa.offsetTop+(page-1)*GEO.step-16,behavior:"smooth"});pagesPane()})}
+ requestAnimationFrame(function(){reflow(true);focusP(n);var page=pageOf(n);scrollToPage(page,"smooth");pagesPane()})}
 function goPage(k){var g=GEO,idx=-1;[].some.call(pa.children,function(p,i){if(p.dataset.t!="pb"&&Math.floor((p.offsetTop+2)/g.step)==k){idx=i;return true}});
- $("sc").scrollTo({top:pa.offsetTop+k*g.step-16,behavior:"smooth"});if(idx>=0)setCaret({i:idx,o:0})}
+ scrollToPage(k,"smooth");if(idx>=0)setCaret({i:idx,o:0})}
 function pagesPane(){if(ST.pane!="pgs")return;var pb=$("pb");if(ST.kind!="script"){pb.innerHTML='<div class="mute">页面只在“剧本正文”中使用。</div>';return}
  var g=GEO,n=ST.pages||1,pg=[],cp=curP(),cur=cp?pageOf(cp)-1:-1,i;for(i=0;i<n;i++)pg.push({t:"",s:[],f:0});
  [].forEach.call(pa.children,function(p){if(p.dataset.t=="pb")return;var k=Math.min(n-1,Math.max(0,Math.floor((p.offsetTop+2)/g.step))),o=pg[k],tx=p.textContent.trim();if(!o.t&&tx)o.t=tx;if(p.dataset.n)o.s.push(+p.dataset.n);var b=p.offsetTop+p.offsetHeight-k*g.step-g.PT;if(b>o.f)o.f=b});
