@@ -732,7 +732,7 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .resource-panel-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:7px;margin:4px 0 16px}
 .resource-panel-head>b{order:1;font:500 var(--font-size-2xl) var(--serif);letter-spacing:.1em}
 .resource-panel-head>span{order:2;margin:0}
-.resource-panel-head>p{margin:0;color:var(--mute);font-size:var(--font-size-md);line-height:1.8;order:3;flex:0 0 100%}.lst.rows{counter-reset:s;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 12px;scrollbar-width:thin} .shot-row{position:relative;display:grid;grid-template-columns:52px 58px 70px 78px minmax(180px,2fr) 76px 88px minmax(100px,1fr);grid-auto-flow:row;gap:8px;align-items:center;min-width:980px;padding:10px 36px 10px 42px;border:1px solid var(--line2);border-left:2px solid var(--gold);border-radius:4px;background:rgba(255,255,255,.018);transition:border-color .18s,background .18s,opacity .18s}
+.resource-panel-head>p{margin:0;color:var(--mute);font-size:var(--font-size-md);line-height:1.8;order:3;flex:0 0 100%}.lst.rows{counter-reset:s;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 2px 12px} .shot-row{position:relative;display:grid;grid-template-columns:52px 58px 70px 78px minmax(180px,2fr) 76px 88px minmax(100px,1fr);grid-auto-flow:row;gap:8px;align-items:center;min-width:980px;padding:10px 36px 10px 42px;border:1px solid var(--line2);border-left:2px solid var(--gold);border-radius:4px;background:rgba(255,255,255,.018);transition:border-color .18s,background .18s,opacity .18s}
 
 .shot-row .fd{min-width:0;margin:0}
 .shot-row .fd label{display:block;white-space:nowrap;font-size:var(--font-size-xs);letter-spacing:.04em;color:var(--mute);margin-bottom:5px}
@@ -1239,7 +1239,7 @@ button.admin-metric:hover,button.admin-metric:focus-visible{border-color:var(--g
 .festival-work-top b{font:500 var(--font-size-body-lg) var(--serif);line-height:1.5}
 .festival-work>p{display:block;box-sizing:border-box;width:100%;max-width:none;min-width:0;margin:8px 0;color:var(--mute);font-size:var(--font-size-sm);line-height:1.6}
 .festival-work>p span{display:block;margin:0 0 3px;color:var(--tx)}
-.festival-work-summary{display:block;min-height:28px}
+.festival-work-summary{min-height:28px}
 .festival-work>a{display:inline-block;margin-top:6px;color:var(--gold2);font-size:var(--font-size-xs)}
 .pitch-material-card footer b.under{color:var(--color-warning)}
 @media(max-width:760px){.festival-work-grid{grid-template-columns:1fr}}
