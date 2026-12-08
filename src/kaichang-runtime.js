@@ -1154,7 +1154,9 @@ export function start(onComplete) {
 
         const prevY = p.streamY;
         const nextRawY = p.streamY + dt * p.riseRate * flowSpeed;
-        if (flowSpeed > 0 && nextRawY > STREAM_TOP_Y) {
+        const crossedExitBoundary = (flowSpeed > 0 && nextRawY > STREAM_TOP_Y)
+          || (flowSpeed < 0 && nextRawY < STREAM_BOTTOM_Y);
+        if (crossedExitBoundary) {
           p.active = false;
           p.mesh.visible = false;
           p.mat.uniforms.uOpacity.value = 0;
@@ -1164,9 +1166,6 @@ export function start(onComplete) {
             sharedUniforms.uFocusId.value = -1.0;
           }
           continue;
-        } else if (nextRawY < STREAM_BOTTOM_Y) {
-          p.streamY = STREAM_TOP_Y - ((STREAM_TOP_Y - nextRawY) % STREAM_SPAN_Y);
-          p.angle -= 0.35 * p.lane;
         } else {
           p.streamY = nextRawY;
         }
