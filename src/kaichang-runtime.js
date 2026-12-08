@@ -15,6 +15,8 @@ export function start(onComplete) {
     const MAX_CONCURRENT = 40;
     const POSTER_TRANSITION_DURATION = 0.5;
     const POSTER_ENTRY_BUFFER = 1.35;
+    const POSTER_REFILL_COOLDOWN = 0.28;
+    const POSTER_RECOVERY_COOLDOWN = 0.06;
     const BASE_H = 1.72;
     const BASE_W = 1.15;
     const SURGE_WINDOW = 3.0;
@@ -696,11 +698,17 @@ export function start(onComplete) {
       spawnCooldown -= dt * (0.9 + Math.abs(flowSpeed) * 0.45);
       const maxN = Math.min(MAX_CONCURRENT, posters.length);
       const count = activePostersCount();
+      const recoveryMode = count < Math.min(MIN_CONCURRENT + 3, maxN);
 
-      // 每个补位周期只从下方接入一张，避免缺额时多张海报同时堆在入口。
+      // 正常状态沿用 0.28 秒逐张补位；低于 38 张时逐张加速补位，守住 35 张活动下限。
+      if (recoveryMode && spawnCooldown > POSTER_RECOVERY_COOLDOWN) {
+        spawnCooldown = POSTER_RECOVERY_COOLDOWN;
+      }
       if (count < maxN && spawnCooldown <= 0) {
         const spawned = spawnFromBottom();
-        if (spawned) spawnCooldown = 0.28;
+        if (spawned) {
+          spawnCooldown = recoveryMode ? POSTER_RECOVERY_COOLDOWN : POSTER_REFILL_COOLDOWN;
+        }
       }
     }
 
