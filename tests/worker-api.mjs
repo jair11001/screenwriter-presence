@@ -526,6 +526,10 @@ const wbPut=await app.request('/api/workbench-tools/production',{method:'PUT',he
 assert.equal(wbPut.status,200)
 assert.deepEqual(JSON.parse(workbenchWrite.values[2]),wbPayload)
 assert.ok(workbenchWrite.query.includes('on conflict(user_id,tool_key) do update'),'workbench saves must upsert per-user module state')
+const wbConcurrent=await app.request('/api/workbench-tools/production',{method:'PUT',headers:authHeaders,body:JSON.stringify({payload:wbPayload,expectedUpdatedAt:updatedAt})},{...envBase,__testSql:workbenchSql})
+assert.equal(wbConcurrent.status,200,'workbench writes with a matching updatedAt must succeed')
+assert.ok(workbenchWrite.query.includes('workbench_tool_data.updated_at='),'workbench writes must compare the loaded version before replacing a snapshot')
+
 const achievementRead=await app.request('/api/workbench-tools/achievements',{headers:authHeaders},{...envBase,__testSql:workbenchSql})
 assert.equal(achievementRead.status,200)
 const achievementPayload={records:{'golden-rooster':{edition:'第三十九届',category:'最佳导演',work:'《测试作品》',creator:'导演—影片名'}}}
