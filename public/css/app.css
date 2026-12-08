@@ -1813,8 +1813,8 @@ body.app-boot #skin-switch{display:none}
  .project-card .pj{height:78px;min-height:78px;padding:9px 36px 9px 10px;gap:3px}
  .project-card .pj b{font-size:var(--font-size-sm);line-height:1.35}
  .project-card .pj .tag,.project-card .pj .mute{font-size:var(--font-size-2xs)}
- .project-delete{display:grid;place-items:center;box-sizing:border-box;opacity:1;right:6px;top:6px;width:20px;height:20px;min-width:20px;padding:0;font:500 14px/1 var(--sans);text-align:center}
-  .x,.shot-row .x{display:grid;place-items:center;box-sizing:border-box;right:7px;top:7px;width:20px;height:20px;min-width:20px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--material-rail-surface);font:500 14px/1 var(--sans);text-align:center;opacity:1}
+ .project-delete{display:grid;place-items:center;box-sizing:border-box;opacity:1;right:6px;top:6px;width:20px;height:20px;min-width:20px;padding:0;font:500 var(--font-size-sm)/1 var(--sans);text-align:center}
+  .x,.shot-row .x{display:grid;place-items:center;box-sizing:border-box;right:7px;top:7px;width:20px;height:20px;min-width:20px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--material-rail-surface);font:500 var(--font-size-sm)/1 var(--sans);text-align:center;opacity:1}
  .film-knowledge-entry{padding:0 10px}
  .film-knowledge-entry>summary{min-height:44px;gap:9px}
  .film-knowledge-entry .library-card-main{gap:3px 8px}
