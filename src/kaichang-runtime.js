@@ -1182,7 +1182,7 @@ export function start(onComplete) {
             }
             continue;
           }
-        } else if (nextRawY < STREAM_BOTTOM_Y) {
+        } else if (nextRawY < STREAM_BOTTOM_Y && flowSpeed < 0) {
           p.streamY = STREAM_TOP_Y - ((STREAM_TOP_Y - nextRawY) % STREAM_SPAN_Y);
           p.angle -= 0.35 * p.lane;
         } else {
