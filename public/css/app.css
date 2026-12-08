@@ -777,10 +777,8 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 .paper.script p[data-n]::after{left:100%;margin-left:1.4em}
 .paper.script[data-format="纪录片"] p[data-t=c],.paper.script[data-format="综艺"] p[data-t=c],.paper.script[data-format="Vlog"] p[data-t=c],.paper.script[data-format="广告短片"] p[data-t=c]{text-align:left;letter-spacing:normal;margin-top:.36em}
 .paper.script[data-format="纪录片"] p[data-t=d],.paper.script[data-format="综艺"] p[data-t=d],.paper.script[data-format="Vlog"] p[data-t=d],.paper.script[data-format="广告短片"] p[data-t=d]{text-align:left;padding-left:0;padding-right:0}
-.paper.script p[data-t=pb]{min-height:0;height:0;margin:0;border-top:1px dashed rgba(143,29,29,.3);user-select:none;-webkit-user-select:none}
-.paper.script p[data-t=pb]::before{content:none!important}
-.paper.script p[data-t=pb]::after{content:"分页 · 点击移除";position:absolute;right:0;top:.55em;font:400 .6em/1 var(--sans);letter-spacing:.14em;padding:.6em 1.1em;border-radius:99px;color:var(--color-signal);background:rgba(211,32,39,.08);cursor:pointer;opacity:.65;transition:opacity .25s}
-.paper.script p[data-t=pb]:hover::after{opacity:1}
+.paper.script p[data-t=pb]{min-height:0;height:0;margin:0;border:0;user-select:none;-webkit-user-select:none}
+.paper.script p[data-t=pb]::before,.paper.script p[data-t=pb]::after{content:none!important;display:none!important}
 #pgs{position:absolute;inset:0 auto auto 0;width:100%;z-index:0;pointer-events:none;font-size:var(--fs,16.5px);transition:opacity .4s var(--ease)}#pgs.cut{opacity:0}
 #pgs .sheet{position:absolute;left:0;right:0;display:block;box-sizing:border-box;border:1px solid rgba(125,104,72,.26);border-radius:2px;background:var(--material-archive-paper);box-shadow:0 14px 32px rgba(0,0,0,.20),0 2px 7px rgba(0,0,0,.12)}
 .sheet .ph,.sheet .pn{position:absolute;color:#9a9684;font-family:var(--sans);user-select:none}
@@ -1736,7 +1734,7 @@ body.app-boot #skin-switch{display:none}
 
 /* Canonical project archive and film-knowledge presentation. */
 .project-archive-shell{position:relative;clear:both;display:block;width:100%;min-width:0;margin:26px 0 18px;padding:clamp(14px,1.8vw,24px);border:1px solid var(--line2);border-radius:10px;background:var(--material-card-surface);box-sizing:border-box}
-.project-archive-shell .archive-summary{margin:0 0 16px;padding:0;border-bottom:0}
+.project-archive-shell .archive-summary{display:block;margin:0 0 16px;padding:0;border:0;border-radius:0;outline:0;background:transparent;box-shadow:none;border-bottom:0}
 .archive-summary>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;min-width:0}
 .archive-summary>div>span{order:2;font:400 var(--font-size-xs) var(--sans);letter-spacing:.2em;color:var(--gold)}
 .archive-summary h2{order:1;margin:0;font:500 var(--font-size-3xl-plus) var(--serif);letter-spacing:.1em}
@@ -2004,7 +2002,7 @@ html[data-skin="dark"] #s-edit .pb .pgr.cur{border-color:var(--gold);background:
   /* Dense module cards stay translucent without multiplying GPU backdrop layers. */
 }
 :is(
- #s-home .archive-summary,#s-resources .library-category-heading,
+ #s-resources .library-category-heading,
  #s-storyboard .sb-work-head,#s-storyboard .sb-scene,#s-storyboard .sb-cell,#s-storyboard .sb-row,
  #s-production .production-toolbar,#s-production .production-sheet-switch,#s-production .wb-section,#s-production .wb-block,#s-production .wb-row,#s-production .wb-field,#s-production .wb-data-table tr,
  #s-pitch .pitch-toolbar,#s-pitch .pitch-readonly,#s-pitch .pitch-material-nav,
