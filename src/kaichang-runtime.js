@@ -697,16 +697,10 @@ export function start(onComplete) {
     function ensureConcurrentPosters(dt, flowSpeed) {
       if (!posters.length) return;
       spawnCooldown -= dt * (0.9 + Math.abs(flowSpeed) * 0.45);
-      const minN = Math.min(MIN_CONCURRENT, posters.length);
       const maxN = Math.min(MAX_CONCURRENT, posters.length);
-      let count = activePostersCount();
+      const count = activePostersCount();
 
-      while (count < minN) {
-        const spawned = spawnFromBottom((count / minN) * 2.2);
-        if (!spawned) break;
-        count++;
-      }
-
+      // 每个补位周期只从下方接入一张，避免缺额时多张海报同时堆在入口。
       if (count < maxN && spawnCooldown <= 0) {
         const spawned = spawnFromBottom(0.0);
         if (spawned) spawnCooldown = 0.28;
@@ -1160,9 +1154,7 @@ export function start(onComplete) {
 
         const prevY = p.streamY;
         const nextRawY = p.streamY + dt * p.riseRate * flowSpeed;
-        const crossedExitBoundary = (flowSpeed > 0 && nextRawY > STREAM_TOP_Y)
-          || (flowSpeed < 0 && nextRawY < STREAM_BOTTOM_Y);
-        if (crossedExitBoundary) {
+        if (flowSpeed > 0 && nextRawY > STREAM_TOP_Y) {
           p.active = false;
           p.mesh.visible = false;
           p.mat.uniforms.uOpacity.value = 0;
@@ -1172,6 +1164,9 @@ export function start(onComplete) {
             sharedUniforms.uFocusId.value = -1.0;
           }
           continue;
+        } else if (nextRawY < STREAM_BOTTOM_Y) {
+          p.streamY = STREAM_TOP_Y - ((STREAM_TOP_Y - nextRawY) % STREAM_SPAN_Y);
+          p.angle -= 0.35 * p.lane;
         } else {
           p.streamY = nextRawY;
         }
