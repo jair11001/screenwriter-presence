@@ -109,6 +109,7 @@ await Promise.all([
 await cp(resolve(root, 'public/data'), resolve(output, 'data'), { recursive: true })
 await cp(resolve(root, 'public/css'), resolve(output, 'css'), { recursive: true })
 await cp(resolve(root, 'public/js'), resolve(output, 'js'), { recursive: true })
+await writeFile(resolve(output, 'js/app.js'), applicationScript)
 await cp(resolve(root, 'public/fengmian'), resolve(output, 'fengmian'), { recursive: true })
 await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
