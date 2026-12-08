@@ -1079,20 +1079,28 @@ function openAdminMetricDetail(section){
   revisions:{title:"历史版本明细",unit:"份",fields:[["版本名称","version_label"],["版本序号","revision_number"],["材料名称","material_title"],["所属项目","project_title"],["账户邮箱","owner_email"],["保存时间","created_at"]]},
   workbench:{title:"工作区数据明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["数据大小","payload_bytes"],["最近更新","updated_at"]]},
   snapshots:{title:"工作区历史快照明细",unit:"份",fields:[["工作区","tool_key"],["账户邮箱","owner_email"],["版本序号","revision_number"],["数据大小","payload_bytes"],["保存时间","created_at"],["到期时间","expires_at"]]},
-  database:{title:"数据库占用明细",unit:"张表",fields:[["Schema","schema_name"],["数据表","table_name"],["估算行数","estimated_rows"],["数据页大小","table_bytes"],["索引大小","index_bytes"],["TOAST / 大字段","toast_bytes"],["合计占用","total_bytes"]]}
+  database:{title:"数据库物理空间账目",unit:"个关系对象",fields:[["Schema","schema_name"],["对象名称","object_name"],["对象类型","relkind"],["分类","category"],["估算行数","estimated_rows"],["主数据文件","main_bytes"],["FSM 空闲空间图","fsm_bytes"],["VM 可见性图","vm_bytes"],["INIT 初始化文件","init_bytes"],["对象合计","total_bytes"]]}
  };
  var definition=definitions[section];if(!definition)return;
- modal('<h3>'+definition.title+'</h3><p class="library-note">'+(section==="database"?"数据库总占用包含所有用户数据表、索引、TOAST 大字段存储，以及系统目录和数据库内部开销；各表明细用于定位主要占用，不应把正文净估算重复相加。行数为 PostgreSQL 统计估值。":"只读数据明细。为控制查询与页面负担，最多展示最近100条记录；此处不提供编辑、删除或账户操作。")+'</p><div id="admin-detail-content" class="admin-detail-content">正在读取数据…</div>');
+ modal('<h3>'+definition.title+'</h3><p class="library-note">'+(section==="database"?"只读物理空间审计：逐个关系对象核算主文件、FSM、VM 与 INIT 文件；普通表、索引、TOAST、序列及系统目录分别列账。索引和 TOAST 不会重复计入表对象。数据库总量与关系文件合计的差额单独显示；本页不执行删除、VACUUM、压缩或任何写入。":"只读数据明细。为控制查询与页面负担，最多展示最近100条记录；此处不提供编辑、删除或账户操作。")+'</p><div id="admin-detail-content" class="admin-detail-content">正在读取数据…</div>');
  A().admin.details(section).then(function(data){
   var root=$("admin-detail-content");if(!root)return;
   var items=Array.isArray(data.items)?data.items:[];
   if(section==="database"){
-   var overview=data.databaseOverview||{},databaseBytes=Number(overview.databaseBytes||0),userTablesBytes=Number(overview.userTablesBytes||0);
-   var summaryHtml='<div class="admin-database-summary">'+[
-    ["整个数据库",databaseBytes],["用户数据表合计（含索引及 TOAST）",userTablesBytes],["其他数据库开销",Number(overview.otherBytes||0)]
-   ].map(function(row){return'<div><span>'+row[0]+'</span><b>'+formatBytes(row[1])+'</b></div>'}).join("")+'<div><span>用户数据表数量</span><b>'+Number(overview.userTableCount||0).toLocaleString("zh-CN")+' 张</b></div></div>';
-   var rowsHtml=items.length?items.map(function(item){return'<article class="admin-detail-row">'+definition.fields.map(function(field){return'<div><span>'+field[0]+'</span><b>'+esc(adminDetailValue(item[field[1]],field[1]))+'</b></div>'}).join("")+'</article>'}).join(""):'<p class="library-note">当前没有可展示的用户数据表。</p>';
-   root.innerHTML=summaryHtml+'<p class="admin-detail-total">共 '+Number(data.total||items.length).toLocaleString("zh-CN")+' 张用户数据表'+(data.hasMore?'，以下为占用最大的前50张':'')+'；TOAST 是 PostgreSQL 用于存放超大字段的内部存储。</p>'+rowsHtml;
+   var overview=data.databaseOverview||{},databaseBytes=Number(overview.databaseBytes||0),relationBytes=Number(overview.relationBytes||0);
+   var summaryRows=[
+    ["数据库总占用（pg_database_size）",databaseBytes],
+    ["逐对象物理文件合计",relationBytes],
+    ["尚未归入关系文件的差额",Number(overview.unaccountedBytes||0)]
+   ];
+   var summaryHtml='<div class="admin-database-summary">'+summaryRows.map(function(row){return'<div><span>'+row[0]+'</span><b>'+formatBytes(row[1])+'</b></div>'}).join("")+
+    '<div><span>物理关系对象数量</span><b>'+Number(overview.relationCount||0).toLocaleString("zh-CN")+' 个</b></div></div>';
+   var categoryNames={table:"普通表 / 分区表",index:"索引",toast:"TOAST 大字段及其索引",sequence:"序列",system:"系统目录及系统对象",materialized_view:"物化视图",view:"视图（通常无物理文件）",foreign_table:"外部表",other:"其他对象"};
+   var categoryHtml='<section class="admin-db-ledger"><h4>按对象类别核算</h4>'+((overview.categoryBreakdown||[]).map(function(row){return'<div><span>'+esc(categoryNames[row.category]||row.category)+' <small>'+Number(row.objectCount||0)+' 个</small></span><b>'+formatBytes(row.bytes)+'</b></div>'}).join("")||'<p class="library-note">暂无关系对象。</p>')+'</section>';
+   var schemaHtml='<section class="admin-db-ledger"><h4>按 Schema 核算</h4>'+((overview.schemaBreakdown||[]).map(function(row){return'<div><span>'+esc(row.schema)+' <small>'+Number(row.objectCount||0)+' 个</small></span><b>'+formatBytes(row.bytes)+'</b></div>'}).join("")||'<p class="library-note">暂无 Schema 数据。</p>')+'</section>';
+   var kindNames={r:"普通表",p:"分区表",i:"索引",I:"分区索引",S:"序列",t:"TOAST 表",m:"物化视图",v:"视图",f:"外部表"};
+   var rowsHtml=items.length?items.map(function(item){return'<article class="admin-detail-row">'+definition.fields.map(function(field){var value=item[field[1]];if(field[1]==="relkind")value=kindNames[value]||value;else if(field[1]==="category")value=categoryNames[value]||value;return'<div><span>'+field[0]+'</span><b>'+esc(adminDetailValue(value,field[1]))+'</b></div>'}).join("")+'</article>'}).join(""):'<p class="library-note">没有发现占用物理文件的关系对象。</p>';
+   root.innerHTML=summaryHtml+categoryHtml+schemaHtml+'<p class="admin-detail-total">共 '+Number(data.total||items.length).toLocaleString("zh-CN")+' 个物理关系对象'+(data.hasMore?'，以下显示占用最大的前200个':'')+'。各对象按自身文件计数；索引、TOAST 表及 TOAST 索引均独立列出，不与所属主表重复相加。差额不是业务数据，代表未被 pg_class 关系文件清单覆盖的数据库级空间。</p>'+rowsHtml;
    return;
   }
   if(!items.length){root.innerHTML='<p class="library-note">当前没有可展示的记录。</p>';return}
