@@ -930,11 +930,12 @@ function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+achievementS
 function achievementSyncMetaKey(){return achievementStorageKey()+":sync"}
 function achievementBaseKey(){return achievementStorageKey()+":base"}
 function loadAchievementRecords(){var owner=achievementStorageOwner();if(ACHIEVEMENT_RECORDS_CACHE&&ACHIEVEMENT_RECORDS_CACHE_USER===owner)return ACHIEVEMENT_RECORDS_CACHE;ACHIEVEMENT_RECORDS_CACHE_USER=owner;try{ACHIEVEMENT_RECORDS_CACHE=JSON.parse(SW_STORAGE.getItem(achievementStorageKey())||"{}")||{}}catch(e){ACHIEVEMENT_RECORDS_CACHE={}}return ACHIEVEMENT_RECORDS_CACHE}
+function achievementStable(value){if(Array.isArray(value))return "["+value.map(achievementStable).join(",")+"]";if(value&&typeof value==="object")return "{"+Object.keys(value).sort().map(function(key){return JSON.stringify(key)+":"+achievementStable(value[key])}).join(",")+"}";return JSON.stringify(value)}
 function achievementRecordList(value){return Array.isArray(value)?value:value?[value]:[]}
 function achievementMergeRecords(base,local,remote){
  var merged={},keys=new Set(Object.keys(base||{}).concat(Object.keys(local||{}),Object.keys(remote||{})));
  keys.forEach(function(key){
-  var b=base&&base[key],l=local&&local[key],r=remote&&remote[key],lc=JSON.stringify(l)!==JSON.stringify(b),rc=JSON.stringify(r)!==JSON.stringify(b);
+  var b=base&&base[key],l=local&&local[key],r=remote&&remote[key],lc=achievementStable(l)!==achievementStable(b),rc=achievementStable(r)!==achievementStable(b);
   if(lc&&rc&&l&&r){
    var all=achievementRecordList(l).concat(achievementRecordList(r)),seen=new Set();
    merged[key]=all.filter(function(item){var id=[item.edition,item.category,item.work,item.creator].map(function(v){return String(v||"").trim()}).join("|");if(seen.has(id))return false;seen.add(id);return true})
