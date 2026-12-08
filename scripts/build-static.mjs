@@ -15,12 +15,8 @@ function patchOpeningRuntime(before, after, label) {
 }
 // The poster vertex shader already flips V; avoid applying a second vertical flip to loaded image textures.
 patchOpeningRuntime('tex.flipY = true;', 'tex.flipY = false;', 'poster texture orientation')
-// Keep the original 80 poster slots and image loading behavior while reducing per-frame GPU work.
-patchOpeningRuntime('const dpr = Math.min(window.devicePixelRatio || 1, 2);', 'const dpr = Math.min(window.devicePixelRatio || 1, 1.5);', 'renderer pixel ratio')
-patchOpeningRuntime('const nextDpr = Math.min(window.devicePixelRatio || 1, 2);', 'const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);', 'resize pixel ratio')
-patchOpeningRuntime('Math.min(renderer.capabilities.getMaxAnisotropy(), 8)', 'Math.min(renderer.capabilities.getMaxAnisotropy(), 4)', 'texture anisotropy')
-patchOpeningRuntime('new THREE.PlaneGeometry(BASE_W, BASE_H, 16, 24)', 'new THREE.PlaneGeometry(BASE_W, BASE_H, 8, 12)', 'poster geometry')
-patchOpeningRuntime('new THREE.PlaneGeometry(BASE_H * ratio, BASE_H, 16, 24)', 'new THREE.PlaneGeometry(BASE_H * ratio, BASE_H, 8, 12)', 'loaded poster geometry')
+// Preserve the original cinematic renderer quality: full device-pixel-ratio cap,
+// original poster mesh subdivision and original anisotropic texture filtering.
 const kaichangScriptVersion = createHash('sha256').update(kaichangScript).digest('hex').slice(0, 16)
 
 const [html, headerTemplate, redirects] = await Promise.all([
