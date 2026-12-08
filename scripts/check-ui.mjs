@@ -65,7 +65,7 @@ const projectMaterialTemplates = JSON.parse(registryMatch[1]).projectTypes
 const workflowFiles = await Promise.all(['ci.yml','deploy-screenwriter-ui.yml','deploy-worker.yml','festival-archive-weekly.yml'].map(name => readFile(new URL('../.github/workflows/' + name, import.meta.url), 'utf8')))
 assert.ok(workflowFiles[1].includes('node scripts/check-ambient-background.mjs') && workflowFiles[1].includes('npm run build'), 'production deployment must validate the inline WebGL background and build the static interface')
 const inlineScripts = [...markup.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim()) && !/\btype=["']importmap["']/i.test(match[1])
+  .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim() && !/\btype=["']importmap["']/i.test(match[1]))
 const externalScripts = [...markup.matchAll(/<script\b([^>]*)\bsrc=["']([^"']+)["'][^>]*>\s*<\/script>/gi)]
 assert.equal(inlineScripts.length, 1, 'the product must embed exactly one inline WebGL background runtime')
 assert.equal(externalScripts.length, 2, 'the product must load only the platform adapter and UI runtime as external assets')
