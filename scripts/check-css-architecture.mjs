@@ -8,11 +8,11 @@ assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === '
 assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="dark"], :root[data-theme="dark"]'), 'dark theme tokens must be a top-level root rule')
 assert.ok(tokenRules.every(rule => !rule.context.includes(':root[data-skin')), 'theme selectors must not be nested inside the base root declaration')
 assert.ok(!/\[class\*=/i.test(css), 'shared adapters must not target arbitrary class-name substrings')
-for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-primary-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
+for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
   assert.ok(css.includes(token + ':'), 'missing canonical visual role token: ' + token)
 }
-assert.ok(css.includes('.ui-button--primary') && css.includes('.ui-button--secondary') && css.includes('.ui-button--text') && css.includes('.ui-button--danger') && css.includes('.ui-button--selected'), 'five button roles must have shared adapters')
-assert.ok(css.includes('.ui-card--primary') && css.includes('.ui-card--secondary') && css.includes('.ui-card--interactive'), 'three card tiers must have shared adapters')
+assert.ok(css.includes('.btn.pri') && css.includes('.btn.danger') && css.includes('.chip'), 'active button and chip roles must have shared adapters')
+assert.ok(css.includes('.ui-card') && css.includes('.ui-card--interactive'), 'active card primitives must have shared adapters')
 assert.ok(css.includes(':focus-visible') && css.includes('var(--component-focus-ring)'), 'keyboard focus must use the canonical focus token')
 
 assert.ok(css.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component adapters must live in the canonical stylesheet')
@@ -123,7 +123,7 @@ function parseDeclarations(body) {
     if (char === '(' || char === '[') depth += 1
     else if (char === ')' || char === ']') depth -= 1
     if ((char === ';' && depth === 0) || index === body.length) {
-      const raw = body.slice(start, index)
+      const raw = body.slice(start, index).replace(/\/\*[\s\S]*?\*\//g, '')
       const match = raw.match(/^\s*(--[-\w]+|[-\w]+)\s*:\s*([\s\S]*)$/)
       if (match) {
         const value = match[2].trim()
@@ -184,20 +184,34 @@ for (const [marker, moduleSource] of [
   uiScript = uiScript.replace(marker, moduleSource)
 }
 const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript + '\n' + kaichangRuntimeSource
+const customPropertyDefinitions = new Set(rules.flatMap(rule => parseDeclarations(rule.body).map(declaration => declaration.property).filter(property => property.startsWith('--')))
+const customPropertyReferences = new Set(rules.flatMap(rule => parseDeclarations(rule.body).flatMap(declaration => [...declaration.value.matchAll(/var\(\s*(--[-\w]+)/g)].map(match => match[1]))))
+const unusedCustomProperties = [...customPropertyDefinitions].filter(property => !customPropertyReferences.has(property))
+assert.deepEqual(unusedCustomProperties, [], 'unused CSS custom properties must be removed: ' + unusedCustomProperties.join(', '))
+const dynamicCustomPropertyWriters = {
+  '--mx': 'style.setProperty("--mx"',
+  '--my': 'style.setProperty("--my"',
+  '--i': 'style.setProperty("--i"',
+  '--w': 'style.setProperty("--w"',
+  '--fs': 'style.setProperty("--fs"',
+  '--f': 'style="--f:',
+}
+const unresolvedCustomProperties = [...customPropertyReferences].filter(property => !customPropertyDefinitions.has(property) && !Object.hasOwn(dynamicCustomPropertyWriters, property))
+assert.deepEqual(unresolvedCustomProperties, [], 'every CSS variable must be defined or explicitly runtime-driven: ' + unresolvedCustomProperties.join(', '))
+for (const [property, writer] of Object.entries(dynamicCustomPropertyWriters)) {
+  if (customPropertyReferences.has(property)) assert.ok(ui.includes(writer), 'runtime CSS variable has no writer: ' + property)
+}
 assert.ok(ui.includes('submission-card ui-card'), 'submission cards must consume the shared card primitive')
 assert.ok(ui.includes('festival-film ui-card'), 'festival film cards must consume the shared card primitive')
 assert.ok(ui.includes('library-module-card ui-card ui-card--interactive'), 'interactive library cards must consume the shared interactive card primitive')
 const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
-// These are retained as runtime/data-driven surface hooks and are not literal HTML class tokens.
-const documentedDynamicClasses = new Set(['sidebar', 'archive-panel', 'subcard', 'ui-card', 'ui-card--primary', 'ui-card--secondary', 'ui-card--subtle', 'ui-card--flat', 'ui-card--interactive', 'ui-toolbar', 'ui-control', 'ui-chip', 'ui-status', 'ui-button--primary', 'ui-button--secondary', 'ui-button--text', 'ui-button--danger', 'ui-button--selected'])
 const classNames = new Set()
 const idNames = new Set()
 for (const rule of rules) {
-  if (/:(not|has|is|where)\(/.test(rule.selector)) continue
   for (const match of rule.selector.matchAll(/\.([A-Za-z_][\w-]*)/g)) classNames.add(match[1])
   for (const match of rule.selector.matchAll(/#([A-Za-z_][\w-]*)/g)) idNames.add(match[1])
 }
-const unusedClasses = [...classNames].filter(name => !ui.includes(name) && !documentedDynamicClasses.has(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
+const unusedClasses = [...classNames].filter(name => !ui.includes(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
 const unusedIds = [...idNames].filter(name => !ui.includes(name))
 assert.deepEqual(unusedClasses, [], 'every app.css class selector must be referenced by the runtime UI or a documented dynamic prefix: ' + unusedClasses.join(', '))
 assert.deepEqual(unusedIds, [], 'every app.css ID selector must be referenced by the runtime UI: ' + unusedIds.join(', '))
