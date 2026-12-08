@@ -1370,10 +1370,17 @@ export function start(onComplete) {
       const warpCamPush = exitFactor * exitFactor * (compactOpening ? 6.8 : 8.4);
       const targetCamZ = (selectedPosterId >= 0 ? (compactOpening ? 15.8 : 9.4) : introCamZ + mouseDepthPull) - warpCamPush;
 
-      camera.position.x += (smoothPointer.x * (compactOpening ? 0.62 : 0.86) - camera.position.x) * 0.068;
-      camera.position.y += (smoothPointer.y * (compactOpening ? 0.42 : 0.58) - camera.position.y) * 0.068;
+      const mobileCameraHolding = compactOpening && introElapsed < MOBILE_CAMERA_HOLD_DURATION;
+      const pointerCameraX = mobileCameraHolding ? 0 : smoothPointer.x * (compactOpening ? 0.62 : 0.86);
+      const pointerCameraY = mobileCameraHolding ? 0 : smoothPointer.y * (compactOpening ? 0.42 : 0.58);
+      camera.position.x += (pointerCameraX - camera.position.x) * 0.068;
+      camera.position.y += (pointerCameraY - camera.position.y) * 0.068;
       camera.position.z += (targetCamZ - camera.position.z) * 0.075;
-      camera.lookAt(smoothPointer.x * (compactOpening ? 0.15 : 0.22), smoothPointer.y * (compactOpening ? 0.10 : 0.14), -1.2);
+      camera.lookAt(
+        mobileCameraHolding ? 0 : smoothPointer.x * (compactOpening ? 0.15 : 0.22),
+        mobileCameraHolding ? 0 : smoothPointer.y * (compactOpening ? 0.10 : 0.14),
+        -1.2
+      );
 
       composer.render();
     }
