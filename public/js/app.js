@@ -772,7 +772,7 @@ function loadDoc(id,first){
  if(first){pa.classList.add("cut");fetchDoc()}else{pa.classList.add("cut");setTimeout(fetchDoc,300)}
 }
 function body(){return readModel(ST.kind,pa)}
-var tl,ts,flushPromise=null;function setS(s,t){var e=$("st");e.dataset.s=s;e.lastChild.textContent=t;document.dispatchEvent(new CustomEvent("sw:sync",{detail:{state:s}}))}
+var tl,ts,flushPromise=null;function setS(s,t){var e=$("st");e.dataset.s=s;A().ui.saveStatus(e,({local:"local",syncing:"syncing",synced:"synced",error:"error"})[s]||"idle",t);if(e.lastChild)e.lastChild.textContent=t;document.dispatchEvent(new CustomEvent("sw:sync",{detail:{state:s}}))}
 function modelHasContent(model){
  if(!model||typeof model!=="object")return false;
  if(model.k==="script"&&Array.isArray(model.b))return model.b.some(function(block){return Array.isArray(block)&&String(block[1]||"").trim().length>0});
