@@ -399,7 +399,7 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
 /* Resource library and festival archive — unified editorial system */
 .workspace-page #resource-content,.workspace-page #festival-content{width:100%;min-width:0}
-.library-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:14px 0 12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.library-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:14px 0 12px;margin-bottom:14px}
 .library-tabs{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
 .library-tabs button{display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid transparent;border-radius:5px;color:var(--mute);font-size:var(--font-size-md);transition:.2s}
 .library-tabs button small{color:inherit;font-size:var(--font-size-xs);opacity:.72}
