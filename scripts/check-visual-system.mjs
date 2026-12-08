@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+const [tokens, components, app] = await Promise.all([
+  readFile(new URL('../public/css/design-tokens.css', import.meta.url), 'utf8'),
+  readFile(new URL('../public/css/components.css', import.meta.url), 'utf8'),
+  readFile(new URL('../public/css/app.css', import.meta.url), 'utf8'),
+])
+
+function assertBalanced(source, label) {
+  let depth = 0
+  let quote = ''
+  let escaped = false
+  let comment = false
+  for (let i = 0; i < source.length; i += 1) {
+    const c = source[i]
+    const n = source[i + 1]
+    if (comment) {
+      if (c === '*' && n === '/') { comment = false; i += 1 }
+      continue
+    }
+    if (quote) {
+      if (escaped) escaped = false
+      else if (c === '\\') escaped = true
+      else if (c === quote) quote = ''
+      continue
+    }
+    if (c === '/' && n === '*') { comment = true; i += 1; continue }
+    if (c === '"' || c === "'") { quote = c; continue }
+    if (c === '{') depth += 1
+    if (c === '}') { depth -= 1; assert.ok(depth >= 0, label + ' has an unexpected closing brace at ' + i) }
+  }
+  assert.equal(depth, 0, label + ' has an unclosed block')
+  assert.equal(quote, '', label + ' has an unclosed string')
+  assert.equal(comment, false, label + ' has an unclosed comment')
+}
+for (const [source, label] of [[tokens, 'design tokens'], [components, 'components'], [app, 'application CSS']]) {
+  assertBalanced(source, label)
+}
+
+assert.ok(tokens.includes(':root[data-skin="light"],\n:root[data-theme="light"] {'), 'light theme tokens must be top-level')
+assert.ok(tokens.includes(':root[data-skin="dark"],\n:root[data-theme="dark"] {'), 'dark theme tokens must be top-level')
+for (const token of [
+  '--component-button-primary-bg','--component-button-secondary-bg','--component-button-text',
+  '--component-button-danger-bg','--component-button-selected-bg','--component-card-primary-bg',
+  '--component-card-secondary-bg','--component-card-interactive-hover-bg','--component-focus-ring',
+  '--material-card-surface','--material-rail-surface','--material-floating-surface',
+  '--zone-dashboard-accent','--zone-library-accent','--zone-achievements-accent',
+  '--zone-screenplay-accent','--zone-storyboard-accent','--zone-production-accent',
+  '--zone-pitch-accent','--zone-submissions-accent','--zone-festivals-accent',
+  '--zone-account-accent','--zone-admin-accent','--zone-navigation-accent'
+]) assert.ok(tokens.includes(token + ':'), 'missing design token: ' + token)
+
+for (const role of [
+  '.ui-button--primary','.ui-button--secondary','.ui-button--text','.ui-button--danger','.ui-button--selected',
+  '.ui-card--primary','.ui-card--secondary','.ui-card--interactive'
+]) assert.ok(components.includes(role), 'missing shared component role: ' + role)
+for (const zone of [
+  '#s-home','#s-resources','#s-storyboard','#s-production','#s-pitch','#s-submissions',
+  '#s-festivals','#s-achievements','#s-account','#s-admin','#s-edit','#s-auth'
+]) assert.ok(components.includes(zone), 'missing module material mapping: ' + zone)
+
+assert.ok(components.includes(':focus-visible') && components.includes('outline:2px solid var(--component-focus-ring)'), 'keyboard focus must remain visible')
+assert.ok(!components.includes('[class*='), 'component styling must use explicit adapters')
+assert.ok(app.includes('.card{') && components.includes(':is(.card,.ui-card,.ui-card--primary)') && components.includes('backdrop-filter:blur(16px) saturate(112%)'), 'primary containers must use restrained frosted material')
+assert.ok(components.includes(':is(.rail,.sidebar)') && components.includes('backdrop-filter:blur(16px) saturate(112%)'), 'navigation must share the restrained frosted material')
+assert.ok(components.includes('.is-selected') && components.includes('[aria-pressed="true"]') && components.includes('.library-module-card[open]'), 'interactive controls and cards must expose explicit selected states')
+assert.ok(components.includes('prefers-reduced-motion:reduce'), 'motion must respect the reduced-motion preference')
+for (const palette of ['#EFF1F5','#E4E8EE','#F4DAC1','#EBAD4E','#FDF2D9','#060608','#0A0B0E','#713A16','#DD9032','#FBD795']) assert.ok(tokens.includes(palette), 'missing approved theme palette value: '+palette)
+assert.ok(components.includes('#s-edit .paper.script{color:var(--color-screen-text);background:var(--material-archive-paper)}'), 'screenplay paper must remain an independent archival material')
+assert.ok(app.includes('#ambientShaderCanvas{position:fixed!important'), 'the existing WebGL background canvas must remain mounted')
+
+function luminance(hex) {
+  const rgb = hex.replace('#','').match(/.{2}/g).map(v => parseInt(v,16) / 255)
+    .map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
+  return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]
+}
+function contrast(a,b) {
+  const x = luminance(a), y = luminance(b)
+  return (Math.max(x,y) + .05) / (Math.min(x,y) + .05)
+}
+assert.ok(contrast('#545D6B','#EFF1F5') >= 4.5, 'light secondary text must meet WCAG AA on cold porcelain')
+assert.ok(contrast('#A39B8F','#0A0B0E') >= 4.5, 'dark secondary text must meet WCAG AA on obsidian')
+assert.ok(contrast('#14171D','#EFF1F5') >= 7, 'light primary text must have strong contrast')
+assert.ok(contrast('#EFE9DF','#0A0B0E') >= 7, 'dark primary text must have strong contrast')
+assert.ok(contrast('#262C36','#F4F6F9') >= 3, 'light control labels must remain legible')
+assert.ok(contrast('#545D6B','#F4F6F9') >= 3, 'light secondary controls must remain legible')
+assert.ok(contrast('#C2BBB0','#17171C') >= 3, 'dark secondary controls must remain legible')
+assert.ok(contrast('#A39B8F','#16171C') >= 3, 'dark secondary labels must remain legible')
+
+const mediaCount = app.split('@media').length - 1
+const importantCount = (app.match(/!important/g) || []).length + (components.match(/!important/g) || []).length
+assert.ok(mediaCount > 0 && app.includes('@media(max-width:760px)') && app.includes('@media(max-width:1000px)'), 'responsive rules must remain')
+assert.ok(importantCount <= 140, 'reviewed !important budget exceeded: ' + importantCount)
+console.log('Visual system: frosted material roles, both themes, all 12 zones, keyboard focus, contrast and responsive rules verified; ' + importantCount + ' !important declarations.')

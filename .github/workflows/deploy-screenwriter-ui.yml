@@ -1,0 +1,97 @@
+name: Deploy screenwriter-ui
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - screenwriter-ui.html
+      - functions/**
+      - public/**
+      - src/modules/**
+      - scripts/build-static.mjs
+      - scripts/check-ui.mjs
+      - scripts/check-css-architecture.mjs
+      - scripts/check-visual-system.mjs
+      - scripts/check-ambient-background.mjs
+      - scripts/check-reference-data.mjs
+      - scripts/submissions-weekly.mjs
+      - scripts/festival-archive-weekly.mjs
+      - scripts/split-festival-archive.mjs
+      - package.json
+      - package-lock.json
+      - wrangler.toml
+      - .github/workflows/deploy-screenwriter-ui.yml
+
+concurrency:
+  group: screenwriter-ui-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[no-prod-deploy]') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: screenwriter-presence
+      PAGES_ORIGIN: https://screenwriter-presence.pages.dev
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Validate Cloudflare credentials
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || (echo "Missing CLOUDFLARE_API_TOKEN" && exit 1)
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || (echo "Missing CLOUDFLARE_ACCOUNT_ID" && exit 1)
+
+      - name: Read Cloudflare Pages production target
+        id: pages_project
+        run: |
+          curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT" -o /tmp/pages-project.json
+          node <<'NODE'
+          const fs = require("node:fs");
+          const data = JSON.parse(fs.readFileSync("/tmp/pages-project.json", "utf8"));
+          if (!data.success || !data.result) throw new Error("Cloudflare Pages project lookup failed");
+          const project = data.result;
+          const branch = project.production_branch;
+          const subdomain = project.subdomain;
+          const domains = (project.domains || []).map(value => typeof value === "string" ? value : value.name).filter(Boolean);
+          if (!branch || !subdomain) throw new Error("Cloudflare Pages project is missing its production branch or pages.dev subdomain");
+          const originHost = new URL(process.env.PAGES_ORIGIN).host;
+          if (originHost !== subdomain && !domains.includes(originHost)) throw new Error("PAGES_ORIGIN is not attached to this Cloudflare Pages project: " + originHost);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "production_branch=" + branch + "\n");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, "subdomain=" + subdomain + "\n");
+          console.log("Cloudflare Pages production branch: " + branch);
+          console.log("Cloudflare Pages subdomain: " + subdomain);
+          console.log("Cloudflare Pages custom domains: " + domains.join(", "));
+          NODE
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check frontend JavaScript syntax
+        run: node --check public/js/app.js && node --check src/modules/workbench.js && node --check src/modules/achievements.js && node --check src/modules/storyboard.js && node --check public/js/platform.js && node --check scripts/check-ambient-background.mjs && node scripts/check-ambient-background.mjs && node --check scripts/check-visual-system.mjs && node scripts/check-visual-system.mjs && node --check scripts/build-static.mjs
+
+      - name: Build the static interface
+        run: npm run build
+
+      - name: Deploy the only supported interface
+        id: deploy_pages
+        env:
+          PRODUCTION_BRANCH: ${{ steps.pages_project.outputs.production_branch }}
+        run: |
+          npx wrangler pages deploy dist --project-name "$PAGES_PROJECT" --branch "$PRODUCTION_BRANCH" --commit-dirty=true 2>&1 | tee /tmp/pages-deploy.log
+          DEPLOYMENT_URL=$(grep -Eo 'https://[A-Za-z0-9.-]+\.pages\.dev' /tmp/pages-deploy.log | tail -1)
+          test -n "$DEPLOYMENT_URL" || (echo "Could not read the deployment URL from Wrangler output" && exit 1)
+          echo "url=$DEPLOYMENT_URL" >> "$GITHUB_OUTPUT"
+

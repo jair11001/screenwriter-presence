@@ -1,0 +1,19 @@
+{
+  "id": "new-york",
+  "name": "纽约电影节",
+  "region": "北美",
+  "category": "国际重要展映",
+  "tier": "国际重要节展",
+  "startYear": 1963,
+  "intro": "美国纽约电影节由林肯中心电影协会于1963年创办，是以策展品质著称的非竞赛型国际电影节。它不以奖项排名为主要目标，而由选片团队从世界电影年度作品中建立具有判断力的节目结构，呈现大师新作、国际首映、修复经典和新锐作者。主展映之外设Views from the Avant-Garde等实验影像项目、短片及专题回顾，映后交流和电影文化活动也是其重要组成。它的地位来自长期稳定的艺术判断和纽约影迷群体，而非竞赛奖杯。斯科塞斯、科波拉、奥逊·威尔斯、阿涅斯·瓦尔达等导演的作品与其历史节目密切相连，节展持续影响美国艺术电影的观看和讨论方式。",
+  "officialUrl": "https://www.filmlinc.org/nyff/",
+  "awards": [],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第64届（2026）"
+  },
+  "latestVerifiedAwardYear": null,
+  "subcategory": "国际重要展映",
+  "section": "电影节展",
+  "sortOrder": 30
+}

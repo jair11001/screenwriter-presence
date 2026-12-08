@@ -1,0 +1,138 @@
+{
+  "id": "sgiff",
+  "name": "新加坡国际电影节",
+  "region": "亚洲",
+  "category": "地区综合节展",
+  "tier": "国际重要节展",
+  "startYear": 1987,
+  "intro": "新加坡国际电影节创办于1987年，是新加坡历史最久、规模最大的电影文化活动之一，重点关注亚洲尤其是东南亚电影，同时呈现世界独立电影。Silver Screen Awards覆盖亚洲剧情长片、新加坡短片和表演等类别，SGIFF Pro则整合亚洲制片人网络、产业日、提案论坛和人才发展项目。节展不仅提供年度展映，也通过电影学院、基金和创作实验室扶持本地及区域人才。它的地位来自持续为东南亚电影建立国际入口，使新加坡电影与周边国家的制作生态形成合作。陈哲艺、巫俊锋、陈哲艺、杨修华等新加坡及区域导演的作品曾通过其平台获得关注。",
+  "officialUrl": "https://sgiff.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第37届（2026）",
+      "jury": "Silver Screen Awards评审团；各单元完整评委信息以官方页面为准。",
+      "theme": "收录亚洲长片竞赛及东南亚短片竞赛的主要奖项；项目创投奖与荣誉奖不混入影片获奖记录。",
+      "films": [
+        {
+          "title": "Ah Girl",
+          "awards": [
+            "Asian Feature Film Competition·最佳亚洲长片"
+          ],
+          "country": "新加坡",
+          "director": "Ang Geck Geck",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Burn",
+          "awards": [
+            "Asian Feature Film Competition·评审团特别奖"
+          ],
+          "country": "日本",
+          "director": "Makoto Nagahisa",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "No Good Men",
+          "awards": [
+            "Asian Feature Film Competition·最佳导演（Shahrbanoo Sadat）"
+          ],
+          "country": "阿富汗、德国",
+          "director": "Shahrbanoo Sadat",
+          "writer": "Shahrbanoo Sadat",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Elephants in the Fog",
+          "awards": [
+            "Asian Feature Film Competition·最佳表演（Pushpa Thing Lama）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Four Seasons in Java",
+          "awards": [
+            "Asian Feature Film Competition·最佳表演（Putri Marino）"
+          ],
+          "country": "印度尼西亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Golden Island",
+          "awards": [
+            "Southeast Asian Short Film Competition·最佳短片"
+          ],
+          "country": "印度尼西亚",
+          "director": "Arief Budiman",
+          "writer": "Arief Budiman",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Vaterland (or A Bule Named Yanto)",
+          "awards": [
+            "Southeast Asian Short Film Competition·评审团特别奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Berthold Wahjudi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Singapore God",
+          "awards": [
+            "Southeast Asian Short Film Competition·最佳新加坡短片"
+          ],
+          "country": "新加坡",
+          "director": "EXYL",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "The Bovine Comedy",
+          "awards": [
+            "Southeast Asian Short Film Competition·最佳导演（Ratchapoom Boonbunchachoke）"
+          ],
+          "country": "泰国",
+          "director": "Ratchapoom Boonbunchachoke",
+          "writer": "Ratchapoom Boonbunchachoke",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Flame of the Forest",
+          "awards": [
+            "Southeast Asian Short Film Competition·最佳表演（Sarah Lingam）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方奖项页面未提供剧情简介；本条仅记录正式获奖信息。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第37届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "地区综合节展",
+  "section": "电影节展",
+  "sortOrder": 50
+}

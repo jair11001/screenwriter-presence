@@ -1,0 +1,176 @@
+{
+  "id": "idfa",
+  "name": "阿姆斯特丹国际纪录片电影节",
+  "region": "欧洲",
+  "category": "纪录片专项",
+  "tier": "国际重要节展",
+  "startYear": 1988,
+  "intro": "荷兰阿姆斯特丹国际纪录片电影节创办于1988年，是世界规模和行业影响力最大的纪录片节展之一。它以创意纪录片为核心，关注现实材料如何经过导演的观察、结构和影像语言转化为电影表达。国际竞赛、首作竞赛、学生竞赛、荷兰纪录片和沉浸式作品等板块构成奖项体系，IDFA Bertha Fund、Docs for Sale和行业论坛则支持项目开发、发行和跨国合作。节展每年从大量报名作品中遴选有限节目，强调导演视角、现实议题和形式创新。王兵、赵亮、吉安弗兰科·罗西、约书亚·奥本海默等纪录片作者的作品曾在其节目和行业语境中获得重要传播。",
+  "officialUrl": "https://www.idfa.nl/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第39届（2026）",
+      "jury": "官方获奖公告列出International、Envision、DocLab及短片等竞赛单元评审团与结果。",
+      "theme": "收录国际竞赛、Envision、沉浸式非虚构、数字叙事及短纪录片主要奖项。",
+      "films": [
+        {
+          "title": "The Year of the Ghost",
+          "awards": [
+            "国际竞赛·最佳影片",
+            "国际竞赛·最佳剪辑",
+            "最佳荷兰影片"
+          ],
+          "country": "荷兰、中国",
+          "director": "Louis HotHotHot",
+          "writer": "Louis HotHotHot",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Memories of Lightning",
+          "awards": [
+            "Envision竞赛·最佳影片",
+            "杰出艺术贡献奖"
+          ],
+          "country": "法国、意大利",
+          "director": "Riccardo Giacconi",
+          "writer": "Riccardo Giacconi",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Bardi",
+          "awards": [
+            "国际竞赛·最佳摄影"
+          ],
+          "country": "摩洛哥",
+          "director": "Tala Hadid",
+          "writer": "Tala Hadid",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Being in You",
+          "awards": [
+            "DocLab·沉浸式非虚构最佳作品"
+          ],
+          "country": "波兰",
+          "director": "Michał Stankiewicz",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "All the Downtime",
+          "awards": [
+            "DocLab·数字叙事奖"
+          ],
+          "country": "荷兰、比利时",
+          "director": "Ant Hampton",
+          "writer": "Ant Hampton",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Clearing",
+          "awards": [
+            "Beeld & Geluid IDFA ReFrame Award"
+          ],
+          "country": "荷兰、印度尼西亚",
+          "director": "Sabine Groenewegen",
+          "writer": "Sabine Groenewegen",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Hazara Town",
+          "awards": [
+            "国际竞赛·特别提及",
+            "最佳首部长片奖",
+            "FIPRESCI奖"
+          ],
+          "country": "比利时、澳大利亚、德国",
+          "director": "Khadim Dai",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Lonan Tché",
+          "awards": [
+            "国际竞赛·最佳导演（Joël Richmond Mathieu Akafou）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Joël Richmond Mathieu Akafou",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Black Box Is Orange",
+          "awards": [
+            "Envision竞赛·最佳导演（Yuula Benivolski）"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Yuula Benivolski",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Memories",
+          "awards": [
+            "Envision竞赛·特别提及"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Anna Falguères",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "all that appears solid is built on blood",
+          "awards": [
+            "最佳短纪录片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Izdihar Afyouni、Gelare Khoshgozaran",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "A Modern Roma Fairytale",
+          "awards": [
+            "最佳荷兰影片·特别提及"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Raluca Lupaşcu",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Revolutionaries Never Die",
+          "awards": [
+            "ReFrame Award·特别提及"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Mohanad Yaqubi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第39届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "纪录片专项",
+  "section": "电影节展",
+  "sortOrder": 180
+}

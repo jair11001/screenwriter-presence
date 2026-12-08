@@ -1,0 +1,125 @@
+{
+  "id": "iffi",
+  "name": "印度国际电影节（果阿）",
+  "region": "亚洲",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1952,
+  "intro": "印度国际电影节1952年创办，是亚洲历史最悠久的国际电影节之一，现由印度国家电影发展公司与果阿邦相关机构共同举办，并获得FIAPF竞赛节展认可。金孔雀奖是国际竞赛最佳影片的最高荣誉，银孔雀奖覆盖导演、男女演员和评审团特别奖，另设导演首作、国家焦点、致敬和萨蒂亚吉特·雷伊终身成就奖。节展集中展示印度多语种电影与世界电影，配套大师班、回顾展和WAVES电影市场，连接创作者与产业。它既是印度电影文化的国家窗口，也是南亚电影与全球电影交流的重要节点。萨蒂亚吉特·雷伊、米拉·奈尔、阿希托什·戈瓦里克等印度电影作者构成其历史语境。",
+  "officialUrl": "https://iffigoa.org/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第57届（2026年11月20日至28日）",
+      "jury": "国际评审团主席：Aanand L. Rai；OTT评审团主席：Jamnadas Majethia；ICFT-UNESCO Gandhi Medal评审团主席：Manouj Kadaamh。官方闭幕公告未列出各评审团完整成员名单。",
+      "theme": "Stories Without Borders（无国界的故事）。本届设主竞赛、印度全景、世界电影、最佳网络剧（OTT）等板块。",
+      "films": [
+        {
+          "title": "Aquí",
+          "awards": [
+            "主竞赛·金孔雀奖最佳影片"
+          ],
+          "country": "葡萄牙、法国",
+          "director": "Tiago Guedes",
+          "writer": "官方公告未单列",
+          "synopsis": "在一个人们重新开始生活、没有过去记忆的世界里，Simón照顾遇见的男孩David，并为他寻找一位母亲。Simón找到Inés后，三人逐渐组成非传统家庭，并在孩子的好奇心与社会规范之间重新理解亲职关系。",
+          "status": "winner"
+        },
+        {
+          "title": "Visitation",
+          "awards": [
+            "主竞赛·银孔雀奖最佳导演（Volker Schlöndorff）"
+          ],
+          "country": "官方公告未单列",
+          "director": "Volker Schlöndorff",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Kantara: A Legend - Chapter 1",
+          "awards": [
+            "主竞赛·银孔雀奖最佳男演员（Rishab Shetty）",
+            "主竞赛·特别提及"
+          ],
+          "country": "印度",
+          "director": "官方公告未单列",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Meltdown",
+          "awards": [
+            "主竞赛·银孔雀奖最佳女演员（Maya O’Rourke）"
+          ],
+          "country": "官方公告未单列",
+          "director": "官方公告未单列",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The River Train",
+          "awards": [
+            "主竞赛·银孔雀奖评审团特别奖"
+          ],
+          "country": "阿根廷",
+          "director": "Lorenzo Ferro、Lucas A. Vignale",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Golden Age",
+          "awards": [
+            "主竞赛·银孔雀奖最佳导演首作"
+          ],
+          "country": "官方公告未单列",
+          "director": "Bérenger Thouin",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Hanuman Ansh",
+          "awards": [
+            "印度全景单元·印度故事片最佳导演首作奖（Vishal Chaturvedi）"
+          ],
+          "country": "印度",
+          "director": "Vishal Chaturvedi",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Rahma",
+          "awards": [
+            "ICFT-UNESCO Gandhi Medal 2026"
+          ],
+          "country": "土耳其",
+          "director": "Faysal Soysal",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ],
+      "otherAwards": [
+        {
+          "title": "Made in India: A Titan Story",
+          "award": "最佳网络剧（OTT）奖",
+          "director": "Robbie Grewal",
+          "creator": "Prabhleen Sandhu"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第57届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 60
+}

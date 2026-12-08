@@ -1,0 +1,211 @@
+{
+  "id": "cairo",
+  "name": "开罗国际电影节",
+  "region": "非洲与中东",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1976,
+  "intro": "埃及开罗国际电影节创办于1976年，是阿拉伯世界和非洲历史悠久、影响力突出的国际电影节之一，并获得FIAPF A类竞赛认证。金字塔奖是国际竞赛最高荣誉，节目覆盖国际长片、阿拉伯电影、非洲电影、短片和纪录片，另设特别致敬与终身成就荣誉。节展以开罗歌剧院等城市文化空间为中心，连接非洲、中东和全球电影创作者，承担区域电影工业展示和跨文化交流功能。它既关注埃及电影传统，也为阿拉伯语电影及非洲新作者提供国际放映入口。优素福·沙欣、尤斯里·纳斯拉拉等埃及导演的创作脉络，是理解其本土电影文化的重要背景。",
+  "officialUrl": "https://www.ciff.org.eg/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第47届（2026）",
+      "jury": "国际竞赛评审团由Nabil Ayouch担任主席；完整评审成员见本届评审公告。",
+      "theme": "收录国际竞赛、阿拉伯电影视野、国际影评人周、短片、纪录片等主要获奖单元。获奖名单依据Ahram Online闭幕报道整理，届次与展映单元由电影节官方档案核验。",
+      "films": [
+        {
+          "title": "Four Minus Three",
+          "awards": [
+            "国际竞赛·金字塔最佳影片",
+            "最佳女演员（Valerie Pachner）",
+            "最佳男配角（Robert Stadlober）"
+          ],
+          "country": "奥地利、德国",
+          "director": "Adrian Goiginger",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "一位职业小丑在车祸失去家人后，努力在悲痛中维持对生活与笑声的信念。",
+          "status": "winner"
+        },
+        {
+          "title": "Words of Love",
+          "awards": [
+            "国际竞赛·银金字塔最佳导演（Rudi Rosenberg）"
+          ],
+          "country": "法国",
+          "director": "Rudi Rosenberg",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Al-Baraneya",
+          "awards": [
+            "国际竞赛·铜金字塔评审团特别奖"
+          ],
+          "country": "埃及、荷兰、比利时、沙特阿拉伯",
+          "director": "Ashgan El-Hamus",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "一部围绕开罗郊区家庭关系展开的剧情长片。",
+          "status": "winner"
+        },
+        {
+          "title": "Strawberries",
+          "awards": [
+            "国际竞赛·纳吉布·马哈福兹最佳剧本（Laïla Marrakchi、Delphine Agut）"
+          ],
+          "country": "摩洛哥、法国、西班牙、比利时",
+          "director": "Laïla Marrakchi",
+          "writer": "Laïla Marrakchi、Delphine Agut",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Heysel 85",
+          "awards": [
+            "Henry Barakat最佳艺术贡献奖·摄影（Marius Panduru）",
+            "Henry Barakat最佳艺术贡献奖·美术设计（Hendrik Van Kets）",
+            "FIPRESCI国际影评人奖"
+          ],
+          "country": "比利时、荷兰、德国",
+          "director": "Teodora Ana Mihai",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "影片以1985年布鲁塞尔海瑟尔球场灾难为背景，回望体育赛事、群体情绪与历史创伤。",
+          "status": "winner"
+        },
+        {
+          "title": "The Day of Wrath: Tales from Tripoli",
+          "awards": [
+            "Horizons of Arab Cinema·Saad Eldin Wahba最佳阿拉伯影片",
+            "最佳纪录片"
+          ],
+          "country": "黎巴嫩、沙特阿拉伯、卡塔尔",
+          "director": "Rania Rafei",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "影片梳理黎巴嫩的黎波里自20世纪40年代至今的政治动荡与社会记忆。",
+          "status": "winner"
+        },
+        {
+          "title": "Your Daughter",
+          "awards": [
+            "Horizons of Arab Cinema·Salah Abu Seif评审团特别奖"
+          ],
+          "country": "埃及、比利时",
+          "director": "Sara Shazli",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Until Dawn",
+          "awards": [
+            "Horizons of Arab Cinema·最佳剧本或创意成就奖（并列）"
+          ],
+          "country": "摩洛哥、意大利",
+          "director": "Mohamed Zineddaine",
+          "writer": "Mohamed Zineddaine",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Summer Meadow",
+          "awards": [
+            "Horizons of Arab Cinema·最佳阿拉伯影片",
+            "最佳剧本或创意成就奖（并列）",
+            "最佳表演（Manal Issa）"
+          ],
+          "country": "埃及、比利时",
+          "director": "Naël Khleifi、Lisa Debauche",
+          "writer": "Naël Khleifi、Lisa Debauche",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "BerleeN",
+          "awards": [
+            "Youssef Cherif Rizkallah观众奖"
+          ],
+          "country": "德国、埃及",
+          "director": "Ahmad Abdalla",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "影片交织三位阿拉伯裔人物在柏林的生活经验。",
+          "status": "winner"
+        },
+        {
+          "title": "The River Train",
+          "awards": [
+            "International Critics’ Week·Shadi Abdel Salam最佳影片"
+          ],
+          "country": "阿根廷",
+          "director": "Lorenzo Ferro、Lucas A. Vignale",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Before the Sun Rises in the West",
+          "awards": [
+            "International Critics’ Week·Fathy Farag评审团特别奖"
+          ],
+          "country": "哈萨克斯坦",
+          "director": "Azamat Shargyn",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Blind Girl and an Elephant",
+          "awards": [
+            "International Critics’ Week·特别提及"
+          ],
+          "country": "孟加拉国、德国",
+          "director": "Ishtiyak Ahmad Zihad",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Our Secrets",
+          "awards": [
+            "短片竞赛·Youssef Chahine最佳短片"
+          ],
+          "country": "美国、中国",
+          "director": "Lenti Liang",
+          "writer": "Lenti Liang",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "We Were Here",
+          "awards": [
+            "短片竞赛·评审团特别奖"
+          ],
+          "country": "印度",
+          "director": "Pranav Bhasin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "A Tenderness",
+          "awards": [
+            "短片竞赛·特别提及"
+          ],
+          "country": "巴勒斯坦、荷兰",
+          "director": "Sabrine Khoury",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖报道未提供完整剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第47届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 10
+}

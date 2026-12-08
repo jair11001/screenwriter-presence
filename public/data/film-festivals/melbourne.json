@@ -1,0 +1,105 @@
+{
+  "id": "melbourne",
+  "name": "墨尔本国际电影节",
+  "region": "大洋洲",
+  "category": "地区综合节展",
+  "tier": "国际重要节展",
+  "startYear": 1952,
+  "intro": "墨尔本国际电影节始于1952年，最初在维多利亚州奥林达举办，是全球历史悠久的电影节展之一。它以广泛的国际选片和澳大利亚本土电影扶持为特色，节目包括剧情长片、纪录片、短片、动画和沉浸式影像；短片奖、观众奖及澳大利亚导演奖构成重要荣誉。MIFF同时运营37 South融资市场、Premiere Fund和Accelerator发展计划，为本土项目提供资金、开发和新导演培育机会。节展的公共文化属性很强，既是墨尔本年度城市活动，也是澳大利亚电影工业与国际电影交流的接口。它长期呈现本土作者和国际新作，使电影节成为澳大利亚电影人才成长和观众教育的重要平台。",
+  "officialUrl": "https://miff.com.au/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第74届（2026）",
+      "jury": "Bright Horizons奖及澳大利亚导演奖由Sophie Hyde担任主席的国际评审团评选；短片奖另设评审团。",
+      "theme": "收录Bright Horizons、澳大利亚导演、原住民创作者、观众、青年评审及短片奖。",
+      "films": [
+        {
+          "title": "La Gradiva",
+          "awards": [
+            "Bright Horizons Award·最佳影片"
+          ],
+          "country": "法国",
+          "director": "Marine Atlan",
+          "writer": "Marine Atlan",
+          "synopsis": "影片以一群年轻学生与教师之间的关系为中心，借助多视点叙事与细腻表演呈现成长和社会位置。",
+          "status": "winner"
+        },
+        {
+          "title": "The Fox",
+          "awards": [
+            "最佳澳大利亚导演奖（Dario Russo）"
+          ],
+          "country": "澳大利亚",
+          "director": "Dario Russo",
+          "writer": "Dario Russo",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Protest on the Dancefloor",
+          "awards": [
+            "Uncle Jack Charles Award·原住民创作者奖"
+          ],
+          "country": "澳大利亚",
+          "director": "Talia Liddle",
+          "writer": "Talia Liddle",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Hard as Puck",
+          "awards": [
+            "Intrepid Audience Award"
+          ],
+          "country": "澳大利亚",
+          "director": "Isaac Elliott",
+          "writer": "Isaac Elliott",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Sad Girlz",
+          "awards": [
+            "MIFF Schools Youth Jury Award"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Fernanda Tovar",
+          "writer": "Fernanda Tovar",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Daughters of the Late Colonel",
+          "awards": [
+            "MIFF Shorts·最佳动画短片"
+          ],
+          "country": "英国",
+          "director": "Elizabeth Hobbs",
+          "writer": "Elizabeth Hobbs",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Body, remember…",
+          "awards": [
+            "MIFF Shorts·最佳实验短片"
+          ],
+          "country": "澳大利亚",
+          "director": "Matthew Berka",
+          "writer": "Matthew Berka",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第74届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "地区综合节展",
+  "section": "电影节展",
+  "sortOrder": 20
+}

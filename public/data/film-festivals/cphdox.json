@@ -1,0 +1,138 @@
+{
+  "id": "cphdox",
+  "name": "哥本哈根国际纪录片电影节",
+  "region": "欧洲",
+  "category": "纪录片专项",
+  "tier": "国际重要节展",
+  "startYear": 2003,
+  "intro": "丹麦哥本哈根国际纪录片电影节CPH:DOX创办于2003年，定位是把创意纪录片带入公共讨论，同时连接艺术、社会议题和新媒体实践。DOX:AWARD及其他竞赛关注纪录片的艺术表达，New:Vision单元探索影像装置和跨媒介形式；CPH:FORUM、CPH:MARKET和CPH:LAB则为纪录片项目提供融资、制作和人才培育平台。节展强调放映之后的讨论，通过导演对谈、辩论、工作坊和公共活动，让作品持续进入城市生活。其特色是把纪录片视为一种介入现实的文化实践，而不只是信息记录。它也持续扶持来自不同地区的新作者，推动纪录片在影院、艺术空间和线上平台之间流动。",
+  "officialUrl": "https://cphdox.dk/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "2026届",
+      "jury": "官方获奖公告公布DOX:AWARD、NEW:VISION、F:ACT等竞赛单元结果。",
+      "theme": "收录国际竞赛及纪录片、互动影像等主要奖项。",
+      "films": [
+        {
+          "title": "Whispers in May",
+          "awards": [
+            "DOX:AWARD·最佳影片"
+          ],
+          "country": "中国香港、荷兰、韩国、瑞典",
+          "director": "Dongnan Chen",
+          "writer": "Dongnan Chen",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Cord",
+          "awards": [
+            "DOX:AWARD·特别提及"
+          ],
+          "country": "法国",
+          "director": "Nolwenn Hervé",
+          "writer": "Nolwenn Hervé",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Compact Disc",
+          "awards": [
+            "NEW:VISION单元·最佳影片"
+          ],
+          "country": "中国香港、英国",
+          "director": "Rico Wong",
+          "writer": "Rico Wong",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Local Sensations",
+          "awards": [
+            "NEW:VISION单元·特别提及"
+          ],
+          "country": "泰国",
+          "director": "Tulapop Saenjaroen",
+          "writer": "Tulapop Saenjaroen",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Just Look Up",
+          "awards": [
+            "F:ACT单元·最佳影片"
+          ],
+          "country": "美国、丹麦",
+          "director": "Emma Wall、Betsy Hershey",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Great Experiment",
+          "awards": [
+            "F:ACT单元·特别提及"
+          ],
+          "country": "美国、墨西哥",
+          "director": "Stephen Maing、Eric Daniel Metzgar",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Dream of Another Summer",
+          "awards": [
+            "NEXT:WAVE·最佳影片"
+          ],
+          "country": "西班牙、黎巴嫩",
+          "director": "Irene Bartolomé",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Phantom Pain of Rojava",
+          "awards": [
+            "HUMAN:RIGHTS·最佳影片"
+          ],
+          "country": "瑞典、挪威",
+          "director": "Maryam Embrahimi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The Secret Reading Club of Kabul",
+          "awards": [
+            "NORDIC:DOX·最佳影片"
+          ],
+          "country": "芬兰、挪威",
+          "director": "Shakiba Adil、Elina Hirvonen",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Amazomania",
+          "awards": [
+            "FIPRESCI影评人奖"
+          ],
+          "country": "瑞典、丹麦、法国",
+          "director": "Nathan Grossman",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "2026届"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "纪录片专项",
+  "section": "电影节展",
+  "sortOrder": 190
+}

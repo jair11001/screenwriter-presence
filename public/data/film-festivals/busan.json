@@ -1,0 +1,106 @@
+{
+  "id": "busan",
+  "name": "釜山国际电影节",
+  "region": "亚洲",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1996,
+  "intro": "韩国釜山国际电影节创办于1996年，以“亚洲电影之窗”和发现亚洲新导演形成国际声誉，是亚洲最重要的电影节展及产业平台之一。新潮流奖聚焦亚洲新锐导演，金智锡奖关注已有创作积累的亚洲作者，另有亚洲电影之窗、韩国电影今日和纪录片等单元。亚洲内容与电影市场、亚洲项目市场APM和行业论坛共同构成其产业体系，帮助亚洲项目寻找制片、融资和国际发行伙伴。釜山早期即以支持亚洲电影为使命，逐渐成为区域电影合作网络的枢纽。朴光洙、李沧东、奉俊昊、贾樟柯等导演与其亚洲电影发展史密切相关，许多青年导演通过新潮流单元获得国际关注。",
+  "officialUrl": "https://www.biff.kr/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第31届（2026）",
+      "jury": "官方获奖名单列出Busan Awards、New Currents及其他单元奖项。",
+      "theme": "收录釜山奖最佳影片、评审团特别奖、最佳导演、表演与New Currents奖。",
+      "films": [
+        {
+          "title": "Midday Meal",
+          "awards": [
+            "釜山奖·最佳影片"
+          ],
+          "country": "伊朗",
+          "director": "Majid Majidi",
+          "writer": "Majid Majidi",
+          "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖最佳影片。",
+          "status": "winner"
+        },
+        {
+          "title": "IBUKU",
+          "awards": [
+            "釜山奖·评审团特别奖"
+          ],
+          "country": "印度尼西亚、日本",
+          "director": "Eddie Cahyono",
+          "writer": "Eddie Cahyono",
+          "synopsis": "官方获奖名单未提供剧情简介；本条记录釜山奖评审团特别奖。",
+          "status": "winner"
+        },
+        {
+          "title": "To Be Ordinary",
+          "awards": [
+            "釜山奖·最佳导演（Lee Yun Chan）"
+          ],
+          "country": "中国台湾",
+          "director": "Lee Yun Chan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Satoko Always",
+          "awards": [
+            "釜山奖·最佳男演员（Himeno Kashun）"
+          ],
+          "country": "日本",
+          "director": "Shuichi Okita",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Birds in the Dark",
+          "awards": [
+            "New Currents Award"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Shashank Walia",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Beach Fictions",
+          "awards": [
+            "New Currents Award·特别提及"
+          ],
+          "country": "韩国",
+          "director": "Lim Hayeon",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖名单未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "The First Taste of Loneliness",
+          "awards": [
+            "釜山奖·最佳表演（周迅）",
+            "釜山奖·艺术贡献奖（声音·李丹枫）"
+          ],
+          "country": "中国",
+          "director": "顾游",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第31届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 20
+}

@@ -1,0 +1,61 @@
+{
+  "id": "new-horizons",
+  "name": "新视野国际电影节",
+  "region": "欧洲",
+  "category": "作者电影专项",
+  "tier": "国际重要节展",
+  "startYear": 2001,
+  "intro": "波兰新视野国际电影节创办于2001年，最初在萨诺克举行，2006年起落脚弗罗茨瓦夫。它把作者电影、视觉实验、先锋叙事和形式创新作为策展中心，常将新锐作品与经典回顾并置，邀请观众接触不易进入商业院线的电影语言。国际竞赛、波兰电影竞赛、短片、纪录片和专题回顾构成节目骨架，观众奖也体现其重视公共观影反馈的传统。节展的地位来自长期坚持对电影艺术边界的探索，而不是单一奖项的市场号召力。其回顾展曾系统呈现香特尔·阿克曼、大岛渚、王兵、乔安娜·霍格等作者，帮助当地观众建立跨国作者电影的观看谱系。",
+  "officialUrl": "https://www.nowehoryzonty.pl/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第26届（2026）",
+      "jury": "国际竞赛评审团由Ashley Clark、Jessica Kiang、Caroline von Kühn、Beatrice Loayza、Maciej Nowicki组成。",
+      "theme": "收录New Horizons International Competition Grand Prix、评审团特别提及及观众奖。",
+      "films": [
+        {
+          "title": "Dry Leaf",
+          "awards": [
+            "国际竞赛·Grand Prix"
+          ],
+          "country": "德国、格鲁吉亚",
+          "director": "Aleksandre Koberidze",
+          "writer": "Aleksandre Koberidze",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Once Upon a Time in Harlem",
+          "awards": [
+            "国际竞赛·特别提及"
+          ],
+          "country": "美国",
+          "director": "William Greaves、David Greaves",
+          "writer": "官方公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "La Gradiva",
+          "awards": [
+            "国际竞赛·观众奖"
+          ],
+          "country": "法国",
+          "director": "Marine Atlan",
+          "writer": "Marine Atlan",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第26届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "作者电影专项",
+  "section": "电影节展",
+  "sortOrder": 110
+}

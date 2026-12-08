@@ -1,0 +1,83 @@
+{
+  "id": "toronto",
+  "name": "多伦多国际电影节",
+  "region": "北美",
+  "category": "国际综合展映",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1976,
+  "intro": "加拿大多伦多国际电影节创办于1976年，最初名为“电影节中的电影节”，通过汇集其他国际节展的优秀作品吸引本地观众，1995年更名为TIFF。它不设传统主竞赛，观众选择奖却常成为奥斯卡季的重要风向标；平台、发现、午夜疯狂、纪录片和加拿大电影等板块形成多层节目。节展把大众观影、媒体传播、发行交易和明星首映放在同一城市空间，北美发行商和国际买家在此密集接触新片。它对新导演的意义尤其突出，保罗·哈吉斯、杰森·雷特曼、迈克尔·摩尔、大卫·柯南伯格和吴宇森等创作者的作品曾在多伦多获得重要观众和行业回应。",
+  "officialUrl": "https://www.tiff.net/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第51届（2026年9月10日至20日）",
+      "jury": "人民选择奖由观众投票决定；Platform Prize由评审团评选。当前可核验的官方资料未列出完整评审团成员名单。",
+      "theme": "官方未公布统一年度主题。本届主要奖项包括人民选择奖、Platform Prize，以及纪录片、午夜疯狂、短片等专项类别。",
+      "films": [
+        {
+          "title": "La Bola Negra",
+          "awards": [
+            "People’s Choice Award"
+          ],
+          "country": "西班牙",
+          "director": "Javier Calvo、Javier Ambrossi",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Elsinore",
+          "awards": [
+            "People’s Choice Award · International"
+          ],
+          "country": "官方公告未单列",
+          "director": "Simon Stone",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Darlene Love: I Know Where I’ve Been",
+          "awards": [
+            "People’s Choice Award · Documentary"
+          ],
+          "country": "美国",
+          "director": "Barry Avrich",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Ladies and Gentlemen, Brian Mulroney",
+          "awards": [
+            "People’s Choice Award · Midnight Madness"
+          ],
+          "country": "加拿大",
+          "director": "Matthew Rankin",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Angh",
+          "awards": [
+            "Platform Prize"
+          ],
+          "country": "官方公告未单列",
+          "director": "Theja Rio",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第51届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合展映",
+  "section": "电影节展",
+  "sortOrder": 10
+}

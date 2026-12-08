@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>编剧在场｜影视创作者的创作与项目管理平台</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="编剧在场，面向影视编剧、导演与制片创作者的专业工作平台，提供剧本创作、分镜头、制片管理、创投申报、资料检索与电影节展档案。">
+<meta name="theme-color" content="#111315">
+<link rel="canonical" href="https://screenwriter-presence.pages.dev/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="编剧在场">
+<meta property="og:title" content="编剧在场｜影视创作者的创作与项目管理平台">
+<meta property="og:description" content="从剧本开发到分镜、制片与创投申报，为影视创作者提供一处持续工作的专业空间。">
+<meta property="og:url" content="https://screenwriter-presence.pages.dev/">
+<meta property="og:image" content="https://screenwriter-presence.pages.dev/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="编剧在场：剧本、分镜、制片、创投">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="编剧在场｜影视创作者的创作与项目管理平台">
+<meta name="twitter:description" content="从剧本开发到分镜、制片与创投申报，为影视创作者提供一处持续工作的专业空间。">
+<meta name="twitter:image" content="https://screenwriter-presence.pages.dev/og-image.svg">
+<!--
+================ 生产接口与内容模型说明 ================
+所有账户、项目、材料、版本与管理动作均通过 window.ScreenwriterAPI 连接真实 Worker API。
+生产页面不提供演示账号、模拟登录或认证绕过；接口失败时显示真实错误，不模拟成功。
+剧本正文存储为结构化纯文本块，手动分页符保留在文档中，场次号与页码由排版引擎计算。
+其他材料以字段和条目列表的 JSON 结构保存，展示层通过 textContent 重建，不存储可执行 HTML。
+本地草稿先写入浏览器存储，再同步到云端；冲突时保留本地草稿并要求用户选择。
+=========================================
+-->
+<link rel="stylesheet" href="/css/design-tokens.css"><link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/components.css"><link rel="stylesheet" href="/css/kaichang.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script></head><body class="app-boot">
+<canvas id="ambientShaderCanvas" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block;"></canvas>
+<div id="kaichang-intro" aria-label="银幕空间开场"><div id="canvas-container"></div><div class="letterbox-top"></div><div class="letterbox-bottom"></div><div id="screenFlash" class="screen-flash"></div><div class="hud"><div class="hud-bottom"><div id="openingTitle" class="opening-title"><h1>点击钢笔  开始创作！</h1></div></div></div></div>
+<div id="app-boot" role="status" aria-live="polite"><div class="boot-mark">编剧在场</div><div class="boot-status" id="boot-status">正在恢复工作空间…</div><button class="boot-retry" id="boot-retry" type="button" hidden>重新连接</button></div>
+
+<section id="s-auth" hidden>
+ <div class="login-layout">
+  <section class="login-scene-left" aria-label="经典电影剧本打字展示"><div class="login-scene-panel"><img id="login-film-poster" class="login-scene-poster" alt="" aria-hidden="true" hidden decoding="async"><div class="login-scene-meta"><span id="login-film-title">华语经典电影</span><span>SCREENPLAY / TYPING</span></div><div id="typ" class="login-screenplay" aria-live="off"></div></div></section>
+  <section class="login-brand" aria-label="编剧在场专业创作平台">
+   <div class="login-brand-copy"><span class="login-kicker">SCREENWRITER PRESENCE</span><div class="login-brand-line"><h1>编剧在场</h1><p>剧本·分镜·创投·制片<br>专业创作平台</p></div></div>
+   <aside id="login-auth-panel"><div class="formside"><div class="card login-card">
+    <h3 id="at">继续您的创作</h3><div class="tabs" id="tabs"><button class="on" data-m="login">登录</button><button data-m="register">注册</button><i></i></div>
+    <form id="af" novalidate><label for="em">邮箱</label><input class="in" id="em" type="email" autocomplete="email" required><label for="pw">密码</label><div class="pw"><input class="in" id="pw" type="password" autocomplete="current-password" required><button type="button" id="sp">显示</button></div><div class="registration-fields-row"><div id="professional-identity-field" hidden><label for="professional-identity">身份</label><select class="in" id="professional-identity"><option value="">请选择身份</option><option value="在职编剧">在职编剧</option><option value="老师">老师</option><option value="学生">学生</option></select></div><div id="registration-invite-field" hidden><label for="registration-invite-code">邀请码（选填）</label><input class="in" id="registration-invite-code" type="text" maxlength="20" autocomplete="off" placeholder="如有朋友邀请，请填写邀请码"></div></div><div id="registration-consent" class="registration-consent" hidden><label class="registration-consent-label"><input id="terms-accepted" type="checkbox"><span>我已阅读并同意 <a href="/legal/terms.html" target="_blank" rel="noopener noreferrer">《用户服务协议》</a> 和 <a href="/legal/privacy.html" target="_blank" rel="noopener noreferrer">《隐私政策》</a>。</span></label></div><div class="err" id="ae" role="alert"></div><button class="btn pri" id="ab" type="submit">登陆</button></form><div class="demo">建议PC端登录·创作内容加密至个人云端·请及时导出保存</div>
+   </div></div></aside>
+  </section>
+ </div>
+ <a class="login-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
+</section>
+
+<section id="s-home" hidden>
+ <div class="hm">
+  <div class="bar"><h1>故事，继续发生。</h1><span class="mute" id="hc"></span><button class="btn" id="home-history" type="button">历史版本</button><button class="btn pri" id="hn">新建项目</button></div>
+  <div id="pg"></div>
+ </div>
+ 
+</section>
+
+<section id="s-storyboard" hidden>
+ <div class="sb-shell">
+  <header class="sb-head"><div class="sb-heading-line"><h1>分镜头创作</h1><span class="sb-status" id="sb-status">尚未选择项目</span></div></header>
+  <div class="sb-setup">
+   <div class="sb-field sb-project-choice"><select class="in" id="sb-project" aria-label="选择/自定义项目"><option value="">选择/自定义项目</option><option value="__custom__">＋ 新建自定义项目 · 保存后命名</option></select></div>
+   <div class="sb-field sb-layout-choice"><select class="in" id="sb-layout-mode"><option value="normal">常规版</option><option value="industrial">工业版</option></select></div>
+   <button class="btn pri" id="sb-open">开始创作</button>
+  </div>
+  <main class="sb-work" id="sb-work" hidden>
+   <div class="sb-work-head"><div><h2 id="sb-doc-title">分镜头创作</h2><p id="sb-project-title"></p></div><div class="sb-work-actions"><button class="btn" id="sb-version">保存</button><button class="btn" id="sb-history">历史版本</button><button class="btn" id="sb-export" aria-haspopup="dialog">导出</button><button class="btn" id="sb-add-scene">＋ 添加新场</button><button class="btn pri" id="sb-add">＋ 添加镜头</button></div></div>
+   
+   <div id="sb-rows" class="sb-cards" aria-live="polite"></div>
+  </main>
+  <datalist id="sb-interiors"><option value="内景"><option value="外景"></datalist><datalist id="sb-frame-rates"><option value="12 fps"><option value="16 / 18 fps"><option value="23.976 fps / 24 fps"><option value="25 fps"><option value="29.97 fps / 30 fps"><option value="48 fps"><option value="50 fps"><option value="59.94 fps / 60 fps"><option value="120 fps"><option value="240 fps"></datalist><datalist id="sb-sizes"><option value="大远景"><option value="远景"><option value="全景"><option value="中景"><option value="近景"><option value="特写"><option value="大特写"></datalist>
+  <datalist id="sb-moves"><option value="固定"><option value="推镜头"><option value="拉镜头"><option value="摇镜头"><option value="移镜头"><option value="跟镜头"><option value="升降镜头"><option value="手持"><option value="航拍"></datalist>
+  <datalist id="sb-lights"><option value="自然光"><option value="顺光"><option value="逆光"><option value="侧光"><option value="顶光"><option value="底光"><option value="硬光"><option value="柔光"></datalist>
+  <datalist id="sb-sounds"><option value="同期对白"><option value="环境声"><option value="音效"><option value="配乐"><option value="画外音"><option value="静默"></datalist>
+ </div>
+</section>
+
+<section id="s-resources" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>REFERENCE LIBRARY</span><h1>资料库</h1></div></header><main id="resource-content" class="resource-content"></main></div></section>
+<section id="s-production" class="workspace-page" hidden><div class="resources-shell production-shell"><header class="resources-top production-page-head"><div><span>PRODUCTION MANAGEMENT</span><h1>制片专区</h1><p>按项目形态组织预算、开发、拍摄、后期与交付工作表。选择对应模板后直接录入，金额自动核算，内容保存至个人云端。</p></div></header><main id="production-content" class="resource-content production-workspace"></main></div></section>
+<section id="s-pitch" class="workspace-page" hidden><div class="resources-shell pitch-shell"><header class="resources-top pitch-page-head"><div><span>PROJECT DEVELOPMENT / FINANCING</span><h1>创投专区</h1><p>可选择创投通用内容，或选择具体创投品牌及其申报类别。</p></div></header><main id="pitch-content" class="resource-content pitch-workspace"></main></div></section>
+<section id="s-submissions" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>OPEN CALLS &amp; COMPETITIONS</span><h1>投稿征集</h1></div></header><main id="submission-content" class="resource-content"></main></div></section>
+<section id="s-festivals" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>GLOBAL FILM FESTIVALS</span><h1>电影节展</h1></div></header><main id="festival-content" class="resource-content"></main></div></section>
+<section id="s-achievements" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PERSONAL ACHIEVEMENTS</span><h1>成就</h1></div></header><main id="achievement-content" class="achievement-grid"></main></div></section>
+<section id="s-account" class="workspace-page" hidden><div class="resources-shell account-shell"><header class="resources-top"><div><span>PERSONAL ACCOUNT</span><h1>我的账户</h1><p>账户信息、项目额度与邀请奖励。</p></div></header><main id="account-content" class="account-content"><p class="library-note">正在读取账户信息…</p></main></div></section>
+
+<section id="s-admin" class="workspace-page" hidden><div class="resources-shell"><header class="resources-top"><div><span>PLATFORM ADMINISTRATION</span><h1>管理者控制台</h1><p>平台运行状态、云端容量、近期登录用户与账户管理。统计数据来自服务端。</p></div></header><main id="admin-dashboard" class="resource-content"><p class="library-note">正在读取平台数据…</p></main></div></section>
+
+<section id="s-edit" hidden>
+ <header class="top">
+  <button class="btn ico" id="bk">← 项目</button><div><h1 id="et">—</h1><div class="crumb" id="ec"></div></div><div class="sp"></div>
+  <div class="st" id="st" data-s="synced" role="status" aria-live="polite" aria-atomic="true"><i></i><span>已同步</span></div>
+  <button class="btn" id="tp">项目资料</button><button class="btn" id="sv">保存</button><button class="btn" id="hv">历史版本</button><button class="btn" id="im">导入正文</button><button class="btn pri" id="ex">导出</button>
+ </header>
+ <aside class="side" id="mats" aria-label="材料目录"></aside>
+ <div class="stage">
+  <div class="tb" id="tb" role="toolbar" aria-label="剧本格式"></div><div id="asl" aria-live="polite"></div>
+  <div class="scroll" id="sc"><div id="pgs" aria-hidden="true" hidden></div><article class="paper" id="pa" contenteditable="true" spellcheck="false" aria-label="编辑区"></article><button class="addpg" id="addpg" type="button" hidden>＋ 添加新页<small>在末尾追加一页空白页　·　⌘/Ctrl+Shift+Enter 在光标处分页</small></button></div>
+ </div>
+ <aside class="panel"><div class="ptabs" id="pt"><button class="on" data-p="scn">场景</button><button data-p="pgs">页面</button><button data-p="ast">项目资料</button><button data-p="ver">版本</button><button id="dm" title="清空当前材料内容">清空内容</button></div>
+  <div class="pb" id="pb"></div></aside>
+ <footer class="foot"><span id="fw">0 字</span><span id="fp"></span><span id="ft">动作</span><span class="sp"></span><span>Tab 切换当前类型格式 · Enter 接续 · ⌘/Ctrl+Enter 新建单元 · ⌘/Ctrl+S 同步</span></footer>
+</section>
+
+<input id="script-file" type="file" accept=".txt,.docx" hidden>
+<div id="md"><div class="card" id="mc"></div></div><div id="toast" role="status" aria-live="polite"></div><nav class="rail" id="workspace-rail" hidden aria-label="工作台导航"><div class="mk">编剧在场</div>
+<button data-view="s-home" class="on"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v13H4zM8 9h8M8 12h8M8 15h5"/></svg><span>创建剧本</span></button>
+<button id="workbench-storyboard" data-view="s-storyboard"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"/><path d="M8 4v16M16 4v16M3.5 10h17M3.5 15h17"/></svg><span>分镜头创作</span></button>
+<button data-view="s-production"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v13H4zM8 7V4h8v3M4 11h16M10 11v3h4v-3"/></svg><span>制片专区</span></button>
+<button data-view="s-pitch"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5h14v14zM8 15l3-3 2 2 4-5M8 8h2"/></svg><span>创投专区</span></button>
+<button data-view="s-submissions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M15 16l2 2 3-4"/></svg><span>投稿征集</span></button>
+<button data-view="s-festivals"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 4l-2 5M15 4l-2 5M8 14h8M8 17h5"/></svg><span>电影节展</span></button>
+<button data-view="s-resources"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5zM4 6h16M8 10h8M8 13h8"/></svg><span>资料库</span></button>
+<button data-view="s-achievements"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v4a4 4 0 0 1-8 0zM12 12v5M8 20h8M9 17h6M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"/></svg><span>成就</span></button>
+<button id="admin-nav" data-view="s-admin" aria-label="管理者控制台"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6zM9 12l2 2 4-4"/></svg><span>管理者控制台</span><small class="admin-nav-state">权限状态读取中</small></button>
+<div class="sp"></div><button id="skin-switch" type="button" aria-label="切换到浅色皮肤" aria-pressed="false" title="切换深浅色主题"><span aria-hidden="true">◐</span><span id="skin-switch-label">浅色</span></button>
+<button id="my-account-nav" data-view="s-account"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>我的账户</span></button><button id="lo"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M8 12h10"/></svg><span>退出</span></button></nav><a class="global-credit" href="https://jszc2023.pages.dev/#hero" target="_blank" rel="noopener noreferrer">晋师在场出品</a>
+<div id="clap"><div class="cb"><div class="stick"></div><div class="sl"><b id="cn">版本</b><span class="mute">已保存，可在“版本”标签中回看</span></div></div></div>
+
+<script src="/js/platform.js?v=__PLATFORM_JS_VERSION__" defer></script>
+<script src="/js/app.js?v=__APP_JS_VERSION__" defer></script>
+<!-- china-awards-catalog-deploy-trigger: 2026-12-05 -->
+<script>
+/* Screenwriter Presence — WebGL Paper & Optical Flow Ambient Background */
+(function () {
+  "use strict";
+
+  const CANVAS_ID = "ambientShaderCanvas";
+  const DEFAULT_THEME = "dark";
+
+  function resolveInitialTheme() {
+    const skin = document.documentElement.getAttribute("data-skin");
+    if (skin === "dark") return "dark";
+    if (skin === "light" || skin === "paper") return "light";
+    const attrTheme = document.documentElement.getAttribute("data-theme");
+    return attrTheme === "light" ? "light" : DEFAULT_THEME;
+  }
+
+  function ensureCanvas() {
+    let canvas = document.getElementById(CANVAS_ID);
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = CANVAS_ID;
+      canvas.setAttribute("aria-hidden", "true");
+    }
+    canvas.style.position = "fixed";
+    canvas.style.inset = "0";
+    canvas.style.width = "100vw";
+    canvas.style.height = "100vh";
+    canvas.style.zIndex = "0";
+    canvas.style.pointerEvents = "none";
+    canvas.style.display = "block";
+
+    if (document.body && document.body.firstChild !== canvas) {
+      document.body.insertBefore(canvas, document.body.firstChild);
+    }
+    return canvas;
+  }
+
+  function initWebGLBackground() {
+    const canvas = ensureCanvas();
+    const gl = canvas.getContext("webgl", {
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+      preserveDrawingBuffer: false
+    });
+
+    if (!gl) {
+      canvas.style.display = "none";
+      return;
+    }
+
+    const vertexShaderSource = `
+      attribute vec2 a_position;
+      void main() {
+        gl_Position = vec4(a_position, 0.0, 1.0);
+      }
+    `;
+
+    const fragmentShaderSource = `
+      precision highp float;
+
+      uniform vec2 u_resolution;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+      uniform float u_theme;
+
+      float interleavedGradientNoise(vec2 uv) {
+        vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);
+        return fract(magic.z * fract(dot(uv, magic.xy)));
+      }
+
+      mat2 rot(float a) {
+        float s = sin(a), c = cos(a);
+        return mat2(c, -s, s, c);
+      }
+
+      float computeOpticalField(vec2 p, vec2 uv, vec2 m, float t, float phaseShift) {
+        vec2 pFar = p - m * 0.025;
+        vec2 pMid = p - m * 0.065;
+
+        vec2 q = rot(0.48) * pMid;
+        float waveA = sin(q.x * 2.02 + sin(q.y * 1.62 + t * 0.85) * 1.15 + t * 0.65 + phaseShift);
+        float waveB = cos(q.y * 1.52 - sin(q.x * 1.38 - t * 0.55) * 0.95 - t * 0.45 - phaseShift * 0.6);
+        float silkWave = (waveA * 0.58 + waveB * 0.42) * 0.5 + 0.5;
+
+        vec2 qFar = rot(0.55) * pFar;
+        float beamFar = exp(-pow((qFar.x + 0.28 + sin(t * 0.5 + phaseShift * 0.5) * 0.08) * 1.32, 2.0));
+
+        float spatialBias = smoothstep(1.16, -0.34, uv.x * 0.85 + (1.0 - uv.y) * 0.35);
+        float energy = clamp((silkWave * 0.65 + beamFar * 0.35) * (0.35 + spatialBias * 0.78), 0.0, 1.0);
+
+        float mouseGlow = exp(-length(p - m) * 2.85) * 0.22;
+        return clamp(energy + mouseGlow, 0.0, 1.0);
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+        float aspect = u_resolution.x / u_resolution.y;
+        vec2 p = vec2((uv.x - 0.5) * aspect, uv.y - 0.5);
+        vec2 m = vec2((u_mouse.x - 0.5) * aspect, u_mouse.y - 0.5);
+
+        float t = u_time * 0.42;
+
+        float eR = computeOpticalField(p, uv, m, t,  0.032);
+        float eG = computeOpticalField(p, uv, m, t,  0.000);
+        float eB = computeOpticalField(p, uv, m, t, -0.028);
+        float eBase = eG;
+
+        float sheen = pow(sin(clamp(eBase, 0.0, 1.0) * 3.1415926), 3.0);
+
+        float distCenter = length(vec2((uv.x - 0.5) * 1.12, uv.y - 0.5));
+        float vignette = smoothstep(0.98, 0.18, distCenter);
+
+        // 浅色皮肤：冷感纸白 × 暮光玫瑰琥珀 × 丝绒暖金 × 香槟高光
+        vec3 lEdge      = vec3(0.894, 0.908, 0.932);
+        vec3 lBase      = vec3(0.938, 0.946, 0.962);
+        vec3 lRoseAmber = vec3(0.958, 0.855, 0.758);
+        vec3 lVelvetGold= vec3(0.922, 0.678, 0.305);
+        vec3 lChampagne = vec3(0.992, 0.948, 0.852);
+
+        vec3 lBg = mix(lEdge, lBase, vignette);
+        vec3 lHaloMask = vec3(
+          smoothstep(0.16, 0.68, eR),
+          smoothstep(0.18, 0.70, eG),
+          smoothstep(0.20, 0.72, eB)
+        );
+        vec3 lightColor = mix(lBg, lRoseAmber, lHaloMask);
+        float lGoldWeight = pow(smoothstep(0.42, 0.94, eBase), 1.25) * 0.78;
+        lightColor = mix(lightColor, lVelvetGold, lGoldWeight);
+        float lSheenWeight = pow(smoothstep(0.66, 0.99, eBase), 1.6) * 0.55 + sheen * 0.14 * smoothstep(0.3, 0.8, eBase);
+        lightColor = mix(lightColor, lChampagne, clamp(lSheenWeight, 0.0, 0.65));
+
+        // 深色皮肤：黑曜石底 × 烟熏古铜 × 熔金琥珀 × 炽金光芯
+        vec3 dEdge      = vec3(0.022, 0.024, 0.030);
+        vec3 dBase      = vec3(0.041, 0.045, 0.054);
+        vec3 dSmokyAmber= vec3(0.445, 0.228, 0.088);
+        vec3 dMoltenGold= vec3(0.865, 0.565, 0.195);
+        vec3 dSilkRim   = vec3(0.985, 0.845, 0.585);
+
+        vec3 dBg = mix(dEdge, dBase, vignette);
+        vec3 dHaloMask = vec3(
+          pow(smoothstep(0.20, 0.85, eR), 1.55),
+          pow(smoothstep(0.22, 0.87, eG), 1.62),
+          pow(smoothstep(0.24, 0.89, eB), 1.70)
+        ) * 0.56;
+        vec3 darkColor = mix(dBg, dSmokyAmber, dHaloMask);
+        float dGoldWeight = pow(smoothstep(0.46, 0.96, eBase), 1.75) * 0.54;
+        darkColor = mix(darkColor, dMoltenGold, dGoldWeight);
+        float dSheenWeight = pow(smoothstep(0.72, 1.00, eBase), 2.2) * 0.36 + sheen * 0.09 * smoothstep(0.4, 0.9, eBase);
+        darkColor = mix(darkColor, dSilkRim, clamp(dSheenWeight, 0.0, 0.45));
+
+        vec3 color = mix(lightColor, darkColor, u_theme);
+        float dither = (interleavedGradientNoise(gl_FragCoord.xy) - 0.5) * 0.007;
+        color += dither;
+
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `;
+
+    function compileShader(type, source) {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn("WebGL shader compile error:", gl.getShaderInfoLog(shader));
+        gl.deleteShader(shader);
+        return null;
+      }
+      return shader;
+    }
+
+    const vShader = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+    const fShader = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+    if (!vShader || !fShader) return;
+
+    const program = gl.createProgram();
+    if (!program) return;
+    gl.attachShader(program, vShader);
+    gl.attachShader(program, fShader);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.warn("WebGL program link error:", gl.getProgramInfoLog(program));
+      return;
+    }
+    gl.useProgram(program);
+
+    const quadBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]),
+      gl.STATIC_DRAW
+    );
+
+    const posLoc = gl.getAttribLocation(program, "a_position");
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const resLoc = gl.getUniformLocation(program, "u_resolution");
+    const timeLoc = gl.getUniformLocation(program, "u_time");
+    const mouseLoc = gl.getUniformLocation(program, "u_mouse");
+    const themeLoc = gl.getUniformLocation(program, "u_theme");
+
+    let mouseX = 0.28;
+    let mouseY = 0.65;
+    let targetX = 0.28;
+    let targetY = 0.65;
+
+    const initialMode = resolveInitialTheme();
+    document.documentElement.setAttribute("data-theme", initialMode);
+    let currentTheme = initialMode === "dark" ? 1.0 : 0.0;
+    let targetTheme = currentTheme;
+
+    window.setAmbientTheme = function (mode) {
+      const normalized = mode === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", normalized);
+      targetTheme = normalized === "dark" ? 1.0 : 0.0;
+    };
+
+    const observer = new MutationObserver(() => {
+      const next = resolveInitialTheme();
+      targetTheme = next === "dark" ? 1.0 : 0.0;
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "data-skin"]
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      const w = Math.max(window.innerWidth, 1);
+      const h = Math.max(window.innerHeight, 1);
+      targetX = e.clientX / w;
+      targetY = 1.0 - e.clientY / h;
+    }, { passive: true });
+
+    window.addEventListener("touchmove", (e) => {
+      if (!e.touches || !e.touches.length) return;
+      const touch = e.touches[0];
+      const w = Math.max(window.innerWidth, 1);
+      const h = Math.max(window.innerHeight, 1);
+      targetX = touch.clientX / w;
+      targetY = 1.0 - touch.clientY / h;
+    }, { passive: true });
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(window.innerWidth, 1);
+      const height = Math.max(window.innerHeight, 1);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    const prefersReducedMotion = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const startTime = performance.now();
+    let lastTime = startTime;
+
+    function renderFrame(now) {
+      const dt = Math.min((now - lastTime) * 0.001, 0.05);
+      lastTime = now;
+
+      mouseX += (targetX - mouseX) * Math.min(1, dt * 2.6);
+      mouseY += (targetY - mouseY) * Math.min(1, dt * 2.6);
+      currentTheme += (targetTheme - currentTheme) * Math.min(1, dt * 4.2);
+
+      const elapsed = prefersReducedMotion ? 0.0 : (now - startTime) * 0.001;
+
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuffer);
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+      gl.uniform2f(resLoc, canvas.width, canvas.height);
+      gl.uniform1f(timeLoc, elapsed);
+      gl.uniform2f(mouseLoc, mouseX, mouseY);
+      gl.uniform1f(themeLoc, currentTheme);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      requestAnimationFrame(renderFrame);
+    }
+
+    requestAnimationFrame(renderFrame);
+  }
+
+  initWebGLBackground();
+})();
+
+</script>
+</body></html>

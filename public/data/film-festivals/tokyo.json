@@ -1,0 +1,105 @@
+{
+  "id": "tokyo",
+  "name": "东京国际电影节",
+  "region": "亚洲",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1985,
+  "intro": "日本东京国际电影节创办于1985年，是日本唯一获得FIAPF认证的国际竞赛电影节，也是亚洲重要的国际电影展示平台。东京大奖是主竞赛最高荣誉，另设评审团、导演、表演和艺术贡献等奖项；亚洲未来单元关注亚洲新导演，日本电影展映和专题回顾则呈现本土电影传统。节展与东京国际电影市场等产业活动相连，服务国际发行、合拍和日本电影的海外传播。它既承担世界电影进入日本市场的窗口功能，也持续推动日本及亚洲创作者进入国际视野。黑泽清、是枝裕和、张艺谋等导演的作品与东京影展的竞赛、回顾和交流历史相互关联。",
+  "officialUrl": "https://www.tiff-jp.net/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第39届（2026）",
+      "jury": "官方闭幕新闻稿公布Competition、Asian Future、Nippon Cinema Now及学生电影会议等单元结果。",
+      "theme": "收录主要竞赛、亚洲未来、日本电影及学生电影会议获奖作品。",
+      "films": [
+        {
+          "title": "Sister Brother Manhole Cover",
+          "awards": [
+            "东京大奖·东京都知事奖"
+          ],
+          "country": "北马其顿、保加利亚、塞尔维亚、阿尔巴尼亚、意大利、英国",
+          "director": "Milcho Manchevski",
+          "writer": "Milcho Manchevski",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Magic Atlas",
+          "awards": [
+            "评审团特别奖"
+          ],
+          "country": "新加坡",
+          "director": "Sun Xun",
+          "writer": "Sun Xun",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Double Freedom",
+          "awards": [
+            "最佳导演奖（Lisandro Alonso）"
+          ],
+          "country": "智利、阿根廷、卢森堡、德国、英国",
+          "director": "Lisandro Alonso",
+          "writer": "Lisandro Alonso",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "The Night That Binds Us",
+          "awards": [
+            "最佳女演员奖（Hu Ling）"
+          ],
+          "country": "法国、中国香港",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Two Cigarettes, Three Nights",
+          "awards": [
+            "最佳男演员奖（Narita Ryo）"
+          ],
+          "country": "日本",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Until the Day Ends",
+          "awards": [
+            "最佳艺术贡献奖"
+          ],
+          "country": "塞尔维亚、保加利亚、斯洛文尼亚、黑山、克罗地亚、德国",
+          "director": "Jelena Maksimović",
+          "writer": "Jelena Maksimović",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Heysel 85",
+          "awards": [
+            "观众奖"
+          ],
+          "country": "比利时、荷兰、德国",
+          "director": "Teodora Ana Mihai",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条记录官方竞赛获奖信息。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第39届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 10
+}

@@ -1,0 +1,72 @@
+{
+  "id": "bfi-london",
+  "name": "英国电影协会伦敦电影节",
+  "region": "欧洲",
+  "category": "国际重要展映",
+  "tier": "国际重要节展",
+  "startYear": 1957,
+  "intro": "英国电影协会伦敦电影节于1957年创办，最初以“电影节中的电影节”为理念，把戛纳、威尼斯、柏林等国际影展的获奖作品带给伦敦观众。它由BFI主导，是英国最重要的年度电影文化活动之一，节目覆盖国际首映、英国新作、纪录片、短片、实验影像和家庭电影。节展不以传统主竞赛为中心，而通过策展选片、首映、导演交流和行业活动呈现年度世界电影面貌；BFI Sutherland奖、Grierson纪录片奖及短片荣誉是其重要奖项。早期节目放映过伯格曼、费里尼、黑泽明等大师作品，后来逐渐加强英国本土作者和新导演的发现，体现其公共电影文化机构的策展属性。",
+  "officialUrl": "https://www.bfi.org.uk/london-film-festival",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第70届（2026）",
+      "jury": "官方获奖公告列出Official Competition、First Feature、Documentary及Short Film四个竞赛单元。",
+      "theme": "收录最佳影片、萨瑟兰奖、格里尔森奖与短片奖。",
+      "films": [
+        {
+          "title": "Imperium",
+          "awards": [
+            "官方竞赛·最佳影片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Sergei Loznitsa",
+          "writer": "Sergei Loznitsa",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "9 Temples to Heaven",
+          "awards": [
+            "首部长片竞赛·萨瑟兰奖"
+          ],
+          "country": "泰国",
+          "director": "Sompot Chidgasornpongse",
+          "writer": "Sompot Chidgasornpongse",
+          "synopsis": "影片以家庭、信仰与生命循环为线索，呈现一段平静而富有人情味的旅程。",
+          "status": "winner"
+        },
+        {
+          "title": "Concrete Land",
+          "awards": [
+            "纪录片竞赛·格里尔森奖"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Asmahan Bkerat",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Aman",
+          "awards": [
+            "短片竞赛·最佳短片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Rahul Roye",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第70届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际重要展映",
+  "section": "电影节展",
+  "sortOrder": 100
+}

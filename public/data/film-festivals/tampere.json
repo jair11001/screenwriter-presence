@@ -1,0 +1,116 @@
+{
+  "id": "tampere",
+  "name": "坦佩雷电影节",
+  "region": "欧洲",
+  "category": "短片专项",
+  "tier": "FIAPF认证节展",
+  "startYear": 1969,
+  "intro": "芬兰坦佩雷电影节以短片为核心，1969年举行首届全国短片活动，1970年发展为国际短片节。它是欧洲三大短片节展之一，设国际竞赛、芬兰国家竞赛、主题节目和回顾展，Kiss奖杯是其标志性荣誉。节展从创办之初就把短片视为独立艺术形式，而非长片创作的练习阶段，重视形式创新、社会观察和动画实验。活动还包括电影教育、专业培训、档案放映和行业交流，连接电影学校、青年作者与成熟创作者。阿基·考里斯马基、皮尔约·洪卡萨洛等芬兰电影人的短片实践与当地电影文化有深厚联系，坦佩雷也长期为国际短片作者提供重要展示空间。",
+  "officialUrl": "https://tamperefilmfestival.fi/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "2026届",
+      "jury": "国际竞赛、国家竞赛及Generation XYZ单元分别设立评审团与奖项。",
+      "theme": "收录国际竞赛大奖、动画、剧情、纪录片、观众奖与部分国家竞赛荣誉。",
+      "films": [
+        {
+          "title": "Inherited Silence",
+          "awards": [
+            "国际竞赛·大奖"
+          ],
+          "country": "格鲁吉亚",
+          "director": "Mariam Khatchvani",
+          "writer": "Mariam Khatchvani",
+          "synopsis": "短片以简洁叙事呈现家庭暴力如何被日常化，以及传统与宗教结构中的沉默。",
+          "status": "winner"
+        },
+        {
+          "title": "SON",
+          "awards": [
+            "国际竞赛·最佳纪录片"
+          ],
+          "country": "瑞典",
+          "director": "Leona Cauklija",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Unanimated Strangers",
+          "awards": [
+            "国际竞赛·最佳动画"
+          ],
+          "country": "爱尔兰",
+          "director": "Róisín Kelly",
+          "writer": "Róisín Kelly",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Uragshaa Harsan Tsonh",
+          "awards": [
+            "国际竞赛·最佳剧情片"
+          ],
+          "country": "法国、蒙古",
+          "director": "Lkhagvadulam Purev-Ochir",
+          "writer": "Lkhagvadulam Purev-Ochir",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "It Lives Under the Snow",
+          "awards": [
+            "欧洲短片候选奖"
+          ],
+          "country": "阿塞拜疆、新加坡",
+          "director": "Igor Smola",
+          "writer": "Igor Smola",
+          "synopsis": "影片以地方都市传说为起点，通过摄影与悬念构建短片叙事。",
+          "status": "winner"
+        },
+        {
+          "title": "Living Despite Them",
+          "awards": [
+            "国际竞赛·观众奖"
+          ],
+          "country": "巴勒斯坦",
+          "director": "Antonia Colodro、Alaa Hathleen",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Too Blue a Sky",
+          "awards": [
+            "国家竞赛·30分钟以下主奖"
+          ],
+          "country": "芬兰",
+          "director": "Risto-Pekka Blom",
+          "writer": "Risto-Pekka Blom",
+          "synopsis": "影片从淡水珍珠贻贝的视角讲述一段跨越150年的历史。",
+          "status": "winner"
+        },
+        {
+          "title": "Dieu est timide",
+          "awards": [
+            "Generation XYZ·最佳类型片"
+          ],
+          "country": "法国",
+          "director": "Jocelyn Charles",
+          "writer": "Jocelyn Charles",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "2026届"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "短片专项",
+  "section": "电影节展",
+  "sortOrder": 220
+}

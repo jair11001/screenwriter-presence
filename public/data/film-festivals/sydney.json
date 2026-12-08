@@ -1,0 +1,94 @@
+{
+  "id": "sydney",
+  "name": "悉尼电影节",
+  "region": "大洋洲",
+  "category": "地区综合节展",
+  "tier": "FIAPF认证节展",
+  "startYear": 1954,
+  "intro": "澳大利亚悉尼电影节创办于1954年，是南半球历史悠久的国际电影节展之一。节目覆盖澳大利亚本土新片、国际剧情片、纪录片、短片和实验影像，悉尼电影奖是其重要竞赛荣誉，另设短片、观众和本土创作奖项。节展以城市多影院放映和广泛公共参与为特色，既为澳大利亚电影提供首映平台，也让国际作者电影进入当地观众视野。行业活动关注制作、发行和电影教育，持续连接澳大利亚独立制片人与国际市场。其影响力体现在本土电影文化的培育和南半球电影交流网络的建立，彼得·威尔、简·坎皮恩等澳大利亚导演的创作脉络与当地电影文化传统相互关联。",
+  "officialUrl": "https://www.sff.org.au/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第73届（2026）",
+      "jury": "官方竞赛评审团由Kleber Mendonça Filho担任主席，成员包括Ildikó Enyedi、Boo Junfeng、Sally Riley及Ari Wegner。",
+      "theme": "收录Sydney Film Prize、导演、澳大利亚及国际观众奖。",
+      "films": [
+        {
+          "title": "Minotaur",
+          "awards": [
+            "Sydney Film Prize·最佳影片"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Andrey Zvyagintsev",
+          "writer": "Andrey Zvyagintsev",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Date 3",
+          "awards": [
+            "Rouben Mamoulian Award·最佳导演（Cristabel Sved）"
+          ],
+          "country": "澳大利亚",
+          "director": "Cristabel Sved",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "The Fox",
+          "awards": [
+            "GIO Audience Award·最佳澳大利亚长片"
+          ],
+          "country": "澳大利亚",
+          "director": "Dario Russo",
+          "writer": "Dario Russo",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "Rodeo Dreams",
+          "awards": [
+            "GIO Audience Award·最佳澳大利亚纪录片"
+          ],
+          "country": "澳大利亚",
+          "director": "官方获奖公告未单列",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "La Bola Negra",
+          "awards": [
+            "GIO Audience Award·最佳国际长片"
+          ],
+          "country": "西班牙、法国",
+          "director": "Javier Calvo、Javier Ambrossi",
+          "writer": "Javier Calvo、Javier Ambrossi",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        },
+        {
+          "title": "American Doctor",
+          "awards": [
+            "GIO Audience Award·最佳国际纪录片"
+          ],
+          "country": "美国、巴勒斯坦、马来西亚、卡塔尔",
+          "director": "Poh Si Teng",
+          "writer": "Poh Si Teng",
+          "synopsis": "官方获奖公告未提供剧情简介；本条仅记录可核验的获奖信息。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第73届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "地区综合节展",
+  "section": "电影节展",
+  "sortOrder": 10
+}

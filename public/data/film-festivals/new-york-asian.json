@@ -1,0 +1,19 @@
+{
+  "id": "new-york-asian",
+  "name": "纽约亚洲电影节",
+  "region": "北美",
+  "category": "亚洲电影专项",
+  "tier": "地区重要节展",
+  "startYear": 2002,
+  "intro": "纽约亚洲电影节创办于2002年，由纽约亚洲电影基金会运营，是北美专注当代亚洲电影的重要节展。节目覆盖东亚、东南亚、南亚及亚洲离散社群的剧情片、动作片、类型片和独立电影，既呈现成熟导演的新作，也寻找尚未广泛进入北美市场的电影声音。Uncaged等单元和Daniel A. Craft动作电影荣誉突出类型电影传统，观众奖则反映纽约多元观众的接受情况。节展与林肯中心电影协会等机构合作，扩大亚洲电影在美国艺术院线和媒体中的可见度。它的特色是并不把亚洲电影限定为艺术片，而是同时重视类型工业、流行文化和独立作者的表达。",
+  "officialUrl": "https://www.nyaff.org/",
+  "awards": [],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第25届（2026）"
+  },
+  "latestVerifiedAwardYear": null,
+  "subcategory": "亚洲电影专项",
+  "section": "电影节展",
+  "sortOrder": 130
+}

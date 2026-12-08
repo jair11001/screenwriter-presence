@@ -1,0 +1,106 @@
+{
+  "id": "mar-del-plata",
+  "name": "马德普拉塔国际电影节",
+  "region": "拉丁美洲",
+  "category": "国际综合竞赛",
+  "tier": "FIAPF A类（2026新体系）",
+  "startYear": 1954,
+  "intro": "阿根廷马德普拉塔国际电影节始于1954年，是拉丁美洲唯一获得FIAPF A类认证的国际电影节。首届为非竞赛展映，1959年转为竞赛节展，今天由阿根廷国家电影与视听艺术研究所组织，金牛郎／阿斯托尔·皮亚佐拉奖是主要荣誉。节目设置国际、拉丁美洲、阿根廷剧情长片和短片竞赛，也有实验影像与制作中项目单元。它既连接阿根廷本土电影工业，也为拉美电影和世界电影提供交流场域。节展历史中出现过维托里奥·德·西卡、路易斯·布努埃尔、英格玛·伯格曼等电影大师的作品，今天仍以地区电影多样性和产业合作为重要方向。",
+  "officialUrl": "https://www.mardelplatafilmfest.com/",
+  "awards": [
+    {
+      "year": 2026,
+      "edition": "第41届（2026）",
+      "jury": "官方Palmarés公布国际、拉美、阿根廷及短片竞赛奖项。",
+      "theme": "收录阿斯托尔·皮亚佐拉奖主要影片奖项与官方评审结果。",
+      "films": [
+        {
+          "title": "The Night Arezou Disappeared",
+          "awards": [
+            "国际竞赛·最佳影片（阿斯托尔·皮亚佐拉奖）"
+          ],
+          "country": "伊朗",
+          "director": "Arian Vazirdaftari",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "A Professora de Francês",
+          "awards": [
+            "国际竞赛·评审团特别奖",
+            "最佳女演员（Grace Passô）"
+          ],
+          "country": "巴西",
+          "director": "Ricardo Alves Jr.",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Truly Naked",
+          "awards": [
+            "国际竞赛·最佳编剧"
+          ],
+          "country": "官方获奖公告未单列",
+          "director": "Muriel d’Ansembourg",
+          "writer": "Muriel d’Ansembourg",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "El Pez que Fuma",
+          "awards": [
+            "拉美长片竞赛·最佳影片"
+          ],
+          "country": "阿根廷",
+          "director": "Luis Fernández",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Cebar, Frenar, Llorar",
+          "awards": [
+            "阿根廷长片竞赛·最佳影片"
+          ],
+          "country": "阿根廷",
+          "director": "Gerardo Tassan",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Chejov en Rosario",
+          "awards": [
+            "阿根廷竞赛·最佳导演（Gustavo Postiglione）"
+          ],
+          "country": "阿根廷",
+          "director": "Gustavo Postiglione",
+          "writer": "官方获奖公告未单列",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        },
+        {
+          "title": "Dernier Printemps",
+          "awards": [
+            "国际短片竞赛·最佳短片"
+          ],
+          "country": "法国",
+          "director": "Mathilde Bédouet",
+          "writer": "Mathilde Bédouet",
+          "synopsis": "官方获奖公告未提供剧情简介。",
+          "status": "winner"
+        }
+      ]
+    }
+  ],
+  "latestEdition": {
+    "year": 2026,
+    "edition": "第41届（2026）"
+  },
+  "latestVerifiedAwardYear": 2026,
+  "subcategory": "国际综合竞赛",
+  "section": "电影节展",
+  "sortOrder": 10
+}
