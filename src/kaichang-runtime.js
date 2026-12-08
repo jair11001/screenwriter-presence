@@ -10,9 +10,13 @@ export function start(onComplete) {
     // 真实资源清单由构建阶段注入；不创建占位槽位，也不循环复用海报。
     const POSTER_SLOT_PATHS = __POSTER_SLOT_PATHS__;
 
-    // 至少 30 张真实海报同时参与银幕空间流动；峰值扩展到 38 张。
-    const MIN_CONCURRENT = 30;
-    const MAX_CONCURRENT = 38;
+    // 首批保持 35 张，活动池在 35–40 张之间运行；所有补位均使用真实海报。
+    const MIN_CONCURRENT = 35;
+    const MAX_CONCURRENT = 40;
+    const POSTER_TRANSITION_DURATION = 0.5;
+    const POSTER_ENTRY_BUFFER = 1.35;
+    const POSTER_REFILL_COOLDOWN = 0.28;
+    const POSTER_RECOVERY_COOLDOWN = 0.06;
     const BASE_H = 1.72;
     const BASE_W = 1.15;
     const SURGE_WINDOW = 3.0;
@@ -552,16 +556,11 @@ export function start(onComplete) {
       sharedUniforms.uHoverId.value = -1.0;
     }
 
-    function wrapStreamY(y) {
-      const span = STREAM_TOP_Y - STREAM_BOTTOM_Y;
-      return STREAM_BOTTOM_Y + ((((y - STREAM_BOTTOM_Y) % span) + span) % span);
-    }
-
-    function enterFromBottomStream(p, bottomOffset = 0.0) {
+    function enterFromBottomStream(p) {
       const lane = p.lane;
       const entryAngle = p.angle + (Math.random() - 0.5) * 0.65;
       const entryR = 1.6 + p.depthBand * 0.85;
-      p.streamY = wrapStreamY(STREAM_BOTTOM_Y - bottomOffset);
+      p.streamY = STREAM_BOTTOM_Y - POSTER_ENTRY_BUFFER;
       p.angle = entryAngle;
       p.pos.set(
         Math.cos(entryAngle) * entryR + lane * 0.85,
@@ -570,6 +569,9 @@ export function start(onComplete) {
       );
       p.targetPos.copy(p.pos);
       p.mesh.position.copy(p.pos);
+      p.transitionState = 'entering';
+      p.transitionElapsed = 0;
+      p.transitionOpacity = 0;
       p.mat.uniforms.uOpacity.value = 0;
       p.mat.depthWrite = false;
     }
@@ -605,10 +607,7 @@ export function start(onComplete) {
 
             const prev = mat.uniforms.uMap.value;
             mat.uniforms.uMap.value = tex;
-            posters[i].textureReady = true;
-            posters[i].revealElapsed = 0;
-            posters[i].revealOpacity = 0;
-            mat.depthWrite = false;
+            mat.depthWrite = posters[i].transitionState === 'steady';
             if (prev && prev !== tex) {
               if (prev.image && typeof prev.image.close === 'function') {
                 prev.image.close();
@@ -645,9 +644,9 @@ export function start(onComplete) {
           phaseZ: i * 1.51,
           freq: 0.42 + (i % 5) * 0.06,
           baseScale,
-          textureReady: false,
-          revealElapsed: 0,
-          revealOpacity: 0,
+          transitionState: 'idle',
+          transitionElapsed: 0,
+          transitionOpacity: 0,
           pos: new THREE.Vector3(),
           targetPos: new THREE.Vector3()
         });
@@ -673,7 +672,7 @@ export function start(onComplete) {
       spawnIdx = 0;
     }
 
-    function spawnFromBottom(bottomOffset = 0.0) {
+    function spawnFromBottom() {
       if (!posters.length) return null;
       if (!posterOrder.length) shufflePosterOrder();
 
@@ -688,7 +687,7 @@ export function start(onComplete) {
 
         p.active = true;
         p.mesh.visible = true;
-        enterFromBottomStream(p, bottomOffset);
+        enterFromBottomStream(p);
         return p;
       }
       return null;
@@ -699,11 +698,17 @@ export function start(onComplete) {
       spawnCooldown -= dt * (0.9 + Math.abs(flowSpeed) * 0.45);
       const maxN = Math.min(MAX_CONCURRENT, posters.length);
       const count = activePostersCount();
+      const recoveryMode = count < Math.min(MIN_CONCURRENT + 3, maxN);
 
-      // 每个补位周期只从下方接入一张，避免缺额时多张海报同时堆在入口。
+      // 正常状态沿用 0.28 秒逐张补位；低于 38 张时逐张加速补位，守住 35 张活动下限。
+      if (recoveryMode && spawnCooldown > POSTER_RECOVERY_COOLDOWN) {
+        spawnCooldown = POSTER_RECOVERY_COOLDOWN;
+      }
       if (count < maxN && spawnCooldown <= 0) {
-        const spawned = spawnFromBottom(0.0);
-        if (spawned) spawnCooldown = 0.28;
+        const spawned = spawnFromBottom();
+        if (spawned) {
+          spawnCooldown = recoveryMode ? POSTER_RECOVERY_COOLDOWN : POSTER_REFILL_COOLDOWN;
+        }
       }
     }
 
@@ -756,8 +761,9 @@ export function start(onComplete) {
         p.mesh.visible = false;
         p.mat.uniforms.uOpacity.value = 0;
         p.mat.depthWrite = false;
-        p.revealElapsed = 0;
-        p.revealOpacity = 0;
+        p.transitionState = 'idle';
+        p.transitionElapsed = 0;
+        p.transitionOpacity = 0;
       }
       shufflePosterOrder();
       spawnCooldown = 0;
@@ -771,7 +777,10 @@ export function start(onComplete) {
         p.streamY = THREE.MathUtils.lerp(STREAM_BOTTOM_Y + 0.8, STREAM_TOP_Y - 1.2, frac);
         p.angle = frac * Math.PI * 2 * 3 + (k % 2 === 0 ? 0.4 : -0.4);
         p.mesh.visible = true;
-        p.mat.uniforms.uOpacity.value = 0;
+        p.transitionState = 'opening';
+        p.transitionElapsed = 0;
+        p.transitionOpacity = 0.3;
+        p.mat.uniforms.uOpacity.value = 0.3 * 0.98;
         p.mat.depthWrite = false;
         const startR = 1.8 + (k % 4) * 0.78;
         p.pos.set(Math.cos(p.angle) * startR, p.streamY, -6.5 - (k % 5) * 1.15);
@@ -1154,21 +1163,66 @@ export function start(onComplete) {
 
         const prevY = p.streamY;
         const nextRawY = p.streamY + dt * p.riseRate * flowSpeed;
-        if (flowSpeed > 0 && nextRawY > STREAM_TOP_Y) {
-          p.active = false;
-          p.mesh.visible = false;
-          p.mat.uniforms.uOpacity.value = 0;
+        if (p.transitionState !== 'exiting' && flowSpeed > 0 && nextRawY > STREAM_TOP_Y + BASE_H * p.baseScale * 0.5) {
+          p.transitionState = 'exiting';
+          p.transitionElapsed = 0;
+          p.transitionOpacity = 1;
           p.mat.depthWrite = false;
-          if (selectedPosterId === p.id) {
-            selectedPosterId = -1;
-            sharedUniforms.uFocusId.value = -1.0;
+        }
+
+        if (p.transitionState === 'exiting') {
+          p.streamY = nextRawY;
+          p.transitionElapsed = Math.min(POSTER_TRANSITION_DURATION, p.transitionElapsed + dt);
+          const exitT = p.transitionElapsed / POSTER_TRANSITION_DURATION;
+          const exitEase = exitT * exitT * exitT * (exitT * (exitT * 6.0 - 15.0) + 10.0);
+          p.transitionOpacity = 1.0 - exitEase;
+          if (p.transitionElapsed >= POSTER_TRANSITION_DURATION) {
+            p.active = false;
+            p.mesh.visible = false;
+            p.mat.uniforms.uOpacity.value = 0;
+            p.mat.depthWrite = false;
+            p.transitionState = 'idle';
+            p.transitionElapsed = 0;
+            p.transitionOpacity = 0;
+            if (selectedPosterId === p.id) {
+              selectedPosterId = -1;
+              sharedUniforms.uFocusId.value = -1.0;
+            }
+            continue;
           }
-          continue;
-        } else if (nextRawY < STREAM_BOTTOM_Y) {
+        } else if (nextRawY < STREAM_BOTTOM_Y && flowSpeed < 0) {
           p.streamY = STREAM_TOP_Y - ((STREAM_TOP_Y - nextRawY) % STREAM_SPAN_Y);
           p.angle -= 0.35 * p.lane;
         } else {
           p.streamY = nextRawY;
+        }
+
+        if (p.transitionState === 'opening') {
+          const openingT = THREE.MathUtils.clamp(introElapsed / SURGE_WINDOW, 0, 1);
+          const openingEase = openingT * openingT * (3.0 - 2.0 * openingT);
+          p.transitionOpacity = THREE.MathUtils.lerp(0.3, 1.0, openingEase);
+          if (openingT >= 1) {
+            p.transitionState = 'steady';
+            p.transitionElapsed = 0;
+            p.transitionOpacity = 1;
+            p.mat.depthWrite = true;
+          }
+        } else if (p.transitionState === 'entering') {
+          if (p.streamY >= STREAM_BOTTOM_Y - BASE_H * p.baseScale * 0.5) {
+            p.transitionElapsed = Math.min(POSTER_TRANSITION_DURATION, p.transitionElapsed + dt);
+            const enterT = p.transitionElapsed / POSTER_TRANSITION_DURATION;
+            p.transitionOpacity = enterT * enterT * enterT * (enterT * (enterT * 6.0 - 15.0) + 10.0);
+            if (p.transitionElapsed >= POSTER_TRANSITION_DURATION) {
+              p.transitionState = 'steady';
+              p.transitionElapsed = 0;
+              p.transitionOpacity = 1;
+              p.mat.depthWrite = true;
+            }
+          } else {
+            p.transitionOpacity = 0;
+          }
+        } else if (p.transitionState === 'steady') {
+          p.transitionOpacity = 1;
         }
 
         const normY = THREE.MathUtils.clamp((p.streamY - STREAM_BOTTOM_Y) / STREAM_SPAN_Y, 0.0, 1.0);
@@ -1179,15 +1233,7 @@ export function start(onComplete) {
         const floatY = Math.cos(zgTime * 0.78 + p.phaseY) * 0.36;
         const floatZ = Math.sin(zgTime * 0.65 + p.phaseZ) * 0.88;
 
-        const fadeIn = THREE.MathUtils.smoothstep(p.streamY, STREAM_BOTTOM_Y - 0.1, STREAM_BOTTOM_Y + 1.8);
-        const fadeOut = 1.0 - THREE.MathUtils.smoothstep(p.streamY, STREAM_TOP_Y - 1.8, STREAM_TOP_Y + 0.1);
-        if (p.textureReady && p.revealElapsed < 0.5) {
-          p.revealElapsed = Math.min(0.5, p.revealElapsed + dt);
-          const revealT = p.revealElapsed / 0.5;
-          p.revealOpacity = revealT * revealT * revealT * (revealT * (revealT * 6.0 - 15.0) + 10.0);
-          p.mat.depthWrite = p.revealOpacity >= 1.0;
-        }
-        p.mat.uniforms.uOpacity.value = Math.max(0.45, Math.min(fadeIn, fadeOut)) * 0.98 * p.revealOpacity;
+        p.mat.uniforms.uOpacity.value = p.transitionOpacity * 0.98;
 
         const spreadFactor = THREE.MathUtils.lerp(0.45, 1.0, THREE.MathUtils.smoothstep(introElapsed, 1.2, 3.8)) * vortexTighten;
         const arc = Math.pow(Math.abs(normY - 0.5) * 2.0, 1.8);
