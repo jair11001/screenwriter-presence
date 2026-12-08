@@ -1237,3 +1237,10 @@ body.app-boot #skin-switch{display:none}
 html[data-skin="light"]{background:#ECEEF3}
 #s-auth,#s-home,#s-edit,.workspace-page,#s-storyboard,#app-boot{background:transparent!important}
 #ambientShaderCanvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0!important;pointer-events:none!important;display:block!important;opacity:1!important}
+
+.admin-db-ledger{display:grid;gap:7px;padding:12px;border:1px solid var(--component-card-border);border-radius:5px;background:var(--material-subcard-surface)}
+.admin-db-ledger h4{margin:0 0 3px;color:var(--gold2);font-size:var(--font-size-sm);font-weight:600}
+.admin-db-ledger>div{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.admin-db-ledger>div span{min-width:0;color:var(--tx);font-size:var(--font-size-sm);overflow-wrap:anywhere}
+.admin-db-ledger>div small{color:var(--mute);font-size:var(--font-size-xs)}
+.admin-db-ledger>div b{flex:none;color:var(--gold2);font-size:var(--font-size-sm);font-weight:600;font-variant-numeric:tabular-nums}
