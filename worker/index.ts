@@ -317,13 +317,13 @@ app.get('/api/admin/metrics/:section', async c => {
           when c.relkind='f' then 'foreign_table'
           else 'other'
         end as category,
-        case when c.relkind in ('r','p','m','f') then greatest(c.reltuples,0)::bigint else null end as estimated_rows,
+        case when c.relkind in ('r','m') then greatest(c.reltuples,0)::bigint else null end as estimated_rows,
         coalesce(pg_relation_size(c.oid,'main'),0)::bigint as main_bytes,
         coalesce(pg_relation_size(c.oid,'fsm'),0)::bigint as fsm_bytes,
         coalesce(pg_relation_size(c.oid,'vm'),0)::bigint as vm_bytes,
         coalesce(pg_relation_size(c.oid,'init'),0)::bigint as init_bytes
       from pg_class c join pg_namespace n on n.oid=c.relnamespace
-      where c.relkind in ('r','p','i','I','S','t','m','v','f')
+      where c.relkind in ('r','i','S','t','m')
     ), physical_relations as (
       select *,main_bytes+fsm_bytes+vm_bytes+init_bytes as total_bytes
       from relation_sizes
