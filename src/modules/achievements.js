@@ -37,7 +37,8 @@ function saveAchievementRecords(records){
  var owner=achievementStorageOwner(),key=achievementStorageKey(),snapshot=JSON.stringify(records);
  ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=owner;
  SW_STORAGE.setItem(key,snapshot);SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:true,updatedAt:Date.now()}));
- return A().workbench.save("achievements",{records:records},{retry:true,expectedUpdatedAt:ACHIEVEMENT_CLOUD_UPDATED_AT}).then(function(response){\n  ACHIEVEMENT_CLOUD_UPDATED_AT=response.updatedAt||ACHIEVEMENT_CLOUD_UPDATED_AT;
+ return A().workbench.save("achievements",{records:records},{retry:true,expectedUpdatedAt:ACHIEVEMENT_CLOUD_UPDATED_AT}).then(function(response){
+  ACHIEVEMENT_CLOUD_UPDATED_AT=response.updatedAt||ACHIEVEMENT_CLOUD_UPDATED_AT;
   if(owner===achievementStorageOwner()&&SW_STORAGE.getItem(key)===snapshot){SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));SW_STORAGE.setItem(achievementBaseKey(),snapshot)}
   return response
  })
