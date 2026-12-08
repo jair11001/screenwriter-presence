@@ -1234,7 +1234,8 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 .production-workspace .wb-date::-webkit-datetime-edit{display:flex;align-items:center;padding:0;text-align:left}
 .production-workspace .wb-date::-webkit-datetime-edit-fields-wrapper{display:flex;align-items:center;padding:0}
 .production-workspace .wb-date::-webkit-calendar-picker-indicator{flex:none;margin:0;padding:0;cursor:pointer}
-.production-workspace .wb-data-table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0;table-layout:auto}
+.production-workspace .wb-table-wrap{width:100%;overflow:auto;border:1px solid var(--line2);border-radius:6px}
+ .production-workspace .wb-data-table{width:100%;min-width:960px;border-collapse:separate;border-spacing:0;table-layout:auto}
 .production-workspace .wb-data-table th{padding:12px 10px;background:var(--panel2);color:var(--gold2);font-size:var(--font-size-md);line-height:1.5;text-align:left;white-space:normal}
 .production-workspace .wb-data-table td{padding:7px;border-top:1px solid var(--line2);vertical-align:middle}
 .production-workspace .wb-data-table td .in{display:block;box-sizing:border-box;width:100%;min-width:90px;height:38px;min-height:38px;padding:0 8px;line-height:normal;font-size:var(--font-size-body-sm)}
