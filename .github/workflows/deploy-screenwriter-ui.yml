@@ -9,6 +9,7 @@ on:
       - screenwriter-ui.html
       - functions/**
       - public/**
+      - src/modules/**
       - scripts/build-static.mjs
       - scripts/check-ui.mjs
       - scripts/check-css-architecture.mjs
