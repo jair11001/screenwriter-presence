@@ -1,22 +1,26 @@
 import { createHash } from 'node:crypto'
-import { brotliDecompressSync } from 'node:zlib'
 import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'dist')
-const kaichangParts = await Promise.all([1, 2, 3, 4].map(index => readFile(resolve(root, 'src/kaichang-runtime.part' + index))))
-let kaichangScript = brotliDecompressSync(Buffer.concat(kaichangParts)).toString('utf8')
-function patchOpeningRuntime(before, after, label) {
-  const count = kaichangScript.split(before).length - 1
-  if (count !== 1) throw new Error('Opening runtime patch anchor mismatch (' + label + '): ' + count)
-  kaichangScript = kaichangScript.replace(before, after)
-}
-// The poster vertex shader already flips V; avoid applying a second vertical flip to loaded image textures.
-patchOpeningRuntime('tex.flipY = true;', 'tex.flipY = false;', 'poster texture orientation')
-// Preserve the original cinematic renderer quality: full device-pixel-ratio cap,
-// original poster mesh subdivision and original anisotropic texture filtering.
+const kaichangSource = await readFile(resolve(root, 'src/kaichang-runtime.js'), 'utf8')
+const posterAssetNames = (await readdir(resolve(root, 'public/kaichang')))
+  .filter(name => /^kaichang-\d+\.(?:webp|jpe?g|png|avif)$/i.test(name))
+  .sort((a, b) => {
+    const numberA = Number(a.match(/^kaichang-(\d+)/i)[1])
+    const numberB = Number(b.match(/^kaichang-(\d+)/i)[1])
+    return numberA - numberB || a.localeCompare(b)
+  })
+if (!posterAssetNames.length) throw new Error('The opening sequence has no real poster assets.')
+const posterPaths = posterAssetNames.map(name => './kaichang/' + name)
+const posterMarker = 'const POSTER_SLOT_PATHS = __POSTER_SLOT_PATHS__;'
+if (kaichangSource.split(posterMarker).length !== 2) throw new Error('Opening runtime poster manifest marker is missing or duplicated.')
+let kaichangScript = kaichangSource.replace(posterMarker, 'const POSTER_SLOT_PATHS = ' + JSON.stringify(posterPaths) + ';')
+if (/__POSTER_SLOT_PATHS__|POSTER_SLOT_COUNT|entries\[i % entries.length\]/.test(kaichangScript)) throw new Error('A placeholder or repeated poster slot remained in the built runtime.')
+// Preserve the original cinematic renderer quality: full DPR cap, 16×24 poster geometry,
+// anisotropic filtering, RoomEnvironment reflections, Bloom and the cinematic shader pipeline.
 const kaichangScriptVersion = createHash('sha256').update(kaichangScript).digest('hex').slice(0, 16)
 
 const [html, headerTemplate, redirects] = await Promise.all([
