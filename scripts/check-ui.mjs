@@ -306,7 +306,10 @@ assert.ok(!screenwritingLibrary.modules.some(module => ['scriptTexts','narrative
 assert.ok(screenwritingLibrary.writers.filter(writer => writer.group === '华语编剧').length >= 20 && screenwritingLibrary.writers.filter(writer => writer.group === '亚洲').length >= 10, 'the Chinese and Chinese-language writer roster must retain at least twenty representatives')
 assert.equal(screenwritingLibrary.modules.find(module => module.id === 'formatTools').name, '剧本格式示范', 'format resources must be named as screenplay format examples')
 assert.ok(!html.includes('data-wb-custom-name') && !html.includes('customNameInput') && !html.includes('data-meta="projectName"') && !html.includes('data-meta="projectType"') && html.includes('id="production-project-name"'), 'custom project names must be requested only from save, with date and compiler as the only worksheet metadata')
-assert.ok(css.includes('.project-group[data-kind="分镜头创作"]') && css.includes('.project-group[data-kind="制片表单"]') && css.includes('.project-group[data-kind="创投项目"]') && css.includes('.project-card[data-kind="分镜头创作"]') && css.includes('.project-card[data-kind="制片表单"]') && css.includes('.project-card[data-kind="创投项目"]'), 'storyboard, production and pitch archive groups and cards must have distinct colors')
+for (const [kind, color] of [['分镜头创作', '#8b9fc1'], ['制片表单', '#c28f75'], ['创投项目', '#9b9acb']]) {
+  assert.ok(css.includes(`.project-group[data-kind="${kind}"]{--group-color:${color}}`), kind + ' archive group must keep its distinct accent')
+}
+assert.ok(css.includes('border-top:2px solid var(--group-color,var(--gold))') && css.includes('color:var(--group-color,var(--gold))'), 'project cards must inherit their archive group accent for borders and labels')
 
 const productionConfigForAssertions = JSON.parse(await readFile(new URL('../public/data/production-templates.json', import.meta.url), 'utf8'))
 const productionTemplates = productionConfigForAssertions.projectTemplates
