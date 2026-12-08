@@ -282,6 +282,10 @@
 :root[data-skin="light"] #s-auth .login-brand-line > p{color:var(--color-text-secondary)}
 :root[data-skin="light"] #s-auth .login-kicker{color:var(--zone-navigation-accent)}
 
+/* Login mode tabs use readable foreground colors on the dark material surface. */
+:root:is([data-skin="dark"],[data-theme="dark"]) #s-auth .tabs button{color:var(--color-text-secondary)}
+:root:is([data-skin="dark"],[data-theme="dark"]) #s-auth .tabs button.on{color:var(--color-accent-soft)}
+
 /* Motion is an enhancement, never a requirement for perceiving selected state. */
 @media(prefers-reduced-motion:reduce){
   :is(.card,.ui-card,.ui-card--interactive,.ui-toolbar,.btn,.ui-button--primary,.ui-button--secondary,.ui-chip,.chip,.rail button,.tabs button,.ptabs button,.tb button,.opt button){
