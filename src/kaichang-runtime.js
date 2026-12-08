@@ -1364,7 +1364,9 @@ export function start(onComplete) {
         introCamZ = THREE.MathUtils.lerp(15.8, 12.6, Math.min(1, (introElapsed - SURGE_WINDOW) / 1.6));
       }
 
-      const mouseDepthPull = smoothPointer.y * (compactOpening ? 0.58 : 0.96) - Math.abs(smoothPointer.x) * (compactOpening ? 0.24 : 0.45);
+      const mouseDepthPull = compactOpening && introElapsed < MOBILE_CAMERA_HOLD_DURATION
+        ? 0.0
+        : smoothPointer.y * (compactOpening ? 0.58 : 0.96) - Math.abs(smoothPointer.x) * (compactOpening ? 0.24 : 0.45);
       const warpCamPush = exitFactor * exitFactor * (compactOpening ? 6.8 : 8.4);
       const targetCamZ = (selectedPosterId >= 0 ? (compactOpening ? 15.8 : 9.4) : introCamZ + mouseDepthPull) - warpCamPush;
 
