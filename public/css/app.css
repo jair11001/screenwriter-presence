@@ -1187,7 +1187,8 @@ body.app-boot #skin-switch{display:none}
 .project-group-head{display:flex;align-items:center;gap:8px;min-width:0;margin:0;padding:0;color:var(--group-color);font:500 var(--font-size-base) var(--serif);letter-spacing:.06em}
 .project-group-head .group-index{flex:none;font:400 var(--font-size-xs) var(--sans);letter-spacing:.06em;opacity:.7}
 .project-group-head .group-count{margin-left:auto;color:var(--mute);font:400 var(--font-size-xs) var(--sans);letter-spacing:0;white-space:nowrap}
-.project-group-grid{display:flex;flex-flow:row wrap;align-items:stretch;gap:10px;min-width:0;max-width:100%;overflow:visible;padding:1px 0 5px}
+.project-group-grid{display:flex;flex-flow:row nowrap;align-items:stretch;gap:10px;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:1px 1px 5px;scrollbar-width:none}
+.project-group-grid::-webkit-scrollbar{display:none}
 .project-card{position:relative;display:block;flex:0 0 210px;min-width:0;max-width:320px;min-height:92px;margin:0}
 .project-card .pj{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;width:100%;height:92px;min-height:92px;min-width:0;padding:11px 42px 11px 13px;border:1px solid color-mix(in srgb,var(--group-color,var(--gold)) 28%,var(--line2));border-top:2px solid var(--group-color,var(--gold));border-radius:6px;background:linear-gradient(145deg,color-mix(in srgb,var(--group-color,var(--gold)) 7%,var(--panel)),var(--panel) 72%);text-align:left;overflow:hidden}
 .project-card .pj::before{right:10px;top:-20px;font-size:var(--font-size-display-76);color:color-mix(in srgb,var(--group-color,var(--gold)) 9%,transparent);pointer-events:none}
