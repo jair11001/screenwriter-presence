@@ -180,7 +180,7 @@ for (const [marker, moduleSource] of [
   assert.equal(uiScript.split(marker).length, 2, 'each business module must be represented once in the CSS runtime audit')
   uiScript = uiScript.replace(marker, moduleSource)
 }
-const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript
+const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript + '\n' + kaichangRuntimeSource
 assert.ok(ui.includes('submission-card ui-card'), 'submission cards must consume the shared card primitive')
 assert.ok(ui.includes('festival-film ui-card'), 'festival film cards must consume the shared card primitive')
 assert.ok(ui.includes('library-module-card ui-card ui-card--interactive'), 'interactive library cards must consume the shared interactive card primitive')
