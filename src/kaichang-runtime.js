@@ -438,6 +438,7 @@ export function start(onComplete) {
     let scrollVelocity = 0;
     let penVisible = false;
     let penHovered = false;
+    let penClickPulse = 0;
     let isEnding = false;
     let endingElapsed = 0;
     let loginReached = false;
@@ -481,7 +482,7 @@ export function start(onComplete) {
       return new THREE.ShaderMaterial({
         uniforms: {
           uMap: { value: texture },
-          uOpacity: { value: 0.96 },
+          uOpacity: { value: 0 },
           uTime: sharedUniforms.uTime,
           uSurge: sharedUniforms.uSurge,
           uExit: sharedUniforms.uExit,
@@ -569,7 +570,8 @@ export function start(onComplete) {
       );
       p.targetPos.copy(p.pos);
       p.mesh.position.copy(p.pos);
-      p.mat.uniforms.uOpacity.value = 0.96;
+      p.mat.uniforms.uOpacity.value = 0;
+      p.mat.depthWrite = false;
     }
 
     function buildPosterPool(entries) {
@@ -582,6 +584,8 @@ export function start(onComplete) {
         const depthBand = i % 4;
         const baseScale = (0.70 + depthBand * 0.11) * 1.08;
         const mat = createPosterMaterial(createFallbackTexture(i), i);
+        mat.uniforms.uOpacity.value = 0;
+        mat.depthWrite = false;
         const mesh = new THREE.Mesh(geo, mat);
         mesh.userData.posterId = i;
         mesh.scale.setScalar(baseScale);
@@ -601,6 +605,10 @@ export function start(onComplete) {
 
             const prev = mat.uniforms.uMap.value;
             mat.uniforms.uMap.value = tex;
+            posters[i].textureReady = true;
+            posters[i].revealElapsed = 0;
+            posters[i].revealOpacity = 0;
+            mat.depthWrite = false;
             if (prev && prev !== tex) {
               if (prev.image && typeof prev.image.close === 'function') {
                 prev.image.close();
@@ -637,6 +645,9 @@ export function start(onComplete) {
           phaseZ: i * 1.51,
           freq: 0.42 + (i % 5) * 0.06,
           baseScale,
+          textureReady: false,
+          revealElapsed: 0,
+          revealOpacity: 0,
           pos: new THREE.Vector3(),
           targetPos: new THREE.Vector3()
         });
@@ -695,6 +706,7 @@ export function start(onComplete) {
       scrollVelocity = 0;
       penVisible = false;
       penHovered = false;
+      penClickPulse = 0;
       isEnding = false;
       endingElapsed = 0;
       loginReached = false;
@@ -728,6 +740,9 @@ export function start(onComplete) {
         p.streamY = STREAM_BOTTOM_Y;
         p.mesh.visible = false;
         p.mat.uniforms.uOpacity.value = 0;
+        p.mat.depthWrite = false;
+        p.revealElapsed = 0;
+        p.revealOpacity = 0;
       }
       posterOrder = posters.map((_, index) => index);
       for (let i = posterOrder.length - 1; i > 0; i--) {
@@ -745,7 +760,8 @@ export function start(onComplete) {
         p.streamY = THREE.MathUtils.lerp(STREAM_BOTTOM_Y + 0.8, STREAM_TOP_Y - 1.2, frac);
         p.angle = frac * Math.PI * 2 * 3 + (k % 2 === 0 ? 0.4 : -0.4);
         p.mesh.visible = true;
-        p.mat.uniforms.uOpacity.value = 0.98;
+        p.mat.uniforms.uOpacity.value = 0;
+        p.mat.depthWrite = false;
         const startR = 1.8 + (k % 4) * 0.78;
         p.pos.set(Math.cos(p.angle) * startR, p.streamY, -6.5 - (k % 5) * 1.15);
         p.targetPos.copy(p.pos);
@@ -842,6 +858,7 @@ export function start(onComplete) {
     const pointerNdc = new THREE.Vector2(0, 0);
     const smoothPointer = new THREE.Vector2(0, 0);
     const clickNdc = new THREE.Vector2(0, 0);
+    let pendingSingleClick = null;
     let pointerActive = false;
     let hoveredPosterId = -1;
 
@@ -865,7 +882,7 @@ export function start(onComplete) {
       scrollVelocity = THREE.MathUtils.clamp(scrollVelocity + impulse, -4.2, 8.5);
     }, { passive: true });
 
-    renderer.domElement.addEventListener('click', (e) => {
+    function handleSingleClick(e) {
       if (isEnding || loginReached) return;
       const rect = renderer.domElement.getBoundingClientRect();
       clickNdc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -875,7 +892,7 @@ export function start(onComplete) {
       if (penVisible && introElapsed >= SURGE_WINDOW) {
         const penHits = raycaster.intersectObjects(penBodyGroup.children, true);
         if (penHits.length > 0) {
-          startEndingSequence();
+          penClickPulse = 1.0;
           return;
         }
       }
@@ -895,6 +912,25 @@ export function start(onComplete) {
         selectedPosterId = -1;
       }
       sharedUniforms.uFocusId.value = selectedPosterId;
+    }
+
+    renderer.domElement.addEventListener('click', (e) => {
+      if (isEnding || loginReached) return;
+      if (pendingSingleClick !== null) window.clearTimeout(pendingSingleClick);
+      pendingSingleClick = window.setTimeout(() => {
+        pendingSingleClick = null;
+        handleSingleClick(e);
+      }, 320);
+    });
+
+    container.addEventListener('dblclick', (e) => {
+      if (pendingSingleClick !== null) {
+        window.clearTimeout(pendingSingleClick);
+        pendingSingleClick = null;
+      }
+      if (isEnding || loginReached) return;
+      e.preventDefault();
+      startEndingSequence();
     });
 
     window.addEventListener('resize', () => {
@@ -930,6 +966,7 @@ export function start(onComplete) {
       prevTime = t;
 
       introElapsed += dt;
+      penClickPulse = Math.max(0, penClickPulse - dt * 2.8);
       timecodeEl.textContent = formatTimecode(introElapsed);
 
       if (introElapsed >= SURGE_WINDOW && !document.body.classList.contains('settled') && !isEnding && !loginReached) {
@@ -958,14 +995,14 @@ export function start(onComplete) {
         penGroup.rotation.z = THREE.MathUtils.lerp(penGroup.rotation.z, targetRoll, 0.095);
 
         const arrivalScale = THREE.MathUtils.lerp(0.45, 1.0, easedEntry);
-        const hoverMult = penHovered ? 1.24 + hoverPulse * 0.07 : 1.0 + Math.sin(t * 2.4) * 0.016;
+        const hoverMult = penHovered ? 1.24 + hoverPulse * 0.07 : 1.0 + Math.sin(t * 2.4) * 0.016 + penClickPulse * 0.12;
         const finalScale = PEN_BASE_SCALE * arrivalScale * hoverMult;
         tmpScaleVec.set(finalScale, finalScale, finalScale);
         penGroup.scale.lerp(tmpScaleVec, 0.105);
 
         nibMetalMat.emissiveIntensity = THREE.MathUtils.lerp(
           nibMetalMat.emissiveIntensity,
-          penHovered ? 0.72 + hoverPulse * 0.32 : 0.16,
+          penHovered ? 0.72 + hoverPulse * 0.32 : 0.16 + penClickPulse * 0.68,
           0.11
         );
       }
@@ -1126,7 +1163,13 @@ export function start(onComplete) {
 
         const fadeIn = THREE.MathUtils.smoothstep(p.streamY, STREAM_BOTTOM_Y - 0.1, STREAM_BOTTOM_Y + 1.8);
         const fadeOut = 1.0 - THREE.MathUtils.smoothstep(p.streamY, STREAM_TOP_Y - 1.8, STREAM_TOP_Y + 0.1);
-        p.mat.uniforms.uOpacity.value = Math.max(0.45, Math.min(fadeIn, fadeOut)) * 0.98;
+        if (p.textureReady && p.revealElapsed < 0.5) {
+          p.revealElapsed = Math.min(0.5, p.revealElapsed + dt);
+          const revealT = p.revealElapsed / 0.5;
+          p.revealOpacity = revealT * revealT * revealT * (revealT * (revealT * 6.0 - 15.0) + 10.0);
+          p.mat.depthWrite = p.revealOpacity >= 1.0;
+        }
+        p.mat.uniforms.uOpacity.value = Math.max(0.45, Math.min(fadeIn, fadeOut)) * 0.98 * p.revealOpacity;
 
         const spreadFactor = THREE.MathUtils.lerp(0.45, 1.0, THREE.MathUtils.smoothstep(introElapsed, 1.2, 3.8)) * vortexTighten;
         const arc = Math.pow(Math.abs(normY - 0.5) * 2.0, 1.8);
