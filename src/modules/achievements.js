@@ -33,11 +33,21 @@ function achievementMergeRecords(base,local,remote){
  });
  return merged
 }
-function saveAchievementRecords(records){
+function saveAchievementRecords(records,options){
+ options=options||{};
  var owner=achievementStorageOwner(),key=achievementStorageKey(),snapshot=JSON.stringify(records);
  ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=owner;
  SW_STORAGE.setItem(key,snapshot);SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:true,updatedAt:Date.now()}));
- return A().workbench.save("achievements",{records:records},{retry:true,expectedUpdatedAt:ACHIEVEMENT_CLOUD_UPDATED_AT}).then(function(response){
+ function persist(payload,expectedUpdatedAt){return A().workbench.save("achievements",{records:payload},{retry:true,expectedUpdatedAt:expectedUpdatedAt,keepalive:!!options.keepalive})}
+ return persist(records,ACHIEVEMENT_CLOUD_UPDATED_AT).catch(async function(error){
+  if(!error||error.status!==409)throw error;
+  var latest=await A().workbench.get("achievements"),remote=latest&&latest.payload&&latest.payload.records;
+  if(!remote||typeof remote!=="object"||Array.isArray(remote))remote={};
+  var base={};try{base=JSON.parse(SW_STORAGE.getItem(achievementBaseKey())||"{}")||{}}catch(_){}
+  records=achievementMergeRecords(base,records,remote);snapshot=JSON.stringify(records);ACHIEVEMENT_CLOUD_UPDATED_AT=latest.updatedAt||null;
+  ACHIEVEMENT_RECORDS_CACHE=records;SW_STORAGE.setItem(key,snapshot);
+  return persist(records,ACHIEVEMENT_CLOUD_UPDATED_AT)
+ }).then(function(response){
   ACHIEVEMENT_CLOUD_UPDATED_AT=response.updatedAt||ACHIEVEMENT_CLOUD_UPDATED_AT;
   if(owner===achievementStorageOwner()&&SW_STORAGE.getItem(key)===snapshot){SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));SW_STORAGE.setItem(achievementBaseKey(),snapshot)}
   return response
