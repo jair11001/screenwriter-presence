@@ -66,7 +66,7 @@ function wbHasContent(key){
 function wbConfirmSave(key){
  var name=key==="production"?"制片专区":"创投专区";
  var message="保存历史备份：\n\n为您保存当前工作区，留存一份可下载的历史备份。\n\n每个专区保留最近1份备份，保存新备份时会替换上一份，保留30天。当前工作区内容不会因此改变。\n\n确认保存吗？";
- if(!confirm(message)){var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="已取消保存";return false}
+ if(!confirm(message)){var status=document.querySelector('[data-wb-status="'+key+'"]');A().ui.saveStatus(status,"cancelled","已取消保存");return false}
  return true
 }
 function wbArchiveTitle(key){if(key==="pitch")return String(wbData.pitch.projectTitle||"创投项目").trim();var state=wbData.production,sheet=state.sheets.find(function(item){return item.id===state.activeId})||state.sheets[0];if(sheet&&sheet.projectName)return String(sheet.projectName).trim();var project=(ST.ps||[]).find(function(item){return item.id===state.projectId});return String(project&&project.title||state.customProjectName||"制片工作表").trim()}
@@ -78,7 +78,7 @@ function wbSave(key,createRevision,options){
  var activeProductionSheet=key==="production"&&wbData.production.sheets.some(function(sheet){return sheet.id===wbData.production.activeId&&sheet.templateId});if(!wbHasContent(key)&&!wbPersisted[key]&&!(createRevision&&activeProductionSheet)){var emptyStatus=document.querySelector('[data-wb-status="'+key+'"]');if(emptyStatus)emptyStatus.textContent="尚无填写内容，不会保存空白工作区";return Promise.resolve(false)}
  if(createRevision&&!wbConfirmSave(key))return Promise.resolve(false)
  return A().saveQueue.run("workbench-ui:"+key,async function(){
-  wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在同步云端…";
+  wbSaving[key]=true;var status=document.querySelector('[data-wb-status="'+key+'"]');A().ui.saveStatus(status,"syncing","正在同步云端…");
   var snapshot;
   try{
    if(createRevision){wbData[key].archiveSavedAt=new Date().toISOString();wbData[key].archiveTitle=wbArchiveTitle(key)}
@@ -88,13 +88,13 @@ function wbSave(key,createRevision,options){
    wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);
    if(JSON.stringify(wbData[key])===snapshot){
     SW_STORAGE.removeItem(wbDraftKey(key));
-    if(status)status.textContent=wbPersisted[key]?(createRevision?"已保存，历史备份已更新":"已同步至云端"):"内容已清空，空白工作区不再计入使用量";
+    A().ui.saveStatus(status,wbPersisted[key]?"synced":"idle",wbPersisted[key]?(createRevision?"已保存，历史备份已更新":"已同步至云端"):"内容已清空，空白工作区不再计入使用量");
    }else{
-    if(status)status.textContent="本机已保存，新内容等待云端同步";
+    A().ui.saveStatus(status,"local","本机已保存，新内容等待云端同步");
     wbScheduleSave(key);
    }
   }catch(e){
-   if(status)status.textContent=e&&e.status===409?"版本冲突，本机草稿已保留":"云端同步失败，本机草稿已保留";
+   A().ui.saveStatus(status,e&&e.status===409?"conflict":"error",e&&e.status===409?"版本冲突，本机草稿已保留":"云端同步失败，本机草稿已保留");
    if(e&&e.message&&/PROJECT_LIMIT|项目名额已用完/.test(e.message))showQuotaNotice();else toast("暂时没有保存成功，请检查网络后重试。");
   }finally{wbSaving[key]=false}
  },{retry:false})
@@ -102,14 +102,14 @@ function wbSave(key,createRevision,options){
 function wbScheduleSave(key){
  clearTimeout(wbSaveTimers[key]);
  var status=document.querySelector('[data-wb-status="'+key+'"]');
- if(!wbHasContent(key)&&!wbPersisted[key]){if(status)status.textContent="尚无填写内容，不会保存空白工作区";return}
+ if(!wbHasContent(key)&&!wbPersisted[key]){A().ui.saveStatus(status,"idle","尚无填写内容，不会保存空白工作区");return}
  try{SW_STORAGE.setItem(wbDraftKey(key),JSON.stringify({payload:wbData[key],at:Date.now()}))}catch(_){}
- if(status)status.textContent="已保存在本机，等待云端同步…";
+ A().ui.saveStatus(status,"local","已保存在本机，等待云端同步…");
  wbSaveTimers[key]=A().saveQueue.schedule("workbench:"+key,function(){wbSaveTimers[key]=null;return wbSave(key)},CLOUD_SAVE_DEBOUNCE_MS)
 }
 async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
- var status=document.querySelector('[data-wb-status="'+key+'"]');if(status)status.textContent="正在读取云端资料…";
+ var status=document.querySelector('[data-wb-status="'+key+'"]');A().ui.saveStatus(status,"loading","正在读取云端资料…");
  var result=await A().workbench.get(key);wbUpdatedAt[key]=result.updatedAt||null;var data=result.payload||{},localDraft=null,restoreLocalDraft=false;
  try{localDraft=JSON.parse(SW_STORAGE.getItem(wbDraftKey(key))||"null");if(localDraft&&localDraft.payload&&Number(localDraft.at||0)>(Date.parse(result.updatedAt||"")||0)){data=localDraft.payload;restoreLocalDraft=true}}catch(_){localDraft=null}
  if(key==="production"){var savedSheets=Array.isArray(data.sheets)?data.sheets:[],activeSheet=savedSheets.find(function(sh){return sh.id===data.activeId})||savedSheets[0],hasProjects=!!(ST.ps&&ST.ps.length),savedProjectId=data.projectId||activeSheet&&activeSheet.projectId||"",savedMode=data.mode||(savedProjectId?"platform":hasProjects?"platform":"custom");if(savedMode==="platform"&&!hasProjects)savedMode="custom";wbData.production={sheets:savedSheets,activeId:data.activeId||activeSheet&&activeSheet.id||"",projectId:savedProjectId||(hasProjects?ST.ps[0].id:""),mode:savedMode,customCategory:data.customCategory||data.composerCategory||activeSheet&&activeSheet.category||"电影",customProjectName:data.customProjectName||(!activeSheet?.projectId&&activeSheet?.projectName)||"",composerCategory:data.composerCategory||activeSheet&&activeSheet.category||"电影",composerTemplateId:data.composerTemplateId||activeSheet&&activeSheet.templateId||"",archiveSavedAt:data.archiveSavedAt||"",archiveTitle:data.archiveTitle||""};}
