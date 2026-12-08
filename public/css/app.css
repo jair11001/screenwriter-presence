@@ -202,6 +202,8 @@ body.workspace-open > #s-home,body.workspace-open > #s-storyboard,body.workspace
 
 /* v4 · 场次编号 / 真分页 / 页面管理 */
 .scroll{scrollbar-gutter:stable}
+/* A4 page stage: keep the inter-page gutter visibly distinct from the paper in both themes. */
+#s-edit .scroll:has(> #pgs + #pa.paper.script){background-color:var(--color-canvas-raised);isolation:isolate}
 .paper.script{width:min(41.82em,100%);max-width:100%;min-width:0;min-height:0;padding:clamp(24px,5em,80px) clamp(14px,5vw,84px) clamp(28px,4.6em,76px);margin:0 auto;background:transparent;box-shadow:none;font:300 var(--fs,16.5px)/2.05 var(--serif);overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;line-break:strict;position:relative;z-index:1;transition:opacity .4s var(--ease),filter .4s var(--ease),transform .4s var(--ease)}
 .paper.script p{position:relative;margin:.36em 0 0}
 @media(max-width:760px){
