@@ -7,7 +7,20 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'dist')
 const kaichangParts = await Promise.all([1, 2, 3, 4].map(index => readFile(resolve(root, 'src/kaichang-runtime.part' + index))))
-const kaichangScript = brotliDecompressSync(Buffer.concat(kaichangParts)).toString('utf8')
+let kaichangScript = brotliDecompressSync(Buffer.concat(kaichangParts)).toString('utf8')
+function patchOpeningRuntime(before, after, label) {
+  const count = kaichangScript.split(before).length - 1
+  if (count !== 1) throw new Error('Opening runtime patch anchor mismatch (' + label + '): ' + count)
+  kaichangScript = kaichangScript.replace(before, after)
+}
+// The poster vertex shader already flips V; avoid applying a second vertical flip to loaded image textures.
+patchOpeningRuntime('tex.flipY = true;', 'tex.flipY = false;', 'poster texture orientation')
+// Keep the original 80 poster slots and image loading behavior while reducing per-frame GPU work.
+patchOpeningRuntime('const dpr = Math.min(window.devicePixelRatio || 1, 2);', 'const dpr = Math.min(window.devicePixelRatio || 1, 1.5);', 'renderer pixel ratio')
+patchOpeningRuntime('const nextDpr = Math.min(window.devicePixelRatio || 1, 2);', 'const nextDpr = Math.min(window.devicePixelRatio || 1, 1.5);', 'resize pixel ratio')
+patchOpeningRuntime('Math.min(renderer.capabilities.getMaxAnisotropy(), 8)', 'Math.min(renderer.capabilities.getMaxAnisotropy(), 4)', 'texture anisotropy')
+patchOpeningRuntime('new THREE.PlaneGeometry(BASE_W, BASE_H, 16, 24)', 'new THREE.PlaneGeometry(BASE_W, BASE_H, 8, 12)', 'poster geometry')
+patchOpeningRuntime('new THREE.PlaneGeometry(BASE_H * ratio, BASE_H, 16, 24)', 'new THREE.PlaneGeometry(BASE_H * ratio, BASE_H, 8, 12)', 'loaded poster geometry')
 const kaichangScriptVersion = createHash('sha256').update(kaichangScript).digest('hex').slice(0, 16)
 
 const [html, headerTemplate, redirects] = await Promise.all([
