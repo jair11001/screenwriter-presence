@@ -106,7 +106,7 @@ function loadLoginScriptLibrary(){
  return LOGIN_SCRIPT_LIBRARY_REQUEST;
 }
 var LOGIN_SCENE_TIMER=null;
-var LOGIN_PAPER_REVEAL_MS=1900,LOGIN_POSTER_REVEAL_MS=5600,LOGIN_TYPE_SPEED_FACTOR=4/3;
+var LOGIN_PAPER_REVEAL_MS=1000,LOGIN_POSTER_REVEAL_MS=5600,LOGIN_TYPE_SPEED_FACTOR=4/3;
 function startLoginScene(){
  var box=$("typ"),title=$("login-film-title"),poster=$("login-film-poster");
  if(!box||!title)return;
