@@ -13,7 +13,7 @@ function loadAchievementAwards(){
  }).catch(function(error){ACHIEVEMENT_AWARDS_PROMISE=null;throw error});
  return ACHIEVEMENT_AWARDS_PROMISE;
 }
-var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null;
+var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null,ACHIEVEMENT_CLOUD_UPDATED_AT=null;
 function achievementStorageOwner(){return String(ST.user&&ST.user.id||"anonymous")}
 function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+achievementStorageOwner()}
 function achievementSyncMetaKey(){return achievementStorageKey()+":sync"}
@@ -37,7 +37,7 @@ function saveAchievementRecords(records){
  var owner=achievementStorageOwner(),key=achievementStorageKey(),snapshot=JSON.stringify(records);
  ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=owner;
  SW_STORAGE.setItem(key,snapshot);SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:true,updatedAt:Date.now()}));
- return A().workbench.save("achievements",{records:records},{retry:true}).then(function(response){
+ return A().workbench.save("achievements",{records:records},{retry:true,expectedUpdatedAt:ACHIEVEMENT_CLOUD_UPDATED_AT}).then(function(response){\n  ACHIEVEMENT_CLOUD_UPDATED_AT=response.updatedAt||ACHIEVEMENT_CLOUD_UPDATED_AT;
   if(owner===achievementStorageOwner()&&SW_STORAGE.getItem(key)===snapshot){SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));SW_STORAGE.setItem(achievementBaseKey(),snapshot)}
   return response
  })
@@ -120,7 +120,7 @@ function openAchievements(){
   renderAchievementCabinet();
   return A().workbench.get("achievements").then(function(response){
    if(owner!==achievementStorageOwner())return;
-   var remote=response&&response.payload&&response.payload.records;
+   ACHIEVEMENT_CLOUD_UPDATED_AT=response&&response.updatedAt||null;\n   var remote=response&&response.payload&&response.payload.records;
    if(!remote||typeof remote!=="object"||Array.isArray(remote))remote={};
    var local=loadAchievementRecords(),meta=null,base={};
    try{meta=JSON.parse(SW_STORAGE.getItem(achievementSyncMetaKey())||"null");base=JSON.parse(SW_STORAGE.getItem(achievementBaseKey())||"{}")||{}}catch(_){}
