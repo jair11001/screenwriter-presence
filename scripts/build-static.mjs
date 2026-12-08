@@ -17,9 +17,6 @@ function patchOpeningRuntime(before, after, label) {
 patchOpeningRuntime('tex.flipY = true;', 'tex.flipY = false;', 'poster texture orientation')
 // Preserve the original cinematic renderer quality: full device-pixel-ratio cap,
 // original poster mesh subdivision and original anisotropic texture filtering.
-console.log('KAICHANG_RUNTIME_SOURCE_BEGIN');
-console.log(kaichangScript);
-console.log('KAICHANG_RUNTIME_SOURCE_END');
 const kaichangScriptVersion = createHash('sha256').update(kaichangScript).digest('hex').slice(0, 16)
 
 const [html, headerTemplate, redirects] = await Promise.all([
