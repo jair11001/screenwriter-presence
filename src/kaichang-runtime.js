@@ -21,6 +21,13 @@ export function start(onComplete) {
     const BASE_W = 1.15;
     const SURGE_WINDOW = 3.0;
     const ENDING_DURATION = 1.85;
+    const INITIAL_POSTERS_READY = 5;
+    const INITIAL_POSTER_WAIT_TIMEOUT = 8000;
+    const POSTER_SOURCE_TIMEOUT = 10000;
+    const MOBILE_CAMERA_HOLD_DURATION = 3.0;
+    const MOBILE_CAMERA_PUSH_DURATION = 2.5;
+    const MOBILE_CAMERA_START_Z = 22.5;
+    const SHARED_FINAL_CAMERA_Z = 12.6;
     // 在 0.68 基础上缩小 15%
     const PEN_BASE_SCALE = 0.68 * 0.85;
     // IMAX 银幕永久锁定在最远景后方（零遮挡）
@@ -30,18 +37,6 @@ export function start(onComplete) {
     const STREAM_BOTTOM_Y = -8.2;
     const STREAM_TOP_Y = 8.2;
     const STREAM_SPAN_Y = STREAM_TOP_Y - STREAM_BOTTOM_Y;
-
-    // 中性偏冷/暖白电影暗色调（避免整体偏红）
-    const FALLBACK_GRADIENTS = [
-      ['#3c4b69', '#0d111c'],
-      ['#385566', '#0b131c'],
-      ['#4b506e', '#0e101c'],
-      ['#375956', '#0b1514'],
-      ['#524c61', '#11101a'],
-      ['#3f5273', '#0c121e'],
-      ['#465969', '#0d131a'],
-      ['#504a59', '#110f17']
-    ];
 
     const container = document.getElementById('canvas-container');
     const screenFlash = document.getElementById('screenFlash');
@@ -57,7 +52,7 @@ export function start(onComplete) {
 
     let compactOpening = window.matchMedia('(max-width: 760px)').matches;
     const camera = new THREE.PerspectiveCamera(compactOpening ? 72 : 48, window.innerWidth / window.innerHeight, 0.1, 200);
-    camera.position.set(0, 0, compactOpening ? 22.5 : 13.5);
+    camera.position.set(0, 0, compactOpening ? MOBILE_CAMERA_START_Z : 13.5);
 
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -433,6 +428,7 @@ export function start(onComplete) {
 
     let posters = [];
     let objectUrls = [];
+    let posterPoolGeneration = 0;
     let spawnIdx = 0;
     let spawnCooldown = 0;
     let posterOrder = [];
@@ -451,36 +447,6 @@ export function start(onComplete) {
     const screenSettledColor = new THREE.Color(0x959aa6);
     const tmpScaleVec = new THREE.Vector3();
     const tmpScreenColor = new THREE.Color();
-
-    function createFallbackTexture(index) {
-      const pair = FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length];
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 768;
-      const ctx = canvas.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 512, 768);
-      grad.addColorStop(0, pair[0]);
-      grad.addColorStop(1, pair[1]);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 768);
-
-      ctx.strokeStyle = 'rgba(238, 214, 156, 0.45)';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(24, 24, 464, 720);
-
-      ctx.fillStyle = 'rgba(245, 224, 174, 0.72)';
-      ctx.font = '600 26px sans-serif';
-      ctx.fillText(`POSTER #${String(index + 1).padStart(2, '0')}`, 44, 72);
-
-      ctx.fillStyle = 'rgba(245, 246, 250, 0.42)';
-      ctx.font = '400 18px sans-serif';
-      ctx.fillText(`SLOT ${index + 1} / ${POSTER_SLOT_PATHS.length}`, 44, 106);
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.anisotropy = maxAniso;
-      return tex;
-    }
 
     function createPosterMaterial(texture, posterId) {
       return new THREE.ShaderMaterial({
@@ -520,22 +486,34 @@ export function start(onComplete) {
 
       return new Promise((resolve, reject) => {
         const img = new Image();
+        const timeoutId = window.setTimeout(() => {
+          img.onload = null;
+          img.onerror = null;
+          reject(new Error('Poster image loading timed out.'));
+        }, POSTER_SOURCE_TIMEOUT);
         img.onload = async () => {
-          if (typeof img.decode === 'function') {
-            try { await img.decode(); } catch (_) {}
+          try {
+            if (typeof img.decode === 'function') await img.decode();
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            if (!w || !h) throw new Error('Poster image has no decoded dimensions.');
+            window.clearTimeout(timeoutId);
+            resolve({ src: img, w, h });
+          } catch (error) {
+            window.clearTimeout(timeoutId);
+            reject(error);
           }
-          resolve({
-            src: img,
-            w: img.naturalWidth || img.width || 512,
-            h: img.naturalHeight || img.height || 768
-          });
         };
-        img.onerror = reject;
+        img.onerror = () => {
+          window.clearTimeout(timeoutId);
+          reject(new Error('Poster image failed to load.'));
+        };
         img.src = entry.url;
       });
     }
 
     function clearPosterPool() {
+      posterPoolGeneration++;
       posters.forEach((item) => {
         scene.remove(item.mesh);
         item.mesh.geometry.dispose();
@@ -581,11 +559,30 @@ export function start(onComplete) {
       const total = entries.length;
       if (!total) return;
 
+      const generation = posterPoolGeneration;
+      let readyCount = 0;
+      let settledCount = 0;
+      let buildComplete = false;
+      let openingStarted = false;
+      const maybeStartOpening = () => {
+        if (!buildComplete || openingStarted || generation !== posterPoolGeneration || isEnding || loginReached) return;
+        if (readyCount >= Math.min(INITIAL_POSTERS_READY, total) || settledCount >= total) {
+          openingStarted = true;
+          window.clearTimeout(openingTimer);
+          triggerOpeningSequence();
+        }
+      };
+      const openingTimer = window.setTimeout(() => {
+        if (openingStarted || generation !== posterPoolGeneration || isEnding || loginReached) return;
+        openingStarted = true;
+        triggerOpeningSequence();
+      }, INITIAL_POSTER_WAIT_TIMEOUT);
+
       for (let i = 0; i < total; i++) {
         const geo = new THREE.PlaneGeometry(BASE_W, BASE_H, 16, 24);
         const depthBand = i % 4;
         const baseScale = (0.70 + depthBand * 0.11) * 1.08;
-        const mat = createPosterMaterial(createFallbackTexture(i), i);
+        const mat = createPosterMaterial(null, i);
         mat.uniforms.uOpacity.value = 0;
         mat.depthWrite = false;
         const mesh = new THREE.Mesh(geo, mat);
@@ -595,41 +592,14 @@ export function start(onComplete) {
         mesh.renderOrder = 10 + depthBand;
         scene.add(mesh);
 
-        const entry = entries[i];
-        if (entry) {
-          decodePosterSource(entry).then(({ src, w, h }) => {
-            if (!posters[i]) return;
-            const tex = new THREE.Texture(src);
-            tex.flipY = false;
-            tex.colorSpace = THREE.SRGBColorSpace;
-            tex.anisotropy = maxAniso;
-            tex.needsUpdate = true;
-
-            const prev = mat.uniforms.uMap.value;
-            mat.uniforms.uMap.value = tex;
-            mat.depthWrite = posters[i].transitionState === 'steady';
-            if (prev && prev !== tex) {
-              if (prev.image && typeof prev.image.close === 'function') {
-                prev.image.close();
-              }
-              prev.dispose();
-            }
-
-            const ratio = w && h ? w / h : 2 / 3;
-            const nextGeo = new THREE.PlaneGeometry(BASE_H * ratio, BASE_H, 16, 24);
-            const oldGeo = mesh.geometry;
-            mesh.geometry = nextGeo;
-            oldGeo.dispose();
-          }).catch(() => {});
-        }
-
         const lane = i % 2 === 0 ? 1 : -1;
-        posters.push({
+        const poster = {
           id: i,
           mesh,
           mat,
           depthBand,
           active: false,
+          loaded: false,
           streamY: STREAM_BOTTOM_Y,
           angle: (i / Math.max(1, total)) * Math.PI * 2 * 5 + (lane > 0 ? 0.45 : -0.45),
           lane,
@@ -649,10 +619,43 @@ export function start(onComplete) {
           transitionOpacity: 0,
           pos: new THREE.Vector3(),
           targetPos: new THREE.Vector3()
-        });
+        };
+        posters.push(poster);
+
+        const entry = entries[i];
+        if (entry) {
+          decodePosterSource(entry).then(({ src, w, h }) => {
+            if (generation !== posterPoolGeneration || posters[i] !== poster) {
+              if (src && typeof src.close === 'function') src.close();
+              return;
+            }
+            const tex = new THREE.Texture(src);
+            tex.flipY = false;
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.anisotropy = maxAniso;
+            tex.needsUpdate = true;
+            if (typeof renderer.initTexture === 'function') renderer.initTexture(tex);
+            mat.uniforms.uMap.value = tex;
+
+            const ratio = w && h ? w / h : 2 / 3;
+            const nextGeo = new THREE.PlaneGeometry(BASE_H * ratio, BASE_H, 16, 24);
+            const oldGeo = mesh.geometry;
+            mesh.geometry = nextGeo;
+            oldGeo.dispose();
+            poster.loaded = true;
+            readyCount++;
+          }).catch(() => {}).finally(() => {
+            if (generation !== posterPoolGeneration) return;
+            settledCount++;
+            maybeStartOpening();
+          });
+        } else {
+          settledCount++;
+        }
       }
 
-      triggerOpeningSequence();
+      buildComplete = true;
+      maybeStartOpening();
     }
 
     function activePostersCount() {
@@ -669,6 +672,9 @@ export function start(onComplete) {
         const j = Math.floor(Math.random() * (i + 1));
         [posterOrder[i], posterOrder[j]] = [posterOrder[j], posterOrder[i]];
       }
+      const loadedOrder = posterOrder.filter((index) => posters[index].loaded);
+      const pendingOrder = posterOrder.filter((index) => !posters[index].loaded);
+      posterOrder = loadedOrder.concat(pendingOrder);
       spawnIdx = 0;
     }
 
@@ -683,7 +689,7 @@ export function start(onComplete) {
 
         const p = posters[posterOrder[spawnIdx]];
         spawnIdx++;
-        if (!p || p.active) continue;
+        if (!p || !p.loaded || p.active) continue;
 
         p.active = true;
         p.mesh.visible = true;
@@ -706,9 +712,9 @@ export function start(onComplete) {
       }
       if (count < maxN && spawnCooldown <= 0) {
         const spawned = spawnFromBottom();
-        if (spawned) {
-          spawnCooldown = recoveryMode ? POSTER_RECOVERY_COOLDOWN : POSTER_REFILL_COOLDOWN;
-        }
+        spawnCooldown = spawned
+          ? (recoveryMode ? POSTER_RECOVERY_COOLDOWN : POSTER_REFILL_COOLDOWN)
+          : POSTER_RECOVERY_COOLDOWN;
       }
     }
 
@@ -768,7 +774,8 @@ export function start(onComplete) {
       shufflePosterOrder();
       spawnCooldown = 0;
 
-      const initialN = Math.min(MIN_CONCURRENT, posters.length);
+      const readyN = posters.reduce((count, poster) => count + (poster.loaded ? 1 : 0), 0);
+      const initialN = Math.min(MIN_CONCURRENT, readyN);
       spawnIdx = initialN;
       for (let k = 0; k < initialN; k++) {
         const p = posters[posterOrder[k]];
@@ -1198,10 +1205,11 @@ export function start(onComplete) {
         }
 
         if (p.transitionState === 'opening') {
-          const openingT = THREE.MathUtils.clamp(introElapsed / SURGE_WINDOW, 0, 1);
+          p.transitionElapsed = Math.min(POSTER_TRANSITION_DURATION, p.transitionElapsed + dt);
+          const openingT = p.transitionElapsed / POSTER_TRANSITION_DURATION;
           const openingEase = openingT * openingT * (3.0 - 2.0 * openingT);
           p.transitionOpacity = THREE.MathUtils.lerp(0.3, 1.0, openingEase);
-          if (openingT >= 1) {
+          if (p.transitionElapsed >= POSTER_TRANSITION_DURATION) {
             p.transitionState = 'steady';
             p.transitionElapsed = 0;
             p.transitionOpacity = 1;
@@ -1346,9 +1354,10 @@ export function start(onComplete) {
 
       let introCamZ = 12.6;
       if (compactOpening) {
-        introCamZ = introElapsed < SURGE_WINDOW
-          ? THREE.MathUtils.lerp(10.0, 25.0, introElapsed / SURGE_WINDOW)
-          : THREE.MathUtils.lerp(25.0, 21.5, Math.min(1, (introElapsed - SURGE_WINDOW) / 1.6));
+        const pushElapsed = Math.max(0, introElapsed - MOBILE_CAMERA_HOLD_DURATION);
+        const pushProgress = THREE.MathUtils.clamp(pushElapsed / MOBILE_CAMERA_PUSH_DURATION, 0, 1);
+        const pushEase = pushProgress * pushProgress * (3.0 - 2.0 * pushProgress);
+        introCamZ = THREE.MathUtils.lerp(MOBILE_CAMERA_START_Z, SHARED_FINAL_CAMERA_Z, pushEase);
       } else if (introElapsed < SURGE_WINDOW) {
         introCamZ = THREE.MathUtils.lerp(5.6, 15.8, introElapsed / SURGE_WINDOW);
       } else {
