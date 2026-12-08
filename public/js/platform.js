@@ -175,7 +175,7 @@ var SW_STORAGE=(function(){
   if(!button||button.disabled)return Promise.resolve(false);var original=button.textContent;button.disabled=true;button.setAttribute("aria-busy","true");if(busyText)button.textContent=busyText;
   return Promise.resolve().then(task).finally(function(){button.disabled=false;button.removeAttribute("aria-busy");button.textContent=original})
  }
- function saveStatus(node,state,message){if(!node)return;node.dataset.saveState=state||'idle';node.setAttribute('aria-live','polite');node.textContent=message==null?'':String(message)}
+ function saveStatus(node,state,message){if(!node)return;node.dataset.saveState=state||'idle';node.setAttribute('aria-live','polite');var text=message==null?'':String(message),target=node.querySelector&&node.querySelector('[data-save-message]')||node.lastElementChild;if(node.children&&node.children.length&&target)target.textContent=text;else node.textContent=text}
  function renderError(root,message,retry,options){
   options=options||{};if(!root)return;root.replaceChildren();var note=document.createElement("p");note.className=options.className||"library-note";note.setAttribute("role","alert");note.textContent=message;root.appendChild(note);
   if(typeof retry==="function"){var button=document.createElement("button");button.type="button";button.className=options.buttonClass||"btn";button.textContent=options.buttonText||"重新加载";button.addEventListener("click",retry);root.appendChild(button)}
