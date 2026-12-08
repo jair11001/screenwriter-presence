@@ -1330,6 +1330,7 @@ function flushPendingSaves(options){
  options=options||{};var tasks=[];
  if(ST.cur)tasks.push(flush(options));
  if(typeof SB!=="undefined"&&SB&&SB.dirty&&typeof sbSave==="function")tasks.push(sbSave(options));
+ if(typeof saveAchievementRecords==="function"&&typeof achievementSyncMetaKey==="function"){try{var achievementMeta=JSON.parse(SW_STORAGE.getItem(achievementSyncMetaKey())||"null");if(achievementMeta&&achievementMeta.dirty)tasks.push(saveAchievementRecords(loadAchievementRecords(),options))}catch(_){}}
  ["production","pitch"].forEach(function(key){if(typeof wbLoaded!=="undefined"&&wbLoaded[key]&&(wbSaveTimers[key]||SW_STORAGE.getItem(wbDraftKey(key))))tasks.push(wbSave(key,false,options))});
  return Promise.allSettled(tasks)
 }
