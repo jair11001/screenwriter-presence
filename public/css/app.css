@@ -1176,7 +1176,7 @@ body.app-boot #skin-switch{display:none}
 @keyframes loginPosterReveal{0%{opacity:0}100%{opacity:.42}}
 
 /* Canonical project archive and film-knowledge presentation. */
-.project-archive-shell{position:relative;clear:both;display:block;width:100%;min-width:0;margin:26px 0 18px;padding:clamp(14px,1.8vw,24px);border:1px solid var(--line2);border-radius:10px;background:var(--material-card-surface);box-sizing:border-box}
+.project-archive-shell{position:relative;clear:both;display:block;width:100%;min-width:0;margin:26px 0 18px;padding:0;border:0;border-radius:0;background:transparent;box-sizing:border-box}
 .project-archive-shell .archive-summary{margin:0 0 16px;padding:0;border-bottom:0}
 .archive-summary>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:3px;min-width:0}
 .archive-summary>div>span{order:2;font:400 var(--font-size-xs) var(--sans);letter-spacing:.2em;color:var(--gold)}
