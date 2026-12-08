@@ -55,7 +55,7 @@ export function start(onComplete) {
     const camera = new THREE.PerspectiveCamera(compactOpening ? 72 : 48, window.innerWidth / window.innerHeight, 0.1, 200);
     camera.position.set(0, 0, compactOpening ? 22.5 : 13.5);
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(dpr);
@@ -938,7 +938,7 @@ export function start(onComplete) {
       camera.fov = compactOpening ? 72 : 48;
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
-      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 3);
       renderer.setPixelRatio(nextDpr);
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setPixelRatio(nextDpr);
