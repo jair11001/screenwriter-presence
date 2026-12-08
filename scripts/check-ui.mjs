@@ -3,6 +3,12 @@ import { access, readFile, readdir } from 'node:fs/promises'
 import vm from 'node:vm'
 
 const markup = await readFile(new URL('../screenwriter-ui.html', import.meta.url), 'utf8')
+const staticMarkup = markup.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<!--[\s\S]*?-->/g, '')
+const staticIds = [...staticMarkup.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1])
+const duplicateStaticIds = [...new Set(staticIds.filter((id, index) => staticIds.indexOf(id) !== index))]
+assert.deepEqual(duplicateStaticIds, [], 'static HTML must not contain duplicate DOM IDs')
+const viewportMeta = markup.match(/<meta name="viewport"[^>]*>/i)?.[0] ?? ''
+assert.ok(viewportMeta && !/maximum-scale|user-scalable\s*=\s*no/i.test(viewportMeta), 'mobile viewport must preserve user zoom')
 const platformScriptSource = await readFile(new URL('../public/js/platform.js', import.meta.url), 'utf8')
 const [workbenchModuleSource, achievementsModuleSource, storyboardModuleSource, appSource] = await Promise.all([
   readFile(new URL('../src/modules/workbench.js', import.meta.url), 'utf8'),

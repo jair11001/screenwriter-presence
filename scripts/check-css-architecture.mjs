@@ -38,7 +38,7 @@ function parseRules(source, context = 'root') {
       position += 1
       continue
     }
-    const head = source.slice(selectorStart, position).trim().replace(/\s+/g, ' ')
+    const head = source.slice(selectorStart, position).replace(/\/\*[\s\S]*?\*\//g, '').trim().replace(/\s+/g, ' ')
     let depth = 1
     let cursor = position + 1
     let quote = ''
@@ -145,10 +145,13 @@ for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector
   selectorGroups.set(key, (selectorGroups.get(key) || 0) + 1)
 }
-// Primary-action buttons intentionally layer a shared base treatment and a skin-specific override.
-const allowedLayeredSelectors = new Set(['root|||.btn.pri', 'root|||.btn.pri:hover'])
-const repeatedSelectors = [...selectorGroups].filter(([key, count]) => count > 1 && !allowedLayeredSelectors.has(key))
+const repeatedSelectors = [...selectorGroups].filter(([, count]) => count > 1)
 assert.equal(repeatedSelectors.length, 0, 'each selector must have one authoritative rule per media/supports scope: ' + repeatedSelectors.map(([key, count]) => count + ' × ' + key).join('; '))
+
+const sharedSystemStart = css.indexOf('/* Shared material, component and interaction primitives. */')
+const openingSequenceStart = css.indexOf('/* Opening sequence presentation, scoped to the intro overlay. */')
+assert.ok(sharedSystemStart >= 0 && openingSequenceStart > sharedSystemStart, 'shared design-system section boundaries must be explicit')
+assert.ok(!/!important/i.test(css.slice(sharedSystemStart, openingSequenceStart)), 'shared design-system primitives must not rely on !important overrides')
 
 const emptyRules = rules.filter(rule => !rule.body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[;\s]/g, ''))
 assert.equal(emptyRules.length, 0, 'empty and semicolon-only CSS patch rules must be removed')

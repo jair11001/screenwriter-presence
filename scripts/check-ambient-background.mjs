@@ -13,7 +13,10 @@ assert.ok(bodyStart >= 0 && bodyEnd > bodyStart, 'main HTML must contain a body'
 const body = html.slice(bodyStart, bodyEnd)
 const firstElement = body.match(/<body\b[^>]*>\s*(?:<!--[\s\S]*?-->\s*)*(<[^>]+>)/i)?.[1] ?? ''
 assert.match(firstElement, /^<canvas\s+id="ambientShaderCanvas"/, 'WebGL canvas must be the first body element')
-assert.match(firstElement, /position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block/, 'canvas must remain fixed, full viewport and non-interactive')
+assert.ok(!/\sstyle=/i.test(firstElement), 'canvas geometry must have one authoritative CSS source')
+const canvasRule = css.match(/#ambientShaderCanvas\s*\{([^}]*)\}/)?.[1] ?? ''
+for (const declaration of ['position:fixed','inset:0','width:100vw','height:100vh','z-index:0','pointer-events:none','display:block']) assert.ok(canvasRule.includes(declaration), 'canonical canvas CSS must retain ' + declaration)
+assert.ok(!/!important/i.test(canvasRule), 'the global canvas must not need important overrides')
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim() && !/\btype=["']importmap["']/i.test(match[1]))
