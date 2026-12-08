@@ -55,6 +55,9 @@ for (const zone of [
   '#s-festivals','#s-achievements','#s-account','#s-admin','#s-edit','#s-auth'
 ]) assert.ok(app.includes(zone), 'missing module material mapping: ' + zone)
 
+assert.ok(['--storyboard-shot-surface','--storyboard-shot-border','--storyboard-scene-surface','--storyboard-scene-border','--storyboard-scene-accent','--storyboard-scene-rail','--storyboard-scene-control'].every(token => app.includes(token + ':')), 'scene and shot rows must have explicit theme-aware surface tokens')
+assert.ok(app.includes(':is(\n #s-resources .library-category-heading,\n #s-storyboard .sb-work-head,#s-storyboard .sb-cell,#s-storyboard .sb-row,') && !app.includes('#s-storyboard .sb-work-head,#s-storyboard .sb-scene,#s-storyboard .sb-cell,#s-storyboard .sb-row,'), 'scene rows must not be flattened by the generic subcard surface adapter')
+assert.ok(app.includes('#s-storyboard .sb-row.sb-shot-entry{border-color:var(--storyboard-shot-border);background:var(--storyboard-shot-surface);') && app.includes('#s-storyboard .sb-row.sb-scene{border-color:var(--storyboard-scene-border);background:var(--storyboard-scene-surface);background-image:none;') && app.includes('#s-storyboard .sb-scene .sb-cell input{border-color:var(--storyboard-scene-border);background:var(--storyboard-scene-control)}'), 'scene and shot strips must render visibly distinct surfaces and scene-specific controls')
 assert.ok(app.includes(':focus-visible') && app.includes('outline:2px solid var(--component-focus-ring)'), 'keyboard focus must remain visible')
 assert.ok(!app.includes('[class*='), 'component styling must use explicit adapters')
 assert.ok(app.includes('.card{') && app.includes(':is(.card,.ui-card,.ui-card--primary)') && app.includes('backdrop-filter:blur(16px) saturate(112%)'), 'primary containers must use restrained frosted material')
