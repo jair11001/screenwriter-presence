@@ -98,7 +98,7 @@ if (!headers.includes('Content-Security-Policy:')) {
 if (redirects.trim().split(/\r?\n/).some(rule => /^\s*\/\*\s+\/index\.html\s+200\s*$/.test(rule))) {
   throw new Error('The Pages root route must not use a catch-all redirect that loops through /index.html.')
 }
-if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.filter(match => match[2].includes('getContext("webgl"')).length !== 1 || inlineScripts.filter(match => /\\btype=["']importmap["']/i.test(match[1])).length !== 1 || externalScripts.length !== 2 || externalScripts[0][2] !== '/js/platform.js?v=__PLATFORM_JS_VERSION__' || externalScripts[1][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !platformScript.trim() || !applicationScript.trim() || !kaichangScript.trim()) {
+if (!html.trimStart().startsWith('<!DOCTYPE html>') || inlineScripts.filter(match => match[2].includes('getContext("webgl"')).length !== 1 || inlineScripts.filter(match => match[1].includes('type="importmap"')).length !== 1 || externalScripts.length !== 2 || externalScripts[0][2] !== '/js/platform.js?v=__PLATFORM_JS_VERSION__' || externalScripts[1][2] !== '/js/app.js?v=__APP_JS_VERSION__' || !platformScript.trim() || !applicationScript.trim() || !kaichangScript.trim()) {
   throw new Error('The application must retain its authoritative WebGL background, load one Three.js import map, and preserve the fingerprinted platform and UI runtimes.');
 }
 if (/id=["']root["']|src=["']\/src\/main\.tsx["']|@vite\/client/i.test(markup)) {
