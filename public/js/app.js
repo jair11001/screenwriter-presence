@@ -277,36 +277,21 @@ var wbLoaded={production:false,pitch:false},wbSaving={production:false,pitch:fal
 
 var WB_CONFIG_CACHE=Object.create(null),WB_CONFIG_PROMISES=Object.create(null);
 async function wbLoadConfig(name,forceReload){
- if(!forceReload&&WB_CONFIG_CACHE[name])return WB_CONFIG_CACHE[name];
- if(!forceReload&&WB_CONFIG_PROMISES[name])return WB_CONFIG_PROMISES[name];
  var paths={production:"/data/production-templates.json",pitch:"/data/pitch-config.json"},path=paths[name];
  if(!path)throw new Error("未知的工作区配置："+name);
- var request=fetch(path,{cache:forceReload?"reload":"default",credentials:"same-origin"}).then(function(response){
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  return response.json();
- }).catch(function(firstError){
-  return fetch(path,{cache:"no-store",credentials:"same-origin"}).then(function(response){
-   if(!response.ok)throw new Error("HTTP "+response.status);
-   return response.json();
-  }).catch(function(secondError){throw new Error("配置文件读取失败（"+(secondError.message||firstError.message)+"）")});
- }).then(function(data){
-  if(!data||data.schemaVersion!==1)throw new Error("配置文件版本不兼容");
+ var data=await A().config.load("workbench:"+name,path,function(value){
+  if(!value||value.schemaVersion!==1)throw new Error("配置文件版本不兼容");
   if(name==="production"){
-   if(!data.projectTemplates||typeof data.projectTemplates!=="object"||!Array.isArray(data.commonTemplates)||!data.commonTemplates.length)throw new Error("制片模板数据结构不完整");
-   Object.keys(data.projectTemplates).forEach(function(key){if(!Array.isArray(data.projectTemplates[key]))throw new Error("制片项目类型模板无效："+key)});
-   WB_PRODUCTION_TEMPLATES=data.projectTemplates;WB_COMMON_TEMPLATES=data.commonTemplates;
-  }else{
-   if(!Array.isArray(data.tracks)||!data.tracks.length||!Array.isArray(data.fields)||!data.fields.length||!data.organizations||typeof data.organizations!=="object")throw new Error("创投配置数据结构不完整");
-   PITCH_TRACKS=data.tracks;PITCH_FIELDS=data.fields;PITCH_ORGS=data.organizations;
-  }
-  WB_CONFIG_CACHE[name]=data;return data;
- }).catch(function(error){delete WB_CONFIG_PROMISES[name];throw error});
- WB_CONFIG_PROMISES[name]=request;
- try{return await request}finally{delete WB_CONFIG_PROMISES[name]}
+   if(!value.projectTemplates||typeof value.projectTemplates!=="object"||!Array.isArray(value.commonTemplates)||!value.commonTemplates.length)throw new Error("制片模板数据结构不完整");
+   Object.keys(value.projectTemplates).forEach(function(key){if(!Array.isArray(value.projectTemplates[key]))throw new Error("制片项目类型模板无效："+key)});
+  }else if(!Array.isArray(value.tracks)||!value.tracks.length||!Array.isArray(value.fields)||!value.fields.length||!value.organizations||typeof value.organizations!=="object")throw new Error("创投配置数据结构不完整");
+ },{force:!!forceReload});
+ if(name==="production"){WB_PRODUCTION_TEMPLATES=data.projectTemplates;WB_COMMON_TEMPLATES=data.commonTemplates}
+ else{PITCH_TRACKS=data.tracks;PITCH_FIELDS=data.fields;PITCH_ORGS=data.organizations}
+ return data
 }
 function wbRenderLoadError(root,message,retry){
- root.replaceChildren();var note=document.createElement("p");note.className="library-note";note.textContent=message;root.appendChild(note);
- var button=document.createElement("button");button.type="button";button.className="btn";button.textContent="重新加载";button.addEventListener("click",retry);root.appendChild(button);
+ A().ui.renderError(root,message,retry,{className:"library-note",buttonClass:"btn",buttonText:"重新加载"})
 }
 
 var WB_PRODUCTION_TEMPLATES=null,WB_COMMON_TEMPLATES=null;
@@ -374,7 +359,7 @@ function wbSave(key,createRevision,options){
    if(createRevision){wbData[key].archiveSavedAt=new Date().toISOString();wbData[key].archiveTitle=wbArchiveTitle(key)}
    snapshot=JSON.stringify(wbData[key]);
    await A().workbench.save(key,JSON.parse(snapshot),{keepalive:!!options.keepalive&&keepaliveSafe(snapshot)});
-   if(createRevision)await A().workbench.createHistory(key);
+   if(createRevision)await A().history.workbench.create(key);
    wbPersisted[key]=wbHasContent(key)||(key==="production"&&activeProductionSheet);
    if(JSON.stringify(wbData[key])===snapshot){
     SW_STORAGE.removeItem(wbDraftKey(key));
@@ -395,7 +380,7 @@ function wbScheduleSave(key){
  if(!wbHasContent(key)&&!wbPersisted[key]){if(status)status.textContent="尚无填写内容，不会保存空白工作区";return}
  try{SW_STORAGE.setItem(wbDraftKey(key),JSON.stringify({payload:wbData[key],at:Date.now()}))}catch(_){}
  if(status)status.textContent="已保存在本机，等待云端同步…";
- wbSaveTimers[key]=setTimeout(function(){wbSaveTimers[key]=null;wbSave(key)},CLOUD_SAVE_DEBOUNCE_MS)
+ wbSaveTimers[key]=A().saveQueue.schedule("workbench:"+key,function(){wbSaveTimers[key]=null;return wbSave(key)},CLOUD_SAVE_DEBOUNCE_MS)
 }
 async function wbLoad(key){
  if(wbLoaded[key])return wbData[key];
@@ -406,7 +391,7 @@ async function wbLoad(key){
  else{wbData.pitch=Object.assign({target:"",track:"",projectTitle:"",fields:{},archiveSavedAt:"",archiveTitle:""},data,{fields:data.fields||{}});if(wbData.pitch.target==="综合对照")wbData.pitch.target="";if(!PITCH_TRACKS.some(function(t){return t.value===wbData.pitch.track&&t.target===wbData.pitch.target}))wbData.pitch.track="";}
  wbLoaded[key]=true;wbPersisted[key]=wbHasContent(key);if(restoreLocalDraft)wbScheduleSave(key);return wbData[key]
 }
-async function wbOpenHistory(key){try{var history=await A().workbench.history(key);if(!history.revision){toast('暂时还没有历史备份。保存工作区后，即可在这里下载。');return}var revision=history.revision,category=key==='production'?'制片':'创投',name=historyRecordName({version_number:revision.revision_number,created_at:revision.created_at,payload:revision.payload},category),at=new Date(revision.created_at).toLocaleString('zh-CN');modal('<div class="achievement-entry-kicker">WORKSPACE HISTORY</div><h3>历史备份</h3><p class="mute">'+esc(name)+'</p><p class="mute">保存于 '+esc(at)+' · 保留至 '+esc(new Date(revision.expires_at).toLocaleDateString('zh-CN'))+'</p><p>这份备份可下载查看，不会改变当前工作区。</p><div class="revision-preview-actions"><button class="btn" id="wb-history-close">关闭</button><button class="btn pri" id="wb-history-download">下载备份</button></div>');$('wb-history-close').onclick=closeM;$('wb-history-download').onclick=function(){downloadHistoryRecord(name,{recordName:name,category:category,createdAt:revision.created_at,expiresAt:revision.expires_at,payload:revision.payload});closeM()}}catch(e){toast('历史备份读取失败：'+e.message)}}
+async function wbOpenHistory(key){try{var history=await A().history.workbench.get(key);if(!history.revision){toast('暂时还没有历史备份。保存工作区后，即可在这里下载。');return}var revision=history.revision,category=key==='production'?'制片':'创投',name=historyRecordName({version_number:revision.revision_number,created_at:revision.created_at,payload:revision.payload},category),at=new Date(revision.created_at).toLocaleString('zh-CN');modal('<div class="achievement-entry-kicker">WORKSPACE HISTORY</div><h3>历史备份</h3><p class="mute">'+esc(name)+'</p><p class="mute">保存于 '+esc(at)+' · 保留至 '+esc(new Date(revision.expires_at).toLocaleDateString('zh-CN'))+'</p><p>这份备份可下载查看，不会改变当前工作区。</p><div class="revision-preview-actions"><button class="btn" id="wb-history-close">关闭</button><button class="btn pri" id="wb-history-download">下载备份</button></div>');$('wb-history-close').onclick=closeM;$('wb-history-download').onclick=function(){downloadHistoryRecord(name,{recordName:name,category:category,createdAt:revision.created_at,expiresAt:revision.expires_at,payload:revision.payload});closeM()}}catch(e){toast('历史备份读取失败：'+e.message)}}
 function wbDownloadFile(name,mime,data){var url=URL.createObjectURL(new Blob([data],{type:mime})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1500)}
 function historyTimestamp(value){var d=new Date(value),parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d),o={};parts.forEach(function(p){o[p.type]=p.value});return o.year+'.'+o.month+'.'+o.day+'-'+o.hour+':'+o.minute}
 function historySafeName(value){return String(value||'未命名内容').split(String.fromCharCode(92)).join('-').split('/').join('-').split('*').join('-').split('?').join('-').split('<').join('-').split('>').join('-').split('|').join('-').split(String.fromCharCode(34)).join('-').replace(/\s+/g,' ').trim()||'未命名内容'}
@@ -660,12 +645,7 @@ function renderPitch(){
  nav.addEventListener("click",function(e){var button=e.target.closest("[data-pitch-nav]");if(!button)return;var target=document.getElementById("pitch-field-"+button.dataset.pitchNav);if(target){target.scrollIntoView({behavior:"smooth",block:"start"});nav.querySelectorAll(".pitch-material-nav-item").forEach(function(item){item.classList.toggle("on",item===button)})}});
  root.oninput=function(e){var id=e.target.dataset.pitchField;if(!id)return;state.fields[id]=e.target.value;var field=PITCH_FIELDS.find(function(x){return x.id===id}),count=pitchMeasure(e.target.value,field),node=root.querySelector('[data-pitch-count="'+id+'"]');if(node){node.textContent=count+" "+pitchMeasureUnit(field);var limit=field&&field.limits&&field.limits[selectedTrack.target],range=field&&field.ranges&&field.ranges[selectedTrack.target];node.classList.toggle("over",!!limit&&count>limit||!!range&&count>range.max);node.classList.toggle("under",!!range&&count<range.min)}wbScheduleSave("pitch")}
 }
-function wbDocxZip(files){
- var enc=new TextEncoder(),locals=[],centrals=[],offset=0;
- function crc(bytes){var c=0xffffffff;for(var i=0;i<bytes.length;i++){c^=bytes[i];for(var j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0)}return(c^0xffffffff)>>>0}
- Object.keys(files).forEach(function(name){var n=enc.encode(name),d=enc.encode(files[name]),c=crc(d),lh=new Uint8Array(30+n.length+d.length),lv=new DataView(lh.buffer);lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint32(14,c,true);lv.setUint32(18,d.length,true);lv.setUint32(22,d.length,true);lv.setUint16(26,n.length,true);lh.set(n,30);lh.set(d,30+n.length);locals.push(lh);var ch=new Uint8Array(46+n.length),cv=new DataView(ch.buffer);cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint32(16,c,true);cv.setUint32(20,d.length,true);cv.setUint32(24,d.length,true);cv.setUint16(28,n.length,true);cv.setUint32(42,offset,true);ch.set(n,46);centrals.push(ch);offset+=lh.length});
- var cs=centrals.reduce(function(a,b){return a+b.length},0),end=new Uint8Array(22),ev=new DataView(end.buffer);ev.setUint32(0,0x06054b50,true);ev.setUint16(8,centrals.length,true);ev.setUint16(10,centrals.length,true);ev.setUint32(12,cs,true);ev.setUint32(16,offset,true);var all=locals.concat(centrals,[end]),out=new Uint8Array(all.reduce(function(a,b){return a+b.length},0)),p=0;all.forEach(function(x){out.set(x,p);p+=x.length});return out
-}
+function wbDocxZip(files){return A().exportCore.zipStore(files)}
 function pitchExportDocx(){
  var state=wbData.pitch;if(state.target&&!state.track)return toast("请先选择申报类别");var track=pitchTrack(),filled=pitchVisibleFields(state).filter(function(f){return String(state.fields[f.id]||"").trim()});
  if(!filled.length)return toast("请先填写至少一项创投材料");
@@ -1246,11 +1226,11 @@ async function openProjectVersionArchive(){
  try{
   var projects=ST.ps&&ST.ps.length?ST.ps:await A().projects.list();ST.ps=projects;
   var materials=(await Promise.all(projects.map(async function(project){try{return(await A().docs.list(project.id)).map(function(doc){return{project:project,doc:doc}})}catch(error){return[]}}))).flat();
-  var entries=(await Promise.all(materials.map(async function(item){try{return(await A().versions.listForMaterial(item.doc.id)).map(function(version){return Object.assign({projectTitle:item.project.title,materialTitle:item.doc.name,materialType:item.doc.materialType},version)})}catch(error){return[]}}))).flat().sort(function(x,y){return new Date(y.created_at||y.at)-new Date(x.created_at||x.at)});
+  var entries=(await Promise.all(materials.map(async function(item){try{return(await A().history.material.list(item.doc.id)).map(function(version){return Object.assign({projectTitle:item.project.title,materialTitle:item.doc.name,materialType:item.doc.materialType},version)})}catch(error){return[]}}))).flat().sort(function(x,y){return new Date(y.created_at||y.at)-new Date(x.created_at||x.at)});
   var list=$("project-version-list");if(!list)return;
   if(!entries.length){list.innerHTML='<p class="mute">暂时还没有历史版本。保存正文后，就可以在这里下载查看。</p>';return}
   list.innerHTML=entries.map(function(version){var category=version.materialType==='分镜头创作'?'分镜头':'剧本',name=version.version_label&&/^第\d+版\(/.test(version.version_label)?version.version_label:historyRecordName(version,category,version.materialTitle);return'<article class="revision-item"><b>'+esc(name)+'</b><small>'+esc(version.projectTitle)+' · '+esc(fmt(version.created_at||version.at))+' · 保留至 '+esc(fmt(version.expires_at||version.expiresAt))+'</small><div class="revision-actions"><button class="btn" type="button" data-version-download="'+esc(version.id)+'">下载版本</button></div></article>'}).join('');
-  list.onclick=async function(event){var button=event.target.closest('[data-version-download]');if(!button)return;var selected=entries.find(function(item){return item.id===button.dataset.versionDownload});if(!selected)return;button.disabled=true;try{var full=await A().versions.get(selected.id),category=full.material_type==='分镜头创作'?'分镜头':'剧本',name=full.version_label&&/^第\d+版\(/.test(full.version_label)?full.version_label:historyRecordName(full,category,full.material_title);downloadHistoryRecord(name,{recordName:name,projectTitle:full.project_title,category:category,createdAt:full.created_at,expiresAt:full.expires_at,content:full.content_json,plainText:full.plain_text})}catch(error){toast('文件暂时无法下载，请稍后再试。')}finally{button.disabled=false}};
+  list.onclick=async function(event){var button=event.target.closest('[data-version-download]');if(!button)return;var selected=entries.find(function(item){return item.id===button.dataset.versionDownload});if(!selected)return;button.disabled=true;try{var full=await A().history.material.get(selected.id),category=full.material_type==='分镜头创作'?'分镜头':'剧本',name=full.version_label&&/^第\d+版\(/.test(full.version_label)?full.version_label:historyRecordName(full,category,full.material_title);downloadHistoryRecord(name,{recordName:name,projectTitle:full.project_title,category:category,createdAt:full.created_at,expiresAt:full.expires_at,content:full.content_json,plainText:full.plain_text})}catch(error){toast('文件暂时无法下载，请稍后再试。')}finally{button.disabled=false}};
  }catch(error){var list=$("project-version-list");if(list)list.textContent='历史版本读取失败：'+error.message}
  finally{if(trigger)trigger.disabled=false}
 }
@@ -1303,7 +1283,7 @@ function sbHasContent(){return SB.shots.some(function(x){return(x.values||[]).sl
 function sbQueueSave(){
  clearTimeout(SB.timer);
  if(!sbHasContent()&&!SB.hasPersistedContent){SB.dirty=false;SW_STORAGE.removeItem(sbDraftKey());sbStatus("尚无填写内容，不保存空白分镜头");return}
- SB.dirty=true;try{SW_STORAGE.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("已保存在本机，等待云端同步");SB.timer=setTimeout(sbSave,CLOUD_SAVE_DEBOUNCE_MS)
+ SB.dirty=true;try{SW_STORAGE.setItem(sbDraftKey(),JSON.stringify({content:sbModel(),at:Date.now()}))}catch(_){}sbStatus("已保存在本机，等待云端同步");SB.timer=A().saveQueue.schedule("storyboard",function(){return sbSave()},CLOUD_SAVE_DEBOUNCE_MS)
 }
 function sbSave(options){
  options=options||{};
@@ -1374,7 +1354,7 @@ $("sb-version").onclick=async function(){
   try{var renamed=await A().projects.update(SB.projectId,{title:customName});SB.customNeedsName=false;$("sb-project-title").textContent=renamed.title;Array.from($("sb-project").options).forEach(function(option){if(option.value===renamed.id)option.textContent=renamed.title+" · "+renamed.type});ST.ps=(ST.ps||[]).map(function(item){return item.id===renamed.id?renamed:item});saveWorkspaceRoute("s-storyboard")}catch(error){toast("项目命名失败："+error.message);return}
  }
  if(!confirm("保存分镜头版本：\n\n保存当前分镜头，为您留存一份可下载的历史记录。\n\n系统保留最近1个版本，保存新版本时会替换上一版本，保存期限为30天。当前分镜头内容不会受到影响。\n\n确认保存吗？"))return;
- var ok=await sbSave();if(!ok)return;try{await A().versions.createForMaterial(SB.docId,"分镜头");toast("已保存，历史版本已更新")}catch(e){toast("暂时没有保存成功，请稍后重试。")}
+ var ok=await sbSave();if(!ok)return;try{await A().history.material.create(SB.docId,"分镜头");toast("已保存，历史版本已更新")}catch(e){toast("暂时没有保存成功，请稍后重试。")}
 };
 $("sb-history").onclick=async function(){if(!SB.docId||SB.virtual){toast("暂时还没有历史版本。保存分镜头后，即可在这里下载查看。");return}try{var list=await A().versions.listForMaterial(SB.docId);if(!list.length){toast("暂时还没有历史版本。保存分镜头后，即可在这里下载查看。");return}var v=list[0],name=v.version_label&&/^第\d+版\(/.test(v.version_label)?v.version_label:historyRecordName(v,"分镜头",v.material_title||"分镜头");modal('<div class="achievement-entry-kicker">STORYBOARD HISTORY</div><h3>历史版本</h3><p class="mute">'+esc(name)+'</p><p>这份记录可下载查看，不会改变当前分镜头。</p><div class="revision-preview-actions"><button class="btn" id="sb-history-close">关闭</button><button class="btn pri" id="sb-history-download">下载版本</button></div>');$("sb-history-close").onclick=closeM;$("sb-history-download").onclick=async function(){try{var full=await A().versions.get(v.id),filename=full.version_label&&/^第\d+版\(/.test(full.version_label)?full.version_label:historyRecordName(full,"分镜头",full.material_title||"分镜头");downloadHistoryRecord(filename,{recordName:filename,projectTitle:full.project_title,category:"分镜头",createdAt:full.created_at,expiresAt:full.expires_at,content:full.content_json,plainText:full.plain_text});closeM()}catch(e){toast("文件暂时无法下载，请稍后再试。")}}}catch(e){toast("历史版本读取失败："+e.message)}};
 $("sb-add-scene").onclick=function(){if(quotaIsFull()){showQuotaNotice();return}SB.shots.push({type:"scene",values:["","","","","",""]});sbRenumberShots();sbRender();sbQueueSave()};
@@ -1596,7 +1576,7 @@ function dirty(){
   if(!modelHasContent(current)&&!ST.hasPersistedContent){SW_STORAGE.removeItem(key);clearTimeout(ts);setS("synced","尚无填写内容，不保存空白模板");stats();return}
   try{SW_STORAGE.setItem(key,JSON.stringify({content:current,at:Date.now()}))}catch(_){}
  }
- setS("local","已保存在本机，等待云端同步");stats();clearTimeout(ts);ts=setTimeout(flush,CLOUD_SAVE_DEBOUNCE_MS)
+ setS("local","已保存在本机，等待云端同步");stats();clearTimeout(ts);ts=A().saveQueue.schedule("script-material",function(){return flush()},CLOUD_SAVE_DEBOUNCE_MS)
 }
 function flush(options){
  options=options||{};
@@ -1684,7 +1664,7 @@ $("bk").onclick=function(){flush().then(function(){go("s-home",loadHome)}).catch
 $("sv").onclick=function(){
  var message="保存当前版本：\n\n保存当前正文，并为您留存一个可下载的历史版本。\n\n系统最多保留最近2个版本，每个版本保存30天。历史版本可下载查看，不会影响当前正文。\n\n确认保存吗？";
  if(!confirm(message))return;
- flush().then(function(){return A().versions.create(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent=v.label||"历史版本已保存";var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()}).catch(function(e){toast("保存版本失败："+e.message)})
+ flush().then(function(){return A().history.material.createCurrent(ST.proj.id,{note:ST.docs.filter(function(x){return x.id==ST.cur})[0].name})}).then(function(v){$("cn").textContent=v.label||"历史版本已保存";var c=$("clap");c.classList.remove("go");void c.offsetWidth;c.classList.add("go");setTimeout(function(){c.classList.remove("go")},1900);if(ST.pane=="ver")vers()}).catch(function(e){toast("保存版本失败："+e.message)})
 };
 $("ex").onclick=function(){
  var choices=ST.kind==="storyboard"?'<button class="on" data-f="csv">CSV 分镜头表（Excel）</button><button data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>':ST.kind==="script"?'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button>'+(['电影','短片','电视剧','网络剧','网络微短剧','动画'].indexOf(ST.proj.type)>=0?'<button data-f="fdx">Final Draft（FDX）</button>':'')+'<button data-f="txt">纯文本（TXT）</button>':'<button class="on" data-f="docx">Word（DOCX）</button><button data-f="pdf">PDF 打印稿</button><button data-f="txt">纯文本（TXT）</button>';
