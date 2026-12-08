@@ -927,8 +927,33 @@ function loadAchievementAwards(){
 var ACHIEVEMENT_RECORDS_CACHE=null,ACHIEVEMENT_RECORDS_CACHE_USER=null;
 function achievementStorageOwner(){return String(ST.user&&ST.user.id||"anonymous")}
 function achievementStorageKey(){return"sw_achievement_cabinet_v1:"+achievementStorageOwner()}
+function achievementSyncMetaKey(){return achievementStorageKey()+":sync"}
+function achievementBaseKey(){return achievementStorageKey()+":base"}
 function loadAchievementRecords(){var owner=achievementStorageOwner();if(ACHIEVEMENT_RECORDS_CACHE&&ACHIEVEMENT_RECORDS_CACHE_USER===owner)return ACHIEVEMENT_RECORDS_CACHE;ACHIEVEMENT_RECORDS_CACHE_USER=owner;try{ACHIEVEMENT_RECORDS_CACHE=JSON.parse(SW_STORAGE.getItem(achievementStorageKey())||"{}")||{}}catch(e){ACHIEVEMENT_RECORDS_CACHE={}}return ACHIEVEMENT_RECORDS_CACHE}
-function saveAchievementRecords(records){ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=achievementStorageOwner();SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(records));return A().workbench.save("achievements",{records:records})}
+function achievementRecordList(value){return Array.isArray(value)?value:value?[value]:[]}
+function achievementMergeRecords(base,local,remote){
+ var merged={},keys=new Set(Object.keys(base||{}).concat(Object.keys(local||{}),Object.keys(remote||{})));
+ keys.forEach(function(key){
+  var b=base&&base[key],l=local&&local[key],r=remote&&remote[key],lc=JSON.stringify(l)!==JSON.stringify(b),rc=JSON.stringify(r)!==JSON.stringify(b);
+  if(lc&&rc&&l&&r){
+   var all=achievementRecordList(l).concat(achievementRecordList(r)),seen=new Set();
+   merged[key]=all.filter(function(item){var id=[item.edition,item.category,item.work,item.creator].map(function(v){return String(v||"").trim()}).join("|");if(seen.has(id))return false;seen.add(id);return true})
+  }else if(lc){if(l!==undefined)merged[key]=l}
+  else if(r!==undefined)merged[key]=r
+ });
+ return merged
+}
+function saveAchievementRecords(records){
+ var owner=achievementStorageOwner(),key=achievementStorageKey(),snapshot=JSON.stringify(records);
+ ACHIEVEMENT_RECORDS_CACHE=records;ACHIEVEMENT_RECORDS_CACHE_USER=owner;
+ SW_STORAGE.setItem(key,snapshot);SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:true,updatedAt:Date.now()}));
+ return A().saveQueue.run("workbench:achievements:"+owner,function(){
+  return A().workbench.save("achievements",{records:records},{retry:true}).then(function(response){
+   if(owner===achievementStorageOwner()&&SW_STORAGE.getItem(key)===snapshot){SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));SW_STORAGE.setItem(achievementBaseKey(),snapshot)}
+   return response
+  })
+ },{retry:true})
+}
 function achievementTrophySvg(kind,symbol,isLit){
  achievementTrophySvg.uid=(achievementTrophySvg.uid||0)+1;
  var uid="award-metal-"+achievementTrophySvg.uid,state=isLit?"lit":"unlit";
@@ -1002,12 +1027,20 @@ function openAchievements(){
   return A().workbench.get("achievements").then(function(response){
    if(owner!==achievementStorageOwner())return;
    var remote=response&&response.payload&&response.payload.records;
-   if(remote&&typeof remote==="object"&&!Array.isArray(remote)){ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));renderAchievementCabinet()}
+   if(!remote||typeof remote!=="object"||Array.isArray(remote))remote={};
+   var local=loadAchievementRecords(),meta=null,base={};
+   try{meta=JSON.parse(SW_STORAGE.getItem(achievementSyncMetaKey())||"null");base=JSON.parse(SW_STORAGE.getItem(achievementBaseKey())||"{}")||{}}catch(_){}
+   if(meta&&meta.dirty){
+    var merged=achievementMergeRecords(base,local,remote);
+    ACHIEVEMENT_RECORDS_CACHE=merged;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(merged));renderAchievementCabinet();
+    saveAchievementRecords(merged).then(function(){if(owner===achievementStorageOwner())renderAchievementCabinet()}).catch(function(error){if(owner===achievementStorageOwner())toast("本机获奖记录已保留，云端同步待重试："+error.message)});
+   }else{
+    ACHIEVEMENT_RECORDS_CACHE=remote;ACHIEVEMENT_RECORDS_CACHE_USER=owner;SW_STORAGE.setItem(achievementStorageKey(),JSON.stringify(remote));SW_STORAGE.setItem(achievementBaseKey(),JSON.stringify(remote));SW_STORAGE.setItem(achievementSyncMetaKey(),JSON.stringify({dirty:false,updatedAt:Date.now()}));renderAchievementCabinet()
+   }
   }).catch(function(error){if(owner!==achievementStorageOwner())return;console.warn("Achievement cloud sync unavailable",error);toast("奖项展柜暂时使用本机记录，云端读取失败")});
  }).catch(function(error){
   if(owner!==achievementStorageOwner()||!root)return;
-  root.replaceChildren();var note=document.createElement("p");note.className="library-note";note.textContent=error.message+"，请检查网络后重试。";root.appendChild(note);
-  var retry=document.createElement("button");retry.type="button";retry.className="btn";retry.textContent="重新加载奖项目录";retry.onclick=openAchievements;root.appendChild(retry);
+  A().ui.renderError(root,error.message+"，请检查网络后重试。",openAchievements,{className:"library-note",buttonClass:"btn",buttonText:"重新加载奖项目录"});
  });
 }
 window.addEventListener("sw-session-invalid",function(){
