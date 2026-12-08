@@ -1279,6 +1279,7 @@ function showAuthentication(message){
 }
 
 function showAuthenticatedWorkspace(){
+ var openingIntro=$("kaichang-intro");if(openingIntro){openingIntro.classList.remove("kaichang-exiting");openingIntro.hidden=true}
  var credit=document.querySelector(".global-credit");if(credit)credit.hidden=false;document.body.classList.remove("auth-open","app-boot");$("app-boot").hidden=true;
  document.querySelectorAll("body > section").forEach(function(s){s.hidden=s.id!=="s-home"});
  document.body.classList.add("workspace-open");$("workspace-rail").hidden=false;
@@ -1307,12 +1308,16 @@ async function restoreWorkspaceRoute(){
  if(view==="s-admin"&&ST.user&&ST.user.role==="admin"&&isDesktopAdminViewport()){openAdminDashboard();return}
  toHome();
 }
-function bootWorkspace(){
+function bootWorkspace(preflight){
  var retry=$("boot-retry"),status=$("boot-status"),boot=$("app-boot");
  async function connect(){
   retry.hidden=true;status.textContent="正在验证登录状态…";
   try{
-   var user=await A().auth.me();
+   var user;
+   if(preflight&&preflight.checked){
+    if(preflight.error)throw preflight.error;
+    user=preflight.user;
+   }else user=await A().auth.me();
    if(!user){showAuthentication();return}
    ST.user=user;updateAdminEntry();
    document.body.classList.remove("app-boot");boot.hidden=true;
@@ -1356,4 +1361,20 @@ window.addEventListener("online",function(){var status=$("st");if(status&&status
 /* ---------- 启动 ---------- */
 addEventListener("resize",function(){tabTo(tabs.querySelector(".on"));reflow()});
 document.fonts.ready.then(function(){tabTo(tabs.querySelector(".on"));reflow()});tabTo(tabs.querySelector(".on"));
-import("/js/kaichang.js?v=__KAICHANG_JS_VERSION__").then(function(opening){opening.start(function(){});bootWorkspace()}).catch(function(error){console.error("银幕开场载入失败，进入原认证流程。",error);bootWorkspace();var intro=$("kaichang-intro");if(intro){intro.classList.add("kaichang-exiting");setTimeout(function(){intro.hidden=true},1000)}});
+(async function startApplication(){
+ try{
+  var currentUser=await A().auth.me();
+  if(currentUser){bootWorkspace({checked:true,user:currentUser});return}
+  var intro=$("kaichang-intro");if(intro)intro.hidden=false;
+  import("/js/kaichang.js?v=__KAICHANG_JS_VERSION__").then(function(opening){
+   opening.start(function(){bootWorkspace({checked:true,user:null})});
+  }).catch(function(error){
+   console.error("银幕开场载入失败，直接进入原认证流程。",error);
+   bootWorkspace({checked:true,user:null});
+   if(intro){intro.classList.add("kaichang-exiting");setTimeout(function(){intro.hidden=true},1000)}
+  });
+ }catch(error){
+  console.error("登录状态检查失败，显示连接重试。",error);
+  bootWorkspace();
+ }
+})();
