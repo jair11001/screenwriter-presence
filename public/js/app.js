@@ -1249,7 +1249,6 @@ function paginate(){var ps=[].slice.call(pa.children),N=ps.length,g=geo();if(!N)
  ps.forEach(function(p,k){if(mt[k]>.5)p.style.marginTop=mt[k].toFixed(2)+"px"});
  return page+1}
 function sheets(n){var pg=$("pgs"),g=GEO,Ht=n*g.PH+(n-1)*g.G,ti=ST.proj?ST.proj.title+" · 剧本":"";
- /* #pgs is absolutely positioned against #sc (.scroll is position:relative). Keep all coordinates in that scroll-content space; viewport rects would double-count scrollTop after scrolling. */
  pg.hidden=false;pg.style.display="block";pg.style.left=pa.offsetLeft+"px";pg.style.top=pa.offsetTop+"px";pg.style.width=pa.getBoundingClientRect().width+"px";pg.style.height=Ht+"px";
  pa.style.minHeight=Ht+"px";
  while(pg.children.length>n)pg.lastChild.remove();
