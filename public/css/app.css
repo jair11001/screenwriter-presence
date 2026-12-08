@@ -1040,8 +1040,6 @@ html,body,*,*::before,*::after{scrollbar-width:none!important;-ms-overflow-style
 
 
 .festival-card-meta span:first-child{color:var(--gold2);font-size:var(--font-size-xs)}
-@media(max-width:760px){.festival-toolbar{grid-template-columns:1fr 1fr;gap:8px}.festival-toolbar .festival-search-wrap{grid-column:1/-1}.festival-card-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.festival-card-grid{grid-template-columns:minmax(0,1fr)}}
 .festival-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:20px 0 12px}
 .festival-region-tabs{display:flex;align-items:center;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;padding:2px 0 8px;scrollbar-width:none}
 .festival-region-tabs::-webkit-scrollbar{display:none}
