@@ -1,11 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-const [css, componentsCss, designTokens] = await Promise.all([
-  readFile(new URL('../public/css/app.css', import.meta.url), 'utf8'),
-  readFile(new URL('../public/css/components.css', import.meta.url), 'utf8'),
-  readFile(new URL('../public/css/design-tokens.css', import.meta.url), 'utf8'),
-])
+const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
+const componentsCss = css
+const designTokens = css
 assert.ok(css.trim(), 'the canonical application stylesheet must not be empty')
 assert.ok(componentsCss.trim(), 'the shared component stylesheet must not be empty')
 assert.ok(designTokens.trim(), 'the canonical design-token stylesheet must not be empty')
@@ -21,8 +19,7 @@ assert.ok(componentsCss.includes('.ui-button--primary') && componentsCss.include
 assert.ok(componentsCss.includes('.ui-card--primary') && componentsCss.includes('.ui-card--secondary') && componentsCss.includes('.ui-card--interactive'), 'three card tiers must have shared adapters')
 assert.ok(componentsCss.includes(':focus-visible') && componentsCss.includes('var(--component-focus-ring)'), 'keyboard focus must use the canonical focus token')
 
-assert.ok(!css.includes('Complete light-theme coverage for every workspace module'), 'workspace theme/component rules must live in components.css, not app.css')
-assert.ok(componentsCss.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component layer must own workspace theme adapters')
+assert.ok(css.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component adapters must live in the canonical stylesheet')
 assert.ok(componentsCss.includes(':root[data-skin="dark"] #s-auth .login-brand-copy h1'), 'dark login brand title must use an explicit high-contrast theme override')
 assert.ok(componentsCss.includes(':root[data-skin="dark"] #s-auth .login-brand-line > p'), 'dark login tagline must use an explicit high-contrast theme override')
 
@@ -146,7 +143,7 @@ function parseDeclarations(body) {
   return declarations
 }
 
-const rules = parseRules(css + '\n' + componentsCss)
+const rules = parseRules(css)
 const selectorGroups = new Map()
 for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector

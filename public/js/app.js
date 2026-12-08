@@ -1226,10 +1226,10 @@ document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.ta
 /* ---------- v4：场次编号 / 真分页 / 页面管理 ----------
    场次号与页码都由排版实时计算，不写入存储；只有“手动分页”是文档内容（类型 pb）。
    页面按 A4 比例排版，整块下推：场景标题/人物/括号不会孤悬在页底，且各设备页数一致（整页等比缩放）。 */
-var A4_LAYOUT={widthMm:210,heightMm:297,minPageGap:72,gapFontScale:6.5},GEO={PH:976,PT:82,PB:76,G:72,step:1048,cw:818},KWN={s:1,q:1,e:1,n:1,i:1,g:1,r:1,h:1,v:1,m:1,a:1,o:1,u:1,z:1,c:1,b:1},rf=0;
+var A4_LAYOUT={widthMm:210,heightMm:297,pageGap:36},GEO={PH:976,PT:82,PB:76,G:36,step:1012,cw:818},KWN={s:1,q:1,e:1,n:1,i:1,g:1,r:1,h:1,v:1,m:1,a:1,o:1,u:1,z:1,c:1,b:1},rf=0;
 function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function fit(){var sc=$("sc"),mobile=matchMedia("(max-width:1000px)").matches,w=sc.clientWidth-(mobile?24:40),fs=mobile?Math.max(13,Math.min(16.5,w/25)):Math.max(7,Math.min(16.5,w/41.82));if(Math.abs(fs-(fit.v||0))>.005){fit.v=fs;sc.style.setProperty("--fs",fs.toFixed(3)+"px")}}
-function geo(){var cs=getComputedStyle(pa),fs=parseFloat(cs.fontSize),W=pa.getBoundingClientRect().width,PH=W*A4_LAYOUT.heightMm/A4_LAYOUT.widthMm,PT=parseFloat(cs.paddingTop),PB=parseFloat(cs.paddingBottom),G=Math.max(A4_LAYOUT.minPageGap,fs*A4_LAYOUT.gapFontScale);GEO={PH:PH,PT:PT,PB:PB,G:G,step:PH+G,cw:PH-PT-PB};return GEO}
+function geo(){var cs=getComputedStyle(pa),fs=parseFloat(cs.fontSize),W=pa.getBoundingClientRect().width,PH=W*A4_LAYOUT.heightMm/A4_LAYOUT.widthMm,PT=parseFloat(cs.paddingTop),PB=parseFloat(cs.paddingBottom),G=A4_LAYOUT.pageGap;GEO={PH:PH,PT:PT,PB:PB,G:G,step:PH+G,cw:PH-PT-PB};return GEO}
 function pageOf(p){return Math.max(1,Math.min(ST.pages||1,Math.floor((p.offsetTop+2)/GEO.step)+1))}
 function renumber(){var n=0,unit=SCRIPT_ACTIVE.unitKey||"s";[].forEach.call(pa.children,function(p){var v=p.dataset.t==unit&&p.textContent.trim()?String(++n):null;if(v){if(p.getAttribute("data-n")!==v)p.setAttribute("data-n",v)}else if(p.hasAttribute("data-n"))p.removeAttribute("data-n")});return n}
 function paginate(){var ps=[].slice.call(pa.children),N=ps.length,g=geo();if(!N)return 1;
@@ -1253,7 +1253,7 @@ function sheets(n){var pg=$("pgs"),g=GEO,Ht=n*g.PH+(n-1)*g.G,ti=ST.proj?ST.proj.
  pa.style.minHeight=Ht+"px";
  while(pg.children.length>n)pg.lastChild.remove();
  while(pg.children.length<n){var s=document.createElement("div");s.className="sheet";s.innerHTML='<span class="ph"></span><span class="pn"></span>';pg.appendChild(s)}
- [].forEach.call(pg.children,function(s,k){s.style.top=k*g.step+"px";s.style.height=g.PH+"px";var a=s.firstChild,b=s.lastChild,v=String(k+1);if(a.textContent!==ti)a.textContent=ti;if(b.textContent!==v)b.textContent=v})}
+ [].forEach.call(pg.children,function(s,k){s.dataset.page=String(k+1);s.setAttribute("aria-hidden","true");s.style.top=k*g.step+"px";s.style.height=g.PH+"px";var a=s.firstChild,b=s.lastChild,v=String(k+1);if(a.textContent!==ti)a.textContent=ti;if(b.textContent!==v)b.textContent=v})}
 function doReflow(){rf=0;if(ST.kind!="script"||!ST.cur||$("s-edit").hidden)return;fit();var cp=curP(),act=document.activeElement===pa;renumber();var n=paginate();ST.pages=n;sheets(n);
  var estimateRuntime=["s","q","e","n","i","g"].indexOf(SCRIPT_ACTIVE.unitKey||"s")>=0;$("fp").textContent=estimateRuntime?"共 "+n+" 页 · 约 "+n+" 分钟（剧本页数估算）":"共 "+n+" 页 · A4版式";
  if(cp&&act&&!composing){var r=cp.getBoundingClientRect(),sr=$("sc").getBoundingClientRect();if(r.bottom>sr.bottom-24||r.top<sr.top+8)cp.scrollIntoView({block:"nearest"})}

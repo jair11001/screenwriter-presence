@@ -8,7 +8,7 @@
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.workers.dev; worker-src 'self' blob:
 
 /css/app.css
-  Cache-Control: public, max-age=60, s-maxage=60, must-revalidate
+  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
 
 /js/platform.js
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
@@ -17,9 +17,6 @@
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
 
 /js/kaichang.js
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
-
-/js/paper-light-background.js
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
 
 /data/film-festivals-index.json

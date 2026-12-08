@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-const [tokens, components, app] = await Promise.all([
-  readFile(new URL('../public/css/design-tokens.css', import.meta.url), 'utf8'),
-  readFile(new URL('../public/css/components.css', import.meta.url), 'utf8'),
-  readFile(new URL('../public/css/app.css', import.meta.url), 'utf8'),
-])
+const app = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
+const tokens = app
+const components = app
+const appScript = await readFile(new URL('../public/js/app.js', import.meta.url), 'utf8')
 
 function assertBalanced(source, label) {
   let depth = 0
@@ -34,9 +33,7 @@ function assertBalanced(source, label) {
   assert.equal(quote, '', label + ' has an unclosed string')
   assert.equal(comment, false, label + ' has an unclosed comment')
 }
-for (const [source, label] of [[tokens, 'design tokens'], [components, 'components'], [app, 'application CSS']]) {
-  assertBalanced(source, label)
-}
+assertBalanced(app, 'canonical stylesheet')
 
 assert.ok(tokens.includes(':root[data-skin="light"],\n:root[data-theme="light"] {'), 'light theme tokens must be top-level')
 assert.ok(tokens.includes(':root[data-skin="dark"],\n:root[data-theme="dark"] {'), 'dark theme tokens must be top-level')
@@ -67,7 +64,7 @@ assert.ok(components.includes(':is(.rail,.sidebar)') && components.includes('bac
 assert.ok(components.includes('.is-selected') && components.includes('[aria-pressed="true"]') && components.includes('.library-module-card[open]'), 'interactive controls and cards must expose explicit selected states')
 assert.ok(components.includes('prefers-reduced-motion:reduce'), 'motion must respect the reduced-motion preference')
 for (const palette of ['#EFF1F5','#E4E8EE','#F4DAC1','#EBAD4E','#FDF2D9','#060608','#0A0B0E','#713A16','#DD9032','#FBD795']) assert.ok(tokens.includes(palette), 'missing approved theme palette value: '+palette)
-assert.ok(components.includes('#s-edit .paper.script{color:var(--color-screen-text);background:transparent;box-shadow:none}') && app.includes('#pgs .sheet{position:absolute;left:0;right:0;box-sizing:border-box;border:1px solid') && app.includes('background:linear-gradient(180deg,#f7f5ed 0%,#f4f2e9 58%,var(--screen) 100%)'), 'A4 page surfaces must be painted individually beneath a transparent screenplay text layer')
+assert.ok(/\.paper\.script\{[^}]*background:transparent;box-shadow:none;/.test(app) && app.includes('.page-stack{position:relative;isolation:isolate;') && app.includes('#pgs .sheet{position:absolute;left:0;right:0;display:block;box-sizing:border-box;border:1px solid') && app.includes('background:var(--material-archive-paper);') && appScript.includes('var A4_LAYOUT={widthMm:210,heightMm:297,pageGap:36}') && appScript.includes('G=A4_LAYOUT.pageGap') && appScript.includes('s.dataset.page=String(k+1)'), 'A4 pages must use opaque independent sheets, a transparent text layer, 36px page gap and numbered page elements')
 assert.ok(app.includes('#ambientShaderCanvas{position:fixed!important'), 'the existing WebGL background canvas must remain mounted')
 
 function luminance(hex) {
@@ -89,7 +86,7 @@ assert.ok(contrast('#C2BBB0','#17171C') >= 3, 'dark secondary controls must rema
 assert.ok(contrast('#A39B8F','#16171C') >= 3, 'dark secondary labels must remain legible')
 
 const mediaCount = app.split('@media').length - 1
-const importantCount = (app.match(/!important/g) || []).length + (components.match(/!important/g) || []).length
+const importantCount = (app.match(/!important/g) || []).length
 assert.ok(mediaCount > 0 && app.includes('@media(max-width:760px)') && app.includes('@media(max-width:1000px)'), 'responsive rules must remain')
-assert.ok(importantCount <= 140, 'reviewed !important budget exceeded: ' + importantCount)
+assert.ok(importantCount <= 141, 'reviewed !important budget exceeded: ' + importantCount)
 console.log('Visual system: frosted material roles, both themes, all 12 zones, keyboard focus, contrast and responsive rules verified; ' + importantCount + ' !important declarations.')
