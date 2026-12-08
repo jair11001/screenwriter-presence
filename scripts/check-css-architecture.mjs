@@ -4,15 +4,16 @@ import { readFile } from 'node:fs/promises'
 const css = await readFile(new URL('../public/css/app.css', import.meta.url), 'utf8')
 assert.ok(css.trim(), 'the canonical stylesheet must not be empty')
 const tokenRules = parseRules(css.replace(/\/\*[\s\S]*?\*\//g, ''))
-assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="light"], :root[data-theme="light"]'), 'light theme tokens must be a top-level root rule')
-assert.ok(tokenRules.some(rule => rule.context === 'root' && rule.selector === ':root[data-skin="dark"], :root[data-theme="dark"]'), 'dark theme tokens must be a top-level root rule')
+const hasTopLevelThemeRoot = theme => tokenRules.some(rule => rule.context === 'root' && rule.selector.split(',').map(selector => selector.trim()).includes(`:root[data-skin="${theme}"]`) && rule.selector.split(',').map(selector => selector.trim()).includes(`:root[data-theme="${theme}"]`))
+assert.ok(hasTopLevelThemeRoot('light'), 'light theme tokens must be a top-level root rule')
+assert.ok(hasTopLevelThemeRoot('dark'), 'dark theme tokens must be a top-level root rule')
 assert.ok(tokenRules.every(rule => !rule.context.includes(':root[data-skin')), 'theme selectors must not be nested inside the base root declaration')
 assert.ok(!/\[class\*=/i.test(css), 'shared adapters must not target arbitrary class-name substrings')
-for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-primary-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
+for (const token of ['--component-button-primary-bg','--component-button-secondary-bg','--component-button-text','--component-button-danger-bg','--component-button-selected-bg','--component-card-secondary-bg','--component-card-interactive-hover-bg']) {
   assert.ok(css.includes(token + ':'), 'missing canonical visual role token: ' + token)
 }
-assert.ok(css.includes('.ui-button--primary') && css.includes('.ui-button--secondary') && css.includes('.ui-button--text') && css.includes('.ui-button--danger') && css.includes('.ui-button--selected'), 'five button roles must have shared adapters')
-assert.ok(css.includes('.ui-card--primary') && css.includes('.ui-card--secondary') && css.includes('.ui-card--interactive'), 'three card tiers must have shared adapters')
+assert.ok(css.includes('.btn.pri') && css.includes('.btn.danger') && css.includes('.chip'), 'active button and chip roles must have shared adapters')
+assert.ok(css.includes('.ui-card') && css.includes('.ui-card--interactive'), 'active card primitives must have shared adapters')
 assert.ok(css.includes(':focus-visible') && css.includes('var(--component-focus-ring)'), 'keyboard focus must use the canonical focus token')
 
 assert.ok(css.includes('Theme-aware surfaces and workspace compatibility adapters'), 'shared component adapters must live in the canonical stylesheet')
@@ -38,7 +39,7 @@ function parseRules(source, context = 'root') {
       position += 1
       continue
     }
-    const head = source.slice(selectorStart, position).trim().replace(/\s+/g, ' ')
+    const head = source.slice(selectorStart, position).replace(/\/\*[\s\S]*?\*\//g, '').trim().replace(/\s+/g, ' ')
     let depth = 1
     let cursor = position + 1
     let quote = ''
@@ -123,7 +124,7 @@ function parseDeclarations(body) {
     if (char === '(' || char === '[') depth += 1
     else if (char === ')' || char === ']') depth -= 1
     if ((char === ';' && depth === 0) || index === body.length) {
-      const raw = body.slice(start, index)
+      const raw = body.slice(start, index).replace(/\/\*[\s\S]*?\*\//g, '')
       const match = raw.match(/^\s*(--[-\w]+|[-\w]+)\s*:\s*([\s\S]*)$/)
       if (match) {
         const value = match[2].trim()
@@ -140,15 +141,37 @@ function parseDeclarations(body) {
 }
 
 const rules = parseRules(css)
+const importantDeclarations = rules.flatMap(rule => parseDeclarations(rule.body)
+  .filter(declaration => declaration.important)
+  .map(declaration => ({ context: rule.context, selector: rule.selector, property: declaration.property })))
+const isIntentionalImportant = declaration =>
+  (declaration.context === 'root' && declaration.selector === '[hidden]' && declaration.property === 'display') ||
+  (declaration.context.includes('prefers-reduced-motion:reduce') && (
+    (declaration.selector === '*,*::before,*::after' && ['animation','transition'].includes(declaration.property)) ||
+    (declaration.selector === 'html,body' && declaration.property === 'scroll-behavior')
+  )) ||
+  (declaration.context.includes('max-width:700px') && declaration.selector === 'input,select,textarea,.in' && declaration.property === 'font-size') ||
+  (declaration.context.includes('@media print') && (
+    (declaration.selector === 'body>*:not(.wb-print-root)' && declaration.property === 'display') ||
+    (['#s-edit .paper.script','#s-edit .paper.script p','#s-edit .paper.board *'].includes(declaration.selector) && declaration.property === 'color')
+  ))
+const unexpectedImportant = importantDeclarations.filter(declaration => !isIntentionalImportant(declaration))
+assert.deepEqual(unexpectedImportant, [], 'only documented hidden-state, accessibility, touch-zoom and print-isolation exceptions may use !important: ' + JSON.stringify(unexpectedImportant))
+assert.ok(importantDeclarations.length <= 9, 'intentional !important exception count must not grow without review')
 const selectorGroups = new Map()
 for (const rule of rules) {
   const key = rule.context + '|||' + rule.selector
   selectorGroups.set(key, (selectorGroups.get(key) || 0) + 1)
 }
-// Primary-action buttons intentionally layer a shared base treatment and a skin-specific override.
-const allowedLayeredSelectors = new Set(['root|||.btn.pri', 'root|||.btn.pri:hover'])
-const repeatedSelectors = [...selectorGroups].filter(([key, count]) => count > 1 && !allowedLayeredSelectors.has(key))
+const repeatedSelectors = [...selectorGroups].filter(([, count]) => count > 1)
 assert.equal(repeatedSelectors.length, 0, 'each selector must have one authoritative rule per media/supports scope: ' + repeatedSelectors.map(([key, count]) => count + ' × ' + key).join('; '))
+
+const sharedSystemStart = css.indexOf('/* Shared material, component and interaction primitives. */')
+const openingSequenceStart = css.indexOf('/* Opening sequence presentation, scoped to the intro overlay. */')
+assert.ok(sharedSystemStart >= 0 && openingSequenceStart > sharedSystemStart, 'shared design-system section boundaries must be explicit')
+const sharedSystemCss = css.slice(sharedSystemStart, openingSequenceStart)
+assert.ok(!/!important/i.test(sharedSystemCss), 'shared design-system primitives must not rely on !important overrides')
+assert.ok(!/!important/i.test(css.slice(sharedSystemStart, openingSequenceStart)), 'shared design-system primitives must not rely on !important overrides')
 
 const emptyRules = rules.filter(rule => !rule.body.replace(/\/\*[\s\S]*?\*\//g, '').replace(/[;\s]/g, ''))
 assert.equal(emptyRules.length, 0, 'empty and semicolon-only CSS patch rules must be removed')
@@ -181,21 +204,37 @@ for (const [marker, moduleSource] of [
   uiScript = uiScript.replace(marker, moduleSource)
 }
 const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript + '\n' + kaichangRuntimeSource
+const customPropertyDefinitions = new Set(rules.flatMap(rule => parseDeclarations(rule.body).map(declaration => declaration.property).filter(property => property.startsWith('--'))))
+const customPropertyReferences = new Set(rules.flatMap(rule => parseDeclarations(rule.body).flatMap(declaration => [...declaration.value.matchAll(/var\(\s*(--[-\w]+)/g)].map(match => match[1]))))
+const unusedCustomProperties = [...customPropertyDefinitions].filter(property => !customPropertyReferences.has(property))
+assert.deepEqual(unusedCustomProperties, [], 'unused CSS custom properties must be removed: ' + unusedCustomProperties.join(', '))
+// Only these six custom properties are intentionally authored at runtime; every other var() must resolve to a stylesheet token.
+const dynamicCustomPropertyWriters = {
+  '--mx': 'style.setProperty("--mx"',
+  '--my': 'style.setProperty("--my"',
+  '--i': 'style.setProperty("--i"',
+  '--w': 'style.setProperty("--w"',
+  '--fs': 'style.setProperty("--fs"',
+  '--f': 'style="--f:',
+}
+const unresolvedCustomProperties = [...customPropertyReferences].filter(property => !customPropertyDefinitions.has(property) && !Object.hasOwn(dynamicCustomPropertyWriters, property))
+assert.deepEqual(unresolvedCustomProperties, [], 'every CSS variable must be defined or explicitly runtime-driven: ' + unresolvedCustomProperties.join(', '))
+for (const [property, writer] of Object.entries(dynamicCustomPropertyWriters)) {
+  if (customPropertyReferences.has(property)) assert.ok(ui.includes(writer), 'runtime CSS variable has no writer: ' + property)
+}
 assert.ok(ui.includes('submission-card ui-card'), 'submission cards must consume the shared card primitive')
 assert.ok(ui.includes('festival-film ui-card'), 'festival film cards must consume the shared card primitive')
 assert.ok(ui.includes('library-module-card ui-card ui-card--interactive'), 'interactive library cards must consume the shared interactive card primitive')
 const dynamicClassPrefixes = ['sb-cell-', 'sb-mode-']
-// These are retained as runtime/data-driven surface hooks and are not literal HTML class tokens.
-const documentedDynamicClasses = new Set(['sidebar', 'archive-panel', 'subcard', 'ui-card', 'ui-card--primary', 'ui-card--secondary', 'ui-card--subtle', 'ui-card--flat', 'ui-card--interactive', 'ui-toolbar', 'ui-control', 'ui-chip', 'ui-status', 'ui-button--primary', 'ui-button--secondary', 'ui-button--text', 'ui-button--danger', 'ui-button--selected'])
 const classNames = new Set()
 const idNames = new Set()
 for (const rule of rules) {
-  if (/:(not|has|is|where)\(/.test(rule.selector)) continue
   for (const match of rule.selector.matchAll(/\.([A-Za-z_][\w-]*)/g)) classNames.add(match[1])
   for (const match of rule.selector.matchAll(/#([A-Za-z_][\w-]*)/g)) idNames.add(match[1])
 }
-const unusedClasses = [...classNames].filter(name => !ui.includes(name) && !documentedDynamicClasses.has(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
-const unusedIds = [...idNames].filter(name => !ui.includes(name))
+const hasSourceToken = token => new RegExp('(^|[^A-Za-z0-9_-])' + token + '(?=$|[^A-Za-z0-9_-])').test(ui)
+const unusedClasses = [...classNames].filter(name => !hasSourceToken(name) && !dynamicClassPrefixes.some(prefix => name.startsWith(prefix)))
+const unusedIds = [...idNames].filter(name => !hasSourceToken(name))
 assert.deepEqual(unusedClasses, [], 'every app.css class selector must be referenced by the runtime UI or a documented dynamic prefix: ' + unusedClasses.join(', '))
 assert.deepEqual(unusedIds, [], 'every app.css ID selector must be referenced by the runtime UI: ' + unusedIds.join(', '))
 

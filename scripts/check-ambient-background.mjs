@@ -13,7 +13,10 @@ assert.ok(bodyStart >= 0 && bodyEnd > bodyStart, 'main HTML must contain a body'
 const body = html.slice(bodyStart, bodyEnd)
 const firstElement = body.match(/<body\b[^>]*>\s*(?:<!--[\s\S]*?-->\s*)*(<[^>]+>)/i)?.[1] ?? ''
 assert.match(firstElement, /^<canvas\s+id="ambientShaderCanvas"/, 'WebGL canvas must be the first body element')
-assert.match(firstElement, /position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block/, 'canvas must remain fixed, full viewport and non-interactive')
+assert.ok(!/\sstyle=/i.test(firstElement), 'canvas geometry must have one authoritative CSS source')
+const canvasRule = css.match(/#ambientShaderCanvas\s*\{([^}]*)\}/)?.[1] ?? ''
+for (const declaration of ['position:fixed','inset:0','width:100vw','height:100vh','z-index:0','pointer-events:none','display:block']) assert.ok(canvasRule.includes(declaration), 'canonical canvas CSS must retain ' + declaration)
+assert.ok(!/!important/i.test(canvasRule), 'the global canvas must not need important overrides')
 
 const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   .filter(match => !/\bsrc\s*=/.test(match[1]) && match[2].trim() && !/\btype=["']importmap["']/i.test(match[1]))
@@ -27,8 +30,7 @@ for (const opticalParameter of ['interleavedGradientNoise', 'computeOpticalField
 assert.ok(app.includes('window.setAmbientTheme(skin)'), 'the existing skin switch must synchronize the shader theme')
 assert.ok(!html.includes('id="site-intro"') && !html.includes('id="wipe"') && !html.includes('paper-light-background.js'), 'legacy global background layers and external shader source must be absent')
 assert.ok(!css.includes('workspace-backdrop') && !css.includes('#site-intro{') && !css.includes('.lb{') && !css.includes('#wipe{') && !css.includes('.beam{'), 'legacy global background CSS must be absent')
-assert.ok(css.includes('body{background:transparent!important') && css.includes('background:#0B0C0E') && css.includes('background:#ECEEF3'), 'page shells must be transparent with only the required light/dark fallback colors')
-assert.ok(css.includes('--fallback-bg'), 'fallback design tokens must remain in the canonical stylesheet')
+assert.ok(css.includes('html body{background:transparent;') && !css.includes('background-image:none!important') && css.includes('background:#0B0C0E') && css.includes('background:#ECEEF3'), 'page shells must be transparent through a specificity-correct body rule with only the required light/dark fallback colors')
 assert.ok(!headers.includes('/js/paper-light-background.js'), 'obsolete paper-light shader cache rule must be removed')
 new vm.Script(shader, { filename: 'screenwriter-ui.html#ambient-background' })
 console.log('Ambient WebGL background integration checks passed.')
