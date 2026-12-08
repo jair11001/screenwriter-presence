@@ -184,7 +184,7 @@ for (const [marker, moduleSource] of [
   uiScript = uiScript.replace(marker, moduleSource)
 }
 const ui = uiMarkup + '\n' + platformScript + '\n' + uiScript + '\n' + kaichangRuntimeSource
-const customPropertyDefinitions = new Set(rules.flatMap(rule => parseDeclarations(rule.body).map(declaration => declaration.property).filter(property => property.startsWith('--')))
+const customPropertyDefinitions = new Set(rules.flatMap(rule => parseDeclarations(rule.body).map(declaration => declaration.property).filter(property => property.startsWith('--'))))
 const customPropertyReferences = new Set(rules.flatMap(rule => parseDeclarations(rule.body).flatMap(declaration => [...declaration.value.matchAll(/var\(\s*(--[-\w]+)/g)].map(match => match[1]))))
 const unusedCustomProperties = [...customPropertyDefinitions].filter(property => !customPropertyReferences.has(property))
 assert.deepEqual(unusedCustomProperties, [], 'unused CSS custom properties must be removed: ' + unusedCustomProperties.join(', '))
