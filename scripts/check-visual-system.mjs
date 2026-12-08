@@ -67,7 +67,7 @@ assert.ok(components.includes(':is(.rail,.sidebar)') && components.includes('bac
 assert.ok(components.includes('.is-selected') && components.includes('[aria-pressed="true"]') && components.includes('.library-module-card[open]'), 'interactive controls and cards must expose explicit selected states')
 assert.ok(components.includes('prefers-reduced-motion:reduce'), 'motion must respect the reduced-motion preference')
 for (const palette of ['#EFF1F5','#E4E8EE','#F4DAC1','#EBAD4E','#FDF2D9','#060608','#0A0B0E','#713A16','#DD9032','#FBD795']) assert.ok(tokens.includes(palette), 'missing approved theme palette value: '+palette)
-assert.ok(components.includes('#s-edit .paper.script{color:var(--color-screen-text);background:var(--material-archive-paper)}'), 'screenplay paper must remain an independent archival material')
+assert.ok(components.includes('#s-edit .paper.script{color:var(--color-screen-text);background:transparent;box-shadow:none}') && app.includes('#pgs .sheet{position:absolute;left:0;right:0;box-sizing:border-box;border:1px solid') && app.includes('background:linear-gradient(180deg,#f7f5ed 0%,#f4f2e9 58%,var(--screen) 100%)'), 'A4 page surfaces must be painted individually beneath a transparent screenplay text layer')
 assert.ok(app.includes('#ambientShaderCanvas{position:fixed!important'), 'the existing WebGL background canvas must remain mounted')
 
 function luminance(hex) {
