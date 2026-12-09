@@ -1,0 +1,15 @@
+{
+  "name": "编剧在场",
+  "short_name": "编剧在场",
+  "description": "面向影视工作者的专业创作平台，集合剧本创作、分镜设计、制片管理、创投追踪与行业资料库等服务。",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0B0E",
+  "theme_color": "#D4AF7C",
+  "categories": [
+    "productivity",
+    "education"
+  ]
+}
