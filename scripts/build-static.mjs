@@ -142,6 +142,7 @@ await cp(resolve(root, 'public/legal'), resolve(output, 'legal'), { recursive: t
 await cp(resolve(root, 'public/kaichang'), resolve(output, 'kaichang'), { recursive: true })
 await cp(resolve(root, 'public/favicon.svg'), resolve(output, 'favicon.svg'))
 await cp(resolve(root, 'public/og-image.svg'), resolve(output, 'og-image.svg'))
+await cp(resolve(root, 'public/site.webmanifest'), resolve(output, 'site.webmanifest'))
 
 const achievementCatalogue = JSON.parse(await readFile(resolve(output, 'data/achievement-awards.json'), 'utf8'))
 if (achievementCatalogue.schemaVersion !== 1 || achievementCatalogue.awards?.length < 24 || new Set(achievementCatalogue.awards.map(item => item.id)).size !== achievementCatalogue.awards.length || new Set(achievementCatalogue.awards.map(item => item.kind)).size !== achievementCatalogue.awards.length) {
