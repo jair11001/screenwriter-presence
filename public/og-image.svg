@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101713"/><stop offset="1" stop-color="#1b2921"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#b78d50"/><stop offset=".5" stop-color="#f0d9a6"/><stop offset="1" stop-color="#a77a3d"/></linearGradient></defs>
 <rect width="1200" height="630" fill="url(#bg)"/><rect x="40" y="40" width="1120" height="550" rx="8" fill="none" stroke="#b99a66" stroke-opacity=".45"/><path d="M84 118h1032M84 510h1032" stroke="#b99a66" stroke-opacity=".28"/>
-<g fill="#f2e8d5" font-family="Noto Serif SC,Songti SC,serif"><text x="104" y="300" font-size="86" letter-spacing="18">编剧在场</text><text x="108" y="362" font-size="25" letter-spacing="7" fill="#d4b77e">影视创作者的创作与项目管理平台</text></g>
+<g fill="#f2e8d5" font-family="Noto Serif SC,Songti SC,serif"><text x="104" y="300" font-size="86" letter-spacing="18">编剧在场</text><text x="108" y="362" font-size="25" letter-spacing="7" fill="#d4b77e">专业影视创作平台</text></g>
 <g fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M930 230h120v160H930zM952 258h76M952 282h76M952 306h54M952 340l23-22 18 15 27-34"/><path d="M1012 190l55 55-20 20-55-55zM1000 178l12 12M1067 245l12 12"/></g>
-<g fill="#d8c7a4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5"><text x="108" y="548">SCREENPLAY · STORYBOARD · PRODUCTION · PITCH</text></g></svg>
+<g fill="#d8c7a4" font-family="Arial,sans-serif" font-size="18" letter-spacing="5"><text x="108" y="548">剧本创作 · 分镜设计 · 制片管理 · 创投追踪 · 行业资料库</text></g></svg>
