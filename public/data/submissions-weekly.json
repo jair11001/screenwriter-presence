@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-14T01:22:04.467Z",
-  "weekOf": "2026-12-14",
+  "checkedAt": "2026-12-21T01:05:00.552Z",
+  "weekOf": "2026-12-21",
   "schedule": "每周一 08:00（Asia/Shanghai）",
   "sourcePolicy": "国家级、省级主管部门及经核验的省级官方机构、主办方官网",
   "groups": [
@@ -30,18 +30,6 @@
           "sourceLevel": "省级",
           "kind": "电影项目创投",
           "description": "设剧本项目、制作中项目等赛道，现已开放报名。"
-        },
-        {
-          "title": "山海计划·林芝驻地影像创作",
-          "url": "https://ysln.ycwb.com/content/2026-11/16/content_54349315.html",
-          "publishedAt": "2026-11-16",
-          "deadline": "2026-12-16",
-          "statusLabel": "征集中",
-          "seriesKey": "shanhai-linzhi-residency",
-          "sourceName": "羊城晚报·金羊网",
-          "sourceLevel": "省级官方媒体",
-          "kind": "青年短片剧本扶持",
-          "description": "面向青年影像创作者征集原创短片剧本，主题为“雪线以南”，剧情片、纪录片等方向均可关注。"
         }
       ]
     },
@@ -113,18 +101,6 @@
           "sourceLevel": "省级",
           "kind": "电视纪录片项目申报",
           "description": "面向符合条件的机构开展重点项目申报，并非个人剧本投稿。"
-        },
-        {
-          "title": "山海计划·林芝驻地影像创作",
-          "url": "https://ysln.ycwb.com/content/2026-11/16/content_54349315.html",
-          "publishedAt": "2026-11-16",
-          "deadline": "2026-12-16",
-          "statusLabel": "征集中",
-          "seriesKey": "shanhai-linzhi-residency",
-          "sourceName": "羊城晚报·金羊网",
-          "sourceLevel": "省级官方媒体",
-          "kind": "青年短片剧本扶持",
-          "description": "征集原创短片剧本，项目类型包括剧情片、纪录片等影像创作方向。"
         }
       ]
     },
